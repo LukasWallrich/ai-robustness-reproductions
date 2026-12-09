@@ -831,7 +831,13 @@
    "gates": [
     "G-MCMC: every fit feeding a cell, anchors included, has R-hat <= 1.01, bulk and tail effective sample size >= 400 for every parameter and no divergent transitions"
    ],
-   "fallbacks": [],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "Inherited from the T1-01 source fits: take the posterior draws of the policy coefficient from T1-01's F1 refit of the same alternative model (same seed, adapt_delta = 0.999, max_treedepth = 15 and 20,000 iterations per chain with 10,000 warm-up; all else unchanged) and apply the same floored equivalence rule. A primary source fit that passes G-MCMC supplies the draws on route primary, whatever T1-01's bridge-sampling gate does. If the F1 refit fails G-MCMC the cell is infeasible (failed_diagnostics).",
+     "gate": "G-MCMC fails on the completed primary source fit"
+    }
+   ],
    "legs": [
     {
      "claim": "C2",

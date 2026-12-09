@@ -72,13 +72,19 @@ Secondary claims used by `separate` legs (documented in `intake/claims.md`):
 
 1. `save_pars = save_pars(all = TRUE)` replaces the deprecated `save_all_pars = TRUE`; the behaviour is the same.
 2. Nuisance priors are written out as the paper states them (p. 28) and as the release-era brms defaulted: `student_t(3, 0, 10)` on `sigma` and on group-level SDs, `lkj(1)` on residual correlations, with `set_rescor(TRUE)` explicit in multivariate models. The pinned brms would otherwise default to a scale of 2.5.
-3. Two script seeds exceed R's integer range and are replaced by 20261209: 7225667447 (meta-analysis, group differences valued, alternative; line 494) and 7897389996 (Study 4, Whites included, alternative; line 493).
+3. A script seed above R's largest integer (2,147,483,647) cannot be used as written: `set.seed()` rejects it and `as.integer()` turns it into `NA` (verified in the pinned R 4.6.1 by the Step 2C audit). **Every such seed is replaced by 20261209**, in the anchor fit, in any F1 refit of it and in the `set.seed()` call before its bridge sampling. The 250 `brm()` calls in the released scripts each carry a numeric seed, and nine of them exceed the limit. Four belong to models this plan fits:
+   - 7225667447: meta-analysis, group differences valued, alternative (lines 494–495). Anchor of T1-01 `meta_gdval`.
+   - 7897389996: Study 4, Whites included, alternative (line 493). Anchor of T1-01 `s4_incl`.
+   - 3555599386: Study 5, CB/MC threat, alternative (lines 231–232). Anchor of T1-02 `s5_threat` and of T1-07 `s5_cbmc_documented`.
+   - 4522233441: Study 5, MC/AIM threat, null (lines 991–992). Anchor and reused null of T1-02 `s5_aim_threat`.
+
+   The other five sit in models no check fits: Study 5 supplemental line 579, meta-analysis line 935, Study 6p line 264, and Study 7 lines 428 and 713. The same replacement applies wherever one of them is fitted.
 
 **Sampler.** 4 chains, 10,000 iterations each with 5,000 warm-up (20,000 retained draws), as scripted. `adapt_delta` is what each script sets: the brms default in the single-study scripts and .99 in the meta-analysis script. Priors on the intercept and on every coefficient are `normal(0, 1)` per response, as scripted, unless a check changes them.
 
 **Contrasts.** As each script codes them: the two arms of a pair at −0.5 and +0.5 (CB −0.5, MC +0.5; MC −0.5 against AIM or EMC +0.5; White coworker −0.5, Black +0.5). Continuous moderators are the delivered z-scores. T1-08 is the only check that changes a contrast.
 
-**Seeds.** Anchor fits use the script's seed for that model. A fit that no script contains uses seed `20260000 + 100 × check number + index`, with the index defined in each check. `set.seed()` with the fit's seed precedes each bridge-sampling call.
+**Seeds.** Anchor fits use the script's seed for that model, or 20261209 where convention 3 replaces it. A fit that no script contains uses seed `20260000 + 100 × check number + index`, with the index defined in each check. `set.seed()` with the fit's seed precedes each bridge-sampling call.
 
 **Gate G-MCMC**, for every fit that feeds a cell, anchors included: R-hat ≤ 1.01, bulk and tail effective sample size ≥ 400 for every parameter, no divergent transitions.
 
@@ -180,7 +186,8 @@ Secondary claims used by `separate` legs (documented in `intake/claims.md`):
   | C3-A | `meta_incl`, `meta_wval` | Equivalence, margin .179 (paper), interval level 95 | all |
 
 - **Margin source.** The paper's own ROPE for the meta-analytic CB/MC contrast. It was derived for the threat comparison at n = 1,417 and is applied unchanged to the two C3-A cells (N = 960 and 802). It is close to the conventional small standardised effect of 0.20. The authors note that it ignores the random effect of study (fn. 18, p. 75).
-- **Gates.** G-MCMC on the source fits. **Fallbacks.** None beyond those of the source fits.
+- **Gates.** G-MCMC on the source fits. G-BRIDGE does not apply, because no cell uses a marginal likelihood.
+- **Fallbacks.** **F1**, inherited from the T1-01 source fits. A cell takes its draws from the primary source fit when that fit passes G-MCMC (route `primary`), whatever T1-01's bridge-sampling gate then does. If the primary source fit fails G-MCMC, the cell takes its draws from T1-01's F1 refit of the same model (same seed, `adapt_delta = 0.999`, `max_treedepth = 15`, 20,000 iterations with 10,000 warm-up) and applies the same floored rule (route `F1`). If the F1 refit fails G-MCMC, the cell is `infeasible` (`failed_diagnostics`). The four C2 cells share one source fit and so share one route.
 - **Standing.** `equally_defensible`: a fixed-margin test is a standard reading of an absence claim, and the margin is the paper's; whether a design-power ROPE is a substantive margin is contested. **Estimand relation:** `same_estimand` (same model, coefficient and scale). **Role:** core.
 - **Reported, not deciding.** The same cells at ±0.20 and ±0.10; each study's indicators against that study's own Table S3 margin; the delivered-column result; by-arm shares at the scale maximum for Whites included, Whites valued and minorities valued in Studies 4 and 5.
 - **Shared assumption.** The test keeps the common policy slope that T1-05 challenges; its result is conditional on that pooling.
