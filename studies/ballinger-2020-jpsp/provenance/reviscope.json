@@ -1,0 +1,40 @@
+{
+  "attempts": 1,
+  "pid": 3635255,
+  "started": "2026-12-09T13:04:16.513537+00:00",
+  "run": "/home/lukas/.cache/ai-repro-packets/ballinger-2020-jpsp-reviscope",
+  "inputs": {
+    "intake/paper.pdf": "00c2b3b8a0e5c7b0b9fcaa85d868b1aa5d43f9692aebd04bc1314345df6e4422",
+    "intake/supplement.pdf": "5d18d1ec03d20de5d3303e7d7ca47f2e7d3967bb814344993fc3f50e4dbad3a1"
+  },
+  "title": "Understanding Whites' Perceptions of Multiculturalism: A (Non)Zero-Sum Framework?",
+  "blocked": [
+    "10.1037/pspi0000315",
+    "https://osf.io/z4umr/",
+    "https://osf.io/z4umr/?view_only=ba614bdcf2664a3cbcd52f129590e639"
+  ],
+  "command": [
+    "/home/lukas/Documents/Coding/coarse-socpsy/.venv/bin/reviscope",
+    "review",
+    "in/paper.pdf",
+    "--profile",
+    "social_psychology",
+    "--no-metacheck",
+    "--backend",
+    "codex",
+    "--model",
+    "gpt-6.2-sol",
+    "--effort",
+    "high",
+    "--verifier-backend",
+    "claude",
+    "--verifier-model",
+    "claude-opus-5-5",
+    "--verifier-effort",
+    "high",
+    "--out",
+    "out",
+    "--supplement",
+    "in/supplement.pdf"
+  ]
+}
