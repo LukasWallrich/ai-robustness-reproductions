@@ -1,0 +1,139 @@
+# Coordinator adjudication of the 33 formatting-only conflicts between Extract A and Extract B.
+# All 33 targets were inspected directly on rasterised pages of intake/paper.pdf (PDF pages 14, 37, 38, 58, 59, 74, 77, 82).
+# Zero substantive digit disagreements occurred across all 342 targets: 31 differed only by thousands commas
+# (resolved to the exact printed strings with commas, which verdict_engine.py normalises), and 2 differed on
+# expanded-scale vs mantissa-only decimals for scientific notation (resolved to expanded-scale decimals so
+# verdict_engine.py's 10^(-decimals)/2 rounding tolerance matches the printed significant-figure precision).
+values:
+  meta_n_total:
+    value: "1,998"
+    decimals: 0
+    reason: "PDF p. 74 (manuscript p. 73) prints 'N = 1,998'; formatting-only thousands-comma difference between A ('1,998') and B ('1998')."
+  s1_n_2008:
+    value: "1,559"
+    decimals: 0
+    reason: "PDF p. 14 (manuscript p. 13) prints 'n = 1,559'; formatting-only thousands-comma difference between A and B."
+  s1_n_2010:
+    value: "1,550"
+    decimals: 0
+    reason: "PDF p. 14 (manuscript p. 13) prints 'n = 1,550'; formatting-only thousands-comma difference between A and B."
+  s1_n_2012:
+    value: "1,477"
+    decimals: 0
+    reason: "PDF p. 14 (manuscript p. 13) prints 'n = 1,477'; formatting-only thousands-comma difference between A and B."
+  s1_n_2014:
+    value: "1,890"
+    decimals: 0
+    reason: "PDF p. 14 (manuscript p. 13) prints 'n = 1,890'; formatting-only thousands-comma difference between A and B."
+  s1_n_2016:
+    value: "2,100"
+    decimals: 0
+    reason: "PDF p. 14 (manuscript p. 13) prints 'n = 2,100'; formatting-only thousands-comma difference between A and B."
+  s1_n_2018:
+    value: "1,693"
+    decimals: 0
+    reason: "PDF p. 14 (manuscript p. 13) prints 'n = 1,693'; formatting-only thousands-comma difference between A and B."
+  s1_n_total:
+    value: "10,269"
+    decimals: 0
+    reason: "PDF p. 14 (manuscript p. 13) prints '10,269'; formatting-only thousands-comma difference between A and B."
+  s3_threat_bf01_text:
+    value: "1,306.33"
+    decimals: 2
+    reason: "PDF p. 37 (manuscript p. 36) prints 'BF01 = 1,306.33'; formatting-only thousands-comma difference between A and B."
+  s5_threat_bf01_text:
+    value: "1,449.85"
+    decimals: 2
+    reason: "PDF p. 58 (manuscript p. 57) prints 'BF01 = 1,449.85'; formatting-only thousands-comma difference between A and B."
+  t10_ethid_belong_n:
+    value: "1,354"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,354'; formatting-only thousands-comma difference between A and B."
+  t10_ethid_bf01:
+    value: "7.86e4"
+    decimals: -2
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '7.86 x 10^4'; both A and B transcribed '7.86e4', and expanded-scale decimals = -2 matches its last significant place (10^2 = 100) in verdict_engine.py."
+  t10_ethid_bias_n:
+    value: "1,354"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,354'; formatting-only thousands-comma difference between A and B."
+  t10_ethid_negaff_n:
+    value: "1,354"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,354'; formatting-only thousands-comma difference between A and B."
+  t10_ethid_perf_n:
+    value: "1,354"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,354'; formatting-only thousands-comma difference between A and B."
+  t10_ntb_belong_n:
+    value: "1,096"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,096'; formatting-only thousands-comma difference between A and B."
+  t10_ntb_bf01:
+    value: "6,407.93"
+    decimals: 2
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '6,407.93'; formatting-only thousands-comma difference between A and B."
+  t10_ntb_bias_n:
+    value: "1,096"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,096'; formatting-only thousands-comma difference between A and B."
+  t10_ntb_negaff_n:
+    value: "1,096"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,096'; formatting-only thousands-comma difference between A and B."
+  t10_ntb_perf_n:
+    value: "1,096"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,096'; formatting-only thousands-comma difference between A and B."
+  t10_pol_belong_n:
+    value: "1,415"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,415'; formatting-only thousands-comma difference between A and B."
+  t10_pol_bf01:
+    value: "1,872.98"
+    decimals: 2
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,872.98'; formatting-only thousands-comma difference between A and B."
+  t10_pol_bias_n:
+    value: "1,415"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,415'; formatting-only thousands-comma difference between A and B."
+  t10_pol_negaff_n:
+    value: "1,415"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,415'; formatting-only thousands-comma difference between A and B."
+  t10_pol_perf_n:
+    value: "1,352"
+    decimals: 0
+    reason: "PDF p. 82 (manuscript p. 81, Table 10) prints '1,352'; formatting-only thousands-comma difference between A and B."
+  t2_threat_bf01:
+    value: "1,306.33"
+    decimals: 2
+    reason: "PDF p. 38 (manuscript p. 37, Table 2) prints '1,306.33'; formatting-only thousands-comma difference between A and B."
+  t5_threat_bf01:
+    value: "1,449.85"
+    decimals: 2
+    reason: "PDF p. 59 (manuscript p. 58, Table 5) prints '1,449.85'; formatting-only thousands-comma difference between A and B."
+  t9_belong_n:
+    value: "1,417"
+    decimals: 0
+    reason: "PDF p. 77 (manuscript p. 76, Table 9) prints '1,417'; formatting-only thousands-comma difference between A and B."
+  t9_bias_n:
+    value: "1,417"
+    decimals: 0
+    reason: "PDF p. 77 (manuscript p. 76, Table 9) prints '1,417'; formatting-only thousands-comma difference between A and B."
+  t9_gdval_bf01:
+    value: "0.01e-5"
+    decimals: 7
+    reason: "PDF p. 77 (manuscript p. 76, Table 9) prints '0.01 x 10^-5'; both A and B transcribed '0.01e-5', and expanded-scale decimals = 7 matches its last significant place (10^-7) in verdict_engine.py."
+  t9_gdval_n:
+    value: "1,414"
+    decimals: 0
+    reason: "PDF p. 77 (manuscript p. 76, Table 9) prints '1,414'; formatting-only thousands-comma difference between A and B."
+  t9_negaff_n:
+    value: "1,417"
+    decimals: 0
+    reason: "PDF p. 77 (manuscript p. 76, Table 9) prints '1,417'; formatting-only thousands-comma difference between A and B."
+  t9_perf_n:
+    value: "1,354"
+    decimals: 0
+    reason: "PDF p. 77 (manuscript p. 76, Table 9) prints '1,354'; formatting-only thousands-comma difference between A and B."
