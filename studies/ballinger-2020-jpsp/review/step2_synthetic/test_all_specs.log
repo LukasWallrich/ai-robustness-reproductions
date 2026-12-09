@@ -1,0 +1,211 @@
+
+--- [seed_overflow_check] START ---
+  seed meta_gdval_h1 = 7225667447 | >INT_MAX: TRUE | as.integer: NA | set.seed: ERR: supplied seed is not a valid integer
+  seed s4_wi_h1 = 7897389996 | >INT_MAX: TRUE | as.integer: NA | set.seed: ERR: supplied seed is not a valid integer
+  seed s5_threat_h1 = 3555599386 | >INT_MAX: TRUE | as.integer: NA | set.seed: ERR: supplied seed is not a valid integer
+  seed s5_mcaim_h0 = 4522233441 | >INT_MAX: TRUE | as.integer: NA | set.seed: ERR: supplied seed is not a valid integer
+--- [seed_overflow_check] DONE in 0.01 s ---
+NULL
+Warning messages:
+1: In set.seed(sv) : NAs introduced by coercion to integer range
+2: In set.seed(sv) : NAs introduced by coercion to integer range
+3: In set.seed(sv) : NAs introduced by coercion to integer range
+4: In set.seed(sv) : NAs introduced by coercion to integer range
+
+--- [T1-01_unit_gate_and_frame_rule] START ---
+  Frame rule selected: all_non_missing 
+  Study 4 CSV columns failing unit gate & corrected: 13 / 13
+--- [T1-01_unit_gate_and_frame_rule] DONE in 0.05 s ---
+
+--- [T1-01_s4_mv4_H0] START ---
+ERROR in [T1-01_s4_mv4_H0]: argument "x2" is missing, with no default
+--- [T1-01_s4_mv4_H0] DONE in 0.00 s ---
+
+--- [T1-01_s4_mv4_H1] START ---
+ERROR in [T1-01_s4_mv4_H1]: argument "x2" is missing, with no default
+--- [T1-01_s4_mv4_H1] DONE in 0.00 s ---
+
+--- [Fallback_F-BRIDGE_warp3] START ---
+ERROR in [Fallback_F-BRIDGE_warp3]: no applicable method for 'bridge_sampler' applied to an object of class "NULL"
+--- [Fallback_F-BRIDGE_warp3] DONE in 0.00 s ---
+$.error
+[1] "no applicable method for 'bridge_sampler' applied to an object of class \"NULL\""
+
+
+--- [Fallback_F1_univariate] START ---
+  F1 G-MCMC pass=TRUE (rhat=1.0001, bulk=28219, tail=21377, div=0)
+--- [Fallback_F1_univariate] DONE in 78.20 s ---
+NULL
+
+--- [T1-01_meta_mv4_H0] START ---
+ERROR in [T1-01_meta_mv4_H0]: argument "x2" is missing, with no default
+--- [T1-01_meta_mv4_H0] DONE in 0.00 s ---
+
+--- [T1-01_meta_mv4_H1] START ---
+ERROR in [T1-01_meta_mv4_H1]: argument "x2" is missing, with no default
+--- [T1-01_meta_mv4_H1] DONE in 0.00 s ---
+
+--- [T1-01_meta_univ_H0] START ---
+  G-MCMC pass=TRUE (rhat=1.0009, bulk=7393, tail=7088, div=0) | G-BRIDGE pass=TRUE (rng=0.0165)
+--- [T1-01_meta_univ_H0] DONE in 83.11 s ---
+
+--- [T1-01_meta_univ_H1] START ---
+  G-MCMC pass=FALSE (rhat=1.0260, bulk=98, tail=24, div=197) | G-BRIDGE pass=TRUE (rng=0.0190)
+--- [T1-01_meta_univ_H1] DONE in 85.52 s ---
+Warning messages:
+1: There were 197 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. 
+2: Examine the pairs() plot to diagnose sampling problems
+ 
+3: Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#bulk-ess 
+4: Tail Effective Samples Size (ESS) is too low, indicating posterior variances and tail quantiles may be unreliable.
+Running the chains for more iterations may help. See
+https://mc-stan.org/misc/warnings.html#tail-ess 
+
+--- [T1-02_meta_mv4_prior0524_and_crosschecks] START ---
+ERROR in [T1-02_meta_mv4_prior0524_and_crosschecks]: argument "x2" is missing, with no default
+--- [T1-02_meta_mv4_prior0524_and_crosschecks] DONE in 0.00 s ---
+$.error
+[1] "argument \"x2\" is missing, with no default"
+
+
+--- [T1-02_univ_prior0524_SD] START ---
+  G-MCMC pass=TRUE | univ BF01 bridge=1.720, SD=1.739, log_gap=0.011
+--- [T1-02_univ_prior0524_SD] DONE in 85.80 s ---
+NULL
+
+--- [T1-03_equivalence_extraction] START ---
+ERROR in [T1-03_equivalence_extraction]: Don't know how to transform an object of class 'NULL' to any supported draws format.
+--- [T1-03_equivalence_extraction] DONE in 0.00 s ---
+$.error
+[1] "Don't know how to transform an object of class 'NULL' to any supported draws format."
+
+
+--- [T1-04_mod_H0_pooled] START ---
+ERROR in [T1-04_mod_H0_pooled]: argument "x2" is missing, with no default
+--- [T1-04_mod_H0_pooled] DONE in 0.00 s ---
+
+--- [T1-04_mod_single_indicator_j1_pooled] START ---
+ERROR in [T1-04_mod_single_indicator_j1_pooled]: argument "x2" is missing, with no default
+--- [T1-04_mod_single_indicator_j1_pooled] DONE in 0.00 s ---
+$.error
+[1] "argument \"x2\" is missing, with no default"
+
+
+--- [T1-04_SC3_s4_status_j1] START ---
+ERROR in [T1-04_SC3_s4_status_j1]: argument "x2" is missing, with no default
+--- [T1-04_SC3_s4_status_j1] DONE in 0.00 s ---
+$.error
+[1] "argument \"x2\" is missing, with no default"
+
+
+--- [T1-04_timing_diagnostic_S7] START ---
+ERROR in [T1-04_timing_diagnostic_S7]: grouping factor must have exactly 2 levels
+--- [T1-04_timing_diagnostic_S7] DONE in 0.01 s ---
+$.error
+[1] "grouping factor must have exactly 2 levels"
+
+
+--- [T1-05_meta_mv4_random_slope_H0_and_H1] START ---
+ERROR in [T1-05_meta_mv4_random_slope_H0_and_H1]: argument "x2" is missing, with no default
+--- [T1-05_meta_mv4_random_slope_H0_and_H1] DONE in 0.00 s ---
+$.error
+[1] "argument \"x2\" is missing, with no default"
+
+
+--- [T1-05_meta_univ_random_slope_H0_and_H1] START ---
+  RS univ H0: G-MCMC pass=FALSE (div=1), bridge pass=TRUE (rng=0.0170)
+  RS univ H1: G-MCMC pass=TRUE (div=0), bridge pass=TRUE (rng=0.0254)
+--- [T1-05_meta_univ_random_slope_H0_and_H1] DONE in 197.20 s ---
+NULL
+Warning messages:
+1: There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. 
+2: Examine the pairs() plot to diagnose sampling problems
+ 
+
+--- [T1-05_metafor_crosscheck_and_F2] START ---
+  metafor REML+knha: est=-0.196 [-0.357, -0.035], tau=0.000
+--- [T1-05_metafor_crosscheck_and_F2] DONE in 0.02 s ---
+NULL
+
+--- [T1-06_Study1_lmer_KR_CR2_and_F1] START ---
+  Non-singular lmer: singular=FALSE | b=0.0333, SE_KR=0.0217, df_KR=4.05, CI=[-0.0267,0.0933]
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+  Singular test: isSingular(full)=TRUE, VarCorr=0.000000
+$se
+[1] 0.01380931
+
+$ddf
+[1] 4.119305
+
+$p
+[1] 0.1424063
+
+  Fallback F1 (6 wave means, df=4): b=0.0328, CI=[-0.0276,0.0932]
+  CR2 cross-check: b=0.0340, SE=0.0228, df_Satt=2.45, p=0.2514
+  2018-2008 Welch diff=0.3584, CI=[0.0418,0.6750]
+--- [T1-06_Study1_lmer_KR_CR2_and_F1] DONE in 0.31 s ---
+NULL
+
+--- [T1-07_Study6_doc_sample_and_emmeans] START ---
+  emmeans 1.4.8 Tukey pairs on Whites_Included:
+ contrast  estimate    SE df t.ratio p.value
+ CB - MC      0.676 0.426 63  1.588  0.3928 
+ CB - AIM     0.294 0.419 63  0.701  0.8963 
+ CB - EMC     2.176 0.419 63  5.188  <.0001 
+ MC - AIM    -0.382 0.426 63 -0.898  0.8061 
+ MC - EMC     1.500 0.426 63  3.521  0.0044 
+ AIM - EMC    1.882 0.419 63  4.487  0.0002 
+
+P value adjustment: tukey method for comparing a family of 4 estimates 
+ERROR in [T1-07_Study6_doc_sample_and_emmeans]: argument "x2" is missing, with no default
+--- [T1-07_Study6_doc_sample_and_emmeans] DONE in 0.03 s ---
+$.error
+[1] "argument \"x2\" is missing, with no default"
+
+
+--- [T1-08_Study6p_3DV_AIM_coding_gate_and_fit] START ---
+  T1-08 coding gate triggered (values=-0.5,3): TRUE
+ERROR in [T1-08_Study6p_3DV_AIM_coding_gate_and_fit]: argument "x2" is missing, with no default
+--- [T1-08_Study6p_3DV_AIM_coding_gate_and_fit] DONE in 0.02 s ---
+$.error
+[1] "argument \"x2\" is missing, with no default"
+
+
+--- [T1-09_Study4_identity_concerns] START ---
+  T1-09 range gate (1-7): TRUE 
+  T1-09 G-MCMC pass=TRUE/TRUE | G-BRIDGE pass=TRUE/TRUE | BF01=1.177
+--- [T1-09_Study4_identity_concerns] DONE in 79.32 s ---
+NULL
+
+=== TIMING SUMMARY (seconds) ===
+  seed_overflow_check                        :    0.01 s
+  T1-01_unit_gate_and_frame_rule             :    0.05 s
+  T1-01_s4_mv4_H0                            :    0.00 s
+  T1-01_s4_mv4_H1                            :    0.00 s
+  Fallback_F-BRIDGE_warp3                    :    0.00 s
+  Fallback_F1_univariate                     :   78.20 s
+  T1-01_meta_mv4_H0                          :    0.00 s
+  T1-01_meta_mv4_H1                          :    0.00 s
+  T1-01_meta_univ_H0                         :   83.11 s
+  T1-01_meta_univ_H1                         :   85.52 s
+  T1-02_meta_mv4_prior0524_and_crosschecks   :    0.00 s
+  T1-02_univ_prior0524_SD                    :   85.80 s
+  T1-03_equivalence_extraction               :    0.00 s
+  T1-04_mod_H0_pooled                        :    0.00 s
+  T1-04_mod_single_indicator_j1_pooled       :    0.00 s
+  T1-04_SC3_s4_status_j1                     :    0.00 s
+  T1-04_timing_diagnostic_S7                 :    0.01 s
+  T1-05_meta_mv4_random_slope_H0_and_H1      :    0.00 s
+  T1-05_meta_univ_random_slope_H0_and_H1     :  197.20 s
+  T1-05_metafor_crosscheck_and_F2            :    0.02 s
+  T1-06_Study1_lmer_KR_CR2_and_F1            :    0.31 s
+  T1-07_Study6_doc_sample_and_emmeans        :    0.03 s
+  T1-08_Study6p_3DV_AIM_coding_gate_and_fit  :    0.02 s
+  T1-09_Study4_identity_concerns             :   79.32 s

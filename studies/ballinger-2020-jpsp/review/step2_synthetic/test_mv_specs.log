@@ -1,0 +1,108 @@
+
+--- [T1-01_s4_mv4_H0] START ---
+  samp=2.4s | G-MCMC pass=TRUE (rhat=1.0005, bulk=12867, tail=14494, div=0) | br_norm=10.3s pass=TRUE (rng=0.0053)
+--- [T1-01_s4_mv4_H0] DONE in 92.67 s ---
+
+--- [T1-01_s4_mv4_H1] START ---
+  samp=2.9s | G-MCMC pass=TRUE (div=0) | br_norm=11.9s (rng=0.0099) | F-BRIDGE warp3=18.9s (rng=0.0075)
+--- [T1-01_s4_mv4_H1] DONE in 116.56 s ---
+
+--- [T1-01_meta_mv4_H0] START ---
+  samp=60.7s | G-MCMC pass=TRUE (rhat=1.0005, bulk=9913, tail=9642, div=0) | br_norm=21.0s pass=TRUE (rng=0.0263)
+--- [T1-01_meta_mv4_H0] DONE in 175.72 s ---
+Warning message:
+Rows containing NAs were excluded from the model. 
+
+--- [T1-01_meta_mv4_H1] START ---
+  samp=69.8s | G-MCMC pass=TRUE (rhat=1.0007, bulk=10200, tail=8577, div=0) | br_norm=23.2s pass=TRUE (rng=0.0368)
+--- [T1-01_meta_mv4_H1] DONE in 190.85 s ---
+Warning message:
+Rows containing NAs were excluded from the model. 
+
+--- [T1-02_meta_mv4_prior0524_and_crosschecks] START ---
+  samp=75.1s | G-MCMC pass=TRUE (div=0) | BF01 bridge=8.36, SD=9.01, log_gap=0.076 | dir BF10=0.138 | ET=[-0.216,0.353] HDI=[-0.215,0.354]
+--- [T1-02_meta_mv4_prior0524_and_crosschecks] DONE in 196.33 s ---
+NULL
+Warning messages:
+1: Rows containing NAs were excluded from the model. 
+2: Dropping 'draws_df' class as required metadata was removed. 
+
+--- [T1-03_equivalence_extraction] START ---
+  C2 ZBECUT: mean=0.073, ET=[-0.218,0.365], floored=[-0.179,0.365], HDI=[-0.212,0.370]
+  C2 ZBelongr: mean=0.340, ET=[0.052,0.632], floored=[0.052,0.632], HDI=[0.054,0.634]
+  C2 ZNegEmot: mean=0.032, ET=[-0.260,0.327], floored=[-0.179,0.327], HDI=[-0.262,0.324]
+  C2 ZGPEr: mean=-0.120, ET=[-0.416,0.177], floored=[-0.179,0.177], HDI=[-0.409,0.185]
+--- [T1-03_equivalence_extraction] DONE in 0.07 s ---
+NULL
+
+--- [T1-04_mod_H0_pooled] START ---
+  samp=102.0s | G-MCMC pass=TRUE (div=0) | br_norm=23.7s pass=TRUE (rng=0.0209)
+--- [T1-04_mod_H0_pooled] DONE in 225.49 s ---
+
+--- [T1-04_mod_single_indicator_j1_pooled] START ---
+  samp=163.7s | G-MCMC pass=TRUE (rhat=1.0009, bulk=10869, tail=9285, div=0) | br_norm=30.5s pass=TRUE (rng=0.0270) | BF10_j1=0.216
+--- [T1-04_mod_single_indicator_j1_pooled] DONE in 312.92 s ---
+NULL
+
+--- [T1-04_SC3_s4_status_j1] START ---
+  SC3 H0 pass=TRUE/TRUE | H1_j1 pass=TRUE/TRUE | BF10=0.601
+--- [T1-04_SC3_s4_status_j1] DONE in 209.46 s ---
+NULL
+
+--- [T1-04_timing_diagnostic_S7] START ---
+  S7 Counterbalance==2 MC-CB diff=-0.327 [-0.872,1.527] | CB1 vs CB2 diff=0.483 [-0.971,0.006]
+--- [T1-04_timing_diagnostic_S7] DONE in 0.00 s ---
+NULL
+
+--- [T1-05_meta_mv4_random_slope_H0_and_H1] START ---
+  get_prior for mv4 H0 random slope (sd & cor rows):
+                prior class            coef group     resp    source
+ student_t(3, 0, 2.5)    sd                         ZBECUT (unknown)
+               (flat)    sd                 Study   ZBECUT (unknown)
+               (flat)    sd DiversityCBMC.f Study   ZBECUT (unknown)
+               (flat)    sd       Intercept Study   ZBECUT (unknown)
+ student_t(3, 0, 2.5)    sd                       ZBelongr (unknown)
+               (flat)    sd                 Study ZBelongr (unknown)
+               (flat)    sd DiversityCBMC.f Study ZBelongr (unknown)
+               (flat)    sd       Intercept Study ZBelongr (unknown)
+ student_t(3, 0, 2.5)    sd                          ZGPEr (unknown)
+               (flat)    sd                 Study    ZGPEr (unknown)
+               (flat)    sd DiversityCBMC.f Study    ZGPEr (unknown)
+               (flat)    sd       Intercept Study    ZGPEr (unknown)
+ student_t(3, 0, 2.5)    sd                       ZNegEmot (unknown)
+               (flat)    sd                 Study ZNegEmot (unknown)
+               (flat)    sd DiversityCBMC.f Study ZNegEmot (unknown)
+               (flat)    sd       Intercept Study ZNegEmot (unknown)
+  RS mv4 H0: samp=110.2s | G-MCMC pass=TRUE (rhat=1.0009, bulk=8731, tail=9448, div=0) | br=26.5s pass=TRUE (rng=0.0355)
+  RS mv4 H1: samp=118.7s | G-MCMC pass=TRUE (rhat=1.0009, bulk=9309, tail=8170, div=0) | br=28.6s pass=TRUE (rng=0.0559)
+--- [T1-05_meta_mv4_random_slope_H0_and_H1] DONE in 512.91 s ---
+NULL
+Warning messages:
+1: Rows containing NAs were excluded from the model. 
+2: Rows containing NAs were excluded from the model. 
+3: Rows containing NAs were excluded from the model. 
+
+--- [T1-07_Study6_doc_4DV_via_update] START ---
+  T1-07 S6 update (no recompile) G-MCMC pass=TRUE/TRUE | samp=2.1s / 2.5s
+--- [T1-07_Study6_doc_4DV_via_update] DONE in 12.54 s ---
+NULL
+
+--- [T1-08_Study6p_3DV_AIM] START ---
+  T1-08 6p 3-DV G-MCMC pass=TRUE/TRUE | br pass=TRUE/TRUE
+--- [T1-08_Study6p_3DV_AIM] DONE in 180.85 s ---
+NULL
+
+=== MV TIMING SUMMARY (seconds) ===
+  T1-01_s4_mv4_H0                            :   92.67 s
+  T1-01_s4_mv4_H1                            :  116.56 s
+  T1-01_meta_mv4_H0                          :  175.72 s
+  T1-01_meta_mv4_H1                          :  190.85 s
+  T1-02_meta_mv4_prior0524_and_crosschecks   :  196.33 s
+  T1-03_equivalence_extraction               :    0.07 s
+  T1-04_mod_H0_pooled                        :  225.49 s
+  T1-04_mod_single_indicator_j1_pooled       :  312.92 s
+  T1-04_SC3_s4_status_j1                     :  209.46 s
+  T1-04_timing_diagnostic_S7                 :    0.00 s
+  T1-05_meta_mv4_random_slope_H0_and_H1      :  512.91 s
+  T1-07_Study6_doc_4DV_via_update            :   12.54 s
+  T1-08_Study6p_3DV_AIM                      :  180.85 s

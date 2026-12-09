@@ -1,0 +1,386 @@
+single_1dv_n393              (iter=10000) | comp= 67.5s samp=   0.2s (->10k:   0.2s) | brN=  6.1s (->10k:  6.1s) | brW=  9.9s (->10k:  9.9s)
+ Family: gaussian 
+  Links: mu = identity; sigma = identity 
+Formula: ZWhites_Included ~ Diversity.f 
+   Data: df_s4 (Number of observations: 393) 
+  Draws: 4 chains, each with iter = 10000; warmup = 5000; thin = 1;
+         total post-warmup draws = 20000
+
+Regression Coefficients:
+            Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept      -0.00      0.05    -0.10     0.10 1.00    19089    14356
+Diversity.f    -0.13      0.10    -0.32     0.07 1.00    20843    15390
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma     1.00      0.04     0.94     1.08 1.00    19404    15079
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+single_4dv_n393              (iter=10000) | comp= 87.5s samp=  26.1s (->10k:  26.1s) | brN= 30.7s (->10k: 30.7s) | brW= 56.2s (->10k: 56.2s)
+single_4dv_n393_F1           (iter=20000) | comp=  2.6s samp= 329.9s (->10k: 165.0s) | brN= 75.1s (->10k: 37.6s) | brW=121.8s (->10k: 60.9s)
+ Family: MV(gaussian, gaussian, gaussian, gaussian) 
+  Links: mu = identity; sigma = identity
+         mu = identity; sigma = identity
+         mu = identity; sigma = identity
+         mu = identity; sigma = identity 
+Formula: ZBECUT ~ Diversity.f 
+         ZBelong_r ~ Diversity.f 
+         ZNegEmot ~ Diversity.f 
+         ZGPE_r ~ Diversity.f 
+   Data: df_s4 (Number of observations: 393) 
+  Draws: 4 chains, each with iter = 20000; warmup = 10000; thin = 1;
+         total post-warmup draws = 40000
+
+Regression Coefficients:
+                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+ZBECUT_Intercept         0.00      0.05    -0.10     0.10 1.00    55187
+ZBelongr_Intercept       0.00      0.05    -0.10     0.10 1.00    51679
+ZNegEmot_Intercept      -0.00      0.05    -0.10     0.10 1.00    54155
+ZGPEr_Intercept         -0.00      0.05    -0.10     0.10 1.00    56311
+ZBECUT_Diversity.f       0.16      0.10    -0.03     0.36 1.00    53665
+ZBelongr_Diversity.f     0.23      0.10     0.03     0.43 1.00    53334
+ZNegEmot_Diversity.f    -0.01      0.10    -0.20     0.19 1.00    51278
+ZGPEr_Diversity.f        0.16      0.10    -0.04     0.35 1.00    54775
+                     Tail_ESS
+ZBECUT_Intercept        29795
+ZBelongr_Intercept      29311
+ZNegEmot_Intercept      28821
+ZGPEr_Intercept         27054
+ZBECUT_Diversity.f      28955
+ZBelongr_Diversity.f    28469
+ZNegEmot_Diversity.f    29787
+ZGPEr_Diversity.f       30137
+
+Further Distributional Parameters:
+               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma_ZBECUT       1.00      0.04     0.94     1.08 1.00    53353    27975
+sigma_ZBelongr     1.00      0.04     0.93     1.08 1.00    55728    28778
+sigma_ZNegEmot     1.01      0.04     0.94     1.08 1.00    54119    27188
+sigma_ZGPEr        1.01      0.04     0.94     1.08 1.00    53697    29341
+
+Residual Correlations: 
+                          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+rescor(ZBECUT,ZBelongr)      -0.05      0.05    -0.15     0.05 1.00    54982
+rescor(ZBECUT,ZNegEmot)      -0.08      0.05    -0.18     0.02 1.00    53337
+rescor(ZBelongr,ZNegEmot)     0.02      0.05    -0.08     0.12 1.00    54239
+rescor(ZBECUT,ZGPEr)         -0.08      0.05    -0.17     0.02 1.00    55023
+rescor(ZBelongr,ZGPEr)        0.01      0.05    -0.09     0.11 1.00    55649
+rescor(ZNegEmot,ZGPEr)        0.08      0.05    -0.01     0.18 1.00    53007
+                          Tail_ESS
+rescor(ZBECUT,ZBelongr)      28900
+rescor(ZBECUT,ZNegEmot)      28744
+rescor(ZBelongr,ZNegEmot)    30027
+rescor(ZBECUT,ZGPEr)         28677
+rescor(ZBelongr,ZGPEr)       27899
+rescor(ZNegEmot,ZGPEr)       29448
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+pooled_1dv_ri_n960           (iter=10000) | comp= 76.3s samp=  18.7s (->10k:  18.7s) | brN= 11.1s (->10k: 11.1s) | brW= 18.3s (->10k: 18.3s)
+Warning messages:
+1: There were 1 divergent transitions after warmup. See
+https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+to find out why this is a problem and how to eliminate them. 
+2: Examine the pairs() plot to diagnose sampling problems
+ 
+pooled_1dv_ri_n960_2k        (iter= 2000) | comp=  0.6s samp=   5.4s (->10k:  27.1s) | brN=  2.5s (->10k: 12.7s) | brW=  4.5s (->10k: 22.5s)
+ Family: gaussian 
+  Links: mu = identity; sigma = identity 
+Formula: ZWhites_Included ~ DiversityCBMC.f + (1 | Study) 
+   Data: df_pool_incl (Number of observations: 960) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Multilevel Hyperparameters:
+~Study (Number of levels: 5) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     0.05      0.05     0.00     0.18 1.00     1621     1742
+
+Regression Coefficients:
+                Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept          -0.00      0.04    -0.08     0.08 1.00     2191     1691
+DiversityCBMC.f    -0.12      0.06    -0.24     0.01 1.00     4478     3050
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma     1.00      0.02     0.95     1.04 1.00     3471     2558
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+pooled_4dv_ri_n1354_2k       (iter= 2000) | comp=107.5s samp= 275.3s (->10k:1376.4s) | brN= 26.7s (->10k:133.4s) | brW= 49.4s (->10k:246.9s)
+Warning message:
+Rows containing NAs were excluded from the model. 
+pooled_4dv_ri_n1354_F1_2k    (iter= 2000) | comp=  3.6s samp= 520.0s (->10k:2600.1s) | brN=  0.0s (->10k:  0.0s) | brW=  0.0s (->10k:  0.0s)
+ Family: MV(gaussian, gaussian, gaussian, gaussian) 
+  Links: mu = identity; sigma = identity
+         mu = identity; sigma = identity
+         mu = identity; sigma = identity
+         mu = identity; sigma = identity 
+Formula: ZBECUT ~ DiversityCBMC.f + (1 | Study) 
+         ZBelong_r ~ DiversityCBMC.f + (1 | Study) 
+         ZNegEmot ~ DiversityCBMC.f + (1 | Study) 
+         ZGPE_r ~ DiversityCBMC.f + (1 | Study) 
+   Data: df_pool (Number of observations: 1354) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Multilevel Hyperparameters:
+~Study (Number of levels: 6) 
+                       Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+sd(ZBECUT_Intercept)       0.03      0.03     0.00     0.12 1.00     2872
+sd(ZBelongr_Intercept)     0.03      0.03     0.00     0.13 1.00     1975
+sd(ZNegEmot_Intercept)     0.03      0.03     0.00     0.12 1.00     2255
+sd(ZGPEr_Intercept)        0.03      0.03     0.00     0.12 1.00     2516
+                       Tail_ESS
+sd(ZBECUT_Intercept)       2529
+sd(ZBelongr_Intercept)     1939
+sd(ZNegEmot_Intercept)     2028
+sd(ZGPEr_Intercept)        2193
+
+Regression Coefficients:
+                         Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+ZBECUT_Intercept            -0.00      0.03    -0.06     0.06 1.00     4281
+ZBelongr_Intercept           0.00      0.03    -0.07     0.07 1.00     3200
+ZNegEmot_Intercept           0.00      0.03    -0.06     0.07 1.00     4107
+ZGPEr_Intercept              0.00      0.03    -0.07     0.07 1.00     5111
+ZBECUT_DiversityCBMC.f       0.06      0.05    -0.05     0.16 1.00     6966
+ZBelongr_DiversityCBMC.f     0.08      0.06    -0.03     0.18 1.00     7627
+ZNegEmot_DiversityCBMC.f     0.07      0.05    -0.04     0.17 1.00     7822
+ZGPEr_DiversityCBMC.f        0.07      0.05    -0.03     0.18 1.00     8798
+                         Tail_ESS
+ZBECUT_Intercept             2467
+ZBelongr_Intercept           1822
+ZNegEmot_Intercept           2096
+ZGPEr_Intercept              3165
+ZBECUT_DiversityCBMC.f       2722
+ZBelongr_DiversityCBMC.f     2844
+ZNegEmot_DiversityCBMC.f     2606
+ZGPEr_DiversityCBMC.f        2981
+
+Further Distributional Parameters:
+               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma_ZBECUT       1.00      0.02     0.96     1.04 1.00     8639     3123
+sigma_ZBelongr     1.00      0.02     0.96     1.04 1.00     8105     2943
+sigma_ZNegEmot     1.00      0.02     0.96     1.04 1.00     7718     2953
+sigma_ZGPEr        1.00      0.02     0.96     1.04 1.01     8489     2869
+
+Residual Correlations: 
+                          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+rescor(ZBECUT,ZBelongr)       0.01      0.03    -0.04     0.06 1.00     7960
+rescor(ZBECUT,ZNegEmot)       0.05      0.03    -0.00     0.10 1.00     8524
+rescor(ZBelongr,ZNegEmot)     0.02      0.03    -0.03     0.08 1.00     8259
+rescor(ZBECUT,ZGPEr)          0.01      0.03    -0.04     0.06 1.00     7303
+rescor(ZBelongr,ZGPEr)        0.01      0.03    -0.04     0.07 1.00     8467
+rescor(ZNegEmot,ZGPEr)        0.01      0.03    -0.04     0.06 1.00     9606
+                          Tail_ESS
+rescor(ZBECUT,ZBelongr)       2767
+rescor(ZBECUT,ZNegEmot)       2896
+rescor(ZBelongr,ZNegEmot)     2403
+rescor(ZBECUT,ZGPEr)          2600
+rescor(ZBelongr,ZGPEr)        2665
+rescor(ZNegEmot,ZGPEr)        2673
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+pooled_4dv_mod_n1354_2k      (iter= 2000) | comp=115.9s samp= 397.3s (->10k:1986.4s) | brN= 29.4s (->10k:147.1s) | brW= 58.0s (->10k:290.0s)
+ Family: MV(gaussian, gaussian, gaussian, gaussian) 
+  Links: mu = identity; sigma = identity
+         mu = identity; sigma = identity
+         mu = identity; sigma = identity
+         mu = identity; sigma = identity 
+Formula: ZBECUT ~ DiversityCBMC.f * ZConservatism + (1 | Study) 
+         ZBelong_r ~ DiversityCBMC.f * ZConservatism + (1 | Study) 
+         ZNegEmot ~ DiversityCBMC.f * ZConservatism + (1 | Study) 
+         ZGPE_r ~ DiversityCBMC.f * ZConservatism + (1 | Study) 
+   Data: df_pool (Number of observations: 1354) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Multilevel Hyperparameters:
+~Study (Number of levels: 6) 
+                       Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+sd(ZBECUT_Intercept)       0.03      0.03     0.00     0.11 1.00     2259
+sd(ZBelongr_Intercept)     0.03      0.03     0.00     0.12 1.00     2133
+sd(ZNegEmot_Intercept)     0.03      0.03     0.00     0.12 1.00     1835
+sd(ZGPEr_Intercept)        0.03      0.03     0.00     0.11 1.00     2147
+                       Tail_ESS
+sd(ZBECUT_Intercept)       2073
+sd(ZBelongr_Intercept)     1975
+sd(ZNegEmot_Intercept)     1601
+sd(ZGPEr_Intercept)        1690
+
+Regression Coefficients:
+                                       Estimate Est.Error l-95% CI u-95% CI
+ZBECUT_Intercept                           0.00      0.03    -0.07     0.07
+ZBelongr_Intercept                        -0.00      0.03    -0.06     0.06
+ZNegEmot_Intercept                        -0.00      0.03    -0.07     0.06
+ZGPEr_Intercept                            0.00      0.03    -0.06     0.06
+ZBECUT_DiversityCBMC.f                     0.06      0.06    -0.05     0.17
+ZBECUT_ZConservatism                       0.03      0.03    -0.02     0.09
+ZBECUT_DiversityCBMC.f:ZConservatism      -0.01      0.06    -0.12     0.10
+ZBelongr_DiversityCBMC.f                   0.07      0.05    -0.03     0.18
+ZBelongr_ZConservatism                     0.03      0.03    -0.03     0.08
+ZBelongr_DiversityCBMC.f:ZConservatism    -0.00      0.05    -0.11     0.10
+ZNegEmot_DiversityCBMC.f                   0.07      0.05    -0.03     0.17
+ZNegEmot_ZConservatism                     0.04      0.03    -0.01     0.09
+ZNegEmot_DiversityCBMC.f:ZConservatism     0.06      0.06    -0.06     0.16
+ZGPEr_DiversityCBMC.f                      0.07      0.05    -0.03     0.18
+ZGPEr_ZConservatism                       -0.00      0.03    -0.06     0.05
+ZGPEr_DiversityCBMC.f:ZConservatism       -0.07      0.05    -0.18     0.03
+                                       Rhat Bulk_ESS Tail_ESS
+ZBECUT_Intercept                       1.00     3950     2559
+ZBelongr_Intercept                     1.00     3541     2298
+ZNegEmot_Intercept                     1.00     3271     2104
+ZGPEr_Intercept                        1.00     4703     2650
+ZBECUT_DiversityCBMC.f                 1.00     6434     2504
+ZBECUT_ZConservatism                   1.00     6156     2673
+ZBECUT_DiversityCBMC.f:ZConservatism   1.01     6006     2288
+ZBelongr_DiversityCBMC.f               1.00     6107     2843
+ZBelongr_ZConservatism                 1.00     7322     3001
+ZBelongr_DiversityCBMC.f:ZConservatism 1.00     5661     2867
+ZNegEmot_DiversityCBMC.f               1.00     6024     2542
+ZNegEmot_ZConservatism                 1.00     6607     2973
+ZNegEmot_DiversityCBMC.f:ZConservatism 1.00     7220     3177
+ZGPEr_DiversityCBMC.f                  1.00     5363     2962
+ZGPEr_ZConservatism                    1.00     6470     3034
+ZGPEr_DiversityCBMC.f:ZConservatism    1.00     5963     2648
+
+Further Distributional Parameters:
+               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma_ZBECUT       1.00      0.02     0.96     1.04 1.00     6454     2648
+sigma_ZBelongr     1.00      0.02     0.96     1.04 1.00     5995     2991
+sigma_ZNegEmot     1.00      0.02     0.96     1.04 1.00     7391     3039
+sigma_ZGPEr        1.00      0.02     0.96     1.04 1.00     6407     2903
+
+Residual Correlations: 
+                          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+rescor(ZBECUT,ZBelongr)       0.01      0.03    -0.05     0.06 1.00     5345
+rescor(ZBECUT,ZNegEmot)       0.05      0.03    -0.01     0.10 1.00     6324
+rescor(ZBelongr,ZNegEmot)     0.02      0.03    -0.03     0.07 1.00     5297
+rescor(ZBECUT,ZGPEr)          0.01      0.03    -0.04     0.06 1.00     5752
+rescor(ZBelongr,ZGPEr)        0.01      0.03    -0.04     0.06 1.00     5105
+rescor(ZNegEmot,ZGPEr)        0.01      0.03    -0.04     0.06 1.00     5541
+                          Tail_ESS
+rescor(ZBECUT,ZBelongr)       2566
+rescor(ZBECUT,ZNegEmot)       2891
+rescor(ZBelongr,ZNegEmot)     3175
+rescor(ZBECUT,ZGPEr)          3019
+rescor(ZBelongr,ZGPEr)        2193
+rescor(ZNegEmot,ZGPEr)        3323
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+Warning message:
+Rows containing NAs were excluded from the model. 
+pooled_4dv_rs_n1354_2k       (iter= 2000) | comp=132.4s samp= 600.1s (->10k:3000.3s) | brN= 34.1s (->10k:170.3s) | brW= 63.0s (->10k:314.9s)
+ Family: MV(gaussian, gaussian, gaussian, gaussian) 
+  Links: mu = identity; sigma = identity
+         mu = identity; sigma = identity
+         mu = identity; sigma = identity
+         mu = identity; sigma = identity 
+Formula: ZBECUT ~ DiversityCBMC.f + (1 + DiversityCBMC.f | Study) 
+         ZBelong_r ~ DiversityCBMC.f + (1 + DiversityCBMC.f | Study) 
+         ZNegEmot ~ DiversityCBMC.f + (1 + DiversityCBMC.f | Study) 
+         ZGPE_r ~ DiversityCBMC.f + (1 + DiversityCBMC.f | Study) 
+   Data: df_pool (Number of observations: 1354) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Multilevel Hyperparameters:
+~Study (Number of levels: 6) 
+                                                 Estimate Est.Error l-95% CI
+sd(ZBECUT_Intercept)                                 0.03      0.03     0.00
+sd(ZBECUT_DiversityCBMC.f)                           0.14      0.10     0.01
+sd(ZBelongr_Intercept)                               0.04      0.04     0.00
+sd(ZBelongr_DiversityCBMC.f)                         0.15      0.11     0.01
+sd(ZNegEmot_Intercept)                               0.03      0.03     0.00
+sd(ZNegEmot_DiversityCBMC.f)                         0.13      0.10     0.01
+sd(ZGPEr_Intercept)                                  0.03      0.03     0.00
+sd(ZGPEr_DiversityCBMC.f)                            0.12      0.10     0.00
+cor(ZBECUT_Intercept,ZBECUT_DiversityCBMC.f)         0.00      0.46    -0.82
+cor(ZBelongr_Intercept,ZBelongr_DiversityCBMC.f)    -0.01      0.45    -0.82
+cor(ZNegEmot_Intercept,ZNegEmot_DiversityCBMC.f)     0.00      0.46    -0.82
+cor(ZGPEr_Intercept,ZGPEr_DiversityCBMC.f)           0.00      0.45    -0.82
+                                                 u-95% CI Rhat Bulk_ESS
+sd(ZBECUT_Intercept)                                 0.12 1.00     2574
+sd(ZBECUT_DiversityCBMC.f)                           0.40 1.00     1539
+sd(ZBelongr_Intercept)                               0.13 1.00     2510
+sd(ZBelongr_DiversityCBMC.f)                         0.42 1.00     1493
+sd(ZNegEmot_Intercept)                               0.12 1.00     2876
+sd(ZNegEmot_DiversityCBMC.f)                         0.40 1.00     1336
+sd(ZGPEr_Intercept)                                  0.12 1.00     2597
+sd(ZGPEr_DiversityCBMC.f)                            0.37 1.00     1586
+cor(ZBECUT_Intercept,ZBECUT_DiversityCBMC.f)         0.83 1.00     3420
+cor(ZBelongr_Intercept,ZBelongr_DiversityCBMC.f)     0.83 1.00     3913
+cor(ZNegEmot_Intercept,ZNegEmot_DiversityCBMC.f)     0.82 1.00     3936
+cor(ZGPEr_Intercept,ZGPEr_DiversityCBMC.f)           0.82 1.00     3799
+                                                 Tail_ESS
+sd(ZBECUT_Intercept)                                 2370
+sd(ZBECUT_DiversityCBMC.f)                           1933
+sd(ZBelongr_Intercept)                               2102
+sd(ZBelongr_DiversityCBMC.f)                         1864
+sd(ZNegEmot_Intercept)                               2575
+sd(ZNegEmot_DiversityCBMC.f)                         1647
+sd(ZGPEr_Intercept)                                  2162
+sd(ZGPEr_DiversityCBMC.f)                            2231
+cor(ZBECUT_Intercept,ZBECUT_DiversityCBMC.f)         2595
+cor(ZBelongr_Intercept,ZBelongr_DiversityCBMC.f)     3303
+cor(ZNegEmot_Intercept,ZNegEmot_DiversityCBMC.f)     3049
+cor(ZGPEr_Intercept,ZGPEr_DiversityCBMC.f)           2736
+
+Regression Coefficients:
+                         Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+ZBECUT_Intercept             0.00      0.03    -0.06     0.07 1.00     4492
+ZBelongr_Intercept           0.00      0.03    -0.06     0.07 1.00     4553
+ZNegEmot_Intercept          -0.00      0.03    -0.07     0.06 1.00     4642
+ZGPEr_Intercept             -0.00      0.03    -0.06     0.06 1.00     5501
+ZBECUT_DiversityCBMC.f       0.07      0.09    -0.11     0.24 1.00     3175
+ZBelongr_DiversityCBMC.f     0.07      0.09    -0.12     0.26 1.00     2775
+ZNegEmot_DiversityCBMC.f     0.06      0.09    -0.11     0.23 1.00     3941
+ZGPEr_DiversityCBMC.f        0.07      0.08    -0.10     0.23 1.00     3521
+                         Tail_ESS
+ZBECUT_Intercept             2219
+ZBelongr_Intercept           2352
+ZNegEmot_Intercept           2680
+ZGPEr_Intercept              3032
+ZBECUT_DiversityCBMC.f       2326
+ZBelongr_DiversityCBMC.f     2166
+ZNegEmot_DiversityCBMC.f     1849
+ZGPEr_DiversityCBMC.f        2512
+
+Further Distributional Parameters:
+               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma_ZBECUT       1.00      0.02     0.96     1.04 1.00     8145     2965
+sigma_ZBelongr     1.00      0.02     0.96     1.04 1.00     7188     2896
+sigma_ZNegEmot     1.00      0.02     0.96     1.04 1.00     9885     2939
+sigma_ZGPEr        1.00      0.02     0.96     1.04 1.00     8130     3184
+
+Residual Correlations: 
+                          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+rescor(ZBECUT,ZBelongr)       0.01      0.03    -0.05     0.06 1.00     9108
+rescor(ZBECUT,ZNegEmot)       0.05      0.03    -0.01     0.10 1.00     8421
+rescor(ZBelongr,ZNegEmot)     0.02      0.03    -0.03     0.08 1.00     8206
+rescor(ZBECUT,ZGPEr)          0.01      0.03    -0.04     0.07 1.00     9954
+rescor(ZBelongr,ZGPEr)        0.01      0.03    -0.04     0.06 1.00     7899
+rescor(ZNegEmot,ZGPEr)        0.01      0.03    -0.04     0.06 1.00     8703
+                          Tail_ESS
+rescor(ZBECUT,ZBelongr)       2988
+rescor(ZBECUT,ZNegEmot)       2842
+rescor(ZBelongr,ZNegEmot)     3092
+rescor(ZBECUT,ZGPEr)          2628
+rescor(ZBelongr,ZGPEr)        2601
+rescor(ZNegEmot,ZGPEr)        3013
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+Warning message:
+Rows containing NAs were excluded from the model. 
+
+DONE benchmark_full_n.R
