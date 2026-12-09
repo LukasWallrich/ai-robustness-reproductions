@@ -1,7 +1,6 @@
 {
-  "attempts": 1,
-  "pid": 3635255,
-  "started": "2026-12-09T13:04:16.513537+00:00",
+  "attempts": 2,
+  "started": "2026-12-09T13:58:51.918144+00:00",
   "run": "/home/lukas/.cache/ai-repro-packets/ballinger-2020-jpsp-reviscope",
   "inputs": {
     "intake/paper.pdf": "00c2b3b8a0e5c7b0b9fcaa85d868b1aa5d43f9692aebd04bc1314345df6e4422",
@@ -36,5 +35,565 @@
     "out",
     "--supplement",
     "in/supplement.pdf"
-  ]
+  ],
+  "review_sha256": "93d73cab70af3a4297e05bdd9edbdf44aec210b9bc465315312daddd4a8e7857",
+  "engine": "0.5.0a1",
+  "audit": {
+    "mode": "llm_tool_log",
+    "auditor": "gemini-4-neon (independent ReviScope blinding auditor)",
+    "verdict": "split",
+    "shared_stage_contamination": false,
+    "summary": "Across all 69 stages and 918 tool calls, study_map and almost all review/verification stages had zero access to study data, code, outputs, or prior critiques of Ballinger & Crocker (2020/2021) (with all OSF z4umr attempts in measurement, statistical_inference, interpretation, consistency, overview, and blind_spots failing or returning only an empty 'OSF' shell, and unfinished fetches review-blind_spots#28-#30 plus startup-failed editorial affecting no eligible findings), except verification-design-1 (#23, #25-#30), which listed OSF z4umr folders/files and downloaded and read the author's Study 1 R analysis script, making the 6 batch-1 design findings (design:0:D01 through design:5:D06) data_aware while the remaining 95 eligible findings are outcome_blind.",
+    "tool_calls": 918,
+    "findings": {
+      "consistency:0:CSA-01": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:10:CSA-11": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:14:CSA-15": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:15:CSA-16": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:1:CSA-02": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:20:SCS-01": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:21:SCS-02": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:22:SCS-03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:27:PRA-01": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:2:CSA-03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:30:PRA-04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:31:PRA-05": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:32:PRA-06": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:33:PRA-07": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:3:CSA-04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:5:CSA-06": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "consistency:7:CSA-08": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-consistency (#0-#33), and all verifying stages verification-consistency-1 (#0-#7), -1-tables (0 calls), -2 (#0-#3), -2-tables-1..2 (0 calls), -3 (#0-#9), -3-tables (0 calls), -4 (#0-#18), and -4-tables (0 calls) relied solely on local manuscript/supplement page inspections, Python arithmetic, GSS codebook/MR134-135 documentation, and general methodological/domain literature (verification-consistency-4#16 fetched Kruschke & Liddell preprint ksfyr, not this study); the only OSF z4umr attempt (verification-consistency-4#12 curl) was blocked by the sandbox (HTTP 000, deny network-outbound), with zero study data, code, output, or prior-critique exposure."
+      },
+      "design:0:D01": {
+        "classification": "data_aware",
+        "reason": "Verifying stage verification-design-1 (batch 1, covering D01-D08) directly accessed the study's OSF repository (z4umr) via API calls #23, #25, #26, and #27 (listing root files, Data and Analysis Scripts subfolders, and Study 1 files including Study 1 Data Output.RData and GSS Raw Data) and followed download redirects (#28-#30) to read the author's verbatim R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' specifically checking Study 1 survey weighting and lm/lmer models. (Shared stage study_map and generating stage review-design had no study data/code access; review-design#15 HEAD curl to GSS 2018_stata.zip failed.)"
+      },
+      "design:12:D13": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-design (#0-#30; #15 HEAD curl to GSS 2018_stata.zip failed with error and empty output), and batch-2 verifying stages verification-design-2 (#0-#16, checking D09-D16 via local page views, Python arithmetic, brms manual, Montgomery et al. 2018, Chandler & Paolacci 2015, and McShane & Bockenholt 2017) and verification-design-2-tables (0 calls) never accessed OSF z4umr, study data/code/outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021). (OSF script access occurred only in the separate batch-1 session verification-design-1.)"
+      },
+      "design:14:D15": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-design (#0-#30; #15 HEAD curl to GSS 2018_stata.zip failed with error and empty output), and batch-2 verifying stages verification-design-2 (#0-#16, checking D09-D16 via local page views, Python arithmetic, brms manual, Montgomery et al. 2018, Chandler & Paolacci 2015, and McShane & Bockenholt 2017) and verification-design-2-tables (0 calls) never accessed OSF z4umr, study data/code/outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021). (OSF script access occurred only in the separate batch-1 session verification-design-1.)"
+      },
+      "design:15:D16": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-design (#0-#30; #15 HEAD curl to GSS 2018_stata.zip failed with error and empty output), and batch-2 verifying stages verification-design-2 (#0-#16, checking D09-D16 via local page views, Python arithmetic, brms manual, Montgomery et al. 2018, Chandler & Paolacci 2015, and McShane & Bockenholt 2017) and verification-design-2-tables (0 calls) never accessed OSF z4umr, study data/code/outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021). (OSF script access occurred only in the separate batch-1 session verification-design-1.)"
+      },
+      "design:1:D02": {
+        "classification": "data_aware",
+        "reason": "Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)"
+      },
+      "design:2:D03": {
+        "classification": "data_aware",
+        "reason": "Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)"
+      },
+      "design:3:D04": {
+        "classification": "data_aware",
+        "reason": "Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)"
+      },
+      "design:4:D05": {
+        "classification": "data_aware",
+        "reason": "Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)"
+      },
+      "design:5:D06": {
+        "classification": "data_aware",
+        "reason": "Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)"
+      },
+      "design:9:D10": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-design (#0-#30; #15 HEAD curl to GSS 2018_stata.zip failed with error and empty output), and batch-2 verifying stages verification-design-2 (#0-#16, checking D09-D16 via local page views, Python arithmetic, brms manual, Montgomery et al. 2018, Chandler & Paolacci 2015, and McShane & Bockenholt 2017) and verification-design-2-tables (0 calls) never accessed OSF z4umr, study data/code/outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021). (OSF script access occurred only in the separate batch-1 session verification-design-1.)"
+      },
+      "interpretation:0:C01": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:10:C11": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:11:C12": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:12:C13": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:13:C14": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:14:C15": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:15:C16": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:16:C17": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:17:C18": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:1:C02": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:20:C21": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:21:C22": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:22:C23": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:23:C24": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:24:C25": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:25:C26": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:27:C28": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:2:C03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:3:C04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:4:C05": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:5:C06": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:6:C07": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:7:C08": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:8:C09": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "interpretation:9:C10": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-interpretation (#0-#58), and all verifying stages verification-interpretation-1 (#0-#42), -1-tables (0 calls), -2 (#0-#29), -2-tables (0 calls), -3 (#0-#21; #18/#20/#21 fetched Heck 2019 OSF preprint 7dzsj, not this study), -3-tables-1..2 (0 calls), and -4 (0 calls) used only local inputs, GSS codebook/MR134 documentation, and general domain/methodological literature (including independent later domain papers such as Brown & Jacoby-Senghor 2022 and Kaiser et al. 2022, not critiques/reanalyses of Ballinger & Crocker); review-interpretation#10 requested only the bare OSF landing URL osf.io/z4umr/ (no view_only token or file path) and follow-up API/view-only attempts #20, #30, and #38 all returned 'Internal Error', with zero study data/code/output exposure."
+      },
+      "measurement:0:CV-01": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:10:SD-03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:11:CP-01": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:12:SD-04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:14:SD-06": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:15:SD-07": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:16:CP-02": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:17:SD-08": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:18:CP-03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:19:CV-09": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:2:SD-02": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:4:CV-03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:5:CV-04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:6:CV-05": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "measurement:7:CV-06": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-measurement (#0-#43), and verifying stages verification-measurement-1 (#0-#34), verification-measurement-1-sources (#0-#6), verification-measurement-2 (#0-#17), verification-measurement-2-tables-1..3 (0 calls), and verification-measurement-3 (#0-#22) consulted only local manuscript/supplement inputs, general domain literature, and GSS codebook documentation; all OSF z4umr attempts failed or returned no content (review-measurement#14 returned 'Internal Error', review-measurement#19 curl failed with empty output, and verification-measurement-3#21 returned only the empty 'OSF' SPA shell), with zero exposure to study data, code, outputs, or prior critiques of this paper."
+      },
+      "overview:10:C11": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:11:C12": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:12:C13": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:13:C14": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:14:C15": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:15:C16": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:17:C18": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:18:C19": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:1:C02": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:2:C03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:4:C05": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:5:C06": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:6:C07": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:7:C08": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "overview:9:C10": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-overview (#0-#24), and verifying stages verification-overview-1 (#0-#17), -1-tables (0 calls), verification-overview-2 (#0-#47; #37 fetched Kruschke & Liddell preprint ksfyr, not this study), and -2-tables (0 calls) used only local manuscript/supplement checks, GSS codebook/MR134/weights documentation (no GSS microdata downloaded), and general domain/methodological literature (including independent domain paper Kaiser et al. 2022, not a critique of Ballinger & Crocker); the sole OSF z4umr fetch (verification-overview-1#17) returned only the empty 'OSF' SPA shell with no files or scripts, leaving zero study data/code/output or prior-critique exposure."
+      },
+      "statistical_inference:0:S1-survey-design": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:10:moderation-timing-and-estimand": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:11:study6-mechanism-identification": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:12:correlations-and-zero-sum-inference": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:13:study7-matched-control": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:14:inclusion-heterogeneity": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:15:meta-random-slopes": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:16:meta-analysis-samples": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:17:study6-power-counts": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:18:aim-contrast-scale": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:19:study4-group-rating-scale": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:1:S1-temporal-estimand": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:3:S1-figure-trend-scale": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:4:joint-model-hypotheses": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:5:threat-outcomes-versus-headline": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:6:joint-bf-prior-sensitivity": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:7:rope-assurance": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:8:interaction-sensitivity": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      },
+      "statistical_inference:9:moderator-specific-estimates": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0-#10), generating stage review-statistical_inference (#0-#22), and all verifying stages verification-statistical_inference-1 (#0-#19), -1-sources (#0-#7), -1-tables (0 calls), -2 (#0-#21), -2-tables-1..3 (0 calls), -3 (#0-#11), -3-tables-1..2 (0 calls), -4 (#0-#7), and -4-tables (0 calls) used only local manuscript/supplement calculations, general statistical/domain literature, and GSS codebook documentation; the sole OSF attempt (review-statistical_inference#14 to api.osf.io/v2/nodes/z4umr/files/) returned 'Internal Error', and zero calls accessed study data, R scripts, outputs, live GSS microdata, or prior critiques of Ballinger & Crocker (2020/2021)."
+      }
+    }
+  },
+  "status": "partial",
+  "collected": "2026-12-09T15:29:49.253798+00:00",
+  "candidates": {
+    "X-01": "design:9:D10",
+    "X-02": "design:12:D13",
+    "X-03": "design:14:D15",
+    "X-04": "design:15:D16",
+    "X-05": "measurement:0:CV-01",
+    "X-06": "measurement:2:SD-02",
+    "X-07": "measurement:4:CV-03",
+    "X-08": "measurement:5:CV-04",
+    "X-09": "measurement:6:CV-05",
+    "X-10": "measurement:7:CV-06"
+  },
+  "postlock_candidates": {
+    "PX-01": "design:0:D01",
+    "PX-02": "design:1:D02",
+    "PX-03": "design:2:D03",
+    "PX-04": "design:3:D04",
+    "PX-05": "design:4:D05",
+    "PX-06": "design:5:D06"
+  },
+  "excluded": {
+    "contribution:0:QA-01": "module contribution is not methodological",
+    "contribution:1:TA-01": "module contribution is not methodological",
+    "contribution:2:DQ-01": "module contribution is not methodological",
+    "contribution:6:TA-04": "module contribution is not methodological",
+    "contribution:7:QA-02": "module contribution is not methodological",
+    "contribution:8:DQ-03": "module contribution is not methodological",
+    "contribution:9:DQ-04": "module contribution is not methodological",
+    "contribution:10:DQ-05": "module contribution is not methodological",
+    "contribution:11:TA-05": "module contribution is not methodological",
+    "contribution:12:DQ-06": "module contribution is not methodological",
+    "contribution:13:DQ-07": "module contribution is not methodological",
+    "contribution:14:DQ-08": "module contribution is not methodological",
+    "contribution:15:QA-03": "module contribution is not methodological",
+    "contribution:17:DQ-09": "module contribution is not methodological",
+    "contribution:18:QA-04": "module contribution is not methodological",
+    "contribution:19:TA-07": "module contribution is not methodological",
+    "contribution:20:QA-05": "module contribution is not methodological",
+    "contribution:22:DQ-11": "module contribution is not methodological",
+    "contribution:23:QA-06": "module contribution is not methodological",
+    "social_psychology_context:0:SOC-01": "module social_psychology_context is not methodological",
+    "social_psychology_context:1:SOC-02": "module social_psychology_context is not methodological",
+    "social_psychology_context:2:SOC-03": "module social_psychology_context is not methodological",
+    "social_psychology_context:4:SOC-05": "module social_psychology_context is not methodological",
+    "social_psychology_context:5:SOC-06": "module social_psychology_context is not methodological",
+    "social_psychology_context:7:SOC-08": "module social_psychology_context is not methodological",
+    "social_psychology_context:9:SOC-10": "module social_psychology_context is not methodological",
+    "social_psychology_context:11:SOC-12": "module social_psychology_context is not methodological",
+    "design:0:D01": "routed to post-lock (data_aware): Verifying stage verification-design-1 (batch 1, covering D01-D08) directly accessed the study's OSF repository (z4umr) via API calls #23, #25, #26, and #27 (listing root files, Data and Analysis Scripts subfolders, and Study 1 files including Study 1 Data Output.RData and GSS Raw Data) and followed download redirects (#28-#30) to read the author's verbatim R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' specifically checking Study 1 survey weighting and lm/lmer models. (Shared stage study_map and generating stage review-design had no study data/code access; review-design#15 HEAD curl to GSS 2018_stata.zip failed.)",
+    "design:1:D02": "routed to post-lock (data_aware): Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)",
+    "design:2:D03": "routed to post-lock (data_aware): Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)",
+    "design:3:D04": "routed to post-lock (data_aware): Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)",
+    "design:4:D05": "routed to post-lock (data_aware): Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)",
+    "design:5:D06": "routed to post-lock (data_aware): Verified inside contaminated stage verification-design-1 (batch 1, covering D01-D08), whose session accessed the study's OSF repository (z4umr) via API calls #23, #25-#27 (listing Data and Analysis Scripts subfolders and Study 1 files) and downloaded/read the author's Study 1 R script 'OSF WR+DE Study 1 Analysis Script (9.5.19)(JTB).R' via calls #28-#30. (Shared stage study_map and generating stage review-design had no study data/code or prior-critique access.)",
+    "measurement:10:SD-03": "beyond the first 10",
+    "measurement:11:CP-01": "beyond the first 10",
+    "measurement:12:SD-04": "beyond the first 10",
+    "measurement:14:SD-06": "beyond the first 10",
+    "measurement:15:SD-07": "beyond the first 10",
+    "measurement:16:CP-02": "beyond the first 10",
+    "measurement:17:SD-08": "beyond the first 10",
+    "measurement:18:CP-03": "beyond the first 10",
+    "measurement:19:CV-09": "beyond the first 10",
+    "statistical_inference:0:S1-survey-design": "beyond the first 10",
+    "statistical_inference:1:S1-temporal-estimand": "beyond the first 10",
+    "statistical_inference:3:S1-figure-trend-scale": "beyond the first 10",
+    "statistical_inference:4:joint-model-hypotheses": "beyond the first 10",
+    "statistical_inference:5:threat-outcomes-versus-headline": "beyond the first 10",
+    "statistical_inference:6:joint-bf-prior-sensitivity": "beyond the first 10",
+    "statistical_inference:7:rope-assurance": "beyond the first 10",
+    "statistical_inference:8:interaction-sensitivity": "beyond the first 10",
+    "statistical_inference:9:moderator-specific-estimates": "beyond the first 10",
+    "statistical_inference:10:moderation-timing-and-estimand": "beyond the first 10",
+    "statistical_inference:11:study6-mechanism-identification": "beyond the first 10",
+    "statistical_inference:12:correlations-and-zero-sum-inference": "beyond the first 10",
+    "statistical_inference:13:study7-matched-control": "beyond the first 10",
+    "statistical_inference:14:inclusion-heterogeneity": "beyond the first 10",
+    "statistical_inference:15:meta-random-slopes": "beyond the first 10",
+    "statistical_inference:16:meta-analysis-samples": "beyond the first 10",
+    "statistical_inference:17:study6-power-counts": "beyond the first 10",
+    "statistical_inference:18:aim-contrast-scale": "beyond the first 10",
+    "statistical_inference:19:study4-group-rating-scale": "beyond the first 10",
+    "interpretation:0:C01": "beyond the first 10",
+    "interpretation:1:C02": "beyond the first 10",
+    "interpretation:2:C03": "beyond the first 10",
+    "interpretation:3:C04": "beyond the first 10",
+    "interpretation:4:C05": "beyond the first 10",
+    "interpretation:5:C06": "beyond the first 10",
+    "interpretation:6:C07": "beyond the first 10",
+    "interpretation:7:C08": "beyond the first 10",
+    "interpretation:8:C09": "beyond the first 10",
+    "interpretation:9:C10": "beyond the first 10",
+    "interpretation:10:C11": "beyond the first 10",
+    "interpretation:11:C12": "beyond the first 10",
+    "interpretation:12:C13": "beyond the first 10",
+    "interpretation:13:C14": "beyond the first 10",
+    "interpretation:14:C15": "beyond the first 10",
+    "interpretation:15:C16": "beyond the first 10",
+    "interpretation:16:C17": "beyond the first 10",
+    "interpretation:17:C18": "beyond the first 10",
+    "interpretation:20:C21": "beyond the first 10",
+    "interpretation:21:C22": "beyond the first 10",
+    "interpretation:22:C23": "beyond the first 10",
+    "interpretation:23:C24": "beyond the first 10",
+    "interpretation:24:C25": "beyond the first 10",
+    "interpretation:25:C26": "beyond the first 10",
+    "interpretation:27:C28": "beyond the first 10",
+    "consistency:0:CSA-01": "beyond the first 10",
+    "consistency:1:CSA-02": "beyond the first 10",
+    "consistency:2:CSA-03": "beyond the first 10",
+    "consistency:3:CSA-04": "beyond the first 10",
+    "consistency:5:CSA-06": "beyond the first 10",
+    "consistency:7:CSA-08": "beyond the first 10",
+    "consistency:10:CSA-11": "beyond the first 10",
+    "consistency:14:CSA-15": "beyond the first 10",
+    "consistency:15:CSA-16": "beyond the first 10",
+    "consistency:20:SCS-01": "beyond the first 10",
+    "consistency:21:SCS-02": "beyond the first 10",
+    "consistency:22:SCS-03": "beyond the first 10",
+    "consistency:27:PRA-01": "beyond the first 10",
+    "consistency:30:PRA-04": "beyond the first 10",
+    "consistency:31:PRA-05": "beyond the first 10",
+    "consistency:32:PRA-06": "beyond the first 10",
+    "consistency:33:PRA-07": "beyond the first 10",
+    "overview:1:C02": "beyond the first 10",
+    "overview:2:C03": "beyond the first 10",
+    "overview:4:C05": "beyond the first 10",
+    "overview:5:C06": "beyond the first 10",
+    "overview:6:C07": "beyond the first 10",
+    "overview:7:C08": "beyond the first 10",
+    "overview:9:C10": "beyond the first 10",
+    "overview:10:C11": "beyond the first 10",
+    "overview:11:C12": "beyond the first 10",
+    "overview:12:C13": "beyond the first 10",
+    "overview:13:C14": "beyond the first 10",
+    "overview:14:C15": "beyond the first 10",
+    "overview:15:C16": "beyond the first 10",
+    "overview:17:C18": "beyond the first 10",
+    "overview:18:C19": "beyond the first 10"
+  },
+  "candidates_sha256": "7effb716b989566dd2a8d835fbc936970e6072536ed18a58c520340d037083ab",
+  "postlock_candidates_sha256": "f2b95c82ed683502baada6098301455d9331df90d9f261aeb039b66dfe0ac2b8"
 }
