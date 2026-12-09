@@ -1,0 +1,6876 @@
+{
+  "id": "T1-02",
+  "checks_sha256": "58e10bd6fb5eac5f51a37591fab3bc7dd8a12c367c2d4909910942dd29e2e503",
+  "seed": 20261208,
+  "execution_status": "complete",
+  "n_rows": 47805,
+  "cells": {
+    "has_nursery": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true,
+        "merge_loss_share": 0.000668308125219785
+      },
+      "anchor": {
+        "fit": "has_nursery/anchor",
+        "estimate": 0.0541738987516507,
+        "se": 0.0144558568397838,
+        "ci": [0.0258266440548457, 0.0825211534484557],
+        "ci_level": 95,
+        "df": 2400,
+        "p": 0.000182790431982132
+      },
+      "alternative": {
+        "fit": "has_nursery/baseline_size",
+        "estimate": 0.0514053152580707,
+        "se": 0.0144921657531238,
+        "ci": [0.0229868485325034, 0.0798237819836381],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000396952143764557
+      }
+    },
+    "nursery_spend": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true,
+        "merge_loss_share": 0.000672613990370996
+      },
+      "anchor": {
+        "fit": "nursery_spend/anchor",
+        "estimate": 0.177574926208818,
+        "se": 0.0651944322688376,
+        "ci": [0.0497317138125624, 0.305418138605073],
+        "ci_level": 95,
+        "df": 2400,
+        "p": 0.00650081041073823
+      },
+      "alternative": {
+        "fit": "nursery_spend/baseline_size",
+        "estimate": 0.165971656069672,
+        "se": 0.0646111019637153,
+        "ci": [0.0392722736214482, 0.292671038517896],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.0102657435066904
+      }
+    },
+    "public_nursery": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true,
+        "merge_loss_share": 0.000692600715687441
+      },
+      "anchor": {
+        "fit": "public_nursery/anchor",
+        "estimate": 0.0519269286376346,
+        "se": 0.0154336029386564,
+        "ci": [0.0216623471361923, 0.0821915101390769],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000778786640758203
+      },
+      "alternative": {
+        "fit": "public_nursery/baseline_size",
+        "estimate": 0.0412240938991858,
+        "se": 0.0147250852158868,
+        "ci": [0.012348870708937, 0.0700993170894346],
+        "ci_level": 95,
+        "df": 2396,
+        "p": 0.0051578652763864
+      }
+    }
+  },
+  "reported": {
+    "has_nursery": {
+      "anchor": {
+        "fit": "has_nursery/anchor",
+        "estimate": 0.0541738987516507,
+        "se": 0.0144558568397838,
+        "ci": [0.0258266440548457, 0.0825211534484557],
+        "ci_level": 95,
+        "df": 2400,
+        "p": 0.000182790431982132,
+        "other_ci": [0.0303869485541273, 0.0779608489491742],
+        "other_ci_level": 90
+      },
+      "alternative": {
+        "fit": "has_nursery/baseline_size",
+        "estimate": 0.0514053152580707,
+        "se": 0.0144921657531238,
+        "ci": [0.0229868485325034, 0.0798237819836381],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000396952143764557,
+        "other_ci": [0.0275586114711571, 0.0752520190449844],
+        "other_ci_level": 90
+      },
+      "merge_loss_share": 0.000668308125219785,
+      "common_anchor": {
+        "fit": "has_nursery/common_rows",
+        "estimate": 0.0544432808601008,
+        "se": 0.0144583463280182,
+        "ci": [0.0260911324628919, 0.0827954292573098],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000170194907661328,
+        "other_ci": [0.0306522265755787, 0.078234335144623],
+        "other_ci_level": 90
+      },
+      "repaired": {
+        "status": "infeasible",
+        "cause": "insufficient_data",
+        "affected": [
+          {
+            "pro_com": 61077,
+            "sample_arm": "control",
+            "rows": 9
+          }
+        ],
+        "reason": "No valid same-municipality area or population measurement exists for interpolation on every anchor row."
+      },
+      "impossible": [
+        {
+          "sample_arm": "treated",
+          "population": 4,
+          "area": 54,
+          "both": 3
+        },
+        {
+          "sample_arm": "control",
+          "population": 8,
+          "area": 38,
+          "both": 5
+        }
+      ],
+      "with_altitude": {
+        "fit": "has_nursery/altitude",
+        "estimate": 0.0342964509197414,
+        "se": 0.0146484169003947,
+        "ci": [0.00557158292156982, 0.0630213189179131],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.0192978192158551,
+        "other_ci": [0.0101926375407345, 0.0584002642987484],
+        "other_ci_level": 90
+      },
+      "with_baseline_outcomes": {
+        "fit": "has_nursery/baseline_outcomes",
+        "estimate": 0.0480207735732175,
+        "se": 0.0144720960599246,
+        "ci": [0.0196416206314645, 0.0763999265149706],
+        "ci_level": 95,
+        "df": 2391,
+        "p": 0.000919694733111008,
+        "other_ci": [0.0242070673081171, 0.071834479838318],
+        "other_ci_level": 90
+      }
+    },
+    "nursery_spend": {
+      "anchor": {
+        "fit": "nursery_spend/anchor",
+        "estimate": 0.177574926208818,
+        "se": 0.0651944322688376,
+        "ci": [0.0497317138125624, 0.305418138605073],
+        "ci_level": 95,
+        "df": 2400,
+        "p": 0.00650081041073823,
+        "other_ci": [0.0702982195616699, 0.284851632855965],
+        "other_ci_level": 90
+      },
+      "alternative": {
+        "fit": "nursery_spend/baseline_size",
+        "estimate": 0.165971656069672,
+        "se": 0.0646111019637153,
+        "ci": [0.0392722736214482, 0.292671038517896],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.0102657435066904,
+        "other_ci": [0.0596547786531492, 0.272288533486195],
+        "other_ci_level": 90
+      },
+      "merge_loss_share": 0.000672613990370996,
+      "common_anchor": {
+        "fit": "nursery_spend/common_rows",
+        "estimate": 0.177196655851374,
+        "se": 0.0651998310284505,
+        "ci": [0.0493428029381032, 0.305050508764645],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.00662007891193838,
+        "other_ci": [0.0699110310539114, 0.284482280648837],
+        "other_ci_level": 90
+      },
+      "repaired": {
+        "status": "infeasible",
+        "cause": "insufficient_data",
+        "affected": [
+          {
+            "pro_com": 61077,
+            "sample_arm": "control",
+            "rows": 9
+          }
+        ],
+        "reason": "No valid same-municipality area or population measurement exists for interpolation on every anchor row."
+      },
+      "impossible": [
+        {
+          "sample_arm": "treated",
+          "population": 4,
+          "area": 53,
+          "both": 3
+        },
+        {
+          "sample_arm": "control",
+          "population": 8,
+          "area": 38,
+          "both": 5
+        }
+      ],
+      "with_altitude": {
+        "fit": "nursery_spend/altitude",
+        "estimate": 0.0958232344037658,
+        "se": 0.0649669942842886,
+        "ci": [-0.031574036423765, 0.223220505231297],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.140356573052736,
+        "other_ci": [-0.0110792600208235, 0.202725728828355],
+        "other_ci_level": 90
+      },
+      "with_baseline_outcomes": {
+        "fit": "nursery_spend/baseline_outcomes",
+        "estimate": 0.20436227726646,
+        "se": 0.0638590580012107,
+        "ci": [0.0791374331092224, 0.329587121423698],
+        "ci_level": 95,
+        "df": 2391,
+        "p": 0.00139127476940791,
+        "other_ci": [0.0992827612578604, 0.30944179327506],
+        "other_ci_level": 90
+      }
+    },
+    "public_nursery": {
+      "anchor": {
+        "fit": "public_nursery/anchor",
+        "estimate": 0.0519269286376346,
+        "se": 0.0154336029386564,
+        "ci": [0.0216623471361923, 0.0821915101390769],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000778786640758203,
+        "other_ci": [0.0265311000283981, 0.0773227572468712],
+        "other_ci_level": 90
+      },
+      "alternative": {
+        "fit": "public_nursery/baseline_size",
+        "estimate": 0.0412240938991858,
+        "se": 0.0147250852158868,
+        "ci": [0.012348870708937, 0.0700993170894346],
+        "ci_level": 95,
+        "df": 2396,
+        "p": 0.0051578652763864,
+        "other_ci": [0.0169941158103895, 0.065454071987982],
+        "other_ci_level": 90
+      },
+      "merge_loss_share": 0.000692600715687441,
+      "common_anchor": {
+        "fit": "public_nursery/common_rows",
+        "estimate": 0.0514684131052748,
+        "se": 0.0154348846841976,
+        "ci": [0.0212013054018091, 0.0817355208087404],
+        "ci_level": 95,
+        "df": 2396,
+        "p": 0.000867384997951475,
+        "other_ci": [0.0260704672042412, 0.0768663590063084],
+        "other_ci_level": 90
+      },
+      "repaired": {
+        "status": "infeasible",
+        "cause": "insufficient_data",
+        "affected": [
+          {
+            "pro_com": 61077,
+            "sample_arm": "control",
+            "rows": 7
+          }
+        ],
+        "reason": "No valid same-municipality area or population measurement exists for interpolation on every anchor row."
+      },
+      "impossible": [
+        {
+          "sample_arm": "treated",
+          "population": 4,
+          "area": 42,
+          "both": 3
+        },
+        {
+          "sample_arm": "control",
+          "population": 7,
+          "area": 23,
+          "both": 5
+        }
+      ],
+      "with_altitude": {
+        "fit": "public_nursery/altitude",
+        "estimate": 0.0319610993597596,
+        "se": 0.0150495184879548,
+        "ci": [0.00244967726105242, 0.0614725214584667],
+        "ci_level": 95,
+        "df": 2396,
+        "p": 0.033795002176302,
+        "other_ci": [0.00719726961861426, 0.0567249291009049],
+        "other_ci_level": 90
+      },
+      "with_baseline_outcomes": {
+        "fit": "public_nursery/baseline_outcomes",
+        "estimate": 0.0534706126951905,
+        "se": 0.0147734183988672,
+        "ci": [0.0245005674272623, 0.0824406579631187],
+        "ci_level": 95,
+        "df": 2389,
+        "p": 0.000301445276875017,
+        "other_ci": [0.0291610752941907, 0.0777801500961902],
+        "other_ci_level": 90
+      }
+    },
+    "local_services": {
+      "anchor": {
+        "fit": "local_services/anchor",
+        "estimate": 1.19510372173459,
+        "se": 0.33694846296087,
+        "ci": [0.534363649035342, 1.85584379443385],
+        "ci_level": 95,
+        "df": 2400,
+        "p": 0.000397345316142005,
+        "other_ci": [0.64065880737128, 1.74954863609791],
+        "other_ci_level": 90
+      },
+      "alternative": {
+        "fit": "local_services/baseline_size",
+        "estimate": 1.25158668629655,
+        "se": 0.334191617306133,
+        "ci": [0.596252382358524, 1.90692099023457],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000184556696703078,
+        "other_ci": [0.701677953417811, 1.80149541917529],
+        "other_ci_level": 90
+      },
+      "merge_loss_share": 0.000668990528502555,
+      "common_anchor": {
+        "fit": "local_services/common_rows",
+        "estimate": 1.1936430397358,
+        "se": 0.33705032046886,
+        "ci": [0.532702951121268, 1.85458312835033],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000405539150593391,
+        "other_ci": [0.639030341369944, 1.74825573810165],
+        "other_ci_level": 90
+      },
+      "repaired": {
+        "status": "infeasible",
+        "cause": "insufficient_data",
+        "affected": [
+          {
+            "pro_com": 61077,
+            "sample_arm": "control",
+            "rows": 9
+          }
+        ],
+        "reason": "No valid same-municipality area or population measurement exists for interpolation on every anchor row."
+      },
+      "impossible": [
+        {
+          "sample_arm": "treated",
+          "population": 4,
+          "area": 54,
+          "both": 3
+        },
+        {
+          "sample_arm": "control",
+          "population": 8,
+          "area": 38,
+          "both": 5
+        }
+      ],
+      "with_altitude": {
+        "fit": "local_services/altitude",
+        "estimate": 0.448566974190343,
+        "se": 0.328055488907059,
+        "ci": [-0.19473466577575, 1.09186861415644],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.171643484697249,
+        "other_ci": [-0.091244825019275, 0.988378773399962],
+        "other_ci_level": 90
+      },
+      "with_baseline_outcomes": {
+        "fit": "local_services/baseline_outcomes",
+        "estimate": 1.02091513491896,
+        "se": 0.328905226229672,
+        "ci": [0.37594624583308, 1.66588402400484],
+        "ci_level": 95,
+        "df": 2391,
+        "p": 0.00193171085088476,
+        "other_ci": [0.479704489684299, 1.56212578015363],
+        "other_ci_level": 90
+      }
+    },
+    "local_dev": {
+      "anchor": {
+        "fit": "local_dev/anchor",
+        "estimate": 0.0744962532686918,
+        "se": 0.0160651688562171,
+        "ci": [0.0429932134723199, 0.105999293065064],
+        "ci_level": 95,
+        "df": 2400,
+        "p": 3.72237268195988e-06,
+        "other_ci": [0.0480611982087972, 0.100931308328586],
+        "other_ci_level": 90
+      },
+      "alternative": {
+        "fit": "local_dev/baseline_size",
+        "estimate": 0.0655705593137183,
+        "se": 0.0159914000118043,
+        "ci": [0.0342121635520123, 0.0969289550754243],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 4.26236796780828e-05,
+        "other_ci": [0.0392568815849533, 0.0918842370424833],
+        "other_ci_level": 90
+      },
+      "merge_loss_share": 0.000668308125219785,
+      "common_anchor": {
+        "fit": "local_dev/common_rows",
+        "estimate": 0.0745860256111026,
+        "se": 0.0160692800451289,
+        "ci": [0.043074910706287, 0.106097140515918],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 3.64481188006349e-06,
+        "other_ci": [0.0481441971202471, 0.101027854101958],
+        "other_ci_level": 90
+      },
+      "repaired": {
+        "status": "infeasible",
+        "cause": "insufficient_data",
+        "affected": [
+          {
+            "pro_com": 61077,
+            "sample_arm": "control",
+            "rows": 9
+          }
+        ],
+        "reason": "No valid same-municipality area or population measurement exists for interpolation on every anchor row."
+      },
+      "impossible": [
+        {
+          "sample_arm": "treated",
+          "population": 4,
+          "area": 54,
+          "both": 3
+        },
+        {
+          "sample_arm": "control",
+          "population": 8,
+          "area": 38,
+          "both": 5
+        }
+      ],
+      "with_altitude": {
+        "fit": "local_dev/altitude",
+        "estimate": 0.050986143611097,
+        "se": 0.0163466641784635,
+        "ci": [0.018931091250855, 0.083041195971339],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.00183587458892827,
+        "other_ci": [0.0240878824948144, 0.0778844047273795],
+        "other_ci_level": 90
+      },
+      "with_baseline_outcomes": {
+        "fit": "local_dev/baseline_outcomes",
+        "estimate": 0.0595789318362163,
+        "se": 0.0159905360043786,
+        "ci": [0.0282221839947267, 0.0909356796777058],
+        "ci_level": 95,
+        "df": 2391,
+        "p": 0.000199138328721352,
+        "other_ci": [0.0332666460516946, 0.0858912176207379],
+        "other_ci_level": 90
+      }
+    },
+    "nursery_agreement": [
+      {
+        "sample_arm": "control",
+        "year": 1998,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 54
+      },
+      {
+        "sample_arm": "control",
+        "year": 1998,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 254
+      },
+      {
+        "sample_arm": "control",
+        "year": 1998,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 109
+      },
+      {
+        "sample_arm": "control",
+        "year": 1998,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 80
+      },
+      {
+        "sample_arm": "control",
+        "year": 1998,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 397
+      },
+      {
+        "sample_arm": "control",
+        "year": 1998,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 1998,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 44
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 54
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 288
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 150
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 156
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 570
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 2
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 2
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 56
+      },
+      {
+        "sample_arm": "control",
+        "year": 1999,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 37
+      },
+      {
+        "sample_arm": "control",
+        "year": 1999,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 324
+      },
+      {
+        "sample_arm": "control",
+        "year": 1999,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 67
+      },
+      {
+        "sample_arm": "control",
+        "year": 1999,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 72
+      },
+      {
+        "sample_arm": "control",
+        "year": 1999,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 428
+      },
+      {
+        "sample_arm": "control",
+        "year": 1999,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 2
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1999,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 47
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1999,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 3
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1999,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 351
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1999,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 99
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1999,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 151
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1999,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 593
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1999,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2000,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 79
+      },
+      {
+        "sample_arm": "control",
+        "year": 2000,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2000,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 278
+      },
+      {
+        "sample_arm": "control",
+        "year": 2000,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 94
+      },
+      {
+        "sample_arm": "control",
+        "year": 2000,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 83
+      },
+      {
+        "sample_arm": "control",
+        "year": 2000,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 423
+      },
+      {
+        "sample_arm": "control",
+        "year": 2000,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 2
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2000,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 89
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2000,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 2
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2000,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 333
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2000,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 130
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2000,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 165
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2000,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 548
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2000,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 3
+      },
+      {
+        "sample_arm": "control",
+        "year": 2001,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 45
+      },
+      {
+        "sample_arm": "control",
+        "year": 2001,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 338
+      },
+      {
+        "sample_arm": "control",
+        "year": 2001,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 61
+      },
+      {
+        "sample_arm": "control",
+        "year": 2001,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 85
+      },
+      {
+        "sample_arm": "control",
+        "year": 2001,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 445
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2001,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 59
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2001,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2001,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 364
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2001,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 85
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2001,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 169
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2001,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 589
+      },
+      {
+        "sample_arm": "control",
+        "year": 2002,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 92
+      },
+      {
+        "sample_arm": "control",
+        "year": 2002,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 281
+      },
+      {
+        "sample_arm": "control",
+        "year": 2002,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 108
+      },
+      {
+        "sample_arm": "control",
+        "year": 2002,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 86
+      },
+      {
+        "sample_arm": "control",
+        "year": 2002,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 400
+      },
+      {
+        "sample_arm": "control",
+        "year": 2002,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 3
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 126
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 278
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 147
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 168
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 527
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 4
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 81
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 302
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 113
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 80
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 369
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 6
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2003,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 120
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2003,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 288
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2003,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 139
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2003,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 178
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2003,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 522
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2003,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 14
+      },
+      {
+        "sample_arm": "control",
+        "year": 2004,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 385
+      },
+      {
+        "sample_arm": "control",
+        "year": 2004,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 2
+      },
+      {
+        "sample_arm": "control",
+        "year": 2004,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 495
+      },
+      {
+        "sample_arm": "control",
+        "year": 2004,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 83
+      },
+      {
+        "sample_arm": "control",
+        "year": 2004,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2004,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2004,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2004,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 432
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2004,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 2
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2004,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 658
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2004,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 185
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2004,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2004,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 3
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2004,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 382
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 2
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 498
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 86
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 4
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2005,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 417
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2005,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 4
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2005,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2005,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 650
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2005,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 199
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2005,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 3
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2005,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 3
+      },
+      {
+        "sample_arm": "control",
+        "year": 2006,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 398
+      },
+      {
+        "sample_arm": "control",
+        "year": 2006,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 2
+      },
+      {
+        "sample_arm": "control",
+        "year": 2006,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 485
+      },
+      {
+        "sample_arm": "control",
+        "year": 2006,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 90
+      },
+      {
+        "sample_arm": "control",
+        "year": 2006,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2006,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 448
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2006,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 3
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2006,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 5
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2006,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 624
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2006,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 199
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2006,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 3
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2006,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 2
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 394
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 6
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 5
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 467
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 94
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 10
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 2
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 446
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 6
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 4
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 616
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 195
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 7
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2008,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 19
+      },
+      {
+        "sample_arm": "control",
+        "year": 2008,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 4
+      },
+      {
+        "sample_arm": "control",
+        "year": 2008,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 402
+      },
+      {
+        "sample_arm": "control",
+        "year": 2008,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 31
+      },
+      {
+        "sample_arm": "control",
+        "year": 2008,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 103
+      },
+      {
+        "sample_arm": "control",
+        "year": 2008,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 407
+      },
+      {
+        "sample_arm": "control",
+        "year": 2008,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 3
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 27
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 11
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 444
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 44
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 206
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 537
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2009,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 439
+      },
+      {
+        "sample_arm": "control",
+        "year": 2009,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 4
+      },
+      {
+        "sample_arm": "control",
+        "year": 2009,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 414
+      },
+      {
+        "sample_arm": "control",
+        "year": 2009,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 100
+      },
+      {
+        "sample_arm": "control",
+        "year": 2009,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2009,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 2
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2009,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 489
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2009,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 12
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2009,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2009,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 556
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2009,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 215
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2009,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 2
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2009,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 457
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 3
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 399
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 100
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "have_asilo": 1,
+        "positive_count": null,
+        "rows": 2
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 1
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "have_asilo": null,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2010,
+        "have_asilo": 0,
+        "positive_count": 0,
+        "rows": 496
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2010,
+        "have_asilo": 0,
+        "positive_count": 1,
+        "rows": 14
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2010,
+        "have_asilo": 0,
+        "positive_count": null,
+        "rows": 1
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2010,
+        "have_asilo": 1,
+        "positive_count": 0,
+        "rows": 536
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2010,
+        "have_asilo": 1,
+        "positive_count": 1,
+        "rows": 221
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2010,
+        "have_asilo": null,
+        "positive_count": 0,
+        "rows": 4
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2010,
+        "have_asilo": null,
+        "positive_count": 1,
+        "rows": 1
+      }
+    ],
+    "other_interval_levels": {
+      "has_nursery": {
+        "anchor": {
+          "ci": [0.0303869485541273, 0.0779608489491742],
+          "ci_level": 90
+        },
+        "alternative": {
+          "ci": [0.0275586114711571, 0.0752520190449844],
+          "ci_level": 90
+        }
+      },
+      "nursery_spend": {
+        "anchor": {
+          "ci": [0.0702982195616699, 0.284851632855965],
+          "ci_level": 90
+        },
+        "alternative": {
+          "ci": [0.0596547786531492, 0.272288533486195],
+          "ci_level": 90
+        }
+      },
+      "public_nursery": {
+        "anchor": {
+          "ci": [0.0265311000283981, 0.0773227572468712],
+          "ci_level": 90
+        },
+        "alternative": {
+          "ci": [0.0169941158103895, 0.065454071987982],
+          "ci_level": 90
+        }
+      }
+    }
+  },
+  "translation_targets": {
+    "t5_hasnursery_ry_b": {
+      "target": "t5_hasnursery_ry_b",
+      "printed": 0.054,
+      "rerun": 0.0541738987516507,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0541738987516507
+    },
+    "t5_hasnursery_ry_se": {
+      "target": "t5_hasnursery_ry_se",
+      "printed": 0.014,
+      "rerun": 0.0144558568397838,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0144558568397838
+    },
+    "t5_nurseryspend_ry_b": {
+      "target": "t5_nurseryspend_ry_b",
+      "printed": 0.178,
+      "rerun": 0.177574926208818,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.177574926208818
+    },
+    "t5_nurseryspend_ry_se": {
+      "target": "t5_nurseryspend_ry_se",
+      "printed": 0.065,
+      "rerun": 0.0651944322688376,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0651944322688376
+    },
+    "t5_publicnursery_ry_b": {
+      "target": "t5_publicnursery_ry_b",
+      "printed": 0.052,
+      "rerun": 0.0519269286376346,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0519269286376346
+    },
+    "t5_publicnursery_ry_se": {
+      "target": "t5_publicnursery_ry_se",
+      "printed": 0.015,
+      "rerun": 0.0154336029386564,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0154336029386564
+    },
+    "t5_localservices_ry_b": {
+      "target": "t5_localservices_ry_b",
+      "printed": 1.195,
+      "rerun": 1.19510372173459,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 1.19510372173459
+    },
+    "t5_localservices_ry_se": {
+      "target": "t5_localservices_ry_se",
+      "printed": 0.337,
+      "rerun": 0.33694846296087,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.33694846296087
+    },
+    "t5_localdev_ry_b": {
+      "target": "t5_localdev_ry_b",
+      "printed": 0.074,
+      "rerun": 0.0744962532686918,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0744962532686918
+    },
+    "t5_localdev_ry_se": {
+      "target": "t5_localdev_ry_se",
+      "printed": 0.016,
+      "rerun": 0.0160651688562171,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0160651688562171
+    }
+  },
+  "rows_read": {
+    "balance_sheets": [
+      {
+        "sample_arm": "outside",
+        "year": 1997,
+        "read": 5467
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1993,
+        "read": 5579
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1992,
+        "read": 5579
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1990,
+        "read": 5213
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1994,
+        "read": 5578
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1991,
+        "read": 5579
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1996,
+        "read": 4895
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1995,
+        "read": 5580
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2006,
+        "read": 5237
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2009,
+        "read": 5232
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2003,
+        "read": 5129
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2010,
+        "read": 5205
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2008,
+        "read": 5250
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1998,
+        "read": 5151
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1999,
+        "read": 5033
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2005,
+        "read": 5245
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2001,
+        "read": 5199
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2004,
+        "read": 5219
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2007,
+        "read": 5220
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2002,
+        "read": 5178
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2000,
+        "read": 5136
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2002,
+        "read": 1257
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1997,
+        "read": 1375
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2004,
+        "read": 1285
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1993,
+        "read": 1379
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1991,
+        "read": 1379
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2009,
+        "read": 1280
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2008,
+        "read": 1275
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1994,
+        "read": 1379
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2001,
+        "read": 1271
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2010,
+        "read": 1277
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2003,
+        "read": 1264
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2006,
+        "read": 1288
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1995,
+        "read": 1379
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2007,
+        "read": 1280
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2005,
+        "read": 1281
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1998,
+        "read": 1282
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1999,
+        "read": 1248
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1992,
+        "read": 1379
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2000,
+        "read": 1274
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1990,
+        "read": 1341
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1996,
+        "read": 1139
+      },
+      {
+        "sample_arm": "control",
+        "year": 2008,
+        "read": 979
+      },
+      {
+        "sample_arm": "control",
+        "year": 1994,
+        "read": 1051
+      },
+      {
+        "sample_arm": "control",
+        "year": 2010,
+        "read": 972
+      },
+      {
+        "sample_arm": "control",
+        "year": 2009,
+        "read": 970
+      },
+      {
+        "sample_arm": "control",
+        "year": 1996,
+        "read": 910
+      },
+      {
+        "sample_arm": "control",
+        "year": 2002,
+        "read": 979
+      },
+      {
+        "sample_arm": "control",
+        "year": 1990,
+        "read": 915
+      },
+      {
+        "sample_arm": "control",
+        "year": 1993,
+        "read": 1051
+      },
+      {
+        "sample_arm": "control",
+        "year": 2007,
+        "read": 990
+      },
+      {
+        "sample_arm": "control",
+        "year": 2001,
+        "read": 983
+      },
+      {
+        "sample_arm": "control",
+        "year": 1997,
+        "read": 1051
+      },
+      {
+        "sample_arm": "control",
+        "year": 1991,
+        "read": 1051
+      },
+      {
+        "sample_arm": "control",
+        "year": 1992,
+        "read": 1051
+      },
+      {
+        "sample_arm": "control",
+        "year": 2004,
+        "read": 976
+      },
+      {
+        "sample_arm": "control",
+        "year": 2003,
+        "read": 961
+      },
+      {
+        "sample_arm": "control",
+        "year": 2005,
+        "read": 985
+      },
+      {
+        "sample_arm": "control",
+        "year": 1995,
+        "read": 1051
+      },
+      {
+        "sample_arm": "control",
+        "year": 2000,
+        "read": 970
+      },
+      {
+        "sample_arm": "control",
+        "year": 2006,
+        "read": 986
+      },
+      {
+        "sample_arm": "control",
+        "year": 1998,
+        "read": 946
+      },
+      {
+        "sample_arm": "control",
+        "year": 1999,
+        "read": 939
+      }
+    ]
+  },
+  "estimation_samples": [
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1225,
+          "fitted": 1225,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1261,
+          "fitted": 1261,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1258,
+          "fitted": 1258,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1252,
+          "fitted": 1252,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1234,
+          "fitted": 1234,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1251,
+          "fitted": 1251,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1221,
+          "fitted": 1221,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1265,
+          "fitted": 1265,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1259,
+          "fitted": 1259,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1191,
+          "fitted": 1191,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1216,
+          "fitted": 1215,
+          "singleton": 1
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1233,
+          "fitted": 1233,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 960,
+          "fitted": 960,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 956,
+          "fitted": 956,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 953,
+          "fitted": 953,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 957,
+          "fitted": 957,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 969,
+          "fitted": 969,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 959,
+          "fitted": 959,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 932,
+          "fitted": 932,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 962,
+          "fitted": 962,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 943,
+          "fitted": 943,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 967,
+          "fitted": 967,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 880,
+          "fitted": 880,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 916,
+          "fitted": 916,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1224,
+          "fitted": 1224,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1259,
+          "fitted": 1259,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1250,
+          "fitted": 1250,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1233,
+          "fitted": 1233,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1250,
+          "fitted": 1250,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1219,
+          "fitted": 1219,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1263,
+          "fitted": 1263,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1255,
+          "fitted": 1255,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1190,
+          "fitted": 1190,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1214,
+          "fitted": 1214,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1232,
+          "fitted": 1232,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 960,
+          "fitted": 960,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 956,
+          "fitted": 956,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 953,
+          "fitted": 953,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 957,
+          "fitted": 957,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 969,
+          "fitted": 969,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 959,
+          "fitted": 959,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 932,
+          "fitted": 932,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 962,
+          "fitted": 962,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 943,
+          "fitted": 943,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 967,
+          "fitted": 967,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 880,
+          "fitted": 880,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 916,
+          "fitted": 916,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1221,
+          "fitted": 1221,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1254,
+          "fitted": 1254,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1247,
+          "fitted": 1247,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1232,
+          "fitted": 1232,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1247,
+          "fitted": 1247,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1217,
+          "fitted": 1217,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1260,
+          "fitted": 1260,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1252,
+          "fitted": 1252,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1254,
+          "fitted": 1254,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1187,
+          "fitted": 1187,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1212,
+          "fitted": 1212,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1231,
+          "fitted": 1231,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 956,
+          "fitted": 956,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 952,
+          "fitted": 952,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 949,
+          "fitted": 949,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 966,
+          "fitted": 966,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 951,
+          "fitted": 951,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 955,
+          "fitted": 955,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 929,
+          "fitted": 929,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 958,
+          "fitted": 958,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 940,
+          "fitted": 940,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 963,
+          "fitted": 963,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 877,
+          "fitted": 877,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 912,
+          "fitted": 912,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1225,
+          "fitted": 1225,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1261,
+          "fitted": 1261,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1258,
+          "fitted": 1258,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1252,
+          "fitted": 1252,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1233,
+          "fitted": 1233,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1251,
+          "fitted": 1251,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1221,
+          "fitted": 1221,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1265,
+          "fitted": 1265,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1259,
+          "fitted": 1259,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1188,
+          "fitted": 1188,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1162,
+          "fitted": 1160,
+          "singleton": 2
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1190,
+          "fitted": 1190,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 960,
+          "fitted": 960,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 956,
+          "fitted": 956,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 953,
+          "fitted": 953,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 957,
+          "fitted": 957,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 969,
+          "fitted": 969,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 959,
+          "fitted": 959,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 931,
+          "fitted": 931,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 962,
+          "fitted": 962,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 907,
+          "fitted": 907,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 967,
+          "fitted": 967,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 880,
+          "fitted": 880,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 873,
+          "fitted": 873,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1224,
+          "fitted": 1224,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1259,
+          "fitted": 1259,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1250,
+          "fitted": 1250,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1232,
+          "fitted": 1232,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1250,
+          "fitted": 1250,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1219,
+          "fitted": 1219,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1263,
+          "fitted": 1263,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1255,
+          "fitted": 1255,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1187,
+          "fitted": 1187,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1159,
+          "fitted": 1159,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1189,
+          "fitted": 1189,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 960,
+          "fitted": 960,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 956,
+          "fitted": 956,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 953,
+          "fitted": 953,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 957,
+          "fitted": 957,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 969,
+          "fitted": 969,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 959,
+          "fitted": 959,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 931,
+          "fitted": 931,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 962,
+          "fitted": 962,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 907,
+          "fitted": 907,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 967,
+          "fitted": 967,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 880,
+          "fitted": 880,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 873,
+          "fitted": 873,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1221,
+          "fitted": 1221,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1254,
+          "fitted": 1254,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1247,
+          "fitted": 1247,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1231,
+          "fitted": 1231,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1247,
+          "fitted": 1247,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1217,
+          "fitted": 1217,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1260,
+          "fitted": 1260,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1252,
+          "fitted": 1252,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1254,
+          "fitted": 1254,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1184,
+          "fitted": 1184,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1157,
+          "fitted": 1157,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1188,
+          "fitted": 1188,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 956,
+          "fitted": 956,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 952,
+          "fitted": 952,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 949,
+          "fitted": 949,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 966,
+          "fitted": 966,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 951,
+          "fitted": 951,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 955,
+          "fitted": 955,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 928,
+          "fitted": 928,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 958,
+          "fitted": 958,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 904,
+          "fitted": 904,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 963,
+          "fitted": 963,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 877,
+          "fitted": 877,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 869,
+          "fitted": 869,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 435,
+          "fitted": 434,
+          "singleton": 1
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1261,
+          "fitted": 1261,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1256,
+          "fitted": 1256,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 284,
+          "fitted": 284,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 306,
+          "fitted": 305,
+          "singleton": 1
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1253,
+          "fitted": 1253,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 427,
+          "fitted": 427,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1258,
+          "fitted": 1258,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1246,
+          "fitted": 1246,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1258,
+          "fitted": 1258,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 356,
+          "fitted": 356,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 292,
+          "fitted": 292,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 373,
+          "fitted": 373,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 157,
+          "fitted": 156,
+          "singleton": 1
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 953,
+          "fitted": 953,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 285,
+          "fitted": 285,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 191,
+          "fitted": 191,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 958,
+          "fitted": 958,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 274,
+          "fitted": 274,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 963,
+          "fitted": 963,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 254,
+          "fitted": 254,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 965,
+          "fitted": 965,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 242,
+          "fitted": 242,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 174,
+          "fitted": 174,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 433,
+          "fitted": 433,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1259,
+          "fitted": 1259,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1255,
+          "fitted": 1255,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 283,
+          "fitted": 283,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 305,
+          "fitted": 305,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1252,
+          "fitted": 1252,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 427,
+          "fitted": 427,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1256,
+          "fitted": 1256,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1244,
+          "fitted": 1244,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1256,
+          "fitted": 1256,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 356,
+          "fitted": 356,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 292,
+          "fitted": 292,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 373,
+          "fitted": 373,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 156,
+          "fitted": 156,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 953,
+          "fitted": 953,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 285,
+          "fitted": 285,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 191,
+          "fitted": 191,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 958,
+          "fitted": 958,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 274,
+          "fitted": 274,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 963,
+          "fitted": 963,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 254,
+          "fitted": 254,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 965,
+          "fitted": 965,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 242,
+          "fitted": 242,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 174,
+          "fitted": 174,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 432,
+          "fitted": 432,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1252,
+          "fitted": 1252,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 283,
+          "fitted": 283,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 305,
+          "fitted": 305,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1249,
+          "fitted": 1249,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 427,
+          "fitted": 427,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1253,
+          "fitted": 1253,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1241,
+          "fitted": 1241,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1253,
+          "fitted": 1253,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 356,
+          "fitted": 356,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 292,
+          "fitted": 292,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 373,
+          "fitted": 373,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 156,
+          "fitted": 156,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 950,
+          "fitted": 950,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 949,
+          "fitted": 949,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 285,
+          "fitted": 285,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 951,
+          "fitted": 951,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 191,
+          "fitted": 191,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 274,
+          "fitted": 274,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 959,
+          "fitted": 959,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 254,
+          "fitted": 254,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 961,
+          "fitted": 961,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 242,
+          "fitted": 242,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 173,
+          "fitted": 173,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1224,
+          "fitted": 1224,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1260,
+          "fitted": 1260,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1251,
+          "fitted": 1251,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1234,
+          "fitted": 1234,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1251,
+          "fitted": 1251,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1220,
+          "fitted": 1220,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1264,
+          "fitted": 1264,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1256,
+          "fitted": 1256,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1257,
+          "fitted": 1257,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1188,
+          "fitted": 1188,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1213,
+          "fitted": 1212,
+          "singleton": 1
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1230,
+          "fitted": 1230,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 960,
+          "fitted": 960,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 952,
+          "fitted": 952,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 957,
+          "fitted": 957,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 969,
+          "fitted": 969,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 959,
+          "fitted": 959,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 929,
+          "fitted": 929,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 961,
+          "fitted": 961,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 941,
+          "fitted": 941,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 967,
+          "fitted": 967,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 879,
+          "fitted": 879,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 915,
+          "fitted": 915,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1223,
+          "fitted": 1223,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1258,
+          "fitted": 1258,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1256,
+          "fitted": 1256,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1249,
+          "fitted": 1249,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1233,
+          "fitted": 1233,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1250,
+          "fitted": 1250,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1218,
+          "fitted": 1218,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1262,
+          "fitted": 1262,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1254,
+          "fitted": 1254,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1255,
+          "fitted": 1255,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1187,
+          "fitted": 1187,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1211,
+          "fitted": 1211,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1229,
+          "fitted": 1229,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 960,
+          "fitted": 960,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 952,
+          "fitted": 952,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 957,
+          "fitted": 957,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 969,
+          "fitted": 969,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 959,
+          "fitted": 959,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 929,
+          "fitted": 929,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 961,
+          "fitted": 961,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 941,
+          "fitted": 941,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 967,
+          "fitted": 967,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 879,
+          "fitted": 879,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 915,
+          "fitted": 915,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "balance_sheets",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 2002,
+          "after_rules": 1253,
+          "complete": 1220,
+          "fitted": 1220,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1997,
+          "after_rules": 1371,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2004,
+          "after_rules": 1282,
+          "complete": 1256,
+          "fitted": 1256,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1993,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2009,
+          "after_rules": 1276,
+          "complete": 1253,
+          "fitted": 1253,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2008,
+          "after_rules": 1271,
+          "complete": 1246,
+          "fitted": 1246,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1994,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1267,
+          "complete": 1232,
+          "fitted": 1232,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2010,
+          "after_rules": 1273,
+          "complete": 1247,
+          "fitted": 1247,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2003,
+          "after_rules": 1261,
+          "complete": 1216,
+          "fitted": 1216,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2006,
+          "after_rules": 1284,
+          "complete": 1259,
+          "fitted": 1259,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1995,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2007,
+          "after_rules": 1276,
+          "complete": 1251,
+          "fitted": 1251,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2005,
+          "after_rules": 1277,
+          "complete": 1252,
+          "fitted": 1252,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1998,
+          "after_rules": 1278,
+          "complete": 1184,
+          "fitted": 1184,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1999,
+          "after_rules": 1245,
+          "complete": 1209,
+          "fitted": 1209,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1992,
+          "after_rules": 1375,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2000,
+          "after_rules": 1270,
+          "complete": 1228,
+          "fitted": 1228,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1990,
+          "after_rules": 1337,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1996,
+          "after_rules": 1136,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2008,
+          "after_rules": 969,
+          "complete": 956,
+          "fitted": 956,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1994,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2010,
+          "after_rules": 964,
+          "complete": 950,
+          "fitted": 950,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2009,
+          "after_rules": 960,
+          "complete": 948,
+          "fitted": 948,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1996,
+          "after_rules": 901,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2002,
+          "after_rules": 970,
+          "complete": 954,
+          "fitted": 954,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1990,
+          "after_rules": 908,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1993,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2007,
+          "after_rules": 980,
+          "complete": 966,
+          "fitted": 966,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 974,
+          "complete": 951,
+          "fitted": 951,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1997,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1992,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2004,
+          "after_rules": 968,
+          "complete": 955,
+          "fitted": 955,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2003,
+          "after_rules": 953,
+          "complete": 926,
+          "fitted": 926,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2005,
+          "after_rules": 975,
+          "complete": 957,
+          "fitted": 957,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1995,
+          "after_rules": 1041,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2000,
+          "after_rules": 960,
+          "complete": 938,
+          "fitted": 938,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2006,
+          "after_rules": 976,
+          "complete": 963,
+          "fitted": 963,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1998,
+          "after_rules": 939,
+          "complete": 876,
+          "fitted": 876,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1999,
+          "after_rules": 930,
+          "complete": 911,
+          "fitted": 911,
+          "singleton": 0
+        }
+      ]
+    }
+  ],
+  "fits": {
+    "has_nursery/anchor": {
+      "outcome": "have_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 1,
+      "n": 28430,
+      "clusters": 2401,
+      "df": 2400,
+      "omitted": [],
+      "converged": true
+    },
+    "has_nursery/baseline_size": {
+      "outcome": "have_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 28411,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "has_nursery/common_rows": {
+      "outcome": "have_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 28411,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "has_nursery/altitude": {
+      "outcome": "have_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "altitudine_minima"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 28411,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "has_nursery/baseline_outcomes": {
+      "outcome": "have_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "pupils91",
+        "has_pupils91",
+        "spending_pre"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 3,
+      "n": 28333,
+      "clusters": 2392,
+      "df": 2391,
+      "omitted": [
+        "has_pupils91"
+      ],
+      "converged": true
+    },
+    "nursery_spend/anchor": {
+      "outcome": "share_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 4,
+      "n": 28248,
+      "clusters": 2401,
+      "df": 2400,
+      "omitted": [],
+      "converged": true
+    },
+    "nursery_spend/baseline_size": {
+      "outcome": "share_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 5,
+      "n": 28229,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "nursery_spend/common_rows": {
+      "outcome": "share_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 5,
+      "n": 28229,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "nursery_spend/altitude": {
+      "outcome": "share_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "altitudine_minima"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 5,
+      "n": 28229,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "nursery_spend/baseline_outcomes": {
+      "outcome": "share_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "pupils91",
+        "has_pupils91",
+        "spending_pre"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 6,
+      "n": 28151,
+      "clusters": 2392,
+      "df": 2391,
+      "omitted": [
+        "has_pupils91"
+      ],
+      "converged": true
+    },
+    "public_nursery/anchor": {
+      "outcome": "strutture_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 7,
+      "n": 17326,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "public_nursery/baseline_size": {
+      "outcome": "strutture_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 8,
+      "n": 17314,
+      "clusters": 2397,
+      "df": 2396,
+      "omitted": [],
+      "converged": true
+    },
+    "public_nursery/common_rows": {
+      "outcome": "strutture_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 8,
+      "n": 17314,
+      "clusters": 2397,
+      "df": 2396,
+      "omitted": [],
+      "converged": true
+    },
+    "public_nursery/altitude": {
+      "outcome": "strutture_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "altitudine_minima"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 8,
+      "n": 17314,
+      "clusters": 2397,
+      "df": 2396,
+      "omitted": [],
+      "converged": true
+    },
+    "public_nursery/baseline_outcomes": {
+      "outcome": "strutture_asilo",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "pupils91",
+        "has_pupils91",
+        "spending_pre"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 9,
+      "n": 17272,
+      "clusters": 2390,
+      "df": 2389,
+      "omitted": [
+        "has_pupils91"
+      ],
+      "converged": true
+    },
+    "local_services/anchor": {
+      "outcome": "share_spe_servizi",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 10,
+      "n": 28401,
+      "clusters": 2401,
+      "df": 2400,
+      "omitted": [],
+      "converged": true
+    },
+    "local_services/baseline_size": {
+      "outcome": "share_spe_servizi",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 11,
+      "n": 28382,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "local_services/common_rows": {
+      "outcome": "share_spe_servizi",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 11,
+      "n": 28382,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "local_services/altitude": {
+      "outcome": "share_spe_servizi",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "altitudine_minima"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 11,
+      "n": 28382,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "local_services/baseline_outcomes": {
+      "outcome": "share_spe_servizi",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "pupils91",
+        "has_pupils91",
+        "spending_pre"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 12,
+      "n": 28304,
+      "clusters": 2392,
+      "df": 2391,
+      "omitted": [
+        "has_pupils91"
+      ],
+      "converged": true
+    },
+    "local_dev/anchor": {
+      "outcome": "have_econ_dev",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 1,
+      "n": 28430,
+      "clusters": 2401,
+      "df": 2400,
+      "omitted": [],
+      "converged": true
+    },
+    "local_dev/baseline_size": {
+      "outcome": "have_econ_dev",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 28411,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "local_dev/common_rows": {
+      "outcome": "have_econ_dev",
+      "regressors": [
+        "layer1_matched_bomb",
+        "popolazione_residente",
+        "rural",
+        "superficie_ha",
+        "litorale"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 28411,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "local_dev/altitude": {
+      "outcome": "have_econ_dev",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "altitudine_minima"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 28411,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "local_dev/baseline_outcomes": {
+      "outcome": "have_econ_dev",
+      "regressors": [
+        "layer1_matched_bomb",
+        "pop91",
+        "rural",
+        "area91",
+        "litorale",
+        "pupils91",
+        "has_pupils91",
+        "spending_pre"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 3,
+      "n": 28333,
+      "clusters": 2392,
+      "df": 2391,
+      "omitted": [
+        "has_pupils91"
+      ],
+      "converged": true
+    }
+  }
+}

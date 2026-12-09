@@ -1,0 +1,392 @@
+# Each comparison points to its diagnostic or release record. Repeated explanations share YAML anchors.
+t1_inps_newentry_n:
+  paper_vs_anchor: &id001
+    cause: The restricted INPS worker records required by this target were exempted from release.
+    evidence: intake/rights.md
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+t1_inps_reentry_n:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+t3_empwomen_F:
+  anchor_vs_recode: &id002
+    cause: The tests use the same cluster denominator degrees of freedom. The finite-sample covariance correction
+      changes with the absorbed-degree convention and the list of equivalent fixed effects supplied to fixest.
+      Recomputing both configurations recovers the difference to the precision of the published test.
+    evidence: results/tier2/T2-03.json
+t3_empwomen_p:
+  anchor_vs_recode: *id002
+t3_gapemp_F:
+  anchor_vs_recode: *id002
+t3_gapemp_p:
+  anchor_vs_recode: *id002
+t3_womenlf_F:
+  anchor_vs_recode: *id002
+t3_womenlf_p:
+  anchor_vs_recode: *id002
+t5_hasnursery_mean:
+  anchor_vs_recode: &id007
+    cause: The Methods-based recode replaces the linear administrative and geographic controls with baseline characteristics
+      interacted with year. Refit results recover the coefficients and the resulting outcome-specific samples. The
+      outcome mean uses the resulting estimation sample.
+    evidence: results/tier2/T2-01.json
+t5_hasnursery_py_b:
+  paper_vs_recode: &id003
+    cause: The Methods-based recode replaces the linear administrative and geographic controls with baseline characteristics
+      interacted with year. Refit results recover the coefficients and the resulting outcome-specific samples.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id003
+t5_hasnursery_py_se:
+  anchor_vs_recode: &id004
+    cause: The Methods-based recode replaces the linear administrative and geographic controls with baseline characteristics
+      interacted with year. Refit results recover the coefficients and the resulting outcome-specific samples. The
+      ticket also isolates the fixed-effect degree count used in the clustered covariance.
+    evidence: results/tier2/T2-01.json
+t5_hasnursery_ry_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_hasnursery_ry_n:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_hasnursery_ry_se:
+  anchor_vs_recode: *id004
+t5_ihstpupils_ry_b:
+  paper_vs_recode: &id005
+    cause: The Methods-based recode adds altitude, rural status and population bin by year to the census model.
+      The refits reproduce the change in fitted rows and coefficients.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id005
+t5_ihstpupils_ry_se:
+  paper_vs_recode: &id006
+    cause: The Methods-based recode adds altitude, rural status and population bin by year to the census model.
+      The refits reproduce the change in fitted rows and coefficients. The ticket also isolates the fixed-effect
+      degree count used in the clustered covariance.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id006
+t5_localdev_mean:
+  anchor_vs_recode: *id007
+t5_localdev_py_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_localdev_py_se:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+t5_localdev_ry_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_localdev_ry_se:
+  anchor_vs_recode: *id004
+t5_localservices_py_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_localservices_py_se:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+t5_localservices_ry_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_localservices_ry_n:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_localservices_ry_se:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+t5_nurseryspend_mean:
+  anchor_vs_recode: *id007
+t5_nurseryspend_py_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_nurseryspend_py_se:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+t5_nurseryspend_ry_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_nurseryspend_ry_n:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_nurseryspend_ry_se:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+t5_publicnursery_mean:
+  anchor_vs_recode: *id007
+t5_publicnursery_py_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_publicnursery_py_se:
+  anchor_vs_recode: *id004
+t5_publicnursery_ry_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_publicnursery_ry_n:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+t5_publicnursery_ry_se:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+t5_pupils_mean:
+  paper_vs_recode: &id008
+    cause: The Methods-based recode adds altitude, rural status and population bin by year to the census model.
+      The refits reproduce the change in fitted rows and coefficients. The outcome mean uses the resulting estimation
+      sample.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id008
+t5_pupils_py_b:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+t5_pupils_py_se:
+  paper_vs_anchor: &id009
+    cause: Unresolved journal standard error. The deposited Stata workbook agrees with the translated regression
+      at workbook precision.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode: &id010
+    cause: Unresolved journal standard error. The deposited Stata workbook agrees with the translated regression
+      at workbook precision. The recode also adds baseline characteristics interacted with year and uses a different
+      finite-sample adjustment.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode: *id006
+t5_pupils_ry_b:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+t5_pupils_ry_n:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+t5_pupils_ry_se:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id010
+  anchor_vs_recode: *id006
+t5_revlocaltax_py_se:
+  paper_vs_recode: &id011
+    cause: The translated model uses the period reghdfe absorbed-degree count. The recode uses the fixest nonnested
+      small-sample correction. Applying both conventions to the same fitted specification reproduces the standard-error
+      shift at printed precision.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id011
+t5_revlocaltax_ry_se:
+  paper_vs_recode: *id011
+  anchor_vs_recode: *id011
+t5_revtransfers_ry_se:
+  paper_vs_recode: *id011
+  anchor_vs_recode: *id011
+t5_sharebelow3nursery_ry_b:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+t5_sharebelow3nursery_ry_se:
+  paper_vs_recode: *id006
+  anchor_vs_recode: *id006
+t5_sharepopnursery_ry_b:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+t5_sharepopnursery_ry_se:
+  paper_vs_recode: *id006
+  anchor_vs_recode: *id006
+txt_p15_n_distant:
+  paper_vs_anchor: &id012
+    cause: Unresolved source of the extra municipality in the article. Counts from both the released map and the
+      census treatment flags agree.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode: *id012
+txt_p15_womenlf_prenonlinear_max_b:
+  paper_vs_anchor: &id013
+    cause: Unresolved reporting calculation. The cited full-period event series gives a different pre-reform maximum.
+      Restricting the fit to the pre-period changes that maximum and recovers the printed percentage at its precision.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode: *id013
+txt_p15_womenlf_prenonlinear_max_pct:
+  paper_vs_anchor: *id013
+  paper_vs_recode: *id013
+  anchor_vs_recode:
+    cause: The same full event coefficient is scaled by the pre-only linear-model sample mean in the anchor and
+      by the pre-period mean of the full event sample in the recode.
+    evidence: results/tier2/T2-03.json
+txt_p18_revlocaltax_eur:
+  paper_vs_anchor: &id014
+    cause: The equal-year average of post-reform event coefficients differs from the pooled post-reform coefficient.
+      The pooled coefficient rounds to the article value. The prose does not specify the averaging calculation.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode: *id014
+txt_p18_revtransfers_eur:
+  paper_vs_anchor: *id014
+  anchor_vs_recode: *id014
+txt_p21_welfare_education_police_hi_sd:
+  paper_vs_anchor: &id015
+    cause: Unresolved reporting calculation. Neither specification gives the printed endpoint when the three spending
+      coefficients are divided by the respective fitted outcome standard deviations.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode: *id015
+  anchor_vs_recode: &id016
+    cause: Changing the municipal control specification and its fitted sample reproduces both ranges of coefficients
+      standardized by the fitted outcome standard deviations.
+    evidence: results/tier2/T2-03.json
+txt_p21_welfare_education_police_lo_sd:
+  paper_vs_anchor: *id015
+  paper_vs_recode: *id015
+  anchor_vs_recode: *id016
+txt_p22_hasnursery_pct:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+txt_p22_hasnursery_pp:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+txt_p22_localdev_pct:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+txt_p22_localdev_pp:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+txt_p22_localservices_pp:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+txt_p23_hasnursery_pct:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+txt_p23_hasnursery_pp:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+txt_p23_ihstpupils_b:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+txt_p23_nurseryspend_pct:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+txt_p23_publicnursery_b:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+txt_p23_publicnursery_pct:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+txt_p23_pupils_b:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+txt_p23_pupils_pct:
+  paper_vs_recode: *id008
+  anchor_vs_recode: *id008
+txt_p23_sharebelow3nursery_pct:
+  paper_vs_recode: *id008
+  anchor_vs_recode: *id008
+txt_p23_sharebelow3nursery_pp:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+txt_p23_sharepopnursery_pct:
+  paper_vs_recode: *id008
+  anchor_vs_recode: *id008
+txt_p23_sharepopnursery_pp:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+txt_p24_menlf_post_pct:
+  anchor_vs_recode: &id017
+    cause: The anchor uses the pre-only table estimation sample for the reference mean. The recode uses pre-reform
+      observations of the full event-study estimation sample.
+    evidence: results/tier2/T2-03.json
+txt_p24_womenlf_2001_pct:
+  anchor_vs_recode: *id017
+txt_p24_womenlf_2011_pct:
+  anchor_vs_recode: *id017
+txt_p24_womenlf_topq_2001_b:
+  paper_vs_recode: &id018
+    cause: Changing the quartile reference population, tie rule and missing-value coding in the same model reproduces
+      the subgroup coefficient from the recode.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode: *id018
+txt_p24_womenlf_topq_2001_pct:
+  paper_vs_anchor: &id019
+    cause: Rounding the subgroup headcount before dividing by the pooled pre-reform mean recovers the printed percentage.
+      The source does not document the rounding order.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode: &id020
+    cause: Changing the quartile reference population, tie rule and missing-value coding in the same model reproduces
+      the subgroup coefficient from the recode. The recode also divides by the pre-period mean of its own fitted
+      sample. The printed percentages can be reconstructed from the original rounded subgroup counts.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode: &id021
+    cause: Changing the quartile reference population, tie rule and missing-value coding in the same model reproduces
+      the subgroup coefficient from the recode. The recode also divides by the pre-period mean of its own fitted
+      sample.
+    evidence: results/tier2/T2-02.json
+txt_p24_womenlf_topq_2011_b:
+  paper_vs_recode: *id018
+  anchor_vs_recode: *id018
+txt_p24_womenlf_topq_2011_pct:
+  paper_vs_anchor: *id019
+  paper_vs_recode: *id020
+  anchor_vs_recode: *id021
+txt_p25_shareempwomen_2001_pct:
+  anchor_vs_recode: &id023
+    cause: Dividing the same coefficient by the full-sample mean or by the pre-period mean reproduces the two computed
+      percentages.
+    evidence: results/tier2/T2-03.json
+txt_p25_shareempwomen_2001_pp:
+  paper_vs_anchor: &id022
+    cause: Unresolved printed employment-rate summary. Both implementations recover the same event coefficient.
+      The deposited rate model and the two tested reference means do not account for the printed discrepancy.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode: *id022
+txt_p25_shareempwomen_2011_pct:
+  paper_vs_anchor: *id022
+  paper_vs_recode: *id022
+  anchor_vs_recode: *id023
+txt_p25_shareempwomen_2011_pp:
+  paper_vs_anchor: *id022
+  paper_vs_recode: *id022
+txt_p29_newentry_2528_pct:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p31_days_pct:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p31_outprov_pct:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p31_reentry_3040_hi_pct:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p31_reentry_3040_lo_pct:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p31_wage_hi_eur:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p31_wage_hi_pct:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p31_wage_lo_eur:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p31_wage_lo_pct:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+txt_p33_femaleemp_upto_pct:
+  paper_vs_anchor: &id024
+    cause: The conclusion names employment but the deposited subgroup figure models labour-force participation.
+      The independent recode estimates a new employment model.
+    evidence: analysis/01_anchor/PATCHES.md
+  paper_vs_recode:
+    cause: Unresolved printed employment percentage. The released subgroup calculation uses labour-force participation,
+      while the recode fits employment literally. These outcomes give different subgroup effects.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode: *id024
+txt_p33_pupils_pct:
+  paper_vs_recode: *id008
+  anchor_vs_recode: *id008
+txt_p3_nurseryspend_pct:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+txt_p3_publicnursery_pct:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+txt_p3_pupils_pct:
+  paper_vs_recode: *id008
+  anchor_vs_recode: *id008
+txt_p3_womenlf_upto_pct:
+  paper_vs_recode: *id020
+  anchor_vs_recode: *id021

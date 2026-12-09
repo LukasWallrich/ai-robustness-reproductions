@@ -1,0 +1,115 @@
+{
+  "generated": [
+    "results/repro_anchor.json",
+    "results/repro_recode.json",
+    "results/concordance.json",
+    "results/verdicts.json",
+    "results/tier1/*.json",
+    "results/tier2/*.json",
+    "manuscript/figures/labour_force.png",
+    "results/prose_audit.json",
+    "results/render_receipt.json",
+    "manuscript/rendered/*"
+  ],
+  "retained": [
+    "results/MANIFEST.sha256"
+  ],
+  "roles": [
+    {
+      "path": "results/render_receipt.json",
+      "leaf": "*",
+      "role": "ignore",
+      "reason": "timestamps and digests of files that embed build metadata; rendered text is compared instead"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/environment/BLAS",
+      "role": "ignore",
+      "reason": "host-specific filesystem path to the shared BLAS library"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/environment/platform",
+      "role": "ignore",
+      "reason": "host platform identifier string"
+    },
+    {
+      "path": "results/repro_recode.json",
+      "leaf": "/environment/platform",
+      "role": "ignore",
+      "reason": "host platform identifier string"
+    },
+    {
+      "path": "results/tier1/T1-05.json",
+      "leaf": "/reported/per_child/rate_ratio/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-05.json",
+      "leaf": "/fits/per_child/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-05.json",
+      "leaf": "/reported/per_child/log_rate_ratio/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/cells/*/alternative/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/fits/*/poisson/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/reported/*/log_effect/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/reported/*/proportional/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/reported/lf_pre_log/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/reported/emp_pre_log/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/reported/other_interval_levels/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/reported/*/treated_fitted_sum",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/reported/ihst/log_effect/*",
+      "role": "iterative",
+      "reason": "iterative Poisson pseudo-maximum likelihood solver (fixest::fepois, convergence tolerance 1e-8)"
+    }
+  ]
+}

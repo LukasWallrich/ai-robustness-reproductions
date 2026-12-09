@@ -1,0 +1,375 @@
+{
+  "id": "T2-03",
+  "status": "confirmed",
+  "trigger": "Printed prose summaries and pupils standard errors disagreed with the translated anchor.",
+  "question": "Which deposited outputs and reporting calculations reproduce the discrepant targets?",
+  "finding": "The deposited pupils standard errors agree with the translation, and pooled fiscal coefficients reproduce the printed fiscal changes at their stated precision.",
+  "results": {
+    "geographic_counts": {
+      "map": {
+        "adjacent": 1384,
+        "distant": 1057
+      },
+      "census": {
+        "adjacent": 1384,
+        "distant": 1057
+      }
+    },
+    "workbook": {
+      "ry": {
+        "workbook_se": 0.637,
+        "paper_se": 0.746,
+        "translated_se": 0.637311245316484
+      },
+      "py": {
+        "workbook_se": 0.766,
+        "paper_se": 0.775,
+        "translated_se": 0.766463810868336
+      }
+    },
+    "pretrend": {
+      "lf": {
+        "deposit_wald": {
+          "f": 0.221793797673922,
+          "p": 0.926364136432376,
+          "df_num": 4,
+          "df_den": 2392
+        },
+        "recode_cr1_only": {
+          "f": 0.22148984043514,
+          "p": 0.926537152043967,
+          "df_num": 4,
+          "df_den": 2392
+        },
+        "recode_wald": {
+          "stat": 0.221565829592975,
+          "p": 0.926493910600147,
+          "df1": 4,
+          "df2": 2392
+        }
+      },
+      "pre_only": {
+        "term": "layer1_matched_bomb_1971",
+        "selected_event": {
+          "fit": "pre/lf",
+          "estimate": 2.75144748590373,
+          "se": 11.129051448457,
+          "ci": [-15.5613054256967, 21.0642003975041],
+          "ci_level": 90,
+          "df": 2392,
+          "p": 0.804750605377907,
+          "other_ci": [-19.0721352883172, 24.5750302601246],
+          "other_ci_level": 95
+        },
+        "max_absolute": 2.75144748590373,
+        "percent_of_pre_mean": 0.613337538201298,
+        "pre_mean": 448.602492841502,
+        "interval_scope": "Pointwise interval for the selected event."
+      },
+      "full": {
+        "term": "layer1_matched_bomb_1971",
+        "selected_event": {
+          "fit": "full/lf",
+          "estimate": 2.99912231180853,
+          "se": 11.1349730158765,
+          "ci": [-15.3233596774216, 21.3216043010386],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.787689253924191,
+          "other_ci": [-18.8360493387087, 24.8342939623257],
+          "other_ci_level": 95
+        },
+        "max_absolute": 2.99912231180853,
+        "percent_of_pre_mean": 0.668547847964848,
+        "pre_mean": 448.602492841502,
+        "interval_scope": "Pointwise interval for the selected event."
+      },
+      "emp": {
+        "deposit_wald": {
+          "f": 0.200603569744456,
+          "p": 0.938097137917262,
+          "df_num": 4,
+          "df_den": 2392
+        },
+        "recode_cr1_only": {
+          "f": 0.200328652646734,
+          "p": 0.93824480410304,
+          "df_num": 4,
+          "df_den": 2392
+        },
+        "recode_wald": {
+          "stat": 0.200397381779175,
+          "p": 0.938207898997434,
+          "df1": 4,
+          "df2": 2392
+        }
+      },
+      "gap_emp": {
+        "deposit_wald": {
+          "f": 0.0848974796183909,
+          "p": 0.987108786149782,
+          "df_num": 4,
+          "df_den": 2392
+        },
+        "recode_cr1_only": {
+          "f": 0.0847811318947169,
+          "p": 0.987142126447295,
+          "df_num": 4,
+          "df_den": 2392
+        },
+        "recode_wald": {
+          "stat": 0.0848102187763653,
+          "p": 0.987133794945233,
+          "df1": 4,
+          "df2": 2392
+        }
+      }
+    },
+    "attivi_f_denominators": {
+      "table_pre_mean": 448.602492841502,
+      "event_pre_mean": 448.727333950669,
+      "post_coefficients": [
+        15.3016793698573,
+        22.7800688164642
+      ]
+    },
+    "attivi_m_denominators": {
+      "table_pre_mean": 1049.54859356577,
+      "event_pre_mean": 1049.7122653422,
+      "post_coefficients": [
+        8.4907470120109,
+        7.82184197766623
+      ]
+    },
+    "tax": {
+      "pooled": {
+        "fit": "tax/pooled",
+        "estimate": 12.3212448275498,
+        "se": 4.48068275594702,
+        "ci": [3.53482020129163, 21.1076694538081],
+        "ci_level": 95,
+        "df": 2391,
+        "p": 0.0060069616193314,
+        "other_ci": [4.94832092106086, 19.6941687340388],
+        "other_ci_level": 90
+      },
+      "equal_year": {
+        "fit": "tax/events",
+        "estimate": 12.897835209518,
+        "se": 4.45780993320608,
+        "ci": [4.15626319701299, 21.639407222023],
+        "ci_level": 95,
+        "df": 2391,
+        "p": 0.00384651301493698,
+        "other_ci": [5.56254833086184, 20.2331220881742],
+        "other_ci_level": 90
+      },
+      "pooled_minus_equal_year": {
+        "estimate": -0.576590381968161,
+        "se": 1.36949795185833,
+        "df": 2391,
+        "ci": [-3.26211649154317, 2.10893572760684],
+        "ci_level": 95
+      }
+    },
+    "transfers": {
+      "pooled": {
+        "fit": "transfers/pooled",
+        "estimate": -19.3570988405798,
+        "se": 5.65463241118881,
+        "ci": [-30.4455878446638, -8.26860983649584],
+        "ci_level": 95,
+        "df": 2391,
+        "p": 0.000629238575039564,
+        "other_ci": [-28.6617465377475, -10.0524511434121],
+        "other_ci_level": 90
+      },
+      "equal_year": {
+        "fit": "transfers/events",
+        "estimate": -21.6671219928402,
+        "se": 6.35021048437885,
+        "ci": [-34.1196094419492, -9.21463454373119],
+        "ci_level": 95,
+        "df": 2391,
+        "p": 0.000655528632760452,
+        "other_ci": [-32.1163372668678, -11.2179067188126],
+        "other_ci_level": 90
+      },
+      "pooled_minus_equal_year": {
+        "estimate": 2.31002315226039,
+        "se": 3.11712314459193,
+        "df": 2391,
+        "ci": [-3.80252019269538, 8.42256649721615],
+        "ci_level": 95
+      }
+    },
+    "share_sociale": {
+      "deposited": {
+        "outcome_sd": 7.37063617242245,
+        "standardized": {
+          "fit": "share_sociale/deposited",
+          "estimate": 0.125023585758146,
+          "ci": [0.0622967621470415, 0.187750409369251],
+          "ci_level": 95,
+          "df": 2400,
+          "p": 9.54575141697223e-05,
+          "other_ci": [0.0723878069060109, 0.177659364610282],
+          "other_ci_level": 90
+        }
+      },
+      "recode": {
+        "outcome_sd": 7.37092224668337,
+        "standardized": {
+          "fit": "share_sociale/recode",
+          "estimate": 0.0101519506949245,
+          "ci": [-0.0471743601273202, 0.0674782615171692],
+          "ci_level": 95,
+          "df": 2391,
+          "p": 0.728421313945693,
+          "other_ci": [-0.0379520899712891, 0.0582559913611382],
+          "other_ci_level": 90
+        }
+      }
+    },
+    "share_istruzione": {
+      "deposited": {
+        "outcome_sd": 5.05212762943686,
+        "standardized": {
+          "fit": "share_istruzione/deposited",
+          "estimate": 0.0677582920945878,
+          "ci": [-0.00132191634786774, 0.136838500537043],
+          "ci_level": 95,
+          "df": 2400,
+          "p": 0.0545444656209737,
+          "other_ci": [0.00979121572579816, 0.125725368463377],
+          "other_ci_level": 90
+        }
+      },
+      "recode": {
+        "outcome_sd": 5.05233883032692,
+        "standardized": {
+          "fit": "share_istruzione/recode",
+          "estimate": -0.0749849567078661,
+          "ci": [-0.137839029902644, -0.0121308835130877],
+          "ci_level": 95,
+          "df": 2391,
+          "p": 0.0193954825098496,
+          "other_ci": [-0.12772749062696, -0.0222424227887717],
+          "other_ci_level": 90
+        }
+      }
+    },
+    "share_polizia": {
+      "deposited": {
+        "outcome_sd": 2.91592925058815,
+        "standardized": {
+          "fit": "share_polizia/deposited",
+          "estimate": 0.121657846910154,
+          "ci": [0.0549755459857413, 0.188340147834567],
+          "ci_level": 95,
+          "df": 2400,
+          "p": 0.000353572761137231,
+          "other_ci": [0.0657029197713348, 0.177612774048974],
+          "other_ci_level": 90
+        }
+      },
+      "recode": {
+        "outcome_sd": 2.91910957988233,
+        "standardized": {
+          "fit": "share_polizia/recode",
+          "estimate": 0.0712851300123029,
+          "ci": [0.00403680066317359, 0.138533459361432],
+          "ci_level": 95,
+          "df": 2391,
+          "p": 0.0377541369999321,
+          "other_ci": [0.0148552582248761, 0.12771500179973],
+          "other_ci_level": 90
+        }
+      }
+    },
+    "subgroup_percent": {
+      "2001": {
+        "effect": 58.3595927749371,
+        "pre_mean": 448.602492841502,
+        "percentage": 13.0091993928256,
+        "using_rounded_count": 12.9290409495099
+      },
+      "2011": {
+        "effect": 88.3718149888351,
+        "pre_mean": 448.602492841502,
+        "percentage": 19.6993588753993,
+        "using_rounded_count": 19.6164759233943
+      }
+    },
+    "employment_rate_2001": {
+      "change_pp": {
+        "fit": "employment_rate",
+        "estimate": 0.66173328832877,
+        "se": 0.296841472352041,
+        "ci": [0.173283740846982, 1.15018283581056],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.0258897438701863,
+        "other_ci": [0.0796407684315543, 1.24382580822599],
+        "other_ci_level": 95
+      },
+      "full_mean": 35.9228833911421,
+      "pre_mean": 32.5173218088492,
+      "percent_full": {
+        "fit": "employment_rate",
+        "estimate": 1.8420940243676,
+        "ci": [0.482377037945987, 3.20181101078921],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.0258897438701863,
+        "other_ci": [0.221699264962657, 3.46248878377254],
+        "other_ci_level": 95
+      },
+      "percent_pre": {
+        "fit": "employment_rate",
+        "estimate": 2.03501780441428,
+        "ci": [0.532896718449381, 3.53713889037919],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.0258897438701863,
+        "other_ci": [0.244917982174907, 3.82511762665366],
+        "other_ci_level": 95
+      }
+    },
+    "employment_rate_2011": {
+      "change_pp": {
+        "fit": "employment_rate",
+        "estimate": 1.56323104917045,
+        "se": 0.499792011870923,
+        "ci": [0.740828505149091, 2.38563359319181],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.00178257046444228,
+        "other_ci": [0.583161824647065, 2.54330027369383],
+        "other_ci_level": 95
+      },
+      "full_mean": 35.9228833911421,
+      "pre_mean": 32.5173218088492,
+      "percent_full": {
+        "fit": "employment_rate",
+        "estimate": 4.35163021895929,
+        "ci": [2.06227461499308, 6.6409858229255],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.00178257046444228,
+        "other_ci": [1.62337142677935, 7.07988901113924],
+        "other_ci_level": 95
+      },
+      "percent_pre": {
+        "fit": "employment_rate",
+        "estimate": 4.80737945873831,
+        "ci": [2.27825806043929, 7.33650085703733],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.00178257046444228,
+        "other_ci": [1.79338823804476, 7.82137067943186],
+        "other_ci_level": 95
+      }
+    }
+  }
+}

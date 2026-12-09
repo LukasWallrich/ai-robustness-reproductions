@@ -1,0 +1,460 @@
+{
+  "id": "T2-02",
+  "status": "confirmed",
+  "trigger": "The young-parent subgroup effects differed across implementations.",
+  "question": "Does changing only membership coding account for the coefficient difference?",
+  "finding": "Changing the quartile reference population, tie rule and missing-value coding together reproduces the independent subgroup coefficients.",
+  "results": {
+    "matched_cutoff": 19.2074199443396,
+    "classification": [
+      {
+        "sample_arm": "control",
+        "top4": 0,
+        "matched_group": 0,
+        "municipalities": 764
+      },
+      {
+        "sample_arm": "control",
+        "top4": 0,
+        "matched_group": 1,
+        "municipalities": 16
+      },
+      {
+        "sample_arm": "treated",
+        "top4": 0,
+        "matched_group": 0,
+        "municipalities": 1051
+      },
+      {
+        "sample_arm": "treated",
+        "top4": 1,
+        "matched_group": 1,
+        "municipalities": 312
+      },
+      {
+        "sample_arm": "control",
+        "top4": 1,
+        "matched_group": 1,
+        "municipalities": 264
+      },
+      {
+        "sample_arm": "treated",
+        "top4": 0,
+        "matched_group": null,
+        "municipalities": 2
+      },
+      {
+        "sample_arm": "treated",
+        "top4": 0,
+        "matched_group": 1,
+        "municipalities": 15
+      },
+      {
+        "sample_arm": "control",
+        "top4": 0,
+        "matched_group": null,
+        "municipalities": 3
+      }
+    ],
+    "attivi_f_2001": {
+      "author_coding": {
+        "other": {
+          "fit": "attivi_f/top4",
+          "estimate": 0.767189667531156,
+          "se": 4.8641741020138,
+          "ci": [-7.23675809682824, 8.77113743189055],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.874688759916082,
+          "other_ci": [-8.77123276995787, 10.3056121050202],
+          "other_ci_level": 95
+        },
+        "top": {
+          "fit": "attivi_f/top4",
+          "estimate": 58.3595927749371,
+          "se": 24.8638808838962,
+          "ci": [17.4463360451732, 99.2728495047009],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0189979150511556,
+          "other_ci": [9.60266213632708, 107.116523413547],
+          "other_ci_level": 95
+        },
+        "difference": {
+          "fit": "attivi_f/top4",
+          "estimate": 57.5924031074059,
+          "se": 25.7829487318468,
+          "ci": [15.1668298172925, 100.017976397519],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0255921011128453,
+          "other_ci": [7.03322254956755, 108.151583665244],
+          "other_ci_level": 95
+        }
+      },
+      "recode_coding": {
+        "other": {
+          "fit": "attivi_f/matched_group",
+          "estimate": -0.518010114990275,
+          "se": 4.86900665612934,
+          "ci": [-8.529909796756, 7.49388956677545],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.915282400323103,
+          "other_ci": [-10.0659089695728, 9.02988873959224],
+          "other_ci_level": 95
+        },
+        "top": {
+          "fit": "attivi_f/matched_group",
+          "estimate": 59.9259719680507,
+          "se": 23.6828191535685,
+          "ci": [20.9561400001828, 98.8958039359186],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0114581958178247,
+          "other_ci": [13.485049242059, 106.366894694042],
+          "other_ci_level": 95
+        },
+        "difference": {
+          "fit": "attivi_f/matched_group",
+          "estimate": 60.443982083041,
+          "se": 24.6181985997659,
+          "ci": [19.9349929899954, 100.952971176087],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0141489807563829,
+          "other_ci": [12.1688231413921, 108.71914102469],
+          "other_ci_level": 95
+        }
+      },
+      "author_rows": 16675,
+      "recode_rows": 16675,
+      "recode_pre_mean": 448.727333950669,
+      "recode_percentage": {
+        "fit": "attivi_f/matched_group",
+        "estimate": 13.3546515743653,
+        "ci": [4.6701278069427, 22.039175341788],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.0114581958178247,
+        "other_ci": [3.00517669011479, 23.7041264586159],
+        "other_ci_level": 95
+      },
+      "top_effect_change": {
+        "estimate": 1.56637919311362,
+        "se": 3.15637903349637,
+        "df": 2397,
+        "ci": [-3.6274095937978, 6.76016798002503],
+        "ci_level": 90
+      },
+      "interaction_change": {
+        "estimate": 2.85157897563505,
+        "se": 4.06290102239858,
+        "df": 2397,
+        "ci": [-3.83388229138198, 9.53704024265208],
+        "ci_level": 90
+      },
+      "saved_recode_coefficient": 59.9259719678352
+    },
+    "attivi_f_2011": {
+      "author_coding": {
+        "other": {
+          "fit": "attivi_f/top4",
+          "estimate": 0.510376503982187,
+          "se": 8.99037027895922,
+          "ci": [-14.2831840441996, 15.303937052164],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.9547337474326,
+          "other_ci": [-17.1193274892726, 18.140080497237],
+          "other_ci_level": 95
+        },
+        "top": {
+          "fit": "attivi_f/top4",
+          "estimate": 88.3718149888351,
+          "se": 36.6847574249897,
+          "ci": [28.007429171261, 148.736200806409],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0160733937374864,
+          "other_ci": [16.4346873289726, 160.308942648698],
+          "other_ci_level": 95
+        },
+        "difference": {
+          "fit": "attivi_f/top4",
+          "estimate": 87.8614384848529,
+          "se": 38.4245592826697,
+          "ci": [24.6342268520102, 151.088650117696],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0223062546177975,
+          "other_ci": [12.5126391356054, 163.2102378341],
+          "other_ci_level": 95
+        }
+      },
+      "recode_coding": {
+        "other": {
+          "fit": "attivi_f/matched_group",
+          "estimate": -2.10098945242179,
+          "se": 9.00643681229909,
+          "ci": [-16.9209873136827, 12.7190084088392],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.815566676114428,
+          "other_ci": [-19.7621991810568, 15.5602202762133],
+          "other_ci_level": 95
+        },
+        "top": {
+          "fit": "attivi_f/matched_group",
+          "estimate": 92.9286177310971,
+          "se": 35.0836616451324,
+          "ci": [35.1988183240729, 150.658417138121],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.00813148916387578,
+          "other_ci": [24.1311655003762, 161.726069961818],
+          "other_ci_level": 95
+        },
+        "difference": {
+          "fit": "attivi_f/matched_group",
+          "estimate": 95.0296071835189,
+          "se": 36.8730488397328,
+          "ci": [34.3553898063678, 155.70382456067],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0100193940767197,
+          "other_ci": [22.7232486907327, 167.335965676305],
+          "other_ci_level": 95
+        }
+      },
+      "author_rows": 16675,
+      "recode_rows": 16675,
+      "recode_pre_mean": 448.727333950669,
+      "recode_percentage": {
+        "fit": "attivi_f/matched_group",
+        "estimate": 20.7093730869787,
+        "ci": [7.84414401818955, 33.5746021557679],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.00813148916387578,
+        "other_ci": [5.37769011928056, 36.0410560546769],
+        "other_ci_level": 95
+      },
+      "top_effect_change": {
+        "estimate": 4.55680274226199,
+        "se": 5.83939578178943,
+        "df": 2397,
+        "ci": [-5.0518621271787, 14.1654676117027],
+        "ci_level": 90
+      },
+      "interaction_change": {
+        "estimate": 7.16816869866597,
+        "se": 7.6526419202638,
+        "df": 2397,
+        "ci": [-5.42417378426038, 19.7605111815923],
+        "ci_level": 90
+      },
+      "saved_recode_coefficient": 92.9286177307861
+    },
+    "occupati_f_2001": {
+      "author_coding": {
+        "other": {
+          "fit": "occupati_f/top4",
+          "estimate": 1.55031850773177,
+          "se": 4.3778771021793,
+          "ci": [-5.65343261419483, 8.75406962965838],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.723275878929483,
+          "other_ci": [-7.03449780521813, 10.1351348206817],
+          "other_ci_level": 95
+        },
+        "top": {
+          "fit": "occupati_f/top4",
+          "estimate": 47.9978143473346,
+          "se": 19.0889681827212,
+          "ci": [16.5871162502488, 79.4085124444204],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0119875977646911,
+          "other_ci": [10.5652227903836, 85.4304059042856],
+          "other_ci_level": 95
+        },
+        "difference": {
+          "fit": "occupati_f/top4",
+          "estimate": 46.4474958396028,
+          "se": 20.1183181969443,
+          "ci": [13.3430130275182, 79.5519786516874],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0210440013027708,
+          "other_ci": [6.9963960907615, 85.8985955884442],
+          "other_ci_level": 95
+        }
+      },
+      "recode_coding": {
+        "other": {
+          "fit": "occupati_f/matched_group",
+          "estimate": 1.21529297450731,
+          "se": 4.42492087320318,
+          "ci": [-6.06586818209666, 8.49645413111127],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.783610821156081,
+          "other_ci": [-7.4617740169067, 9.89235996592131],
+          "other_ci_level": 95
+        },
+        "top": {
+          "fit": "occupati_f/matched_group",
+          "estimate": 47.0663548405283,
+          "se": 18.1493886577026,
+          "ci": [17.2017250545247, 76.9309846265319],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.00956450693073259,
+          "other_ci": [11.4762356612686, 82.656474019788],
+          "other_ci_level": 95
+        },
+        "difference": {
+          "fit": "occupati_f/matched_group",
+          "estimate": 45.851061866021,
+          "se": 19.2111748634562,
+          "ci": [14.2392739500791, 77.4628497819629],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0170780909439125,
+          "other_ci": [8.17882861017368, 83.5232951218683],
+          "other_ci_level": 95
+        }
+      },
+      "author_rows": 16675,
+      "recode_rows": 16675,
+      "recode_pre_mean": 394.563767993939,
+      "recode_percentage": {
+        "fit": "occupati_f/matched_group",
+        "estimate": 11.9287067537462,
+        "ci": [4.35968186891121, 19.4977316385811],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.00956450693073259,
+        "other_ci": [2.90858831757833, 20.948825189914],
+        "other_ci_level": 95
+      },
+      "top_effect_change": {
+        "estimate": -0.931459506806306,
+        "se": 1.96194812717897,
+        "df": 2397,
+        "ci": [-4.1598246921359, 2.29690567852329],
+        "ci_level": 90
+      },
+      "interaction_change": {
+        "estimate": -0.596433973581838,
+        "se": 2.47135267061112,
+        "df": 2397,
+        "ci": [-4.66301902338346, 3.47015107621978],
+        "ci_level": 90
+      },
+      "saved_recode_coefficient": null
+    },
+    "occupati_f_2011": {
+      "author_coding": {
+        "other": {
+          "fit": "occupati_f/top4",
+          "estimate": 0.59346702247506,
+          "se": 8.01929030197072,
+          "ci": [-12.6021915493746, 13.7891255943247],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.941012636888129,
+          "other_ci": [-15.1319936507742, 16.3189276957244],
+          "other_ci_level": 95
+        },
+        "top": {
+          "fit": "occupati_f/top4",
+          "estimate": 69.2788395661302,
+          "se": 31.4305217300932,
+          "ci": [17.5602437966905, 120.99743533557],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0276057089820098,
+          "other_ci": [7.64502724675014, 130.91265188551],
+          "other_ci_level": 95
+        },
+        "difference": {
+          "fit": "occupati_f/top4",
+          "estimate": 68.6853725436552,
+          "se": 33.1144933227494,
+          "ci": [14.1958190778812, 123.174926009429],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0381692470211671,
+          "other_ci": [3.74936912531017, 133.621375962],
+          "other_ci_level": 95
+        }
+      },
+      "recode_coding": {
+        "other": {
+          "fit": "occupati_f/matched_group",
+          "estimate": -0.562582854358169,
+          "se": 8.10788828636021,
+          "ci": [-13.9040284856775, 12.7788627769611],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.944687284706467,
+          "other_ci": [-16.4617801136123, 15.336614404896],
+          "other_ci_level": 95
+        },
+        "top": {
+          "fit": "occupati_f/matched_group",
+          "estimate": 70.5746945961567,
+          "se": 29.9627210989422,
+          "ci": [21.2713494599874, 119.878039732326],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0185821043334979,
+          "other_ci": [11.819172029632, 129.330217162681],
+          "other_ci_level": 95
+        },
+        "difference": {
+          "fit": "occupati_f/matched_group",
+          "estimate": 71.1372774505149,
+          "se": 31.7241512475925,
+          "ci": [18.9355173718113, 123.339037529218],
+          "ci_level": 90,
+          "df": 2397,
+          "p": 0.0250285731534986,
+          "other_ci": [8.9276711074659, 133.346883793564],
+          "other_ci_level": 95
+        }
+      },
+      "author_rows": 16675,
+      "recode_rows": 16675,
+      "recode_pre_mean": 394.563767993939,
+      "recode_percentage": {
+        "fit": "occupati_f/matched_group",
+        "estimate": 17.8867651621881,
+        "ci": [5.39110561725833, 30.3824247071179],
+        "ci_level": 90,
+        "df": 2397,
+        "p": 0.0185821043334979,
+        "other_ci": [2.99550363930364, 32.7780266850726],
+        "other_ci_level": 95
+      },
+      "top_effect_change": {
+        "estimate": 1.29585503002644,
+        "se": 3.79487115836119,
+        "df": 2397,
+        "ci": [-4.9485658905615, 7.54027595061439],
+        "ci_level": 90
+      },
+      "interaction_change": {
+        "estimate": 2.45190490685968,
+        "se": 4.89051052173091,
+        "df": 2397,
+        "ci": [-5.59537916152484, 10.4991889752442],
+        "ci_level": 90
+      },
+      "saved_recode_coefficient": null
+    }
+  }
+}

@@ -1,0 +1,261 @@
+---
+title: "Supplement: Less Certain Aggregate Female Labour-Supply Gains and Trend-Sensitive Nursery Enrolment in Bianchi et al. (2023)"
+format:
+  html: default
+  typst:
+    margin:
+      x: 1.8cm
+      y: 2.1cm
+    fontsize: 10pt
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("setup.R")
+source("report_helpers.R")
+```
+
+# A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
+
+*Key to recurring terms.* Throughout this supplement, **anchor** denotes the rerun of the original specification from our translated code; **leg** denotes one registered check applied to one claim; **cell** denotes one outcome-by-year contrast inside a leg; **gate** denotes a pre-registered sample-retention or support threshold; **engine** denotes the deterministic rule script (`scripts/verdict_engine.py`); and **ticket** denotes a post-registration diagnostic opened to investigate a discrepancy. Exhibits and sections from @bianchi2023 are prefixed with *original* (for example, original Table 5), whereas tables in this supplement are numbered Table S1 to Table S17.
+
+The pre-registered analysis plan was locked prior to opening any raw outcome data; @stbl-lock records the Git tag, commit hash, UTC timestamp, and SHA-256 plan digest (no public GitHub release URL is recorded prior to publication). Zero post-lock amendments were made, and zero software-bug workarounds were required. Internal target records and plan tables index PDF pages 1 to 35 of @bianchi2023, whereas the main manuscript cites published journal pages 1738 to 1772 (journal page equals PDF page plus 1737). <!-- allow-num: 256, 1, 35, 1737, 1738, 1772 -->
+
+Each directional comparison uses the rerun original estimate $b_0$ (interval width $w_0$), the alternative estimate $b_1$ with confidence interval $[lo, hi]$ at the registered confidence level (95% for original Table 5 nursery outcomes; 90% for original Figures 3, A4, and A9 labour outcomes), and a fixed descriptive benchmark $\delta = 0.5 \times b_0$, signed so that the predicted direction is positive (`gap_emp_post` is multiplied by −1, and mayoral-term slopes are multiplied by −1 per fewer term). <!-- allow-num: 0.5, -1, −1 --> The benchmark $\delta$ is treated as fixed, with no confidence interval computed for $b_1 - \delta$. Individual cells are classified as follows: `holds` if $lo > 0$ and $b_1 \ge \delta$; `weakened_smaller` if $lo > 0$ and $b_1 < \delta$; `weakened_uncertain` if $lo \le 0 \le hi$, $hi \ge \delta$, and $(hi - lo) \le 1.5 \times w_0$; `indeterminate` if $lo \le 0 \le hi$, $hi \ge \delta$, and $(hi - lo) > 1.5 \times w_0$ (or if a cell is infeasible); and `does_not_hold` if $hi < 0$ or if the interval includes zero and excludes $\delta$. <!-- allow-num: 0, 1.5 --> In the political-competition check (`T1-09-C4`), the anchor and alternative contrasts coincide numerically by construction ($-\beta_{\text{int}}$), and every cell holds. Under that check's registered nonpositive-anchor rule (`protocol/tier1_plan.md`), if a rerun interaction had pointed opposite to the claimed direction, the engine would have lacked a positive benchmark and returned `indeterminate` rather than `does_not_hold`. Every check leg combines its required cells by weakest-cell conjunction (leg labels appear alongside cell labels in Supplement Section C). Core legs aggregate by first match across the six-tier hierarchy in @stbl-hierarchy; separate sensitivity checks (`T1-05`, which is prior-informed and equally defensible) and retrospective diagnostics (`T2-01` to `T2-03`) never alter formal ratings. @stbl-summary gives the formal scorecard, @stbl-claims provides the verbatim claim ledger with published journal pages, @stbl-checks documents all registered checks, and @stbl-choices pairs each of the ten contested choices with its articulated alternative.
+
+::: {#stbl-hierarchy}
+```{r}
+hier_df <- data.frame(
+  Priority = 1:6,
+  Condition = c(
+    "No eligible core leg, or every core leg infeasible",
+    "At least one correction leg classified as does_not_hold",
+    "At least one equally defensible core leg classified as does_not_hold",
+    "A correction leg is indeterminate, or every core leg is indeterminate",
+    "Any core leg other than holds, or any unresolved threat recorded",
+    "Every core leg holds and no unresolved threats remain"
+  ),
+  Tier = c("Untested", "Not supported", "Fragile", "Indeterminate", "Qualified", "Robust"),
+  stringsAsFactors = FALSE
+)
+show_table(hier_df)
+```
+Six-tier aggregation rules applied sequentially to core legs (first match applies).
+:::
+
+::: {#stbl-lock}
+```{r}
+show_table(tbl_lock())
+```
+Registration record.
+:::
+
+::: {#stbl-summary}
+```{r}
+show_table(tbl_summary())
+```
+Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
+:::
+
+::: {#stbl-claims}
+```{r}
+show_table(tbl_claims_ledger())
+```
+Verbatim focal claim ledger, published journal page locations, and combination logic.
+:::
+
+::: {#stbl-checks}
+```{r}
+show_table(tbl_checks_wrapped())
+```
+Full specification of registered checks, standing, estimand relation, and blinding.
+:::
+
+::: {#stbl-choices}
+```{r}
+show_table(tbl_choices_complete())
+```
+Positions on the ten contested original choices and articulated alternatives before and after results.
+:::
+
+::: {.exhibit-note}
+*Note.* Each of the ten contested choices (`B1`–`B10`) is counted once. Choices `B6` and `B7` draw on the same Poisson count regression (`T1-06`) to address two distinct methodological questions: additive versus multiplicative functional form (`B6`) and unit-dependent inverse hyperbolic sine scaling with zeros (`B7`).
+:::
+
+# B. Value-by-Value Concordance and Software Translation {.unnumbered #sec-supp-concordance}
+
+Concordance compares each published value against both the translated original-code run (`paper_vs_anchor`) and the independent clean-room recode (`paper_vs_recode`). A value is classified as `Exact` when it falls within the printed rounding interval ($\pm 0.5 \times 10^{-d}$ for $d$ printed decimals; integer counts require exact equality) or satisfies a printed inequality; for stochastic estimators, the tolerance adds $3 \times \mathrm{MCSE}$, though all `r fmt_int(repro_count("computable"))` computable anchor targets in this study are deterministic (`r fmt_int(repro_exact_printed())` printed-precision matches and `r fmt_int(repro_exact_mcse())` Monte Carlo-toleranced matches). <!-- allow-num: 0.5, 10, 3, 5%, 1, 8 --> Values outside the rounding interval with the same sign and inferential conclusion within the larger of 5% or one printed unit are classified as `Minor deviation`; larger differences or sign/inference changes are `Material discrepancy`. Cross-implementation agreement (`anchor_vs_recode`: `r fmt_int(repro_count("Exact", "anchor_vs_recode"))` of `r fmt_int(repro_count("computable", "anchor_vs_recode"))` `Exact`) uses the rubric's deterministic numerical agreement tolerance (`max(1e-10, 1e-8 * max(|a|, |b|))` for closed-form estimators) rather than bit-for-bit identity. The clean-room recode has `r fmt_int(repro_count("computable", "paper_vs_recode"))` computable targets versus `r fmt_int(repro_count("computable"))` for the translation because it literally fitted a top-quartile female employment model for `txt_p33_femaleemp_upto_pct` (`r fmt_num(recode_val("txt_p33_femaleemp_upto_pct"), 1L)`%).
+
+Because Stata was unavailable in the sandboxed environment, the targeted deposited Stata scripts were faithfully translated into R `r .b()$state$host$tools$R` using `haven`, `data.table`, and `fixest` [@berge2019] without modifying any deposited `.do` file or `.dta` dataset (`anchor_mode = translated`). @stbl-mapping documents the estimator and finite-sample degrees-of-freedom mappings matching the period Stata `reghdfe` convention, verified directly against the period `reghdfe` Mata source and FAQ documented in `analysis/01_anchor/PATCHES.md`. Eleven targets (`t1_inps_newentry_n`, `t1_inps_reentry_n`, `txt_p29_newentry_2528_pct`, and all eight `txt_p31_*` targets) depend on the confidential INPS extract (`social_security.dta`), granted an editorial exemption by *The Economic Journal* (p. 1738, where the journal also verified the restricted scripts under temporary access) and described as non-redistributable in the replication README (p. 4, item 10). <!-- allow-num: 4, 10 --> One additional target (`txt_p33_femaleemp_upto_pct`, p. 1770) lacks a deposited source script because `figure_a4.do` estimates female labour-force participation only. @stbl-causes defines the fifteen concise attribution cause keys referenced in the value-by-value concordance (@stbl-concordance), which reports all `r fmt_int(repro_count("computable") + repro_unavailable())` targets.
+
+::: {#stbl-mapping}
+```{r}
+map_df <- data.frame(
+  `Stata 17 command` = c(
+    "use, drop if, if, gen, replace",
+    "reghdfe ..., absorb(...) cluster(pro_com)",
+    "reghdfe default dof(all) single-cluster CR1",
+    "testparm",
+    "xtile ..., n(k) and egen min()",
+    "lincomest, level(90) followed by parmest",
+    "Preserved author-code quirks"
+  ),
+  `R 4.6.1 translation` = c(
+    "haven::read_dta() and data.table operations preserving Stata missing-above-numbers ordering and positional varlists",
+    "fixest::feols() with unweighted OLS, complete cases over model and cluster variables, and iterative singleton removal",
+    "Raw fixest sandwich scaled by (N-1)/(N-K) x G/(G-1); K excludes cluster-nested FEs and uses pairwise bipartite mobility-group counts; df = min(G-1, N - slopes - absorbed) (period reghdfe Mata source)",
+    "Clustered Wald quadratic form divided by retained tested terms, evaluated on F(df1, df2) with model denominator df",
+    "quantile(type = 2) with strict greater-than bin boundaries allocating ties to the lower bin; missing 1991 moderator coded to 0",
+    "Exact linear combinations from clustered covariance; 90% registered test level (lincomest) alongside default 95% bare parmest plot bounds (appendix graphic unavailable)",
+    "Retained stale outreg2 locals (table_2.do, table_a7.do), duplicated absorbs (figure_a6.do, no coefficient effect), and uncleaned panel C size controls (table_5.do)"
+  ),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+show_table(map_df)
+```
+Stata-to-R software and estimator mapping for the translated original-code reproduction (verified in analysis/01_anchor/PATCHES.md).
+:::
+
+::: {#stbl-causes}
+```{r}
+show_table(tbl_concordance_causes())
+```
+Key to attributed causes referenced in the value-by-value concordance (Table S9).
+:::
+
+```{=typst}
+#block[
+#show table: set text(size: 7.6pt, hyphenate: false)
+#set table(inset: (x: 3pt, y: 3pt))
+```
+
+::: {#stbl-concordance}
+```{r}
+show_table(tbl_concordance_compact())
+```
+Reported values against the translated original code and the independent clean-room recode (cause keys defined in Table S8).
+:::
+
+```{=typst}
+]
+```
+
+# C. Full Results and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
+
+@stbl-tier1 reports every labelled cell across all nine registered checks (`r fmt_int(n_labelled_cells())` cells across `r fmt_int(length(.b()$verdicts$checks))` legs), including primary intervals, companion confidence intervals (90% for nursery outcomes; 95% for labour outcomes), fixed descriptive half-estimate benchmarks $\delta$, interval width ratios $w_1/w_0$, cell labels, and leg labels. All `r fmt_int(n_labelled_cells())` labelled cells passed their primary gates (eligible primary route), and neither registered fallback (`T1-04` `F1` on original Table 5 panel C; `T1-06` `F1` on public nursery counts) was triggered. @stbl-secondary reports the registered secondary and diagnostic contrasts, including alternative variance estimators and all four Conley bandwidths, first-stage assignment-group-clustered results, separate 2001 and 2011 employment-gap estimates, Poisson scaling inputs and top-1% linear trimming estimates, and the original 0/3-term versus in-support 1/2-term political-competition conditional effects. <!-- allow-num: 1%, 0, 1, 2, 3 --> Complete row-flow tables and auxiliary arrays are archived in `results/tier1/T1-01.json` through `T1-09.json`.
+
+```{=typst}
+#block[
+#show table: set text(size: 6.9pt, hyphenate: false)
+#set table(inset: (x: 2.5pt, y: 3pt))
+```
+
+::: {#stbl-tier1}
+```{r}
+show_table(tbl_tier1_detailed())
+```
+Every labelled comparison across all nine registered checks, with primary and companion confidence intervals, benchmarks, width ratios, and cell and leg labels.
+:::
+
+```{=typst}
+]
+```
+
+::: {.exhibit-note}
+*Note.* Small-scale outcomes (`share_pop`, `has_nursery`, `nursery_spend`, `public_nursery`) display four decimal places so threshold comparisons are directly verifiable: for `T1-05-C1` `share_pop`, upper limit `r fmt_num(t1_ci_hi("T1-05", "share_pop"), 4L)` falls below $\delta =$ `r fmt_num(0.5 * t1_est("T1-05", "share_pop", "anchor"), 4L)`, yielding `does_not_hold`. For `T1-08-C2-A` `gap_emp_post`, width ratio $w_1/w_0 =$ `r fmt_num(t1_width_ratio("T1-08", "gap_emp_post"), 2L)` exceeds 1.50, yielding `indeterminate`. <!-- allow-num: 1.50 --> Companion CIs display 90% intervals for 95% nursery cells and 95% intervals for 90% labour cells (original rerun; alternative). All `r fmt_int(n_labelled_cells())` cells passed primary gates.
+:::
+
+```{=typst}
+#block[
+#show table: set text(size: 7.5pt, hyphenate: false)
+#set table(inset: (x: 3pt, y: 3pt))
+```
+
+::: {#stbl-secondary}
+```{r}
+show_table(tbl_tier1_secondary())
+```
+Registered secondary contrasts, alternative spatial variance estimators, separate gap years, Poisson scaling inputs, and political-competition conditional effects.
+:::
+
+```{=typst}
+]
+```
+
+## Operational Specifications and Diagnostic Results {.unnumbered}
+
+Every model retains non-capital municipalities (capital flag `capoluogo != 1`) in the matched sample (either target-adjacent `layer1_matched_bomb == 1` or matched control `layer1_matched_nobomb == 1`), restricts balance-sheet models to years through 2010, and uses complete cases per model. <!-- allow-num: 1 --> All linear and Poisson models use period `reghdfe` single-cluster CR1 finite-sample scaling and $t(G-1)$ intervals; checking `fixest::fepois` default covariance and normal $z$ intervals on borderline cell `lf_2001` leaves all labels identical.
+
+Assignment-group clustering (`T1-01`) defines clusters as the ordered pair of matched-pair identifier (`pro_com_bombed_layer_match`) and treatment indicator (`layer1_matched_bomb`), encoded numerically as `2 * pro_com_bombed_layer_match + layer1_matched_bomb` (`analysis/03_tier1/data.R`) rather than as a product that would pool controls. <!-- allow-num: 2, 50, 100, 250, 1,000 --> All eleven focal nursery and labour fits contain `r fmt_int(seed_stats("pupils")$groups)` assignment groups (`r fmt_int(t1_rep("T1-01", "pupils", "seed", "missing_pair_rows"))` missing-pair rows; `r fmt_int(t1_rep("T1-01", "pupils", "seed", "dual_arm_rows"))` dual-arm rows): in the three-wave nursery-pupils panel (`r fmt_int(seed_stats("pupils")$rows)` municipality-year rows across `r fmt_int(seed_stats("pupils")$municipalities)` municipalities), `r fmt_int(seed_stats("pupils")$singletons)` groups (`r fmt_pct(seed_stats("pupils")$singleton_share, 1L)`) contain a single municipality (mean `r fmt_num(seed_stats("pupils")$mean_munis, 2L)`, max `r fmt_int(seed_stats("pupils")$max_munis)` municipalities); in the seven-wave female labour panel (`r fmt_int(seed_stats("lf")$rows)` rows across `r fmt_int(seed_stats("lf")$municipalities)` municipalities), the `r fmt_int(seed_stats("lf")$groups)` groups average `r fmt_num(seed_stats("lf")$mean_munis, 2L)` municipalities (largest group `r fmt_int(seed_stats("lf")$max_rows)` rows). In the 1990–2010 fiscal first-stage regressions (local tax revenue and central transfers; `r fmt_int(seed_stats("tax")$municipalities)` municipalities), `r fmt_int(seed_stats("tax")$groups)` assignment groups are present (@stbl-secondary). Alternative variance estimators applied to the original region-year female labour-force fit appear in @stbl-secondary: for 2011 labour force, Conley spatial 90% intervals include zero at 50 km (`r fmt_ci(t1_rep("T1-01", "lf", "conley_50", "contrasts", "lf_2011", "ci"))`), 100 km (`r fmt_ci(t1_rep("T1-01", "lf", "conley_100", "contrasts", "lf_2011", "ci"))`), and 250 km (`r fmt_ci(t1_rep("T1-01", "lf", "conley_250", "contrasts", "lf_2011", "ci"))`), yet exclude zero at 1,000 km (`r fmt_ci(t1_rep("T1-01", "lf", "conley_1000", "contrasts", "lf_2011", "ci"))`).
+
+Pre-reform 1991 census size controls (`T1-02`) merge 1991 census population (`pop_residente`) and area (`superficie_census`) from `census_asc`, losing `r fmt_pct(t1_merge_loss_range()$min, 3L)` to `r fmt_pct(t1_merge_loss_range()$max, 3L)` of fitted rows across the three original Table 5 panel C outcomes (nursery presence `has_nursery`: `r fmt_int(t1_fit("T1-02", "has_nursery/anchor", "n"))` to `r fmt_int(t1_fit("T1-02", "has_nursery/baseline_size", "n"))`; spending share `nursery_spend`: `r fmt_int(t1_fit("T1-02", "nursery_spend/anchor", "n"))` to `r fmt_int(t1_fit("T1-02", "nursery_spend/baseline_size", "n"))`; public facilities `public_nursery`: `r fmt_int(t1_fit("T1-02", "public_nursery/anchor", "n"))` to `r fmt_int(t1_fit("T1-02", "public_nursery/baseline_size", "n"))`; all within the 1% merge-loss gate, as two municipalities lack 1991 census records). <!-- allow-num: 1%, 0, 1, 200,000 --> Impossible-value screening confirms zero populations in `r fmt_int(t1_imp_sum("public_nursery", "population"))` to `r fmt_int(t1_imp_sum("has_nursery", "population"))` rows and impossible municipal areas (at or below 0 or above 200,000 ha) in `r fmt_int(t1_imp_sum("public_nursery", "area"))` to `r fmt_int(t1_imp_sum("has_nursery", "area"))` rows across the three panel C models; same-municipality linear interpolation is infeasible due to insufficient valid observations because control municipality `r fmt_id(t1_repaired_muni())` exceeds the physical ceiling in every observed year. Adding minimum altitude (`altitudine_minima`) reduces nursery spending share to `r fmt_est_ci(t1_rep("T1-02", "nursery_spend", "with_altitude", "estimate"), t1_rep("T1-02", "nursery_spend", "with_altitude", "ci"), digits = 3L, level = 95)` percentage points, whereas adding 1991 enrolment and 1990–1992 spending baselines yields `r fmt_est_ci(t1_rep("T1-02", "nursery_spend", "with_baseline_outcomes", "estimate"), t1_rep("T1-02", "nursery_spend", "with_baseline_outcomes", "ci"), digits = 3L, level = 95)` percentage points. Cross-tabulating the recorded nursery-presence indicator (`have_asilo`) against positive public facility counts (`strutture_asilo > 0`) across all `r fmt_int(t1_nursery_total_rows())` balance-sheet rows shows `r fmt_int(t1_nursery_rows(1L, 0L))` rows with positive presence and zero public nurseries, `r fmt_int(t1_nursery_rows(0L, 1L))` rows with zero presence and positive facility counts, `r fmt_int(t1_nursery_rows(1L, 1L))` with both positive, `r fmt_int(t1_nursery_rows(0L, 0L))` with both zero, `r fmt_int(t1_nursery_rows(0L, NULL) + t1_nursery_rows(1L, NULL))` rows missing facility counts among the `r fmt_int(t1_nursery_known_presence_rows())` known-presence rows, `r fmt_int(t1_nursery_rows(NULL, NULL))` rows missing both fields (`r fmt_int(t1_nursery_missing_count_total())` missing facility counts overall), and `r fmt_int(t1_nursery_rows(NULL, 0L) + t1_nursery_rows(NULL, 1L))` rows missing presence with known facility counts (`r fmt_int(t1_nursery_rows(NULL, 0L))` zero, `r fmt_int(t1_nursery_rows(NULL, 1L))` positive).
+
+Alternative fixed-effect sets (`T1-03` province-by-year and `T1-04` matched-pair-by-year) retain broad sample support. Under `T1-03`, fitted rows move from `r fmt_int(t1_fit("T1-03", "public_nursery/anchor", "n"))` to `r fmt_int(t1_fit("T1-03", "public_nursery/province_year", "n"))` for public nursery counts (`r fmt_int(t1_fit("T1-03", "has_nursery/anchor", "n"))` to `r fmt_int(t1_fit("T1-03", "has_nursery/province_year", "n"))` for nursery presence), and single-arm province-years account for `r fmt_pct(t1_rep("T1-03", "lf", "treated_share_in_one_arm"), 1L)` to `r fmt_pct(t1_rep("T1-03", "public_nursery", "treated_share_in_one_arm"), 1L)` of treated rows. Under `T1-04`, `r fmt_int(t1_rep("T1-04", "lf", "contributing_pairs"))` of 314 matched pairs (`r fmt_pct(t1_rep("T1-04", "lf", "contributing_pairs") / 314, 1L)`) contain both arms, exceeding the 267-pair support gate. <!-- allow-num: 267, 314, 1 --> Combining matched-pair-by-year effects with pair clustering (`T1-04` `pair_cluster`, distinct from the region-year Conley checks in `T1-01`) widens 90% intervals on female labour force to `r fmt_ci(t1_rep("T1-04", "lf", "pair_cluster", "lf_2001", "ci"))` in 2001 and `r fmt_ci(t1_rep("T1-04", "lf", "pair_cluster", "lf_2011", "ci"))` in 2011; restricting to the directly matched subsample (`layer1_matched_layer1 == 1`) yields `r fmt_est_ci(t1_rep("T1-04", "lf", "direct_match", "lf_2001", "estimate"), t1_rep("T1-04", "lf", "direct_match", "lf_2001", "ci"), level = 90)` women in 2001, `r fmt_est_ci(t1_rep("T1-04", "emp", "direct_match", "emp_2001", "estimate"), t1_rep("T1-04", "emp", "direct_match", "emp_2001", "ci"), level = 90)` for 2001 employment, and `r fmt_est_ci(t1_rep("T1-04", "gap_emp", "direct_match", "gap_emp_post", "estimate"), t1_rep("T1-04", "gap_emp", "direct_match", "gap_emp_post", "ci"), level = 90)` for employment-gap narrowing.
+
+Baseline-by-year enrolment trends (`T1-05`) refit each original model on the common complete-case sample, losing `r fmt_pct(t1_rep("T1-05", "share_below3", "fitted_loss"), 2L)` to `r fmt_pct(t1_rep("T1-05", "pupils", "fitted_loss"), 2L)` of fitted rows (within the 3% sample-loss gate), and zero rows have under-three enrolment shares (`share_iscritti_2`) above 100. <!-- allow-num: 3%, 100 --> Single-term additions confirm that 1991 population-by-year trends (`pop_year`) drive attenuation (nursery pupils = `r fmt_num(t1_rep("T1-05", "pupils", "pop_year", "estimate"))` children, under-three share = `r fmt_num(t1_rep("T1-05", "share_below3", "pop_year", "estimate"))` percentage points, total-population share = `r fmt_num(t1_rep("T1-05", "share_pop", "pop_year", "estimate"), 4L)` percentage points), while 1991 baseline-value bins interacted with year yield `r fmt_est_ci(t1_rep("T1-05", "pupils", "baseline_bins", "contrast", "estimate"), t1_rep("T1-05", "pupils", "baseline_bins", "contrast", "ci"), level = 95)` pupils. The Poisson per-child enrolment model using the log count of children under three (`log(sotto_3)`) as an offset yields a rate ratio of `r fmt_est_ci(t1_rep("T1-05", "per_child", "rate_ratio", "estimate"), t1_rep("T1-05", "per_child", "rate_ratio", "ci"), digits = 3L, level = 95)`.
+
+Poisson count models estimated via Poisson pseudo-maximum likelihood with high-dimensional fixed effects [@correia2020; @berge2019] (`T1-06`) converged for all six cells with maximum iterations set to 1,000 and solver tolerances at $10^{-8}$ (first-order-condition total residuals below $5 \times 10^{-5}$), removing `r fmt_int(t1_removed_sum("public_nursery_removed"))` all-zero fixed-effect rows in public nursery counts (`r fmt_int(t1_removed_arm("public_nursery_removed", "treated"))` treated, `r fmt_int(t1_removed_arm("public_nursery_removed", "control"))` control) and zero rows in the other fits. <!-- allow-num: 1,000, 10, -8, 1, 5, -5, 1%, 100 --> Log coefficients $b$ are transformed onto two distinct scales: headcount changes via $(1 - e^{-b}) \bar{y}_{\text{treated}}$ (with all six treated anchor sample means $\bar{y}_{\text{treated}}$ listed in @stbl-secondary, e.g., `r fmt_num(t1_rep("T1-06", "pupils", "treated_anchor_mean"), 4L)` for pupils and `r fmt_num(t1_rep("T1-06", "public_nursery", "treated_anchor_mean"), 4L)` for public nurseries), and proportional percentage growth via $100 \times (e^b - 1)$ (giving `r fmt_pct(t1_rep("T1-06", "pupils", "proportional", "estimate"), 1L)` for nursery pupils). Excluding the largest 1% of municipalities by 1991 population (above `r fmt_int(t1_rep("T1-06", "pupils_leverage", "cutoff"))` residents in the pupils panel and `r fmt_int(t1_rep("T1-06", "lf_leverage", "cutoff"))` in the labour panel) was applied to linear levels models only, retaining `r fmt_est_ci(t1_rep("T1-06", "pupils_leverage", "alternative", "pupils", "estimate"), t1_rep("T1-06", "pupils_leverage", "alternative", "pupils", "ci"), level = 95)` pupils and positive linear labour estimates (@stbl-secondary); Poisson models used their own untrimmed eligible samples. In the pupils sample, `r fmt_int(t1_rep("T1-06", "ihst", "anchor_zeros"))` rows are zeros; the Poisson log coefficient is `r fmt_est_ci(t1_rep("T1-06", "ihst", "log_effect", "estimate"), t1_rep("T1-06", "ihst", "log_effect", "ci"), digits = 3L, level = 95)` compared with the inverse hyperbolic sine estimate of `r fmt_est_ci(t1_rep("T1-06", "ihst", "ihst", "estimate"), t1_rep("T1-06", "ihst", "ihst", "ci"), digits = 3L, level = 95)` [@chen2024].
+
+Direct young-parent subgroup interactions (`T1-07`) follow the author coding in `figure_a4.do`: 1991 young-parent share (`giovani_con_figli`) quartiles are defined over all non-capital municipalities using Stata `xtile` (R `quantile(type = 2)`) with strict greater-than upper cutpoints and `r fmt_int(t1_missing_yp_total())` missing-moderator municipalities (two treated, three control) coded as `0` (non-top-quartile), contrasted against the clean-room recode coding in Supplement Section D. <!-- allow-num: 0, 2, 0.10, .10, .05 --> Across the six cut-off-by-year interactions (median, tertile, quartile $\times$ 2001, 2011) at a familywise 0.10 criterion, Bonferroni-adjusted 90% intervals (`r fmt_num(t1_rep("T1-07", "family", "top2_2001", "ci_level"), 2L)`% per test) exclude zero only for the median split (`r fmt_ci(t1_rep("T1-07", "family", "top2_2001", "ci"))` in 2001, Holm *p* `r fmt_p(t1_rep("T1-07", "family", "top2_2001", "holm_p"))`; `r fmt_ci(t1_rep("T1-07", "family", "top2_2011", "ci"))` in 2011, Holm *p* `r fmt_p(t1_rep("T1-07", "family", "top2_2011", "holm_p"))`) and include zero for the top quartile (`r fmt_ci(t1_rep("T1-07", "family", "top4_2001", "ci"))` and `r fmt_ci(t1_rep("T1-07", "family", "top4_2011", "ci"))`), whereas Holm-adjusted *p*-values for the top quartile (*p* `r fmt_p(t1_rep("T1-07", "family", "top4_2011", "holm_p"))` in both years) fall below .10 though above .05.
+
+Linear pre-trend continuation (`T1-08`) computes the pre-reform linear slope across the five census waves (1951 to 1991, with $\delta_{1991} = 0$) as $s = (-20\,\delta_{1951} - 10\,\delta_{1961} + 10\,\delta_{1981}) / 1000$, and adjusted post-reform contrasts as $\delta_{1991+h} - h s$ ($h = 10, 20$) with joint clustered covariance (`gap_emp_post` equals $-0.5\,\delta_{2001} - 0.5\,\delta_{2011} + 15\,s$; separate 2001 and 2011 gap contrasts appear in @stbl-secondary). <!-- allow-num: 0, -20, -10, 10, 20, 1000, -0.5, 0.5, 15 --> Estimated pre-reform slopes are near zero (`r fmt_num(t1_rep("T1-08", "lf", "slope", "estimate"))` women/year for female labour force, `r fmt_num(t1_rep("T1-08", "emp", "slope", "estimate"))` for employment, `r fmt_num(t1_rep("T1-08", "gap_emp", "slope", "estimate"))` for the employment gap; all *p* ≥ `r fmt_num(t1_min_slope_p(), 2L)`).
+
+In-support political-competition slopes (`T1-09`) refit `figure_a9.do` with all four nuisance controls retained in both anchor and alternative (neighbour counts and the 15,000-resident runoff-threshold indicator, each interacted with post-reform status and treatment: `numero_confinanti_post`, `l1_numero_confinanti_post`, `contr_15_all_post`, and `l1_contr_15_all_post`) and orient every mayoral-term slope as $-\beta_{\text{int}}$ per fewer term so positive values uniformly denote stronger gains under higher political competition (algebraically identical to comparing 1 versus 2 terms inside observed support and to one-third of the original 0 versus 3 contrast; original 0/3-term and in-support 1/2-term conditional effects appear in @stbl-secondary). <!-- allow-num: 0, 1, 2, 3, 15,000 --> Under assignment-group clustering, all four labour contrasts remain positive at 90% (`r fmt_ci(t1_rep("T1-01", "mayoral_terms", "lf_2001", "seed", "per_term", "ci"))` and `r fmt_ci(t1_rep("T1-01", "mayoral_terms", "lf_2011", "seed", "per_term", "ci"))` women per fewer term for labour force; `r fmt_ci(t1_rep("T1-01", "mayoral_terms", "emp_2001", "seed", "per_term", "ci"))` and `r fmt_ci(t1_rep("T1-01", "mayoral_terms", "emp_2011", "seed", "per_term", "ci"))` for employment). Only `r fmt_int(t1_support_counts()$ge2_total)` of `r fmt_int(t1_support_counts()$total)` fitted municipalities (`r fmt_int(t1_support_counts()$ge2_control)` control, `r fmt_int(t1_support_counts()$ge2_treated)` treated) reach two or more mean mayoral terms (`mean_term >= 2`). Because post-reform average mayoral tenure (`mean_term`) is constant within municipality, it is absorbed by municipality fixed effects and cannot be identified in a balance regression; regressing annual electoral runoffs (`runoff`) on treatment yields `r fmt_est_ci(t1_rep("T1-09", "moderator_runoff", "estimate"), t1_rep("T1-09", "moderator_runoff", "ci"), digits = 4L, level = 95)`. Adding baseline-by-year trends (`T1-05`) to the unlabelled original Online Appendix Table A10 nursery-pupil moderation models leaves both the runoff slope (`r fmt_est_ci(t1_rep("T1-05", "table_a10", "A10/census/iscritti_nido_2/runoff", "trends", "estimate"), t1_rep("T1-05", "table_a10", "A10/census/iscritti_nido_2/runoff", "trends", "ci"), level = 95)` pupils per additional runoff) and the mayoral-term slope (`r fmt_flipped_est_ci(t1_rep("T1-05", "table_a10", "A10/census/iscritti_nido_2/term", "trends"), level = 95)` pupils per fewer term) with 95% intervals including zero.
+
+# D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
+
+Three retrospective diagnostic tickets (`T2-01` to `T2-03`) were registered after concordance to investigate discrepancies between the published article, the translated original code, and the clean-room recode (@stbl-tier2). Zero post-lock external candidates (`PX-`) were routed from the external review. `T2-01` verified the original Table 5 control-set differences across all 22 region-year and province-year models: in panel B the recode adds baseline-by-year trends (`alt_year + rural_year + pop_year`; nursery pupils `r fmt_num(t2_res("T2-01", "t5_pupils_ry", "deposited", "estimate"), 3L)` in `r fmt_int(t2_res("T2-01", "t5_pupils_ry", "deposited_rows"))` rows versus `r fmt_num(t2_res("T2-01", "t5_pupils_ry", "recode", "estimate"), 3L)` in `r fmt_int(t2_res("T2-01", "t5_pupils_ry", "recode_rows"))` rows), whereas in panel C the recode replaces the four linear administrative and geographic regressors (administrative population `popolazione_residente`, rural indicator `rural`, area `superficie_ha`, coastal indicator `litorale`) with the three absorbed trend terms (nursery presence `r fmt_num(t2_res("T2-01", "t5_hasnursery_ry", "deposited", "estimate"), 5L)` in `r fmt_int(t2_res("T2-01", "t5_hasnursery_ry", "deposited_rows"))` rows versus `r fmt_num(t2_res("T2-01", "t5_hasnursery_ry", "recode", "estimate"), 5L)` in `r fmt_int(t2_res("T2-01", "t5_hasnursery_ry", "recode_rows"))` rows). `T2-02` verified the combined young-parent subgroup coding difference between author coding (all non-capital municipalities, `quantile(type = 2)`, strict `>` cut, missing coded `0`) and clean-room recode coding (matched sample including provincial capitals at cutpoint construction, `quantile(type = 7)`, `>=` cut, missing excluded; `analysis/04_tier2/run.R`), reconciling both 2001 (`r fmt_num(t2_res("T2-02", "attivi_f_2001", "recode_coding", "top", "estimate"))` vs `r fmt_num(t2_res("T2-02", "attivi_f_2001", "author_coding", "top", "estimate"))`) and 2011 (`r fmt_num(t2_res("T2-02", "attivi_f_2011", "recode_coding", "top", "estimate"))` vs `r fmt_num(t2_res("T2-02", "attivi_f_2011", "author_coding", "top", "estimate"))`) subgroup estimates. <!-- allow-num: 0, 2, 7, 22 --> `T2-03` confirmed that the deposited Stata workbook (`table_5.xls`) reports nursery-pupil standard errors of `r fmt_num(t2_res("T2-03", "workbook", "ry", "workbook_se"), 3L)` (region-year) and `r fmt_num(t2_res("T2-03", "workbook", "py", "workbook_se"), 3L)` (province-year), matching our translated fits (`r fmt_num(t2_res("T2-03", "workbook", "ry", "translated_se"), 3L)` and `r fmt_num(t2_res("T2-03", "workbook", "py", "translated_se"), 3L)`) rather than the journal's printed `r orig_val("t5_pupils_ry_se")` and `r orig_val("t5_pupils_py_se")`, verified `r fmt_int(t2_res("T2-03", "geographic_counts", "map", "distant"))` distant municipalities in both map and census files versus `r fmt_int(orig_val("txt_p15_n_distant"))` in print, and tested arithmetic reconstructions of prose summaries (rounded-count subgroup percentages `r fmt_num(t2_res("T2-03", "subgroup_percent", "2001", "using_rounded_count"), 1L)`% and `r fmt_num(t2_res("T2-03", "subgroup_percent", "2011", "using_rounded_count"), 1L)`% versus full-precision `r fmt_num(t2_res("T2-03", "subgroup_percent", "2001", "percentage"), 1L)`% and `r fmt_num(t2_res("T2-03", "subgroup_percent", "2011", "percentage"), 1L)`%), while leaving the underlying undocumented journal reporting decisions unresolved.
+
+::: {#stbl-tier2}
+```{r}
+show_table(tbl_tier2())
+```
+Diagnostics opened after registration to reconcile concordance and specification differences.
+:::
+
+# E. Considered Proposals, Blinding Audit, and Dissent {.unnumbered #sec-supp-considered}
+
+During planning, an independent paper-only external reviewer (ReviScope `r rev_counts()$engine`, profile `quantitative_social_science`, status `r rev_counts()$status`, `r fmt_int(rev_counts()$attempts)` attempts) analysed only the published PDF (`intake/paper.pdf`) online with the Zenodo deposit blocked. An independent blinding audit inspected all `r fmt_int(rev_counts()$tool_calls)` recorded tool calls across 51 stages (verdict: `r rev_counts()$verdict`; shared-stage contamination: false) and confirmed zero access to replication data, code, saved outputs, the Online Appendix, or prior critiques. <!-- allow-num: 51 --> All `r fmt_int(rev_counts()$outcome_blind)` of `r fmt_int(rev_counts()$eligible)` eligible ReviScope findings were classified `outcome_blind` (`r fmt_int(rev_counts()$prior_informed)` `prior_informed`, `r fmt_int(rev_counts()$data_aware)` `data_aware`, `r fmt_int(rev_counts()$ambiguous)` `ambiguous`), yielding `r fmt_int(rev_counts()$x_pre)` pre-lock external candidates (`X-01` to `X-10`, all `outcome_blind`) and `r fmt_int(rev_counts()$px_post)` post-lock (`PX-`) candidates. None of the ten `X-` candidates became a standalone check: six named untestable data or construct limits (`X-03`, `X-05`, `X-07`, `X-08`, `X-09`, `X-10`, recorded under unresolved threats where relevant), one (`X-06`) was already covered by Memo C's nursery-indicator cross-tabulation in `T1-02`, and three (`X-01`, `X-02`, `X-04`) were cut because no focal claim turned on them.
+
+Separately, `intake/prior_knowledge.md` (summarising @chavez2026) was available to the three internal planning memos prior to registration (`blind_to_prior = false`, not withheld). Accordingly, `T1-01` (assignment-group clustering, core correction) and `T1-05` (baseline-by-year trends in census nursery regressions, separate sensitivity leg) are explicitly marked `prior_informed` in @stbl-origin, which also attributes each blinded planning memo to its revealed model and methodological focus. The remaining seven checks are marked `outcome_blind` under the plan. @stbl-considered records all proposals not run, and @stbl-dissent records resolved and standing disagreements during plan synthesis.
+
+::: {#stbl-origin}
+```{r}
+show_table(tbl_origin())
+```
+Origin and blinding status of each registered check, revealing blinded planning memo models and focuses.
+:::
+
+::: {#stbl-considered}
+```{r}
+show_table(tbl_considered())
+```
+Proposals considered during planning and not executed as registered checks.
+:::
+
+::: {#stbl-dissent}
+```{r}
+show_table(tbl_dissent())
+```
+Disagreements recorded during planning and their resolutions.
+:::
+
+# F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
+
+Analyses and rendering ran on Linux (`r .b()$state$host$system`) with R `r .b()$state$host$tools$R`, Quarto `r .b()$state$host$tools$quarto`, and Typst `r sub("^typst\\s+", "", .b()$state$host$tools$typst)`. @stbl-models lists every configured AI model, provider, effort setting, CRediT contribution, and stage status across pipeline roles (noting where roles share a model family and distinguishing completed roles from scheduled pre-release verification roles), and @stbl-packages lists the pinned R analysis packages restored from `env/renv.lock`.
+
+::: {#stbl-models}
+```{r}
+show_table(tbl_models_status())
+```
+AI models, providers, effort settings, CRediT contributions, and stage status by pipeline role.
+:::
+
+::: {#stbl-packages}
+```{r}
+show_table(tbl_packages())
+```
+Pinned analysis packages.
+:::

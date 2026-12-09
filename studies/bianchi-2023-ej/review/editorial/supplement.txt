@@ -1,0 +1,4552 @@
+Supplement: Less Certain Aggregate Female Labour-Supply Gains and Trend-Sensitive Nursery Enrolment in Bianchi et al. (2023)
+
+ 
+ 
+ 
+ 
+
+ 
+
+A. Registered Plan and Formal Scorecard
+
+Key to recurring terms. Throughout this supplement, anchor denotes the rerun of the original specification from our translated code; leg denotes one registered check applied to one claim; cell denotes one outcome-by-year contrast inside a leg; gate denotes a pre-registered sample-retention or support threshold; engine denotes the deterministic rule script (scripts/verdict_engine.py); and ticket denotes a post-registration diagnostic opened to investigate a discrepancy. Exhibits and sections from Bianchi et al. (2023) are prefixed with original (for example, original Table 5), whereas tables in this supplement are numbered Table S1 to Table S17.
+
+The pre-registered analysis plan was locked prior to opening any raw outcome data; Table S2 records the Git tag, commit hash, UTC timestamp, and SHA-256 plan digest (no public GitHub release URL is recorded prior to publication). Zero post-lock amendments were made, and zero software-bug workarounds were required. Internal target records and plan tables index PDF pages 1 to 35 of Bianchi et al. (2023), whereas the main manuscript cites published journal pages 1738 to 1772 (journal page equals PDF page plus 1737). 
+
+Each directional comparison uses the rerun original estimate \(b_0\) (interval width \(w_0\)), the alternative estimate \(b_1\) with confidence interval \([lo, hi]\) at the registered confidence level (95% for original Table 5 nursery outcomes; 90% for original Figures 3, A4, and A9 labour outcomes), and a fixed descriptive benchmark \(\delta = 0.5 \times b_0\), signed so that the predicted direction is positive (gap_emp_post is multiplied by −1, and mayoral-term slopes are multiplied by −1 per fewer term). The benchmark \(\delta\) is treated as fixed, with no confidence interval computed for \(b_1 - \delta\). Individual cells are classified as follows: holds if \(lo > 0\) and \(b_1 \ge \delta\); weakened_smaller if \(lo > 0\) and \(b_1 < \delta\); weakened_uncertain if \(lo \le 0 \le hi\), \(hi \ge \delta\), and \((hi - lo) \le 1.5 \times w_0\); indeterminate if \(lo \le 0 \le hi\), \(hi \ge \delta\), and \((hi - lo) > 1.5 \times w_0\) (or if a cell is infeasible); and does_not_hold if \(hi < 0\) or if the interval includes zero and excludes \(\delta\). In the political-competition check (T1-09-C4), the anchor and alternative contrasts coincide numerically by construction (\(-\beta_{\text{int}}\)), and every cell holds. Under that check’s registered nonpositive-anchor rule (protocol/tier1_plan.md), if a rerun interaction had pointed opposite to the claimed direction, the engine would have lacked a positive benchmark and returned indeterminate rather than does_not_hold. Every check leg combines its required cells by weakest-cell conjunction (leg labels appear alongside cell labels in Supplement Section C). Core legs aggregate by first match across the six-tier hierarchy in Table S1; separate sensitivity checks (T1-05, which is prior-informed and equally defensible) and retrospective diagnostics (T2-01 to T2-03) never alter formal ratings. Table S3 gives the formal scorecard, Table S4 provides the verbatim claim ledger with published journal pages, Table S5 documents all registered checks, and Table S6 pairs each of the ten contested choices with its articulated alternative.
+
+Table S1: Six-tier aggregation rules applied sequentially to core legs (first match applies).
+
+Priority
+
+Condition
+
+Tier
+
+1
+
+No eligible core leg, or every core leg infeasible
+
+Untested
+
+2
+
+At least one correction leg classified as does_not_hold
+
+Not supported
+
+3
+
+At least one equally defensible core leg classified as does_not_hold
+
+Fragile
+
+4
+
+A correction leg is indeterminate, or every core leg is indeterminate
+
+Indeterminate
+
+5
+
+Any core leg other than holds, or any unresolved threat recorded
+
+Qualified
+
+6
+
+Every core leg holds and no unresolved threats remain
+
+Robust
+
+Table S2: Registration record.
+
+Field
+
+Value
+
+Tag
+
+bianchi-2023-ej-tier1-lock
+
+Commit
+
+acf8487e8c5a3e636b1096d41f5e5890e4df2d3b
+
+Locked (UTC)
+
+2026-12-08T20:26:48.382007+00:00
+
+Plan digest
+
+f577e1435deac6f76a1ab88061346dab03105e591364396f0717723d6088add8
+
+Table S3: Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
+
+Claim
+
+Original claim
+
+Reproduced
+
+Verdict
+
+What was tested
+
+C1
+
+After the 1993 reform, municipalities more exposed to local property taxation expanded municipal services, in particular nursery provision and nursery enrolment.
+
+16 / 17
+
+Qualified
+
+Withstood 4 of 5 core checks: dependence among municipalities that share an assignment group is ignored; post-reform size controls with impossible values in the post-only provision regressions; treated and control trends compared across matched pairs instead of within them; linear levels models of highly skewed counts. Others: province-level shocks correlated with target adjacency (less certain estimate). Not testable here: The provision outcomes (has a nursery school, nursery spending share, number of public nursery schools) are observed only for 1998 to 2010, so pre-existing differences cannot be separated from a reform effect; Nursery enrolment has a single pre-reform census wave, so its pre-reform trend cannot be tested; The treated and control arms cannot be rebuilt: the release has no mission-level bombing records, no target-to-municipality linkage and no municipality identifier in the matching file; The sequence from added capacity to enrolment and substitution from private places cannot be tested: provision is observed only after 1998 and private enrolment only in 2011. Includes 1 prior-critique correction (not outcome-blind to prior published results). Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2-A
+
+In more-exposed municipalities, women’s labour-force participation and employment rose in 2001 and 2011, narrowing the male-female employment gap.
+
+7 / 7
+
+Qualified
+
+Withstood 0 of 5 core checks. Others: dependence among municipalities that share an assignment group is ignored (less certain estimate); province-level shocks correlated with target adjacency (less certain estimate); treated and control trends compared across matched pairs instead of within them (less certain estimate); linear levels models of highly skewed counts (less certain estimate); pre-reform differential trend assumed to be exactly zero for twenty years after 1991 (unresolved). Not testable here: The treated and control arms cannot be rebuilt from the release; The two post-reform census waves follow later municipal tax changes (the income-tax surcharge and, for 2011, the main-residence exemption); no adoption or receipts data are released, so their contribution cannot be separated; The outcomes are headcounts of women; no released male-rate comparator separates higher participation from changes in who lives in the municipality; That nursery schools, and not other services or the household tax burden, drive the labour-supply response cannot be isolated in the public data; the age contrasts that address it are in the restricted INPS extract. Includes 1 prior-critique correction (not outcome-blind to prior published results). Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2-B
+
+The female labour-force effect is much larger in municipalities with a high share of young parents, where participation rose by up to 20%.
+
+3 / 5 (+1 unavailable)
+
+Qualified
+
+Withstood 1 of 1 core check: a difference between subgroups inferred from one being significant and the other not. Not testable here: The treated and control arms cannot be rebuilt from the release; The Online Appendix (Figure A4) is not in the packet, so only the four values quoted in the main text anchor the subgroup results. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C3
+
+The labour-supply effects concentrate among women aged about 25 to 35, who entered work more as their reservation wage fell.
+
+Unavailable (5)
+
+Untested
+
+No eligible check tested this claim: the INPS social-security data (social_security.dta and the worker-level source) are exempt from public release and accessible only at INPS, so no analysis behind this claim can be run.
+
+C4
+
+The service expansion and the female employment effect were larger where political competition was higher.
+
+3 / 3
+
+Qualified
+
+Withstood 1 of 1 core check: moderation by political competition read from separate conditional effects evaluated outside the observed range. Not testable here: Political competition is measured after the reform and could respond to it; pre-1993 municipal electoral data are not in the release; The treated and control arms cannot be rebuilt from the release; The service-moderation component rests on Online Appendix Table A10, which is not in the packet, so no printed anchor fixes which results it rests on; it is reported without a label. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+Table S4: Verbatim focal claim ledger, published journal page locations, and combination logic.
+
+Claim
+
+Verbatim source passages (journal pages)
+
+Availability & combination logic
+
+C1
+
+Abstract (p. 1738): “Decentralisation expanded municipal services, such as nursery schools, especially in areas with greater political competition.” Results §3.1 (p. 1760): “We now show that target-adjacent municipalities disproportionately expanded their provision of public nursery schools after the LPT. … In target-adjacent municipalities, enrolment in nursery schools increased by 2.5 children or 24% from the pre-LPT mean (Table 5, panel B).” Conclusions (p. 1770): “subsidised nursery schools … experienced a 24% enrolment increase.”
+
+Open. All six nursery outcomes positive: pupils, under-3 share, population share (original Table 5 panel B); has nursery, spending share, public schools (panel C).
+
+C2-A
+
+Abstract (p. 1738): “Decentralisation increased female labour supply—probably through expanded availability of nursery schools—thereby reducing the gender gap in employment.” Results §3.2 (p. 1761): “female labour-force participation increased by 15 individuals (3.4%) in 2001 and by 23 individuals (5.1%) in 2011. … We find the same results if we measure only women’s employment … The main consequence was a reduction in the pre-existing gender gap in labour-force participation (Figure 3(e)) and employment (Figure 3(f)).” (Nursery mechanism offered as probable inference.)
+
+Open. Female labour force and employment positive in 2001 and 2011, and average post-reform male-minus-female employment gap negative (multiplied by −1).
+
+C2-B
+
+Introduction (p. 1740): “In these locations, women’s labour-force participation increased by up to 20%.” Results §3.2 (p. 1761): top-quartile young-parent municipalities gained 58 women (12.9%) in 2001 and 88 (19.6%) in 2011, while participation “did not significantly increase” elsewhere (Online Appendix Figure A4). Conclusions (p. 1770): “female employment increased by up to 20%.”
+
+Open. Top-quartile minus non-top-quartile interaction positive in 2001 and 2011 and at least half the top-quartile effect.
+
+C3
+
+Introduction (p. 1740): “labour supply increased the most among women under 35. Second, the data suggest that fiscal decentralisation lowered the reservation wage of younger women.” Results §3.6 (pp. 1766, 1768): observed new entry peaked at ages 25–28 (+13%) and median wages fell by €315–€648 (−2.2% to −4.6%) under age 35 (Figure 5); “Overall, these results suggest that fiscal decentralisation decreased the reservation wage of younger women” (inferred from realised entry and wages). Conclusions (p. 1770): repeats 25–35 entry and lower reservation wage.
+
+Restricted (INPS social_security.dta exempted; p. 1738). Pattern of age-specific entry, re-entry, and wage triple interactions (Untested).
+
+C4
+
+Abstract (p. 1738): “especially in areas with greater political competition.” Results §3.5 (p. 1765): “target-adjacent locations with closer political races show a lower probability of fiscal infractions, a larger share of spending on welfare programs and more pupils attending nursery schools (Online Appendix Table A10). These differences … translated into a larger effect on women’s labour-force participation and employment (Online Appendix Figure A9).” Qualified as “only suggestive” (p. 1765, fn. 42; p. 1770).
+
+Open (labour component in original Online Appendix Figure A9; service component in unavailable Table A10 reported without label). Labour interaction positive per fewer mayoral term in 2001 and 2011.
+
+Table S5: Full specification of registered checks, standing, estimand relation, and blinding.
+
+Check
+
+Claims
+
+Threat
+
+Change
+
+Standing
+
+Estimand
+
+Blinding
+
+T1-01
+
+C1, C2-A
+
+dependence among municipalities that share an assignment group is ignored
+
+cluster by seed_​id (pro_​com_​bombed_​layer_​match x layer1_​matched_​bomb) instead of pro_​com; point estimates unchanged
+
+correction
+
+same estimand
+
+prior informed
+
+T1-02
+
+C1
+
+post-reform size controls with impossible values in the post-only provision regressions
+
+replace popolazione_​residente and superficie_​ha with 1991 census pop_​residente and superficie_​census (census_​asc, year 1991, merged on pro_​com); everything else unchanged
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-03
+
+C1, C2-A
+
+province-level shocks correlated with target adjacency
+
+replace region_​year with province_​year in every absorb list
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-04
+
+C1, C2-A
+
+treated and control trends compared across matched pairs instead of within them
+
+add matched-pair-by-year fixed effects (bombed_​match_​year in the census files; pro_​com_​bombed_​layer_​match x year in the balance sheets)
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-05
+
+C1
+
+census nursery regressions omit the trend terms used in the other census regressions
+
+add alt_​year, rural_​year and pop_​year to the absorbed set; anchor refitted on the same complete cases
+
+equally defensible
+
+same estimand
+
+prior informed
+
+T1-06
+
+C1, C2-A
+
+linear levels models of highly skewed counts
+
+Poisson pseudo-maximum likelihood (fixest::fepois) with the same regressors, fixed effects, sample rules and clustering; alternative = (1 - exp(-b)) x mean outcome of the treated rows the coefficient refers to in the anchor’s fitted sample, interval from the transformed endpoints of b
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-07
+
+C2-B
+
+a difference between subgroups inferred from one being significant and the other not
+
+read the treatment x top-quartile x year coefficient (difference between subgroups) with its own interval instead of the top-quartile effect; anchor = top-quartile effect from the same fit
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-08
+
+C2-A
+
+pre-reform differential trend assumed to be exactly zero for twenty years after 1991
+
+subtract h x s from d(1991 + h), h = 10 and 20, where s = (-20 d1951 - 10 d1961 + 10 d1981) / 1000 is the least-squares slope of the pre-reform coefficients; interval from the joint clustered covariance
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-09
+
+C4
+
+moderation by political competition read from separate conditional effects evaluated outside the observed range
+
+report the contrast effect at one mean mayoral term minus effect at two (minus the treatment x mean_​term x year coefficient) from the unchanged figure_​a9.do fit; anchor = (effect at 0 - effect at 3) / 3 from the same fit
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+Table S6: Positions on the ten contested original choices and articulated alternatives before and after results.
+
+Choice
+
+Original choice
+
+Alternative
+
+Claims
+
+Position before results
+
+Final position
+
+Basis
+
+B1
+
+Standard errors clustered by municipality although treatment is assigned jointly to all neighbours of a target or of a matched municipality
+
+cluster by seed_​id (pro_​com_​bombed_​layer_​match x layer1_​matched_​bomb) instead of pro_​com; point estimates unchanged
+
+C1, C2-A
+
+Inferior
+
+Inferior
+
+Treatment is assigned jointly to all neighbours of each wartime target or matched municipality, and only 58 of 593 assignment groups (9.8%) are single municipalities (mean 4.09, median 4, max 15). Clustering by municipality ignores design-based dependence within assignment groups, whereas clustering by seed_id matches the assignment level (Abadie et al., 2023).
+
+B2
+
+Linear controls for post-reform administrative population and area that contain impossible values in the post-only provision regressions
+
+replace popolazione_​residente and superficie_​ha with 1991 census pop_​residente and superficie_​census (census_​asc, year 1991, merged on pro_​com); everything else unchanged
+
+C1
+
+Inferior
+
+Error
+
+Impossible administrative values enter every fitted Table 5 panel C sample: 11–12 rows have popolazione_residente == 0 and 65–92 rows have superficie_ha <= 0 or > 200,000 ha (up to 10,225,865 ha, including municipality 61077 exceeding 427,000 ha in every observed year). Both controls are also post-reform covariates despite 1991 census equivalents existing in the release.
+
+B3
+
+Region-year fixed effects as the primary comparison although provinces jointly predict target adjacency
+
+replace region_​year with province_​year in every absorb list
+
+C1, C2-A
+
+Equally defensible
+
+Equally defensible
+
+Only 16.4%–20.1% of treated rows fall in one-arm province-years (far below the ‘most treated rows’ threshold that would favour region-year FE). Province-year effects address the documented province-level imbalance in target adjacency at a moderate precision cost; region-year and province-year represent an equally defensible bias-variance trade-off.
+
+B4
+
+Treated and control municipalities pooled across matched pairs within a region
+
+add matched-pair-by-year fixed effects (bombed_​match_​year in the census files; pro_​com_​bombed_​layer_​match x year in the balance sheets)
+
+C1, C2-A
+
+Equally defensible
+
+Equally defensible
+
+279 of 314 matched pairs (88.9%, exceeding the locked 85% threshold) contain both treated and control municipalities across all fitted samples. Conditioning on matched-pair-by-year strata mirrors the matching design and balance table, while pooling matched arms within region-year is also standard practice.
+
+B5
+
+Census nursery regressions estimated without the year-by-population, year-by-altitude and year-by-rural trend terms used elsewhere
+
+add alt_​year, rural_​year and pop_​year to the absorbed set; anchor refitted on the same complete cases
+
+C1
+
+Equally defensible
+
+Equally defensible
+
+Neither the replication README nor the main paper states that Table 5 panel B includes alt_year, rural_year, and pop_year, and Section 2.2 (p. 11) ties those terms to outcomes with multiple pre-reform observations whereas nursery enrolment has one (1991). Both specifications represent defensible parallel-trend conditioning choices; the sharp attenuation observed in T1-05 does not alter this methodological judgement.
+
+B6
+
+Linear levels models for highly skewed counts, read as percentages of a pooled mean
+
+Poisson pseudo-maximum likelihood (fixest::fepois) with the same regressors, fixed effects, sample rules and clustering; alternative = (1 - exp(-b)) x mean outcome of the treated rows the coefficient refers to in the anchor’s fitted sample, interval from the transformed endpoints of b
+
+C1, C2-A
+
+Equally defensible
+
+Equally defensible
+
+The T1-06 leverage diagnostic shows that excluding the largest 1% of municipalities by 1991 population (above ~30,600 residents) retains 62.5%–100.6% of the full-sample linear estimates across pupils, female labour force, female employment, and the employment gap, with every trimmed estimate remaining positive and excluding zero. Because the linear levels estimates are not driven by the top 1% tail, additive levels and multiplicative Poisson PML remain equally defensible (Roth & Sant’Anna, 2023).
+
+B7
+
+Inverse hyperbolic sine of a count with zeros read as log points
+
+Poisson PML log coefficient (shared count fit with B6, addressing proportional scaling rather than level equivalence)
+
+C1
+
+Inferior
+
+Inferior
+
+The fitted nursery-pupils sample contains 1,064 zero observations (14.6% of 7,277 rows). With substantial zeros, the inverse hyperbolic sine coefficient is unit-dependent and cannot be interpreted as a log-point or percentage effect (Chen & Roth, 2024); Poisson PML directly estimates proportional effects on the count scale.
+
+B8
+
+Concentration among young parents inferred from one subgroup effect being significant and the other not
+
+read the treatment x top-quartile x year coefficient (difference between subgroups) with its own interval instead of the top-quartile effect; anchor = top-quartile effect from the same fit
+
+C2-B
+
+Inferior
+
+Inferior
+
+The Online Appendix is unavailable and figure_a4.do computes only separate subgroup effects via lincomest without testing their difference. Inferring subgroup heterogeneity from one significant and one non-significant estimate is methodologically invalid (Gelman & Stern, 2006); the direct interaction test is required regardless of whether the interaction subsequently holds.
+
+B9
+
+Zero differential trend assumed after 1991, with pre-trend uncertainty not carried into the post-reform contrasts
+
+subtract h x s from d(1991 + h), h = 10 and 20, where s = (-20 d1951 - 10 d1961 + 10 d1981) / 1000 is the least-squares slope of the pre-reform coefficients; interval from the joint clustered covariance
+
+C2-A
+
+Equally defensible
+
+Equally defensible
+
+None of the three focal C2-A series (attivi_f, occupati_f, diff_m_f_occupati) exhibits a monotone pre-reform drift across its four pre-1991 coefficients (joint pre-trend p >= 0.91; linear slope p >= 0.82), and the non-focal diff_m_f_attivi point sequence shows negligible movement relative to SEs of 6.5–19.7 (p = 0.62). Assuming zero post-1991 differential trend and extrapolating a noisy 40-year linear slope over 20 post-reform years remain equally defensible.
+
+B10
+
+Moderation by political competition shown as conditional effects at 0 and 3 mean mayoral terms, outside the observed range of 1 to 2.5
+
+report the contrast effect at one mean mayoral term minus effect at two (minus the treatment x mean_​term x year coefficient) from the unchanged figure_​a9.do fit; anchor = (effect at 0 - effect at 3) / 3 from the same fit
+
+C4
+
+Equally defensible
+
+Equally defensible
+
+The Online Appendix is unavailable, so it cannot be verified whether moderation was inferred solely from the separate conditional bands at 0 and 3 mayoral terms rather than the underlying interaction slope. Plotting conditional effects at out-of-support values (0 and 3 vs observed 1–2.5) is less transparent than the in-support 1-vs-2-term contrast, but the underlying linear interaction is identical.
+
+Note. Each of the ten contested choices (B1–B10) is counted once. Choices B6 and B7 draw on the same Poisson count regression (T1-06) to address two distinct methodological questions: additive versus multiplicative functional form (B6) and unit-dependent inverse hyperbolic sine scaling with zeros (B7).
+
+B. Value-by-Value Concordance and Software Translation
+
+Concordance compares each published value against both the translated original-code run (paper_vs_anchor) and the independent clean-room recode (paper_vs_recode). A value is classified as Exact when it falls within the printed rounding interval (\(\pm 0.5 \times 10^{-d}\) for \(d\) printed decimals; integer counts require exact equality) or satisfies a printed inequality; for stochastic estimators, the tolerance adds \(3 \times \mathrm{MCSE}\), though all 100 computable anchor targets in this study are deterministic (86 printed-precision matches and 0 Monte Carlo-toleranced matches). Values outside the rounding interval with the same sign and inferential conclusion within the larger of 5% or one printed unit are classified as Minor deviation; larger differences or sign/inference changes are Material discrepancy. Cross-implementation agreement (anchor_vs_recode: 15 of 100 Exact) uses the rubric’s deterministic numerical agreement tolerance (max(1e-10, 1e-8 * max(|a|, |b|)) for closed-form estimators) rather than bit-for-bit identity. The clean-room recode has 101 computable targets versus 100 for the translation because it literally fitted a top-quartile female employment model for txt_p33_femaleemp_upto_pct (17.9%).
+
+Because Stata was unavailable in the sandboxed environment, the targeted deposited Stata scripts were faithfully translated into R 4.6.1 using haven, data.table, and fixest (Bergé, 2019) without modifying any deposited .do file or .dta dataset (anchor_mode = translated). Table S7 documents the estimator and finite-sample degrees-of-freedom mappings matching the period Stata reghdfe convention, verified directly against the period reghdfe Mata source and FAQ documented in analysis/01_anchor/PATCHES.md. Eleven targets (t1_inps_newentry_n, t1_inps_reentry_n, txt_p29_newentry_2528_pct, and all eight txt_p31_* targets) depend on the confidential INPS extract (social_security.dta), granted an editorial exemption by The Economic Journal (p. 1738, where the journal also verified the restricted scripts under temporary access) and described as non-redistributable in the replication README (p. 4, item 10). One additional target (txt_p33_femaleemp_upto_pct, p. 1770) lacks a deposited source script because figure_a4.do estimates female labour-force participation only. Table S8 defines the fifteen concise attribution cause keys referenced in the value-by-value concordance (Table S9), which reports all 112 targets.
+
+Table S7: Stata-to-R software and estimator mapping for the translated original-code reproduction (verified in analysis/01_anchor/PATCHES.md).
+
+Stata 17 command
+
+R 4.6.1 translation
+
+use, drop if, if, gen, replace
+
+haven::read_dta() and data.table operations preserving Stata missing-above-numbers ordering and positional varlists
+
+reghdfe …, absorb(…) cluster(pro_com)
+
+fixest::feols() with unweighted OLS, complete cases over model and cluster variables, and iterative singleton removal
+
+reghdfe default dof(all) single-cluster CR1
+
+Raw fixest sandwich scaled by (N-1)/(N-K) x G/(G-1); K excludes cluster-nested FEs and uses pairwise bipartite mobility-group counts; df = min(G-1, N - slopes - absorbed) (period reghdfe Mata source)
+
+testparm
+
+Clustered Wald quadratic form divided by retained tested terms, evaluated on F(df1, df2) with model denominator df
+
+xtile …, n(k) and egen min()
+
+quantile(type = 2) with strict greater-than bin boundaries allocating ties to the lower bin; missing 1991 moderator coded to 0
+
+lincomest, level(90) followed by parmest
+
+Exact linear combinations from clustered covariance; 90% registered test level (lincomest) alongside default 95% bare parmest plot bounds (appendix graphic unavailable)
+
+Preserved author-code quirks
+
+Retained stale outreg2 locals (table_2.do, table_a7.do), duplicated absorbs (figure_a6.do, no coefficient effect), and uncleaned panel C size controls (table_5.do)
+
+Table S8: Key to attributed causes referenced in the value-by-value concordance (Table S9).
+
+Key
+
+Attributed cause
+
+K1
+
+Restricted INPS social-security records exempted from public deposit.
+
+K2
+
+Clean-room recode replaces original Table 5 panel C linear administrative and geographic controls with absorbed baseline-by-year trends, changing coefficients, fitted samples, and sample means.
+
+K3
+
+Clean-room recode adds altitude, rural, and population-by-year trends to original Table 5 panel B census models, changing coefficients, fitted samples, and sample means.
+
+K4
+
+Finite-sample degrees-of-freedom convention differs between period Stata reghdfe nested adjustment (translated code) and default fixest non-nested adjustment (recode).
+
+K5
+
+Joint-test finite-sample covariance scaling varies with absorbed-degree convention and equivalent fixed-effect specification supplied to fixest.
+
+K6
+
+Reference-mean sample differs between translated code (pre-only linear-model or full-sample mean) and recode (pre-reform observations of the full event-study sample).
+
+K7
+
+Young-parent quartile coding differs between author code and recode (reference population, quantile tie rule, missing-value coding, and reference mean).
+
+K8
+
+Unresolved published standard error: the authors’ deposited Stata workbook agrees with the translated regression at workbook precision.
+
+K9
+
+Unresolved extra distant control municipality in print: both released map and census files contain 1,057 distant municipalities.
+
+K10
+
+Unresolved prose employment-rate summary: both implementations recover the same event coefficient, but neither tested reference mean reproduces the printed percentage-point change.
+
+K11
+
+Unresolved prose fiscal average: the pooled post-reform coefficient rounds to the printed value, whereas the equal-year average of event coefficients differs.
+
+K12
+
+Unresolved prose spending range: neither specification reproduces the printed standardised-coefficient endpoint (switching controls reproduces the translation-vs-recode gap).
+
+K13
+
+Unresolved prose pre-reform maximum: restricting the fit to pre-reform years recovers the printed percentage, whereas the full-period event series differs.
+
+K14
+
+Rounding the subgroup headcount before dividing by the pooled pre-reform mean recovers the printed percentage (undocumented rounding order).
+
+K15
+
+Conclusion reports female employment (‘up to 20%’) whereas the deposited subgroup script models labour-force participation; the recode fits an employment model literally.
+
+Table S9: Reported values against the translated original code and the independent clean-room recode (cause keys defined in Table S8).
+
+Target description (ID)
+
+Paper
+
+Trans.
+
+Recode
+
+vs Trans.
+
+vs Recode
+
+Cause
+
+observations, Social Security (INPS) new-entry variable, all years (t1_​inps_​newentry_​n)
+
+2967243
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+observations, Social Security (INPS) reentry variable, all years (t1_​inps_​reentry_​n)
+
+2433138
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+observations in the pre-LPT census trend regressions, women in labour force (t3_​census_​n)
+
+11874
+
+11874
+
+11874
+
+Exact
+
+Exact
+
+—
+
+joint F-statistic on pre-LPT year interactions, employed women (t3_​empwomen_​F)
+
+0.20
+
+0.201
+
+0.200
+
+Exact
+
+Exact
+
+K5
+
+p-value of the joint pre-trend test, employed women (t3_​empwomen_​p)
+
+0.94
+
+0.938
+
+0.938
+
+Exact
+
+Exact
+
+K5
+
+joint F-statistic on pre-LPT year interactions, gender gap in employment (t3_​gapemp_​F)
+
+0.08
+
+0.085
+
+0.085
+
+Exact
+
+Exact
+
+K5
+
+p-value of the joint pre-trend test, gender gap in employment (t3_​gapemp_​p)
+
+0.99
+
+0.987
+
+0.987
+
+Exact
+
+Exact
+
+K5
+
+joint F-statistic on pre-LPT year interactions, women in labour force (t3_​womenlf_​F)
+
+0.22
+
+0.222
+
+0.222
+
+Exact
+
+Exact
+
+K5
+
+p-value of the joint pre-trend test, women in labour force (t3_​womenlf_​p)
+
+0.93
+
+0.926
+
+0.926
+
+Exact
+
+Exact
+
+K5
+
+mean of the has-nursery-schools outcome (t5_​hasnursery_​mean)
+
+0.63
+
+0.627
+
+0.626
+
+Exact
+
+Exact
+
+K2
+
+Near targets on indicator for having at least one nursery school, province-year FE (t5_​hasnursery_​py_​b)
+
+0.042
+
+0.042
+
+0.004
+
+Exact
+
+Material
+
+K2
+
+standard error of the has-nursery-schools coefficient, province-year FE (t5_​hasnursery_​py_​se)
+
+0.016
+
+0.016
+
+0.016
+
+Exact
+
+Exact
+
+K2, K4
+
+Near targets on indicator for having at least one nursery school, region-year FE (t5_​hasnursery_​ry_​b)
+
+0.054
+
+0.054
+
+0.009
+
+Exact
+
+Material
+
+K2
+
+observations, has-nursery-schools regression, region-year FE (t5_​hasnursery_​ry_​n)
+
+28430
+
+28430
+
+28464
+
+Exact
+
+Material
+
+K2
+
+standard error of the has-nursery-schools coefficient, region-year FE (t5_​hasnursery_​ry_​se)
+
+0.014
+
+0.014
+
+0.014
+
+Exact
+
+Exact
+
+K2, K4
+
+Near targets x post on IHST of pupils in nursery schools, region-year FE (t5_​ihstpupils_​ry_​b)
+
+0.135
+
+0.135
+
+0.049
+
+Exact
+
+Material
+
+K3
+
+standard error of the IHST nursery-pupils coefficient, region-year FE (t5_​ihstpupils_​ry_​se)
+
+0.029
+
+0.029
+
+0.027
+
+Exact
+
+Material
+
+K3, K4
+
+mean of the local-development-programme indicator (t5_​localdev_​mean)
+
+0.61
+
+0.607
+
+0.608
+
+Exact
+
+Exact
+
+K2
+
+Near targets on indicator for having a programme for local economic development, province-year FE (t5_​localdev_​py_​b)
+
+0.050
+
+0.050
+
+−0.002
+
+Exact
+
+Material
+
+K2
+
+standard error of the local-development-programme coefficient, province-year FE (t5_​localdev_​py_​se)
+
+0.018
+
+0.018
+
+0.017
+
+Exact
+
+Minor dev.
+
+K2, K4
+
+Near targets on indicator for having a programme for local economic development, region-year FE (t5_​localdev_​ry_​b)
+
+0.074
+
+0.074
+
+0.012
+
+Exact
+
+Material
+
+K2
+
+standard error of the local-development-programme coefficient, region-year FE (t5_​localdev_​ry_​se)
+
+0.016
+
+0.016
+
+0.016
+
+Exact
+
+Exact
+
+K2, K4
+
+Near targets on share of spending for local services (%), province-year FE (t5_​localservices_​py_​b)
+
+0.835
+
+0.835
+
+−0.326
+
+Exact
+
+Material
+
+K2
+
+standard error of the local-services spending-share coefficient, province-year FE (t5_​localservices_​py_​se)
+
+0.365
+
+0.365
+
+0.346
+
+Exact
+
+Material
+
+K2, K4
+
+Near targets on share of spending for local services (%), post-LPT balance sheets, region-year FE (t5_​localservices_​ry_​b)
+
+1.195
+
+1.195
+
+−0.189
+
+Exact
+
+Material
+
+K2
+
+observations, local-services spending-share regression, region-year FE (t5_​localservices_​ry_​n)
+
+28401
+
+28401
+
+28429
+
+Exact
+
+Material
+
+K2
+
+standard error of the local-services spending-share coefficient, region-year FE (t5_​localservices_​ry_​se)
+
+0.337
+
+0.337
+
+0.330
+
+Exact
+
+Minor dev.
+
+K2, K4
+
+mean of the nursery spending-share outcome (t5_​nurseryspend_​mean)
+
+1.01
+
+1.011
+
+1.011
+
+Exact
+
+Exact
+
+K2
+
+Near targets on share of spending for nursery schools (%), province-year FE (t5_​nurseryspend_​py_​b)
+
+0.045
+
+0.045
+
+−0.067
+
+Exact
+
+Material
+
+K2
+
+standard error of the nursery spending-share coefficient, province-year FE (t5_​nurseryspend_​py_​se)
+
+0.065
+
+0.065
+
+0.064
+
+Exact
+
+Minor dev.
+
+K2, K4
+
+Near targets on share of spending for nursery schools (%), region-year FE (t5_​nurseryspend_​ry_​b)
+
+0.178
+
+0.178
+
+−0.003
+
+Exact
+
+Material
+
+K2
+
+observations, nursery spending-share regression, region-year FE (t5_​nurseryspend_​ry_​n)
+
+28248
+
+28248
+
+28276
+
+Exact
+
+Material
+
+K2
+
+standard error of the nursery spending-share coefficient, region-year FE (t5_​nurseryspend_​ry_​se)
+
+0.065
+
+0.065
+
+0.062
+
+Exact
+
+Minor dev.
+
+K2, K4
+
+mean of the public-nursery-schools outcome (t5_​publicnursery_​mean)
+
+0.26
+
+0.256
+
+0.257
+
+Exact
+
+Exact
+
+K2
+
+Near targets on number of public nursery schools, province-year FE (t5_​publicnursery_​py_​b)
+
+0.005
+
+0.005
+
+−0.008
+
+Exact
+
+Material
+
+K2
+
+standard error of the public-nursery-schools coefficient, province-year FE (t5_​publicnursery_​py_​se)
+
+0.016
+
+0.016
+
+0.016
+
+Exact
+
+Exact
+
+K2, K4
+
+Near targets on number of public nursery schools, region-year FE (t5_​publicnursery_​ry_​b)
+
+0.052
+
+0.052
+
+0.023
+
+Exact
+
+Material
+
+K2
+
+observations, public-nursery-schools regression, region-year FE (t5_​publicnursery_​ry_​n)
+
+17326
+
+17326
+
+17311
+
+Exact
+
+Material
+
+K2
+
+standard error of the public-nursery-schools coefficient, region-year FE (t5_​publicnursery_​ry_​se)
+
+0.015
+
+0.015
+
+0.016
+
+Exact
+
+Minor dev.
+
+K2, K4
+
+mean of the nursery-pupils outcome (t5_​pupils_​mean)
+
+10.43
+
+10.434
+
+10.464
+
+Exact
+
+Minor dev.
+
+K3
+
+Near targets x post on number of pupils in nursery schools, province-year FE (t5_​pupils_​py_​b)
+
+2.774
+
+2.774
+
+1.259
+
+Exact
+
+Material
+
+K3
+
+standard error of the nursery-pupils coefficient, province-year FE (t5_​pupils_​py_​se)
+
+0.775
+
+0.766
+
+0.732
+
+Minor dev.
+
+Material
+
+K3, K4, K8
+
+Near targets x post on number of pupils in nursery schools (census), region-year FE (t5_​pupils_​ry_​b)
+
+2.475
+
+2.475
+
+1.199
+
+Exact
+
+Material
+
+K3
+
+observations, nursery-pupils regression, region-year FE (t5_​pupils_​ry_​n)
+
+7277
+
+7277
+
+7197
+
+Exact
+
+Material
+
+K3
+
+standard error of the nursery-pupils coefficient, region-year FE (t5_​pupils_​ry_​se)
+
+0.746
+
+0.637
+
+0.585
+
+Material
+
+Material
+
+K3, K4, K8
+
+first stage: Near targets x post on per-capita revenues from local taxes, province-year FE (t5_​revlocaltax_​py_​b)
+
+14.122
+
+14.122
+
+14.122
+
+Exact
+
+Exact
+
+—
+
+standard error of the first-stage local-tax revenue coefficient, province-year FE (t5_​revlocaltax_​py_​se)
+
+4.745
+
+4.745
+
+4.748
+
+Exact
+
+Minor dev.
+
+K4
+
+first stage: Near targets x post on per-capita revenues from local taxes (2017 EUR), region-year FE (t5_​revlocaltax_​ry_​b)
+
+12.321
+
+12.321
+
+12.321
+
+Exact
+
+Exact
+
+—
+
+observations, first-stage local-tax revenue regression, region-year FE (t5_​revlocaltax_​ry_​n)
+
+47157
+
+47157
+
+47157
+
+Exact
+
+Exact
+
+—
+
+standard error (clustered by city) of the first-stage local-tax revenue coefficient, region-year FE (t5_​revlocaltax_​ry_​se)
+
+4.481
+
+4.481
+
+4.484
+
+Exact
+
+Minor dev.
+
+K4
+
+Near targets x post on per-capita revenues from government transfers, region-year FE (t5_​revtransfers_​ry_​b)
+
+−19.357
+
+−19.357
+
+−19.357
+
+Exact
+
+Exact
+
+—
+
+standard error of the government-transfer revenue coefficient, region-year FE (t5_​revtransfers_​ry_​se)
+
+5.655
+
+5.655
+
+5.658
+
+Exact
+
+Minor dev.
+
+K4
+
+Near targets x post on share of children below three enrolled in nursery schools (percentage points), region-year FE (t5_​sharebelow3nursery_​ry_​b)
+
+1.122
+
+1.122
+
+0.004
+
+Exact
+
+Material
+
+K3
+
+standard error of the share-below-three-in-nursery coefficient, region-year FE (t5_​sharebelow3nursery_​ry_​se)
+
+0.479
+
+0.479
+
+0.438
+
+Exact
+
+Material
+
+K3, K4
+
+Near targets x post on share of total population in nursery schools (percentage points), region-year FE (t5_​sharepopnursery_​ry_​b)
+
+0.039
+
+0.039
+
+0.004
+
+Exact
+
+Material
+
+K3
+
+standard error of the share-of-population-in-nursery coefficient, region-year FE (t5_​sharepopnursery_​ry_​se)
+
+0.008
+
+0.008
+
+0.007
+
+Exact
+
+Minor dev.
+
+K3, K4
+
+number of target-adjacent (treated) municipalities in the preferred specification (txt_​p15_​n_​adjacent)
+
+1384
+
+1384
+
+1384
+
+Exact
+
+Exact
+
+—
+
+number of target-distant (control) municipalities in the preferred specification (txt_​p15_​n_​distant)
+
+1058
+
+1057
+
+1057
+
+Material
+
+Material
+
+K9
+
+Text: pre-reform linear trend difference in women in the labour force per pre-reform year, 1951-1991, target-adjacent vs distant (Table 3 panel A) (txt_​p15_​womenlf_​prelinear_​b)
+
+0.06
+
+0.060
+
+0.060
+
+Exact
+
+Exact
+
+—
+
+Text: pre-reform linear trend difference in women in the labour force, relative to the mean (txt_​p15_​womenlf_​prelinear_​pct)
+
+0.01%
+
+0.013
+
+0.013
+
+Exact
+
+Exact
+
+—
+
+Text: largest stated pre-reform year-specific difference in women in the labour force, target-adjacent vs distant (Figure 3a) (txt_​p15_​womenlf_​prenonlinear_​max_​b)
+
+2.7
+
+2.999
+
+2.999
+
+Material
+
+Material
+
+K13
+
+Text: largest stated pre-reform year-specific difference in women in the labour force, relative to the pre-reform mean (Figure 3a) (txt_​p15_​womenlf_​prenonlinear_​max_​pct)
+
+0.6%
+
+0.669
+
+0.668
+
+Minor dev.
+
+Minor dev.
+
+K6, K13
+
+Text: first-stage increase in per-capita revenues from local taxes after the reform, target-adjacent vs distant (cited to Online Appendix Figure A3a) (txt_​p18_​revlocaltax_​eur)
+
+12
+
+12.898
+
+12.321
+
+Minor dev.
+
+Exact
+
+K11
+
+Text: first-stage change in per-capita revenues from government transfers after the reform, target-adjacent vs distant (cited to Online Appendix Figure A3b) (txt_​p18_​revtransfers_​eur)
+
+−19
+
+−21.667
+
+−19.357
+
+Material
+
+Exact
+
+K11
+
+Text: upper endpoint of the stated range for the increase in spending on welfare, education and police after the reform, target-adjacent vs distant (cited to Online Appendix Table A7) (txt_​p21_​welfare_​education_​police_​hi_​sd)
+
+0.15
+
+0.125
+
+0.071
+
+Material
+
+Material
+
+K12
+
+Text: lower endpoint of the stated range for the increase in spending on welfare, education and police after the reform, target-adjacent vs distant (cited to Online Appendix Table A7) (txt_​p21_​welfare_​education_​police_​lo_​sd)
+
+0.11
+
+0.068
+
+−0.075
+
+Material
+
+Material
+
+K12
+
+Text: has-nursery difference relative to the mean, first mention (txt_​p22_​hasnursery_​pct)
+
+9%
+
+8.640
+
+1.374
+
+Exact
+
+Material
+
+K2
+
+Text: difference in probability of at least one public nursery school (percentage points), first mention (txt_​p22_​hasnursery_​pp)
+
+5.4
+
+5.417
+
+0.860
+
+Exact
+
+Material
+
+K2
+
+Text: local-development programme difference relative to the mean (txt_​p22_​localdev_​pct)
+
+12%
+
+12.266
+
+2.044
+
+Exact
+
+Material
+
+K2
+
+Text: difference in probability of a local-development programme (percentage points) (txt_​p22_​localdev_​pp)
+
+7.4
+
+7.450
+
+1.244
+
+Exact
+
+Material
+
+K2
+
+Text: difference in share of spending for local services, target-adjacent vs distant (percentage points) (txt_​p22_​localservices_​pp)
+
+1.2
+
+1.195
+
+−0.189
+
+Exact
+
+Material
+
+K2
+
+Text: has-nursery difference relative to the mean, nursery subsection (txt_​p23_​hasnursery_​pct)
+
+9%
+
+8.640
+
+1.374
+
+Exact
+
+Material
+
+K2
+
+Text: difference in probability of at least one public nursery school (percentage points), nursery subsection (txt_​p23_​hasnursery_​pp)
+
+5.4
+
+5.417
+
+0.860
+
+Exact
+
+Material
+
+K2
+
+Text: IHST nursery enrolment effect (log points) (txt_​p23_​ihstpupils_​b)
+
+0.14
+
+0.135
+
+0.049
+
+Exact
+
+Material
+
+K3
+
+Text: budget share to nursery schools relative to the mean (txt_​p23_​nurseryspend_​pct)
+
+18%
+
+17.558
+
+−0.338
+
+Exact
+
+Material
+
+K2
+
+Text: additional number of public nursery schools (txt_​p23_​publicnursery_​b)
+
+0.05
+
+0.052
+
+0.023
+
+Exact
+
+Material
+
+K2
+
+Text: public nursery schools difference relative to the mean (txt_​p23_​publicnursery_​pct)
+
+20%
+
+20.254
+
+8.965
+
+Exact
+
+Material
+
+K2
+
+Text: increase in nursery enrolment (children) (txt_​p23_​pupils_​b)
+
+2.5
+
+2.475
+
+1.199
+
+Exact
+
+Material
+
+K3
+
+Text: nursery enrolment increase relative to the pre-LPT mean (txt_​p23_​pupils_​pct)
+
+24%
+
+23.719
+
+11.462
+
+Exact
+
+Material
+
+K3
+
+Text: share-below-three-in-nursery effect relative to the mean (txt_​p23_​sharebelow3nursery_​pct)
+
+11%
+
+10.952
+
+0.043
+
+Exact
+
+Material
+
+K3
+
+Text: share of children below three in nursery schools (percentage points) (txt_​p23_​sharebelow3nursery_​pp)
+
+1.12
+
+1.122
+
+0.004
+
+Exact
+
+Material
+
+K3
+
+Text: share-of-population-in-nursery effect relative to the mean (txt_​p23_​sharepopnursery_​pct)
+
+13%
+
+13.077
+
+1.480
+
+Exact
+
+Material
+
+K3
+
+Text: share of total population in nursery schools (percentage points) (txt_​p23_​sharepopnursery_​pp)
+
+0.04
+
+0.039
+
+0.004
+
+Exact
+
+Material
+
+K3
+
+Text: change in number of men in the labour force, stated jointly for 2001 and 2011 (Figure 3c) (txt_​p24_​menlf_​post_​b)
+
+8
+
+8.156
+
+8.156
+
+Exact
+
+Exact
+
+—
+
+Text: men labour-force effect in 2001 and 2011 relative to the mean (txt_​p24_​menlf_​post_​pct)
+
+0.8%
+
+0.777
+
+0.777
+
+Exact
+
+Exact
+
+K6
+
+Text: change in number of women in the labour force in 2001 relative to 1991, target-adjacent vs distant (Figure 3a) (txt_​p24_​womenlf_​2001_​b)
+
+15
+
+15.302
+
+15.302
+
+Exact
+
+Exact
+
+—
+
+Text: 2001 women labour-force effect relative to the mean (txt_​p24_​womenlf_​2001_​pct)
+
+3.4%
+
+3.411
+
+3.410
+
+Exact
+
+Exact
+
+K6
+
+Text: change in number of women in the labour force in 2011 relative to 1991 (Figure 3a) (txt_​p24_​womenlf_​2011_​b)
+
+23
+
+22.780
+
+22.780
+
+Exact
+
+Exact
+
+—
+
+Text: 2011 women labour-force effect relative to the mean (txt_​p24_​womenlf_​2011_​pct)
+
+5.1%
+
+5.078
+
+5.077
+
+Exact
+
+Exact
+
+K6
+
+Text: women labour-force effect in 2001 in cities with top-quartile share of young parents (Online Appendix Figure A4) (txt_​p24_​womenlf_​topq_​2001_​b)
+
+58
+
+58.360
+
+59.926
+
+Exact
+
+Minor dev.
+
+K7
+
+Text: top-quartile young-parent women labour-force effect in 2001 relative to the mean (txt_​p24_​womenlf_​topq_​2001_​pct)
+
+12.9%
+
+13.009
+
+13.355
+
+Minor dev.
+
+Minor dev.
+
+K7, K14
+
+Text: women labour-force effect in 2011 in cities with top-quartile share of young parents (txt_​p24_​womenlf_​topq_​2011_​b)
+
+88
+
+88.372
+
+92.929
+
+Exact
+
+Material
+
+K7
+
+Text: top-quartile young-parent women labour-force effect in 2011 relative to the mean (txt_​p24_​womenlf_​topq_​2011_​pct)
+
+19.6%
+
+19.699
+
+20.709
+
+Minor dev.
+
+Material
+
+K7, K14
+
+Text: 2001 share-of-employed-women effect relative to the mean (txt_​p25_​shareempwomen_​2001_​pct)
+
+2%
+
+1.842
+
+2.035
+
+Exact
+
+Exact
+
+K6
+
+Text: change in share of employed women in 2001 relative to 1991 (Online Appendix Figure A6) (txt_​p25_​shareempwomen_​2001_​pp)
+
+0.74
+
+0.662
+
+0.662
+
+Material
+
+Material
+
+K10
+
+Text: 2011 share-of-employed-women effect relative to the mean (txt_​p25_​shareempwomen_​2011_​pct)
+
+4.7%
+
+4.352
+
+4.807
+
+Material
+
+Minor dev.
+
+K6, K10
+
+Text: change in share of employed women in 2011 relative to 1991 (txt_​p25_​shareempwomen_​2011_​pp)
+
+1.69
+
+1.563
+
+1.563
+
+Material
+
+Material
+
+K10
+
+Text: new labour-market entrants among women aged 25 to 28, triple interaction relative to the pre-LPT mean per post-LPT year, city and age group (Figure 5a) (txt_​p29_​newentry_​2528_​pct)
+
+13%
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+Text: effect on median days worked of younger women (Figure 5d) (txt_​p31_​days_​pct)
+
+−3%
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+Text: effect on working outside the province of residence, younger women (Figure 5e) (txt_​p31_​outprov_​pct)
+
+21%
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+Text: upper end of the reentry effect range for women aged 30 to 40 (Figure 5b) (txt_​p31_​reentry_​3040_​hi_​pct)
+
+24%
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+Text: lower end of the reentry effect range for women aged 30 to 40 (Figure 5b) (txt_​p31_​reentry_​3040_​lo_​pct)
+
+21%
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+Text: larger magnitude of the stated decrease in median annual wage of younger women, EUR (Figure 5c) (txt_​p31_​wage_​hi_​eur)
+
+648
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+Text: wage effect in per cent, second bound of the stated range (Figure 5c) (txt_​p31_​wage_​hi_​pct)
+
+−4.6%
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+Text: smaller magnitude of the stated decrease in median annual wage of younger women, EUR (Figure 5c) (txt_​p31_​wage_​lo_​eur)
+
+315
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+Text: wage effect in per cent, first bound of the stated range (Figure 5c) (txt_​p31_​wage_​lo_​pct)
+
+−2.2%
+
+—
+
+—
+
+Restricted
+
+Restricted
+
+K1
+
+conclusions: maximum increase in female employment (txt_​p33_​femaleemp_​upto_​pct)
+
+20%
+
+—
+
+17.887
+
+No script
+
+Material
+
+K15
+
+conclusions: nursery enrolment increase (txt_​p33_​pupils_​pct)
+
+24%
+
+23.719
+
+11.462
+
+Exact
+
+Material
+
+K3
+
+introduction: budget share to nursery schools relative to the mean (txt_​p3_​nurseryspend_​pct)
+
+18%
+
+17.558
+
+−0.338
+
+Exact
+
+Material
+
+K2
+
+introduction: number of public nursery schools relative to the mean (txt_​p3_​publicnursery_​pct)
+
+20%
+
+20.254
+
+8.965
+
+Exact
+
+Material
+
+K2
+
+introduction: nursery enrolment increase relative to the mean (txt_​p3_​pupils_​pct)
+
+24%
+
+23.719
+
+11.462
+
+Exact
+
+Material
+
+K3
+
+introduction: maximum increase in women’s labour-force participation (txt_​p3_​womenlf_​upto_​pct)
+
+20%
+
+19.699
+
+20.709
+
+Exact
+
+Minor dev.
+
+K7, K14
+
+C. Full Results and Operational Specifications of Registered Checks
+
+Table S10 reports every labelled cell across all nine registered checks (56 cells across 13 legs), including primary intervals, companion confidence intervals (90% for nursery outcomes; 95% for labour outcomes), fixed descriptive half-estimate benchmarks \(\delta\), interval width ratios \(w_1/w_0\), cell labels, and leg labels. All 56 labelled cells passed their primary gates (eligible primary route), and neither registered fallback (T1-04 F1 on original Table 5 panel C; T1-06 F1 on public nursery counts) was triggered. Table S11 reports the registered secondary and diagnostic contrasts, including alternative variance estimators and all four Conley bandwidths, first-stage assignment-group-clustered results, separate 2001 and 2011 employment-gap estimates, Poisson scaling inputs and top-1% linear trimming estimates, and the original 0/3-term versus in-support 1/2-term political-competition conditional effects. Complete row-flow tables and auxiliary arrays are archived in results/tier1/T1-01.json through T1-09.json.
+
+Table S10: Every labelled comparison across all nine registered checks, with primary and companion confidence intervals, benchmarks, width ratios, and cell and leg labels.
+
+Leg
+
+Cell
+
+Lvl
+
+Original rerun
+
+Alternative
+
+Companion CI
+
+δ
+
+w₁/w₀
+
+Cell label
+
+Leg label
+
+T1-01-C1
+
+pupils
+
+95%
+
+2.47 [1.23, 3.72]
+
+2.47 [1.00, 3.95]
+
+90%: [1.43, 3.52]; [1.24, 3.71]
+
+1.24
+
+1.18
+
+holds
+
+holds
+
+T1-01-C1
+
+share below3
+
+95%
+
+1.12 [0.18, 2.06]
+
+1.12 [0.07, 2.18]
+
+90%: [0.33, 1.91]; [0.24, 2.01]
+
+0.56
+
+1.12
+
+holds
+
+holds
+
+T1-01-C1
+
+share pop
+
+95%
+
+0.0394 [0.0228, 0.0559]
+
+0.0394 [0.0176, 0.0611]
+
+90%: [0.0255, 0.0533]; [0.0211, 0.0576]
+
+0.0197
+
+1.31
+
+holds
+
+holds
+
+T1-01-C1
+
+has nursery
+
+95%
+
+0.0542 [0.0258, 0.0825]
+
+0.0542 [0.0202, 0.0881]
+
+90%: [0.0304, 0.0780]; [0.0257, 0.0826]
+
+0.0271
+
+1.20
+
+holds
+
+holds
+
+T1-01-C1
+
+nursery spend
+
+95%
+
+0.1776 [0.0497, 0.3054]
+
+0.1776 [0.0168, 0.3384]
+
+90%: [0.0703, 0.2849]; [0.0427, 0.3125]
+
+0.0888
+
+1.26
+
+holds
+
+holds
+
+T1-01-C1
+
+public nursery
+
+95%
+
+0.0519 [0.0217, 0.0822]
+
+0.0519 [0.0162, 0.0876]
+
+90%: [0.0265, 0.0773]; [0.0220, 0.0819]
+
+0.0260
+
+1.18
+
+holds
+
+holds
+
+T1-01-C2-A
+
+lf 2001
+
+90%
+
+15.30 [3.92, 26.69]
+
+15.30 [2.63, 27.98]
+
+95%: [1.73, 28.87]; [0.19, 30.41]
+
+7.65
+
+1.11
+
+holds
+
+weakened_uncertain
+
+T1-01-C2-A
+
+lf 2011
+
+90%
+
+22.78 [4.66, 40.90]
+
+22.78 [1.76, 43.80]
+
+95%: [1.19, 44.37]; [−2.28, 47.84]
+
+11.39
+
+1.16
+
+holds
+
+weakened_uncertain
+
+T1-01-C2-A
+
+emp 2001
+
+90%
+
+13.21 [4.25, 22.17]
+
+13.21 [2.87, 23.56]
+
+95%: [2.53, 23.89]; [0.88, 25.54]
+
+6.61
+
+1.15
+
+holds
+
+weakened_uncertain
+
+T1-01-C2-A
+
+emp 2011
+
+90%
+
+18.07 [2.44, 33.71]
+
+18.07 [−0.15, 36.30]
+
+95%: [−0.56, 36.70]; [−3.65, 39.80]
+
+9.04
+
+1.17
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-01-C2-A
+
+gap emp post
+
+90%
+
+15.62 [4.61, 26.64]
+
+15.62 [1.06, 30.19]
+
+95%: [2.50, 28.75]; [−1.74, 32.99]
+
+7.81
+
+1.32
+
+holds
+
+weakened_uncertain
+
+T1-02-C1
+
+has nursery
+
+95%
+
+0.0542 [0.0258, 0.0825]
+
+0.0514 [0.0230, 0.0798]
+
+90%: [0.0304, 0.0780]; [0.0276, 0.0753]
+
+0.0271
+
+1.00
+
+holds
+
+holds
+
+T1-02-C1
+
+nursery spend
+
+95%
+
+0.1776 [0.0497, 0.3054]
+
+0.1660 [0.0393, 0.2927]
+
+90%: [0.0703, 0.2849]; [0.0597, 0.2723]
+
+0.0888
+
+0.99
+
+holds
+
+holds
+
+T1-02-C1
+
+public nursery
+
+95%
+
+0.0519 [0.0217, 0.0822]
+
+0.0412 [0.0123, 0.0701]
+
+90%: [0.0265, 0.0773]; [0.0170, 0.0655]
+
+0.0260
+
+0.95
+
+holds
+
+holds
+
+T1-03-C1
+
+pupils
+
+95%
+
+2.47 [1.23, 3.72]
+
+2.77 [1.27, 4.28]
+
+90%: [1.43, 3.52]; [1.51, 4.04]
+
+1.24
+
+1.20
+
+holds
+
+weakened_uncertain
+
+T1-03-C1
+
+share below3
+
+95%
+
+1.12 [0.18, 2.06]
+
+1.38 [0.26, 2.49]
+
+90%: [0.33, 1.91]; [0.44, 2.31]
+
+0.56
+
+1.19
+
+holds
+
+weakened_uncertain
+
+T1-03-C1
+
+share pop
+
+95%
+
+0.0394 [0.0228, 0.0559]
+
+0.0393 [0.0204, 0.0582]
+
+90%: [0.0255, 0.0533]; [0.0234, 0.0551]
+
+0.0197
+
+1.14
+
+holds
+
+weakened_uncertain
+
+T1-03-C1
+
+has nursery
+
+95%
+
+0.0542 [0.0258, 0.0825]
+
+0.0423 [0.0113, 0.0734]
+
+90%: [0.0304, 0.0780]; [0.0163, 0.0684]
+
+0.0271
+
+1.09
+
+holds
+
+weakened_uncertain
+
+T1-03-C1
+
+nursery spend
+
+95%
+
+0.1776 [0.0497, 0.3054]
+
+0.0449 [−0.0819, 0.1716]
+
+90%: [0.0703, 0.2849]; [−0.0615, 0.1512]
+
+0.0888
+
+0.99
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-03-C1
+
+public nursery
+
+95%
+
+0.0519 [0.0217, 0.0822]
+
+0.0047 [−0.0270, 0.0364]
+
+90%: [0.0265, 0.0773]; [−0.0219, 0.0313]
+
+0.0260
+
+1.05
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-03-C2-A
+
+lf 2001
+
+90%
+
+15.30 [3.92, 26.69]
+
+16.37 [1.79, 30.95]
+
+95%: [1.73, 28.87]; [−1.00, 33.75]
+
+7.65
+
+1.28
+
+holds
+
+weakened_uncertain
+
+T1-03-C2-A
+
+lf 2011
+
+90%
+
+22.78 [4.66, 40.90]
+
+23.43 [0.32, 46.54]
+
+95%: [1.19, 44.37]; [−4.11, 50.97]
+
+11.39
+
+1.28
+
+holds
+
+weakened_uncertain
+
+T1-03-C2-A
+
+emp 2001
+
+90%
+
+13.21 [4.25, 22.17]
+
+15.63 [3.93, 27.33]
+
+95%: [2.53, 23.89]; [1.69, 29.57]
+
+6.61
+
+1.31
+
+holds
+
+weakened_uncertain
+
+T1-03-C2-A
+
+emp 2011
+
+90%
+
+18.07 [2.44, 33.71]
+
+20.34 [0.30, 40.39]
+
+95%: [−0.56, 36.70]; [−3.54, 44.23]
+
+9.04
+
+1.28
+
+holds
+
+weakened_uncertain
+
+T1-03-C2-A
+
+gap emp post
+
+90%
+
+15.62 [4.61, 26.64]
+
+7.15 [−7.27, 21.57]
+
+95%: [2.50, 28.75]; [−10.03, 24.33]
+
+7.81
+
+1.31
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-04-C1
+
+pupils
+
+95%
+
+2.47 [1.23, 3.72]
+
+2.76 [1.63, 3.90]
+
+90%: [1.43, 3.52]; [1.81, 3.71]
+
+1.24
+
+0.91
+
+holds
+
+holds
+
+T1-04-C1
+
+share below3
+
+95%
+
+1.12 [0.18, 2.06]
+
+1.43 [0.44, 2.41]
+
+90%: [0.33, 1.91]; [0.60, 2.25]
+
+0.56
+
+1.05
+
+holds
+
+holds
+
+T1-04-C1
+
+share pop
+
+95%
+
+0.0394 [0.0228, 0.0559]
+
+0.0502 [0.0327, 0.0677]
+
+90%: [0.0255, 0.0533]; [0.0355, 0.0649]
+
+0.0197
+
+1.06
+
+holds
+
+holds
+
+T1-04-C1
+
+has nursery
+
+95%
+
+0.0542 [0.0258, 0.0825]
+
+0.0766 [0.0461, 0.1070]
+
+90%: [0.0304, 0.0780]; [0.0510, 0.1021]
+
+0.0271
+
+1.07
+
+holds
+
+holds
+
+T1-04-C1
+
+nursery spend
+
+95%
+
+0.1776 [0.0497, 0.3054]
+
+0.2598 [0.1150, 0.4046]
+
+90%: [0.0703, 0.2849]; [0.1383, 0.3813]
+
+0.0888
+
+1.13
+
+holds
+
+holds
+
+T1-04-C1
+
+public nursery
+
+95%
+
+0.0519 [0.0217, 0.0822]
+
+0.0851 [0.0509, 0.1193]
+
+90%: [0.0265, 0.0773]; [0.0564, 0.1138]
+
+0.0260
+
+1.13
+
+holds
+
+holds
+
+T1-04-C2-A
+
+lf 2001
+
+90%
+
+15.30 [3.92, 26.69]
+
+9.97 [−2.29, 22.22]
+
+95%: [1.73, 28.87]; [−4.64, 24.57]
+
+7.65
+
+1.08
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-04-C2-A
+
+lf 2011
+
+90%
+
+22.78 [4.66, 40.90]
+
+18.19 [−1.39, 37.76]
+
+95%: [1.19, 44.37]; [−5.14, 41.51]
+
+11.39
+
+1.08
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-04-C2-A
+
+emp 2001
+
+90%
+
+13.21 [4.25, 22.17]
+
+5.26 [−3.83, 14.34]
+
+95%: [2.53, 23.89]; [−5.57, 16.08]
+
+6.61
+
+1.01
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-04-C2-A
+
+emp 2011
+
+90%
+
+18.07 [2.44, 33.71]
+
+9.09 [−7.02, 25.19]
+
+95%: [−0.56, 36.70]; [−10.10, 28.28]
+
+9.04
+
+1.03
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-04-C2-A
+
+gap emp post
+
+90%
+
+15.62 [4.61, 26.64]
+
+16.00 [4.98, 27.02]
+
+95%: [2.50, 28.75]; [2.87, 29.13]
+
+7.81
+
+1.00
+
+holds
+
+weakened_uncertain
+
+T1-05-C1
+
+pupils
+
+95%
+
+2.47 [1.20, 3.73]
+
+1.20 [0.05, 2.35]
+
+90%: [1.41, 3.52]; [0.24, 2.16]
+
+1.23
+
+0.91
+
+weakened_smaller
+
+does_not_hold (sep.)
+
+T1-05-C1
+
+share below3
+
+95%
+
+1.12 [0.18, 2.07]
+
+0.00 [−0.85, 0.86]
+
+90%: [0.33, 1.92]; [−0.72, 0.72]
+
+0.56
+
+0.91
+
+weakened_uncertain
+
+does_not_hold (sep.)
+
+T1-05-C1
+
+share pop
+
+95%
+
+0.0409 [0.0245, 0.0573]
+
+0.0044 [−0.0102, 0.0190]
+
+90%: [0.0271, 0.0547]; [−0.0078, 0.0167]
+
+0.0204
+
+0.89
+
+does_not_hold
+
+does_not_hold (sep.)
+
+T1-06-C1
+
+pupils
+
+95%
+
+2.47 [1.23, 3.72]
+
+1.65 [0.17, 3.01]
+
+90%: [1.43, 3.52]; [0.42, 2.80]
+
+1.24
+
+1.14
+
+holds
+
+holds
+
+T1-06-C1
+
+public nursery
+
+95%
+
+0.0519 [0.0217, 0.0822]
+
+0.0717 [0.0325, 0.1055]
+
+90%: [0.0265, 0.0773]; [0.0392, 0.1004]
+
+0.0260
+
+1.21
+
+holds
+
+holds
+
+T1-06-C2-A
+
+lf 2001
+
+90%
+
+15.30 [3.92, 26.69]
+
+13.36 [−0.48, 26.94]
+
+95%: [1.73, 28.87]; [−3.16, 29.52]
+
+7.65
+
+1.20
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-06-C2-A
+
+lf 2011
+
+90%
+
+22.78 [4.66, 40.90]
+
+19.40 [−2.51, 40.75]
+
+95%: [1.19, 44.37]; [−6.78, 44.79]
+
+11.39
+
+1.19
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-06-C2-A
+
+emp 2001
+
+90%
+
+13.21 [4.25, 22.17]
+
+11.29 [0.48, 21.92]
+
+95%: [2.53, 23.89]; [−1.61, 23.94]
+
+6.61
+
+1.20
+
+holds
+
+weakened_uncertain
+
+T1-06-C2-A
+
+emp 2011
+
+90%
+
+18.07 [2.44, 33.71]
+
+14.58 [−4.15, 32.85]
+
+95%: [−0.56, 36.70]; [−7.80, 36.30]
+
+9.04
+
+1.18
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-07-C2-B
+
+diff 2001
+
+90%
+
+58.36 [17.45, 99.27]
+
+57.59 [15.17, 100.02]
+
+95%: [9.60, 107.12]; [7.03, 108.15]
+
+29.18
+
+1.04
+
+holds
+
+holds
+
+T1-07-C2-B
+
+diff 2011
+
+90%
+
+88.37 [28.01, 148.74]
+
+87.86 [24.63, 151.09]
+
+95%: [16.43, 160.31]; [12.51, 163.21]
+
+44.19
+
+1.05
+
+holds
+
+holds
+
+T1-08-C2-A
+
+lf 2001
+
+90%
+
+15.30 [3.92, 26.69]
+
+14.62 [2.25, 27.00]
+
+95%: [1.73, 28.87]; [−0.13, 29.37]
+
+7.65
+
+1.09
+
+holds
+
+indeterminate
+
+T1-08-C2-A
+
+lf 2011
+
+90%
+
+22.78 [4.66, 40.90]
+
+21.42 [0.35, 42.50]
+
+95%: [1.19, 44.37]; [−3.69, 46.54]
+
+11.39
+
+1.16
+
+holds
+
+indeterminate
+
+T1-08-C2-A
+
+emp 2001
+
+90%
+
+13.21 [4.25, 22.17]
+
+12.55 [2.64, 22.45]
+
+95%: [2.53, 23.89]; [0.74, 24.35]
+
+6.61
+
+1.11
+
+holds
+
+indeterminate
+
+T1-08-C2-A
+
+emp 2011
+
+90%
+
+18.07 [2.44, 33.71]
+
+16.74 [−2.45, 35.92]
+
+95%: [−0.56, 36.70]; [−6.13, 39.60]
+
+9.04
+
+1.23
+
+weakened_uncertain
+
+indeterminate
+
+T1-08-C2-A
+
+gap emp post
+
+90%
+
+15.62 [4.61, 26.64]
+
+13.95 [−3.69, 31.58]
+
+95%: [2.50, 28.75]; [−7.07, 34.96]
+
+7.81
+
+1.60
+
+indeterminate
+
+indeterminate
+
+T1-09-C4
+
+lf 2001
+
+90%
+
+115.03 [53.07, 176.98]
+
+115.03 [53.07, 176.98]
+
+95%: [41.19, 188.86]; [41.19, 188.86]
+
+57.51
+
+1.00
+
+holds
+
+holds
+
+T1-09-C4
+
+lf 2011
+
+90%
+
+141.43 [44.46, 238.39]
+
+141.43 [44.46, 238.39]
+
+95%: [25.87, 256.98]; [25.87, 256.98]
+
+70.71
+
+1.00
+
+holds
+
+holds
+
+T1-09-C4
+
+emp 2001
+
+90%
+
+86.80 [37.74, 135.86]
+
+86.80 [37.74, 135.86]
+
+95%: [28.33, 145.27]; [28.33, 145.27]
+
+43.40
+
+1.00
+
+holds
+
+holds
+
+T1-09-C4
+
+emp 2011
+
+90%
+
+107.41 [26.13, 188.69]
+
+107.41 [26.13, 188.69]
+
+95%: [10.55, 204.28]; [10.55, 204.28]
+
+53.71
+
+1.00
+
+holds
+
+holds
+
+Note. Small-scale outcomes (share_pop, has_nursery, nursery_spend, public_nursery) display four decimal places so threshold comparisons are directly verifiable: for T1-05-C1 share_pop, upper limit 0.0190 falls below \(\delta =\) 0.0204, yielding does_not_hold. For T1-08-C2-A gap_emp_post, width ratio \(w_1/w_0 =\) 1.60 exceeds 1.50, yielding indeterminate. Companion CIs display 90% intervals for 95% nursery cells and 95% intervals for 90% labour cells (original rerun; alternative). All 56 cells passed primary gates.
+
+Table S11: Registered secondary contrasts, alternative spatial variance estimators, separate gap years, Poisson scaling inputs, and political-competition conditional effects.
+
+Check
+
+Group
+
+Quantity
+
+Estimate (primary CI; companion CI)
+
+Notes
+
+T1-01
+
+Alt. inference (LF 2001)
+
+Matched-pair cluster (314 pairs)
+
+15.30 (90% [2.56, 28.04]; 95% [0.11, 30.49])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2011)
+
+Matched-pair cluster (314 pairs)
+
+22.78 (90% [1.62, 43.94]; 95% [−2.46, 48.02])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2001)
+
+Province cluster
+
+15.30 (90% [0.50, 30.10]; 95% [−2.38, 32.98])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2011)
+
+Province cluster
+
+22.78 (90% [−0.50, 46.06]; 95% [−5.04, 50.60])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2001)
+
+Two-way province x pair
+
+15.30 (90% [0.67, 29.94]; 95% [−2.18, 32.79])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2011)
+
+Two-way province x pair
+
+22.78 (90% [−0.62, 46.18]; 95% [−5.18, 50.74])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2001)
+
+Conley 50 km (region-year fit)
+
+15.30 (90% [−3.05, 33.65]; 95% [−6.57, 37.17])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2011)
+
+Conley 50 km (region-year fit)
+
+22.78 (90% [−5.98, 51.54]; 95% [−11.50, 57.06])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2001)
+
+Conley 100 km (region-year fit)
+
+15.30 (90% [−5.58, 36.18]; 95% [−9.58, 40.18])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2011)
+
+Conley 100 km (region-year fit)
+
+22.78 (90% [−9.83, 55.39]; 95% [−16.08, 61.64])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2001)
+
+Conley 250 km (region-year fit)
+
+15.30 (90% [−10.15, 40.76]; 95% [−15.03, 45.64])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2011)
+
+Conley 250 km (region-year fit)
+
+22.78 (90% [−14.07, 59.63]; 95% [−21.14, 66.70])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2001)
+
+Conley 1,000 km (region-year fit)
+
+15.30 (90% [0.96, 29.65]; 95% [−1.79, 32.40])
+
+Original region-year fit
+
+T1-01
+
+Alt. inference (LF 2011)
+
+Conley 1,000 km (region-year fit)
+
+22.78 (90% [1.96, 43.60]; 95% [−2.03, 47.59])
+
+Original region-year fit
+
+T1-01
+
+First stage (assignment group)
+
+Local tax rev. per capita (€)
+
+12.32 (95% [0.65, 23.99]; 90% [2.53, 22.11])
+
+590 assignment groups
+
+T1-01
+
+First stage (assignment group)
+
+Central transfers per capita (€)
+
+−19.36 (95% [−31.61, −7.11]; 90% [−29.63, −9.08])
+
+590 assignment groups
+
+T1-01
+
+Rate outcome (orig. Fig. A6)
+
+Employed women share, 2001 (pp)
+
+0.66 (90% [−0.02, 1.34]; 95% [−0.15, 1.47])
+
+Assignment-group clustered (593 groups)
+
+T1-01
+
+Rate outcome (orig. Fig. A6)
+
+Employed women share, 2011 (pp)
+
+1.56 (90% [0.34, 2.78]; 95% [0.11, 3.02])
+
+Assignment-group clustered (593 groups)
+
+Original
+
+Separate gap years
+
+Male minus female emp., 2001
+
+−10.44 (90% [−19.72, −1.16]; 95% [−21.50, 0.61])
+
+Natural sign (negative = narrower)
+
+Original
+
+Separate gap years
+
+Male minus female emp., 2011
+
+−20.80 (90% [−34.26, −7.35]; 95% [−36.84, −4.77])
+
+Natural sign (negative = narrower)
+
+T1-01
+
+Separate gap years
+
+Assignment-group gap, 2001
+
+−10.44 (90% [−21.94, 1.06]; 95% [−24.15, 3.27])
+
+Natural sign
+
+T1-01
+
+Separate gap years
+
+Assignment-group gap, 2011
+
+−20.80 (90% [−39.18, −2.43]; 95% [−42.72, 1.11])
+
+Natural sign
+
+T1-03
+
+Separate gap years
+
+Province-year gap, 2001
+
+−2.33 (90% [−14.98, 10.31]; 95% [−17.40, 12.73])
+
+Natural sign
+
+T1-03
+
+Separate gap years
+
+Province-year gap, 2011
+
+−11.96 (90% [−28.94, 5.01]; 95% [−32.19, 8.26])
+
+Natural sign
+
+T1-04
+
+Separate gap years
+
+Pair-year gap, 2001
+
+−12.78 (90% [−21.92, −3.63]; 95% [−23.67, −1.88])
+
+Natural sign
+
+T1-04
+
+Separate gap years
+
+Pair-year gap, 2011
+
+−19.22 (90% [−32.80, −5.64]; 95% [−35.41, −3.03])
+
+Natural sign
+
+T1-08
+
+Separate gap years
+
+Trend-continued gap, 2001
+
+−9.32 (90% [−22.46, 3.81]; 95% [−24.98, 6.33])
+
+Natural sign
+
+T1-08
+
+Separate gap years
+
+Trend-continued gap, 2011
+
+−18.57 (90% [−41.23, 4.10]; 95% [−45.58, 8.44])
+
+Natural sign
+
+T1-06
+
+Poisson scaling
+
+pupils (log b; 100[e^b−1])
+
+0.099 [0.010, 0.188]; 10.4% [1.0%, 20.6%]
+
+Treated anchor mean = 17.59
+
+T1-06
+
+Poisson scaling
+
+public nursery (log b; 100[e^b−1])
+
+0.262 [0.110, 0.414]; 29.9% [11.7%, 51.2%]
+
+Treated anchor mean = 0.3113
+
+T1-06
+
+Poisson scaling
+
+lf 2001 (log b; 100[e^b−1])
+
+0.018 [−0.001, 0.037]; 1.8% [−0.1%, 3.8%]
+
+Treated anchor mean = 737.18
+
+T1-06
+
+Poisson scaling
+
+lf 2011 (log b; 100[e^b−1])
+
+0.023 [−0.003, 0.049]; 2.3% [−0.3%, 5.0%]
+
+Treated anchor mean = 860.72
+
+T1-06
+
+Poisson scaling
+
+emp 2001 (log b; 100[e^b−1])
+
+0.018 [0.001, 0.035]; 1.8% [0.1%, 3.5%]
+
+Treated anchor mean = 641.15
+
+T1-06
+
+Poisson scaling
+
+emp 2011 (log b; 100[e^b−1])
+
+0.020 [−0.006, 0.045]; 2.0% [−0.5%, 4.6%]
+
+Treated anchor mean = 751.57
+
+T1-06
+
+Top-1% linear trim
+
+Female labour force, 2001 / 2011
+
+12.43 [4.00, 20.86]; 22.92 [8.22, 37.62]
+
+Linear levels only (90% CI)
+
+T1-06
+
+Top-1% linear trim
+
+Employed women, 2001 / 2011
+
+8.26 [1.31, 15.22]; 15.67 [3.14, 28.20]
+
+Linear levels only (90% CI)
+
+T1-06
+
+Top-1% linear trim
+
+Employment gap narrowing
+
+10.03 (90% [2.23, 17.82]; 95% [0.74, 19.32])
+
+Linear levels only
+
+T1-09
+
+Conditional effects
+
+lf 2001: 0 vs 3 terms (orig.)
+
+0 terms: 282.28 [104.80, 459.76]; 3 terms: −62.80 [−291.94, 166.34]
+
+Out of support (90% CI)
+
+T1-09
+
+Conditional effects
+
+lf 2001: 1 vs 2 terms (in-support)
+
+1 term: 167.26 [−8.31, 342.82]; 2 terms: 52.23 [−142.26, 246.72]
+
+In support (90% CI)
+
+T1-09
+
+Conditional effects
+
+lf 2011: 0 vs 3 terms (orig.)
+
+0 terms: 321.47 [141.24, 501.71]; 3 terms: −102.81 [−383.26, 177.64]
+
+Out of support (90% CI)
+
+T1-09
+
+Conditional effects
+
+lf 2011: 1 vs 2 terms (in-support)
+
+1 term: 180.05 [9.55, 350.54]; 2 terms: 38.62 [−172.23, 249.47]
+
+In support (90% CI)
+
+T1-09
+
+Conditional effects
+
+emp 2001: 0 vs 3 terms (orig.)
+
+0 terms: 287.57 [142.81, 432.33]; 3 terms: 27.17 [−156.13, 210.47]
+
+Out of support (90% CI)
+
+T1-09
+
+Conditional effects
+
+emp 2001: 1 vs 2 terms (in-support)
+
+1 term: 200.77 [58.10, 343.45]; 2 terms: 113.97 [−42.78, 270.72]
+
+In support (90% CI)
+
+T1-09
+
+Conditional effects
+
+emp 2011: 0 vs 3 terms (orig.)
+
+0 terms: 316.83 [166.05, 467.61]; 3 terms: −5.41 [−233.84, 223.02]
+
+Out of support (90% CI)
+
+T1-09
+
+Conditional effects
+
+emp 2011: 1 vs 2 terms (in-support)
+
+1 term: 209.42 [70.36, 348.47]; 2 terms: 102.00 [−68.74, 272.74]
+
+In support (90% CI)
+
+Operational Specifications and Diagnostic Results
+
+Every model retains non-capital municipalities (capital flag capoluogo != 1) in the matched sample (either target-adjacent layer1_matched_bomb == 1 or matched control layer1_matched_nobomb == 1), restricts balance-sheet models to years through 2010, and uses complete cases per model. All linear and Poisson models use period reghdfe single-cluster CR1 finite-sample scaling and \(t(G-1)\) intervals; checking fixest::fepois default covariance and normal \(z\) intervals on borderline cell lf_2001 leaves all labels identical.
+
+Assignment-group clustering (T1-01) defines clusters as the ordered pair of matched-pair identifier (pro_com_bombed_layer_match) and treatment indicator (layer1_matched_bomb), encoded numerically as 2 * pro_com_bombed_layer_match + layer1_matched_bomb (analysis/03_tier1/data.R) rather than as a product that would pool controls. All eleven focal nursery and labour fits contain 593 assignment groups (0 missing-pair rows; 0 dual-arm rows): in the three-wave nursery-pupils panel (7,277 municipality-year rows across 2,427 municipalities), 58 groups (9.8%) contain a single municipality (mean 4.09, max 15 municipalities); in the seven-wave female labour panel (16,675 rows across 2,398 municipalities), the 593 groups average 4.04 municipalities (largest group 103 rows). In the 1990–2010 fiscal first-stage regressions (local tax revenue and central transfers; 2,392 municipalities), 590 assignment groups are present (Table S11). Alternative variance estimators applied to the original region-year female labour-force fit appear in Table S11: for 2011 labour force, Conley spatial 90% intervals include zero at 50 km ([−5.98, 51.54]), 100 km ([−9.83, 55.39]), and 250 km ([−14.07, 59.63]), yet exclude zero at 1,000 km ([1.96, 43.60]).
+
+Pre-reform 1991 census size controls (T1-02) merge 1991 census population (pop_residente) and area (superficie_census) from census_asc, losing 0.067% to 0.069% of fitted rows across the three original Table 5 panel C outcomes (nursery presence has_nursery: 28,430 to 28,411; spending share nursery_spend: 28,248 to 28,229; public facilities public_nursery: 17,326 to 17,314; all within the 1% merge-loss gate, as two municipalities lack 1991 census records). Impossible-value screening confirms zero populations in 11 to 12 rows and impossible municipal areas (at or below 0 or above 200,000 ha) in 65 to 92 rows across the three panel C models; same-municipality linear interpolation is infeasible due to insufficient valid observations because control municipality 61077 exceeds the physical ceiling in every observed year. Adding minimum altitude (altitudine_minima) reduces nursery spending share to 0.096, 95% CI [−0.032, 0.223] percentage points, whereas adding 1991 enrolment and 1990–1992 spending baselines yields 0.204, 95% CI [0.079, 0.330] percentage points. Cross-tabulating the recorded nursery-presence indicator (have_asilo) against positive public facility counts (strutture_asilo > 0) across all 29,031 balance-sheet rows shows 7,775 rows with positive presence and zero public nurseries, 82 rows with zero presence and positive facility counts, 3,549 with both positive, 6,112 with both zero, 11,332 rows missing facility counts among the 28,850 known-presence rows, 143 rows missing both fields (11,475 missing facility counts overall), and 38 rows missing presence with known facility counts (28 zero, 10 positive).
+
+Alternative fixed-effect sets (T1-03 province-by-year and T1-04 matched-pair-by-year) retain broad sample support. Under T1-03, fitted rows move from 17,326 to 17,194 for public nursery counts (28,430 to 28,347 for nursery presence), and single-arm province-years account for 16.4% to 20.1% of treated rows. Under T1-04, 279 of 314 matched pairs (88.9%) contain both arms, exceeding the 267-pair support gate. Combining matched-pair-by-year effects with pair clustering (T1-04 pair_cluster, distinct from the region-year Conley checks in T1-01) widens 90% intervals on female labour force to [−4.47, 24.40] in 2001 and [−5.68, 42.05] in 2011; restricting to the directly matched subsample (layer1_matched_layer1 == 1) yields 5.77, 90% CI [−6.64, 18.18] women in 2001, 3.69, 90% CI [−5.56, 12.95] for 2001 employment, and 3.90, 90% CI [−7.40, 15.20] for employment-gap narrowing.
+
+Baseline-by-year enrolment trends (T1-05) refit each original model on the common complete-case sample, losing 0.98% to 1.10% of fitted rows (within the 3% sample-loss gate), and zero rows have under-three enrolment shares (share_iscritti_2) above 100. Single-term additions confirm that 1991 population-by-year trends (pop_year) drive attenuation (nursery pupils = 1.01 children, under-three share = −0.14 percentage points, total-population share = 0.0017 percentage points), while 1991 baseline-value bins interacted with year yield 1.70, 95% CI [0.56, 2.84] pupils. The Poisson per-child enrolment model using the log count of children under three (log(sotto_3)) as an offset yields a rate ratio of 1.069, 95% CI [0.993, 1.151].
+
+Poisson count models estimated via Poisson pseudo-maximum likelihood with high-dimensional fixed effects (Bergé, 2019; Correia et al., 2020) (T1-06) converged for all six cells with maximum iterations set to 1,000 and solver tolerances at \(10^{-8}\) (first-order-condition total residuals below \(5 \times 10^{-5}\)), removing 685 all-zero fixed-effect rows in public nursery counts (299 treated, 386 control) and zero rows in the other fits. Log coefficients \(b\) are transformed onto two distinct scales: headcount changes via \((1 - e^{-b}) \bar{y}_{\text{treated}}\) (with all six treated anchor sample means \(\bar{y}_{\text{treated}}\) listed in Table S11, e.g., 17.5894 for pupils and 0.3113 for public nurseries), and proportional percentage growth via \(100 \times (e^b - 1)\) (giving 10.4% for nursery pupils). Excluding the largest 1% of municipalities by 1991 population (above 30,574 residents in the pupils panel and 30,658 in the labour panel) was applied to linear levels models only, retaining 1.92, 95% CI [0.93, 2.91] pupils and positive linear labour estimates (Table S11); Poisson models used their own untrimmed eligible samples. In the pupils sample, 1,064 rows are zeros; the Poisson log coefficient is 0.099, 95% CI [0.010, 0.188] compared with the inverse hyperbolic sine estimate of 0.135, 95% CI [0.078, 0.192] (Chen & Roth, 2024).
+
+Direct young-parent subgroup interactions (T1-07) follow the author coding in figure_a4.do: 1991 young-parent share (giovani_con_figli) quartiles are defined over all non-capital municipalities using Stata xtile (R quantile(type = 2)) with strict greater-than upper cutpoints and 5 missing-moderator municipalities (two treated, three control) coded as 0 (non-top-quartile), contrasted against the clean-room recode coding in Supplement Section D. Across the six cut-off-by-year interactions (median, tertile, quartile \(\times\) 2001, 2011) at a familywise 0.10 criterion, Bonferroni-adjusted 90% intervals (98.33% per test) exclude zero only for the median split ([7.46, 74.98] in 2001, Holm p = .017; [29.56, 135.91] in 2011, Holm p = .001) and include zero for the top quartile ([−4.17, 119.36] and [−4.19, 179.91]), whereas Holm-adjusted p-values for the top quartile (p = .085 in both years) fall below .10 though above .05.
+
+Linear pre-trend continuation (T1-08) computes the pre-reform linear slope across the five census waves (1951 to 1991, with \(\delta_{1991} = 0\)) as \(s = (-20\,\delta_{1951} - 10\,\delta_{1961} + 10\,\delta_{1981}) / 1000\), and adjusted post-reform contrasts as \(\delta_{1991+h} - h s\) (\(h = 10, 20\)) with joint clustered covariance (gap_emp_post equals \(-0.5\,\delta_{2001} - 0.5\,\delta_{2011} + 15\,s\); separate 2001 and 2011 gap contrasts appear in Table S11). Estimated pre-reform slopes are near zero (0.07 women/year for female labour force, 0.07 for employment, −0.11 for the employment gap; all p ≥ 0.82).
+
+In-support political-competition slopes (T1-09) refit figure_a9.do with all four nuisance controls retained in both anchor and alternative (neighbour counts and the 15,000-resident runoff-threshold indicator, each interacted with post-reform status and treatment: numero_confinanti_post, l1_numero_confinanti_post, contr_15_all_post, and l1_contr_15_all_post) and orient every mayoral-term slope as \(-\beta_{\text{int}}\) per fewer term so positive values uniformly denote stronger gains under higher political competition (algebraically identical to comparing 1 versus 2 terms inside observed support and to one-third of the original 0 versus 3 contrast; original 0/3-term and in-support 1/2-term conditional effects appear in Table S11). Under assignment-group clustering, all four labour contrasts remain positive at 90% ([45.66, 184.40] and [34.11, 248.75] women per fewer term for labour force; [36.54, 137.06] and [18.57, 196.26] for employment). Only 7 of 2,260 fitted municipalities (3 control, 4 treated) reach two or more mean mayoral terms (mean_term >= 2). Because post-reform average mayoral tenure (mean_term) is constant within municipality, it is absorbed by municipality fixed effects and cannot be identified in a balance regression; regressing annual electoral runoffs (runoff) on treatment yields 0.0003, 95% CI [−0.0101, 0.0108]. Adding baseline-by-year trends (T1-05) to the unlabelled original Online Appendix Table A10 nursery-pupil moderation models leaves both the runoff slope (3.28, 95% CI [−1.12, 7.67] pupils per additional runoff) and the mayoral-term slope (1.48, 95% CI [−3.82, 6.77] pupils per fewer term) with 95% intervals including zero.
+
+D. Retrospective Diagnostics
+
+Three retrospective diagnostic tickets (T2-01 to T2-03) were registered after concordance to investigate discrepancies between the published article, the translated original code, and the clean-room recode (Table S12). Zero post-lock external candidates (PX-) were routed from the external review. T2-01 verified the original Table 5 control-set differences across all 22 region-year and province-year models: in panel B the recode adds baseline-by-year trends (alt_year + rural_year + pop_year; nursery pupils 2.475 in 7,277 rows versus 1.199 in 7,197 rows), whereas in panel C the recode replaces the four linear administrative and geographic regressors (administrative population popolazione_residente, rural indicator rural, area superficie_ha, coastal indicator litorale) with the three absorbed trend terms (nursery presence 0.05417 in 28,430 rows versus 0.00860 in 28,464 rows). T2-02 verified the combined young-parent subgroup coding difference between author coding (all non-capital municipalities, quantile(type = 2), strict > cut, missing coded 0) and clean-room recode coding (matched sample including provincial capitals at cutpoint construction, quantile(type = 7), >= cut, missing excluded; analysis/04_tier2/run.R), reconciling both 2001 (59.93 vs 58.36) and 2011 (92.93 vs 88.37) subgroup estimates. T2-03 confirmed that the deposited Stata workbook (table_5.xls) reports nursery-pupil standard errors of 0.637 (region-year) and 0.766 (province-year), matching our translated fits (0.637 and 0.766) rather than the journal’s printed 0.746 and 0.775, verified 1,057 distant municipalities in both map and census files versus 1,058 in print, and tested arithmetic reconstructions of prose summaries (rounded-count subgroup percentages 12.9% and 19.6% versus full-precision 13.0% and 19.7%), while leaving the underlying undocumented journal reporting decisions unresolved.
+
+Table S12: Diagnostics opened after registration to reconcile concordance and specification differences.
+
+Ticket
+
+Trigger
+
+Question
+
+Status
+
+Finding
+
+T2-01
+
+The nursery coefficients and fitted counts differed across implementations.
+
+Do the deposited and Methods-based control specifications reproduce each set of estimates?
+
+confirmed
+
+Refitting the two control sets recovers their respective nursery coefficients and identifies the fitted-sample changes.
+
+T2-02
+
+The young-parent subgroup effects differed across implementations.
+
+Does changing only membership coding account for the coefficient difference?
+
+confirmed
+
+Changing the quartile reference population, tie rule and missing-value coding together reproduces the independent subgroup coefficients.
+
+T2-03
+
+Printed prose summaries and pupils standard errors disagreed with the translated anchor.
+
+Which deposited outputs and reporting calculations reproduce the discrepant targets?
+
+confirmed
+
+The deposited pupils standard errors agree with the translation, and pooled fiscal coefficients reproduce the printed fiscal changes at their stated precision.
+
+E. Considered Proposals, Blinding Audit, and Dissent
+
+During planning, an independent paper-only external reviewer (ReviScope 0.5.0a1, profile quantitative_social_science, status partial, 2 attempts) analysed only the published PDF (intake/paper.pdf) online with the Zenodo deposit blocked. An independent blinding audit inspected all 843 recorded tool calls across 51 stages (verdict: clean; shared-stage contamination: false) and confirmed zero access to replication data, code, saved outputs, the Online Appendix, or prior critiques. All 116 of 116 eligible ReviScope findings were classified outcome_blind (0 prior_informed, 0 data_aware, 0 ambiguous), yielding 10 pre-lock external candidates (X-01 to X-10, all outcome_blind) and 0 post-lock (PX-) candidates. None of the ten X- candidates became a standalone check: six named untestable data or construct limits (X-03, X-05, X-07, X-08, X-09, X-10, recorded under unresolved threats where relevant), one (X-06) was already covered by Memo C’s nursery-indicator cross-tabulation in T1-02, and three (X-01, X-02, X-04) were cut because no focal claim turned on them.
+
+Separately, intake/prior_knowledge.md (summarising Chavez (2026)) was available to the three internal planning memos prior to registration (blind_to_prior = false, not withheld). Accordingly, T1-01 (assignment-group clustering, core correction) and T1-05 (baseline-by-year trends in census nursery regressions, separate sensitivity leg) are explicitly marked prior_informed in Table S13, which also attributes each blinded planning memo to its revealed model and methodological focus. The remaining seven checks are marked outcome_blind under the plan. Table S14 records all proposals not run, and Table S15 records resolved and standing disagreements during plan synthesis.
+
+Table S13: Origin and blinding status of each registered check, revealing blinded planning memo models and focuses.
+
+Check
+
+Proposed in
+
+Blinding
+
+T1-01
+
+Memo A (claude-opus-5-5, inference); Memo B (gemini-4-neon, design); Prior published critique
+
+prior informed
+
+T1-02
+
+Memo A (claude-opus-5-5, inference); Memo B (gemini-4-neon, design); Memo C (gpt-6.2-astra, data)
+
+outcome blind
+
+T1-03
+
+Memo A (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-04
+
+Memo B (gemini-4-neon, design)
+
+outcome blind
+
+T1-05
+
+Memo B (gemini-4-neon, design); Memo A (claude-opus-5-5, inference); Prior published critique
+
+prior informed
+
+T1-06
+
+Memo A (claude-opus-5-5, inference); Memo B (gemini-4-neon, design)
+
+outcome blind
+
+T1-07
+
+Memo A (claude-opus-5-5, inference); Memo C (gpt-6.2-astra, data)
+
+outcome blind
+
+T1-08
+
+Memo C (gpt-6.2-astra, data)
+
+outcome blind
+
+T1-09
+
+Memo C (gpt-6.2-astra, data); Memo B (gemini-4-neon, design)
+
+outcome blind
+
+Table S14: Proposals considered during planning and not executed as registered checks.
+
+Proposal
+
+Reason not run
+
+X-01: targets identified from mission records and the validation regression mixing zero-tonnage controls with dose among treated
+
+Cut. The code confirms the mixing (table_4.do), but no focal or documented secondary claim rests on Table 4 and the first stage is estimated directly in Table 5 panel A, so the check fails the flip test; overlap between arms is counted in T1-01 and the assignment threat is listed as unresolved.
+
+X-02: arithmetic of the dose contrast in the Table 4 prose
+
+Cut. Printed values only, no analytic choice in the code and no focal claim; noted as a paper-only observation.
+
+X-03: statutory transfer offset and budget neutrality
+
+Limit the data cannot test. The release has no data separating mechanical from chosen resources; bears on a secondary claim only.
+
+X-04: 1992 as the reference year
+
+Cut. The C1 cells use the 1991 census baseline or post-only data and C2 uses 1991; only the reported first-stage rows pool 1992, so the check fails the flip test for the focal claims.
+
+X-05: later local tax changes coinciding with the 2001 and 2011 census waves
+
+Limit the data cannot test. No surcharge adoption or receipts data are released; entered in unresolved_threats for C2-A.
+
+X-06: sample flows and coverage of the public-nursery count
+
+Already covered by memo C (proposal C-2), kept as the descriptive cross-tabulation in T1-02 with row flow by arm and year in every fit.
+
+X-07: sequence of capacity and enrolment, substitution from private places
+
+Limit the data cannot test. Provision is observed only after 1998 and private enrolment only in 2011; entered in unresolved_threats for C1.
+
+X-08: efficiency interpretation of spending shares
+
+Limit the data cannot test. Construct limit of a secondary claim; the release has no unit costs or service quality.
+
+X-09: elasticity and the household income pathway
+
+Limit the data cannot test. No exposure contrast separates childcare from the household tax burden.
+
+X-10: reservation wage against offer composition
+
+Limit the data cannot test. Concerns C3, whose INPS data are restricted.
+
+Memo C proposal C-2 as a check: has-nursery indicator against a count-derived indicator
+
+Diagnostic that cannot change a label; kept as a descriptive gate in T1-02.
+
+Regional wild cluster bootstrap (memo B)
+
+Regions are not the assignment level and do not predict treatment; a harsh bound that could not change a label, and prior_informed. Province clustering is reported in T1-01.
+
+Decile-by-year size controls in Table 5 panel C (memo B)
+
+Variant of the control choice T1-02 already changes.
+
+Dropping rows with impossible control values (memo A)
+
+Replaced by interpolation, which keeps the anchor rows.
+
+log1p rate fallback for the Poisson model (memo B)
+
+Reintroduces a zero-sensitive transform.
+
+1992 national-election proxies for political competition (memo B)
+
+A different construct; a measure-construct mismatch is carried as a limit, not repaired with a new model.
+
+Runoff regressions among municipalities above 15,000 residents (memo B)
+
+Variant of the threshold control reported in T1-09, on a different and small population.
+
+Westfall-Young rerun and the table_a8.do absorb error (all memos)
+
+C1 is a conjunction, so a multiplicity adjustment cannot weaken it; the coding error touches only the first stage and a secondary claim. Recorded as a code observation.
+
+Few-cluster inference for the European Social Survey corroboration (memos B, C)
+
+Secondary corroboration; no result would change a focal claim.
+
+Equivalence or Bayes-factor tests of the absence claims (men’s labour supply, private nurseries, migration, deficits)
+
+No defended smallest effect of interest or prior exists on these scales; the claims stay untested.
+
+IHST row as its own correction leg (memo A)
+
+Same Poisson fit as the pupils cell of T1-06; a second leg would count one result twice. Reported with choice B7.
+
+Service-moderation leg for C4 from Table A10 (memo B)
+
+Table A10 is not in the packet, so no printed anchor fixes which proxy-by-outcome slopes the claim rests on; slopes are reported in T1-01, T1-05 and T1-09.
+
+Joint interval for the estimate minus half the anchor (benchmark_difference_ci)
+
+Proposed by no memo, and its effect on a printed comparison can be gauged from the paper, so locking it would be a choice made with the result in view.
+
+Table S15: Disagreements recorded during planning and their resolutions.
+
+Disagreement
+
+Resolution
+
+D1: blinding of T1-01 (memo A prior_informed, memo B outcome_blind)
+
+prior_informed; two memos acknowledge the prior report’s influence. As a correction the check stays core.
+
+D2: clustering level that labels T1-01 (memo A seed; memo B the weaker of pair and province)
+
+Seed. Only the assignment level is covered by the correction argument; pair, province, two-way and Conley intervals are reported. Memo B’s position stands as dissent.
+
+D3: standing and repair in T1-02 (memos A, B correction with 1991 values; memo C equally defensible with interpolation only)
+
+Correction labelled by the 1991 values, argued on both the data error and the timing; memo C’s repair is reported. Whether impossible values enter a fitted sample cannot be verified before the lock; choice B2 states what follows in either case. Memo C’s dissent stands.
+
+D3: altitude bundled into the T1-02 core leg (memo B)
+
+Not bundled; a second change, reported as its own cell.
+
+D4: standing of T1-05 (memo B correction and core; memo A equally defensible and separate)
+
+Equally defensible, hence separate. Section 2.2 limits the trend terms to outcomes with several pre-reform observations. Memo B’s dissent stands.
+
+D5: estimand relation of the level cells in T1-06 (memo A same estimand; memo B changed estimand)
+
+Same estimand through the exact level mapping. Memo B’s per-child rate cell is a different quantity and is reported in T1-05.
+
+D6: T1-08 (memo C core; memo A dropped it)
+
+Equally defensible and core; the adjusted estimator rests on a weaker assumption, so it is not a harsh bound.
+
+D7: margin (memos A, B half the anchor; memo C zero)
+
+Half the rerun anchor, descriptive. The contract rejects a zero margin. Memo C’s position stands as dissent.
+
+D8: inference level (memos A, C the authors’ level per output; memo B 95% throughout)
+
+The authors’ level per output, with the other level reported.
+
+D9: splitting C2 (memo A)
+
+Split into C2-A and C2-B.
+
+D10: T1-03 and T1-04 as one assumption or two
+
+Two; both core.
+
+D11: scope and standing of C4 in T1-09 (memo B correction over services and labour; memo C equally defensible, labour only)
+
+Equally defensible, labour component. Memo B’s control and threshold changes are reported one at a time.
+
+Required C1 rows (memo A six; the shortlist lists seven)
+
+Six. The IHST row restates the pupils result and is reported.
+
+Gender-gap cell (memos B, C require both years)
+
+The post-reform average, because the text gives no year for the gap; both years are reported. Figure 3(f) was inspected when making this choice.
+
+Relocated reported cells
+
+The per-child rate cell and the Table A10 trend cell are reported in T1-05, so that T1-06 and T1-09 remain outcome-blind.
+
+F. Environment, AI Roles, and CRediT Contributions
+
+Analyses and rendering ran on Linux (Linux-7.0.0-43-generic-x86_64-with-glibc2.39) with R 4.6.1, Quarto 1.10.18, and Typst 0.15.1 (9dfd3a08). Table S16 lists every configured AI model, provider, effort setting, CRediT contribution, and stage status across pipeline roles (noting where roles share a model family and distinguishing completed roles from scheduled pre-release verification roles), and Table S17 lists the pinned R analysis packages restored from env/renv.lock.
+
+Table S16: AI models, providers, effort settings, CRediT contributions, and stage status by pipeline role.
+
+Role
+
+Provider
+
+Model
+
+Effort
+
+CRediT contribution
+
+Stage status
+
+coordinator
+
+antigravity
+
+gemini-4-neon
+
+xhigh
+
+Project administration, Supervision
+
+Active across stages
+
+2A-design
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Methodology (design and theory threats)
+
+Completed
+
+2C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Validation (pre-registration audit)
+
+Completed
+
+3B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Software, Validation (independent recode)
+
+Completed
+
+4B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Validation (independent analysis audit)
+
+Completed
+
+5
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – original draft
+
+Completed
+
+6B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – review & editing (accuracy revision)
+
+Completed
+
+6D
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – review & editing, Data curation (packaging)
+
+Completed (current revision)
+
+1A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Data curation, Software (environment)
+
+Completed
+
+3A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Formal analysis (original-code rerun)
+
+Completed
+
+7
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Validation (cold clean-room replay)
+
+Scheduled pre-release check
+
+2A-data
+
+codex
+
+gpt-6.2-astra
+
+high
+
+Methodology (data-processing threats)
+
+Completed
+
+4A
+
+codex
+
+gpt-6.2-astra
+
+high
+
+Formal analysis, Software, Visualization
+
+Completed
+
+6A
+
+codex
+
+gpt-6.2-astra
+
+high
+
+Writing – review & editing (accuracy)
+
+Completed
+
+1B
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Conceptualization (claims and targets)
+
+Completed
+
+2A-inference
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Methodology (inference threats)
+
+Completed
+
+2B
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Methodology (plan synthesis and registration)
+
+Completed
+
+6C
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Writing – review & editing (editorial polish)
+
+Completed
+
+6E
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Validation (final regression check)
+
+Scheduled pre-release check
+
+reviscope-reviewer
+
+codex
+
+gpt-6.2-sol
+
+high
+
+Methodology (independent paper-only review)
+
+Completed
+
+reviscope-verifier
+
+claude
+
+claude-opus-5-5
+
+high
+
+Validation (external review verification)
+
+Completed
+
+Table S17: Pinned analysis packages.
+
+Package
+
+Version
+
+arg
+
+0.2.1
+
+bit
+
+4.6.0
+
+bit64
+
+4.8.6
+
+boot
+
+1.3-32
+
+cli
+
+3.6.6
+
+clipr
+
+0.8.1
+
+clubSandwich
+
+0.7.0
+
+cpp11
+
+0.5.5
+
+crayon
+
+1.5.3
+
+data.table
+
+1.18.6.1
+
+dreamerr
+
+1.5.0
+
+fixest
+
+0.14.2
+
+forcats
+
+1.0.1
+
+Formula
+
+1.2-6
+
+glue
+
+1.8.1
+
+haven
+
+2.5.5
+
+hms
+
+1.1.4
+
+jsonlite
+
+2.0.0
+
+lattice
+
+0.23-1
+
+lifecycle
+
+1.0.5
+
+lmtest
+
+0.9-40
+
+magrittr
+
+2.0.5
+
+MatchIt
+
+4.8.2
+
+nlme
+
+3.1-172
+
+numDeriv
+
+2016.8-1.1
+
+pillar
+
+1.11.1
+
+pkgconfig
+
+2.0.3
+
+prettyunits
+
+1.2.0
+
+progress
+
+1.2.3
+
+R6
+
+2.6.1
+
+Rcpp
+
+1.1.2
+
+RcppProgress
+
+0.4.2
+
+readr
+
+2.2.0
+
+readstata13
+
+0.11.0
+
+renv
+
+1.3.1
+
+rlang
+
+1.3.0
+
+sandwich
+
+3.1-3
+
+stringmagic
+
+1.3.0
+
+tibble
+
+3.3.1
+
+tidyselect
+
+1.2.1
+
+tzdb
+
+0.5.0
+
+utf8
+
+1.2.6
+
+vctrs
+
+0.7.3
+
+vroom
+
+1.7.1
+
+withr
+
+3.0.3
+
+zoo
+
+1.9-1
+
+References
+
+Bergé, L. (2019). Fixest: Fast fixed-effects estimations. https://doi.org/10.32614/CRAN.package.fixest
+
+Bianchi, N., Giorcelli, M., & Martino, E. M. (2023). The effects of fiscal decentralisation on publicly provided services and labour markets. The Economic Journal, 133(653), 1738–1772. https://doi.org/10.1093/ej/uead022
+
+Chavez, C. (2026). An honest assessment of Giorcelli’s work. https://carloschavezp29.substack.com/p/an-honest-assessment-of-giorcellis
+
+Chen, J., & Roth, J. (2024). Logs with zeros? Some problems and solutions. The Quarterly Journal of Economics, 139(2), 891–936. https://doi.org/10.1093/qje/qjad054
+
+Correia, S., Guimarães, P., & Zylkin, T. (2020). Fast Poisson estimation with high-dimensional fixed effects. The Stata Journal, 20(1), 95–115. https://doi.org/10.1177/1536867X20909691

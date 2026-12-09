@@ -1,0 +1,3123 @@
+{
+  "id": "T1-05",
+  "checks_sha256": "58e10bd6fb5eac5f51a37591fab3bc7dd8a12c367c2d4909910942dd29e2e503",
+  "seed": 20261208,
+  "execution_status": "complete",
+  "n_rows": 12135,
+  "cells": {
+    "pupils": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true,
+        "loss_share": 0.0109935412944895
+      },
+      "anchor": {
+        "fit": "pupils/common_anchor",
+        "estimate": 2.46540893189712,
+        "se": 0.642797130967227,
+        "ci": [1.20491348981699, 3.72590437397725],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000128572563787976
+      },
+      "alternative": {
+        "fit": "pupils/all_trends",
+        "estimate": 1.19933214544659,
+        "se": 0.584672471410578,
+        "ci": [0.0528164722764037, 2.34584781861679],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.0403472420759707
+      }
+    },
+    "share_below3": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true,
+        "loss_share": 0.00982291090204757
+      },
+      "anchor": {
+        "fit": "share_below3/common_anchor",
+        "estimate": 1.1227526790238,
+        "se": 0.481525576451335,
+        "ci": [0.178502099874295, 2.06700325817331],
+        "ci_level": 95,
+        "df": 2392,
+        "p": 0.0198013592198904
+      },
+      "alternative": {
+        "fit": "share_below3/all_trends",
+        "estimate": 0.00439882237681138,
+        "se": 0.437876737800891,
+        "ci": [-0.854258294679512, 0.863055939433134],
+        "ci_level": 95,
+        "df": 2392,
+        "p": 0.991985583375635
+      }
+    },
+    "share_pop": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true,
+        "loss_share": 0.0101774171365699
+      },
+      "anchor": {
+        "fit": "share_pop/common_anchor",
+        "estimate": 0.0408942166331203,
+        "se": 0.00837660240861385,
+        "ci": [0.0244680867586957, 0.0573203465075449],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 1.1194625795247e-06
+      },
+      "alternative": {
+        "fit": "share_pop/all_trends",
+        "estimate": 0.00443197557750682,
+        "se": 0.00744052224904492,
+        "ci": [-0.0101585444011754, 0.019022495556189],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.551462719138187
+      }
+    }
+  },
+  "reported": {
+    "pupils": {
+      "original": {
+        "fit": "pupils/original",
+        "estimate": 2.474900219833,
+        "se": 0.637311245316484,
+        "ci": [1.22516962964639, 3.72463081001961],
+        "ci_level": 95,
+        "df": 2426,
+        "p": 0.000105781792140914,
+        "other_ci": [1.42621605783443, 3.52358438183157],
+        "other_ci_level": 90
+      },
+      "common": {
+        "fit": "pupils/common_anchor",
+        "estimate": 2.46540893189712,
+        "se": 0.642797130967227,
+        "ci": [1.20491348981699, 3.72590437397725],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.000128572563787976,
+        "other_ci": [1.40769312610396, 3.52312473769029],
+        "other_ci_level": 90
+      },
+      "all_trends": {
+        "fit": "pupils/all_trends",
+        "estimate": 1.19933214544659,
+        "se": 0.584672471410578,
+        "ci": [0.0528164722764037, 2.34584781861679],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.0403472420759707,
+        "other_ci": [0.237259845446476, 2.16140444544671],
+        "other_ci_level": 90
+      },
+      "fitted_loss": 0.0109935412944895,
+      "complete_case_loss": 0.0109935412944895,
+      "alt_year": {
+        "fit": "pupils/alt_year",
+        "estimate": 1.4675298542458,
+        "se": 0.613995005434375,
+        "ci": [0.263521065522673, 2.67153864296893],
+        "ci_level": 95,
+        "df": 2426,
+        "p": 0.0169181446097642,
+        "other_ci": [0.457212144528465, 2.47784756396314],
+        "other_ci_level": 90
+      },
+      "rural_year": {
+        "fit": "pupils/rural_year",
+        "estimate": 2.81186246667862,
+        "se": 0.620191693350356,
+        "ci": [1.59569626490466, 4.02802866845257],
+        "ci_level": 95,
+        "df": 2402,
+        "p": 6.07579484064414e-06,
+        "other_ci": [1.79134432355219, 3.83238060980504],
+        "other_ci_level": 90
+      },
+      "pop_year": {
+        "fit": "pupils/pop_year",
+        "estimate": 1.00545789253076,
+        "se": 0.558068251939842,
+        "ci": [-0.0888826607379534, 2.09979844579948],
+        "ci_level": 95,
+        "df": 2422,
+        "p": 0.071720788815723,
+        "other_ci": [0.0871660678595491, 1.92374971720197],
+        "other_ci_level": 90
+      },
+      "baseline_bins": {
+        "positive_cutpoints": [2, 2, 2, 2, 3, 5, 7, 12, 26],
+        "contrast": {
+          "fit": "pupils/baseline_bins",
+          "estimate": 1.69783385923278,
+          "se": 0.580863020225644,
+          "ci": [0.558794043372424, 2.83687367509313],
+          "ci_level": 95,
+          "df": 2422,
+          "p": 0.003499455897883,
+          "other_ci": [0.742033630725, 2.65363408774056],
+          "other_ci_level": 90
+        }
+      }
+    },
+    "share_below3": {
+      "original": {
+        "fit": "share_below3/original",
+        "estimate": 1.12223213918079,
+        "se": 0.47855591058209,
+        "ci": [0.1838096641464, 2.06065461421518],
+        "ci_level": 95,
+        "df": 2416,
+        "p": 0.0191056326545826,
+        "other_ci": [0.334775772684621, 1.90968850567696],
+        "other_ci_level": 90
+      },
+      "common": {
+        "fit": "share_below3/common_anchor",
+        "estimate": 1.1227526790238,
+        "se": 0.481525576451335,
+        "ci": [0.178502099874295, 2.06700325817331],
+        "ci_level": 95,
+        "df": 2392,
+        "p": 0.0198013592198904,
+        "other_ci": [0.330406723664608, 1.91509863438299],
+        "other_ci_level": 90
+      },
+      "all_trends": {
+        "fit": "share_below3/all_trends",
+        "estimate": 0.00439882237681138,
+        "se": 0.437876737800891,
+        "ci": [-0.854258294679512, 0.863055939433134],
+        "ci_level": 95,
+        "df": 2392,
+        "p": 0.991985583375635,
+        "other_ci": [-0.716123366079522, 0.724921010833145],
+        "other_ci_level": 90
+      },
+      "fitted_loss": 0.00982291090204757,
+      "complete_case_loss": 0.00982291090204757,
+      "alt_year": {
+        "fit": "share_below3/alt_year",
+        "estimate": 0.780720865015632,
+        "se": 0.456616857428438,
+        "ci": [-0.11468030340629, 1.67612203343755],
+        "ci_level": 95,
+        "df": 2416,
+        "p": 0.0874323351659897,
+        "other_ci": [0.0293648719527925, 1.53207685807847],
+        "other_ci_level": 90
+      },
+      "rural_year": {
+        "fit": "share_below3/rural_year",
+        "estimate": 1.25081106140946,
+        "se": 0.476993674253299,
+        "ci": [0.315447541991351, 2.18617458082756],
+        "ci_level": 95,
+        "df": 2393,
+        "p": 0.00878973775820967,
+        "other_ci": [0.465922436964845, 2.03569968585407],
+        "other_ci_level": 90
+      },
+      "pop_year": {
+        "fit": "share_below3/pop_year",
+        "estimate": -0.136777448844618,
+        "se": 0.43602800938825,
+        "ci": [-0.991805167924955, 0.71825027023572],
+        "ci_level": 95,
+        "df": 2415,
+        "p": 0.753783897061671,
+        "other_ci": [-0.854254924114547, 0.580700026425312],
+        "other_ci_level": 90
+      },
+      "baseline_bins": {
+        "positive_cutpoints": [2.43902444839478, 3.64963507652283, 4.84848499298096, 6.10687017440796, 7.5, 9.09090900421143, 11.1111106872559, 14.2857141494751, 18.8679237365723],
+        "contrast": {
+          "fit": "share_below3/baseline_bins",
+          "estimate": 0.394678980349156,
+          "se": 0.404089448791059,
+          "ci": [-0.397720076345095, 1.18707803704341],
+          "ci_level": 95,
+          "df": 2408,
+          "p": 0.328809903130444,
+          "other_ci": [-0.270244819687978, 1.05960278038629],
+          "other_ci_level": 90
+        }
+      },
+      "over_limit": 0,
+      "screened": {
+        "fit": "share_below3/screened",
+        "estimate": 1.12223213918079,
+        "se": 0.47855591058209,
+        "ci": [0.1838096641464, 2.06065461421518],
+        "ci_level": 95,
+        "df": 2416,
+        "p": 0.0191056326545826,
+        "other_ci": [0.334775772684621, 1.90968850567696],
+        "other_ci_level": 90
+      },
+      "capped": {
+        "fit": "share_below3/capped",
+        "estimate": 1.12223213918079,
+        "se": 0.47855591058209,
+        "ci": [0.1838096641464, 2.06065461421518],
+        "ci_level": 95,
+        "df": 2416,
+        "p": 0.0191056326545826,
+        "other_ci": [0.334775772684621, 1.90968850567696],
+        "other_ci_level": 90
+      }
+    },
+    "share_pop": {
+      "original": {
+        "fit": "share_pop/original",
+        "estimate": 0.0393641846430669,
+        "se": 0.00844875475389301,
+        "ci": [0.0227966536792071, 0.0559317156069267],
+        "ci_level": 95,
+        "df": 2423,
+        "p": 3.34672849674371e-06,
+        "other_ci": [0.0254619044703694, 0.0532664648157644],
+        "other_ci_level": 90
+      },
+      "common": {
+        "fit": "share_pop/common_anchor",
+        "estimate": 0.0408942166331203,
+        "se": 0.00837660240861385,
+        "ci": [0.0244680867586957, 0.0573203465075449],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 1.1194625795247e-06,
+        "other_ci": [0.0271106069379369, 0.0546778263283037],
+        "other_ci_level": 90
+      },
+      "all_trends": {
+        "fit": "share_pop/all_trends",
+        "estimate": 0.00443197557750682,
+        "se": 0.00744052224904492,
+        "ci": [-0.0101585444011754, 0.019022495556189],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.551462719138187,
+        "other_ci": [-0.00781132422429603, 0.0166752753793097],
+        "other_ci_level": 90
+      },
+      "fitted_loss": 0.0101774171365699,
+      "complete_case_loss": 0.0101774171365699,
+      "alt_year": {
+        "fit": "share_pop/alt_year",
+        "estimate": 0.0236762372017804,
+        "se": 0.00835190137283233,
+        "ci": [0.00729863024878607, 0.0400538441547748],
+        "ci_level": 95,
+        "df": 2423,
+        "p": 0.00462298623640395,
+        "other_ci": [0.00993332759650982, 0.0374191468070511],
+        "other_ci_level": 90
+      },
+      "rural_year": {
+        "fit": "share_pop/rural_year",
+        "estimate": 0.0446382716190025,
+        "se": 0.00802509864295002,
+        "ci": [0.0289014276832731, 0.060375115554732],
+        "ci_level": 95,
+        "df": 2399,
+        "p": 2.95730092424629e-08,
+        "other_ci": [0.0314330597390023, 0.0578434834990028],
+        "other_ci_level": 90
+      },
+      "pop_year": {
+        "fit": "share_pop/pop_year",
+        "estimate": 0.00174731679112297,
+        "se": 0.00748236046153851,
+        "ci": [-0.01292517256618, 0.0164198061484259],
+        "ci_level": 95,
+        "df": 2422,
+        "p": 0.81537364277556,
+        "other_ci": [-0.0105647801919797, 0.0140594137742257],
+        "other_ci_level": 90
+      },
+      "baseline_bins": {
+        "positive_cutpoints": [0.104058273136616, 0.139109700918198, 0.169061705470085, 0.200579449534416, 0.233644858002663, 0.275103151798248, 0.326797395944595, 0.407331973314285, 0.540540516376495],
+        "contrast": {
+          "fit": "share_pop/baseline_bins",
+          "estimate": 0.0104723410836657,
+          "se": 0.00719734328116397,
+          "ci": [-0.0036412455627628, 0.0245859277300942],
+          "ci_level": 95,
+          "df": 2422,
+          "p": 0.145790902742373,
+          "other_ci": [-0.00137076497275553, 0.0223154471400869],
+          "other_ci_level": 90
+        }
+      }
+    },
+    "ihst": {
+      "original": {
+        "fit": "ihst/original",
+        "estimate": 0.135052025811499,
+        "se": 0.0292792887456161,
+        "ci": [0.0776370294918717, 0.192467022131126],
+        "ci_level": 95,
+        "df": 2426,
+        "p": 4.18441806523284e-06,
+        "other_ci": [0.0868734841526851, 0.183230567470312],
+        "other_ci_level": 90
+      },
+      "common": {
+        "fit": "ihst/common_anchor",
+        "estimate": 0.137632683679234,
+        "se": 0.0294230435641797,
+        "ci": [0.079935456174551, 0.195329911183917],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 3.06205304313365e-06,
+        "other_ci": [0.0892173801050798, 0.186047987253388],
+        "other_ci_level": 90
+      },
+      "all_trends": {
+        "fit": "ihst/all_trends",
+        "estimate": 0.0492948579883051,
+        "se": 0.0273057180497753,
+        "ci": [-0.004250392116773, 0.102840108093383],
+        "ci_level": 95,
+        "df": 2398,
+        "p": 0.0711540115365133,
+        "other_ci": [0.00436359090825429, 0.094226125068356],
+        "other_ci_level": 90
+      },
+      "fitted_loss": 0.0109935412944895,
+      "complete_case_loss": 0.0109935412944895,
+      "alt_year": {
+        "fit": "ihst/alt_year",
+        "estimate": 0.076436880627621,
+        "se": 0.0290578341009831,
+        "ci": [0.0194561440920016, 0.13341761716324],
+        "ci_level": 95,
+        "df": 2426,
+        "p": 0.00857964268585169,
+        "other_ci": [0.0286227385932207, 0.124251022662021],
+        "other_ci_level": 90
+      },
+      "rural_year": {
+        "fit": "ihst/rural_year",
+        "estimate": 0.154013549016196,
+        "se": 0.0273293252850355,
+        "ci": [0.100422051282011, 0.207605046750382],
+        "ci_level": 95,
+        "df": 2402,
+        "p": 1.94989322701589e-08,
+        "other_ci": [0.109043465424595, 0.198983632607798],
+        "other_ci_level": 90
+      },
+      "pop_year": {
+        "fit": "ihst/pop_year",
+        "estimate": 0.037080368978047,
+        "se": 0.0272016568144498,
+        "ci": [-0.0162605549406273, 0.0904212928967213],
+        "ci_level": 95,
+        "df": 2422,
+        "p": 0.172956961069532,
+        "other_ci": [-0.00767949504108348, 0.0818402329971775],
+        "other_ci_level": 90
+      },
+      "baseline_bins": {
+        "positive_cutpoints": [1.4436354637146, 1.4436354637146, 1.4436354637146, 1.4436354637146, 1.81844651699066, 2.31243824958801, 2.64412069320679, 3.17978549003601, 3.9516134262085],
+        "contrast": {
+          "fit": "ihst/baseline_bins",
+          "estimate": 0.120569950021795,
+          "se": 0.0290205180878286,
+          "ci": [0.0636623411227272, 0.177477558920863],
+          "ci_level": 95,
+          "df": 2422,
+          "p": 3.37090592903951e-05,
+          "other_ci": [0.0728171806873218, 0.168322719356269],
+          "other_ci_level": 90
+        }
+      }
+    },
+    "per_child": {
+      "log_rate_ratio": {
+        "fit": "per_child",
+        "estimate": 0.067032633332519,
+        "se": 0.0376314813970384,
+        "ci": [-0.00676068345854321, 0.140825950123581],
+        "ci_level": 95,
+        "df": 2416,
+        "p": 0.0749904567071834,
+        "other_ci": [0.00511061136702726, 0.128954655298011],
+        "other_ci_level": 90
+      },
+      "rate_ratio": {
+        "fit": "per_child",
+        "estimate": 1.06933037341887,
+        "ci": [0.993262118547219, 1.15122426010631],
+        "ci_level": 95,
+        "df": 2416,
+        "p": 0.0749904567071834,
+        "other_ci": [1.00512369281654, 1.1376385371157],
+        "other_ci_level": 90
+      }
+    },
+    "table_a10": {
+      "A10/census/pop_straniera/runoff": {
+        "anchor": {
+          "fit": "A10/census/pop_straniera/runoff/anchor",
+          "estimate": 50.9631020653346,
+          "se": 34.6148557560108,
+          "ci": [-16.9167714636445, 118.842975594314],
+          "ci_level": 95,
+          "df": 2282,
+          "p": 0.141080510528156,
+          "other_ci": [-5.99639193292983, 107.922596063599],
+          "other_ci_level": 90
+        },
+        "trends": {
+          "fit": "A10/census/pop_straniera/runoff/trends",
+          "estimate": 41.7858272110118,
+          "se": 31.7580383644505,
+          "ci": [-20.4921374591633, 104.063791881187],
+          "ci_level": 95,
+          "df": 2260,
+          "p": 0.188389427955731,
+          "other_ci": [-10.4729185644232, 94.0445729864468],
+          "other_ci_level": 90
+        }
+      },
+      "A10/census/pop_straniera/term": {
+        "anchor": {
+          "fit": "A10/census/pop_straniera/term/anchor",
+          "estimate": -110.204999638644,
+          "se": 48.5722196461224,
+          "ci": [-205.455320767833, -14.9546785094557],
+          "ci_level": 95,
+          "df": 2282,
+          "p": 0.0233680514580586,
+          "other_ci": [-190.131637869262, -30.2783614080269],
+          "other_ci_level": 90
+        },
+        "trends": {
+          "fit": "A10/census/pop_straniera/term/trends",
+          "estimate": -58.8715423016214,
+          "se": 35.0983504685231,
+          "ci": [-127.699906490101, 9.95682188685834],
+          "ci_level": 95,
+          "df": 2260,
+          "p": 0.0936161055981212,
+          "other_ci": [-116.626865638117, -1.1162189651258],
+          "other_ci_level": 90
+        }
+      },
+      "A10/census/iscritti_nido_2/runoff": {
+        "anchor": {
+          "fit": "A10/census/iscritti_nido_2/runoff/anchor",
+          "estimate": 3.74744025249649,
+          "se": 2.19540099696531,
+          "ci": [-0.557750070115856, 8.05263057510883],
+          "ci_level": 95,
+          "df": 2282,
+          "p": 0.0879673423797639,
+          "other_ci": [0.134860417068027, 7.36002008792495],
+          "other_ci_level": 90
+        },
+        "trends": {
+          "fit": "A10/census/iscritti_nido_2/runoff/trends",
+          "estimate": 3.27607226344529,
+          "se": 2.24294568236004,
+          "ci": [-1.12237610292181, 7.67452062981239],
+          "ci_level": 95,
+          "df": 2260,
+          "p": 0.144261089278265,
+          "other_ci": [-0.414757971641603, 6.96690249853218],
+          "other_ci_level": 90
+        }
+      },
+      "A10/census/iscritti_nido_2/term": {
+        "anchor": {
+          "fit": "A10/census/iscritti_nido_2/term/anchor",
+          "estimate": -2.63331721176438,
+          "se": 3.04706501454622,
+          "ci": [-8.60862415164835, 3.34198972811959],
+          "ci_level": 95,
+          "df": 2282,
+          "p": 0.387560997172543,
+          "other_ci": [-7.64732861287295, 2.38069418934419],
+          "other_ci_level": 90
+        },
+        "trends": {
+          "fit": "A10/census/iscritti_nido_2/term/trends",
+          "estimate": -1.47713132925428,
+          "se": 2.69941338611902,
+          "ci": [-6.77071935133763, 3.81645669282907],
+          "ci_level": 95,
+          "df": 2260,
+          "p": 0.584292228425336,
+          "other_ci": [-5.91909201552607, 2.96482935701751],
+          "other_ci_level": 90
+        }
+      },
+      "A10/census/share_sotto_3/runoff": {
+        "anchor": {
+          "fit": "A10/census/share_sotto_3/runoff/anchor",
+          "estimate": 0.00193940460771412,
+          "se": 0.0190747864511551,
+          "ci": [-0.0354663295378587, 0.0393451387532869],
+          "ci_level": 95,
+          "df": 2282,
+          "p": 0.919024590261171,
+          "other_ci": [-0.0294485691582628, 0.0333273783736911],
+          "other_ci_level": 90
+        },
+        "trends": {
+          "fit": "A10/census/share_sotto_3/runoff/trends",
+          "estimate": 0.00290115620694621,
+          "se": 0.0189276505846049,
+          "ci": [-0.0342162356442126, 0.040018548058105],
+          "ci_level": 95,
+          "df": 2260,
+          "p": 0.878194241837974,
+          "other_ci": [-0.0282448254395259, 0.0340471378534183],
+          "other_ci_level": 90
+        }
+      },
+      "A10/census/share_sotto_3/term": {
+        "anchor": {
+          "fit": "A10/census/share_sotto_3/term/anchor",
+          "estimate": -0.216031219562122,
+          "se": 0.130747550212822,
+          "ci": [-0.472427699594514, 0.0403652604702704],
+          "ci_level": 95,
+          "df": 2282,
+          "p": 0.0986155891519735,
+          "other_ci": [-0.431179142007003, -0.000883297117240001],
+          "other_ci_level": 90
+        },
+        "trends": {
+          "fit": "A10/census/share_sotto_3/term/trends",
+          "estimate": -0.269550618738627,
+          "se": 0.131150453150597,
+          "ci": [-0.526738521658137, -0.0123627158191166],
+          "ci_level": 95,
+          "df": 2260,
+          "p": 0.0399668635768267,
+          "other_ci": [-0.485362379870642, -0.0537388576066113],
+          "other_ci_level": 90
+        }
+      }
+    },
+    "other_interval_levels": {
+      "pupils": {
+        "anchor": {
+          "ci": [1.40769312610396, 3.52312473769029],
+          "ci_level": 90
+        },
+        "alternative": {
+          "ci": [0.237259845446476, 2.16140444544671],
+          "ci_level": 90
+        }
+      },
+      "share_below3": {
+        "anchor": {
+          "ci": [0.330406723664608, 1.91509863438299],
+          "ci_level": 90
+        },
+        "alternative": {
+          "ci": [-0.716123366079522, 0.724921010833145],
+          "ci_level": 90
+        }
+      },
+      "share_pop": {
+        "anchor": {
+          "ci": [0.0271106069379369, 0.0546778263283037],
+          "ci_level": 90
+        },
+        "alternative": {
+          "ci": [-0.00781132422429603, 0.0166752753793097],
+          "ci_level": 90
+        }
+      }
+    }
+  },
+  "translation_targets": {
+    "t5_pupils_ry_b": {
+      "target": "t5_pupils_ry_b",
+      "printed": 2.475,
+      "rerun": 2.474900219833,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 2.474900219833
+    },
+    "t5_pupils_ry_se": {
+      "target": "t5_pupils_ry_se",
+      "printed": 0.746,
+      "rerun": 0.637311245316484,
+      "half_printed_unit": 0.0005,
+      "exact": false,
+      "step3_anchor": 0.637311245316484
+    },
+    "t5_sharebelow3nursery_ry_b": {
+      "target": "t5_sharebelow3nursery_ry_b",
+      "printed": 1.122,
+      "rerun": 1.12223213918079,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 1.12223213918078
+    },
+    "t5_sharebelow3nursery_ry_se": {
+      "target": "t5_sharebelow3nursery_ry_se",
+      "printed": 0.479,
+      "rerun": 0.47855591058209,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.478555910582072
+    },
+    "t5_sharepopnursery_ry_b": {
+      "target": "t5_sharepopnursery_ry_b",
+      "printed": 0.039,
+      "rerun": 0.0393641846430669,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0393641846430669
+    },
+    "t5_sharepopnursery_ry_se": {
+      "target": "t5_sharepopnursery_ry_se",
+      "printed": 0.008,
+      "rerun": 0.00844875475389301,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.00844875475389301
+    },
+    "t5_ihstpupils_ry_b": {
+      "target": "t5_ihstpupils_ry_b",
+      "printed": 0.135,
+      "rerun": 0.135052025811499,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.135052025811499
+    },
+    "t5_ihstpupils_ry_se": {
+      "target": "t5_ihstpupils_ry_se",
+      "printed": 0.029,
+      "rerun": 0.0292792887456161,
+      "half_printed_unit": 0.0005,
+      "exact": true,
+      "step3_anchor": 0.0292792887456161
+    }
+  },
+  "rows_read": {
+    "census_asc": [
+      {
+        "sample_arm": "outside",
+        "year": 2001,
+        "read": 5651
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1991,
+        "read": 5651
+      },
+      {
+        "sample_arm": "outside",
+        "year": 2011,
+        "read": 5651
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1971,
+        "read": 5651
+      },
+      {
+        "sample_arm": "outside",
+        "year": 1981,
+        "read": 5651
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1991,
+        "read": 1384
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2011,
+        "read": 1384
+      },
+      {
+        "sample_arm": "treated",
+        "year": 2001,
+        "read": 1384
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1981,
+        "read": 1384
+      },
+      {
+        "sample_arm": "treated",
+        "year": 1971,
+        "read": 1384
+      },
+      {
+        "sample_arm": "control",
+        "year": 1991,
+        "read": 1057
+      },
+      {
+        "sample_arm": "control",
+        "year": 1981,
+        "read": 1057
+      },
+      {
+        "sample_arm": "control",
+        "year": 1971,
+        "read": 1057
+      },
+      {
+        "sample_arm": "control",
+        "year": 2011,
+        "read": 1057
+      },
+      {
+        "sample_arm": "control",
+        "year": 2001,
+        "read": 1057
+      }
+    ]
+  },
+  "estimation_samples": [
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1378,
+          "fitted": 1378,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1380,
+          "fitted": 1380,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1380,
+          "fitted": 1380,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1047,
+          "fitted": 1047,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1047,
+          "fitted": 1047,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1361,
+          "fitted": 1361,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1361,
+          "fitted": 1361,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1361,
+          "fitted": 1361,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1038,
+          "fitted": 1038,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1038,
+          "fitted": 1038,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1038,
+          "fitted": 1038,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1361,
+          "fitted": 1361,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1363,
+          "fitted": 1363,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1363,
+          "fitted": 1363,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1038,
+          "fitted": 1038,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1040,
+          "fitted": 1040,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1040,
+          "fitted": 1040,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1378,
+          "fitted": 1378,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1378,
+          "fitted": 1378,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1378,
+          "fitted": 1378,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1374,
+          "fitted": 1373,
+          "singleton": 1
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1376,
+          "fitted": 1374,
+          "singleton": 2
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1374,
+          "fitted": 1374,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1039,
+          "fitted": 1036,
+          "singleton": 3
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1037,
+          "fitted": 1034,
+          "singleton": 3
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1037,
+          "fitted": 1037,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1357,
+          "fitted": 1357,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1357,
+          "fitted": 1357,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1357,
+          "fitted": 1357,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1029,
+          "fitted": 1029,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1027,
+          "fitted": 1027,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1030,
+          "fitted": 1030,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1373,
+          "fitted": 1373,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1374,
+          "fitted": 1374,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1374,
+          "fitted": 1374,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1036,
+          "fitted": 1036,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1034,
+          "fitted": 1034,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1037,
+          "fitted": 1037,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1357,
+          "fitted": 1357,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1358,
+          "fitted": 1358,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1358,
+          "fitted": 1358,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1029,
+          "fitted": 1029,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1027,
+          "fitted": 1027,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1030,
+          "fitted": 1030,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1373,
+          "fitted": 1373,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1373,
+          "fitted": 1373,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1373,
+          "fitted": 1373,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1036,
+          "fitted": 1036,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1034,
+          "fitted": 1034,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1037,
+          "fitted": 1037,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1373,
+          "fitted": 1373,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1371,
+          "fitted": 1371,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1371,
+          "fitted": 1371,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1036,
+          "fitted": 1036,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1029,
+          "fitted": 1029,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1032,
+          "fitted": 1032,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1378,
+          "fitted": 1378,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1380,
+          "fitted": 1379,
+          "singleton": 1
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1379,
+          "fitted": 1379,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1047,
+          "fitted": 1045,
+          "singleton": 2
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1378,
+          "fitted": 1378,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1379,
+          "fitted": 1379,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1379,
+          "fitted": 1379,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1045,
+          "fitted": 1045,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1361,
+          "fitted": 1361,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1362,
+          "fitted": 1362,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1362,
+          "fitted": 1362,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 1038,
+          "fitted": 1038,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 1038,
+          "fitted": 1038,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 1038,
+          "fitted": 1038,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1297,
+          "fitted": 1297,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1298,
+          "fitted": 1298,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1298,
+          "fitted": 1298,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 985,
+          "fitted": 985,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 985,
+          "fitted": 985,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 985,
+          "fitted": 985,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1283,
+          "fitted": 1283,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1283,
+          "fitted": 1283,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1283,
+          "fitted": 1283,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 978,
+          "fitted": 978,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 978,
+          "fitted": 978,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 978,
+          "fitted": 978,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1297,
+          "fitted": 1297,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1298,
+          "fitted": 1298,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1298,
+          "fitted": 1298,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 1294,
+          "fitted": 1294,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 985,
+          "fitted": 985,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 981,
+          "fitted": 981,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 985,
+          "fitted": 985,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 985,
+          "fitted": 985,
+          "singleton": 0
+        }
+      ]
+    },
+    {
+      "source": "census_asc",
+      "by_arm_year": [
+        {
+          "sample_arm": "treated",
+          "year": 1991,
+          "after_rules": 1380,
+          "complete": 1283,
+          "fitted": 1283,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2011,
+          "after_rules": 1380,
+          "complete": 1283,
+          "fitted": 1283,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 2001,
+          "after_rules": 1380,
+          "complete": 1283,
+          "fitted": 1283,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1981,
+          "after_rules": 1380,
+          "complete": 1280,
+          "fitted": 1280,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "treated",
+          "year": 1971,
+          "after_rules": 1380,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1991,
+          "after_rules": 1047,
+          "complete": 978,
+          "fitted": 978,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1981,
+          "after_rules": 1047,
+          "complete": 974,
+          "fitted": 974,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 1971,
+          "after_rules": 1047,
+          "complete": 0,
+          "fitted": 0,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2011,
+          "after_rules": 1047,
+          "complete": 978,
+          "fitted": 978,
+          "singleton": 0
+        },
+        {
+          "sample_arm": "control",
+          "year": 2001,
+          "after_rules": 1047,
+          "complete": 978,
+          "fitted": 978,
+          "singleton": 0
+        }
+      ]
+    }
+  ],
+  "fits": {
+    "pupils/original": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 1,
+      "n": 7277,
+      "clusters": 2427,
+      "df": 2426,
+      "omitted": [],
+      "converged": true
+    },
+    "pupils/common_anchor": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 7197,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "pupils/all_trends": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 7197,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "pupils/alt_year": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "alt_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 1,
+      "n": 7277,
+      "clusters": 2427,
+      "df": 2426,
+      "omitted": [],
+      "converged": true
+    },
+    "pupils/rural_year": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "rural_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 3,
+      "n": 7205,
+      "clusters": 2403,
+      "df": 2402,
+      "omitted": [],
+      "converged": true
+    },
+    "pupils/pop_year": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 4,
+      "n": 7269,
+      "clusters": 2423,
+      "df": 2422,
+      "omitted": [],
+      "converged": true
+    },
+    "pupils/baseline_bins": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "bin_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 4,
+      "n": 7269,
+      "clusters": 2423,
+      "df": 2422,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/original": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 5,
+      "n": 7228,
+      "clusters": 2417,
+      "df": 2416,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/common_anchor": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 6,
+      "n": 7157,
+      "clusters": 2393,
+      "df": 2392,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/all_trends": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 6,
+      "n": 7157,
+      "clusters": 2393,
+      "df": 2392,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/alt_year": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "alt_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 7,
+      "n": 7228,
+      "clusters": 2417,
+      "df": 2416,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/rural_year": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "rural_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 8,
+      "n": 7159,
+      "clusters": 2394,
+      "df": 2393,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/pop_year": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 9,
+      "n": 7226,
+      "clusters": 2416,
+      "df": 2415,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/baseline_bins": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "bin_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 10,
+      "n": 7212,
+      "clusters": 2409,
+      "df": 2408,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/screened": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 7,
+      "n": 7228,
+      "clusters": 2417,
+      "df": 2416,
+      "omitted": [],
+      "converged": true
+    },
+    "share_below3/capped": {
+      "outcome": "share_iscritti_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 7,
+      "n": 7228,
+      "clusters": 2417,
+      "df": 2416,
+      "omitted": [],
+      "converged": true
+    },
+    "share_pop/original": {
+      "outcome": "iscritti_2_cap",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 11,
+      "n": 7271,
+      "clusters": 2424,
+      "df": 2423,
+      "omitted": [],
+      "converged": true
+    },
+    "share_pop/common_anchor": {
+      "outcome": "iscritti_2_cap",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 7197,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "share_pop/all_trends": {
+      "outcome": "iscritti_2_cap",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 7197,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "share_pop/alt_year": {
+      "outcome": "iscritti_2_cap",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "alt_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 12,
+      "n": 7271,
+      "clusters": 2424,
+      "df": 2423,
+      "omitted": [],
+      "converged": true
+    },
+    "share_pop/rural_year": {
+      "outcome": "iscritti_2_cap",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "rural_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 13,
+      "n": 7199,
+      "clusters": 2400,
+      "df": 2399,
+      "omitted": [],
+      "converged": true
+    },
+    "share_pop/pop_year": {
+      "outcome": "iscritti_2_cap",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 4,
+      "n": 7269,
+      "clusters": 2423,
+      "df": 2422,
+      "omitted": [],
+      "converged": true
+    },
+    "share_pop/baseline_bins": {
+      "outcome": "iscritti_2_cap",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "bin_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 4,
+      "n": 7269,
+      "clusters": 2423,
+      "df": 2422,
+      "omitted": [],
+      "converged": true
+    },
+    "ihst/original": {
+      "outcome": "ihs_iscritti",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 1,
+      "n": 7277,
+      "clusters": 2427,
+      "df": 2426,
+      "omitted": [],
+      "converged": true
+    },
+    "ihst/common_anchor": {
+      "outcome": "ihs_iscritti",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 7197,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "ihst/all_trends": {
+      "outcome": "ihs_iscritti",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 2,
+      "n": 7197,
+      "clusters": 2399,
+      "df": 2398,
+      "omitted": [],
+      "converged": true
+    },
+    "ihst/alt_year": {
+      "outcome": "ihs_iscritti",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "alt_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 1,
+      "n": 7277,
+      "clusters": 2427,
+      "df": 2426,
+      "omitted": [],
+      "converged": true
+    },
+    "ihst/rural_year": {
+      "outcome": "ihs_iscritti",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "rural_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 3,
+      "n": 7205,
+      "clusters": 2403,
+      "df": 2402,
+      "omitted": [],
+      "converged": true
+    },
+    "ihst/pop_year": {
+      "outcome": "ihs_iscritti",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 4,
+      "n": 7269,
+      "clusters": 2423,
+      "df": 2422,
+      "omitted": [],
+      "converged": true
+    },
+    "ihst/baseline_bins": {
+      "outcome": "ihs_iscritti",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year",
+        "bin_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 4,
+      "n": 7269,
+      "clusters": 2423,
+      "df": 2422,
+      "omitted": [],
+      "converged": true
+    },
+    "per_child": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "year"
+      ],
+      "estimator": "PPML",
+      "sample_index": 5,
+      "n": 7228,
+      "clusters": 2417,
+      "df": 2416,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/pop_straniera/runoff/anchor": {
+      "outcome": "pop_straniera",
+      "regressors": [
+        "layer1_match_post",
+        "tot_runoff_post",
+        "l1_tot_runoff_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com"
+      ],
+      "estimator": "OLS",
+      "sample_index": 14,
+      "n": 6848,
+      "clusters": 2283,
+      "df": 2282,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/pop_straniera/runoff/trends": {
+      "outcome": "pop_straniera",
+      "regressors": [
+        "layer1_match_post",
+        "tot_runoff_post",
+        "l1_tot_runoff_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 15,
+      "n": 6783,
+      "clusters": 2261,
+      "df": 2260,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/pop_straniera/term/anchor": {
+      "outcome": "pop_straniera",
+      "regressors": [
+        "layer1_match_post",
+        "mean_term_post",
+        "l1_mean_term_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com"
+      ],
+      "estimator": "OLS",
+      "sample_index": 14,
+      "n": 6848,
+      "clusters": 2283,
+      "df": 2282,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/pop_straniera/term/trends": {
+      "outcome": "pop_straniera",
+      "regressors": [
+        "layer1_match_post",
+        "mean_term_post",
+        "l1_mean_term_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 15,
+      "n": 6783,
+      "clusters": 2261,
+      "df": 2260,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/iscritti_nido_2/runoff/anchor": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post",
+        "tot_runoff_post",
+        "l1_tot_runoff_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com"
+      ],
+      "estimator": "OLS",
+      "sample_index": 14,
+      "n": 6848,
+      "clusters": 2283,
+      "df": 2282,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/iscritti_nido_2/runoff/trends": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post",
+        "tot_runoff_post",
+        "l1_tot_runoff_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 15,
+      "n": 6783,
+      "clusters": 2261,
+      "df": 2260,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/iscritti_nido_2/term/anchor": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post",
+        "mean_term_post",
+        "l1_mean_term_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com"
+      ],
+      "estimator": "OLS",
+      "sample_index": 14,
+      "n": 6848,
+      "clusters": 2283,
+      "df": 2282,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/iscritti_nido_2/term/trends": {
+      "outcome": "iscritti_nido_2",
+      "regressors": [
+        "layer1_match_post",
+        "mean_term_post",
+        "l1_mean_term_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 15,
+      "n": 6783,
+      "clusters": 2261,
+      "df": 2260,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/share_sotto_3/runoff/anchor": {
+      "outcome": "share_sotto_3",
+      "regressors": [
+        "layer1_match_post",
+        "tot_runoff_post",
+        "l1_tot_runoff_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com"
+      ],
+      "estimator": "OLS",
+      "sample_index": 16,
+      "n": 9123,
+      "clusters": 2283,
+      "df": 2282,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/share_sotto_3/runoff/trends": {
+      "outcome": "share_sotto_3",
+      "regressors": [
+        "layer1_match_post",
+        "tot_runoff_post",
+        "l1_tot_runoff_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 17,
+      "n": 9037,
+      "clusters": 2261,
+      "df": 2260,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/share_sotto_3/term/anchor": {
+      "outcome": "share_sotto_3",
+      "regressors": [
+        "layer1_match_post",
+        "mean_term_post",
+        "l1_mean_term_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com"
+      ],
+      "estimator": "OLS",
+      "sample_index": 16,
+      "n": 9123,
+      "clusters": 2283,
+      "df": 2282,
+      "omitted": [],
+      "converged": true
+    },
+    "A10/census/share_sotto_3/term/trends": {
+      "outcome": "share_sotto_3",
+      "regressors": [
+        "layer1_match_post",
+        "mean_term_post",
+        "l1_mean_term_post",
+        "numero_confinanti_post",
+        "l1_numero_confinanti_post",
+        "contr_15_all_post",
+        "l1_contr_15_all_post"
+      ],
+      "fixed_effects": [
+        "region_year",
+        "pro_com",
+        "alt_year",
+        "rural_year",
+        "pop_year"
+      ],
+      "estimator": "OLS",
+      "sample_index": 17,
+      "n": 9037,
+      "clusters": 2261,
+      "df": 2260,
+      "omitted": [],
+      "converged": true
+    }
+  }
+}

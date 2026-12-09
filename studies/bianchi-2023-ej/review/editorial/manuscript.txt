@@ -1,0 +1,389 @@
+Less Certain Aggregate Female Labour-Supply Gains and Trend-Sensitive Nursery Enrolment in Bianchi et al. (2023)
+
+ 
+Author
+
+ 
+Affiliation
+
+ 
+ 
+
+ 
+AI Robustness Reproduction Team 
+
+ 
+
+ 
+
+ 
+
+ Automated Multi-Model Robustness Reproduction Pipeline
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+Keywords
+
+ 
+robustness reproduction, computational reproducibility, fiscal decentralisation, childcare, female labour supply, AI-authored research
+
+ 
+
+Abstract
+
+Bianchi et al. (2023b) compared non-capital Italian municipalities bordering wartime bombing targets, whose newer housing created larger post-1993 property-tax bases, against controls bordering matched non-target towns. Their abstract reports expanded services including nurseries, higher female labour supply, and a narrower employment gap. Their results add larger gains in young-parent municipalities (up to 20%), suggestive political-competition moderation, and higher entry with lower realised wages among women aged 25 to 35 in restricted social-security data, interpreted as falling reservation wages. We translated targeted scripts, wrote an independent recode, and ran nine registered checks on open files; restricted microdata leave the age-specific claim untested. Aggregate female labour estimates stay positive across main checks, yet none keeps all five outcomes above zero at 90%. Assignment-group clustering widens the 2011 employment interval to include zero (18.07, 90% CI [−0.15, 36.30] women); province-by-year effects halve gap narrowing, and matched-pair-by-year effects lower headcounts so intervals include zero. Nursery differences hold across four of five main checks, including substituting 1991 census values for administrative size controls containing impossible entries. Province-by-year spending and facility intervals include zero, while baseline-by-year trends halve census pupils (1.20, 95% CI [0.05, 2.35]) and bring enrolment shares near zero. Direct interactions confirm larger 2011 labour-force gains in top-quartile young-parent than other municipalities (difference 87.86, 90% CI [24.63, 151.09] women), while the within-top-quartile gain is 16.3% of that subgroup’s own baseline, below 20%. Political-competition labour slopes also remain positive. Headline point estimates reproduce, though two published nursery-pupil standard errors diverge from the workbook. Model sensitivity and restricted microdata leave it uncertain whether subsidised childcare drove maternal employment.
+
+1 Introduction
+
+Whether granting local governments independent taxing power expands public services and broadens economic opportunity remains a central question in public finance. Bianchi et al. (2023b) examined Italy’s 1993 municipal property-tax reform, which replaced central transfers with locally collected property revenues. Because Italy’s cadastral tax base assigned higher valuations to newer buildings, municipalities with younger housing stocks experienced greater fiscal decentralisation. As a reduced-form proxy for fiscal exposure, the authors compared non-capital municipalities adjacent to designated Allied World War II bombing targets, whose accidental strikes left newer buildings, against controls bordering propensity-score-matched non-target towns (pp. 1748–1752).
+
+The original article advanced five focal claims across municipal accounts, decennial censuses, electoral records, and confidential social-security data (verbatim passages and full page lists appear in Supplement Table S4). First, the abstract and original Section 3.1 report expanded local services after 1993, particularly nursery provision and enrolment (p. 1760). Second, the abstract and original Section 3.2 report rising aggregate female labour-force participation and employment in 2001 and 2011 without systematic male gains, narrowing the gender employment gap, with nurseries offered as a probable mechanism (p. 1761). Third, original Section 3.2 reports larger female labour-force gains in municipalities with many young parents, rising by up to 20% (p. 1761). Fourth, the abstract and original Section 3.5 report larger service expansion and female labour-supply gains under stronger political competition, qualified as suggestive (p. 1765). Fifth, original Section 3.6 reports higher private-sector entry and re-entry alongside lower realised median wages among women aged 25 to 35 in restricted social-security records, from which the authors infer falling reservation wages enabled by childcare (p. 1766). 
+
+Several design features and a public critique motivate a pre-registered robustness reproduction. Exposure was assigned jointly to all neighbours of each target or matched town, yet main regressions clustered standard errors only by individual municipality (Abadie et al., 2023). Municipal provision regressions for 1998 to 2010 conditioned on post-reform administrative population and area fields containing physically impossible entries. Census nursery-enrolment regressions also omitted baseline-by-year trend controls used elsewhere in the article. Moreover, a public audit (Chavez, 2026) reported that female labour-force estimates lose precision under regional resampling and that nursery enrolment attenuates when baseline population trends or child-population scaling are added. Finally, social-security microdata behind the age-specific entry and wage patterns were exempted from public deposit (p. 1738), restricting external verification to open municipal files.
+
+We translated the targeted Stata scripts into R, built an independent clean-room R recode from the published text and codebooks, and ran nine pre-registered checks plus retrospective diagnostics on the open data. Below we set out the registered plan, verify computational reproducibility, and report how each open claim behaves across alternative specifications.
+
+2 Original Study and Registered Robustness Plan
+
+Bianchi et al. (2023b) analysed non-capital Italian municipalities across four data sources. Municipal balance sheets covered 1990 to 2010 for revenues and transfers, with service spending and nursery provision available only from 1998 to 2010. Decennial censuses covered 1951 to 2011 for municipal labour-force and employment headcounts (five pre-reform and two post-reform waves) and 1991 to 2011 for nursery enrolment (one pre-reform wave). Post-1993 electoral files measured political competition via average mayoral terms and runoff counts. Restricted employer–employee records from Italy’s National Social Security Institute (INPS) covered private-sector workers from 1974 to 2011. All page citations follow published journal pagination (pp. 1738–1772; mapped to PDF pages in Supplement Section A). Throughout, we prefix exhibits and sections from Bianchi et al. (2023b) with original (for example, original Table 5), reserve unprefixed exhibit numbers for this article, and number Supplement tables S1 to S17.
+
+The original design compared 1,384 target-adjacent municipalities against 1,058 reported controls adjacent to 314 propensity-score-matched non-target towns (p. 1752). Every focal estimate is a reduced-form effect of target adjacency rather than a measured bombing effect or a tax elasticity per euro. For multi-wave outcomes, original Equation 2 (p. 1748) absorbed municipality fixed effects, region-by-year fixed effects, and year interactions with 1991 population deciles, minimum-altitude deciles, and a rural indicator when several pre-reform waves existed. For 1998–2010 balance-sheet outcomes lacking pre-reform data, linear controls for administrative population, area, rural status, and coastal location replaced municipality fixed effects alongside region-by-year effects. Standard errors were clustered by municipality across all main tables and figures.
+
+The original authors noted five limits of their own design. Public municipal comparisons alone cannot isolate nursery schools from other expanded services or higher household property taxes (p. 1740). Italy’s 20 regions did not predict target adjacency whereas its 110 provinces jointly did (p. 1752, footnote 25), motivating province-by-year columns in original Table 5. They cautioned that political-competition heterogeneity was suggestive (p. 1765, footnote 42) and that balance-sheet balance was weaker in the earlier target-versus-matched design (p. 1749). They also noted that absence from INPS records conflates unemployment with public-sector or self-employment (p. 1745, footnote 18).
+
+An AI agent team across five models designed, executed, audited, and wrote this reproduction, separating execution from independent auditing and review (Supplement Section F lists CRediT assignments). Before opening outcome data, three planning models inspected the article, static scripts, codebooks, a non-outcome schema summary, and Chavez (2026), while an independent paper-only external reviewer screened the article without access to replication files (Supplement Section E). Our plan was registered before opening any outcome data and never amended (Supplement Section A). Because INPS worker records were exempted from public deposit under The Economic Journal policy (p. 1738), our reproduction covers the four open municipal claims and leaves the fifth claim on women aged 25 to 35 unexamined. The Economic Journal verified those restricted scripts under temporary access before publication (p. 1738), which is distinct from public external verification. Absence claims (no male labour shift, no private-nursery crowd-out, no migration or firm response, and unchanged deficits) lacked a defended smallest effect of interest and were left unexamined.
+
+Our nine registered checks fall into two roles (Table 1). Eight main checks enter the primary evaluation of each claim: three main corrections address demonstrable design or data issues, and five main alternatives probe equally defensible modelling choices. A ninth check, adding baseline-by-year trends to census nursery enrolment, is a separate sensitivity check. Two checks drew on Chavez (2026) with distinct roles under our pre-registered blinding rules: assignment-group clustering is a main correction contributing to nursery and labour evaluations, whereas baseline-by-year enrolment trends is kept separate so an equally defensible check informed by prior results does not drive the primary claim rating. The other seven checks were classified outcome-blind (Supplement Section E).
+
+Each check compares an alternative against the rerun original specification on the same released data at the authors’ confidence level: 95% for original Table 5 nursery outcomes and 90% for original Figures 3, A4, and A9 labour outcomes (companion intervals and row flows appear in Supplement Section C). Because the original aggregate labour claim bundles participation, employment, and the gender gap into one response, we examine both individual outcomes and whether any main check keeps all five above zero together. Effect size is benchmarked descriptively against half the rerun original estimate, marking substantial attenuation rather than absence of an effect. Supplement Section A applies a mechanical six-tier rating scheme to the main checks (under which all four open claims received the same intermediate rating), while the main text reports the concrete estimates directly. We use natural signs for all outcomes with two reversals so positive values uniformly match the claimed direction: the male–female employment gap is multiplied by −1 (positive = narrower gap), and average mayoral-term interactions are multiplied by −1 (positive = larger gains where mayors serve fewer terms, denoting stronger competition; for runoffs, higher counts already indicate closer races). 
+
+Table 1: Registered robustness checks, claims covered, threats tested, and analytical roles.
+
+Check
+
+Claims
+
+Threat tested
+
+Role
+
+Assignment-group clustering
+
+Nursery; Labour
+
+Dependence among neighbours sharing a target or matched town
+
+Main correction (Chavez, 2026)
+
+1991 census size controls
+
+Nursery (1998–2010)
+
+Post-reform administrative size controls with impossible values
+
+Main correction
+
+Province-by-year fixed effects
+
+Nursery; Labour
+
+Province-level shocks correlated with target adjacency
+
+Main alternative
+
+Matched-pair-by-year fixed effects
+
+Nursery; Labour
+
+Comparing trends across rather than within matched pairs
+
+Main alternative
+
+Baseline-by-year enrolment trends
+
+Nursery (1991–2011)
+
+Omitted 1991 population, altitude, and rural trends
+
+Separate sensitivity (Chavez, 2026)
+
+Poisson count model
+
+Nursery; Labour
+
+Additive linear parallel trends for skewed count outcomes
+
+Main alternative
+
+Direct young-parent interaction
+
+Young-parent subgroup
+
+Inferring subgroup differences from separate significance
+
+Main correction
+
+Linear pre-trend continuation
+
+Labour
+
+Assuming an exact zero differential trend after 1991
+
+Main alternative
+
+In-support political-competition slope
+
+Political competition
+
+Out-of-range conditional plots (0 vs 3 mayoral terms)
+
+Main alternative
+
+Note. Checks tagged (Chavez, 2026) drew on Chavez (2026); the other seven were classified outcome-blind under the registered plan. Full specifications, standing judgements, contested choices, and formal claim ratings appear in Supplement Section A.
+
+3 Computational Reproduction
+
+Headline point estimates across every open focal analysis reproduce at printed precision from the deposited files (Bianchi et al., 2023a). Our audit covers 112 targeted values spanning focal tables, figures, and main-text claims; other public scripts feeding no focal claim lie outside this set. Twelve targets could not be computed from the public deposit. Eleven depend on restricted INPS records (original Table 1 panel D descriptive counts and original Section 3.6 / Figure 5 estimates; original Figure 4 restricted pre-trends are likewise unavailable). One further target, the conclusion’s “up to 20%” female employment statement (p. 1770), lacks a matching script because the subgroup script models labour-force participation only. All 100 remaining targets use open municipal files and are deterministic, yielding 0 Monte Carlo-toleranced matches. Of those 100 computable targets, 86 match at printed precision, 5 show minor deviations, and 9 show material discrepancies.
+
+Because Stata was unavailable inside our runtime, we translated the targeted Stata scripts line-by-line into R 4.6.1 rather than running Stata natively. Our translation mirrors Stata’s missing-value ordering, positional variable lists, iterative singleton removal, quantile tie-breaking, and the finite-sample degrees-of-freedom rule used by the version of Stata’s reghdfe command current when the authors ran their scripts (Supplement Section B). We found no third-party software bugs in any target estimator.
+
+None of the 14 discrepancies alters a headline point estimate or an inferential conclusion (Supplement Section D). First, two published original Table 5 nursery-pupil standard errors diverge from both our translation and the authors’ deposited Stata workbook. Region-by-year print gives 0.746 versus 0.637 in both our translation and the workbook; province-by-year print gives 0.775 versus 0.766 in both. Neither alters 95% inference. Second, original p. 1752 reports 1,058 distant controls, whereas both the released map and census files contain 1,057, leaving regressions unaffected. Third, eleven prose summaries diverge from script outputs without changing any focal coefficient. These include original Online Appendix Figure A6 female employment-rate changes (0.662 vs printed 0.74 percentage points in 2001; 1.563 vs 1.69 in 2011), equal-year versus pooled fiscal averages (12 and −19 euros), rounded-numerator subgroup percentages, pre-reform maxima, and standardised spending ranges.
+
+Auditing the targeted scripts confirmed faithful implementation of sample filters, capital exclusions, periods, treatment indicators, fixed effects, and municipality clustering. Several scored outcomes arrived preconstructed in the released datasets, placing their upstream construction outside the script audit. Alongside harmless quirks such as duplicated fixed-effect absorbs in original Online Appendix Figure A6, the scripts preserve three substantive input or reporting issues. Original Table 5 panel C conditions on post-reform administrative size controls containing impossible values. Five municipalities missing 1991 young-parent data are coded as non-top-quartile. Finally, the original Online Appendix Figure A4 script requests 90% intervals for estimation yet reverts to Stata’s default 95% intervals when exporting plot bounds (the appendix graphic was unavailable, so we cannot verify which width appeared in print, though our evaluation uses the registered 90% level).
+
+To test whether the published Methods text and codebooks uniquely specify every model, we wrote an independent clean-room R recode without reading the deposited scripts. It matched 31 of 101 computable printed values and agreed with the translated code on 15 of 100 targets within numerical tolerance. (The recode computed one extra target by literally fitting a top-quartile female employment model, 17.9%, for the conclusion’s “up to 20%” claim.) That low match rate reflects four specification choices left unspecified in the published text rather than errors in the original scripts. The recode added baseline-by-year trends in original Table 5 panel B, replaced panel C’s linear administrative controls with absorbed trends, altered the young-parent quartile coding rule, and used default R degrees of freedom. Refitting those exact choices reconciles the Table 5 and subgroup divergences between translation and recode (Supplement Section D), while the prose summaries and two printed pupil standard errors remain unresolved.
+
+4 Results
+
+Figure 1: Aggregate female labour-market estimates across the original specification and five main registered checks, in women per municipality with 90% confidence intervals.
+
+Note. Employment gap narrowing is the average of the 2001 and 2011 male-minus-female employment gap coefficients multiplied by −1, so positive values denote a narrower gap. Poisson count estimates are mapped onto headcounts via \((1 - e^{-b})\bar{y}_{\text{treated}}\); the employment gap can take negative values and stays linear. 
+
+4.1 Aggregate Female Labour Supply and the Gender Employment Gap
+
+Point estimates for aggregate female labour supply remain positive across every main check, and individual outcomes exclude zero under most specifications (Figure 1; Table 2). Yet no main check keeps all five outcomes’ 90% confidence intervals above zero simultaneously. Across alternatives, intervals include zero because uncertainty widens, the employment-gap estimate halves, or all four female headcount estimates decline.
+
+Because exposure was assigned jointly to all neighbours of each target or matched town, assignment-group clustering is methodologically preferable to clustering by individual municipality (Abadie et al., 2023). Point estimates are unchanged across the 593 assignment groups formed by 2,398 municipalities, so this correction alters uncertainty alone (cluster distributions appear in Supplement Section C). Four of five 90% intervals still exclude zero, including both labour-force counts and employment-gap narrowing. By contrast, the 2011 female employment interval widens to include zero (18.07, 90% CI [−0.15, 36.30] women; at 95%, even the original municipality-clustered interval includes zero, Supplement Table S10). Allowing broader spatial error correlation across nearby municipalities via Conley spatial standard errors (Conley, 1999) on the original region-by-year fit shows sensitivity to distance assumptions. For 2011 female labour force, 90% intervals include zero at cutoffs of 50, 100, and 250 km, though they exclude zero at 1,000 km (Supplement Table S11). 
+
+Replacing region-by-year effects with province-by-year fixed effects tests whether local shocks correlated with target adjacency explain the labour gains, given that Italy’s 110 provinces jointly predict adjacency (p. 1752, footnote 25). Over four-fifths of treated observations sit in provinces containing both arms (only 16.4% lie in single-arm province-years), confirming ample within-province comparison. All four female headcount estimates rise slightly above the original specification and exclude zero at 90% (Table 2; Supplement Table S10). However, employment-gap narrowing falls by more than half from 15.62 to 7.15, 90% CI [−7.27, 21.57] women, and its 90% interval includes zero.
+
+Adding matched-pair-by-year fixed effects compares each target’s neighbours directly against its own matched controls, mirroring the original balance table (279 of 314 pairs contain both arms). Employment-gap narrowing holds (16.00, 90% CI [4.98, 27.02] women), yet all four female headcounts drop substantially and their 90% intervals include zero (9.97, 90% CI [−2.29, 22.22] for 2001 labour force; 5.26, 90% CI [−3.83, 14.34] for 2001 employment). That shift reflects estimate attenuation rather than lost precision: 2001 employment falls from 13.21 to 5.26 women while its 90% interval width barely changes (17.92 to 18.17). Combining matched-pair-by-year effects with pair clustering widens intervals further, and restricting to directly matched municipalities lowers all five estimates (Supplement Section C).
+
+Replacing linear levels with a Poisson count model tests multiplicative rather than additive parallel trends for skewed municipal headcounts (Roth & Sant’Anna, 2023). Mapped back onto women per municipality, 2001 employment excludes zero (11.29, 90% CI [0.48, 21.92]). By contrast, 2001 labour force (13.36, 90% CI [−0.48, 26.94]), 2011 labour force (19.40, 90% CI [−2.51, 40.75]), and 2011 employment (14.58, 90% CI [−4.15, 32.85]) decline modestly and have 90% intervals including zero. Separately, trimming the largest 1% of municipalities by 1991 population retains most linear levels estimates, showing that linear results are not driven solely by population outliers. Poisson models used their own untrimmed eligible samples (Supplement Table S11). 
+
+Applying linear pre-trend continuation from 1951–1991 tests sensitivity to assuming an exact zero differential trend across twenty post-reform years. None of the pre-reform slopes differs significantly from zero (all p ≥ 0.82), yet slope uncertainty is large relative to post-reform gains. Propagating that uncertainty leaves both labour-force counts and 2001 employment above zero, widens the 2011 employment 90% interval to include zero (16.74, 90% CI [−2.45, 35.92] women), and widens the employment-gap interval by a factor of 1.60 (13.95, 90% CI [−3.69, 31.58] women).
+
+Because municipal headcounts can rise simply when local population grows, we also applied assignment-group clustering to the original rate-based female employment share (original Online Appendix Figure A6). Its 2001 90% interval includes zero (0.66, 90% CI [−0.02, 1.34] percentage points), whereas 2011 stays positive (1.56, 90% CI [0.34, 2.78] percentage points).
+
+Table 2: Overview of original reruns and main registered checks across the eleven multi-check municipal outcomes.
+
+Outcome (unit)
+
+Original rerun (CI)
+
+Main checks with CI > 0
+
+Range across main checks
+
+Female labour force, 2001 (women)
+
+15.30 [3.92, 26.69]
+
+3 of 5
+
+9.97 to 16.37
+
+Female labour force, 2011 (women)
+
+22.78 [4.66, 40.90]
+
+3 of 5
+
+18.19 to 23.43
+
+Employed women, 2001 (women)
+
+13.21 [4.25, 22.17]
+
+4 of 5
+
+5.26 to 15.63
+
+Employed women, 2011 (women)
+
+18.07 [2.44, 33.71]
+
+1 of 5
+
+9.09 to 20.34
+
+Employment gap narrowing (women)
+
+15.62 [4.61, 26.64]
+
+2 of 4
+
+7.15 to 16.00
+
+Nursery pupils (children)
+
+2.47 [1.23, 3.72]
+
+4 of 4
+
+1.65 to 2.77
+
+Under-three nursery share (pp)
+
+1.12 [0.18, 2.06]
+
+3 of 3
+
+1.12 to 1.43
+
+Population nursery share (pp)
+
+0.039 [0.023, 0.056]
+
+3 of 3
+
+0.039 to 0.050
+
+Has nursery school (0–1 indicator)
+
+0.054 [0.026, 0.083]
+
+4 of 4
+
+0.042 to 0.077
+
+Nursery spending share (pp)
+
+0.178 [0.050, 0.305]
+
+3 of 4
+
+0.045 to 0.260
+
+Public nursery schools (count)
+
+0.052 [0.022, 0.082]
+
+4 of 5
+
+0.005 to 0.085
+
+Note. Intervals match original levels (90% labour; 95% nursery). Each row follows one rule across all main checks applied to that outcome: count whose interval excludes zero and full point-estimate range. The separate baseline-trend check for nursery enrolment appears in Section 4.2 and Figure 2; pp = percentage points. Full cell-by-cell results appear in Supplement Table S10.
+
+4.2 Municipal Nursery Provision and Enrolment
+
+Evidence for municipal nursery expansion combines two distinct designs: 1991–2011 census enrolment changes (one pre-reform wave) and 1998–2010 post-only provision differences (no pre-reform baseline). Across four of five main checks, every tested nursery outcome retains a positive 95% confidence interval (Figure 2; Table 2).
+
+Figure 2: Municipal nursery enrolment changes (panel A, 1991–2011) and post-only provision differences (panel B, 1998–2010) across main registered checks and the separate baseline-trend check, with 95% confidence intervals.
+
+Note. Gold dotted lines mark half the full-sample original estimate; the separate baseline-by-year enrolment trend check formally compares against its common-sample rerun (Section 4.2). pp = percentage points; DiD = difference-in-differences.
+
+Auditing the 1998–2010 provision regressions revealed an error in the original control variables. Conditioning linearly on post-reform administrative population and area risks absorbing treatment effects (Angrist & Pischke, 2009; Rosenbaum, 1984). Every fitted sample also contains physically impossible values: zero municipal populations and areas exceeding 200,000 hectares, including one control municipality above that ceiling in every year, making within-municipality interpolation infeasible (exact counts appear in Supplement Section C). Replacing both corrupted fields with 1991 census size controls leaves all three provision outcomes distinguishable from zero at 95%: 0.051, 95% CI [0.023, 0.080] on the 0–1 nursery-presence indicator, 0.166, 95% CI [0.039, 0.293] percentage points for nursery spending share, and 0.041, 95% CI [0.012, 0.070] public nursery schools. Adding minimum altitude (listed on original p. 1748 but omitted from the script) reduces nursery spending share to 0.096, 95% CI [−0.032, 0.223] percentage points, with a 95% interval including zero. The other three main checks that held (assignment-group clustering, matched-pair-by-year fixed effects, which raise every nursery estimate, and the Poisson count model) also keep positive 95% intervals for every nursery outcome they test (Figure 2; Supplement Table S10).
+
+Two credible alternatives narrow interpretation of the nursery findings. First, under province-by-year fixed effects (printed in column four of original Table 5 to address province imbalance in target adjacency), all three enrolment outcomes and nursery presence hold. By contrast, post-only nursery spending share drops from 0.178 to 0.045, 95% CI [−0.082, 0.172] percentage points and public nursery counts drop from 0.052 to 0.005, 95% CI [−0.027, 0.036] facilities. Both 95% intervals include zero yet remain wide enough to permit modest positive differences above half the original estimates. Two-arm province-years still retain 83.0% of treated nursery-spending rows and 79.9% of treated public-nursery rows (Supplement Section C).
+
+Second, in our separate sensitivity check informed by Chavez (2026), adding baseline-by-year enrolment trends (1991 population, altitude, and rural-by-year fixed effects used in the original multi-wave census regressions) substantially reduces 1991–2011 nursery enrolment. Because original Section 2.2 (p. 1748) ties those trend terms to outcomes with several pre-reform waves whereas enrolment has only 1991, omitting them does not contradict the text, and this check does not alter the primary claim rating (Supplement Section A). On the common complete-case sample, adding all three trends halves nursery pupils from 2.47 to 1.20, 95% CI [0.05, 2.35] children (still above zero, though below half the original estimate). Under-three enrolment share drops from 1.12 to 0.00, 95% CI [−0.85, 0.86] percentage points, and total-population share drops from 0.041 to 0.004, 95% CI [−0.010, 0.019] percentage points. Both 95% intervals include zero, and the population-share upper bound (0.019) falls below half the common-sample original (0.020 percentage points; four-decimal values in Supplement Table S10). Single-term specifications confirm that 1991 population-by-year trends drive this reduction, and a Poisson per-child enrolment rate ratio has a 95% interval including 1 (1.069, 95% CI [0.993, 1.151]). 
+
+Two measurement issues further narrow interpretation. Among balance-sheet rows recording both nursery presence and public facility counts, 68.7% of positive-presence rows (7,775 of 11,324) record zero public nurseries (complete cross-tabulation in Supplement Section C). The two fields do not align cleanly, though public files cannot distinguish private or contracted facilities, differing constructs, or reporting error. In addition, 14.6% of nursery-pupil observations are zeros, making the original inverse hyperbolic sine coefficient (0.135) unit-dependent rather than a valid log-point effect (Chen & Roth, 2024). The Poisson count model instead estimates proportional growth of 10.4%, 95% CI [1.0%, 20.6%].
+
+4.3 Concentration in High Young-Parent Municipalities
+
+The original article inferred stronger female labour-force gains in municipalities with a high 1991 share of young parents by contrasting significant within-top-quartile gains (58 and 88 women; exact rerun 58.36 and 88.37) against non-significant estimates elsewhere (original Section 3.2, p. 1761). Because contrasting separate significance levels does not test subgroup differences (Gelman & Stern, 2006), our direct young-parent interaction tests the top-quartile-minus-other difference in the same model (a municipal grouping evaluated on municipal headcounts of women). It confirms a positive between-subgroup contrast at 90% in 2001 (57.59, 90% CI [15.17, 100.02] women) and 2011 (87.86, 90% CI [24.63, 151.09] women), accounting for nearly the entire within-top-quartile gain. Both interactions still exclude zero at 90% under assignment-group clustering ([14.09, 101.10] in 2001; [24.68, 151.04] in 2011).
+
+Three caveats qualify the “up to 20%” headline. First, dividing the within-top-quartile gains by the pooled pre-reform mean (448.6 women) gives 13.0% in 2001 and 19.7% in 2011 (rounded counts yield the printed 12.9% and 19.6%, establishing arithmetic compatibility only). Dividing by the top-quartile subgroup’s own pre-reform mean (541.2 women) yields 10.8% in 2001 and 16.3% in 2011, below 20%. Second, original Online Appendix Figure A4 tested three subgroup cutoffs (median, top tertile, and top quartile) across two post-reform years, creating six interaction tests. Adjusting for all six tests at a familywise 0.10 criterion leaves the top-quartile contrast borderline. The median split survives both Bonferroni and Holm adjustments, whereas top-quartile Holm-adjusted p-values (p = .085 in both years) reject at .10 but not at .05, and its Bonferroni-adjusted 90% intervals include zero (Supplement Section C). Third, original p. 1770 states that female employment rose by up to 20%, whereas the deposited script models labour-force participation only. Fitting the same interaction to female employment yields 46.45, 90% CI [13.34, 79.55] women in 2001 and 68.69, 90% CI [14.20, 123.17] in 2011.
+
+4.4 Moderation by Political Competition
+
+Original Online Appendix Figure A9 measured political competition via post-reform average mayoral terms (where fewer terms indicate greater turnover and stronger competition) and plotted conditional treatment effects at 0 and 3 terms, outside the observed 1 to 2.5 range. Evaluating our in-support political-competition slope between one and two terms stays inside observed support. Because the specification is linear in mayoral terms, this contrast algebraically re-expresses the original slope and cannot disagree with it on sign or precision; it shows that positive female headcount slopes hold inside the observed range. Per fewer mayoral term, 90% intervals exclude zero for female labour force in 2001 (115.03, 90% CI [53.07, 176.98] women) and 2011 (141.43, 90% CI [44.46, 238.39] women), and for female employment in 2001 (86.80, 90% CI [37.74, 135.86] women) and 2011 (107.41, 90% CI [26.13, 188.69] women). All four interactions also exclude zero at 90% under assignment-group clustering (Supplement Section C).
+
+Three limits constrain what these slopes establish. First, average mayoral tenure is measured entirely after 1993 and could respond to fiscal decentralisation; because it is constant within municipalities, it cannot be checked inside a municipality fixed-effects balance regression. Second, upper-tail support is sparse: only 7 of 2,260 fitted municipalities (3 control and 4 treated) reach two or more mean terms. The one-versus-two-term contrast therefore relies heavily on linearity across a distribution concentrated between 1.0 and 1.8. Third, the deposited service-moderation regressions for original Online Appendix Table A10 (absent from the article packet and therefore evaluated without a formal rating in Supplement Section A) show weak evidence. Neither nursery-pupil interaction excludes zero at 95%, whether using electoral runoffs (3.75, 95% CI [−0.56, 8.05] pupils per additional runoff) or fewer mayoral terms (2.63, 95% CI [−3.34, 8.61] pupils per fewer term). Meanwhile, the social-spending runoff slope (1.94, 95% CI [0.01, 3.87] percentage points per additional runoff) has a 95% interval including zero under assignment-group clustering ([−0.06, 3.94]), 1991 census size controls ([−0.24, 3.69]), or a 15,000-resident runoff-threshold control ([−0.72, 3.65]). 
+
+The fifth focal claim, that private-sector entry, re-entry, and lower realised wages concentrated among women aged 25 to 35 and indicated falling reservation wages, rests solely on the restricted INPS extract described in Section 2 and could not be evaluated from public municipal files. 
+
+5 Discussion
+
+Across the open checks, the public evidence narrows the causal chain linking Italy’s 1993 property-tax reform to municipal childcare expansion and aggregate female employment. Positive point estimates across every labour specification, computational reproducibility of headline estimates, stable nursery provision under clean 1991 controls and matched-pair effects, and confirmed subgroup and political-competition labour interactions mean that uncertain intervals are not proof of zero effect. Likewise, our tests establish neither equivalence nor a null male labour response. Rather, aggregate female labour-supply gains are less certain than the original municipality-clustered linear model implies, and single-baseline census nursery enrolment depends heavily on baseline population trends, confirming Chavez (2026) on that dimension.
+
+Three structural ambiguities in the open municipal records further separate positive associations from a confirmed childcare mechanism. First, 1998–2010 nursery provision lacks a pre-reform baseline, single-baseline 1991–2011 enrolment cannot test pre-trends, and the two recorded nursery fields disagree on more than two-thirds of positive-presence rows. Second, as logged among our pre-registered unresolved threats (Supplement Section A), the 2001 and 2011 census waves followed later Italian local tax changes absent from the deposit (the 1999 municipal income-tax surcharge and the 2008 main-residence property-tax exemption), whose contributions cannot be separated. Third, primary labour outcomes are municipal headcounts rather than rates, and the original article itself reports rising foreign-resident populations in target-adjacent municipalities (original Table 5 panel B, p. 1762). Headcount gains can therefore blend higher female participation with changes in population composition. Without public access to the restricted age-specific INPS evidence, open municipal records support positive associations in specific strata rather than a confirmed aggregate employment response driven specifically by subsidised childcare.
+
+5.1 Study and Reproduction Limitations
+
+Both the original deposit and this reproduction face specific limits. In the original deposit, wartime bombing mission records, target-to-municipality linkages, municipality identifiers in the matching file, pre-1998 nursery registries, pre-1993 electoral data, and the INPS worker extract are unavailable. Their absence prevents independent reconstruction of treatment assignment and the age-25–35 mechanism. In this reproduction, registered checks varied one modelling dimension at a time; joint changes such as combining matched-pair-by-year effects with pair clustering widen labour intervals further. Our fixed descriptive half-estimate benchmark cannot adjudicate policy cost-effectiveness or establish null effects, native Stata execution was replaced by a verified R translation, and the Online Appendix PDF was absent from the article packet. Settling the remaining empirical questions requires on-site INPS verification under assignment-group clustering and matched-pair-by-year fixed effects alongside archival pre-1998 nursery registries, raw wartime-target linkages, and municipal-surcharge records.
+
+5.2 Social Impact and Responsibility
+
+Fiscal decentralisation and subsidised childcare remain active policy instruments for raising women’s employment and strengthening local accountability (Carta & Rizzica, 2018). Policy-makers citing Bianchi et al. (2023b) as causal proof that replacing central transfers with local property taxes reliably expands public childcare and lifts aggregate female employment should weight the open municipal evidence cautiously. Aggregate labour-supply precision depends on modelling choices, census nursery enrolment is sensitive to baseline population trends, and the age-25–35 maternal-employment mechanism remains unverified outside restricted INPS servers. Overstating reduced-form decentralisation evidence risks encouraging local-finance reforms without explicit childcare earmarks or affordability safeguards.
+
+This AI-authored reproduction carries its own scientific and social responsibilities. Separating blinded planning, clean-room recoding, statistical execution, and independent auditing across AI models surfaced concrete input and reporting discrepancies, including impossible administrative controls and workbook-versus-print standard-error mismatches. Automated reproductions also pose two risks: readers may over-trust algorithmic outputs or misread uncertain intervals as refutation or misconduct, and automated pipelines cannot audit confidential administrative records. Mitigating those risks requires plain disclosure of AI authorship, strict separation between demonstrable errors and equally defensible choices, pre-registration before opening outcome data, clear recognition of restricted claims, and accountable human oversight prior to publication.
+
+Statements
+
+Transparency Statement
+
+This robustness reproduction follows the StaRT reporting guidance. All public analyses used the released replication files (Bianchi et al., 2023a) for Bianchi et al. (2023b) without modifying source data or deposited scripts. We retained 1,384 target-adjacent and 1,057 distant control non-capital municipalities, balance-sheet years through 2010, and complete cases per model (7,277 rows for nursery pupils; 28,430 for nursery presence; 17,326 for public nursery counts; 16,675 for labour-market event studies). Confidential INPS records (11 targets) were unavailable due to journal exemption (p. 1738).
+
+Protocol Registration
+
+The analysis plan was registered prior to opening the raw data on 2026-12-08 under Git tag bianchi-2023-ej-tier1-lock (Supplement Section A records the commit hash, plan digest, and confirmation that no post-registration amendments occurred).
+
+AI Authorship and Author Contributions (CRediT)
+
+This article was conceived, executed, audited, and written by an AI agent team across five models, separating analysis execution from independent auditing and editorial review while some pipeline roles share a model family. Full model-specific CRediT assignments, provider bindings, effort settings, and stage-by-stage verification status appear in Supplement Section F. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+
+Conflicts of Interest and Connection to Original Authors
+
+[[HUMAN SIGN-OFF: competing interests of the human sponsor/operator, any connection to the original authors, and any contact with them.]]
+
+Funding
+
+[[HUMAN SIGN-OFF: funding sources or compute sponsorship, or none.]]
+
+Data, Code and Reproducibility
+
+Code, the registered plan, saved results, and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original replication materials are available on Zenodo under a CC BY 4.0 licence (Bianchi et al., 2023a). The study README documents the pinned runtimes and literal commands that retrieve the raw archive, restore the environment, and reproduce every result.
+
+File-Drawer Statement
+
+Every registered check and every post-registration diagnostic is reported in this manuscript and Supplement Sections C and D regardless of outcome, with complete machine-readable comparison arrays and row-flow diagnostics archived in the saved result files. Development runs are recorded in the repository history and provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+
+References
+
+Abadie, A., Athey, S., Imbens, G. W., & Wooldridge, J. M. (2023). When should you adjust standard errors for clustering? The Quarterly Journal of Economics, 138(1), 1–35. https://doi.org/10.1093/qje/qjac038
+
+Angrist, J. D., & Pischke, J.-S. (2009). Mostly harmless econometrics: An empiricist’s companion. Princeton University Press. https://doi.org/10.1515/9781400829828
+
+Bianchi, N., Giorcelli, M., & Martino, E. M. (2023a). Replication package for: The effects of fiscal decentralisation on publicly provided services and labour markets. Zenodo. https://doi.org/10.5281/zenodo.7668245
+
+Bianchi, N., Giorcelli, M., & Martino, E. M. (2023b). The effects of fiscal decentralisation on publicly provided services and labour markets. The Economic Journal, 133(653), 1738–1772. https://doi.org/10.1093/ej/uead022
+
+Carta, F., & Rizzica, L. (2018). Early kindergarten, maternal labor supply and children’s outcomes: Evidence from Italy. Journal of Public Economics, 158, 79–102. https://doi.org/10.1016/j.jpubeco.2017.12.012
+
+Chavez, C. (2026). An honest assessment of Giorcelli’s work. https://carloschavezp29.substack.com/p/an-honest-assessment-of-giorcellis
+
+Chen, J., & Roth, J. (2024). Logs with zeros? Some problems and solutions. The Quarterly Journal of Economics, 139(2), 891–936. https://doi.org/10.1093/qje/qjad054
+
+Conley, T. G. (1999). GMM estimation with cross sectional dependence. Journal of Econometrics, 92(1), 1–45. https://doi.org/10.1016/S0304-4076(98)00084-0
+
+Gelman, A., & Stern, H. (2006). The difference between ‘significant’ and ‘not significant’ is not itself statistically significant. The American Statistician, 60(4), 328–331. https://doi.org/10.1198/000313006X152649
+
+Rosenbaum, P. R. (1984). The consequences of adjustment for a concomitant variable that has been affected by the treatment. Journal of the Royal Statistical Society. Series A (General), 147(5), 656–666. https://doi.org/10.2307/2981697
+
+Roth, J., & Sant’Anna, P. H. C. (2023). When is parallel trends sensitive to functional form? Econometrica, 91(2), 737–747. https://doi.org/10.3982/ECTA19402

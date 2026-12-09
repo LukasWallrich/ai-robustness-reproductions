@@ -1,0 +1,141 @@
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+R version 4.6.1 (2026-06-24)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Europe/London
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] data.table_1.18.6.1
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.1 jsonlite_2.0.0
+use balance_sheets: 158983 rows, 185 columns
+use census_asc: 40460 rows, 112 columns
+use census_8mila: 56092 rows, 106 columns
+use data_maps: 8092 rows, 10 columns
+table_2/linear/rev_tributi_tot_cap: N=7007, G=2392, absorbed df=116, CR1=1.017408935
+table_2/linear/rev_trasferimenti_tot_cap: N=7007, G=2392, absorbed df=116, CR1=1.017408935
+table_2/linear/rev_tot_cap: N=7007, G=2392, absorbed df=116, CR1=1.017408935
+table_2/linear/spe_tot_cap: N=7007, G=2392, absorbed df=116, CR1=1.017408935
+table_2/nonlinear/rev_tributi_tot_cap: N=7007, G=2392, absorbed df=116, CR1=1.017556643
+table_2/nonlinear/rev_trasferimenti_tot_cap: N=7007, G=2392, absorbed df=116, CR1=1.017556643
+table_2/nonlinear/rev_tot_cap: N=7007, G=2392, absorbed df=116, CR1=1.017556643
+table_2/nonlinear/spe_tot_cap: N=7007, G=2392, absorbed df=116, CR1=1.017556643
+table_2/linear/attivi_f: N=11874, G=2393, absorbed df=194, CR1=1.017123106
+table_2/linear/occupati_f: N=11874, G=2393, absorbed df=194, CR1=1.017123106
+table_2/linear/attivi_m: N=11874, G=2393, absorbed df=194, CR1=1.017123106
+table_2/linear/occupati_m: N=11874, G=2393, absorbed df=194, CR1=1.017123106
+table_2/linear/diff_m_f_attivi: N=11874, G=2393, absorbed df=194, CR1=1.017123106
+table_2/linear/diff_m_f_occupati: N=11874, G=2393, absorbed df=194, CR1=1.017123106
+table_2/nonlinear/attivi_f: N=11874, G=2393, absorbed df=194, CR1=1.017384465
+table_2/nonlinear/occupati_f: N=11874, G=2393, absorbed df=194, CR1=1.017384465
+table_2/nonlinear/attivi_m: N=11874, G=2393, absorbed df=194, CR1=1.017384465
+table_2/nonlinear/occupati_m: N=11874, G=2393, absorbed df=194, CR1=1.017384465
+table_2/nonlinear/diff_m_f_attivi: N=11874, G=2393, absorbed df=194, CR1=1.017384465
+table_2/nonlinear/diff_m_f_occupati: N=11874, G=2393, absorbed df=194, CR1=1.017384465
+figure_3/attivi_f: N=16675, G=2398, absorbed df=272, CR1=1.017379617
+figure_3/occupati_f: N=16675, G=2398, absorbed df=272, CR1=1.017379617
+figure_3/diff_m_f_attivi: N=16675, G=2398, absorbed df=272, CR1=1.017379617
+figure_3/diff_m_f_occupati: N=16675, G=2398, absorbed df=272, CR1=1.017379617
+figure_3/attivi_m: N=16675, G=2398, absorbed df=272, CR1=1.017379617
+figure_3/occupati_m: N=16675, G=2398, absorbed df=272, CR1=1.017379617
+table_5/A/rev_tributi_tot_cap/region_year: N=47157, G=2392, absorbed df=816, CR1=1.018056546
+table_5/A/rev_tributi_tot_cap/province_year: N=47028, G=2386, absorbed df=2430, CR1=1.054953759
+table_5/A/rev_trasferimenti_tot_cap/region_year: N=47156, G=2392, absorbed df=816, CR1=1.018056927
+table_5/A/rev_trasferimenti_tot_cap/province_year: N=47027, G=2386, absorbed df=2430, CR1=1.054954982
+table_5/A/rev_tot_cap/region_year: N=47153, G=2392, absorbed df=816, CR1=1.018058069
+table_5/A/rev_tot_cap/province_year: N=47024, G=2386, absorbed df=2430, CR1=1.05495865
+table_5/A/spe_tot_cap/region_year: N=47140, G=2392, absorbed df=816, CR1=1.018063019
+table_5/A/spe_tot_cap/province_year: N=47012, G=2386, absorbed df=2430, CR1=1.054973331
+table_5/A/deficit_cap/region_year: N=47120, G=2392, absorbed df=816, CR1=1.018070641
+table_5/A/deficit_cap/province_year: N=46992, G=2386, absorbed df=2430, CR1=1.054997817
+table_5/B/iscritti_nido_2/region_year: N=7277, G=2427, absorbed df=59, CR1=1.008730484
+table_5/B/iscritti_nido_2/province_year: N=7259, G=2421, absorbed df=296, CR1=1.043097137
+table_5/B/ihs_iscritti/region_year: N=7277, G=2427, absorbed df=59, CR1=1.008730484
+table_5/B/ihs_iscritti/province_year: N=7259, G=2421, absorbed df=296, CR1=1.043097137
+table_5/B/share_iscritti_2/region_year: N=7228, G=2417, absorbed df=59, CR1=1.008789076
+table_5/B/share_iscritti_2/province_year: N=7210, G=2411, absorbed df=296, CR1=1.043401517
+table_5/B/iscritti_2_cap/region_year: N=7271, G=2424, absorbed df=59, CR1=1.008737921
+table_5/B/iscritti_2_cap/province_year: N=7253, G=2418, absorbed df=296, CR1=1.043134495
+table_5/B/sotto_3_cap/region_year: N=9687, G=2424, absorbed df=79, CR1=1.008744277
+table_5/B/sotto_3_cap/province_year: N=9663, G=2418, absorbed df=395, CR1=1.043168305
+table_5/B/tra_4_5_cap/region_year: N=9687, G=2424, absorbed df=79, CR1=1.008744277
+table_5/B/tra_4_5_cap/province_year: N=9663, G=2418, absorbed df=395, CR1=1.043168305
+table_5/B/tra_4_9_cap/region_year: N=9687, G=2424, absorbed df=79, CR1=1.008744277
+table_5/B/tra_4_9_cap/province_year: N=9663, G=2418, absorbed df=395, CR1=1.043168305
+table_5/B/pop_straniera/region_year: N=7271, G=2424, absorbed df=59, CR1=1.008737921
+table_5/B/pop_straniera/province_year: N=7253, G=2418, absorbed df=296, CR1=1.043134495
+table_5/C/have_infraction/region_year: N=17954, G=2399, absorbed df=171, CR1=1.010264746
+table_5/C/have_infraction/province_year: N=17888, G=2393, absorbed df=864, CR1=1.051441204
+table_5/C/share_spe_servizi/region_year: N=28401, G=2401, absorbed df=259, CR1=1.009767684
+table_5/C/share_spe_servizi/province_year: N=28319, G=2395, absorbed df=1276, CR1=1.047778265
+table_5/C/rev_gestione_addetto/region_year: N=28560, G=2401, absorbed df=259, CR1=1.009715139
+table_5/C/rev_gestione_addetto/province_year: N=28478, G=2395, absorbed df=1277, CR1=1.047539901
+table_5/C/have_econ_dev/region_year: N=28430, G=2401, absorbed df=259, CR1=1.009758056
+table_5/C/have_econ_dev/province_year: N=28347, G=2395, absorbed df=1276, CR1=1.04772927
+table_5/C/have_asilo/region_year: N=28430, G=2401, absorbed df=259, CR1=1.009758056
+table_5/C/have_asilo/province_year: N=28347, G=2395, absorbed df=1276, CR1=1.04772927
+table_5/C/share_asilo/region_year: N=28248, G=2401, absorbed df=258, CR1=1.009782726
+table_5/C/share_asilo/province_year: N=28165, G=2395, absorbed df=1274, CR1=1.047971599
+table_5/C/strutture_asilo/region_year: N=17326, G=2399, absorbed df=253, CR1=1.015480711
+table_5/C/strutture_asilo/province_year: N=17194, G=2393, absorbed df=1125, CR1=1.070728817
+table_5/private/region_year: N=2403, G=2403, absorbed df=20, CR1=1.010513036
+table_5/private/province_year: N=2397, G=2397, absorbed df=99, CR1=1.04535543
+table_a7/share_gestione/region_year: N=28244, G=2401, absorbed df=258, CR1=1.009784065
+table_a7/share_gestione/province_year: N=28161, G=2395, absorbed df=1274, CR1=1.047978675
+table_a7/share_giustizia/region_year: N=28248, G=2401, absorbed df=258, CR1=1.009782726
+table_a7/share_giustizia/province_year: N=28165, G=2395, absorbed df=1274, CR1=1.047971599
+table_a7/share_polizia/region_year: N=28248, G=2401, absorbed df=258, CR1=1.009782726
+table_a7/share_polizia/province_year: N=28165, G=2395, absorbed df=1274, CR1=1.047971599
+table_a7/share_istruzione/region_year: N=28246, G=2401, absorbed df=258, CR1=1.009783395
+table_a7/share_istruzione/province_year: N=28163, G=2395, absorbed df=1274, CR1=1.047975137
+table_a7/share_cultura/region_year: N=28248, G=2401, absorbed df=258, CR1=1.009782726
+table_a7/share_cultura/province_year: N=28165, G=2395, absorbed df=1274, CR1=1.047971599
+table_a7/share_sport/region_year: N=28248, G=2401, absorbed df=258, CR1=1.009782726
+table_a7/share_sport/province_year: N=28165, G=2395, absorbed df=1274, CR1=1.047971599
+table_a7/share_turismo/region_year: N=28248, G=2401, absorbed df=258, CR1=1.009782726
+table_a7/share_turismo/province_year: N=28165, G=2395, absorbed df=1274, CR1=1.047971599
+table_a7/share_trasporti/region_year: N=28247, G=2401, absorbed df=258, CR1=1.009783061
+table_a7/share_trasporti/province_year: N=28164, G=2395, absorbed df=1274, CR1=1.047973368
+table_a7/share_ambiente/region_year: N=28246, G=2401, absorbed df=258, CR1=1.009783395
+table_a7/share_ambiente/province_year: N=28163, G=2395, absorbed df=1274, CR1=1.047975137
+table_a7/share_sociale/region_year: N=28248, G=2401, absorbed df=258, CR1=1.009782726
+table_a7/share_sociale/province_year: N=28165, G=2395, absorbed df=1274, CR1=1.047971599
+table_a7/share_sviluppo/region_year: N=28248, G=2401, absorbed df=258, CR1=1.009782726
+table_a7/share_sviluppo/province_year: N=28165, G=2395, absorbed df=1274, CR1=1.047971599
+figure_a3/rev_tributi_tot_cap: N=47157, G=2392, absorbed df=816, CR1=1.018474143
+figure_a3/rev_trasferimenti_tot_cap: N=47156, G=2392, absorbed df=816, CR1=1.018474533
+figure_a4/giovani_con_figli/qua: N=16675, G=2398, absorbed df=272, CR1=1.018124768
+figure_a4/giovani_con_figli/ter: N=16675, G=2398, absorbed df=272, CR1=1.018124768
+figure_a4/giovani_con_figli/med: N=16675, G=2398, absorbed df=272, CR1=1.018124768
+figure_a4/govani_monogenitori/qua: N=16675, G=2398, absorbed df=272, CR1=1.018124768
+figure_a4/govani_monogenitori/ter: N=16675, G=2398, absorbed df=272, CR1=1.018124768
+figure_a4/govani_monogenitori/med: N=16675, G=2398, absorbed df=272, CR1=1.018124768
+figure_a6/cap_attivi_f: N=16474, G=2398, absorbed df=272, CR1=1.017590141
+figure_a6/cap_occupati_f: N=16516, G=2398, absorbed df=272, CR1=1.01754572
+figure_a6/giovani_con_figli/cap_attivi_f: N=7919, G=1152, absorbed df=265, CR1=1.036338333
+figure_a6/giovani_con_figli/cap_occupati_f: N=7941, G=1152, absorbed df=265, CR1=1.036236582
+figure_a6/govani_monogenitori/cap_attivi_f: N=8235, G=1202, absorbed df=272, CR1=1.035803916
+figure_a6/govani_monogenitori/cap_occupati_f: N=8259, G=1202, absorbed df=272, CR1=1.035698739
+Exported 112 targets (11 restricted, 0 pending).

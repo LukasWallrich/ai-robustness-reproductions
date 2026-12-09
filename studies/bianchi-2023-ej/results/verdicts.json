@@ -1,0 +1,959 @@
+{
+  "contract": "1.0",
+  "study": "bianchi-2023-ej",
+  "anchor_mode": "translated",
+  "reproduction_scope": "partial",
+  "lock": {
+    "tag": "bianchi-2023-ej-tier1-lock",
+    "commit": "acf8487e8c5a3e636b1096d41f5e5890e4df2d3b",
+    "locked_at": "2026-12-08T20:26:48.382007+00:00",
+    "plan_sha256": "f577e1435deac6f76a1ab88061346dab03105e591364396f0717723d6088add8",
+    "checks_sha256": "58e10bd6fb5eac5f51a37591fab3bc7dd8a12c367c2d4909910942dd29e2e503",
+    "standards_changed_since_lock": []
+  },
+  "claims": {
+    "C1": {
+      "text": "After the 1993 reform, municipalities more exposed to local property taxation expanded municipal services, in particular nursery provision and nursery enrolment.",
+      "label": "Qualified",
+      "scope": "Withstood 4 of 5 core checks: dependence among municipalities that share an assignment group is ignored; post-reform size controls with impossible values in the post-only provision regressions; treated and control trends compared across matched pairs instead of within them; linear levels models of highly skewed counts. Others: province-level shocks correlated with target adjacency (less certain estimate). Not testable here: The provision outcomes (has a nursery school, nursery spending share, number of public nursery schools) are observed only for 1998 to 2010, so pre-existing differences cannot be separated from a reform effect; Nursery enrolment has a single pre-reform census wave, so its pre-reform trend cannot be tested; The treated and control arms cannot be rebuilt: the release has no mission-level bombing records, no target-to-municipality linkage and no municipality identifier in the matching file; The sequence from added capacity to enrolment and substitution from private places cannot be tested: provision is observed only after 1998 and private enrolment only in 2011. Includes 1 prior-critique correction (not outcome-blind to prior published results). Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C1",
+        "T1-02-C1",
+        "T1-03-C1",
+        "T1-04-C1",
+        "T1-06-C1"
+      ],
+      "separate_checks": [
+        "T1-05-C1"
+      ],
+      "unresolved": [
+        "The provision outcomes (has a nursery school, nursery spending share, number of public nursery schools) are observed only for 1998 to 2010, so pre-existing differences cannot be separated from a reform effect.",
+        "Nursery enrolment has a single pre-reform census wave, so its pre-reform trend cannot be tested.",
+        "The treated and control arms cannot be rebuilt: the release has no mission-level bombing records, no target-to-municipality linkage and no municipality identifier in the matching file.",
+        "The sequence from added capacity to enrolment and substitution from private places cannot be tested: provision is observed only after 1998 and private enrolment only in 2011."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In the released matched sample, municipalities adjacent to wartime targets show higher post-reform nursery enrolment and nursery provision under seed-level clustering, 1991 census size controls, matched-pair-year fixed effects, and Poisson PML, but nursery spending share and public nursery counts lose precision under province-year fixed effects, provision outcomes lack pre-reform baselines, and census enrolment effects attenuate sharply when adding the baseline-by-year trend terms used elsewhere in the paper.",
+      "limits": [
+        "Provision outcomes (has_nursery, nursery_spend, public_nursery) are observed only for 1998–2010, so cross-sectional pre-1993 differences cannot be separated from a reform effect.",
+        "Nursery enrolment has only one pre-reform census wave (1991), preventing any pre-trend test; adding alt_year + rural_year + pop_year (separate prior_informed check T1-05) cuts pupils from 2.47 to 1.20 and reduces under-3 and population enrolment shares to near zero (0.004 pp).",
+        "have_asilo == 1 co-occurs with strutture_asilo == 0 in 7,775 of 11,324 rows with both observed (and strutture_asilo is missing in 11,332 rows), so the indicator does not measure public nursery buildings alone.",
+        "Mission-level THOR bombing records and target-to-municipality matching linkages are not released, so treatment assignment cannot be rebuilt.",
+        "Provision is observed only from 1998 and private enrolment only in 2011, preventing tests of capacity-to-enrolment sequencing or private crowd-out.",
+        "The published Table 5 nursery-pupil standard errors (0.746, 0.775) differ from both the translated anchor and the authors' own deposited Stata workbook (0.637, 0.766) for unresolved reasons."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Partially known: Chavez (2026) previously reported that the census nursery-enrolment estimate attenuates when adding pre-war population-by-year trends or scaling by young children (corresponding to separate check T1-05 and its per-child rate diagnostic). The core checks on seed-level clustering (T1-01), 1991 census size controls and impossible-value audit (T1-02), formalised province-year effects (T1-03), matched-pair-year effects (T1-04), and Poisson PML (T1-06) are new here.",
+      "axis_a": {
+        "computable": 17,
+        "Exact": 16,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 1,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C2-A": {
+      "text": "In more-exposed municipalities, women's labour-force participation and employment rose in 2001 and 2011, narrowing the male-female employment gap.",
+      "label": "Qualified",
+      "scope": "Withstood 0 of 5 core checks. Others: dependence among municipalities that share an assignment group is ignored (less certain estimate); province-level shocks correlated with target adjacency (less certain estimate); treated and control trends compared across matched pairs instead of within them (less certain estimate); linear levels models of highly skewed counts (less certain estimate); pre-reform differential trend assumed to be exactly zero for twenty years after 1991 (unresolved). Not testable here: The treated and control arms cannot be rebuilt from the release; The two post-reform census waves follow later municipal tax changes (the income-tax surcharge and, for 2011, the main-residence exemption); no adoption or receipts data are released, so their contribution cannot be separated; The outcomes are headcounts of women; no released male-rate comparator separates higher participation from changes in who lives in the municipality; That nursery schools, and not other services or the household tax burden, drive the labour-supply response cannot be isolated in the public data; the age contrasts that address it are in the restricted INPS extract. Includes 1 prior-critique correction (not outcome-blind to prior published results). Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C2-A",
+        "T1-03-C2-A",
+        "T1-04-C2-A",
+        "T1-06-C2-A",
+        "T1-08-C2-A"
+      ],
+      "separate_checks": [],
+      "unresolved": [
+        "T1-08-C2-A",
+        "The treated and control arms cannot be rebuilt from the release.",
+        "The two post-reform census waves follow later municipal tax changes (the income-tax surcharge and, for 2011, the main-residence exemption); no adoption or receipts data are released, so their contribution cannot be separated.",
+        "The outcomes are headcounts of women; no released male-rate comparator separates higher participation from changes in who lives in the municipality.",
+        "That nursery schools, and not other services or the household tax burden, drive the labour-supply response cannot be isolated in the public data; the age contrasts that address it are in the restricted INPS extract."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In the released matched sample, female labour-force participation, female employment, and the narrowed male-female employment gap remain positive in point estimate across all five core checks, but none of the five checks preserves precision across all required outcomes: 2011 female employment crosses zero under seed clustering, Poisson PML, and linear trend continuation; the gender employment gap crosses zero under province-year effects and becomes indeterminate under trend continuation; and all four female headcount series cross zero under matched-pair-year fixed effects.",
+      "limits": [
+        "All five core checks weaken at least one required outcome on the locked 90% threshold (T1-01, T1-03, T1-04, T1-06 weakened_uncertain; T1-08 indeterminate on gap_emp_post due to 1.60x interval widening).",
+        "The 2001 and 2011 census waves follow later municipal tax changes (the 1999 municipal income-tax surcharge and 2008 main-residence property-tax exemption) whose adoption and receipts are absent from the release.",
+        "Primary outcomes are municipal headcounts of women rather than participation or employment rates, with no male-rate comparator to separate participation changes from population composition.",
+        "No public data separate the nursery-school mechanism from other municipal services or household tax changes; age-specific evidence resides in restricted INPS data.",
+        "Treatment and control arms cannot be rebuilt from the release.",
+        "Each check changes one modelling dimension at a time; combining pair-year effects with pair clustering widens intervals further, and Conley 50–250 km intervals cross zero for female labour force."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Partially known: Chavez (2026) previously reported that the female labour-force effect becomes imprecise under a regional wild cluster bootstrap on the released sample and shrinks under reconstructed THOR target definitions. Seed-level assignment clustering (T1-01), province-year effects (T1-03), matched-pair-year effects (T1-04), Poisson PML (T1-06), and linear pre-trend continuation (T1-08) across female labour force, employment, and the employment gap are new here.",
+      "axis_a": {
+        "computable": 7,
+        "Exact": 7,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C2-B": {
+      "text": "The female labour-force effect is much larger in municipalities with a high share of young parents, where participation rose by up to 20%.",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 1 core check: a difference between subgroups inferred from one being significant and the other not. Not testable here: The treated and control arms cannot be rebuilt from the release; The Online Appendix (Figure A4) is not in the packet, so only the four values quoted in the main text anchor the subgroup results. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-07-C2-B"
+      ],
+      "separate_checks": [],
+      "unresolved": [
+        "The treated and control arms cannot be rebuilt from the release.",
+        "The Online Appendix (Figure A4) is not in the packet, so only the four values quoted in the main text anchor the subgroup results."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In the released matched sample, the direct top-quartile young-parent interaction for women in the labour force is positive, statistically distinguishable from zero at 90%, and accounts for nearly the entire top-quartile effect in both 2001 (+57.6 vs +58.4 women) and 2011 (+87.9 vs +88.4 women), though the headline 'up to 20%' figure relies on dividing by the lower pooled pre-reform mean (448.6) rather than the top-quartile mean (541.2, which gives 16.3%) and the conclusion's statement about female employment has no corresponding deposited figure.",
+      "limits": [
+        "The 'up to 20%' headline (19.6% printed, 19.7% unrounded) uses the pooled sample's pre-reform mean (448.6 women) as denominator; dividing by the top-quartile subgroup's own pre-reform mean (541.2 women) yields 10.8% in 2001 and 16.3% in 2011.",
+        "Across the six reported cut-off by year interactions (median, tertile, quartile x 2001, 2011), only the above-median contrasts survive Bonferroni 90% intervals or Holm-adjusted p < 0.05 (top-quartile Holm p = 0.085).",
+        "The conclusion (p. 33) describes an 'up to 20%' increase in female employment, but Figure A4 models labour-force participation only; fitting the same model to female employment gives +46.4 (2001) and +68.7 (2011) women.",
+        "Treatment and control arms cannot be rebuilt from the release, and the Online Appendix (Figure A4) is not in the packet beyond the four values quoted in the main text.",
+        "T1-07 retains municipality clustering and linear levels; seed-clustered 90% intervals for the top-quartile interaction still exclude zero ([14.1, 101.1] in 2001; [24.7, 151.0] in 2011)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 5,
+        "Exact": 3,
+        "Minor deviation": 2,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": [
+          "txt_p33_femaleemp_upto_pct"
+        ]
+      }
+    },
+    "C3": {
+      "text": "The labour-supply effects concentrate among women aged about 25 to 35, who entered work more as their reservation wage fell.",
+      "label": "Untested",
+      "scope": "No eligible check tested this claim: the INPS social-security data (social_security.dta and the worker-level source) are exempt from public release and accessible only at INPS, so no analysis behind this claim can be run.",
+      "availability": "restricted",
+      "basis": "computed",
+      "core_checks": [],
+      "separate_checks": [],
+      "unresolved": [
+        "Every analysis behind this claim uses the INPS social-security extract, which is exempt from public release and has no synthetic replacement."
+      ],
+      "margin_scope": [],
+      "takeaway": "The claim that labour-supply effects concentrate among women aged 25–35 through falling reservation wages cannot be tested from the public replication deposit because the INPS social-security extract (social_security.dta) is confidential and exempt from public release.",
+      "limits": [
+        "All 11 INPS targets and every regression in table_1d.do and figure_5.do depend on restricted INPS social-security microdata accessible only on-site in Rome, with no released synthetic replacement that reproduces results."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 0,
+        "Exact": 0,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": [
+          "txt_p29_newentry_2528_pct",
+          "txt_p31_reentry_3040_lo_pct",
+          "txt_p31_reentry_3040_hi_pct",
+          "txt_p31_wage_lo_eur",
+          "txt_p31_wage_hi_eur"
+        ]
+      }
+    },
+    "C4": {
+      "text": "The service expansion and the female employment effect were larger where political competition was higher.",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 1 core check: moderation by political competition read from separate conditional effects evaluated outside the observed range. Not testable here: Political competition is measured after the reform and could respond to it; pre-1993 municipal electoral data are not in the release; The treated and control arms cannot be rebuilt from the release; The service-moderation component rests on Online Appendix Table A10, which is not in the packet, so no printed anchor fixes which results it rests on; it is reported without a label. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-09-C4"
+      ],
+      "separate_checks": [],
+      "unresolved": [
+        "Political competition is measured after the reform and could respond to it; pre-1993 municipal electoral data are not in the release.",
+        "The treated and control arms cannot be rebuilt from the release.",
+        "The service-moderation component rests on Online Appendix Table A10, which is not in the packet, so no printed anchor fixes which results it rests on; it is reported without a label."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "For the labour-market component in the released matched sample, the linear interaction between target adjacency and lower post-reform mean mayoral tenure is positive and excludes zero at 90% in 2001 and 2011 for both women's labour force (+115.0 and +141.4 women per fewer mayoral term) and female employment (+86.8 and +107.4), but the moderator is measured post-reform, upper-range support is extremely sparse (7 of 2,261 municipalities have mean_term >= 2), and the unlabelled service-moderation slopes in Table A10 are mixed and sensitive to controls.",
+      "limits": [
+        "Political competition (mean_term) is measured after the 1993 reform and could respond to fiscal decentralisation; pre-1993 municipal electoral data are absent from the release, and municipality-constant post-reform moderators cannot be tested in a municipality-FE regression.",
+        "Although the support gate passes, only 7 of 2,261 municipalities (3 control, 4 treated) have mean_term >= 2, so the linear contrast between 1 and 2 terms relies heavily on extrapolating a linear slope fitted mainly over 1.0–1.8.",
+        "The service-moderation component rests on Online Appendix Table A10, which is not in the packet and is not labelled; reported Table A10 interaction slopes show no statistically distinguishable moderation on nursery pupils (iscritti_nido_2) under either runoff or term proxies, and social-spending runoff moderation loses precision under seed clustering, 1991 size controls, or a 15,000-resident threshold control.",
+        "Treatment and control arms cannot be rebuilt from the release, and T1-09 retains municipality clustering, region-year fixed effects, and linear headcount scaling (seed-clustered 90% intervals for the four labour interactions remain positive)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 3,
+        "Exact": 3,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    }
+  },
+  "checks": {
+    "T1-01-C1": {
+      "check": "T1-01",
+      "claim": "C1",
+      "result": "results/tier1/T1-01.json",
+      "threat": "dependence among municipalities that share an assignment group is ignored",
+      "change": "cluster by seed_id (pro_com_bombed_layer_match x layer1_matched_bomb) instead of pro_com; point estimates unchanged",
+      "standing": "correction",
+      "blinding": "prior_informed",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "pupils": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 1.2374501099165,
+          "margin_scope": "descriptive benchmark"
+        },
+        "share_below3": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.561116069590395,
+          "margin_scope": "descriptive benchmark"
+        },
+        "share_pop": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.01968209232153345,
+          "margin_scope": "descriptive benchmark"
+        },
+        "has_nursery": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.02708694937582535,
+          "margin_scope": "descriptive benchmark"
+        },
+        "nursery_spend": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.088787463104409,
+          "margin_scope": "descriptive benchmark"
+        },
+        "public_nursery": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0259634643188173,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-01-C2-A": {
+      "check": "T1-01",
+      "claim": "C2-A",
+      "result": "results/tier1/T1-01.json",
+      "threat": "dependence among municipalities that share an assignment group is ignored",
+      "change": "cluster by seed_id (pro_com_bombed_layer_match x layer1_matched_bomb) instead of pro_com; point estimates unchanged",
+      "standing": "correction",
+      "blinding": "prior_informed",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "lf_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.65083968492865,
+          "margin_scope": "descriptive benchmark"
+        },
+        "lf_2011": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 11.3900344082321,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 6.6062453825522,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2011": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 9.03598015621065,
+          "margin_scope": "descriptive benchmark"
+        },
+        "gap_emp_post": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.811897597287,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-02-C1": {
+      "check": "T1-02",
+      "claim": "C1",
+      "result": "results/tier1/T1-02.json",
+      "threat": "post-reform size controls with impossible values in the post-only provision regressions",
+      "change": "replace popolazione_residente and superficie_ha with 1991 census pop_residente and superficie_census (census_asc, year 1991, merged on pro_com); everything else unchanged",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "has_nursery": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.02708694937582535,
+          "margin_scope": "descriptive benchmark"
+        },
+        "nursery_spend": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.088787463104409,
+          "margin_scope": "descriptive benchmark"
+        },
+        "public_nursery": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0259634643188173,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-03-C1": {
+      "check": "T1-03",
+      "claim": "C1",
+      "result": "results/tier1/T1-03.json",
+      "threat": "province-level shocks correlated with target adjacency",
+      "change": "replace region_year with province_year in every absorb list",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B3",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "pupils": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 1.2374501099165,
+          "margin_scope": "descriptive benchmark"
+        },
+        "share_below3": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.561116069590395,
+          "margin_scope": "descriptive benchmark"
+        },
+        "share_pop": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.01968209232153345,
+          "margin_scope": "descriptive benchmark"
+        },
+        "has_nursery": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.02708694937582535,
+          "margin_scope": "descriptive benchmark"
+        },
+        "nursery_spend": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.088787463104409,
+          "margin_scope": "descriptive benchmark"
+        },
+        "public_nursery": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0259634643188173,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-03-C2-A": {
+      "check": "T1-03",
+      "claim": "C2-A",
+      "result": "results/tier1/T1-03.json",
+      "threat": "province-level shocks correlated with target adjacency",
+      "change": "replace region_year with province_year in every absorb list",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B3",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "lf_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.65083968492865,
+          "margin_scope": "descriptive benchmark"
+        },
+        "lf_2011": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 11.3900344082321,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 6.6062453825522,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2011": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 9.03598015621065,
+          "margin_scope": "descriptive benchmark"
+        },
+        "gap_emp_post": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.811897597287,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-04-C1": {
+      "check": "T1-04",
+      "claim": "C1",
+      "result": "results/tier1/T1-04.json",
+      "threat": "treated and control trends compared across matched pairs instead of within them",
+      "change": "add matched-pair-by-year fixed effects (bombed_match_year in the census files; pro_com_bombed_layer_match x year in the balance sheets)",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B4",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "pupils": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 1.2374501099165,
+          "margin_scope": "descriptive benchmark"
+        },
+        "share_below3": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.561116069590395,
+          "margin_scope": "descriptive benchmark"
+        },
+        "share_pop": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.01968209232153345,
+          "margin_scope": "descriptive benchmark"
+        },
+        "has_nursery": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.02708694937582535,
+          "margin_scope": "descriptive benchmark"
+        },
+        "nursery_spend": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.088787463104409,
+          "margin_scope": "descriptive benchmark"
+        },
+        "public_nursery": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0259634643188173,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-04-C2-A": {
+      "check": "T1-04",
+      "claim": "C2-A",
+      "result": "results/tier1/T1-04.json",
+      "threat": "treated and control trends compared across matched pairs instead of within them",
+      "change": "add matched-pair-by-year fixed effects (bombed_match_year in the census files; pro_com_bombed_layer_match x year in the balance sheets)",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B4",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "lf_2001": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.65083968492865,
+          "margin_scope": "descriptive benchmark"
+        },
+        "lf_2011": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 11.3900344082321,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2001": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 6.6062453825522,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2011": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 9.03598015621065,
+          "margin_scope": "descriptive benchmark"
+        },
+        "gap_emp_post": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.811897597287,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-05-C1": {
+      "check": "T1-05",
+      "claim": "C1",
+      "result": "results/tier1/T1-05.json",
+      "threat": "census nursery regressions omit the trend terms used in the other census regressions",
+      "change": "add alt_year, rural_year and pop_year to the absorbed set; anchor refitted on the same complete cases",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "same_estimand",
+      "role": "separate",
+      "choice": "B5",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "does_not_hold",
+      "cells": {
+        "pupils": {
+          "label": "weakened_smaller",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 1.23270446594856,
+          "margin_scope": "descriptive benchmark"
+        },
+        "share_below3": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.5613763395119,
+          "margin_scope": "descriptive benchmark"
+        },
+        "share_pop": {
+          "label": "does_not_hold",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.02044710831656015,
+          "margin_scope": "descriptive benchmark",
+          "basis": "interval includes zero and excludes the stated margin"
+        }
+      }
+    },
+    "T1-06-C1": {
+      "check": "T1-06",
+      "claim": "C1",
+      "result": "results/tier1/T1-06.json",
+      "threat": "linear levels models of highly skewed counts",
+      "change": "Poisson pseudo-maximum likelihood (fixest::fepois) with the same regressors, fixed effects, sample rules and clustering; alternative = (1 - exp(-b)) x mean outcome of the treated rows the coefficient refers to in the anchor's fitted sample, interval from the transformed endpoints of b",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B6",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "pupils": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 1.2374501099165,
+          "margin_scope": "descriptive benchmark"
+        },
+        "public_nursery": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0259634643188173,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-06-C2-A": {
+      "check": "T1-06",
+      "claim": "C2-A",
+      "result": "results/tier1/T1-06.json",
+      "threat": "linear levels models of highly skewed counts",
+      "change": "Poisson pseudo-maximum likelihood (fixest::fepois) with the same regressors, fixed effects, sample rules and clustering; alternative = (1 - exp(-b)) x mean outcome of the treated rows the coefficient refers to in the anchor's fitted sample, interval from the transformed endpoints of b",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B6",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "lf_2001": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.65083968492865,
+          "margin_scope": "descriptive benchmark"
+        },
+        "lf_2011": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 11.3900344082321,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 6.6062453825522,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2011": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 9.03598015621065,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-C2-B": {
+      "check": "T1-07",
+      "claim": "C2-B",
+      "result": "results/tier1/T1-07.json",
+      "threat": "a difference between subgroups inferred from one being significant and the other not",
+      "change": "read the treatment x top-quartile x year coefficient (difference between subgroups) with its own interval instead of the top-quartile effect; anchor = top-quartile effect from the same fit",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "diff_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 29.17979638746855,
+          "margin_scope": "descriptive benchmark"
+        },
+        "diff_2011": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 44.18590749441755,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-08-C2-A": {
+      "check": "T1-08",
+      "claim": "C2-A",
+      "result": "results/tier1/T1-08.json",
+      "threat": "pre-reform differential trend assumed to be exactly zero for twenty years after 1991",
+      "change": "subtract h x s from d(1991 + h), h = 10 and 20, where s = (-20 d1951 - 10 d1961 + 10 d1981) / 1000 is the least-squares slope of the pre-reform coefficients; interval from the joint clustered covariance",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B9",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "lf_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.65083968492865,
+          "margin_scope": "descriptive benchmark"
+        },
+        "lf_2011": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 11.3900344082321,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 6.6062453825522,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2011": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 9.03598015621065,
+          "margin_scope": "descriptive benchmark"
+        },
+        "gap_emp_post": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 7.811897597287,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-09-C4": {
+      "check": "T1-09",
+      "claim": "C4",
+      "result": "results/tier1/T1-09.json",
+      "threat": "moderation by political competition read from separate conditional effects evaluated outside the observed range",
+      "change": "report the contrast effect at one mean mayoral term minus effect at two (minus the treatment x mean_term x year coefficient) from the unchanged figure_a9.do fit; anchor = (effect at 0 - effect at 3) / 3 from the same fit",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B10",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "lf_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 57.5136627293235,
+          "margin_scope": "descriptive benchmark"
+        },
+        "lf_2011": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 70.713813369474,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2001": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 43.39999470298285,
+          "margin_scope": "descriptive benchmark"
+        },
+        "emp_2011": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 53.7070610877065,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    }
+  },
+  "choices": {
+    "B1": {
+      "statement": "Standard errors clustered by municipality although treatment is assigned jointly to all neighbours of a target or of a matched municipality",
+      "claims": [
+        "C1",
+        "C2-A"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Treatment is assigned jointly to all neighbours of each wartime target or matched municipality, and only 58 of 593 assignment groups (9.8%) are single municipalities (mean 4.09, median 4, max 15). Clustering by municipality ignores design-based dependence within assignment groups, whereas clustering by seed_id matches the assignment level (Abadie et al., 2023)."
+    },
+    "B2": {
+      "statement": "Linear controls for post-reform administrative population and area that contain impossible values in the post-only provision regressions",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Error",
+      "basis": "Impossible administrative values enter every fitted Table 5 panel C sample: 11–12 rows have popolazione_residente == 0 and 65–92 rows have superficie_ha <= 0 or > 200,000 ha (up to 10,225,865 ha, including municipality 61077 exceeding 427,000 ha in every observed year). Both controls are also post-reform covariates despite 1991 census equivalents existing in the release.",
+      "change_reason": "Triggered the locked would_change_if condition ('Error if a value beyond the physical bounds enters a fitted sample'): T1-02 confirmed that zero populations and impossible municipal areas (> 200,000 ha or <= 0) enter every fitted panel C sample."
+    },
+    "B3": {
+      "statement": "Region-year fixed effects as the primary comparison although provinces jointly predict target adjacency",
+      "claims": [
+        "C1",
+        "C2-A"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Only 16.4%–20.1% of treated rows fall in one-arm province-years (far below the 'most treated rows' threshold that would favour region-year FE). Province-year effects address the documented province-level imbalance in target adjacency at a moderate precision cost; region-year and province-year represent an equally defensible bias-variance trade-off."
+    },
+    "B4": {
+      "statement": "Treated and control municipalities pooled across matched pairs within a region",
+      "claims": [
+        "C1",
+        "C2-A"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "279 of 314 matched pairs (88.9%, exceeding the locked 85% threshold) contain both treated and control municipalities across all fitted samples. Conditioning on matched-pair-by-year strata mirrors the matching design and balance table, while pooling matched arms within region-year is also standard practice."
+    },
+    "B5": {
+      "statement": "Census nursery regressions estimated without the year-by-population, year-by-altitude and year-by-rural trend terms used elsewhere",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Neither the replication README nor the main paper states that Table 5 panel B includes alt_year, rural_year, and pop_year, and Section 2.2 (p. 11) ties those terms to outcomes with multiple pre-reform observations whereas nursery enrolment has one (1991). Both specifications represent defensible parallel-trend conditioning choices; the sharp attenuation observed in T1-05 does not alter this methodological judgement."
+    },
+    "B6": {
+      "statement": "Linear levels models for highly skewed counts, read as percentages of a pooled mean",
+      "claims": [
+        "C1",
+        "C2-A"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "The T1-06 leverage diagnostic shows that excluding the largest 1% of municipalities by 1991 population (above ~30,600 residents) retains 62.5%–100.6% of the full-sample linear estimates across pupils, female labour force, female employment, and the employment gap, with every trimmed estimate remaining positive and excluding zero. Because the linear levels estimates are not driven by the top 1% tail, additive levels and multiplicative Poisson PML remain equally defensible (Roth & Sant'Anna, 2023)."
+    },
+    "B7": {
+      "statement": "Inverse hyperbolic sine of a count with zeros read as log points",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "The fitted nursery-pupils sample contains 1,064 zero observations (14.6% of 7,277 rows). With substantial zeros, the inverse hyperbolic sine coefficient is unit-dependent and cannot be interpreted as a log-point or percentage effect (Chen & Roth, 2024); Poisson PML directly estimates proportional effects on the count scale."
+    },
+    "B8": {
+      "statement": "Concentration among young parents inferred from one subgroup effect being significant and the other not",
+      "claims": [
+        "C2-B"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "The Online Appendix is unavailable and figure_a4.do computes only separate subgroup effects via lincomest without testing their difference. Inferring subgroup heterogeneity from one significant and one non-significant estimate is methodologically invalid (Gelman & Stern, 2006); the direct interaction test is required regardless of whether the interaction subsequently holds."
+    },
+    "B9": {
+      "statement": "Zero differential trend assumed after 1991, with pre-trend uncertainty not carried into the post-reform contrasts",
+      "claims": [
+        "C2-A"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "None of the three focal C2-A series (attivi_f, occupati_f, diff_m_f_occupati) exhibits a monotone pre-reform drift across its four pre-1991 coefficients (joint pre-trend p >= 0.91; linear slope p >= 0.82), and the non-focal diff_m_f_attivi point sequence shows negligible movement relative to SEs of 6.5–19.7 (p = 0.62). Assuming zero post-1991 differential trend and extrapolating a noisy 40-year linear slope over 20 post-reform years remain equally defensible."
+    },
+    "B10": {
+      "statement": "Moderation by political competition shown as conditional effects at 0 and 3 mean mayoral terms, outside the observed range of 1 to 2.5",
+      "claims": [
+        "C4"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "The Online Appendix is unavailable, so it cannot be verified whether moderation was inferred solely from the separate conditional bands at 0 and 3 mayoral terms rather than the underlying interaction slope. Plotting conditional effects at out-of-support values (0 and 3 vs observed 1–2.5) is less transparent than the in-support 1-vs-2-term contrast, but the underlying linear interaction is identical."
+    }
+  },
+  "original_lang": "stata"
+}

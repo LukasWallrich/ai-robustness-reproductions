@@ -1,0 +1,27 @@
+---
+version: https://codecheck.org.uk/spec/config/1.0/
+
+# Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
+paper:
+  title: "Less Certain Aggregate Female Labour-Supply Gains and Trend-Sensitive Nursery Enrolment in Bianchi et al. (2023)"
+  authors:
+    - name: "AI Robustness Reproduction Team"
+  reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
+
+manifest:
+  - file: results/concordance.json
+    comment: "Reported values against the translated original code and the independent clean-room recode"
+  - file: results/verdicts.json
+    comment: "Computed check and claim verdicts with registered rules and scope"
+  - file: manuscript/figures/labour_force.png
+    comment: "Standalone aggregate female labour-supply figure generated from saved Tier 1 JSON"
+  - file: manuscript/rendered/manuscript.html
+    comment: "Manuscript (HTML)"
+  - file: manuscript/rendered/manuscript.pdf
+    comment: "Manuscript (Typst PDF)"
+  - file: manuscript/rendered/supplement.html
+    comment: "Supplement (HTML)"
+  - file: manuscript/rendered/supplement.pdf
+    comment: "Supplement (Typst PDF)"
+  - file: manuscript/rendered/manuscript_with_supplement.pdf
+    comment: "Combined review PDF (manuscript + supplement)"

@@ -1,0 +1,146 @@
+# Quarto project configuration for a robustness reproduction manuscript.
+# Copied to studies/<slug>/manuscript/_quarto.yml by scripts/init_study.py.
+#
+# Files this configuration expects next to it (provided by init_study.py):
+#   refs.bib  - verified BibTeX (starts empty)
+#   apa.csl   - APA 7th edition CSL style (citation-style-language/styles, CC BY-SA 3.0)
+#   quarto_helpers.R with setup.R and .Rprofile, or quarto_helpers.py - strict result lookups
+#   ../env/render - the pinned report library (R) or environment (Python)
+#
+# project.render is required: Quarto skips discovery below dot-directories such as T3 worktrees.
+#
+# Rendering (normally through scripts/verify_render.py):
+#   quarto render                      -> all five outputs into rendered/
+#   quarto render manuscript.qmd       -> HTML, Typst PDF and DOCX
+#   quarto render supplement.qmd       -> HTML and Typst PDF (format list set in its front matter)
+# Each document's own `format:` list decides which of the formats below it renders to.
+
+project:
+  type: default
+  output-dir: rendered
+  render:
+    - manuscript.qmd
+    - supplement.qmd
+
+lang: en-GB
+bibliography: refs.bib
+csl: apa.csl
+link-citations: true
+number-sections: true
+crossref:
+  fig-prefix: Figure
+  tbl-prefix: Table
+  sec-prefix: Section
+  custom:
+    - kind: float
+      key: stbl
+      reference-prefix: "Table S"
+      space-before-numbering: false
+      caption-location: top
+      latex-env: stable
+      latex-list-of-description: "Supplement Tables"
+
+# Deterministic execution: the manuscript reads saved results only and never fits models.
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+  freeze: false
+
+knitr:
+  opts_chunk:
+    dev: png
+    dpi: 300
+    fig.align: center
+
+fig-dpi: 300
+fig-width: 6.5
+fig-height: 4.5
+
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    theme: default
+    mainfont: "Georgia, 'Times New Roman', serif"
+    fontsize: 1.05em
+    linestretch: 1.5
+    max-width: 46em
+    fig-format: png
+    tbl-cap-location: top
+    fig-cap-location: top
+    citations-hover: true
+    include-in-header:
+      text: |
+        <style>
+        figcaption, caption { text-align: left !important; font-style: italic; font-size: 0.95em; margin-bottom: 0.45em; }
+        .exhibit-note { font-size: 0.88em; line-height: 1.35; margin-top: -0.4em; margin-bottom: 1.2em; }
+        </style>
+  typst:
+    papersize: a4
+    margin:
+      x: 2.0cm
+      y: 2.2cm
+    fontsize: 10.5pt
+    mainfont: "Libertinus Serif"
+    fig-format: png
+    fig-cap-location: top
+    tbl-cap-location: top
+    tbl-colwidths: false
+    keep-typ: false
+    citeproc: true   # APA references in the #refs section, as in HTML and DOCX
+    include-in-header:
+      text: |
+        #show heading: set text(hyphenate: false)
+        #show heading: set par(justify: false)
+        #show align: set text(hyphenate: false)
+        #show align: set par(justify: false)
+        #show figure: set block(above: 1.3em, below: 1.0em)
+        #show figure.where(kind: "quarto-float-tbl"): set block(breakable: true)
+        #show figure.where(kind: "quarto-float-stbl"): set block(breakable: true)
+        #show figure.caption: it => {
+          set align(left)
+          set par(justify: false, leading: 0.55em)
+          let sep = if it.kind in ("quarto-float-stbl", "quarto-float-sfig") { "" } else { " " }
+          block(above: 0pt, below: 0.45em, sticky: true, width: 100%)[
+            #text(size: 10pt, weight: "bold")[#it.supplement#sep#context it.counter.display(it.numbering)]
+            #linebreak()
+            #text(size: 9.5pt, style: "italic")[#it.body]
+          ]
+        }
+        #show ref: it => {
+          let el = it.element
+          if el != none and el.func() == figure and el.kind in ("quarto-float-stbl", "quarto-float-sfig") {
+            link(el.location())[#it.supplement#numbering(el.numbering, ..el.counter.at(el.location()))]
+          } else {
+            it
+          }
+        }
+        #show par: it => {
+          let kids = it.body.fields().at("children", default: ())
+          let first = kids.find(k => repr(k) != "tag()")
+          let is_note = first != none and (repr(first) == "emph(body: [Note.])" or repr(first).starts-with("styled(child: [Note.]"))
+          if is_note {
+            block(above: -0.45em, below: 1.1em, width: 100%)[
+              #set align(left)
+              #set par(justify: false, leading: 0.5em)
+              #set text(size: 9pt)
+              #it
+            ]
+          } else {
+            it
+          }
+        }
+        #show table: set text(size: 8.5pt, hyphenate: false)
+        #show table: set par(justify: false)
+        #set table(inset: (x: 4pt, y: 4pt))
+        #show regex("[0-9]′s"): it => it.text.replace("′", "’")
+        #show regex("[0-9]'s"): it => it.text.replace("'", "’")
+  docx:
+    toc: false
+    fig-format: png
+    fig-cap-location: top
+    tbl-cap-location: top
+    # reference-doc: apa_reference.docx   # optional house style; leave commented unless provided

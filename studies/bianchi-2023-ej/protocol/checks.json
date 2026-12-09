@@ -1,0 +1,569 @@
+{
+  "contract": "1.0",
+  "portfolio_reason": "Nine checks, one per item of the fixed shortlist (S1 to S9). The province-year check (T1-03) and the matched-pair-year check (T1-04) test different assumptions, province-level shocks against comparability across matched pairs, and neither can be folded into the other. C2-B and C4 each need their own check, and T1-05 is a separate check that never labels a claim.",
+  "conventions": {
+    "anchor_mode": "translated",
+    "original_lang": "stata",
+    "comparison": "every cell compares the alternative with the rerun anchor fitted by the same code on the same data",
+    "ci_level_by_claim": {"C1": 95, "C2-A": 90, "C2-B": 90, "C4": 90},
+    "other_level_reported": true,
+    "seed": 20261208,
+    "sample_rules": "drop capoluogo == 1; keep layer1_matched_bomb == 1 | layer1_matched_nobomb == 1; balance-sheet regressions keep year <= 2010; complete cases of each model's own variables",
+    "cell_orientation": "gap_emp_post is the sign-reversed mean of the 2001 and 2011 coefficients for diff_m_f_occupati, so every claimed direction is positive",
+    "benchmark_difference_ci": "not supplied for any labelled cell"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "text": "After the 1993 reform, municipalities more exposed to local property taxation expanded municipal services, in particular nursery provision and nursery enrolment.",
+      "quote": "Decentralisation expanded municipal services, such as nursery schools, especially in areas with greater political competition.",
+      "page": 1,
+      "logic": "holds if all six are positive: pupils in nursery schools, share of under-3s enrolled, share of population enrolled (Table 5 panel B), has a nursery school, nursery share of spending, number of public nursery schools (Table 5 panel C)",
+      "availability": "open",
+      "statistic_ids": [
+        "t5_pupils_ry_b", "t5_pupils_ry_se",
+        "t5_sharebelow3nursery_ry_b", "t5_sharebelow3nursery_ry_se",
+        "t5_sharepopnursery_ry_b", "t5_sharepopnursery_ry_se",
+        "t5_hasnursery_ry_b", "t5_hasnursery_ry_se",
+        "t5_nurseryspend_ry_b", "t5_nurseryspend_ry_se",
+        "t5_publicnursery_ry_b", "t5_publicnursery_ry_se",
+        "t5_ihstpupils_ry_b", "t5_localservices_ry_b", "t5_localdev_ry_b",
+        "txt_p23_pupils_pct", "txt_p33_pupils_pct"
+      ],
+      "unresolved_threats": [
+        "The provision outcomes (has a nursery school, nursery spending share, number of public nursery schools) are observed only for 1998 to 2010, so pre-existing differences cannot be separated from a reform effect.",
+        "Nursery enrolment has a single pre-reform census wave, so its pre-reform trend cannot be tested.",
+        "The treated and control arms cannot be rebuilt: the release has no mission-level bombing records, no target-to-municipality linkage and no municipality identifier in the matching file.",
+        "The sequence from added capacity to enrolment and substitution from private places cannot be tested: provision is observed only after 1998 and private enrolment only in 2011."
+      ],
+      "untested_reason": null
+    },
+    {
+      "id": "C2-A",
+      "text": "In more-exposed municipalities, women's labour-force participation and employment rose in 2001 and 2011, narrowing the male-female employment gap.",
+      "quote": "Decentralisation increased female labour supply—probably through expanded availability of nursery schools—thereby reducing the gender gap in employment.",
+      "page": 1,
+      "logic": "holds if the 2001 and 2011 coefficients are positive for women in the labour force and for employed women, and the post-reform change in the male-minus-female employment gap is negative",
+      "availability": "open",
+      "statistic_ids": [
+        "txt_p24_womenlf_2001_b", "txt_p24_womenlf_2001_pct",
+        "txt_p24_womenlf_2011_b", "txt_p24_womenlf_2011_pct",
+        "t3_womenlf_p", "t3_empwomen_p", "t3_gapemp_p"
+      ],
+      "unresolved_threats": [
+        "The treated and control arms cannot be rebuilt from the release.",
+        "The two post-reform census waves follow later municipal tax changes (the income-tax surcharge and, for 2011, the main-residence exemption); no adoption or receipts data are released, so their contribution cannot be separated.",
+        "The outcomes are headcounts of women; no released male-rate comparator separates higher participation from changes in who lives in the municipality.",
+        "That nursery schools, and not other services or the household tax burden, drive the labour-supply response cannot be isolated in the public data; the age contrasts that address it are in the restricted INPS extract."
+      ],
+      "untested_reason": null
+    },
+    {
+      "id": "C2-B",
+      "text": "The female labour-force effect is much larger in municipalities with a high share of young parents, where participation rose by up to 20%.",
+      "quote": "In these locations, women's labour-force participation increased by up to 20%, leading to a reduction in the pre-existing gender gap in employment.",
+      "page": 3,
+      "logic": "holds if the difference between the effect in top-quartile young-parent municipalities and the effect elsewhere is positive in 2001 and in 2011 and at least half the top-quartile effect",
+      "availability": "open",
+      "statistic_ids": [
+        "txt_p24_womenlf_topq_2001_b", "txt_p24_womenlf_topq_2001_pct",
+        "txt_p24_womenlf_topq_2011_b", "txt_p24_womenlf_topq_2011_pct",
+        "txt_p3_womenlf_upto_pct", "txt_p33_femaleemp_upto_pct"
+      ],
+      "unresolved_threats": [
+        "The treated and control arms cannot be rebuilt from the release.",
+        "The Online Appendix (Figure A4) is not in the packet, so only the four values quoted in the main text anchor the subgroup results."
+      ],
+      "untested_reason": null
+    },
+    {
+      "id": "C3",
+      "text": "The labour-supply effects concentrate among women aged about 25 to 35, who entered work more as their reservation wage fell.",
+      "quote": "Age- and gender-specific estimates confirm that these effects are larger among younger women (25–35 years old), who were far more likely to have children under three years old: they became more likely to enter the labour force, as their reservation wage decreased.",
+      "page": 33,
+      "logic": "pattern of age-specific triple interactions for entry, re-entry, wages and days worked in the INPS data",
+      "availability": "restricted",
+      "statistic_ids": [
+        "txt_p29_newentry_2528_pct", "txt_p31_reentry_3040_lo_pct", "txt_p31_reentry_3040_hi_pct",
+        "txt_p31_wage_lo_eur", "txt_p31_wage_hi_eur"
+      ],
+      "unresolved_threats": [
+        "Every analysis behind this claim uses the INPS social-security extract, which is exempt from public release and has no synthetic replacement."
+      ],
+      "untested_reason": "the INPS social-security data (social_security.dta and the worker-level source) are exempt from public release and accessible only at INPS, so no analysis behind this claim can be run"
+    },
+    {
+      "id": "C4",
+      "text": "The service expansion and the female employment effect were larger where political competition was higher.",
+      "quote": "First, higher political competition, measured by higher turnover of mayors, is associated with more local services and a greater increase in female employment after the LPT.",
+      "page": 3,
+      "logic": "labour component: holds if the treatment effect on women in the labour force and on employed women is larger at lower mean mayoral tenure in 2001 and in 2011; the service component (Online Appendix Table A10) is reported and not labelled",
+      "availability": "open",
+      "statistic_ids": ["t5_pupils_ry_b", "txt_p24_womenlf_2001_b", "txt_p24_womenlf_2011_b"],
+      "statistic_ids_note": "targets.yaml has no C4 target because the main text prints no C4 value; these are the base effects whose moderation C4 asserts. No printed C4 value is reproduced.",
+      "unresolved_threats": [
+        "Political competition is measured after the reform and could respond to it; pre-1993 municipal electoral data are not in the release.",
+        "The treated and control arms cannot be rebuilt from the release.",
+        "The service-moderation component rests on Online Appendix Table A10, which is not in the packet, so no printed anchor fixes which results it rests on; it is reported without a label."
+      ],
+      "untested_reason": null
+    }
+  ],
+  "secondary_claims": [],
+  "choices": [
+    {
+      "id": "B1",
+      "statement": "Standard errors clustered by municipality although treatment is assigned jointly to all neighbours of a target or of a matched municipality",
+      "alternative": "cluster by assignment group (seed)",
+      "claims": ["C1", "C2-A"],
+      "provisional_position": "Inferior",
+      "would_change_if": "Equally defensible if assignment groups prove nearly all singletons in the fitted samples, so the two levels coincide"
+    },
+    {
+      "id": "B2",
+      "statement": "Linear controls for post-reform administrative population and area that contain impossible values in the post-only provision regressions",
+      "alternative": "1991 census population and area",
+      "claims": ["C1"],
+      "provisional_position": "Inferior",
+      "would_change_if": "Error if a value beyond the physical bounds enters a fitted sample; Equally defensible if no impossible value of either kind enters any fitted sample, in which case the report states that the correction rested on the timing argument alone"
+    },
+    {
+      "id": "B3",
+      "statement": "Region-year fixed effects as the primary comparison although provinces jointly predict target adjacency",
+      "alternative": "province-year fixed effects",
+      "claims": ["C1", "C2-A"],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Original preferred if most treated rows lie in province-years containing a single arm, so the alternative discards most of the design"
+    },
+    {
+      "id": "B4",
+      "statement": "Treated and control municipalities pooled across matched pairs within a region",
+      "alternative": "matched-pair-by-year fixed effects",
+      "claims": ["C1", "C2-A"],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Original preferred if fewer than 85% of pairs contain both arms in the fitted samples"
+    },
+    {
+      "id": "B5",
+      "statement": "Census nursery regressions estimated without the year-by-population, year-by-altitude and year-by-rural trend terms used elsewhere",
+      "alternative": "trend terms added",
+      "claims": ["C1"],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Error if the Online Appendix or the replication README states that Table 5 panel B includes these terms"
+    },
+    {
+      "id": "B6",
+      "statement": "Linear levels models for highly skewed counts, read as percentages of a pooled mean",
+      "alternative": "Poisson pseudo-maximum likelihood",
+      "claims": ["C1", "C2-A"],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Inferior if the rerun shows the linear estimates are carried by the largest 1% of municipalities by 1991 population"
+    },
+    {
+      "id": "B7",
+      "statement": "Inverse hyperbolic sine of a count with zeros read as log points",
+      "alternative": "Poisson coefficient",
+      "claims": ["C1"],
+      "provisional_position": "Inferior",
+      "would_change_if": "Equally defensible if the fitted sample contains no zero outcomes"
+    },
+    {
+      "id": "B8",
+      "statement": "Concentration among young parents inferred from one subgroup effect being significant and the other not",
+      "alternative": "interaction coefficient with its own interval",
+      "claims": ["C2-B"],
+      "provisional_position": "Inferior",
+      "would_change_if": "Equally defensible if the Online Appendix reports the interaction test as the basis of the statement"
+    },
+    {
+      "id": "B9",
+      "statement": "Zero differential trend assumed after 1991, with pre-trend uncertainty not carried into the post-reform contrasts",
+      "alternative": "linear continuation of the pre-reform differential slope",
+      "claims": ["C2-A"],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Inferior if a monotone drift is visible across all four pre-reform coefficients of a series"
+    },
+    {
+      "id": "B10",
+      "statement": "Moderation by political competition shown as conditional effects at 0 and 3 mean mayoral terms, outside the observed range of 1 to 2.5",
+      "alternative": "direct contrast between 1 and 2 terms",
+      "claims": ["C4"],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Inferior if the Online Appendix infers moderation from the two separate bands alone"
+    }
+  ],
+  "checks": [
+    {
+      "id": "T1-01",
+      "origin": ["memo_a", "memo_b", "prior_knowledge"],
+      "blinding": "prior_informed",
+      "threat": "dependence among municipalities that share an assignment group is ignored",
+      "assumption": "errors are independent across municipalities within an assignment group",
+      "change": "cluster by seed_id (pro_com_bombed_layer_match x layer1_matched_bomb) instead of pro_com; point estimates unchanged",
+      "choice": "B1",
+      "anchor": "table_5.do lines 34 and 49; figure_3.do line 13",
+      "gates": [
+        "G0: rerun anchor reproduces the printed coefficient and standard error within the Axis A tolerance where a target exists",
+        "G1: labelled coefficient estimated with a finite positive clustered variance",
+        "at least 50 seed clusters in the fitted sample"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "correction",
+          "standing_basis": "Treatment is assigned to groups of municipalities, so design-based uncertainty requires clustering at least at the assignment level (Abadie, Athey, Imbens & Wooldridge 2023, Quarterly Journal of Economics 138(1)); municipality clusters nest inside assignment groups.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 95,
+          "cells": ["pupils", "share_below3", "share_pop", "has_nursery", "nursery_spend", "public_nursery"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        },
+        {
+          "claim": "C2-A",
+          "standing": "correction",
+          "standing_basis": "Treatment is assigned to groups of municipalities, so design-based uncertainty requires clustering at least at the assignment level (Abadie, Athey, Imbens & Wooldridge 2023, Quarterly Journal of Economics 138(1)); municipality clusters nest inside assignment groups.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 90,
+          "cells": ["lf_2001", "lf_2011", "emp_2001", "emp_2011", "gap_emp_post"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        }
+      ]
+    },
+    {
+      "id": "T1-02",
+      "origin": ["memo_a", "memo_b", "memo_c"],
+      "blinding": "outcome_blind",
+      "threat": "post-reform size controls with impossible values in the post-only provision regressions",
+      "assumption": "the administrative population and area fields are valid pre-treatment controls",
+      "change": "replace popolazione_residente and superficie_ha with 1991 census pop_residente and superficie_census (census_asc, year 1991, merged on pro_com); everything else unchanged",
+      "choice": "B2",
+      "anchor": "table_5.do line 49",
+      "gates": [
+        "G0: rerun anchor reproduces the printed coefficient and standard error within the Axis A tolerance",
+        "G1: labelled coefficient estimated with a finite positive clustered variance",
+        "merge: at most 1% of the anchor's fitted rows lack 1991 census values (a larger loss is a coding problem to audit, not a statistical fallback)",
+        "descriptive, never gating: count of impossible control values per fitted sample by arm (population <= 0 or > 3,000,000; area <= 0 or > 200,000 ha) and whether both occur in the same row",
+        "descriptive, never gating: have_asilo against strutture_asilo > 0 by arm and year, with rows missing the count shown separately"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "correction",
+          "standing_basis": "Values no municipality can have are entered as data, and a post-reform covariate is conditioned on although a pre-reform measurement exists in the release (Rosenbaum 1984, Journal of the Royal Statistical Society A 147; Angrist & Pischke 2009, Mostly Harmless Econometrics, section 3.2.3).",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 95,
+          "cells": ["has_nursery", "nursery_spend", "public_nursery"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        }
+      ]
+    },
+    {
+      "id": "T1-03",
+      "origin": ["memo_a"],
+      "blinding": "outcome_blind",
+      "threat": "province-level shocks correlated with target adjacency",
+      "assumption": "no province-level shocks correlated with target adjacency",
+      "change": "replace region_year with province_year in every absorb list",
+      "choice": "B3",
+      "anchor": "table_5.do lines 34 and 49; figure_3.do line 13",
+      "gates": [
+        "G0: rerun anchor reproduces the printed coefficient and standard error within the Axis A tolerance, including the printed column 4 values of Table 5 for the alternative",
+        "G1: labelled coefficient estimated with a finite positive clustered variance"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "equally_defensible",
+          "standing_basis": "Province-year effects answer the selection the authors document in footnote 25 but discard cross-province contrasts and raise variance; the authors present both specifications.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 95,
+          "cells": ["pupils", "share_below3", "share_pop", "has_nursery", "nursery_spend", "public_nursery"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        },
+        {
+          "claim": "C2-A",
+          "standing": "equally_defensible",
+          "standing_basis": "Province-year effects answer the selection the authors document in footnote 25 but discard cross-province contrasts and raise variance; the authors present both specifications.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 90,
+          "cells": ["lf_2001", "lf_2011", "emp_2001", "emp_2011", "gap_emp_post"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        }
+      ]
+    },
+    {
+      "id": "T1-04",
+      "origin": ["memo_b"],
+      "blinding": "outcome_blind",
+      "threat": "treated and control trends compared across matched pairs instead of within them",
+      "assumption": "trends are comparable across matched pairs within a region",
+      "change": "add matched-pair-by-year fixed effects (bombed_match_year in the census files; pro_com_bombed_layer_match x year in the balance sheets)",
+      "choice": "B4",
+      "anchor": "table_5.do lines 34 and 49; figure_3.do line 13",
+      "gates": [
+        "G0: rerun anchor reproduces the printed coefficient and standard error within the Axis A tolerance",
+        "G1: labelled coefficient estimated with a finite positive clustered variance",
+        "support: at least 267 of the 314 pair codes have a treated and a control municipality in the cell's fitted sample"
+      ],
+      "fallbacks": [
+        {
+          "id": "F1",
+          "spec": "Table 5 panel C cells only: additive pro_com_bombed_layer_match fixed effects plus region_year and year, all else as the anchor; if F1 fails the same gates the cell is infeasible (insufficient_data)",
+          "gate": "on the completed primary fit, the treatment coefficient is dropped for collinearity (G1) or the support gate fails"
+        }
+      ],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "equally_defensible",
+          "standing_basis": "Conditioning on matched strata uses the comparison the matching was built for and that the balance table itself conditions on; treating matching as sample selection followed by a pooled difference-in-differences is also common practice.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 95,
+          "cells": ["pupils", "share_below3", "share_pop", "has_nursery", "nursery_spend", "public_nursery"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        },
+        {
+          "claim": "C2-A",
+          "standing": "equally_defensible",
+          "standing_basis": "Conditioning on matched strata uses the comparison the matching was built for and that the balance table itself conditions on; treating matching as sample selection followed by a pooled difference-in-differences is also common practice.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 90,
+          "cells": ["lf_2001", "lf_2011", "emp_2001", "emp_2011", "gap_emp_post"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        }
+      ]
+    },
+    {
+      "id": "T1-05",
+      "origin": ["memo_b", "memo_a", "prior_knowledge"],
+      "blinding": "prior_informed",
+      "threat": "census nursery regressions omit the trend terms used in the other census regressions",
+      "assumption": "parallel trends in nursery enrolment hold without conditioning on 1991 population, altitude and rural status",
+      "change": "add alt_year, rural_year and pop_year to the absorbed set; anchor refitted on the same complete cases",
+      "choice": "B5",
+      "anchor": "table_5.do line 34, refitted on rows with non-missing trend variables",
+      "gates": [
+        "G0: rerun anchor on the original rows reproduces the printed coefficient and standard error within the Axis A tolerance",
+        "G1: labelled coefficient estimated with a finite positive clustered variance",
+        "retention: the complete-case sample loses at most 3% of the anchor's fitted rows; otherwise the cell is infeasible (insufficient_data)"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "equally_defensible",
+          "standing_basis": "Section 2.2 promises the trend terms only for outcomes with several pre-reform observations and nursery enrolment has one, so the code does not demonstrably depart from the Methods; both specifications are difference-in-differences under different parallel-trend conditions.",
+          "estimand_relation": "same_estimand",
+          "role": "separate",
+          "separate_reason": "prior_informed and equally defensible: the prior public reanalysis reports this estimate falling when population-by-year terms are added, so the check may not move the claim label",
+          "ci_level": 95,
+          "cells": ["pupils", "share_below3", "share_pop"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        }
+      ]
+    },
+    {
+      "id": "T1-06",
+      "origin": ["memo_a", "memo_b"],
+      "blinding": "outcome_blind",
+      "threat": "linear levels models of highly skewed counts",
+      "assumption": "the reform effect is additive in levels",
+      "change": "Poisson pseudo-maximum likelihood (fixest::fepois) with the same regressors, fixed effects, sample rules and clustering; alternative = (1 - exp(-b)) x mean outcome of the treated rows the coefficient refers to in the anchor's fitted sample, interval from the transformed endpoints of b",
+      "choice": "B6",
+      "anchor": "table_5.do line 34 (iscritti_nido_2) and line 49 (strutture_asilo); figure_3.do line 13 (attivi_f, occupati_f)",
+      "gates": [
+        "G0: rerun linear anchor reproduces the printed coefficient and standard error within the Axis A tolerance where a target exists",
+        "G1: labelled coefficient estimated with a finite positive clustered variance",
+        "convergence: fepois reports convergence with glm.iter = 1000, glm.tol = 1e-8, fixef.tol = 1e-8; a non-converged cell without a fallback is infeasible (failed_diagnostics)"
+      ],
+      "fallbacks": [
+        {
+          "id": "F1",
+          "spec": "public_nursery cell only: anchor and Poisson fit both re-estimated with impossible size-control values (population <= 0 or > 3,000,000; area <= 0 or > 200,000 ha) replaced by linear interpolation between the nearest valid years of the same municipality, nearest valid year if only one side exists; if F1 fails the gates the cell is infeasible (failed_diagnostics)",
+          "gate": "the completed primary Poisson fit fails the convergence gate"
+        }
+      ],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "equally_defensible",
+          "standing_basis": "Parallel trends in levels and in ratios cannot generally both hold and the design privileges neither (Roth & Sant'Anna 2023, Econometrica 91(2)); the paper itself states its results as percentages.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 95,
+          "cells": ["pupils", "public_nursery"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun linear anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        },
+        {
+          "claim": "C2-A",
+          "standing": "equally_defensible",
+          "standing_basis": "Parallel trends in levels and in ratios cannot generally both hold and the design privileges neither (Roth & Sant'Anna 2023, Econometrica 91(2)); the paper itself states its results as percentages.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 90,
+          "cells": ["lf_2001", "lf_2011", "emp_2001", "emp_2011"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun linear anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        }
+      ]
+    },
+    {
+      "id": "T1-07",
+      "origin": ["memo_a", "memo_c"],
+      "blinding": "outcome_blind",
+      "threat": "a difference between subgroups inferred from one being significant and the other not",
+      "assumption": "subgroup-specific significance establishes that the effect is larger among young-parent municipalities",
+      "change": "read the treatment x top-quartile x year coefficient (difference between subgroups) with its own interval instead of the top-quartile effect; anchor = top-quartile effect from the same fit",
+      "choice": "B8",
+      "anchor": "figure_a4.do lines 6 to 118, top-quartile specification for attivi_f",
+      "gates": [
+        "G1: labelled coefficient estimated with a finite positive clustered variance",
+        "coding: the rerun top-quartile effects reproduce the printed 2001 and 2011 values within the Axis A tolerance; a discrepancy is reported and the difference is still read from the reproduced model"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C2-B",
+          "standing": "correction",
+          "standing_basis": "A significant and a non-significant estimate do not establish a difference; the valid test of a claim that an effect is larger in one group is the interaction (Gelman & Stern 2006, The American Statistician 60(4)).",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 90,
+          "cells": ["diff_2001", "diff_2011"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun top-quartile effect of the same year, so the effect elsewhere is at most half as large; the plan's descriptive reading of 'much larger'"}}
+        }
+      ]
+    },
+    {
+      "id": "T1-08",
+      "origin": ["memo_c"],
+      "blinding": "outcome_blind",
+      "threat": "pre-reform differential trend assumed to be exactly zero for twenty years after 1991",
+      "assumption": "zero differential trend after 1991",
+      "change": "subtract h x s from d(1991 + h), h = 10 and 20, where s = (-20 d1951 - 10 d1961 + 10 d1981) / 1000 is the least-squares slope of the pre-reform coefficients; interval from the joint clustered covariance",
+      "choice": "B9",
+      "anchor": "figure_3.do line 13",
+      "gates": [
+        "G0: rerun anchor reproduces the printed 2001 and 2011 coefficients for attivi_f within the Axis A tolerance",
+        "G1: labelled contrast estimated with a finite positive clustered variance",
+        "all four pre-reform coefficients estimated; otherwise the cell is infeasible (nonidentified)"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C2-A",
+          "standing": "equally_defensible",
+          "standing_basis": "The adjusted estimator is unbiased under parallel trends and also under a linear differential trend, at a cost in variance; no consensus requires it, and extrapolating the slope twenty years is itself contestable.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 90,
+          "cells": ["lf_2001", "lf_2011", "emp_2001", "emp_2011", "gap_emp_post"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        }
+      ]
+    },
+    {
+      "id": "T1-09",
+      "origin": ["memo_c", "memo_b"],
+      "blinding": "outcome_blind",
+      "threat": "moderation by political competition read from separate conditional effects evaluated outside the observed range",
+      "assumption": "separate intervals at 0 and 3 mean mayoral terms establish a difference in effects",
+      "change": "report the contrast effect at one mean mayoral term minus effect at two (minus the treatment x mean_term x year coefficient) from the unchanged figure_a9.do fit; anchor = (effect at 0 - effect at 3) / 3 from the same fit",
+      "choice": "B10",
+      "anchor": "figure_a9.do lines 4 to 59 for attivi_f (lf cells) and occupati_f (emp cells)",
+      "gates": [
+        "G1: labelled coefficient estimated with a finite positive clustered variance",
+        "support: mean_term values of 1 or below and of 2 or above are both observed in each arm of the fitted sample; otherwise the cell is infeasible (insufficient_data)"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C4",
+          "standing": "equally_defensible",
+          "standing_basis": "Plotting conditional effects is legitimate and the main text does not say moderation was inferred from the two bands alone; the direct contrast inside the observed range is the test the same model implies.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "ci_level": 90,
+          "cells": ["lf_2001", "lf_2011", "emp_2001", "emp_2011"],
+          "cell_logic": "all",
+          "rule": {"type": "directional", "direction": "positive",
+                   "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun interaction contrast of the same cell; descriptive benchmark, no paper-stated or external smallest effect exists"}}
+        }
+      ]
+    }
+  ],
+  "considered_not_run": [
+    {"proposal": "X-01: targets identified from mission records and the validation regression mixing zero-tonnage controls with dose among treated", "reason": "Cut. The code confirms the mixing (table_4.do), but no focal or documented secondary claim rests on Table 4 and the first stage is estimated directly in Table 5 panel A, so the check fails the flip test; overlap between arms is counted in T1-01 and the assignment threat is listed as unresolved."},
+    {"proposal": "X-02: arithmetic of the dose contrast in the Table 4 prose", "reason": "Cut. Printed values only, no analytic choice in the code and no focal claim; noted as a paper-only observation."},
+    {"proposal": "X-03: statutory transfer offset and budget neutrality", "reason": "Limit the data cannot test. The release has no data separating mechanical from chosen resources; bears on a secondary claim only."},
+    {"proposal": "X-04: 1992 as the reference year", "reason": "Cut. The C1 cells use the 1991 census baseline or post-only data and C2 uses 1991; only the reported first-stage rows pool 1992, so the check fails the flip test for the focal claims."},
+    {"proposal": "X-05: later local tax changes coinciding with the 2001 and 2011 census waves", "reason": "Limit the data cannot test. No surcharge adoption or receipts data are released; entered in unresolved_threats for C2-A."},
+    {"proposal": "X-06: sample flows and coverage of the public-nursery count", "reason": "Already covered by memo C (proposal C-2), kept as the descriptive cross-tabulation in T1-02 with row flow by arm and year in every fit."},
+    {"proposal": "X-07: sequence of capacity and enrolment, substitution from private places", "reason": "Limit the data cannot test. Provision is observed only after 1998 and private enrolment only in 2011; entered in unresolved_threats for C1."},
+    {"proposal": "X-08: efficiency interpretation of spending shares", "reason": "Limit the data cannot test. Construct limit of a secondary claim; the release has no unit costs or service quality."},
+    {"proposal": "X-09: elasticity and the household income pathway", "reason": "Limit the data cannot test. No exposure contrast separates childcare from the household tax burden."},
+    {"proposal": "X-10: reservation wage against offer composition", "reason": "Limit the data cannot test. Concerns C3, whose INPS data are restricted."},
+    {"proposal": "Memo C proposal C-2 as a check: has-nursery indicator against a count-derived indicator", "reason": "Diagnostic that cannot change a label; kept as a descriptive gate in T1-02."},
+    {"proposal": "Regional wild cluster bootstrap (memo B)", "reason": "Regions are not the assignment level and do not predict treatment; a harsh bound that could not change a label, and prior_informed. Province clustering is reported in T1-01."},
+    {"proposal": "Decile-by-year size controls in Table 5 panel C (memo B)", "reason": "Variant of the control choice T1-02 already changes."},
+    {"proposal": "Dropping rows with impossible control values (memo A)", "reason": "Replaced by interpolation, which keeps the anchor rows."},
+    {"proposal": "log1p rate fallback for the Poisson model (memo B)", "reason": "Reintroduces a zero-sensitive transform."},
+    {"proposal": "1992 national-election proxies for political competition (memo B)", "reason": "A different construct; a measure-construct mismatch is carried as a limit, not repaired with a new model."},
+    {"proposal": "Runoff regressions among municipalities above 15,000 residents (memo B)", "reason": "Variant of the threshold control reported in T1-09, on a different and small population."},
+    {"proposal": "Westfall-Young rerun and the table_a8.do absorb error (all memos)", "reason": "C1 is a conjunction, so a multiplicity adjustment cannot weaken it; the coding error touches only the first stage and a secondary claim. Recorded as a code observation."},
+    {"proposal": "Few-cluster inference for the European Social Survey corroboration (memos B, C)", "reason": "Secondary corroboration; no result would change a focal claim."},
+    {"proposal": "Equivalence or Bayes-factor tests of the absence claims (men's labour supply, private nurseries, migration, deficits)", "reason": "No defended smallest effect of interest or prior exists on these scales; the claims stay untested."},
+    {"proposal": "IHST row as its own correction leg (memo A)", "reason": "Same Poisson fit as the pupils cell of T1-06; a second leg would count one result twice. Reported with choice B7."},
+    {"proposal": "Service-moderation leg for C4 from Table A10 (memo B)", "reason": "Table A10 is not in the packet, so no printed anchor fixes which proxy-by-outcome slopes the claim rests on; slopes are reported in T1-01, T1-05 and T1-09."},
+    {"proposal": "Joint interval for the estimate minus half the anchor (benchmark_difference_ci)", "reason": "Proposed by no memo, and its effect on a printed comparison can be gauged from the paper, so locking it would be a choice made with the result in view."}
+  ],
+  "dissent": [
+    {"point": "D1: blinding of T1-01 (memo A prior_informed, memo B outcome_blind)", "resolution": "prior_informed; two memos acknowledge the prior report's influence. As a correction the check stays core."},
+    {"point": "D2: clustering level that labels T1-01 (memo A seed; memo B the weaker of pair and province)", "resolution": "Seed. Only the assignment level is covered by the correction argument; pair, province, two-way and Conley intervals are reported. Memo B's position stands as dissent."},
+    {"point": "D3: standing and repair in T1-02 (memos A, B correction with 1991 values; memo C equally defensible with interpolation only)", "resolution": "Correction labelled by the 1991 values, argued on both the data error and the timing; memo C's repair is reported. Whether impossible values enter a fitted sample cannot be verified before the lock; choice B2 states what follows in either case. Memo C's dissent stands."},
+    {"point": "D3: altitude bundled into the T1-02 core leg (memo B)", "resolution": "Not bundled; a second change, reported as its own cell."},
+    {"point": "D4: standing of T1-05 (memo B correction and core; memo A equally defensible and separate)", "resolution": "Equally defensible, hence separate. Section 2.2 limits the trend terms to outcomes with several pre-reform observations. Memo B's dissent stands."},
+    {"point": "D5: estimand relation of the level cells in T1-06 (memo A same estimand; memo B changed estimand)", "resolution": "Same estimand through the exact level mapping. Memo B's per-child rate cell is a different quantity and is reported in T1-05."},
+    {"point": "D6: T1-08 (memo C core; memo A dropped it)", "resolution": "Equally defensible and core; the adjusted estimator rests on a weaker assumption, so it is not a harsh bound."},
+    {"point": "D7: margin (memos A, B half the anchor; memo C zero)", "resolution": "Half the rerun anchor, descriptive. The contract rejects a zero margin. Memo C's position stands as dissent."},
+    {"point": "D8: inference level (memos A, C the authors' level per output; memo B 95% throughout)", "resolution": "The authors' level per output, with the other level reported."},
+    {"point": "D9: splitting C2 (memo A)", "resolution": "Split into C2-A and C2-B."},
+    {"point": "D10: T1-03 and T1-04 as one assumption or two", "resolution": "Two; both core."},
+    {"point": "D11: scope and standing of C4 in T1-09 (memo B correction over services and labour; memo C equally defensible, labour only)", "resolution": "Equally defensible, labour component. Memo B's control and threshold changes are reported one at a time."},
+    {"point": "Required C1 rows (memo A six; the shortlist lists seven)", "resolution": "Six. The IHST row restates the pupils result and is reported."},
+    {"point": "Gender-gap cell (memos B, C require both years)", "resolution": "The post-reform average, because the text gives no year for the gap; both years are reported. Figure 3(f) was inspected when making this choice."},
+    {"point": "Relocated reported cells", "resolution": "The per-child rate cell and the Table A10 trend cell are reported in T1-05, so that T1-06 and T1-09 remain outcome-blind."}
+  ]
+}
