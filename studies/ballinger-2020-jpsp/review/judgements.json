@@ -1,0 +1,121 @@
+{
+  "legs": {},
+  "claims": {
+    "C1": {
+      "takeaway": "In unweighted 2008-2018 White GSS cross-sections, support for preferential hiring of Black people rose (+0.026 SD/yr, 95% CI [0.008, 0.044] with wave random intercept and Kenward-Roger df) and perceived harm to Whites declined (-0.013 SD/yr, [-0.023, -0.003]), though the support increase is concentrated after 2014 and national-population inference cannot be verified without survey design variables.",
+      "limits": [
+        "The released GSS extract omits survey weights, strata, primary sampling units, and Hispanic-origin identifiers, so design-based estimates for non-Hispanic White U.S. adults cannot be computed.",
+        "Each trend rests on a single preferential-hiring item (AFFRMACT or DISCAFF) with item nonresponse dropped and rotating-ballot subsamples; generalizing to corporate multicultural policies or nonzero-sum construal is untested.",
+        "Repeated cross-sections cannot separate period-wide cultural change from birth-cohort replacement, and a joint 2-df test of party-by-time interaction on support (F(2, 6246) = 16.61, p = 6.4e-8) contradicts the paper's claim of no partisan moderation."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C2": {
+      "takeaway": "The claim that a multicultural (vs. colorblind) mission statement did not increase Whites' anticipated social identity threat is fragile: although the multivariate null Bayes factor remains favorable after correcting Study 4's raw-unit scaling (pooled BF01 = 104.3) and adding random slopes (BF01 = 247.9), narrowing the prior to the paper's cited benchmark weakens support below 10 (Study 4 BF01 = 3.11; pooled BF01 = 8.96), pooled reduced belonging (+0.197 SD [0.092, 0.302]) exceeds the paper's +/-0.179 equivalence margin (with bias expectations at +0.168 SD [0.062, 0.275]), and Study 4's unreported identity-concerns scale shows strong evidence of increased threat (+0.343 SD [0.147, 0.540], BF01 = 0.029).",
+      "limits": [
+        "All experiments rely on a single hypothetical company vignette bundling valuation of differences with race-conscious employment decision rules, using anticipated self-reports rather than workplace behavior.",
+        "In Studies 2 and 3 the belonging indicator measures perceived inclusion in the company's definition of diversity rather than workplace belonging, overlapping with the exclusion construct.",
+        "Individual-study models in Studies 5 and 6 fit unfiltered all-participant pair frames rather than the documented post-exclusion samples (though separate check T1-07 shows the CB/MC null Bayes factor increases when exclusions are applied)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C3-A": {
+      "takeaway": "Whether the multicultural (vs. colorblind) policy left Whites' perceived inclusion and perceived valuing of Whites' differences unchanged is indeterminate under the locked Bayesian models: Study 4 favors the null after rescaling (BF01 = 9.75 and 8.28; 5.17 and 4.42 under the 0.524 prior), but Study 5 Whites valued is already inconclusive (BF01 = 2.54 anchor; 1.45 under 0.524), and every pooled univariate Bayesian model fails the MCMC divergence gate due to zero-variance random-intercept funnel geometry.",
+      "limits": [
+        "All pooled Bayesian models for Whites included and Whites valued (T1-01, T1-02, T1-03, T1-05) failed G-MCMC with residual divergences even after F1 refits under the wide student_t(3, 0, 10) random-intercept prior; frequentist two-stage REML cross-checks are wide and include both zero and sizable negative effects (Whites included -0.080 [-0.346, 0.185]; Whites valued +0.024 [-0.286, 0.334]).",
+        "Severe ceiling effects (51%-55% at scale maximum 7 in Study 4; 42%-53% in Study 5) compress variance on the single-item valuing measures and cannot be modeled without changing the scale.",
+        "Separate absolute ratings of White and minority valuing cannot distinguish nonzero-sum construal from a perceived tradeoff masked by a positive overall company impression."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C3-B": {
+      "takeaway": "Perceived valuing of group differences rose substantially under the multicultural policy (corrected pooled +0.738 SD [0.635, 0.840]; random-slope +0.734 SD [0.516, 0.957]) and perceived valuing of minorities' differences rose in Study 4 (+0.275 SD [0.084, 0.466]) and in two-stage pooling (+0.265 SD [0.144, 0.386]), but the overall claim reads Indeterminate because the pooled Bayesian minorities-valued models (anchor, corrected, and random-slope) failed the MCMC divergence gate.",
+      "limits": [
+        "Every pooled Bayesian model for minorities' differences valued failed G-MCMC with divergences even after F1 refits; although T1-05's two-stage REML fallback completed cleanly (+0.265 [0.144, 0.386]), its benchmark anchor fit also failed G-MCMC.",
+        "In Study 5 alone, minorities' differences valued does not exclude zero (BF01 = 1.72), so the abstract's 'Studies 4-5' phrasing overstates single-study consistency.",
+        "Because the multicultural and colorblind mission statements vary multiple cues together, the specific cue driving higher perceived valuing cannot be isolated."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C4": {
+      "takeaway": "The claim that an explicitly exclusive multicultural policy increased Whites' identity threat relative to standard multiculturalism in Study 6 has no locked core check (Untested); in the separate documented-sample refit (T1-07, n = 145 vs. scripted n = 160), strong evidence for increased threat persists (BF10 = 53.96, BF01 = 0.0185, with lower perceived White inclusion p = 0.0003), but the post-assignment quality filter changes the estimand.",
+      "limits": [
+        "No core same-estimand check was locked because the race-only filter removes only 1 of 324 rows in Study 6 and post-assignment comprehension exclusions alter the causal estimand.",
+        "The exclusive condition simultaneously changes perceived inclusion, explicitly devalues Whites, and restricts employment-decision considerations to non-White groups, so perceived exclusion cannot be isolated as the causal mediator.",
+        "Evidence rests on a single overt statement in one MTurk study and does not calibrate measure sensitivity to subtler forms of exclusion."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C5": {
+      "takeaway": "Whether the policy effect on identity threat is unmoderated by ethnic identification, need to belong, political ideology, or coworker race is indeterminate: pooled Bayesian models for need to belong and coworker race (and several ethnic-identification fits) fail the MCMC divergence gate, and for political ideology replacing the four-indicator alternative with an equal-weight single-indicator mixture drops BF01 from 3,987 to 2.26 (inconclusive) because conservatism interacts positively with policy on bias expectations (+0.119 SD [0.015, 0.223] in the joint model; +0.104 [0.030, 0.178] in the single-indicator model).",
+      "limits": [
+        "Zero-variance random-intercept funnel divergences rendered mod_ntb, mod_cow, and several mod_ethid and mod_pol fits infeasible under G-MCMC even after F1 refits.",
+        "In Studies 2-6 the individual-difference moderators were measured after the policy manipulation and outcomes; T1-04's timing diagnostic finds that the multicultural policy significantly lowered post-treatment Need to Belong in Study 4 (-0.286 SD [-0.483, -0.089]).",
+        "Only linear interactions were tested, and the coworker-race model pools only two studies (Studies 2 and 3, retaining Study 3's excluded participants)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    }
+  },
+  "choices": {
+    "B1": {
+      "position": "Error",
+      "basis": "T1-01's deterministic unit gate confirmed that all 13 Study 4 'Z' columns in both the CSV and the pooled standardized workbook fail standardization on both all-record and Race == 8 frames (raw 1-7 units with SDs 1.15-1.98 and slope 1.000 against raw CSV composites, consistent with X - mean/sd), contradicting the paper's stated within-study standardization and SD-unit priors."
+    },
+    "B2": {
+      "position": "Equally defensible",
+      "basis": "Neither a consensus prohibition on unit-normal priors nor a preregistration fixing N(0, 1) was established. N(0, 0.524) is directly anchored in the paper's own cited field benchmark (d = 0.43, SD = 0.30, p. 28) and reduces the four-fold Occam penalty on multivariate null Bayes factors, while N(0, 1) remains a common default."
+    },
+    "B3": {
+      "position": "Equally defensible",
+      "basis": "Testing absence against a fixed equivalence margin is standard practice and uses the paper's own stated +/-0.179 ROPE (p. 75, Table S3), whereas the paper explicitly adopted HDI-includes-zero and multivariate BF01 as its reporting criteria and derived the ROPE from design-power calculations, leaving substantive status of the margin contested."
+    },
+    "B4": {
+      "position": "Equally defensible",
+      "basis": "Because the paper treats the four threat indicators as distinct responses (pp. 22-24) rather than predicting simultaneous moderation on all four, both the omnibus four-indicator interaction alternative and an equal-weight mixture of single-indicator alternatives are legitimate operationalizations of the moderation hypothesis."
+    },
+    "B5": {
+      "position": "Equally defensible",
+      "basis": "The paper's level-two equations (pp. 75-76) show study-level random slopes while the prose and code fit random intercepts only. With 4 to 7 studies, slope variance is weakly identified, so a common-slope model is a legitimate summary of the included experiments whereas random slopes are preferable for generalizing across studies."
+    },
+    "B6": {
+      "position": "Equally defensible",
+      "basis": "Wave-level random-intercept variance in T1-06 is non-zero for AFFRMACT support (0.00189, reflecting the post-2014 jump) but estimated at zero (singular fit) for DISCAFF perceived harm. Because wave variance is neither clearly above zero across both outcomes nor zero across both, both OLS and wave random-intercept REML with Kenward-Roger df remain defensible."
+    },
+    "B7": {
+      "position": "Error",
+      "basis": "T1-07's count audit confirms that the Study 5 and 6 scripts build arm-pair data frames before applying Race == 8 and Master_Outlier == 0 filters, so the Bayesian models ran on all-participant pairs (183, 159, 160) rather than the documented filtered samples (169, 138, 145 from totals 327 and 277). While this code-text mismatch is an error, applying the post-assignment comprehension filters changes the estimand."
+    },
+    "B8": {
+      "position": "Error",
+      "basis": "T1-08's coding gate confirms that Study 6 supplemental (Exclusions and All) and Study 6p scripts recode level 2 to -0.5 and level 4 to +0.5 while leaving AIM (level 3) at 3, producing a 3.5-unit contrast [-0.5, 3] instead of [-0.5, +0.5] and artificially inflating BF01."
+    },
+    "B9": {
+      "position": "Equally defensible",
+      "basis": "Bridge sampling and the Savage-Dickey density ratio target the same marginal likelihood ratio for nested models with matching nuisance priors, and across all eligible T1-02 cells the maximum absolute log-BF discrepancy is 0.174 (well below the 0.5 threshold), although naming Savage-Dickey on p. 30 while executing bridge sampling is a reporting inaccuracy."
+    },
+    "B10": {
+      "position": "Equally defensible",
+      "basis": "Study 4's three-item identity-concerns scale was not preregistered as a validation-only measure and aligns closely with the paper's definition of identity threat (p. 7); reporting its policy contrast is at least as defensible as reporting only its correlations (fn. 12, p. 43)."
+    },
+    "B11": {
+      "position": "Equally defensible",
+      "basis": "Across all 757 non-intercept coefficients in passing Tier 1 fits, 95% equal-tailed intervals and 95% highest-density intervals never disagree on zero inclusion. Both interval summaries are standard for near-symmetric Gaussian posteriors, though printing equal-tailed quantiles under the label 'HDI' is imprecise."
+    },
+    "B12": {
+      "position": "Inferior",
+      "basis": "The Study 1 script fits both Year_c * R_Conservative_z and YearSq_c * R_Conservative_z, but the paper reports only the quadratic interaction (p = .068, p. 16) and omits the linear interaction from both the manuscript and supplement. Testing a single term of a collinear raw polynomial in isolation is inferior to a joint 2-df F-test, which shows highly significant partisan moderation of the support trend (F(2, 6246) = 16.61, p = 6.37e-8)."
+    }
+  }
+}

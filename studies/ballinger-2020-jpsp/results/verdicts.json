@@ -1,0 +1,1082 @@
+{
+  "contract": "1.0",
+  "study": "ballinger-2020-jpsp",
+  "anchor_mode": "native",
+  "reproduction_scope": "full",
+  "lock": {
+    "tag": "ballinger-2020-jpsp-tier1-lock",
+    "commit": "31dae2a6a111127d92350d4b1c14cb81fe254ec7",
+    "locked_at": "2026-12-09T18:03:20.062398+00:00",
+    "plan_sha256": "8ced9544a2c8187e1f881fffd936a17710aa4b705f84561508c9b76e08af3c10",
+    "checks_sha256": "46ca14febdabbccabe7943830d3c85204b364c868e597ee5a3cea1e8f8345960",
+    "standards_changed_since_lock": []
+  },
+  "claims": {
+    "C1": {
+      "text": "From 2008 to 2018 White GSS respondents became more supportive of preferential hiring and promotion of Black people and less likely to expect a White person to lose a job or promotion to an equally or less qualified Black person (Study 1).",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 1 core check: respondent-level least squares treats six survey waves as if wave means departed from the trend by sampling error alone, although inference on a trend across six waves has about four degrees of freedom. Not testable here: The released GSS extract has no survey weight, stratum or primary sampling unit, so a design-based trend cannot be estimated; The extract has no Hispanic-origin field, so the non-Hispanic restriction the paper states for its population can be neither applied nor checked; Don't-know and no-answer responses are dropped, and no informative bound on their effect on the trends could be defended; Each trend rests on one survey item about preferential hiring of Black people, so the generalisation to diversity policies and to nonzero-sum views cannot be tested. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-06-C1"
+      ],
+      "separate_checks": [],
+      "unresolved": [
+        "The released GSS extract has no survey weight, stratum or primary sampling unit, so a design-based trend cannot be estimated.",
+        "The extract has no Hispanic-origin field, so the non-Hispanic restriction the paper states for its population can be neither applied nor checked.",
+        "Don't-know and no-answer responses are dropped, and no informative bound on their effect on the trends could be defended.",
+        "Each trend rests on one survey item about preferential hiring of Black people, so the generalisation to diversity policies and to nonzero-sum views cannot be tested."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In unweighted 2008-2018 White GSS cross-sections, support for preferential hiring of Black people rose (+0.026 SD/yr, 95% CI [0.008, 0.044] with wave random intercept and Kenward-Roger df) and perceived harm to Whites declined (-0.013 SD/yr, [-0.023, -0.003]), though the support increase is concentrated after 2014 and national-population inference cannot be verified without survey design variables.",
+      "limits": [
+        "The released GSS extract omits survey weights, strata, primary sampling units, and Hispanic-origin identifiers, so design-based estimates for non-Hispanic White U.S. adults cannot be computed.",
+        "Each trend rests on a single preferential-hiring item (AFFRMACT or DISCAFF) with item nonresponse dropped and rotating-ballot subsamples; generalizing to corporate multicultural policies or nonzero-sum construal is untested.",
+        "Repeated cross-sections cannot separate period-wide cultural change from birth-cohort replacement, and a joint 2-df test of party-by-time interaction on support (F(2, 6246) = 16.61, p = 6.4e-8) contradicts the paper's claim of no partisan moderation."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 37,
+        "Exact": 37,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C2": {
+      "text": "Reading a multicultural rather than a colorblind company mission statement did not increase White participants' anticipated social identity threat (bias expectations, reduced belonging, negative affect, lower performance expectations) in Studies 2 to 6 or in the internal meta-analysis.",
+      "label": "Fragile",
+      "scope": "Withstood 2 of 4 core checks: Study 4 'Z' columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior; the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them. Others: every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move (smaller estimate); absence is inferred from intervals that include zero and from a joint BF01 that overrides credible increases on single indicators, without bounding the effect the data still allow (did not hold). Not testable here: In Studies 2 and 3 belonging is measured as feeling included in the company's definition of diversity, which overlaps with the exclusion construct; the released composites cannot separate the two; Each arm is a package of cues in one fictitious-company vignette, so the result cannot be extended to weaker, differently worded or implemented policies; The outcomes are anticipated self-reports; their sensitivity is shown only against an overtly exclusive statement, so subtler or in-situation threat responses cannot be ruled out.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C2",
+        "T1-02-C2",
+        "T1-03-C2",
+        "T1-05-C2"
+      ],
+      "separate_checks": [
+        "T1-07-C2",
+        "T1-09-C2"
+      ],
+      "unresolved": [
+        "In Studies 2 and 3 belonging is measured as feeling included in the company's definition of diversity, which overlaps with the exclusion construct; the released composites cannot separate the two.",
+        "Each arm is a package of cues in one fictitious-company vignette, so the result cannot be extended to weaker, differently worded or implemented policies.",
+        "The outcomes are anticipated self-reports; their sensitivity is shown only against an overtly exclusive statement, so subtler or in-situation threat responses cannot be ruled out."
+      ],
+      "margin_scope": [],
+      "takeaway": "The claim that a multicultural (vs. colorblind) mission statement did not increase Whites' anticipated social identity threat is fragile: although the multivariate null Bayes factor remains favorable after correcting Study 4's raw-unit scaling (pooled BF01 = 104.3) and adding random slopes (BF01 = 247.9), narrowing the prior to the paper's cited benchmark weakens support below 10 (Study 4 BF01 = 3.11; pooled BF01 = 8.96), pooled reduced belonging (+0.197 SD [0.092, 0.302]) exceeds the paper's +/-0.179 equivalence margin (with bias expectations at +0.168 SD [0.062, 0.275]), and Study 4's unreported identity-concerns scale shows strong evidence of increased threat (+0.343 SD [0.147, 0.540], BF01 = 0.029).",
+      "limits": [
+        "All experiments rely on a single hypothetical company vignette bundling valuation of differences with race-conscious employment decision rules, using anticipated self-reports rather than workplace behavior.",
+        "In Studies 2 and 3 the belonging indicator measures perceived inclusion in the company's definition of diversity rather than workplace belonging, overlapping with the exclusion construct.",
+        "Individual-study models in Studies 5 and 6 fit unfiltered all-participant pair frames rather than the documented post-exclusion samples (though separate check T1-07 shows the CB/MC null Bayes factor increases when exclusions are applied)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 117,
+        "Exact": 106,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 11,
+        "unavailable_source_records": []
+      }
+    },
+    "C3-A": {
+      "text": "The multicultural (vs. colorblind) policy did not make White participants feel less included in the company's diversity efforts or feel that their own group differences were valued less.",
+      "label": "Indeterminate",
+      "scope": "Withstood 0 of 4 core checks. Others: Study 4 'Z' columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior (unresolved); every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move (unresolved); absence is inferred from intervals that include zero and from a joint BF01 that overrides credible increases on single indicators, without bounding the effect the data still allow (unresolved); the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them (unresolved). Not testable here: Between 42% and 62% of responses on the valuing items sit at the scale maximum, which limits how much change the items can register and cannot be modelled without changing the scale; Separate absolute ratings of each group cannot show that participants saw minority gains and White inclusion as independent; no released measure asks about the trade-off directly; Study 6 enters this claim through a non-significant pairwise test and the pooled model only.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C3-A",
+        "T1-02-C3-A",
+        "T1-03-C3-A",
+        "T1-05-C3-A"
+      ],
+      "separate_checks": [],
+      "unresolved": [
+        "T1-01-C3-A",
+        "T1-02-C3-A",
+        "T1-03-C3-A",
+        "T1-05-C3-A",
+        "Between 42% and 62% of responses on the valuing items sit at the scale maximum, which limits how much change the items can register and cannot be modelled without changing the scale.",
+        "Separate absolute ratings of each group cannot show that participants saw minority gains and White inclusion as independent; no released measure asks about the trade-off directly.",
+        "Study 6 enters this claim through a non-significant pairwise test and the pooled model only."
+      ],
+      "margin_scope": [],
+      "takeaway": "Whether the multicultural (vs. colorblind) policy left Whites' perceived inclusion and perceived valuing of Whites' differences unchanged is indeterminate under the locked Bayesian models: Study 4 favors the null after rescaling (BF01 = 9.75 and 8.28; 5.17 and 4.42 under the 0.524 prior), but Study 5 Whites valued is already inconclusive (BF01 = 2.54 anchor; 1.45 under 0.524), and every pooled univariate Bayesian model fails the MCMC divergence gate due to zero-variance random-intercept funnel geometry.",
+      "limits": [
+        "All pooled Bayesian models for Whites included and Whites valued (T1-01, T1-02, T1-03, T1-05) failed G-MCMC with residual divergences even after F1 refits under the wide student_t(3, 0, 10) random-intercept prior; frequentist two-stage REML cross-checks are wide and include both zero and sizable negative effects (Whites included -0.080 [-0.346, 0.185]; Whites valued +0.024 [-0.286, 0.334]).",
+        "Severe ceiling effects (51%-55% at scale maximum 7 in Study 4; 42%-53% in Study 5) compress variance on the single-item valuing measures and cannot be modeled without changing the scale.",
+        "Separate absolute ratings of White and minority valuing cannot distinguish nonzero-sum construal from a perceived tradeoff masked by a positive overall company impression."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 37,
+        "Exact": 28,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 1,
+        "Not reproducible": 8,
+        "unavailable_source_records": []
+      }
+    },
+    "C3-B": {
+      "text": "The multicultural (vs. colorblind) policy increased how much White participants thought the company valued group differences in general and the differences of racial minorities in particular.",
+      "label": "Indeterminate",
+      "scope": "Withstood 0 of 2 core checks. Others: Study 4 'Z' columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior (unresolved); the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them (unresolved). Not testable here: The two statements differ in several cues at once (principle for harmony and the role of ethnic background in employment decisions), so the source of the higher valuing ratings cannot be isolated. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C3-B",
+        "T1-05-C3-B"
+      ],
+      "separate_checks": [],
+      "unresolved": [
+        "T1-01-C3-B",
+        "T1-05-C3-B",
+        "The two statements differ in several cues at once (principle for harmony and the role of ethnic background in employment decisions), so the source of the higher valuing ratings cannot be isolated."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "Perceived valuing of group differences rose substantially under the multicultural policy (corrected pooled +0.738 SD [0.635, 0.840]; random-slope +0.734 SD [0.516, 0.957]) and perceived valuing of minorities' differences rose in Study 4 (+0.275 SD [0.084, 0.466]) and in two-stage pooling (+0.265 SD [0.144, 0.386]), but the overall claim reads Indeterminate because the pooled Bayesian minorities-valued models (anchor, corrected, and random-slope) failed the MCMC divergence gate.",
+      "limits": [
+        "Every pooled Bayesian model for minorities' differences valued failed G-MCMC with divergences even after F1 refits; although T1-05's two-stage REML fallback completed cleanly (+0.265 [0.144, 0.386]), its benchmark anchor fit also failed G-MCMC.",
+        "In Study 5 alone, minorities' differences valued does not exclude zero (BF01 = 1.72), so the abstract's 'Studies 4-5' phrasing overstates single-study consistency.",
+        "Because the multicultural and colorblind mission statements vary multiple cues together, the specific cue driving higher perceived valuing cannot be isolated."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 39,
+        "Exact": 28,
+        "Minor deviation": 2,
+        "Unquantified": 0,
+        "Material discrepancy": 1,
+        "Not reproducible": 8,
+        "unavailable_source_records": []
+      }
+    },
+    "C4": {
+      "text": "A multicultural policy that values only the differences of non-White minorities increased White participants' identity threat relative to the standard multicultural policy (Study 6).",
+      "label": "Untested",
+      "scope": "No eligible check tested this claim: No core check. The refit on the documented sample (T1-07) conditions on comprehension checks answered after assignment, so it changes the estimand and is reported beside the claim. The only same-estimand alternative, restricting to White participants, removes one record of 324 in Study 6 and could not inform a label. No other analytic choice behind this claim passed both selection screens..",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [],
+      "separate_checks": [
+        "T1-07-C4"
+      ],
+      "unresolved": [
+        "The exclusive statement also devalues Whites explicitly and changes whose background enters employment decisions, so felt exclusion cannot be separated from those cues as the cause.",
+        "The comparison is one overt statement in one study; it does not calibrate how sensitive the measures are to subtler exclusion."
+      ],
+      "margin_scope": [],
+      "takeaway": "The claim that an explicitly exclusive multicultural policy increased Whites' identity threat relative to standard multiculturalism in Study 6 has no locked core check (Untested); in the separate documented-sample refit (T1-07, n = 145 vs. scripted n = 160), strong evidence for increased threat persists (BF10 = 53.96, BF01 = 0.0185, with lower perceived White inclusion p = 0.0003), but the post-assignment quality filter changes the estimand.",
+      "limits": [
+        "No core same-estimand check was locked because the race-only filter removes only 1 of 324 rows in Study 6 and post-assignment comprehension exclusions alter the causal estimand.",
+        "The exclusive condition simultaneously changes perceived inclusion, explicitly devalues Whites, and restricts employment-decision considerations to non-White groups, so perceived exclusion cannot be isolated as the causal mediator.",
+        "Evidence rests on a single overt statement in one MTurk study and does not calibrate measure sensitivity to subtler forms of exclusion."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 28,
+        "Exact": 26,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 2,
+        "unavailable_source_records": []
+      }
+    },
+    "C5": {
+      "text": "The effect of the multicultural (vs. colorblind) policy on identity threat does not depend on ethnic identification, need to belong, political ideology or the race of the imagined coworker (meta-analysis).",
+      "label": "Indeterminate",
+      "scope": "Withstood 0 of 3 core checks. Others: Study 4 'Z' columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior (unresolved); every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move (unresolved); the claim denies moderation on any indicator, but each alternative frees the interaction on all four indicators, so moderation confined to one indicator is penalised as if it had to appear on four (unresolved). Not testable here: In Studies 2 to 6 the individual-difference moderators were measured after the manipulation and the outcomes, so moderation by pre-existing differences cannot be established from those studies; Only linear interactions are tested; no released design supports a test of other forms.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C5",
+        "T1-02-C5",
+        "T1-04-C5"
+      ],
+      "separate_checks": [],
+      "unresolved": [
+        "T1-01-C5",
+        "T1-02-C5",
+        "T1-04-C5",
+        "In Studies 2 to 6 the individual-difference moderators were measured after the manipulation and the outcomes, so moderation by pre-existing differences cannot be established from those studies.",
+        "Only linear interactions are tested; no released design supports a test of other forms."
+      ],
+      "margin_scope": [],
+      "takeaway": "Whether the policy effect on identity threat is unmoderated by ethnic identification, need to belong, political ideology, or coworker race is indeterminate: pooled Bayesian models for need to belong and coworker race (and several ethnic-identification fits) fail the MCMC divergence gate, and for political ideology replacing the four-indicator alternative with an equal-weight single-indicator mixture drops BF01 from 3,987 to 2.26 (inconclusive) because conservatism interacts positively with policy on bias expectations (+0.119 SD [0.015, 0.223] in the joint model; +0.104 [0.030, 0.178] in the single-indicator model).",
+      "limits": [
+        "Zero-variance random-intercept funnel divergences rendered mod_ntb, mod_cow, and several mod_ethid and mod_pol fits infeasible under G-MCMC even after F1 refits.",
+        "In Studies 2-6 the individual-difference moderators were measured after the policy manipulation and outcomes; T1-04's timing diagnostic finds that the multicultural policy significantly lowered post-treatment Need to Belong in Study 4 (-0.286 SD [-0.483, -0.089]).",
+        "Only linear interactions were tested, and the coworker-race model pools only two studies (Studies 2 and 3, retaining Study 3's excluded participants)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 84,
+        "Exact": 44,
+        "Minor deviation": 1,
+        "Unquantified": 0,
+        "Material discrepancy": 3,
+        "Not reproducible": 36,
+        "unavailable_source_records": []
+      }
+    }
+  },
+  "checks": {
+    "T1-01-C2": {
+      "check": "T1-01",
+      "claim": "C2",
+      "result": "results/tier1/T1-01.json",
+      "threat": "Study 4 'Z' columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior",
+      "change": "Re-standardise each Study 4 column that fails the unit gate, (Z - mean) / SD on the locked frame, in the Study 4 CSV and the Study 4 sheet of the pooled standardised workbook; models, priors, seeds and settings as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "s4_threat": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "meta_threat": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "F1"
+        }
+      }
+    },
+    "T1-01-C3-A": {
+      "check": "T1-01",
+      "claim": "C3-A",
+      "result": "results/tier1/T1-01.json",
+      "threat": "Study 4 'Z' columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior",
+      "change": "Re-standardise each Study 4 column that fails the unit gate, (Z - mean) / SD on the locked frame, in the Study 4 CSV and the Study 4 sheet of the pooled standardised workbook; models, priors, seeds and settings as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "s4_incl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s4_wval": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "meta_incl": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "meta_wval": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-01-C3-B": {
+      "check": "T1-01",
+      "claim": "C3-B",
+      "result": "results/tier1/T1-01.json",
+      "threat": "Study 4 'Z' columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior",
+      "change": "Re-standardise each Study 4 column that fails the unit gate, (Z - mean) / SD on the locked frame, in the Study 4 CSV and the Study 4 sheet of the pooled standardised workbook; models, priors, seeds and settings as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "s4_mval": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1359031956927765,
+          "margin_scope": "descriptive benchmark"
+        },
+        "meta_mval": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "meta_gdval": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.52910584060869,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-01-C5": {
+      "check": "T1-01",
+      "claim": "C5",
+      "result": "results/tier1/T1-01.json",
+      "threat": "Study 4 'Z' columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior",
+      "change": "Re-standardise each Study 4 column that fails the unit gate, (Z - mean) / SD on the locked frame, in the Study 4 CSV and the Study 4 sheet of the pooled standardised workbook; models, priors, seeds and settings as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "mod_ethid": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "F1"
+        },
+        "mod_ntb": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "mod_pol": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-02-C2": {
+      "check": "T1-02",
+      "claim": "C2",
+      "result": "results/tier1/T1-02.json",
+      "threat": "every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move",
+      "change": "Prior SD on the tested coefficients from 1 to 0.524 = sqrt(0.43^2 + 0.30^2): the policy coefficient on each response for the threat, inclusion, valuing and AIM cells, and the four interaction coefficients for the moderator cells; null models reused; corrected Study 4 basis",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_smaller",
+      "cells": {
+        "s2_threat": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s3_threat": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s4_threat": {
+          "label": "weakened_smaller",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s5_threat": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s6_threat": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "meta_threat": {
+          "label": "weakened_smaller",
+          "evidence_status": "eligible",
+          "route": "F1"
+        }
+      }
+    },
+    "T1-02-C3-A": {
+      "check": "T1-02",
+      "claim": "C3-A",
+      "result": "results/tier1/T1-02.json",
+      "threat": "every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move",
+      "change": "Prior SD on the tested coefficients from 1 to 0.524 = sqrt(0.43^2 + 0.30^2): the policy coefficient on each response for the threat, inclusion, valuing and AIM cells, and the four interaction coefficients for the moderator cells; null models reused; corrected Study 4 basis",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "s4_incl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s4_wval": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s5_incl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s5_wval": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "reason": "the Bayes factor does not discriminate between the hypotheses"
+        },
+        "meta_incl": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "meta_wval": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-02-C5": {
+      "check": "T1-02",
+      "claim": "C5",
+      "result": "results/tier1/T1-02.json",
+      "threat": "every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move",
+      "change": "Prior SD on the tested coefficients from 1 to 0.524 = sqrt(0.43^2 + 0.30^2): the policy coefficient on each response for the threat, inclusion, valuing and AIM cells, and the four interaction coefficients for the moderator cells; null models reused; corrected Study 4 basis",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "mod_ethid": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "mod_ntb": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "mod_pol": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "F1"
+        },
+        "mod_cow": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-02-SC1": {
+      "check": "T1-02",
+      "claim": "SC1",
+      "result": "results/tier1/T1-02.json",
+      "threat": "every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move",
+      "change": "Prior SD on the tested coefficients from 1 to 0.524 = sqrt(0.43^2 + 0.30^2): the policy coefficient on each response for the threat, inclusion, valuing and AIM cells, and the four interaction coefficients for the moderator cells; null models reused; corrected Study 4 basis",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "separate",
+      "choice": "B2",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "s5_aim_threat": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "meta_aim_threat": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-03-C2": {
+      "check": "T1-03",
+      "claim": "C2",
+      "result": "results/tier1/T1-03.json",
+      "threat": "absence is inferred from intervals that include zero and from a joint BF01 that overrides credible increases on single indicators, without bounding the effect the data still allow",
+      "change": "Decision rule only, no refit: one-sided equivalence of each meta-analytic policy coefficient (corrected Study 4 basis) against the paper's margin of .179, on the 95% equal-tailed interval of the coefficient oriented so that positive is the direction the claim denies, with both interval ends floored at -.179",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B3",
+      "rule": "equivalence",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "does_not_hold",
+      "cells": {
+        "meta_bias": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.179
+        },
+        "meta_belong": {
+          "label": "does_not_hold",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.179
+        },
+        "meta_negaff": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.179,
+          "reason": "interval includes zero and reaches beyond the margin"
+        },
+        "meta_perf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.179
+        }
+      }
+    },
+    "T1-03-C3-A": {
+      "check": "T1-03",
+      "claim": "C3-A",
+      "result": "results/tier1/T1-03.json",
+      "threat": "absence is inferred from intervals that include zero and from a joint BF01 that overrides credible increases on single indicators, without bounding the effect the data still allow",
+      "change": "Decision rule only, no refit: one-sided equivalence of each meta-analytic policy coefficient (corrected Study 4 basis) against the paper's margin of .179, on the 95% equal-tailed interval of the coefficient oriented so that positive is the direction the claim denies, with both interval ends floored at -.179",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B3",
+      "rule": "equivalence",
+      "basis": "computed",
+      "evidence": "infeasible",
+      "label": "indeterminate",
+      "cells": {
+        "meta_incl": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "meta_wval": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-04-C5": {
+      "check": "T1-04",
+      "claim": "C5",
+      "result": "results/tier1/T1-04.json",
+      "threat": "the claim denies moderation on any indicator, but each alternative frees the interaction on all four indicators, so moderation confined to one indicator is penalised as if it had to appear on four",
+      "change": "Alternative hypothesis replaced by an equal-weight mixture of four models that each add the interaction on one indicator (original priors); BF10 is the mean of the four single-indicator BF10 values against the same main-effects null on identical rows",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B4",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "mod_ethid": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "mod_ntb": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "mod_pol": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "F1",
+          "reason": "the Bayes factor does not discriminate between the hypotheses"
+        },
+        "mod_cow": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-04-SC3": {
+      "check": "T1-04",
+      "claim": "SC3",
+      "result": "results/tier1/T1-04.json",
+      "threat": "the claim denies moderation on any indicator, but each alternative frees the interaction on all four indicators, so moderation confined to one indicator is penalised as if it had to appear on four",
+      "change": "Alternative hypothesis replaced by an equal-weight mixture of four models that each add the interaction on one indicator (original priors); BF10 is the mean of the four single-indicator BF10 values against the same main-effects null on identical rows",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "separate",
+      "choice": "B4",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_smaller",
+      "cells": {
+        "s4_status": {
+          "label": "weakened_smaller",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-05-C2": {
+      "check": "T1-05",
+      "claim": "C2",
+      "result": "results/tier1/T1-05.json",
+      "threat": "the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them",
+      "change": "Add a study-level random policy slope to both the null and the alternative meta-analytic model, (1 + DiversityCBMC.f | Study), with the inseparable companion priors normal(0, 0.5) on the slope SD and lkj(2) on the intercept-slope correlation; corrected Study 4 basis",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B5",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "meta_threat_rs": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "F1"
+        }
+      }
+    },
+    "T1-05-C3-A": {
+      "check": "T1-05",
+      "claim": "C3-A",
+      "result": "results/tier1/T1-05.json",
+      "threat": "the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them",
+      "change": "Add a study-level random policy slope to both the null and the alternative meta-analytic model, (1 + DiversityCBMC.f | Study), with the inseparable companion priors normal(0, 0.5) on the slope SD and lkj(2) on the intercept-slope correlation; corrected Study 4 basis",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B5",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "infeasible",
+      "label": "indeterminate",
+      "cells": {
+        "meta_incl_rs": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "meta_wval_rs": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F1",
+          "reason": "The listed fits failed the sampler diagnostic gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-05-C3-B": {
+      "check": "T1-05",
+      "claim": "C3-B",
+      "result": "results/tier1/T1-05.json",
+      "threat": "the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them",
+      "change": "Add a study-level random policy slope to both the null and the alternative meta-analytic model, (1 + DiversityCBMC.f | Study), with the inseparable companion priors normal(0, 0.5) on the slope SD and lkj(2) on the intercept-slope correlation; corrected Study 4 basis",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B5",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "meta_mval_rs": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F2",
+          "reason": "The two-stage alternative completed. The reference coefficient used for the benchmark failed the sampler gate after the registered refit.",
+          "cause": "failed_diagnostics"
+        },
+        "meta_gdval_rs": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "F1",
+          "margin": 0.3689090117830595,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-06-C1": {
+      "check": "T1-06",
+      "claim": "C1",
+      "result": "results/tier1/T1-06.json",
+      "threat": "respondent-level least squares treats six survey waves as if wave means departed from the trend by sampling error alone, although inference on a trend across six waves has about four degrees of freedom",
+      "change": "Add a random intercept for survey wave, lmer(y ~ Year_c + (1 | factor(Year))), and test the year coefficient with Kenward-Roger standard errors and degrees of freedom; same rows, coding and standardisation",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B6",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "support_linear": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.01310714097678085,
+          "margin_scope": "descriptive benchmark"
+        },
+        "harm_linear": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.00630172156543625,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-C2": {
+      "check": "T1-07",
+      "claim": "C2",
+      "result": "results/tier1/T1-07.json",
+      "threat": "the Study 5 and 6 models run on arm-pair frames built before the race and data-quality filters, so the analyses printed for N = 327 and N = 277 are all-participant analyses",
+      "change": "Apply Race == 8 and Master_Outlier == 0 before building the same arm-pair frames; released Z scores, models, priors, seeds and settings as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B7",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "s5_cbmc_documented": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s6_cbmc_documented": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-07-C4": {
+      "check": "T1-07",
+      "claim": "C4",
+      "result": "results/tier1/T1-07.json",
+      "threat": "the Study 5 and 6 models run on arm-pair frames built before the race and data-quality filters, so the analyses printed for N = 327 and N = 277 are all-participant analyses",
+      "change": "Apply Race == 8 and Master_Outlier == 0 before building the same arm-pair frames; released Z scores, models, priors, seeds and settings as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B7",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "s6_mcemc_documented": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-08-SC1": {
+      "check": "T1-08",
+      "claim": "SC1",
+      "result": "results/tier1/T1-08.json",
+      "threat": "the all-inclusive versus multicultural recode leaves the all-inclusive arm at 3, a contrast 3.5 units wide that shrinks the coefficient and widens the effective prior, inflating BF01",
+      "change": "Recode the multicultural arm to -0.5 and the all-inclusive arm to +0.5 on each script's own frame; null models reused; all else as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "separate",
+      "choice": "B8",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "s6_exclusions_aim": {
+          "label": "weakened_smaller",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "s6_all_aim": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "reason": "the Bayes factor does not discriminate between the hypotheses"
+        },
+        "s6p_aim": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-09-C2": {
+      "check": "T1-09",
+      "claim": "C2",
+      "result": "results/tier1/T1-09.json",
+      "threat": "Study 4 collected a three-item identity-concerns scale, the measure closest to the paper's definition of identity threat, and reports only its correlations, not the policy contrast",
+      "change": "Fit the paper's univariate null and alternative models to the within-study z-score of the mean of Concerns_1 to Concerns_3 in Study 4 (Race == 8); the anchor is the same template on bias expectations",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "does_not_hold",
+      "cells": {
+        "s4_identity_concerns": {
+          "label": "does_not_hold",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    }
+  },
+  "choices": {
+    "B1": {
+      "statement": "Study 4 dependent measures enter the models on raw 1-7 units although the paper describes them as standardised within study",
+      "claims": [
+        "C2",
+        "C3-A",
+        "C3-B",
+        "C5"
+      ],
+      "provisional_position": "Error",
+      "judged": true,
+      "position": "Error",
+      "basis": "T1-01's deterministic unit gate confirmed that all 13 Study 4 'Z' columns in both the CSV and the pooled standardized workbook fail standardization on both all-record and Race == 8 frames (raw 1-7 units with SDs 1.15-1.98 and slope 1.000 against raw CSV composites, consistent with X - mean/sd), contradicting the paper's stated within-study standardization and SD-unit priors."
+    },
+    "B2": {
+      "statement": "normal(0, 1) prior on every tested standardised coefficient in the alternative models",
+      "claims": [
+        "C2",
+        "C3-A",
+        "C5",
+        "SC1"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Neither a consensus prohibition on unit-normal priors nor a preregistration fixing N(0, 1) was established. N(0, 0.524) is directly anchored in the paper's own cited field benchmark (d = 0.43, SD = 0.30, p. 28) and reduces the four-fold Occam penalty on multivariate null Bayes factors, while N(0, 1) remains a common default."
+    },
+    "B3": {
+      "statement": "absence inferred from intervals that include zero and from a joint Bayes factor, with the stated region of practical equivalence left unused",
+      "claims": [
+        "C2",
+        "C3-A"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Testing absence against a fixed equivalence margin is standard practice and uses the paper's own stated +/-0.179 ROPE (p. 75, Table S3), whereas the paper explicitly adopted HDI-includes-zero and multivariate BF01 as its reporting criteria and derived the ROPE from design-power calculations, leaving substantive status of the margin contested."
+    },
+    "B4": {
+      "statement": "the moderation alternative frees the interaction on all four threat indicators at once",
+      "claims": [
+        "C5",
+        "SC3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Because the paper treats the four threat indicators as distinct responses (pp. 22-24) rather than predicting simultaneous moderation on all four, both the omnibus four-indicator interaction alternative and an equal-weight mixture of single-indicator alternatives are legitimate operationalizations of the moderation hypothesis."
+    },
+    "B5": {
+      "statement": "common policy slope across studies (study random intercept only), while the paper's equations show study-level random slopes",
+      "claims": [
+        "C2",
+        "C3-A",
+        "C3-B"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "The paper's level-two equations (pp. 75-76) show study-level random slopes while the prose and code fit random intercepts only. With 4 to 7 studies, slope variance is weakly identified, so a common-slope model is a legitimate summary of the included experiments whereas random slopes are preferable for generalizing across studies."
+    },
+    "B6": {
+      "statement": "respondent-level least squares across six survey waves",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Wave-level random-intercept variance in T1-06 is non-zero for AFFRMACT support (0.00189, reflecting the post-2014 jump) but estimated at zero (singular fit) for DISCAFF perceived harm. Because wave variance is neither clearly above zero across both outcomes nor zero across both, both OLS and wave random-intercept REML with Kenward-Roger df remain defensible."
+    },
+    "B7": {
+      "statement": "arm-pair frames built before the race and data-quality filters, so the Study 5 and 6 models run on all participants while the text reports the filtered samples",
+      "claims": [
+        "C2",
+        "C4"
+      ],
+      "provisional_position": "Error",
+      "judged": true,
+      "position": "Error",
+      "basis": "T1-07's count audit confirms that the Study 5 and 6 scripts build arm-pair data frames before applying Race == 8 and Master_Outlier == 0 filters, so the Bayesian models ran on all-participant pairs (183, 159, 160) rather than the documented filtered samples (169, 138, 145 from totals 327 and 277). While this code-text mismatch is an error, applying the post-assignment comprehension filters changes the estimand."
+    },
+    "B8": {
+      "statement": "the all-inclusive arm is left at level 3 in the contrast with the multicultural arm (Studies 6 and 6p)",
+      "claims": [
+        "SC1"
+      ],
+      "provisional_position": "Error",
+      "judged": true,
+      "position": "Error",
+      "basis": "T1-08's coding gate confirms that Study 6 supplemental (Exclusions and All) and Study 6p scripts recode level 2 to -0.5 and level 4 to +0.5 while leaving AIM (level 3) at 3, producing a 3.5-unit contrast [-0.5, 3] instead of [-0.5, +0.5] and artificially inflating BF01."
+    },
+    "B9": {
+      "statement": "Bayes factors computed by bridge sampling while the Methods name the Savage-Dickey density ratio (p. 30)",
+      "claims": [
+        "C2",
+        "C3-A",
+        "C4",
+        "C5"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Bridge sampling and the Savage-Dickey density ratio target the same marginal likelihood ratio for nested models with matching nuisance priors, and across all eligible T1-02 cells the maximum absolute log-BF discrepancy is 0.174 (well below the 0.5 threshold), although naming Savage-Dickey on p. 30 while executing bridge sampling is a reporting inaccuracy."
+    },
+    "B10": {
+      "statement": "the Study 4 identity-concerns scale is reported through correlations only",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Study 4's three-item identity-concerns scale was not preregistered as a validation-only measure and aligns closely with the paper's definition of identity threat (p. 7); reporting its policy contrast is at least as defensible as reporting only its correlations (fn. 12, p. 43)."
+    },
+    "B11": {
+      "statement": "equal-tailed posterior intervals printed under the label HDI",
+      "claims": [
+        "C2",
+        "C3-A",
+        "C3-B",
+        "C4",
+        "C5"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Across all 757 non-intercept coefficients in passing Tier 1 fits, 95% equal-tailed intervals and 95% highest-density intervals never disagree on zero inclusion. Both interval summaries are standard for near-symmetric Gaussian posteriors, though printing equal-tailed quantiles under the label 'HDI' is imprecise."
+    },
+    "B12": {
+      "statement": "moderation of the Study 1 support trend by party identification reported through one of the two interaction terms the script fits (p = .068, p. 16)",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "The Study 1 script fits both Year_c * R_Conservative_z and YearSq_c * R_Conservative_z, but the paper reports only the quadratic interaction (p = .068, p. 16) and omits the linear interaction from both the manuscript and supplement. Testing a single term of a collinear raw polynomial in isolation is inferior to a joint 2-df F-test, which shows highly significant partisan moderation of the support trend (F(2, 6246) = 16.61, p = 6.37e-8)."
+    }
+  },
+  "original_lang": "r"
+}
