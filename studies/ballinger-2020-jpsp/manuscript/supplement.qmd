@@ -1,8 +1,16 @@
 ---
-title: "Supplement: Anticipated Bias and Reduced Belonging Challenge Null Threat Claims in Ballinger and Crocker (2021)"
+title: "Supplement: Multicultural Vignettes Raise Anticipated Bias and Lower Belonging: A Robustness Reproduction of Ballinger and Crocker (2021)"
+crossref:
+  custom:
+    - kind: float
+      key: stbl
+      reference-prefix: "Table S"
+      space-before-numbering: false
+      caption-location: top
 format:
   html: default
-  typst: default
+  typst:
+    page-numbering: "S1"
 ---
 
 ```{r}
@@ -24,234 +32,345 @@ t2_01_hrm <- t2_val("T2-01", "lower_endpoint_minus_excluded", "s1_zs_lin_ctrl")
 
 # A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
 
-The pre-registered analysis plan is `protocol/tier1_plan.md` (machine-readable ledger `protocol/checks.json`). @tbl-s-lock records the registration tag, commit hash, timestamp, cryptographic plan digest, and published GitHub release URL. No post-registration amendments were made; every check ran strictly as registered.
+This supplement supports our robustness reproduction of Ballinger and Crocker [-@ballinger2021]. All tables in this document are numbered **Table S1** through **Table S22** and paginated **S1** onward to remain distinct from the main article's Tables 1–2 and from Ballinger and Crocker's own tables (referred to explicitly as "original Table 3", "original Table S3", etc.). Because the main text avoids internal check and claim codes, @stbl-crosswalk maps every internal identifier and execution code used in this supplement to the plain-English labels in the main text.
 
-Formal ratings follow a deterministic six-tier decision hierarchy implemented in `scripts/claim_rules.py` and `scripts/verdict_engine.py`. At the comparison (cell) level, each alternative is evaluated against its registered reference on the registered rule. For directional positive rules (`T1-01` and `T1-05` on `C3-B`, and `T1-06` on `C1`, with `harm_linear` multiplied by −1 so positive denotes declining harm, against a descriptive half-anchor benchmark `δ = 0.5 × b₀`), `holds` requires the 95% interval wholly above zero and point estimate `b ≥ δ`; `weakened_smaller` requires wholly above zero with `b < δ`; `weakened_uncertain` applies when the interval includes zero, reaches `δ`, and is at most 1.5 times the reference interval width; `indeterminate` applies if wider; and `does_not_hold` applies if wholly below zero or including zero while excluding `δ`. <!-- allow-num: −1, 0.5, 1.5 --> For fixed-margin equivalence rules (`T1-03` on `C2` and `C3-A` against the paper's 0.179 SD pooled design-sensitivity margin, with `C3-A` multiplied by −1 so positive denotes lower inclusion or valuing, and both interval bounds floored at −0.179 for a one-sided test), `holds` requires the floored 95% interval inside [−0.179, 0.179]; `does_not_hold` applies when the interval excludes zero and `b ≥ 0.179`; `weakened_uncertain` applies when it excludes zero with `b < 0.179`; otherwise `indeterminate`. <!-- allow-num: 0.179, −1, −0.179 --> For Bayes-factor rules (null-support BF₀₁ with claimed/moderate thresholds 10/3 for `C2`, `C5`, `SC1`, and `SC3`, and 3/3 for `C3-A` and `T1-09`; alternative-support BF₁₀ with thresholds 10/3 for `C4`), `holds` requires support at or above the claimed threshold, `weakened_smaller` at or above the moderate threshold, `does_not_hold` at or below the reciprocal of the moderate threshold, and `indeterminate` otherwise. <!-- allow-num: 10, 3 -->
-
-Each check leg takes the weakest rating among its required cells under `all` logic, and any cell failing sampler or bridge-sampling gates after the registered fallback refit (`F1`) is marked `infeasible` and counts as `indeterminate`. The first matching tier assigns each overall focal rating from core legs only (`same_estimand`, focal target): no core leg or every core leg infeasible gives **Untested**; a `correction` leg that does not hold gives **Not supported**; an `equally_defensible` leg that does not hold gives **Fragile**; an `indeterminate` `correction` leg or all-`indeterminate` core legs give **Indeterminate**; any remaining weakened core leg or unresolved design/construct threat gives **Qualified**; otherwise **Robust** to the threats tested. Every focal target carries at least one unresolved threat, so none can reach **Robust**. Separate legs (`T1-07`, `T1-08`, `T1-09`, and secondary-target legs) never alter formal ratings. @tbl-s-summary gives the frozen formal scorecard from `results/verdicts.json`.
-
+::: {#stbl-crosswalk}
 ```{r}
-#| label: tbl-s-lock
-#| tbl-cap: "Registration Record and Published GitHub Release"
+show_table(tbl_supp_crosswalk())
+```
+
+Crosswalk Between Supplement Codes and Plain-English Main-Text Labels
+:::
+
+The pre-registered analysis plan is recorded in `protocol/tier1_plan.md` (machine-readable ledger `protocol/checks.json`). @stbl-lock gives the registration tag, commit hash, timestamp, cryptographic plan digest, and published GitHub release URL. No post-registration amendments were made; every check ran strictly as registered.
+
+Formal ratings follow a deterministic six-tier decision hierarchy implemented in `scripts/claim_rules.py` and `scripts/verdict_engine.py`. At the comparison (cell) level, each alternative is evaluated against its registered reference on the registered rule. For directional positive rules (`T1-01` and `T1-05` on `C3-B`, and `T1-06` on `C1`, with `harm_linear` multiplied by −1 so positive denotes declining harm, against a descriptive half-original-estimate benchmark `δ = 0.5 × b₀`), `holds` requires the 95% interval wholly above zero and point estimate `b ≥ δ`; `weakened_smaller` requires wholly above zero with `b < δ`; `weakened_uncertain` applies when the interval includes zero, reaches `δ`, and is at most 1.5 times the reference interval width; `indeterminate` applies if wider; and `does_not_hold` applies if wholly below zero or including zero while excluding `δ`. <!-- allow-num: −1, 0.5, 1.5 --> For fixed-margin equivalence rules (`T1-03` on `C2` and `C3-A` against the authors' 0.179 SD equivalence margin, with `C3-A` multiplied by −1 so positive denotes lower inclusion or valuing, and both interval bounds floored at −0.179 for a one-sided test), `holds` requires the floored 95% interval inside [−0.179, 0.179]; `does_not_hold` applies when the interval excludes zero and `b ≥ 0.179`; `weakened_uncertain` applies when it excludes zero with `b < 0.179`; otherwise `indeterminate`. <!-- allow-num: 0.179, −1, −0.179 --> For Bayes-factor rules (null-support BF₀₁ with claimed/moderate thresholds 10/3 for `C2`, `C5`, `SC1`, and `SC3`, and 3/3 for `C3-A` and `T1-09`; alternative-support BF₁₀ with thresholds 10/3 for `C4`), `holds` requires support at or above the claimed threshold, `weakened_smaller` at or above the moderate threshold, `does_not_hold` at or below the reciprocal of the moderate threshold, and `indeterminate` otherwise. <!-- allow-num: 10, 3 -->
+
+Each check leg takes the weakest rating among its required cells under `all` logic, and any cell failing sampler or bridge-sampling convergence checks (`G-MCMC` or `G-BRIDGE`) after the registered high-precision refit (`F1`) is marked `infeasible` and counts as `indeterminate`. The first matching tier assigns each overall focal rating from core legs only (`same_estimand`, focal target): no core leg or every core leg infeasible gives **Untested**; a `correction` leg that does not hold gives **Not supported**; an `equally_defensible` leg that does not hold gives **Fragile**; an `indeterminate` `correction` leg or all-`indeterminate` core legs give **Indeterminate**; any remaining weakened core leg or unresolved design/construct threat gives **Qualified**; otherwise **Robust** to the threats tested. Every focal target carries at least one unresolved threat, so none can reach **Robust**. Separate legs (`T1-07`, `T1-08`, `T1-09`, and secondary-target legs) never alter formal ratings. @stbl-summary gives the frozen formal scorecard from `results/verdicts.json`.
+
+::: {#stbl-lock}
+```{r}
 lk <- tbl_lock()
 lk <- rbind(lk, data.frame(Field = "GitHub release URL", Value = reg_release_url(), stringsAsFactors = FALSE))
 show_table(lk)
 ```
 
+Registration Record and Published GitHub Release
+:::
+
 ::: {.exhibit-note}
 *Note.* Registration occurred prior to unsealing raw data files. Zero post-registration amendments were filed.
 :::
 
+::: {#stbl-summary}
 ```{r}
-#| label: tbl-s-summary
-#| tbl-cap: "Formal Claim-Level Scorecard: Computational Reproduction, Registered Ratings, and Scope"
 show_table(tbl_summary())
 ```
 
-::: {.exhibit-note}
-*Note.* "Reproduced" reports targets matching within concordance tolerance out of all computable targets in the official native R rerun (`paper_vs_anchor`) prior to `T2-02` metadata harmonisation. The frozen `C3-A` planning scope quotes an approximate 42%–62% valuing ceiling range; exact observed Study 4–5 arm-by-item valuing proportions from `T1-03` (`r fmt_pct(cl$val_min, 1L)` to `r fmt_pct(cl$val_max, 1L)`) appear in Section C. <!-- allow-num: 42%, 62% -->
+Formal Claim-Level Scorecard: Computational Reproduction, Registered Ratings, and Scope
 :::
 
-@tbl-s-claims separates verbatim original excerpts and locators in `intake/paper.pdf` from the operational claims tested (`protocol/checks.json`), @tbl-s-checks gives every registered check specification, and @tbl-s-choices records pre- and post-result positions on all contested original choices alongside their articulated alternatives (counting each shared choice once across claims: three Errors, one Inferior, and eight Equally defensible).
+::: {.exhibit-note}
+*Note.* "Reproduced" reports targets matching within tolerance out of all computable targets in the original-code rerun prior to `T2-02` label harmonisation. "What was tested" reproduces the frozen pre-registered threat text (normalised to British spelling): references to "Table 3" mean Ballinger and Crocker's Table 3; references to a "four-fold" penalty reflect pre-registered phrasing, whereas main-text Section 4.2 clarifies that four free unit-normal slopes spread prior mass across four dimensions while allowing any magnitude pattern; the frozen `C3-A` scope quotes an approximate 42%–62% ceiling range (exact Study 4–5 values `r fmt_pct(cl$val_min, 1L)` to `r fmt_pct(cl$val_max, 1L)` appear in Section C). <!-- allow-num: 42%, 62% -->
+:::
 
+@stbl-claims separates verbatim original excerpts and accepted-manuscript page locators from the operational claims tested.
+
+::: {#stbl-claims}
 ```{r}
-#| label: tbl-s-claims
-#| tbl-cap: "Verbatim Original Claims, Operational Claims Tested, and Combination Logic"
 show_table(tbl_claims())
 ```
 
+Verbatim Original Claims, Operational Claims Tested, and Combination Logic
+:::
+
+::: {.exhibit-note}
+*Note.* Original wording is quoted verbatim (preserving US spelling) with PDF page locators from Ballinger and Crocker's accepted manuscript.
+:::
+
+@stbl-checks lists every registered check specification as locked prior to data access.
+
+::: {#stbl-checks}
 ```{r}
-#| label: tbl-s-checks
-#| tbl-cap: "Full Specification of Registered Checks, Standing, Estimand Relation, and Blinding"
 show_table(tbl_checks())
 ```
 
+Full Specification of Registered Checks, Standing, Estimand Relation, and Blinding
+:::
+
+::: {.exhibit-note}
+*Note.* Threat and change columns reproduce frozen pre-registered plan wording (normalised to British spelling). References to "Table 3" mean Ballinger and Crocker's Table 3. In `T1-02` and `T1-04`, frozen phrasing about a "four-fold" penalty is clarified in main-text Section 4.2 (spreading prior mass across four free slopes while allowing any magnitude pattern). In `T1-03`, the frozen shorthand "oriented" means multiplied by −1 where a negative slope denotes lower White inclusion or valuing. <!-- allow-num: −1 -->
+:::
+
+@stbl-choices records pre- and post-result positions on all contested original choices alongside their articulated alternatives (counting each shared choice once across claims: three Errors, one Inferior, and eight Equally defensible).
+
+::: {#stbl-choices}
 ```{r}
-#| label: tbl-s-choices
-#| tbl-cap: "Positions on Contested Original Choices and Articulated Alternatives"
 show_table(tbl_choices())
 ```
 
-::: {.exhibit-note}
-*Note.* Frozen `B1` basis text quotes the 1.15–1.98 SD range across a subset of Study 4 outcomes; across all `r ug$n_cols` tested Study 4 `Z*` columns on the all-record frame, observed SDs span `r fmt_num(ug$sd_min, 3L)` to `r fmt_num(ug$sd_max, 3L)` (Section C). <!-- allow-num: 1.15, 1.98 -->
+Positions on Contested Original Choices and Articulated Alternatives
 :::
 
-# B. Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
+::: {.exhibit-note}
+*Note.* Reproduces the frozen post-audit choice ledger (normalised to British spelling). Frozen `B1` basis text quotes the 1.15–1.98 SD range across a subset of Study 4 outcomes; across all `r ug$n_cols` tested Study 4 `Z*` columns on the all-record sample, observed SDs span `r fmt_num(ug$sd_min, 3L)` to `r fmt_num(ug$sd_max, 3L)` (Section C). Frozen `B2` basis text uses "four-fold Occam penalty" as shorthand for spreading prior mass across four slopes (main-text Section 4.2), and `B3` cites Ballinger and Crocker's original supplemental Table S3. <!-- allow-num: 1.15, 1.98 -->
+:::
 
-All `r repro_count("computable")` targets from @ballinger2021 were open and computable in native R (`anchor_mode = native`, `reproduction_scope = full`, `r fmt_int(repro_unavailable())` restricted or unavailable records); no cross-language script translation was required. Although local copies of all 15 released OSF R scripts required only file-path patches (`analysis/01_anchor/PATCHES.md`), the native runner (`analysis/01_anchor/run.R`) did not execute every script linearly from top to bottom. Instead, it evaluated focal target expressions in source order, skipped unrelated fits and workspace saves, computed pairwise Cohen's *d* in Studies 5–6 where scripts supplied only Tukey tests, and logged and continued past isolated non-focal script errors (`Year_c` referenced before assignment in Study 1 missingness tests, `Diversity.f` referenced before definition in Study 2 homogeneity checks, and an absent unstandardised `NegEmot` column in Study 6 ancillary diagnostics) that did not alter any focal target. Native fits retained the scripts' prior and seed arguments and pinned-library defaults (with RStan drawing fallback seeds for seeds overflowing signed 32-bit integers), whereas the registered checks explicitly specified release-era student-t(3, 0, 10) priors and replacement seed 20261209 for overflowing seeds (9 of 250 scripted `brm()` calls overflowed, 4 belonging to planned models). <!-- allow-num: 15, 32, 3, 0, 10, 20261209, 9, 250, 4 -->
+# B. Sample Flows and Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
 
-**Scoring, intervals, and Bayes factors across pipelines.** Readers reconciling the columns of @tbl-s-concordance should note three systematic pipeline differences (`analysis/01_anchor/PATCHES.md`, `analysis/02_recode/RECODE_NOTES.md`, `analysis/03_tier1/data.R`). First, the native rerun extracts posterior means, SDs, and 2.5%/97.5% equal-tailed quantiles (`summary(brmsfit)`) even where the original manuscript labels intervals "HDI", uses the supplied precomputed composites and reversed scores (`ZBelong_r`, `ZGPE_r`, verified by raw-plus-reversed sums equal to 8 across 9 available study-by-measure pairs and raw-to-Z correlations of 1 across 19 pairs, while item-level historical scoring and missing-item rules remain unverifiable because raw item-scoring scripts were not released), and computes Bayes factors via two default `brms::bridge_sampler()` calls. <!-- allow-num: 2.5%, 97.5%, 8, 9, 1, 19 --> Second, the clean-room recode computes shortest 95% highest posterior density intervals (`coda::HPDinterval`), recomputes within-study z-scores `(x - mean) / sd` from raw composites on each study's specified post-exclusion frame (eliminating Study 4's raw-unit scaling defect), and uses 5 `bridgesampling` repetitions. <!-- allow-num: 5 --> Third, the registered checks (Section C) report posterior means, use 95% equal-tailed intervals as deciding intervals with 95% highest-density intervals (`ggdist::hdi`) saved beside them, and run 10 `bridgesampling` repetitions. <!-- allow-num: 10 -->
+All `r repro_count("computable")` targets from Ballinger and Crocker [-@ballinger2021] were open and computable in original R (`anchor_mode = native`, `reproduction_scope = full`, `r fmt_int(repro_unavailable())` restricted or unavailable records); no cross-language script translation was required. @stbl-sampleflow summarises study-by-study sample sizes, exclusions, and pooled analysis denominators supporting the main-text Transparency Statement.
 
-**Pooled sample eligibility and denominators.** Combining the seven meta-analysis worksheets yields `r orig_val("meta_n_total")` pre-filter rows and `r fmt_int(anchor_flow_n("meta", "WR", "script data frame", line = 71L))` rows after `Race == 8`, retaining individual-study quality failures (`Master_Outlier == 1`: 37 in Study 3, 30 in Study 5, and 46 in Study 6 among `Race == 8` rows; `analysis/01_anchor/PATCHES.md`). Because Study 6p omitted `ZGPE_r`, the four-indicator pooled threat model fits *n* = `r fmt_int(t1_fit_n("T1-01", "meta_threat"))` complete cases across `r t1_fit_k("T1-01", "meta_threat")` studies (from `r fmt_int(anchor_flow_n("meta", "WR_CBMC", "script data frame"))` rows observed on the first three indicators). Outcome-specific pooled frames are: White inclusion *k* = `r t1_fit_k("T1-01", "meta_incl")`, *n* = `r fmt_int(t1_fit_n("T1-01", "meta_incl"))` (Studies 4, 5, 6, 6p, 7); White and minority valuing *k* = `r t1_fit_k("T1-01", "meta_wval")`, *n* = `r fmt_int(t1_fit_n("T1-01", "meta_wval"))` (Studies 4, 5, 6p, 7; Study 6 contributed inclusion and group valuing, not White or minority valuing); group differences valued *k* = `r t1_fit_k("T1-01", "meta_gdval")`, *n* = `r fmt_int(t1_fit_n("T1-01", "meta_gdval"))` (all 7 studies); ethnic identification *n* = `r fmt_int(t1_fit_n("T1-01", "mod_ethid"))` (6 studies); need to belong *n* = `r fmt_int(t1_fit_n("T1-01", "mod_ntb"))` (5 studies, omitting 3 and 6p); political ideology printed `r orig_val("t10_pol_bias_n")`, recomputed available on three threat outcomes `r fmt_int(anchor_val("t10_pol_bias_n"))`, and joint complete-case fitted *n* = `r fmt_int(t1_fit_n("T1-01", "mod_pol"))` (6 studies); and coworker race *n* = `r fmt_int(t1_fit_n("T1-02", "mod_cow"))` (Studies 2–3). <!-- allow-num: 8, 1, 37, 30, 46, 5, 6, 7, 3 -->
-
-**Concordance summary across all three comparison pairs.** For deterministic values, **Exact** requires agreement within half a printed rounding unit (±0.5 × 10^−d for d decimal places) and exact integer agreement for counts; for stochastic values, **Exact** allows half a printed unit plus 3 × MCSE. Values outside Exact with matching sign and inferential conclusion within the larger of 5% or one printed unit are **Minor deviation**; larger differences, sign flips, or count mismatches are **Material discrepancy**; values failing convergence or method-label gates are **Not reproducible**. <!-- allow-num: 0.5, 10, 3, 5% --> Across all `r repro_count("computable")` targets:
-
-- **Reported vs. native rerun (`paper_vs_anchor`):** `r repro_count("Exact")` Exact (`r repro_exact_printed()` at printed precision/inequality plus `r repro_exact_mcse()` within 3 × MCSE), `r repro_count("Minor deviation")` Minor deviations (`s4_gdval_df2`, `s5_gdval_d`, `t10_ethid_perf_b`), `r repro_count("Material discrepancy")` Material discrepancies on printed pooled counts (`r orig_val("t10_pol_bias_n")` vs. `r fmt_int(anchor_val("t10_pol_bias_n"))` for `t10_pol_*_n`; `r orig_val("t9_wval_n")` vs. `r fmt_int(anchor_val("t9_wval_n"))` for `t9_wval_n` and `t9_mval_n`, with no proven cause identified), and `r repro_count("Not reproducible")` Not reproducible (`r t2_02$total` from the `bayes_factor`/`bridge_sampling` metadata mismatch tested diagnostically in `T2-02` and `r n_div_notrepro` from direct MCMC convergence failures in `t10_cow_*`, `t10_ntb_*`, and `t9_mval_*`; after diagnostic retagging, `r n_post_retag_gate` targets still fail convergence gates, while native `t9_incl_b` and `t9_wval_b` passed convergence and matched `Exact`). <!-- allow-num: 3 -->
-- **Reported vs. clean-room recode (`paper_vs_recode`):** `r repro_count("Exact", "paper_vs_recode")` Exact, `r repro_count("Minor deviation", "paper_vs_recode")` Minor deviations, `r repro_count("Material discrepancy", "paper_vs_recode")` Material discrepancies, and `r repro_count("Not reproducible", "paper_vs_recode")` Not reproducible.
-- **Native rerun vs. clean-room recode (`anchor_vs_recode`):** `r repro_count("Exact", "anchor_vs_recode")` Exact, `r repro_count("Minor deviation", "anchor_vs_recode")` Minor deviations, `r repro_count("Material discrepancy", "anchor_vs_recode")` Material discrepancies, and `r repro_count("Not reproducible", "anchor_vs_recode")` Not reproducible.
-
-@tbl-s-paircounts reconciles Study 5 and Study 6 sample counts behind `B7` and `T1-07`, and @tbl-s-concordance gives the full value-by-value ledger across all three comparison pairs with pair-specific attributions.
-
+::: {#stbl-sampleflow}
 ```{r}
-#| label: tbl-s-paircounts
-#| tbl-cap: "Reconciliation of Study 5 and Study 6 Printed Pair Counts Against Scripted and Documented Samples"
+show_table(tbl_supp_sample_flow())
+```
+
+Sample Flows, Exclusions, and Pooled Analysis Denominators Across Studies 1–7
+:::
+
+::: {.exhibit-note}
+*Note.* Meta-analysis rows after `Race == 8` retain individual-study quality failures (`Master_Outlier == 1`: 37 in Study 3, 30 in Study 5, and 46 in Study 6). Moderator pooled denominators: ethnic identification *n* = `r fmt_int(t1_fit_n("T1-01", "mod_ethid"))` (6 studies), need to belong *n* = `r fmt_int(t1_fit_n("T1-01", "mod_ntb"))` (5 studies, omitting Study 3 and Study 6p), and coworker race *n* = `r fmt_int(t1_fit_n("T1-02", "mod_cow"))` (Studies 2–3). <!-- allow-num: 8, 1, 37, 30, 46, 6, 5 -->
+:::
+
+Although local copies of all 15 released OSF R scripts required only file-path edits (`analysis/01_anchor/PATCHES.md`), the rerun driver did not execute every script linearly from top to bottom. Instead, it evaluated focal target expressions in source order, skipped unrelated fits and workspace saves, computed pairwise Cohen's *d* in Studies 5–6 where scripts supplied only Tukey tests, and logged and continued past isolated non-focal script errors (`Year_c` referenced before assignment in Study 1 missingness tests, `Diversity.f` referenced before definition in Study 2 homogeneity checks, and an absent unstandardised `NegEmot` column in Study 6 ancillary diagnostics) that did not alter any focal target. Original-code fits retained the scripts' prior and seed arguments and pinned-library defaults (with `rstan` drawing fallback seeds for seeds overflowing signed 32-bit integers), whereas the registered checks explicitly specified release-era Student-*t*(3, 0, 10) priors and replacement seed 20261209 for overflowing seeds (9 of 250 scripted `brm()` calls overflowed, 4 belonging to planned models). <!-- allow-num: 15, 32, 3, 0, 10, 20261209, 9, 250, 4 -->
+
+**Scoring, intervals, and Bayes factors across implementations.** Readers reconciling @stbl-concordance should note three systematic differences across implementations. First, the original-code rerun extracts posterior means, SDs, and 2.5%/97.5% equal-tailed quantiles (`summary(brmsfit)`) even where the original manuscript labels intervals "HDI", uses supplied precomputed composites and reversed scores (`ZBelong_r`, `ZGPE_r`, verified by raw-plus-reversed sums equal to 8 across 9 available study-by-measure pairs and raw-to-Z correlations of 1 across 19 pairs, while historical item-level scoring remains unverifiable because raw item-scoring scripts were not released), and computes Bayes factors via two default `brms::bridge_sampler()` calls. <!-- allow-num: 2.5%, 97.5%, 8, 9, 1, 19 --> Second, the independent recode computes shortest 95% highest posterior density intervals (`coda::HPDinterval`), recomputes within-study *z*-scores `(x - mean) / sd` from raw composites on each study's specified post-exclusion sample (eliminating Study 4's raw-unit scaling defect), and uses 5 `bridgesampling` repetitions. <!-- allow-num: 5 --> Third, the registered checks (Section C) report posterior means, use 95% equal-tailed intervals as deciding intervals with 95% highest-density intervals (`ggdist::hdi`) saved beside them, and run 10 `bridgesampling` repetitions. <!-- allow-num: 10 -->
+
+**Concordance summary across all three comparison pairs.** For deterministic values, **Exact** requires agreement within half a printed rounding unit (±0.5 × 10⁻ᵈ for *d* decimal places) and exact integer agreement for counts; for stochastic values, **Exact** allows half a printed unit plus 3 × MCSE. Values outside Exact with matching sign and inferential conclusion within the larger of 5% or one printed unit are **Minor deviation**; larger differences, sign flips, or count mismatches are **Material discrepancy**; values failing convergence or method-label gates are **Not reproducible**. <!-- allow-num: 0.5, 10, 3, 5% --> Across all `r repro_count("computable")` targets:
+
+- **Paper vs. original code (`P/O`):** `r repro_count("Exact")` Exact (`r repro_exact_printed()` at printed precision/inequality plus `r repro_exact_mcse()` within 3 × MCSE), `r repro_count("Minor deviation")` Minor deviations (`s4_gdval_df2`, `s5_gdval_d`, `t10_ethid_perf_b`), `r repro_count("Material discrepancy")` Material discrepancies on printed pooled counts (`r orig_val("t10_pol_bias_n")` vs. `r fmt_int(anchor_val("t10_pol_bias_n"))` for `t10_pol_*_n`; `r orig_val("t9_wval_n")` vs. `r fmt_int(anchor_val("t9_wval_n"))` for `t9_wval_n` and `t9_mval_n`, with no proven cause identified), and `r repro_count("Not reproducible")` Not reproducible (`r t2_02$total` from the `bayes_factor`/`bridge_sampling` label mismatch tested diagnostically in `T2-02` and `r n_div_notrepro` from direct MCMC convergence failures in `t10_cow_*`, `t10_ntb_*`, and `t9_mval_*`; after diagnostic label harmonisation, `r n_post_retag_gate` rerun targets still fail convergence checks, while rerun `t9_incl_b` and `t9_wval_b` converged and matched `Exact`). <!-- allow-num: 3 -->
+- **Paper vs. independent recode (`P/R`):** `r repro_count("Exact", "paper_vs_recode")` Exact, `r repro_count("Minor deviation", "paper_vs_recode")` Minor deviations, `r repro_count("Material discrepancy", "paper_vs_recode")` Material discrepancies, and `r repro_count("Not reproducible", "paper_vs_recode")` Not reproducible.
+- **Original code vs. independent recode (`O/R`):** `r repro_count("Exact", "anchor_vs_recode")` Exact, `r repro_count("Minor deviation", "anchor_vs_recode")` Minor deviations, `r repro_count("Material discrepancy", "anchor_vs_recode")` Material discrepancies, and `r repro_count("Not reproducible", "anchor_vs_recode")` Not reproducible.
+
+@stbl-paircounts reconciles Study 5 and Study 6 sample counts behind `B7` and `T1-07`.
+
+::: {#stbl-paircounts}
+```{r}
 show_table(tbl_supp_paircounts())
 ```
 
-::: {.exhibit-note}
-*Note.* Scripted arm-pair frames in Study 5 and Study 6 were built before applying race (`Race == 8`) and data-quality (`Master_Outlier == 0`) filters, explaining why Study 6's printed pair counts could not be subsets of its reported *N* = `r orig_val("s6_n")` sample. <!-- allow-num: 8, 0 -->
+Reconciliation of Study 5 and Study 6 Printed Pair Counts Against Scripted and Documented Samples
 :::
 
+::: {.exhibit-note}
+*Note.* Scripted arm-pair subsets in Study 5 and Study 6 were built before applying race (`Race == 8`) and data-quality (`Master_Outlier == 0`) filters, explaining why Study 6's printed pair counts could not be subsets of its reported *N* = `r orig_val("s6_n")` sample. <!-- allow-num: 8, 0 -->
+:::
+
+@stbl-concordance-key defines the ten keyed attribution codes (`K1`–`K10`) used in the full value-by-value concordance ledger (@stbl-concordance).
+
+::: {#stbl-concordance-key}
 ```{r}
-#| label: tbl-s-concordance
-#| tbl-cap: "Value-by-Value Concordance Across Paper, Original R Code, and Clean-Room Recode"
+show_table(tbl_concordance_key())
+```
+
+Key to Concordance Attribution Codes Used in Table S10
+:::
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#pagebreak()
+#set page(flipped: true, margin: (x: 1.2cm, y: 1.4cm))
+#show table: set text(size: 7.2pt, hyphenate: false)
+#set table(inset: (x: 3pt, y: 2.5pt))
+```
+:::
+
+::: {#stbl-concordance}
+```{r}
 show_table(tbl_concordance())
 ```
 
+Value-by-Value Concordance Across Paper, Original R Code, and Independent Recode
+:::
+
 ::: {.exhibit-note}
-*Note.* Each attribution is prefixed by the comparison pair(s) it addresses (`[Paper vs original]`, `[Paper vs recode]`, `[Original vs recode]`), separating gate/eligibility causes (method-label gate, convergence gate) from numerical-source isolation (`T2-01` Study 1 age coding). Multi-cause differences between the native rerun and clean-room recode remain unattributed without single-change isolation.
+*Note.* Comparison pairs: `P/O` = Paper vs. original R code; `P/R` = Paper vs. independent recode; `O/R` = Original R code vs. recode. Status abbreviations: `Minor` = Minor deviation; `Material` = Material discrepancy; `Not repro.` = Not reproducible. Cause keys `K1`–`K10` are defined in @stbl-concordance-key, with parenthetical pair tags showing which comparison(s) each cause addresses.
+:::
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#pagebreak()
+#set page(flipped: false, margin: (x: 2.0cm, y: 2.2cm))
+#show table: set text(size: 8.5pt, hyphenate: false)
+#set table(inset: (x: 4pt, y: 4pt))
+```
 :::
 
 # C. Full Output and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
 
-@tbl-s-tier1 reports every deciding cell across all `r n_checks()` registered checks (`r cells_n$eligible` eligible and `r cells_n$infeasible` infeasible cells out of `r cells_n$total` total) using the exact decision statistic, threshold or margin, and reference/alternative gate status that determined each label. Secondary outputs outside the `r cells_n$total`-cell grid appear in @tbl-s-twostage through @tbl-s-aux.
+@stbl-tier1 reports every deciding comparison across all `r n_checks()` registered checks (`r cells_n$eligible` eligible and `r cells_n$infeasible` infeasible cells out of `r cells_n$total` total) using the exact decision statistic, threshold or margin, and reference/alternative convergence status that determined each label. Secondary outputs outside the `r cells_n$total`-cell grid appear in @stbl-twostage through @stbl-aux.
 
-All Bayesian checks used pinned `brms` (2.22.0), `rstan` (2.32.7), and `bridgesampling` (1.2-1), with 4 chains, 10,000 iterations (5,000 warm-up, 20,000 retained draws; `adapt_delta = 0.99` in grouped models), explicit `student_t(3, 0, 10)` priors on residual and group-level SDs and `lkj(1)` on residual correlations with `set_rescor(TRUE)`, and `bridgesampling::bridge_sampler(method = "normal", repetitions = 10)` where `log BF10` is the difference of model-specific median log marginal likelihoods across the 10 repetitions. <!-- allow-num: 2.22.0, 2.32.7, 1.2-1, 4, 10,000, 5,000, 20,000, 0.99, 3, 0, 10, 1 --> Sampler failure (`G-MCMC` on a completed fit) triggered `F1` (`adapt_delta = 0.999`, `max_treedepth = 15`, 20,000 iterations / 10,000 warm-up); bridge-sampling spread failure (range of 10 log marginal likelihoods > 0.20) first triggered `method = "warp3"` on the same draws and only then `F1` followed by normal bridge sampling. <!-- allow-num: 0.999, 15, 0.20 --> Overflowing scripted seeds above 2,147,483,647 were replaced by 20261209; new fits used `20260000 + 100 × check + index`. <!-- allow-num: 2,147,483,647, 20261209, 20260000, 100 --> To make the full grid tractable without altering the posterior, `analysis/03_tier1/model.R` evaluated the Gaussian observation likelihood via an exact within-study QR sufficient-statistic rotation; independent verification on real pooled data (`N = 1,352`) in `review/step4_code_audit.md` (§4) confirmed maximum absolute log-posterior differences of at most 7.28 × 10^−12 and maximum absolute gradient differences of 1.910 × 10^−11 (`T1-02_mod_pol_alt`) and 2.342 × 10^−11 (`T1-04_mod_pol_comp1`) against uncompressed `brms`. <!-- allow-num: 1,352, 7.28, 10, −12, 1.910, 2.342, −11 -->
+All Bayesian checks used pinned `brms` (2.22.0), `rstan` (2.32.7), and `bridgesampling` (1.2-1), with 4 chains, 10,000 iterations (5,000 warm-up, 20,000 retained draws; `adapt_delta = 0.99` in grouped models), explicit `student_t(3, 0, 10)` priors on residual and group-level SDs and `lkj(1)` on residual correlations with `set_rescor(TRUE)`, and `bridgesampling::bridge_sampler(method = "normal", repetitions = 10)` where `log BF₁₀` is the difference of model-specific median log marginal likelihoods across the 10 repetitions. <!-- allow-num: 2.22.0, 2.32.7, 1.2-1, 4, 10,000, 5,000, 20,000, 0.99, 3, 0, 10, 1 --> Sampler convergence failure (`G-MCMC` on a completed fit) triggered `F1` (`adapt_delta = 0.999`, `max_treedepth = 15`, 20,000 iterations / 10,000 warm-up); bridge-sampling spread failure (range of 10 log marginal likelihoods > 0.20) first triggered `method = "warp3"` on the same draws and only then `F1` followed by normal bridge sampling. <!-- allow-num: 0.999, 15, 0.20 --> Overflowing scripted seeds above 2,147,483,647 were replaced by 20261209; new fits used `20260000 + 100 × check + index`. <!-- allow-num: 2,147,483,647, 20261209, 20260000, 100 --> To make the full grid tractable without altering the posterior, `analysis/03_tier1/model.R` evaluated the Gaussian observation likelihood via an exact within-study QR sufficient-statistic rotation; independent verification on real pooled data (*N* = 1,352) in `review/step4_code_audit.md` (§4) confirmed maximum absolute log-posterior differences of at most 7.28 × 10⁻¹² and maximum absolute gradient differences of 1.910 × 10⁻¹¹ (`T1-02_mod_pol_alt`) and 2.342 × 10⁻¹¹ (`T1-04_mod_pol_comp1`) against uncompressed `brms`. <!-- allow-num: 1,352, 7.28, 10, 1.910, 2.342 -->
 
 **Routes and causes of the `r cells_n$infeasible` infeasible cells.** No cell failed due to timeout or interruption, and the `r cells_n$infeasible` infeasible cells followed three distinct routes:
 
-1. **Direct primary + `F1` `G-MCMC` failures (16 cells):** `T1-01` (`meta_incl`, `meta_wval`, `meta_mval`, `mod_ntb`, `mod_pol`), `T1-02` (`meta_incl`, `meta_wval`, `mod_ethid`, `mod_ntb`, `mod_cow`, `meta_aim_threat`), `T1-04` (`mod_ethid`, `mod_ntb`, `mod_cow`), and `T1-05` (`meta_incl_rs`, `meta_wval_rs`) each completed primary and `F1` refits and failed `G-MCMC` due to post-warm-up divergent transitions (1 to 217 divergences). Near-zero between-study intercept variance on within-study z-scored outcomes under wide `student_t(3, 0, 10)` priors offers a plausible geometric explanation [@neal2003], though no registered isolation fit tested alternative nuisance priors. <!-- allow-num: 16, 1, 217, 3, 0, 10 -->
-2. **Inherited reference failure without new fits (2 cells):** `T1-03` (`meta_incl`, `meta_wval`) ran no new MCMC fits and inherited `F1` infeasibility from the corrected `T1-01` fits (note that in `T1-03`, `reported.meta_wval.delivered_gate_pass` is `true` while `source_gate_pass` on the corrected basis is `false`). <!-- allow-num: 2 -->
-3. **Completed `F2` fallback with failed reference (1 cell):** In `T1-05.meta_mval_rs`, the random-slope Bayesian model failed `F1`, triggering the registered `F2` fallback (two-stage frequentist REML, which completed cleanly at `r fmt_est_ci(t1_val("T1-05", "meta_mval_rs", "alternative", "estimate"), t1_val("T1-05", "meta_mval_rs", "alternative", "ci"))` SD; distinct from the ordinary two-stage REML cross-checks reported across all eight pooled outcomes in @tbl-s-twostage), yet the cell remained `infeasible` because its corrected reference fit (`T1-01` `meta_mval`) also failed `G-MCMC`. <!-- allow-num: 3, 1 -->
+1. **Direct primary + `F1` `G-MCMC` failures (16 cells):** `T1-01` (`meta_incl`, `meta_wval`, `meta_mval`, `mod_ntb`, `mod_pol`), `T1-02` (`meta_incl`, `meta_wval`, `mod_ethid`, `mod_ntb`, `mod_cow`, `meta_aim_threat`), `T1-04` (`mod_ethid`, `mod_ntb`, `mod_cow`), and `T1-05` (`meta_incl_rs`, `meta_wval_rs`) each completed primary and `F1` refits and failed `G-MCMC` due to post-warm-up divergent transitions (1 to 217 divergences). Near-zero between-study intercept variance on within-study *z*-scored outcomes under wide `student_t(3, 0, 10)` priors offers a plausible geometric explanation [@neal2003], though no registered isolation fit tested alternative nuisance priors. <!-- allow-num: 16, 1, 217, 3, 0, 10 -->
+2. **Inherited reference failure without new fits (2 cells):** `T1-03` (`meta_incl`, `meta_wval`) ran no new MCMC fits and inherited `F1` infeasibility from the rescaled `T1-01` fits (note that in `T1-03`, unrescaled `meta_wval` passed convergence whereas rescaled `meta_wval` did not). <!-- allow-num: 2 -->
+3. **Completed `F2` fallback with failed reference (1 cell):** In `T1-05.meta_mval_rs`, the random-slope Bayesian model failed `F1`, triggering the registered `F2` fallback (two-stage frequentist REML, which completed cleanly at `r fmt_est_ci(t1_val("T1-05", "meta_mval_rs", "alternative", "estimate"), t1_val("T1-05", "meta_mval_rs", "alternative", "ci"))` SD; distinct from the ordinary two-stage REML cross-checks reported across all eight pooled outcomes in @stbl-twostage), yet the cell remained `infeasible` because its rescaled reference fit (`T1-01` `meta_mval`) also failed `G-MCMC`. <!-- allow-num: 3, 1 -->
 
 **Operational specifications across checks (`T1-01` to `T1-09`).**
 
-- **`T1-01` (Study 4 rescaling):** All `r ug$n_fail` of `r ug$n_cols` tested `Z*` columns failed `|mean| ≤ 0.0001` and `|SD − 1| ≤ 0.0001` on both all-record and `Race == 8` frames in both files, with all-record SDs from `r fmt_num(ug$sd_min, 3L)` to `r fmt_num(ug$sd_max, 3L)`, unit slope (`r fmt_num(ug$slope_min, 3L)`) against raw composites (max absolute residual `r format(ug$max_resid, digits = 2)`), and a constant offset (shifted raw-unit scores; omitting parentheses as `X − mean/sd` is a consistent proposed mechanism, not an observed script). Study 5's four threat Z-columns passed on `frame = "all"` and failed on `Race == 8`, selecting `frame = "all"` (`(Z − mean) / SD` on all non-missing Study 4 records). For `s4_mval`, raw anchor draws (`r fmt_est_ci(t1_val("T1-01", "s4_mval", "raw_anchor", "estimate"), t1_val("T1-01", "s4_mval", "raw_anchor", "ci"), digits = 3L)`) were divided by the Study 4 frame SD so both sides are in SD units. <!-- allow-num: 0.0001, 1, 8 -->
-- **`T1-02` (Prior calibration):** Primary calibrated prior SD was the root sum of squares of 0.43 and 0.30, yielding 0.524 [@richard2003]; separate stress priors were `0.25` (main effects) and `0.262` (interactions), testing unconstrained two-sided alternatives (where `BF₀₁ < 1` favours non-zero effects in either direction, not directional increases). The separate directional all-positive encompassing-prior `BF₁₀` multiplies `BF₁₀` by the posterior probability that all four slopes are positive divided by 1/16. Across eligible `T1-02` comparisons with both estimators, Savage–Dickey cross-checks agreed with bridge sampling within `r fmt_num(max_savage_dickey_gap(), 3L)` log units (zero cells exceeded the 0.5 flag; distinct from the `r fmt_int(b11_checked_count())` passing-fit non-intercept coefficients checked for ETI vs. HDI agreement in `B11`). Four cells were flagged `threshold_adjacent` (within a factor of 1.25 of a rule threshold): `s4_threat`, `s6_threat`, `meta_threat`, and `s5_incl` (@tbl-s-t1-02-extra). <!-- allow-num: 0.43, 0.30, 0.524, 0.25, 0.262, 1, 16, 0.5, 1.25 -->
-- **`T1-03` (Equivalence and ceilings):** Used corrected `T1-01` draws with no refit, flooring 95% equal-tailed intervals at −0.179 (`C3-A` multiplied by −1); alternative margins (`±0.20`, `±0.10`), delivered-basis draws, single-study margins (`s2`–`s7`), and the unavailable Study 6p pilot margin appear in @tbl-s-t1-03-extra. Observed ceiling shares at scale maximum 7 across Study 4–5 valuing arms ranged from `r fmt_pct(cl$val_min, 1L)` to `r fmt_pct(cl$val_max, 1L)` (`s4` Whites valued `r fmt_pct(t1_rep("T1-03", "ceilings", "s4", "CB", "Whites_Valued", "share_at_max"), 1L)` CB / `r fmt_pct(t1_rep("T1-03", "ceilings", "s4", "MC", "Whites_Valued", "share_at_max"), 1L)` MC; `s4` minorities valued `r fmt_pct(t1_rep("T1-03", "ceilings", "s4", "CB", "Minorities_Valued", "share_at_max"), 1L)` / `r fmt_pct(t1_rep("T1-03", "ceilings", "s4", "MC", "Minorities_Valued", "share_at_max"), 1L)`; `s5` Whites valued `r fmt_pct(t1_rep("T1-03", "ceilings", "s5", "CB", "Whites_Valued", "share_at_max"), 1L)` / `r fmt_pct(t1_rep("T1-03", "ceilings", "s5", "MC", "Whites_Valued", "share_at_max"), 1L)`; `s5` minorities valued `r fmt_pct(t1_rep("T1-03", "ceilings", "s5", "CB", "Minorities_Valued", "share_at_max"), 1L)` / `r fmt_pct(t1_rep("T1-03", "ceilings", "s5", "MC", "Minorities_Valued", "share_at_max"), 1L)`), while White-inclusion ceilings ranged from `r fmt_pct(cl$inc_min, 1L)` to `r fmt_pct(cl$inc_max, 1L)`. <!-- allow-num: −0.179, −1, 0.20, 0.10, 7 -->
-- **`T1-04` (Single-indicator moderation mixture and timing):** Alternative `BF₁₀` averages four single-indicator interaction models (`normal(0, 1)`, `set_rescor(TRUE)`, fixing the other three interactions to zero). For `mod_pol`, component `BF₁₀` values were `r fmt_num(pol_bf10[1], 3L)` (bias), `r fmt_num(pol_bf10[2], 3L)` (belonging), `r fmt_num(pol_bf10[3], 3L)` (negative affect), and `r fmt_num(pol_bf10[4], 3L)` (performance). Full post-treatment timing and Study 7 counterbalancing estimates appear in @tbl-s-t1-04-timing: Study 4 need to belong dropped (`r fmt_est_ci(t1_rep("T1-04", "timing", "4", "ntb", "estimate"), t1_rep("T1-04", "timing", "4", "ntb", "ci"), digits = 3L)` SD), and in Study 7's counterbalanced order comparison no 95% interval excluded zero, with the largest order point estimate being `r fmt_est_ci(s7_pol_ord$estimate, s7_pol_ord$ci, digits = 3L)` SD for political ideology. <!-- allow-num: 0, 1 -->
-- **`T1-05` to `T1-09`:** `T1-05` added `(1 + DiversityCBMC.f | Study)` with companion priors `normal(0, 0.5)` on slope SD and `lkj(2)` on correlation (@tbl-s-twostage). `T1-06` fitted `lme4::lmer(y ~ Year_c + (1 | factor(Year)), REML = TRUE)` with Kenward–Roger SEs (`pbkrtest`), CR2 Satterthwaite cross-checks (`clubSandwich`), demographic-adjusted models, and Welch 2018-minus-2008 endpoint differences (@tbl-s-aux). `T1-07` evaluated documented post-exclusion pairs (`n = 169`, `138`, `145`), race-only pairs, and the separate four-arm Study 6 Tukey inclusion test (`N = 277`, `df = 273`, raw 1–7 scale; @tbl-s-aux). `T1-08` confirmed `[−0.5, 3]` coding on all three frames: Study 6 exclusions (`Master_Outlier == 0` alone without a race filter, `n =` `r t1_fit_n("T1-08", "s6_exclusions_aim")`), Study 6 all rows (`n =` `r t1_fit_n("T1-08", "s6_all_aim")`), and three-indicator pilot Study 6p (`n =` `r t1_fit_n("T1-08", "s6p_aim")`, lacking `ZGPE_r`), along with AIM inclusion models (@tbl-s-aux). `T1-09` averaged `Concerns_1` to `Concerns_3` (1–7, complete cases across all three items), **standardised that composite across all non-missing Study 4 rows on `frame = "all"` before applying the `Race == 8` analysis filter (`n =` `r t1_fit_n("T1-09", "s4_identity_concerns")`)**, and saved both the `normal(0, 0.524)` sensitivity fit and the Study 4 `±0.161` SD margin check (@tbl-s-aux). <!-- allow-num: 1, 0, 0.5, 2, 169, 138, 145, 277, 273, 1–7, −0.5, 3, 8, 0.524, 0.161 -->
+- **`T1-01` (Study 4 rescaling):** All `r ug$n_fail` of `r ug$n_cols` tested `Z*` columns failed `|mean| ≤ 0.0001` and `|SD − 1| ≤ 0.0001` on both all-record and `Race == 8` subsets in both files, with all-record SDs from `r fmt_num(ug$sd_min, 3L)` to `r fmt_num(ug$sd_max, 3L)`, unit slope (`r fmt_num(ug$slope_min, 3L)`) against raw composites (max absolute residual `r fmt_sci(ug$max_resid, 1L)`), and a constant offset (shifted raw-unit scores; omitting parentheses as `X − mean/sd` is a consistent proposed mechanism, not an observed script). Study 5's four threat Z-columns passed on all records and failed on `Race == 8`, selecting all non-missing Study 4 records for `(Z − mean) / SD`. For `s4_mval`, raw reference draws (`r fmt_est_ci(t1_val("T1-01", "s4_mval", "raw_anchor", "estimate"), t1_val("T1-01", "s4_mval", "raw_anchor", "ci"), digits = 3L)`) were divided by the Study 4 SD so both sides are in SD units. <!-- allow-num: 0.0001, 1, 8 -->
+- **`T1-02` (Prior calibration):** Primary calibrated prior SD was the root sum of squares of 0.43 and 0.30, yielding 0.524 [@richard2003]; separate stress priors were 0.25 (main effects) and 0.262 (interactions), testing unconstrained two-sided alternatives (where BF₀₁ < 1 favours non-zero effects in either direction, not directional increases). The separate directional all-positive encompassing-prior BF₁₀ multiplies BF₁₀ by the posterior probability that all four slopes are positive divided by 1/16. Across eligible `T1-02` comparisons with both estimators, Savage–Dickey cross-checks agreed with bridge sampling within `r fmt_num(max_savage_dickey_gap(), 3L)` log units (zero cells exceeded the 0.5 flag; distinct from the `r fmt_int(b11_checked_count())` passing-fit non-intercept coefficients checked for ETI vs. HDI agreement in `B11`). Four cells were flagged `threshold_adjacent` (within a factor of 1.25 of a rule threshold): `s4_threat`, `s6_threat`, `meta_threat`, and `s5_incl` (@stbl-t1-02-extra). <!-- allow-num: 0.43, 0.30, 0.524, 0.25, 0.262, 1, 16, 0.5, 1.25 -->
+- **`T1-03` (Equivalence and ceilings):** Used rescaled `T1-01` draws with no refit, flooring 95% equal-tailed intervals at −0.179 (`C3-A` multiplied by −1); alternative margins (±0.20, ±0.10), unrescaled draws, single-study margins (`s2`–`s7`), and the unavailable Study 6p pilot margin appear in @stbl-t1-03-extra. Observed ceiling shares at scale maximum 7 across Study 4–5 valuing arms ranged from `r fmt_pct(cl$val_min, 1L)` to `r fmt_pct(cl$val_max, 1L)` (`s4` Whites valued `r fmt_pct(t1_rep("T1-03", "ceilings", "s4", "CB", "Whites_Valued", "share_at_max"), 1L)` CB / `r fmt_pct(t1_rep("T1-03", "ceilings", "s4", "MC", "Whites_Valued", "share_at_max"), 1L)` MC; `s4` minorities valued `r fmt_pct(t1_rep("T1-03", "ceilings", "s4", "CB", "Minorities_Valued", "share_at_max"), 1L)` / `r fmt_pct(t1_rep("T1-03", "ceilings", "s4", "MC", "Minorities_Valued", "share_at_max"), 1L)`; `s5` Whites valued `r fmt_pct(t1_rep("T1-03", "ceilings", "s5", "CB", "Whites_Valued", "share_at_max"), 1L)` / `r fmt_pct(t1_rep("T1-03", "ceilings", "s5", "MC", "Whites_Valued", "share_at_max"), 1L)`; `s5` minorities valued `r fmt_pct(t1_rep("T1-03", "ceilings", "s5", "CB", "Minorities_Valued", "share_at_max"), 1L)` / `r fmt_pct(t1_rep("T1-03", "ceilings", "s5", "MC", "Minorities_Valued", "share_at_max"), 1L)`), while White-inclusion ceilings ranged from `r fmt_pct(cl$inc_min, 1L)` to `r fmt_pct(cl$inc_max, 1L)`. <!-- allow-num: −0.179, −1, 0.20, 0.10, 7 -->
+- **`T1-04` (Single-indicator moderation mixture and timing):** Alternative BF₁₀ averages four single-indicator interaction models (`normal(0, 1)`, `set_rescor(TRUE)`, fixing the other three interactions to zero). For `mod_pol`, component BF₁₀ values were `r fmt_num(pol_bf10[1], 3L)` (bias), `r fmt_num(pol_bf10[2], 3L)` (belonging), `r fmt_num(pol_bf10[3], 3L)` (negative affect), and `r fmt_num(pol_bf10[4], 3L)` (performance), corresponding to component BF₀₁ values of `r fmt_num(1 / pol_bf10[1], 2L)`, `r fmt_num(1 / pol_bf10[2], 2L)`, `r fmt_num(1 / pol_bf10[3], 2L)`, and `r fmt_num(1 / pol_bf10[4], 2L)`. Full post-treatment timing and Study 7 counterbalancing estimates appear in @stbl-t1-04-timing: Study 4 need to belong dropped (`r fmt_est_ci(t1_rep("T1-04", "timing", "4", "ntb", "estimate"), t1_rep("T1-04", "timing", "4", "ntb", "ci"), digits = 3L)` SD), and in Study 7's counterbalanced order comparison no 95% interval excluded zero, with the largest order point estimate being `r fmt_est_ci(s7_pol_ord$estimate, s7_pol_ord$ci, digits = 3L)` SD for political ideology. <!-- allow-num: 0, 1 -->
+- **`T1-05` to `T1-09`:** `T1-05` added `(1 + DiversityCBMC.f | Study)` with companion priors `normal(0, 0.5)` on slope SD and `lkj(2)` on correlation (@stbl-twostage). `T1-06` fitted `lme4::lmer(y ~ Year_c + (1 | factor(Year)), REML = TRUE)` with Kenward–Roger SEs (`pbkrtest`), CR2 Satterthwaite cross-checks (`clubSandwich`), demographic-adjusted models, and Welch 2018-minus-2008 endpoint differences (@stbl-aux). `T1-07` evaluated documented post-exclusion pairs (*n* = 169, 138, 145), race-only pairs, and the separate four-arm Study 6 Tukey inclusion test (*N* = 277, *df* = 273, raw 1–7 scale; @stbl-aux). `T1-08` confirmed [−0.5, 3] coding on all three samples: Study 6 exclusions (`Master_Outlier == 0` alone without a race filter, *n* = `r t1_fit_n("T1-08", "s6_exclusions_aim")`), Study 6 all rows (*n* = `r t1_fit_n("T1-08", "s6_all_aim")`), and three-indicator pilot Study 6p (*n* = `r t1_fit_n("T1-08", "s6p_aim")`, lacking `ZGPE_r`), along with AIM inclusion models (@stbl-aux). `T1-09` averaged `Concerns_1` to `Concerns_3` (1–7, complete cases across all three items), **standardised that composite across all non-missing Study 4 rows before applying the `Race == 8` analysis filter (*n* = `r t1_fit_n("T1-09", "s4_identity_concerns")`)**, and saved both the `normal(0, 0.524)` sensitivity fit and the Study 4 ±0.161 SD margin check (@stbl-aux). <!-- allow-num: 1, 0, 0.5, 2, 169, 138, 145, 277, 273, 1–7, −0.5, 3, 8, 0.524, 0.161 -->
 
+::: {#stbl-tier1}
 ```{r}
-#| label: tbl-s-tier1
-#| tbl-cap: "Full Deciding-Cell Results Across All Nine Registered Checks"
 show_table(tbl_tier1())
 ```
 
-::: {.exhibit-note}
-*Note.* Each row displays the exact decision statistic and rule threshold or margin (`δ`) used by `scripts/verdict_engine.py`: `BF₀₁` for null-claim Bayes-factor legs, `BF₁₀` for `T1-07-C4`, point estimates with 95% equal-tailed intervals (and floored bounds) for equivalence legs (`C3-A` multiplied by −1), and point estimates with 95% intervals for directional legs (`harm_linear` multiplied by −1 so positive = declining harm). Failed `G-MCMC` fits are explicitly flagged. <!-- allow-num: −1 -->
+Full Deciding-Cell Results Across All Nine Registered Checks
 :::
 
-@tbl-s-twostage reports frequentist two-stage REML cross-checks across all eight pooled outcomes (including the registered `F2` fallback for `meta_mval_rs`).
+::: {.exhibit-note}
+*Note.* Each row displays the decision statistic and rule threshold or margin used to compute formal ratings: BF₀₁ for null-claim Bayes-factor checks, BF₁₀ for `T1-07-C4`, point estimates with 95% equal-tailed intervals (and floored bounds) for equivalence checks (`C3-A` multiplied by −1), and point estimates with 95% intervals for directional checks (`harm_linear` multiplied by −1 so positive denotes declining harm). Failed `G-MCMC` fits are flagged explicitly. <!-- allow-num: −1 -->
+:::
 
+@stbl-twostage reports frequentist two-stage REML cross-checks across all eight pooled outcomes (including the registered `F2` fallback for `meta_mval_rs`).
+
+::: {#stbl-twostage}
 ```{r}
-#| label: tbl-s-twostage
-#| tbl-cap: "Two-Stage Frequentist Random-Effects (REML, Knapp–Hartung) Cross-Checks Across Pooled Outcomes"
 show_table(tbl_supp_twostage())
 ```
 
-::: {.exhibit-note}
-*Note.* Source: `results/tier1/T1-05.json -> reported.<cell>.two_stage.<outcome>`. Each study-level slope was estimated by OLS on within-study standardised outcomes (Study 4 rescaled) and pooled with `metafor::rma(method = "REML", test = "knha")`. Positive values denote higher threat for the first four outcomes or greater inclusion and valuing for the last four outcomes. Only `meta_mval_rs` served as a registered `F2` fallback; the remaining seven rows are diagnostic cross-checks.
+Two-Stage Frequentist Random-Effects (REML, Knapp–Hartung) Cross-Checks Across Pooled Outcomes
 :::
 
-@tbl-s-t1-02-extra lists the secondary prior-sensitivity stress tests, directional all-positive Bayes factors, and Savage–Dickey cross-checks saved under `T1-02`.
+::: {.exhibit-note}
+*Note.* Study-level slopes were estimated by OLS on within-study standardised outcomes (Study 4 rescaled) and pooled with `metafor::rma(method = "REML", test = "knha")`. Positive values denote higher threat for the first four outcomes or greater inclusion and valuing for the last four outcomes. Only `meta_mval_rs` served as a registered `F2` fallback; the remaining seven rows are diagnostic cross-checks.
+:::
 
+@stbl-t1-02-extra lists the secondary prior-sensitivity stress tests, directional all-positive Bayes factors, and Savage–Dickey cross-checks saved under `T1-02`.
+
+::: {#stbl-t1-02-extra}
 ```{r}
-#| label: tbl-s-t1-02-extra
-#| tbl-cap: "Secondary Prior-Sensitivity Outputs: Stress Priors, Directional Bayes Factors, and Savage–Dickey Cross-Checks (T1-02)"
 show_table(tbl_supp_t1_02_extra())
 ```
 
-::: {.exhibit-note}
-*Note.* Source: `results/tier1/T1-02.json -> reported.<cell>.{alternative,stress}`. Stress priors use SD `0.25` (main effects) and `0.262` (interactions) on two-sided unconstrained models (`BF₀₁ < 1` favours non-zero effects in either direction). Directional all-positive `BF₁₀` applies the encompassing-prior restriction at SD `0.524`. <!-- allow-num: 0.25, 0.262, 1, 0.524 -->
+Secondary Prior-Sensitivity Outputs: Stress Priors, Directional Bayes Factors, and Savage–Dickey Cross-Checks (T1-02)
 :::
 
-@tbl-s-t1-03-extra reports alternative equivalence margins, delivered-basis draws, single-study estimates, gate flags, and the unavailable Study 6p pilot margin from `T1-03`.
+::: {.exhibit-note}
+*Note.* Stress priors use SD 0.25 (main effects) and 0.262 (interactions) on two-sided unconstrained models (BF₀₁ < 1 favours non-zero effects in either direction). Directional all-positive BF₁₀ applies the encompassing-prior restriction at SD 0.524. <!-- allow-num: 0.25, 0.262, 1, 0.524 -->
+:::
 
+@stbl-t1-03-extra reports alternative equivalence margins, unrescaled draws, single-study estimates, convergence flags, and the unavailable Study 6p pilot margin from `T1-03`.
+
+::: {#stbl-t1-03-extra}
 ```{r}
-#| label: tbl-s-t1-03-extra
-#| tbl-cap: "Secondary Equivalence Outputs: Alternative Margins, Delivered-Basis Draws, Single-Study Estimates, and Pilot Status (T1-03)"
 show_table(tbl_supp_t1_03_extra())
 ```
 
-::: {.exhibit-note}
-*Note.* Source: `results/tier1/T1-03.json -> reported.<target>` and `reported.pilot_study_margin`. Pooled `meta_incl` and `meta_wval` (and single-study `*_incl`, `*_wval`) are multiplied by −1 so positive denotes less inclusion or valuing. All 95% intervals shown are unfloored equal-tailed intervals (ETI) alongside highest-density intervals (HDI). <!-- allow-num: −1 -->
+Secondary Equivalence Outputs: Alternative Margins, Unrescaled Draws, Single-Study Estimates, and Pilot Status (T1-03)
 :::
 
-@tbl-s-t1-04-timing summarises the post-treatment moderator policy shifts across Studies 2–7 and the Study 7 counterbalanced order diagnostics saved under `T1-04`.
+::: {.exhibit-note}
+*Note.* Pooled `meta_incl` and `meta_wval` (and single-study `*_incl`, `*_wval`) are multiplied by −1 so positive denotes less inclusion or valuing. All 95% intervals shown are unfloored equal-tailed intervals (ETI) alongside highest-density intervals (HDI). "Original Table S3 margin" refers to Ballinger and Crocker's online supplemental Table S3. <!-- allow-num: −1 -->
+:::
 
+@stbl-t1-04-timing summarises the post-treatment moderator policy shifts across Studies 2–7 and the Study 7 counterbalanced order diagnostics saved under `T1-04`.
+
+::: {#stbl-t1-04-timing}
 ```{r}
-#| label: tbl-s-t1-04-timing
-#| tbl-cap: "Post-Treatment Moderator Policy Shifts and Study 7 Counterbalanced Order Diagnostics (T1-04)"
 show_table(tbl_supp_t1_04_timing())
 ```
 
-::: {.exhibit-note}
-*Note.* Source: `results/tier1/T1-04.json -> reported.timing.<study>.<moderator>` and `reported.timing.study7_counterbalance.<moderator>.{after,order}`. Two-sample Welch 95% confidence intervals on standardised moderator scores; diagnostic only (no formal verdict).
+Post-Treatment Moderator Policy Shifts and Study 7 Counterbalanced Order Diagnostics (T1-04)
 :::
 
-@tbl-s-aux collects the auxiliary registered outputs saved outside the deciding-cell grid in `T1-06` through `T1-09`.
+::: {.exhibit-note}
+*Note.* Two-sample Welch 95% confidence intervals on standardised moderator scores; diagnostic only (no formal verdict).
+:::
 
+@stbl-aux collects the auxiliary registered outputs saved outside the deciding-cell grid in `T1-06` through `T1-09`.
+
+::: {#stbl-aux}
 ```{r}
-#| label: tbl-s-aux
-#| tbl-cap: "Auxiliary Registered Outputs Outside the 55-Cell Grid (T1-06 to T1-09)"
 show_table(tbl_supp_aux_checks())
 ```
 
+Auxiliary Registered Outputs Outside the Deciding-Cell Grid (T1-06 to T1-09)
+:::
+
 ::: {.exhibit-note}
-*Note.* Sources: `results/tier1/T1-06.json` through `T1-09.json` at the exact field paths listed. All intervals are 95% (Kenward–Roger / CR2 Satterthwaite / Welch / Tukey HSD for frequentist rows; equal-tailed credible intervals for Bayesian rows, with HDI added for `T1-09`).
+*Note.* All intervals are 95% (Kenward–Roger, CR2 Satterthwaite, Welch, or Tukey HSD for frequentist rows; equal-tailed credible intervals for Bayesian rows, with HDI added for `T1-09`).
 :::
 
 # D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
 
-Two retrospective diagnostics were registered in `protocol/tier2_tickets.md` after computational reproduction and before Step 4A execution; neither alters any official concordance count, registered check, or claim rating (@tbl-s-tier2). First, `T2-01` isolated how Study 1 coded the `r fmt_int(t2_val("T2-01", "oldest_age_records"))` GSS respondents aged 89 or older (excluded in the original script vs. coded 89 in the clean-room recode). <!-- allow-num: 89 --> Under matching age coding, each diagnostic refit reproduced **its own saved pipeline** to machine precision (maximum absolute difference `r format(t2_val("T2-01", "models", "lower_endpoint", "s1_zs_lin_ctrl", "max_abs_difference_from_saved"), digits = 2)` vs. saved recode and `r fmt_num(t2_val("T2-01", "models", "excluded", "s1_zs_lin_ctrl", "max_abs_difference_from_saved"), 0L)` vs. saved native rerun). The two pipelines themselves differ by `r fmt_est_ci(t2_01_sup$estimate, t2_01_sup$ci, digits = 6L)` SD/year² for adjusted support curvature (`s1_aa_quad_ctrl`, lower-endpoint 89 minus exclusion) and `r fmt_est_ci(t2_01_hrm$estimate, t2_01_hrm$ci, digits = 6L)` SD/year for adjusted perceived harm (`s1_zs_lin_ctrl`), computed via paired respondent-level sandwich intervals conditional on outcome scaling (`results/tier2/T2-01.json -> lower_endpoint_minus_excluded`). `T2-01` identifies the computational source of the inter-pipeline gap, not respondents' true ages.
+Two retrospective diagnostics were registered in `protocol/tier2_tickets.md` after computational reproduction and before Step 4A execution; neither alters any official concordance count, registered check, or claim rating (@stbl-tier2). First, `T2-01` isolated how Study 1 coded the `r fmt_int(t2_val("T2-01", "oldest_age_records"))` GSS respondents aged 89 or older (excluded in the original script vs. coded 89 in the independent recode). <!-- allow-num: 89 --> Under matching age coding, each diagnostic refit reproduced **its own saved implementation** to machine precision (maximum absolute difference `r fmt_sci(t2_val("T2-01", "models", "lower_endpoint", "s1_zs_lin_ctrl", "max_abs_difference_from_saved"), 1L)` vs. saved recode and `r fmt_num(t2_val("T2-01", "models", "excluded", "s1_zs_lin_ctrl", "max_abs_difference_from_saved"), 0L)` vs. saved original-code rerun). The two implementations themselves differ by `r fmt_est_ci(t2_01_sup$estimate, t2_01_sup$ci, digits = 6L)` SD/year² for adjusted support curvature (`s1_aa_quad_ctrl`, lower-endpoint 89 minus exclusion) and `r fmt_est_ci(t2_01_hrm$estimate, t2_01_hrm$ci, digits = 6L)` SD/year for adjusted perceived harm (`s1_zs_lin_ctrl`), computed via paired respondent-level sandwich intervals conditional on outcome scaling. `T2-01` identifies the computational source of the inter-implementation gap, not respondents' true ages.
 
-Second, `T2-02` was a metadata-only diagnostic that harmonised the generic target-table metadata tag `bayes_factor` (distinct from the Methods text's specific mention of Savage–Dickey on p. 30) against `bridge_sampling` in memory without altering any MCMC draw, point estimate, or convergence flag. Across `r t2_val("T2-02", "comparisons_changed")` changed comparisons in both pipelines, `r t2_02$exact` of `r t2_02$total` affected native-rerun targets moved from `Not reproducible` to `Exact` (diagnostic count `r repro_exact_harm` of `r repro_count("computable")`), `r t2_02$minor` (`t9_gdval_bf01`) moved to `Minor deviation`, and `r t2_02$notrepro` remained `Not reproducible` due to convergence failures (leaving `r n_post_retag_gate` native targets failing convergence gates after retagging: the `r n_div_notrepro` direct diagnostic failures plus those `r t2_02$notrepro` Bayes-factor targets).
+Second, `T2-02` was a metadata-only diagnostic that harmonised the generic target-table label `bayes_factor` (distinct from the original Methods text's specific mention of Savage–Dickey on p. 30) against `bridge_sampling` in memory without altering any MCMC draw, point estimate, or convergence flag. Across `r t2_val("T2-02", "comparisons_changed")` changed comparisons in both implementations, `r t2_02$exact` of `r t2_02$total` affected original-code targets moved from `Not reproducible` to `Exact` (diagnostic count `r repro_exact_harm` of `r repro_count("computable")`), `r t2_02$minor` (`t9_gdval_bf01`) moved to `Minor deviation`, and `r t2_02$notrepro` remained `Not reproducible` due to convergence failures (leaving `r n_post_retag_gate` rerun targets failing convergence checks after harmonisation: the `r n_div_notrepro` direct failures plus those `r t2_02$notrepro` Bayes-factor targets).
 
 Six data-aware external review candidates quarantined in `protocol/postlock_external_candidates.md` (`PX-01` through `PX-06`, covering GSS survey weights and ballot denominators, GSS item construct scope, period-vs.-cohort identification, bundled employment-rule cues, shared-impression confounding in separate group ratings, and entangled exclusion cues in Study 6) were triaged in `protocol/tier2_tickets.md` solely as non-identifiable post-lock scope qualifications; none was promoted to Tier 1 or altered any verdict. <!-- allow-num: 01, 06 -->
 
+::: {#stbl-tier2}
 ```{r}
-#| label: tbl-s-tier2
-#| tbl-cap: "Retrospective Diagnostics Opened After Plan Registration"
 show_table(tbl_tier2())
 ```
 
+Retrospective Diagnostics Opened After Plan Registration
+:::
+
 # E. External Review Audit, Proposals Considered, and Dissent {.unnumbered #sec-supp-considered}
 
-An independent external review was launched using ReviScope (version `r reviscope_engine()`, profile `social_psychology`) on the manuscript and supplement PDFs alone, spanning `r reviscope_stages()` stages and `r fmt_int(reviscope_calls())` tool calls (reviewer, verifier, and auditor models listed in Section F). Before planning models saw any external critique, an independent LLM tool-log auditor inspected every tool call in `provenance/reviscope.json`. That audit documented a partial boundary breach: while `r reviscope_n_blind()` of `r reviscope_n_findings()` eligible findings were verified `outcome_blind` (with unfinished fetches in `review-blind_spots` and a startup-failed editorial stage affecting no eligible findings, yielding ten pre-registration external candidates `X-01` to `X-10`), one verification session (`verification-design-1`) accessed OSF `z4umr` and read the original Study 1 R script, causing all `r reviscope_n_aware()` batch-one design findings (`PX-01` to `PX-06`) to be classified `data_aware` and quarantined exclusively for post-lock scope qualification (Section D). Among `X-01` to `X-10`, `X-07` was adopted as sensitivity check `T1-09`; `X-02`, `X-03`, `X-04`, and `X-06` overlapped with planning memos or reported diagnostics (`T1-07`, `T1-04`, `T1-05`, `T1-06`); and `X-01`, `X-05`, `X-08`, `X-09`, and `X-10` were recorded as untestable design or construct limits. All nine registered checks carry `blinding = outcome_blind` in `protocol/checks.json` (none is `prior_informed`), while planning models had access to the published manuscript outcomes and the prior-knowledge inventory (`intake/prior_knowledge.md`, not withheld via `--blind-to-prior`). That inventory found zero published corrections, direct replications, or computational reanalyses; alongside @rios2022 and @ballinger2024, it noted Ballinger's (2018) Ohio State University master's thesis addressing the same comparison as prior related work with unknown sample overlap (not counted as independent replication evidence). <!-- allow-num: 1, 01, 06 -->
+An independent external review was launched using ReviScope (version `r reviscope_engine()`, profile `social_psychology`) on Ballinger and Crocker's [-@ballinger2021] manuscript and online supplement PDFs alone, spanning `r reviscope_stages()` stages and `r fmt_int(reviscope_calls())` tool calls (reviewer, verifier, and auditor models listed in Section F). Before planning models saw any external critique, an independent LLM tool-log auditor inspected every tool call in `provenance/reviscope.json`. That audit documented a partial boundary breach: while `r reviscope_n_blind()` of `r reviscope_n_findings()` eligible findings were verified `outcome_blind` (with unfinished fetches in `review-blind_spots` and a startup-failed editorial stage affecting no eligible findings, yielding ten pre-registration external candidates `X-01` to `X-10`), one verification session (`verification-design-1`) accessed OSF `z4umr` and read the original Study 1 R script, causing all `r reviscope_n_aware()` batch-one design findings (`PX-01` to `PX-06`) to be classified `data_aware` and quarantined exclusively for post-lock scope qualification (Section D). Among `X-01` to `X-10`, `X-07` was adopted as sensitivity check `T1-09`; `X-02`, `X-03`, `X-04`, and `X-06` overlapped with planning memos or reported diagnostics (`T1-07`, `T1-04`, `T1-05`, `T1-06`); and `X-01`, `X-05`, `X-08`, `X-09`, and `X-10` were recorded as untestable design or construct limits. All nine registered checks carry `blinding = outcome_blind` in `protocol/checks.json` (none is `prior_informed`), while planning models had access to the published manuscript outcomes and the literature inventory (`intake/prior_knowledge.md`). That inventory found zero published corrections, direct replications, or computational reanalyses; alongside @rios2022 and @ballinger2024, it noted Ballinger's (2018) Ohio State University master's thesis addressing the same comparison as prior related work with unknown sample overlap (not counted as independent replication evidence). <!-- allow-num: 1, 01, 06 -->
 
-@tbl-s-origin maps every registered check to its proposing blinded planning memo (with revealed model and focus) and blinding status, @tbl-s-considered lists proposals evaluated and omitted from execution, and @tbl-s-dissent records methodological disagreements resolved during plan synthesis.
+@stbl-origin maps every registered check to its proposing blinded planning memo (with revealed model and focus) and blinding status.
 
+::: {#stbl-origin}
 ```{r}
-#| label: tbl-s-origin
-#| tbl-cap: "Source Proposals and Blinding Status of Each Registered Check"
 show_table(tbl_origin())
 ```
 
+Source Proposals and Blinding Status of Each Registered Check
+:::
+
+@stbl-considered lists analytical proposals evaluated during planning and omitted from execution.
+
+::: {#stbl-considered}
 ```{r}
-#| label: tbl-s-considered
-#| tbl-cap: "Analytical Proposals Considered During Planning and Not Run"
 show_table(tbl_considered())
 ```
 
+Analytical Proposals Considered During Planning and Not Run
+:::
+
+@stbl-dissent records methodological disagreements resolved during plan synthesis.
+
+::: {#stbl-dissent}
 ```{r}
-#| label: tbl-s-dissent
-#| tbl-cap: "Recorded Methodological Disagreements and Resolutions During Plan Synthesis"
 show_table(tbl_dissent())
 ```
 
+Recorded Methodological Disagreements and Resolutions During Plan Synthesis
+:::
+
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
-@tbl-s-models lists the AI models, providers, reasoning-effort settings, completion status, and CRediT contributions across every pipeline role (including the independent ReviScope tool-log blinding auditor and distinguishing completed stages from assigned pending stages: Step 6C editorial review, Step 6D polish/packaging, Step 6E final gate, and Step 7 cold clean-room replay), and @tbl-s-packages lists the pinned R packages in the restored analysis environment (`env/packages.json`).
+@stbl-models lists the AI models, providers, reasoning-effort settings, completion status, and CRediT contributions across every pipeline role (including the independent ReviScope tool-log blinding auditor).
 
+::: {#stbl-models}
 ```{r}
-#| label: tbl-s-models
-#| tbl-cap: "AI Models, Providers, Effort Settings, Status, and CRediT Contributions by Pipeline Role"
 show_table(tbl_models())
 ```
 
+AI Models, Providers, Effort Settings, Status, and CRediT Contributions by Pipeline Role
+:::
+
+@stbl-packages lists the pinned R packages in the restored analysis environment (`env/packages.json`).
+
+::: {#stbl-packages}
 ```{r}
-#| label: tbl-s-packages
-#| tbl-cap: "Pinned R Analysis Packages"
-show_table(tbl_packages())
+show_table(tbl_packages_compact())
 ```
+
+Pinned R Analysis Packages
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

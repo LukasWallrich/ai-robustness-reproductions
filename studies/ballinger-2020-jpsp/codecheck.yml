@@ -3,19 +3,29 @@ version: https://codecheck.org.uk/spec/config/1.0/
 
 # Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
 paper:
-  title: "[[TO DRAFT: manuscript title]]"
+  title: "Multicultural Vignettes Raise Anticipated Bias and Lower Belonging: A Robustness Reproduction of Ballinger and Crocker (2021)"
   authors:
-    - name: "AI Robustness Reproduction Team"
+    - name: "AI Agent Team"
   reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
 
 manifest:
   - file: results/concordance.json
-    comment: "Reported values against the original code and the recode"
+    comment: "Reported values against the original R code and the independent recode (342 targets)"
   - file: results/verdicts.json
-    comment: "Check and claim verdicts"
+    comment: "Computed check and claim ratings across all six focal claims and nine registered checks"
+  - file: manuscript/figures/pooled-threat.png
+    comment: "Standalone pooled identity-threat figure generated from saved T1-03 results"
+  - file: manuscript/figures/survey-trends.png
+    comment: "Standalone GSS wave-means figure generated from saved T1-06 results"
   - file: manuscript/rendered/manuscript.html
-    comment: "Manuscript"
+    comment: "Self-contained HTML manuscript"
+  - file: manuscript/rendered/manuscript.pdf
+    comment: "Typeset PDF manuscript"
+  - file: manuscript/rendered/manuscript.docx
+    comment: "Word DOCX manuscript"
   - file: manuscript/rendered/supplement.html
-    comment: "Supplement"
+    comment: "Self-contained HTML supplement"
+  - file: manuscript/rendered/supplement.pdf
+    comment: "Typeset PDF supplement (Tables S1-S22, pages S1-S37)"
   - file: manuscript/rendered/manuscript_with_supplement.pdf
     comment: "Combined review PDF (manuscript + supplement)"

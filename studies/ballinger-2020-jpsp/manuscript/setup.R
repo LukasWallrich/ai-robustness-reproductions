@@ -27,6 +27,54 @@ fmt_bf01 <- function(bf10, digits = 2L) paste0("BF₀₁ = ", fmt_bf01_num(bf10,
 fmt_bf10_num <- function(bf10, digits = 2L) fmt_bf_val(bf10, digits)
 fmt_bf10 <- function(bf10, digits = 2L) paste0("BF₁₀ = ", fmt_bf10_num(bf10, digits))
 
+fmt_sci <- function(v, digits = 1L) {
+  v <- .repro_number(v)
+  if (v == 0) return("0")
+  exp10 <- floor(log10(abs(v)))
+  mant <- v / (10^exp10)
+  sup_map <- c("-" = "⁻", "0" = "⁰", "1" = "¹", "2" = "²", "3" = "³",
+               "4" = "⁴", "5" = "⁵", "6" = "⁶", "7" = "⁷", "8" = "⁸", "9" = "⁹")
+  exp_chars <- strsplit(as.character(exp10), "")[[1]]
+  exp_sup <- paste0(unname(sup_map[exp_chars]), collapse = "")
+  paste0(fmt_num(mant, digits), " × 10", exp_sup)
+}
+
+# Convert non-quoted display text to British English (preserving verbatim quotes and package names).
+.to_uk <- function(x) {
+  x <- as.character(x)
+  reps <- list(
+    c("\\bcolorblind\\b", "colourblind"),
+    c("\\bColorblind\\b", "Colourblind"),
+    c("\\bstandardized\\b", "standardised"),
+    c("\\bStandardized\\b", "Standardised"),
+    c("\\bstandardization\\b", "standardisation"),
+    c("\\bStandardization\\b", "Standardisation"),
+    c("\\bstandardizing\\b", "standardising"),
+    c("\\boperationalizations\\b", "operationalisations"),
+    c("\\boperationalization\\b", "operationalisation"),
+    c("\\bgeneralizing\\b", "generalising"),
+    c("\\bgeneralization\\b", "generalisation"),
+    c("\\bfavored\\b", "favoured"),
+    c("\\bfavors\\b", "favours"),
+    c("\\bfavoring\\b", "favouring"),
+    c("\\bfavorable\\b", "favourable"),
+    c("\\brecognize\\b", "recognise"),
+    c("\\brecognizes\\b", "recognises"),
+    c("\\borganization\\b", "organisation"),
+    c("\\borganizations\\b", "organisations"),
+    c("\\bmodeled\\b", "modelled"),
+    c("\\bmodeling\\b", "modelling"),
+    c("\\bbehavior\\b", "behaviour"),
+    c("\\bbehavioral\\b", "behavioural")
+  )
+  for (r in reps) {
+    x <- gsub(r[1], r[2], x, perl = TRUE)
+  }
+  # Restore quoted phrase "'moderately favored'" where it quotes the original paper verbatim.
+  x <- gsub("'moderately favoured'", "'moderately favored'", x, fixed = TRUE)
+  x
+}
+
 # Saved metadata summaries
 .reg_release <- jsonlite::read_json("../protocol/registration_release.json", simplifyVector = FALSE)
 .reviscope_meta <- jsonlite::read_json("../provenance/reviscope.json", simplifyVector = FALSE)
@@ -116,9 +164,11 @@ t1_03_ceiling_summary <- function() {
 b12_summary <- function() {
   basis <- .dig(.b()$verdicts$choices, "B12", "basis", what = "B12 basis")
   p_str <- regmatches(basis, regexpr("p = [0-9.]+e-[0-9]+", basis))
+  orig_raw <- regmatches(basis, regexpr("p = \\.[0-9]+", basis))
+  f_raw <- regmatches(basis, regexpr("F\\([0-9, ]+\\) = [0-9.]+", basis))
   list(
-    orig_p = regmatches(basis, regexpr("p = \\.[0-9]+", basis)),
-    f_stat = regmatches(basis, regexpr("F\\([0-9, ]+\\) = [0-9.]+", basis)),
+    orig_p = sub("^p", "*p*", orig_raw),
+    f_stat = sub("^F", "*F*", f_raw),
     p_num = as.numeric(sub("^p = ", "", p_str))
   )
 }
@@ -144,6 +194,10 @@ t1_04_mod_pol_comp <- function(idx) {
 
 t1_04_mod_pol_bf10 <- function() {
   unlist(t1_val("T1-04", "mod_pol", "alternative", "component_bf10"))
+}
+
+t1_04_mod_pol_bf01 <- function() {
+  1 / t1_04_mod_pol_bf10()
 }
 
 t1_07_inclusion_row <- function(idx) {
@@ -190,13 +244,12 @@ plot_headline_threat <- function() {
 
   par(mar = c(4.2, 12.2, 3.2, 1.2), mgp = c(2.4, 0.65, 0), tcl = -0.25, las = 1, family = "sans")
   plot(xlim, c(0.05, 5.95), type = "n", yaxt = "n", yaxs = "i", bty = "n",
-       ylab = "", xlab = "Multicultural minus colourblind policy (standardised SD units)")
+       ylab = "", xlab = "Multicultural minus colourblind policy (SD units)")
 
   abline(v = 0, col = "grey65", lwd = 1)
-  # Separate design-sensitivity references for pooled band (0.179) vs Study 4 band (0.161)
   segments(margin_pool, 1.38, margin_pool, 5.65, col = "#8B2635", lty = 2, lwd = 1.25)
-  text(margin_pool, 5.73, paste0("Pooled design margin (", fmt_num(margin_pool, 3L), ")"),
-       col = "#8B2635", cex = 0.82, font = 2, adj = c(0.45, 0))
+  text(margin_pool, 5.73, paste0("Pooled equivalence margin (", fmt_num(margin_pool, 3L), ")"),
+       col = "#8B2635", cex = 0.80, font = 2, adj = c(0.45, 0))
   segments(margin_s4, 0.08, margin_s4, 1.18, col = "#9A5B13", lty = 3, lwd = 1.35)
   text(margin_s4 - 0.015, 0.96, paste0("Study 4\nmargin (", fmt_num(margin_s4, 3L), ")"),
        col = "#9A5B13", cex = 0.74, font = 2, adj = c(1, 0.5))
@@ -238,7 +291,7 @@ plot_gss_waves <- function() {
     ttl <- if (i == 1) "Support for preferential hiring" else "Perceived harm to Whites"
     col_pt <- if (i == 1) "#1B3B6F" else "#2A8C82"
     plot(d$year, d$mean, type = "n", ylim = ylim, xaxt = "n", bty = "l",
-         xlab = "Survey year", ylab = "Wave mean (standardised SD units)", main = ttl, cex.main = 1.0)
+         xlab = "Survey year", ylab = "Wave mean (SD units)", main = ttl, cex.main = 1.0)
     axis(1, at = d$year, labels = d$year, cex.axis = 0.88)
     abline(h = 0, lty = 3, col = "grey65")
     lines(d$year, d$mean, col = col_pt, lwd = 1.6)
@@ -249,7 +302,7 @@ plot_gss_waves <- function() {
 
 # ---- Main-Text Tables ----
 
-# Override tbl_registered_checks() for plain-language reader-facing Table 1 (E03, E23)
+# Table 1: plain-language overview of all nine registered checks
 tbl_registered_checks <- function() {
   data.frame(
     `Registered check` = c(
@@ -260,26 +313,26 @@ tbl_registered_checks <- function() {
       "Study-level random policy slopes",
       "Survey wave-level variance",
       "Documented sample exclusions",
-      "All-inclusive policy contrast coding",
+      "All-inclusive contrast coding",
       "Study 4 identity-concerns contrast"
     ),
     `Assumption or threat tested` = c(
       "Study 4 outcomes remained on shifted raw units, mixing scales across studies and under unit-normal priors.",
       "Unit-normal priors on four slopes place wide mass on large effects, favouring the null even when indicators shift.",
-      "Absence was inferred from zero-spanning intervals and omnibus Bayes factors without bounding allowable increases.",
-      "Freeing four moderation slopes at once spreads prior mass across four dimensions when only one indicator may vary.",
+      "Absence was inferred from zero-spanning intervals and joint Bayes factors without bounding allowable increases.",
+      "Freeing four moderation slopes at once dilutes support when moderation occurs on only one indicator.",
       "Pooled models fitted random intercepts only, treating the policy slope as constant across studies.",
       "Respondent-level OLS ignored shared wave-level variance across six GSS waves (about four effective df).",
-      "Studies 5 and 6 built arm-pair frames before race and quality filters, fitting unfiltered samples.",
-      "Study 6 supplemental and Study 6p scripts coded AIM at 3 instead of +0.5, inflating null Bayes factors.",
+      "Studies 5 and 6 built arm-pair subsets before race and quality filters, fitting unfiltered samples.",
+      "Study 6 supplemental and Study 6p scripts coded the all-inclusive arm at 3 instead of +0.5, inflating null Bayes factors.",
       "Study 4 measured a three-item identity-concerns scale but reported only its correlations."
     ),
     `Scientific justification` = c(
       "Restores within-study SD units in Study 4 and pooled models.",
       "Tests sensitivity using the authors' cited social-psychology benchmark (SD 0.524).",
-      "Tests each pooled estimate against the authors' 0.179 SD design-sensitivity margin.",
+      "Tests each pooled estimate against the authors' 0.179 SD equivalence margin.",
       "Averages four single-indicator interaction models to detect single-outcome moderation.",
-      "Matches the paper's multilevel equations and quantifies cross-study heterogeneity.",
+      "Matches the original multilevel equations and quantifies cross-study heterogeneity.",
       "Accounts for wave shocks via random survey-year intercepts and Kenward–Roger df.",
       "Checks whether stated exclusions alter conclusions (sensitivity: changed estimand).",
       "Restores the intended one-unit contrast between standard and all-inclusive policies.",
@@ -301,60 +354,61 @@ tbl_registered_checks <- function() {
   )
 }
 
-# Table 2: explicit basis and single-change labelling across all rows (E01, E02, E11, E12)
+# Table 2: clean, self-contained summary table with comparable cells and plain wording (S08)
 tbl_headline_summary <- function() {
+  m_pool <- fmt_num(t1_val("T1-03", "meta_belong", "alternative", "margin"), 3L)
   data.frame(
-    Comparison = c(
+    `Claim and outcome` = c(
       "Pooled reduced belonging",
       "Pooled bias expectations",
-      "Pooled threat BF₀₁",
-      "Study 4 threat BF₀₁",
+      "Pooled identity threat",
+      "Study 4 identity threat",
       "Study 4 identity concerns",
       "Political ideology moderation",
       "Pooled group differences valued",
       "Pooled minorities' differences valued",
-      "Study 6 exclusive vs. standard MC",
-      "Study 1 GSS hiring support",
-      "Study 1 GSS perceived harm"
+      "Study 6 exclusive vs. standard multicultural",
+      "Study 1 hiring support trend",
+      "Study 1 perceived harm trend"
     ),
-    `Change (basis)` = c(
-      "Rule only (S4 rescaled)",
-      "Rule only (S4 rescaled)",
-      "Prior 1 to 0.524 (S4 rescaled)",
-      "Prior 1 to 0.524 (S4 rescaled)",
-      "Outcome (S4 rescaled)",
-      "4-slope to 1-slope mix (S4 rescaled)",
-      "Scoring (raw+SD to S4 rescaled)",
-      "Bayesian to 2-stage REML (rescaled)",
-      "Scripted to documented exclusions",
-      "OLS to wave random intercept (KR)",
-      "OLS to wave random intercept (KR)"
+    `What changed` = c(
+      paste0("Equivalence rule (", m_pool, " SD margin; Study 4 rescaled)"),
+      paste0("Equivalence rule (", m_pool, " SD margin; Study 4 rescaled)"),
+      "Prior SD narrowed from 1 to 0.524 (Study 4 rescaled)",
+      "Prior SD narrowed from 1 to 0.524 (Study 4 rescaled)",
+      "Separate direct threat outcome (Study 4 rescaled)",
+      "Four-slope vs. single-indicator mixture (Study 4 rescaled)",
+      "Study 4 outcomes rescaled to SD units",
+      "Two-stage frequentist pooling (Study 4 rescaled)",
+      "Unfiltered vs. documented post-exclusion sample",
+      "OLS vs. wave random intercept (Kenward–Roger)",
+      "OLS vs. wave random intercept (Kenward–Roger)"
     ),
-    `Registered reference` = c(
-      paste0(fmt_est_ci(t1_val("T1-03", "meta_belong", "anchor", "estimate"), t1_val("T1-03", "meta_belong", "anchor", "ci")), " SD; ", fmt_bf01(t1_val("T1-01", "meta_threat", "alternative", "bf10"))),
-      paste0(fmt_est_ci(t1_val("T1-03", "meta_bias", "anchor", "estimate"), t1_val("T1-03", "meta_bias", "anchor", "ci")), " SD; ", fmt_bf01(t1_val("T1-01", "meta_threat", "alternative", "bf10"))),
+    `Original specification` = c(
+      paste0(fmt_num(t1_val("T1-03", "meta_belong", "anchor", "estimate")), " ", fmt_ci(t1_val("T1-03", "meta_belong", "anchor", "ci")), " SD (joint ", fmt_bf01(t1_val("T1-01", "meta_threat", "alternative", "bf10")), ")"),
+      paste0(fmt_num(t1_val("T1-03", "meta_bias", "anchor", "estimate")), " ", fmt_ci(t1_val("T1-03", "meta_bias", "anchor", "ci")), " SD (joint ", fmt_bf01(t1_val("T1-01", "meta_threat", "alternative", "bf10")), ")"),
       paste0(fmt_bf01(t1_val("T1-02", "meta_threat", "anchor", "bf10")), " (printed ", orig_val("t9_threat_bf01"), ")"),
       paste0(fmt_bf01(t1_val("T1-02", "s4_threat", "anchor", "bf10")), " (printed ", orig_val("t3_threat_bf01"), ")"),
-      paste0(fmt_bf01(t1_val("T1-09", "s4_identity_concerns", "anchor", "bf10")), " (bias contrast)"),
+      "Not tested in original (correlations only)",
       paste0(fmt_bf01(t1_val("T1-04", "mod_pol", "anchor", "bf10")), " (printed ", orig_val("t10_pol_bf01"), ")"),
-      paste0(fmt_est_ci(t1_val("T1-01", "meta_gdval", "anchor", "estimate"), t1_val("T1-01", "meta_gdval", "anchor", "ci")), " (raw+SD units)"),
-      paste0(fmt_est_ci(t1_val("T1-05", "meta_mval_rs", "anchor", "estimate"), t1_val("T1-05", "meta_mval_rs", "anchor", "ci")), " SD (failed gate)"),
-      paste0(fmt_bf10(t1_val("T1-07", "s6_mcemc_documented", "anchor", "bf10")), " (n = ", t1_rep("T1-07", "pair_counts", "study6_emc", "observed", "all"), ")"),
-      paste0(fmt_est_ci(t1_val("T1-06", "support_linear", "anchor", "estimate"), t1_val("T1-06", "support_linear", "anchor", "ci"), digits = 3L), " SD/yr"),
-      paste0(fmt_est_ci(-t1_val("T1-06", "harm_linear", "anchor", "estimate"), sort(-unlist(t1_val("T1-06", "harm_linear", "anchor", "ci"))), digits = 3L), " SD/yr")
+      paste0(fmt_num(t1_val("T1-01", "meta_gdval", "anchor", "estimate")), " ", fmt_ci(t1_val("T1-01", "meta_gdval", "anchor", "ci")), " (raw and SD units)"),
+      "Bayesian model failed convergence",
+      paste0(fmt_bf10(t1_val("T1-07", "s6_mcemc_documented", "anchor", "bf10")), " (*n* = ", t1_rep("T1-07", "pair_counts", "study6_emc", "observed", "all"), ")"),
+      paste0(fmt_num(t1_val("T1-06", "support_linear", "anchor", "estimate"), 3L), " ", fmt_ci(t1_val("T1-06", "support_linear", "anchor", "ci"), 3L), " SD/year"),
+      paste0(fmt_num(-t1_val("T1-06", "harm_linear", "anchor", "estimate"), 3L), " ", fmt_ci(sort(-unlist(t1_val("T1-06", "harm_linear", "anchor", "ci"))), 3L), " SD/year")
     ),
-    `Registered alternative` = c(
-      paste0("Same draws; est. >= ", fmt_num(t1_val("T1-03", "meta_belong", "alternative", "margin"), 3L), " (CI spans margin)"),
-      paste0("Same draws; CI > 0, est. < ", fmt_num(t1_val("T1-03", "meta_bias", "alternative", "margin"), 3L), " (CI spans)"),
+    `Registered check` = c(
+      paste0(fmt_num(t1_val("T1-03", "meta_belong", "alternative", "estimate")), " ", fmt_ci(t1_val("T1-03", "meta_belong", "alternative", "unfloored_ci")), " SD (≥ ", m_pool, " SD; CI spans margin)"),
+      paste0(fmt_num(t1_val("T1-03", "meta_bias", "alternative", "estimate")), " ", fmt_ci(t1_val("T1-03", "meta_bias", "alternative", "unfloored_ci")), " SD (> 0; CI spans ", m_pool, " SD)"),
       fmt_bf01(t1_val("T1-02", "meta_threat", "alternative", "bf10")),
       fmt_bf01(t1_val("T1-02", "s4_threat", "alternative", "bf10")),
-      paste0(fmt_est_ci(t1_rep("T1-09", "s4_identity_concerns", "study_margin", "estimate"), t1_rep("T1-09", "s4_identity_concerns", "study_margin", "unfloored_ci")), " SD; ", fmt_bf10(t1_val("T1-09", "s4_identity_concerns", "alternative", "bf10"))),
+      paste0(fmt_num(t1_rep("T1-09", "s4_identity_concerns", "study_margin", "estimate")), " ", fmt_ci(t1_rep("T1-09", "s4_identity_concerns", "study_margin", "unfloored_ci")), " SD; ", fmt_bf10(t1_val("T1-09", "s4_identity_concerns", "alternative", "bf10"))),
       fmt_bf01(t1_val("T1-04", "mod_pol", "alternative", "bf10")),
-      paste0(fmt_est_ci(t1_val("T1-01", "meta_gdval", "alternative", "estimate"), t1_val("T1-01", "meta_gdval", "alternative", "ci")), " SD"),
-      paste0(fmt_est_ci(t1_val("T1-05", "meta_mval_rs", "alternative", "estimate"), t1_val("T1-05", "meta_mval_rs", "alternative", "ci")), " SD (REML; ineligible)"),
-      paste0(fmt_bf10(t1_val("T1-07", "s6_mcemc_documented", "alternative", "bf10")), " (n = ", t1_rep("T1-07", "pair_counts", "study6_emc", "observed", "documented"), ")"),
-      paste0(fmt_est_ci(t1_val("T1-06", "support_linear", "alternative", "estimate"), t1_val("T1-06", "support_linear", "alternative", "ci"), digits = 3L), " SD/yr"),
-      paste0(fmt_est_ci(-t1_val("T1-06", "harm_linear", "alternative", "estimate"), sort(-unlist(t1_val("T1-06", "harm_linear", "alternative", "ci"))), digits = 3L), " SD/yr")
+      paste0(fmt_num(t1_val("T1-01", "meta_gdval", "alternative", "estimate")), " ", fmt_ci(t1_val("T1-01", "meta_gdval", "alternative", "ci")), " SD"),
+      paste0(fmt_num(t1_val("T1-05", "meta_mval_rs", "alternative", "estimate")), " ", fmt_ci(t1_val("T1-05", "meta_mval_rs", "alternative", "ci")), " SD (reference failed)"),
+      paste0(fmt_bf10(t1_val("T1-07", "s6_mcemc_documented", "alternative", "bf10")), " (*n* = ", t1_rep("T1-07", "pair_counts", "study6_emc", "observed", "documented"), ")"),
+      paste0(fmt_num(t1_val("T1-06", "support_linear", "alternative", "estimate"), 3L), " ", fmt_ci(t1_val("T1-06", "support_linear", "alternative", "ci"), 3L), " SD/year"),
+      paste0(fmt_num(-t1_val("T1-06", "harm_linear", "alternative", "estimate"), 3L), " ", fmt_ci(sort(-unlist(t1_val("T1-06", "harm_linear", "alternative", "ci"))), 3L), " SD/year")
     ),
     check.names = FALSE,
     stringsAsFactors = FALSE
@@ -363,7 +417,112 @@ tbl_headline_summary <- function() {
 
 # ---- Supplement Tables ----
 
-# Override tbl_claims() to separate verbatim original wording from operational claims (E25)
+# Crosswalk from internal IDs and status codes to plain-English names used in the main text (S27)
+tbl_supp_crosswalk <- function() {
+  data.frame(
+    `Code or ID` = c(
+      "C1", "C2", "C3-A", "C3-B", "C4", "C5", "SC1 / SC3",
+      "T1-01", "T1-02", "T1-03", "T1-04", "T1-05", "T1-06", "T1-07", "T1-08", "T1-09",
+      "T2-01 / T2-02",
+      "B1–B12",
+      "G-MCMC / G-BRIDGE",
+      "primary / F1 / F2"
+    ),
+    `Plain-English referent in main text` = c(
+      "Study 1 GSS hiring-support and perceived-harm trends (2008–2018)",
+      "No increase in anticipated social identity threat under multicultural vs. colourblind wording",
+      "No decrease in perceived White inclusion or valuing of Whites' group differences",
+      "Increased perceived valuing of group differences in general and minorities' differences",
+      "Explicitly exclusive multicultural wording increases threat relative to standard multiculturalism (Study 6)",
+      "No moderation of threat by ethnic identification, need to belong, political ideology, or coworker race",
+      "Secondary claims: all-inclusive multiculturalism (SC1) and Study 4 status-threat moderation (SC3)",
+      "Study 4 rescaling to within-study SD units",
+      "Field-calibrated prior scale (SD = 0.524)",
+      "One-sided equivalence testing against the 0.179 SD equivalence margin",
+      "Single-indicator moderation mixture and post-treatment timing diagnostics",
+      "Study-level random policy slopes in pooled models (plus two-stage frequentist cross-checks)",
+      "Survey wave-level variance modelling (random wave intercept, Kenward–Roger df)",
+      "Documented post-exclusion samples in Studies 5 and 6",
+      "All-inclusive multiculturalism contrast coding fix ([−0.5, +0.5])",
+      "Study 4 identity-concerns between-policy contrast",
+      "Retrospective diagnostics: Study 1 age-89 coding (T2-01) and Bayes-factor label harmonisation (T2-02)",
+      "Contested original analytical choices counted once across claims (Table S6)",
+      "Automated MCMC convergence gate (R-hat ≤ 1.01, ESS ≥ 400, 0 divergences) and bridge-sampling spread gate (range ≤ 0.20)",
+      "Execution routes: primary registered fit, F1 high-precision refit (20,000 iterations, adapt_delta = 0.999), F2 two-stage REML fallback"
+    ),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+# Sample flow table replacing the 240-word sentence in main-text Transparency Statement (S26)
+tbl_supp_sample_flow <- function() {
+  s1_ns <- study1_wave_ns()
+  data.frame(
+    `Study or pooled analysis` = c(
+      "Study 1 (GSS 2008–2018)",
+      "Study 2 (undergraduates)",
+      "Study 3 (MTurk adults)",
+      "Study 4 (MTurk adults)",
+      "Study 5 (undergraduates)",
+      "Study 6 (MTurk adults)",
+      "Internal meta-analysis (7 sheets)",
+      "Pooled threat (4 indicators)",
+      "Pooled White inclusion",
+      "Pooled White / minority valuing",
+      "Pooled group differences valued",
+      "Pooled ideology moderation"
+    ),
+    `Released / pre-filter rows` = c(
+      paste0("N = ", orig_val("s1_n_total"), " White respondents"),
+      paste0("N = ", orig_val("s2_n")),
+      paste0(fmt_int(study3_all_n()), " rows"),
+      paste0("N = ", orig_val("s4_n"), " (post-VPN/race screen)"),
+      paste0(t1_rep("T1-07", "counts", "5", "all", "total"), " rows (", t1_rep("T1-07", "counts", "5", "race", "total"), " White)"),
+      paste0(t1_rep("T1-07", "counts", "6", "all", "total"), " rows (", t1_rep("T1-07", "counts", "6", "race", "total"), " White)"),
+      paste0("N = ", orig_val("meta_n_total"), " (includes 6p, 7)"),
+      paste0(fmt_int(anchor_flow_n("meta", "WR_CBMC", "script data frame")), " CB/MC rows (3 indicators)"),
+      "Studies 4, 5, 6, 6p, 7",
+      "Studies 4, 5, 6p, 7",
+      "All 7 studies",
+      paste0("Printed ", orig_val("t10_pol_bias_n"), "; ", fmt_int(anchor_val("t10_pol_bias_n")), " on 3 indicators")
+    ),
+    `Analysed sample and exclusions` = c(
+      paste0("Hiring support n = ", fmt_int(s1_ns$support), "; harm n = ", fmt_int(s1_ns$harm), " (rotating ballots/item nonresponse; ", fmt_int(t2_val("T2-01", "oldest_age_records")), " aged ≥ 89 excluded in adjusted script models)"),
+      paste0("N = ", orig_val("s2_n"), " analysed"),
+      paste0("n = ", orig_val("s3_n"), " retained after quality exclusions"),
+      paste0("N = ", orig_val("s4_n"), " (identity concerns n = ", t1_fit_n("T1-09", "s4_identity_concerns"), " complete cases)"),
+      paste0("n = ", t1_rep("T1-07", "counts", "5", "documented", "total"), " documented; CB/MC pair ", t1_rep("T1-07", "pair_counts", "study5_cbmc", "observed", "all"), " scripted vs. ", t1_rep("T1-07", "pair_counts", "study5_cbmc", "observed", "documented"), " documented"),
+      paste0("n = ", t1_rep("T1-07", "counts", "6", "documented", "total"), " documented; CB/MC ", t1_rep("T1-07", "pair_counts", "study6_cbmc", "observed", "all"), " vs. ", t1_rep("T1-07", "pair_counts", "study6_cbmc", "observed", "documented"), "; MC/EMC ", t1_rep("T1-07", "pair_counts", "study6_emc", "observed", "all"), " vs. ", t1_rep("T1-07", "pair_counts", "study6_emc", "observed", "documented")),
+      paste0("n = ", fmt_int(anchor_flow_n("meta", "WR", "script data frame", line = 71L)), " after Race == 8 (retaining individual-study quality failures)"),
+      paste0("n = ", fmt_int(t1_fit_n("T1-01", "meta_threat")), " complete cases across k = ", t1_fit_k("T1-01", "meta_threat"), " studies (Study 6p omitted performance)"),
+      paste0("n = ", fmt_int(t1_fit_n("T1-01", "meta_incl")), " across k = ", t1_fit_k("T1-01", "meta_incl"), " studies"),
+      paste0("n = ", fmt_int(t1_fit_n("T1-01", "meta_wval")), " across k = ", t1_fit_k("T1-01", "meta_wval"), " studies (Study 6 omitted)"),
+      paste0("n = ", fmt_int(t1_fit_n("T1-01", "meta_gdval")), " across k = ", t1_fit_k("T1-01", "meta_gdval"), " studies"),
+      paste0("n = ", fmt_int(t1_fit_n("T1-01", "mod_pol")), " complete cases across 6 studies")
+    ),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+# Override tbl_summary() to ensure UK spelling in non-quoted display text (S18)
+tbl_summary <- function() {
+  .rows(.b()$verdicts$claims, function(x, n) {
+    a <- x$axis_a
+    n_unavail <- length(a$unavailable_source_records)
+    if (identical(as.integer(a$computable), 0L) && n_unavail > 0L) {
+      repro <- paste0("Unavailable (", n_unavail, ")")
+    } else {
+      repro <- paste0(a$Exact, " / ", a$computable)
+      if (n_unavail) repro <- paste0(repro, " (+", n_unavail, " unavailable)")
+    }
+    list(Claim = n, `Original claim` = .to_uk(x$text), `Reproduced` = repro,
+         `Verdict` = x$label, `What was tested` = .to_uk(x$scope))
+  }, "No claims")
+}
+
+# Override tbl_claims() to separate verbatim original wording (untouched US) from UK operational claims (S18)
 tbl_claims <- function() {
   sec <- lapply(.b()$plan$secondary_claims, function(x)
     list(id = x$id, quote = x$quote, text = x$text, page = x$page,
@@ -372,51 +531,107 @@ tbl_claims <- function() {
     list(
       Claim = x$id,
       `Original wording (locator)` = paste0("\"", x$quote, "\" (", .page(x$page), ")"),
-      `Operational claim tested` = x$text,
-      `How its parts combine` = x$logic
+      `Operational claim tested` = .to_uk(x$text),
+      `How its parts combine` = .to_uk(x$logic)
     ), "No claims")
 }
 
-# Override tbl_concordance() to include Original vs recode column and pair-labelled attributions (E18)
+# Override tbl_checks() for UK spelling (S18)
+tbl_checks <- function() .rows(.b()$plan$checks, function(x, n)
+  list(Check = x$id, `Claims` = paste(vapply(x$legs, function(l) l$claim, ""), collapse = ", "),
+       `Threat` = .to_uk(x$threat), `Change` = .to_uk(x$change),
+       `Standing` = paste(unique(.words(vapply(x$legs, function(l) l$standing, ""))), collapse = "; "),
+       `Estimand` = paste(unique(.words(vapply(x$legs, function(l) l$estimand_relation, ""))), collapse = "; "),
+       `Blinding` = .words(if (is.null(x$blinding)) "outcome_blind" else x$blinding)),
+  "No eligible check was registered.")
+
+# Override tbl_choices() for UK spelling (S18)
+tbl_choices <- function() .rows(.b()$verdicts$choices, function(x, n)
+  list(Choice = n, `Original choice` = .to_uk(x$statement), `Alternative` = .to_uk(.choice_alt(n, x)),
+       `Claims` = paste(unlist(x$claims), collapse = ", "),
+       `Position before results` = x$provisional_position, `Final position` = x$position,
+       `Basis` = .to_uk(x$basis)), "No contested choices")
+
+# Compact keyed concordance table and key (S17, S18)
+.concordance_cause_map <- function() {
+  values <- .b()$concordance$values
+  all_causes <- character(0)
+  for (x in values) {
+    for (p in c("paper_vs_anchor", "paper_vs_recode", "anchor_vs_recode")) {
+      cs <- x[[p]]$attribution$cause
+      if (!is.null(cs) && nzchar(cs)) all_causes <- c(all_causes, cs)
+    }
+  }
+  tab <- sort(table(all_causes), decreasing = TRUE)
+  causes <- names(tab)
+  codes <- paste0("K", seq_along(causes))
+  setNames(codes, causes)
+}
+
+tbl_concordance_key <- function() {
+  cmap <- .concordance_cause_map()
+  data.frame(
+    Code = unname(cmap),
+    Attribution = .to_uk(names(cmap)),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
 tbl_concordance <- function() {
   values <- .b()$concordance$values
-  pair_labels <- c(
-    paper_vs_anchor = "Paper vs original",
-    paper_vs_recode = "Paper vs recode",
-    anchor_vs_recode = "Original vs recode"
+  cmap <- .concordance_cause_map()
+  pair_short <- c(
+    paper_vs_anchor = "P/O",
+    paper_vs_recode = "P/R",
+    anchor_vs_recode = "O/R"
   )
+  short_lbl <- function(s) {
+    switch(s,
+      "Exact" = "Exact",
+      "Minor deviation" = "Minor",
+      "Material discrepancy" = "Material",
+      "Not reproducible" = "Not repro.",
+      s
+    )
+  }
+  # Insert zero-width space after underscores so long target IDs wrap cleanly without overprinting (S17).
+  breakable_id <- function(id) gsub("_", "_\u200b", id, fixed = TRUE)
   .rows(values, function(x, n) {
     why <- function(pair) {
       if (isTRUE(x[[pair]]$unavailable)) {
-        if (identical(x[[pair]]$cause_code, "restricted_data")) "restricted data" else "source record unavailable"
-      } else x[[pair]]$label
+        if (identical(x[[pair]]$cause_code, "restricted_data")) "Restricted" else "Unavail."
+      } else short_lbl(x[[pair]]$label)
     }
-    by_cause <- list()
-    for (p in names(pair_labels)) {
+    by_code <- list()
+    for (p in names(pair_short)) {
       cs <- x[[p]]$attribution$cause
       if (!is.null(cs) && nzchar(cs)) {
-        by_cause[[cs]] <- c(by_cause[[cs]], unname(pair_labels[p]))
+        cd <- unname(cmap[cs])
+        by_code[[cd]] <- c(by_code[[cd]], unname(pair_short[p]))
       }
     }
-    cause_str <- if (length(by_cause)) {
-      paste(vapply(names(by_cause), function(cs) {
-        paste0("[", paste(by_cause[[cs]], collapse = "; "), "] ", cs)
-      }, ""), collapse = " | ")
+    cause_str <- if (length(by_code)) {
+      paste(vapply(names(by_code), function(cd) {
+        paste0(cd, " (", paste(by_code[[cd]], collapse = ","), ")")
+      }, ""), collapse = "; ")
     } else "—"
+    desc <- if (!is.null(x$original$describes)) .to_uk(x$original$describes) else ""
     list(
-      Value = paste0(n, if (!is.null(x$original$describes)) paste0(": ", x$original$describes) else ""),
-      Reported = orig_val(n),
-      `Original code` = .cell_value(x$reproduced$value),
+      Target = breakable_id(n),
+      Description = desc,
+      Paper = orig_val(n),
+      Original = .cell_value(x$reproduced$value),
       Recode = .cell_value(x$recode$value),
-      `Reported vs original` = why("paper_vs_anchor"),
-      `Reported vs recode` = why("paper_vs_recode"),
-      `Original vs recode` = why("anchor_vs_recode"),
-      `Attributed cause (by comparison)` = cause_str
+      `P/O` = why("paper_vs_anchor"),
+      `P/R` = why("paper_vs_recode"),
+      `O/R` = why("anchor_vs_recode"),
+      `Cause key` = cause_str
     )
   }, "No values")
 }
 
-# Override tbl_tier1() to print the actual decision statistic, threshold/margin, and failed references (E13)
+# Override tbl_tier1() to fix blank BF thresholds (S16) and use clean ordinary notation
 tbl_tier1 <- function() {
   legs <- .b()$verdicts$checks
   if (!length(legs)) return(data.frame(Entry = "No eligible check was locked."))
@@ -460,16 +675,18 @@ tbl_tier1 <- function() {
     r <- leg$rule
     if (identical(r, "bayes_factor")) {
       dir_lbl <- if (identical(leg$claim, "C4")) "BF₁₀" else "BF₀₁"
-      paste0(dir_lbl, " (claimed ", lg_plan$thresholds$claimed, ", mod ", lg_plan$thresholds$moderate, ")")
+      cl_thr <- lg_plan$rule$claimed
+      md_thr <- lg_plan$rule$moderate
+      paste0(dir_lbl, " (claimed ≥ ", cl_thr, ", moderate ≥ ", md_thr, ")")
     } else if (identical(r, "equivalence")) {
       m <- if (!is.null(cell_v$margin)) fmt_num(cell_v$margin, 3L) else "0.179"
-      paste0("1-sided equiv. (margin ", m, ")")
+      paste0("One-sided equivalence (margin ", m, " SD)")
     } else {
       if (!is.null(cell_v$margin)) {
         digs <- if (abs(.repro_number(cell_v$margin)) < 0.1) 4L else 3L
-        paste0("Directional (lo > 0, est >= ", fmt_num(cell_v$margin, digs), ")")
+        paste0("Directional (CI > 0, est. ≥ ", fmt_num(cell_v$margin, digs), ")")
       } else {
-        "Directional (lo > 0, est >= 0.5*b0)"
+        "Directional (CI > 0, est. ≥ 0.5 × ref.)"
       }
     }
   }
@@ -527,15 +744,15 @@ tbl_supp_twostage <- function() {
     d <- x[[2]]
     data.frame(
       Outcome = x[[1]],
-      `k studies` = length(d$studies),
+      `*k* studies` = length(d$studies),
       `REML estimate (95% CI)` = fmt_est_ci(d$estimate, d$ci),
-      `tau` = fmt_num(d$tau, 3L),
+      `*τ*` = fmt_num(d$tau, 3L),
       check.names = FALSE
     )
   }))
 }
 
-# ---- New Supplement C secondary-output tables (E26) ----
+# ---- Supplement C secondary-output tables ----
 
 tbl_supp_t1_02_extra <- function() {
   cells <- .b()$tier1[["T1-02"]]$cells
@@ -549,7 +766,7 @@ tbl_supp_t1_02_extra <- function() {
     sd_bf <- if (!is.null(alt$savage_dickey_bf01)) fmt_bf_val(alt$savage_dickey_bf01) else "—"
     gap_str <- if (!is.null(alt$log_method_gap)) fmt_num(abs(alt$log_method_gap), 3L) else "—"
     dir_str <- if (!is.null(alt$directional_bf10)) {
-      paste0(fmt_bf10(alt$directional_bf10), " (p+ = ", fmt_num(alt$posterior_all_positive, 3L), ")")
+      paste0(fmt_bf10(alt$directional_bf10), " (*p*+ = ", fmt_num(alt$posterior_all_positive, 3L), ")")
     } else "—"
     stress_str <- if (!is.null(st) && !is.null(st$bf10)) {
       paste0(fmt_bf01(st$bf10), if (isFALSE(st$mcmc_gate_pass)) " [gate fail]" else "")
@@ -576,16 +793,16 @@ tbl_supp_t1_03_extra <- function() {
     r <- rep[[k]]
     data.frame(
       Target = paste0(k, " (pooled)"),
-      `Corrected est. (95% ETI; 95% HDI)` = paste0(
+      `Rescaled est. (95% ETI; 95% HDI)` = paste0(
         fmt_num(r$wide$estimate, 3L), " ", fmt_ci(r$wide$unfloored_ci, 3L),
         "; HDI ", fmt_ci(r$wide$hdi, 3L)
       ),
-      `Margin(s) / delivered basis` = paste0(
-        "±0.10 / ±0.179 / ±0.20; delivered ", fmt_num(r$delivered$estimate, 3L), " ", fmt_ci(r$delivered$unfloored_ci, 3L)
+      `Margin(s) / unrescaled basis` = paste0(
+        "±0.10 / ±0.179 / ±0.20; unrescaled ", fmt_num(r$delivered$estimate, 3L), " ", fmt_ci(r$delivered$unfloored_ci, 3L)
       ),
-      `Gate status` = paste0(
-        "corrected=", if (isTRUE(r$source_gate_pass)) "pass" else "fail",
-        "; delivered=", if (isTRUE(r$delivered_gate_pass)) "pass" else "fail"
+      `Convergence status` = paste0(
+        "rescaled=", if (isTRUE(r$source_gate_pass)) "pass" else "fail",
+        "; unrescaled=", if (isTRUE(r$delivered_gate_pass)) "pass" else "fail"
       ),
       check.names = FALSE,
       stringsAsFactors = FALSE
@@ -596,12 +813,12 @@ tbl_supp_t1_03_extra <- function() {
     a <- r$alternative
     data.frame(
       Target = k,
-      `Corrected est. (95% ETI; 95% HDI)` = paste0(
+      `Rescaled est. (95% ETI; 95% HDI)` = paste0(
         fmt_num(a$estimate, 3L), " ", fmt_ci(a$unfloored_ci, 3L),
         "; HDI ", fmt_ci(a$hdi, 3L)
       ),
-      `Margin(s) / delivered basis` = paste0("Table S3 margin ±", fmt_num(a$margin, 3L)),
-      `Gate status` = if (isTRUE(r$gate$pass)) "Eligible (pass)" else "Failed gate",
+      `Margin(s) / unrescaled basis` = paste0("Original Table S3 margin ±", fmt_num(a$margin, 3L)),
+      `Convergence status` = if (isTRUE(r$gate$pass)) "Eligible (pass)" else "Failed gate",
       check.names = FALSE,
       stringsAsFactors = FALSE
     )
@@ -609,9 +826,9 @@ tbl_supp_t1_03_extra <- function() {
   pm <- rep$pilot_study_margin
   pilot_row <- data.frame(
     Target = paste0("Study ", pm$study, " pilot margin"),
-    `Corrected est. (95% ETI; 95% HDI)` = "—",
-    `Margin(s) / delivered basis` = pm$reason,
-    `Gate status` = pm$status,
+    `Rescaled est. (95% ETI; 95% HDI)` = "—",
+    `Margin(s) / unrescaled basis` = sub("^Table S3", "Original Table S3", .to_uk(pm$reason)),
+    `Convergence status` = pm$status,
     check.names = FALSE,
     stringsAsFactors = FALSE
   )
@@ -630,7 +847,7 @@ tbl_supp_t1_04_timing <- function() {
           Moderator = mod,
           Contrast = "MC minus CB (post-treatment)",
           `Estimate (95% CI)` = "Unavailable (not measured)",
-          `n (group 1 / group 2)` = "0 / 0",
+          `*n* (group 1 / group 2)` = "0 / 0",
           check.names = FALSE,
           stringsAsFactors = FALSE
         )
@@ -640,7 +857,7 @@ tbl_supp_t1_04_timing <- function() {
           Moderator = mod,
           Contrast = "MC minus CB (post-treatment)",
           `Estimate (95% CI)` = fmt_est_ci(x$estimate, x$ci, digits = 3L),
-          `n (group 1 / group 2)` = paste0(x$n_low, " / ", x$n_high),
+          `*n* (group 1 / group 2)` = paste0(x$n_low, " / ", x$n_high),
           check.names = FALSE,
           stringsAsFactors = FALSE
         )
@@ -657,7 +874,7 @@ tbl_supp_t1_04_timing <- function() {
         Moderator = mod,
         Contrast = lbl,
         `Estimate (95% CI)` = fmt_est_ci(x$estimate, x$ci, digits = 3L),
-        `n (group 1 / group 2)` = paste0(x$n_low, " / ", x$n_high),
+        `*n* (group 1 / group 2)` = paste0(x$n_low, " / ", x$n_high),
         check.names = FALSE,
         stringsAsFactors = FALSE
       )
@@ -674,10 +891,12 @@ tbl_supp_aux_checks <- function() {
   inc_rows <- do.call(rbind, lapply(r7$inclusion, function(x) {
     data.frame(
       Check = "T1-07",
-      `JSON path` = paste0("reported.inclusion[", x$contrast, "]"),
-      `Output and interval definition` = paste0("Study 6 Tukey (", x$contrast, ", N = 277, df = ", x$df, ", raw 1–7): ",
-        fmt_est_ci(x$estimate, c(x$lower.CL, x$upper.CL), digits = 3L), ", p ", fmt_p(x$p.value)),
-      Status = "Diagnostic / manipulation check",
+      `Output` = paste0("Study 6 Tukey inclusion (", x$contrast, ")"),
+      `Estimate and interval` = paste0(
+        "*N* = 277, *df* = ", x$df, ", raw 1–7: ",
+        fmt_est_ci(x$estimate, c(x$lower.CL, x$upper.CL), digits = 3L), ", *p* ", fmt_p(x$p.value)
+      ),
+      Status = "Manipulation check",
       check.names = FALSE,
       stringsAsFactors = FALSE
     )
@@ -687,29 +906,37 @@ tbl_supp_aux_checks <- function() {
               "T1-07", "T1-07", "T1-07",
               "T1-08", "T1-08", "T1-08",
               "T1-09", "T1-09"),
-    `JSON path` = c(
-      "reported.support_linear.cr2", "reported.harm_linear.cr2",
-      "reported.support_linear.endpoint_difference", "reported.harm_linear.endpoint_difference",
-      "reported.support_linear.adjusted.terms.YearSq_c", "reported.harm_linear.adjusted.terms.Year_c",
-      "reported.s5_cbmc_documented.race_only", "reported.s6_cbmc_documented.race_only", "reported.s6_mcemc_documented.race_only",
-      "reported.s6_exclusions_aim.inclusion", "reported.s6_all_aim.inclusion", "reported.s6p_aim.inclusion",
-      "reported.s4_identity_concerns.narrowed", "reported.s4_identity_concerns.study_margin"
+    `Output` = c(
+      "Hiring support CR2 Satterthwaite slope",
+      "Perceived harm CR2 Satterthwaite slope",
+      "Hiring support 2018 minus 2008 Welch difference",
+      "Perceived harm 2018 minus 2008 Welch difference",
+      "Hiring support adjusted wave-intercept quadratic slope",
+      "Perceived harm adjusted wave-intercept linear slope",
+      "Study 5 CB/MC race-only sample",
+      "Study 6 CB/MC race-only sample",
+      "Study 6 MC/EMC race-only sample",
+      "Study 6 exclusions (outlier filter only) AIM inclusion",
+      "Study 6 all-row AIM inclusion",
+      "Study 6p 3-indicator pilot AIM inclusion",
+      "Study 4 identity concerns (prior SD 0.524)",
+      "Study 4 identity concerns vs. Study 4 margin"
     ),
-    `Output and interval definition` = c(
-      paste0("Support CR2 Satterthwaite slope: ", fmt_est_ci(r6$support_linear$cr2$estimate, r6$support_linear$cr2$ci, digits = 3L), " SD/yr (df = ", fmt_num(r6$support_linear$cr2$df, 2L), ")"),
-      paste0("Harm CR2 Satterthwaite slope (natural sign): ", fmt_est_ci(-r6$harm_linear$cr2$estimate, sort(-unlist(r6$harm_linear$cr2$ci)), digits = 3L), " SD/yr (df = ", fmt_num(r6$harm_linear$cr2$df, 2L), ")"),
-      paste0("Support 2018 minus 2008 Welch endpoint diff.: ", fmt_est_ci(r6$support_linear$endpoint_difference$estimate, r6$support_linear$endpoint_difference$ci, digits = 3L), " SD"),
-      paste0("Harm 2018 minus 2008 Welch endpoint diff.: ", fmt_est_ci(r6$harm_linear$endpoint_difference$estimate, r6$harm_linear$endpoint_difference$ci, digits = 3L), " SD"),
-      paste0("Support demographic-adjusted wave-intercept YearSq_c (n = ", r6$support_linear$adjusted$n_rows, "): ", fmt_est_ci(r6$support_linear$adjusted$terms$YearSq_c$estimate, r6$support_linear$adjusted$terms$YearSq_c$ci, digits = 4L), ", p ", fmt_p(r6$support_linear$adjusted$terms$YearSq_c$p)),
-      paste0("Harm demographic-adjusted wave-intercept Year_c (n = ", r6$harm_linear$adjusted$n_rows, "): ", fmt_est_ci(r6$harm_linear$adjusted$terms$Year_c$estimate, r6$harm_linear$adjusted$terms$Year_c$ci, digits = 4L), ", p ", fmt_p(r6$harm_linear$adjusted$terms$Year_c$p)),
-      paste0("Study 5 CB/MC race-only (n = ", t1_rep("T1-07", "pair_counts", "study5_cbmc", "observed", "race"), "): ", fmt_bf01(r7$s5_cbmc_documented$race_only$bf10)),
-      paste0("Study 6 CB/MC race-only (n = ", t1_rep("T1-07", "pair_counts", "study6_cbmc", "observed", "race"), "): ", fmt_bf01(r7$s6_cbmc_documented$race_only$bf10)),
-      paste0("Study 6 MC/EMC race-only (n = ", t1_rep("T1-07", "pair_counts", "study6_emc", "observed", "race"), "): ", fmt_bf10(r7$s6_mcemc_documented$race_only$bf10)),
-      paste0("Study 6 exclusions (Master_Outlier == 0, n = ", t1_fit_n("T1-08", "s6_exclusions_aim"), ") AIM inclusion: alt ", fmt_bf10(r8$s6_exclusions_aim$inclusion$alternative$bf10), ", b = ", fmt_est_ci(r8$s6_exclusions_aim$inclusion$alternative$coefficients$ZWhites_Included$x$estimate, r8$s6_exclusions_aim$inclusion$alternative$coefficients$ZWhites_Included$x$ci), " SD (ref ", fmt_bf10(r8$s6_exclusions_aim$inclusion$anchor$bf10), ")"),
-      paste0("Study 6 all-row (n = ", t1_fit_n("T1-08", "s6_all_aim"), ") AIM inclusion: alt ", fmt_bf10(r8$s6_all_aim$inclusion$alternative$bf10), ", b = ", fmt_est_ci(r8$s6_all_aim$inclusion$alternative$coefficients$ZWhites_Included$x$estimate, r8$s6_all_aim$inclusion$alternative$coefficients$ZWhites_Included$x$ci), " SD (ref ", fmt_bf10(r8$s6_all_aim$inclusion$anchor$bf10), ")"),
-      paste0("Study 6p 3-indicator pilot (n = ", t1_fit_n("T1-08", "s6p_aim"), ") AIM inclusion: alt ", fmt_bf10(r8$s6p_aim$inclusion$alternative$bf10), ", b = ", fmt_est_ci(r8$s6p_aim$inclusion$alternative$coefficients$ZWhites_Included$x$estimate, r8$s6p_aim$inclusion$alternative$coefficients$ZWhites_Included$x$ci), " SD (ref ", fmt_bf10(r8$s6p_aim$inclusion$anchor$bf10), ")"),
-      paste0("Study 4 identity concerns (n = ", t1_fit_n("T1-09", "s4_identity_concerns"), ", prior SD 0.524): ", fmt_bf10(r9$narrowed$bf10), ", b = ", fmt_est_ci(r9$narrowed$coefficients$concerns$x$estimate, r9$narrowed$coefficients$concerns$x$ci), " SD"),
-      paste0("Study 4 identity concerns vs. Study 4 margin (±", fmt_num(r9$study_margin$margin, 3L), " SD): ", fmt_est_ci(r9$study_margin$estimate, r9$study_margin$unfloored_ci, digits = 3L), "; HDI ", fmt_ci(r9$study_margin$hdi, 3L))
+    `Estimate and interval` = c(
+      paste0(fmt_est_ci(r6$support_linear$cr2$estimate, r6$support_linear$cr2$ci, digits = 3L), " SD/year (*df* = ", fmt_num(r6$support_linear$cr2$df, 2L), ")"),
+      paste0(fmt_est_ci(-r6$harm_linear$cr2$estimate, sort(-unlist(r6$harm_linear$cr2$ci)), digits = 3L), " SD/year (*df* = ", fmt_num(r6$harm_linear$cr2$df, 2L), ")"),
+      paste0(fmt_est_ci(r6$support_linear$endpoint_difference$estimate, r6$support_linear$endpoint_difference$ci, digits = 3L), " SD"),
+      paste0(fmt_est_ci(r6$harm_linear$endpoint_difference$estimate, r6$harm_linear$endpoint_difference$ci, digits = 3L), " SD"),
+      paste0("*n* = ", r6$support_linear$adjusted$n_rows, ": ", fmt_est_ci(r6$support_linear$adjusted$terms$YearSq_c$estimate, r6$support_linear$adjusted$terms$YearSq_c$ci, digits = 4L), ", *p* ", fmt_p(r6$support_linear$adjusted$terms$YearSq_c$p)),
+      paste0("*n* = ", r6$harm_linear$adjusted$n_rows, ": ", fmt_est_ci(r6$harm_linear$adjusted$terms$Year_c$estimate, r6$harm_linear$adjusted$terms$Year_c$ci, digits = 4L), ", *p* ", fmt_p(r6$harm_linear$adjusted$terms$Year_c$p)),
+      paste0("*n* = ", t1_rep("T1-07", "pair_counts", "study5_cbmc", "observed", "race"), ": ", fmt_bf01(r7$s5_cbmc_documented$race_only$bf10)),
+      paste0("*n* = ", t1_rep("T1-07", "pair_counts", "study6_cbmc", "observed", "race"), ": ", fmt_bf01(r7$s6_cbmc_documented$race_only$bf10)),
+      paste0("*n* = ", t1_rep("T1-07", "pair_counts", "study6_emc", "observed", "race"), ": ", fmt_bf10(r7$s6_mcemc_documented$race_only$bf10)),
+      paste0("*n* = ", t1_fit_n("T1-08", "s6_exclusions_aim"), ": alt ", fmt_bf10(r8$s6_exclusions_aim$inclusion$alternative$bf10), ", *b* = ", fmt_est_ci(r8$s6_exclusions_aim$inclusion$alternative$coefficients$ZWhites_Included$x$estimate, r8$s6_exclusions_aim$inclusion$alternative$coefficients$ZWhites_Included$x$ci), " SD (ref ", fmt_bf10(r8$s6_exclusions_aim$inclusion$anchor$bf10), ")"),
+      paste0("*n* = ", t1_fit_n("T1-08", "s6_all_aim"), ": alt ", fmt_bf10(r8$s6_all_aim$inclusion$alternative$bf10), ", *b* = ", fmt_est_ci(r8$s6_all_aim$inclusion$alternative$coefficients$ZWhites_Included$x$estimate, r8$s6_all_aim$inclusion$alternative$coefficients$ZWhites_Included$x$ci), " SD (ref ", fmt_bf10(r8$s6_all_aim$inclusion$anchor$bf10), ")"),
+      paste0("*n* = ", t1_fit_n("T1-08", "s6p_aim"), ": alt ", fmt_bf10(r8$s6p_aim$inclusion$alternative$bf10), ", *b* = ", fmt_est_ci(r8$s6p_aim$inclusion$alternative$coefficients$ZWhites_Included$x$estimate, r8$s6p_aim$inclusion$alternative$coefficients$ZWhites_Included$x$ci), " SD (ref ", fmt_bf10(r8$s6p_aim$inclusion$anchor$bf10), ")"),
+      paste0("*n* = ", t1_fit_n("T1-09", "s4_identity_concerns"), ": ", fmt_bf10(r9$narrowed$bf10), ", *b* = ", fmt_est_ci(r9$narrowed$coefficients$concerns$x$estimate, r9$narrowed$coefficients$concerns$x$ci), " SD"),
+      paste0("Original Table S3 margin ±", fmt_num(r9$study_margin$margin, 3L), " SD: ", fmt_est_ci(r9$study_margin$estimate, r9$study_margin$unfloored_ci, digits = 3L), "; HDI ", fmt_ci(r9$study_margin$hdi, 3L))
     ),
     Status = c("Cross-check (eligible)", "Cross-check (eligible)",
                "Descriptive endpoint contrast", "Descriptive endpoint contrast",
@@ -723,13 +950,27 @@ tbl_supp_aux_checks <- function() {
   rbind(other_rows, inc_rows)
 }
 
-# Override tbl_models() to distinguish completed vs pending roles and include ReviScope tool-log auditor (E19)
+# Override tbl_tier2() for UK spelling
+tbl_tier2 <- function() .rows(.b()$tier2, function(x, n)
+  list(Ticket = n, `Trigger` = .to_uk(x$trigger), `Question` = .to_uk(x$question),
+       `Status` = x$status, `Finding` = .to_uk(x$finding)),
+  "No retrospective diagnostic was opened.")
+
+# Override tbl_considered() and tbl_dissent() for UK spelling
+tbl_considered <- function() .rows(.b()$plan$considered_not_run, function(x, n)
+  list(Proposal = .to_uk(x$proposal), `Reason not run` = .to_uk(x$reason)), "None")
+
+tbl_dissent <- function() .rows(.b()$plan$dissent, function(x, n)
+  if (is.list(x)) list(Disagreement = .to_uk(x$point), Resolution = .to_uk(x$resolution))
+  else list(Disagreement = .to_uk(x), Resolution = ""), "None recorded")
+
+# Override tbl_models() so 6C and 6D reflect completion while 6E and 7 are accurately marked as scheduled verification (S26)
 tbl_models <- function() {
-  pending_roles <- c("6C", "6D", "6E", "7")
+  scheduled_roles <- c("6E", "7")
   df <- .rows(.b()$state$models, function(x, n) {
     contrib <- unname(.credit_map[n])
     if (is.na(contrib)) contrib <- paste("Pipeline role:", n)
-    st <- if (n %in% pending_roles) "Assigned (pending)" else "Completed"
+    st <- if (n %in% scheduled_roles) "Assigned (post-polish verification)" else "Completed"
     list(
       Role = n,
       Provider = x$provider,
@@ -751,4 +992,27 @@ tbl_models <- function() {
     stringsAsFactors = FALSE
   )
   rbind(df, aud_row)
+}
+
+# Compact 3-column-pair package table shrinking 5 pages to ~1.5 pages (S27)
+tbl_packages_compact <- function() {
+  df <- tbl_packages()
+  n <- nrow(df)
+  ncol_pairs <- 3L
+  nr <- ceiling(n / ncol_pairs)
+  pad <- nr * ncol_pairs - n
+  if (pad > 0L) {
+    df <- rbind(df, data.frame(Package = rep("", pad), Version = rep("", pad), stringsAsFactors = FALSE))
+  }
+  out <- data.frame(
+    `Package (1)` = df$Package[seq_len(nr)],
+    `Version (1)` = df$Version[seq_len(nr)],
+    `Package (2)` = df$Package[nr + seq_len(nr)],
+    `Version (2)` = df$Version[nr + seq_len(nr)],
+    `Package (3)` = df$Package[2L * nr + seq_len(nr)],
+    `Version (3)` = df$Version[2L * nr + seq_len(nr)],
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+  out
 }
