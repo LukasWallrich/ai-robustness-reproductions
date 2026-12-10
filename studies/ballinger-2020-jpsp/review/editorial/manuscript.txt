@@ -44,233 +44,259 @@ robustness reproduction, computational reproducibility, multiculturalism, social
 
 Abstract
 
-In its abstract, Ballinger & Crocker (2021) reported that White Americans became more supportive of diversity policies and less likely to see them as harmful between 2008 and 2018 (Study 1). They further reported that a multicultural versus colourblind mission statement did not raise anticipated social identity threat across Studies 2–6 or perceived exclusion across Studies 4–6. They also reported higher perceived valuing of diversity and minorities without lower valuing of Whites in Studies 4–5, heightened threat only under explicit exclusion in Study 6, and no moderation by individual differences or coworker race in an internal meta-analysis (N = 1,998). We ran a native computational reproduction, an independent clean-room recode, and 9 pre-registered robustness checks. Testing pooled threat against the authors’ own 0.179 SD equivalence margin contradicts the no-threat claim. Multicultural framing credibly reduced belonging (0.20, 95% CI [0.09, 0.30] SD) beyond that margin and raised bias expectations (0.17, 95% CI [0.06, 0.27] SD). An unreported Study 4 identity-concerns scale showed strong threat evidence (0.34, 95% CI [0.15, 0.54] SD, BF₀₁ = 0.03), and a field-calibrated prior weakened null Bayes factors. Allowing single-indicator moderation collapsed political-ideology null support (BF₀₁ = 3,987 to 2.26) because conservatism increased multicultural bias expectations. Unweighted survey trends survived wave-level modelling, and perceived valuing of group differences rose substantially (0.74, 95% CI [0.63, 0.84] SD) after correcting Study 4’s scaling error. Persistent sampling divergences in pooled Bayesian models leave White inclusion, White valuing, and other moderators unresolved, although direct computational reproduction succeeded for most targets once metadata labels were harmonised. Generic multicultural statements cannot be treated as threat-free for White respondents.
+In its abstract, Ballinger & Crocker (2021) reported that White Americans became more supportive of diversity policies and saw less group harm from 2008 to 2018 (Study 1). They further reported that a multicultural versus colourblind company statement did not raise White respondents’ anticipated social identity threat across Studies 2–6 or perceived exclusion across Studies 4–6. They also reported higher perceived valuing of diversity and minorities without lower valuing of Whites in Studies 4–5, heightened threat only under explicit exclusion in Study 6, and no moderation across individual differences or coworker race (N = 1,998). We ran a native rerun, an independent clean-room recode, and 9 pre-registered robustness checks. Testing pooled threat against the authors’ 0.179 SD design-sensitivity margin contradicts the no-increase claim. Reduced belonging (0.20, 95% CI [0.09, 0.30] SD) crosses that margin at its point estimate and bias expectations rise (0.17, 95% CI [0.06, 0.27] SD), though both intervals span the margin. The between-policy contrast on Study 4’s identity-concerns scale (previously reported through correlations only) yields strong threat evidence (0.34, 95% CI [0.15, 0.54] SD, BF₁₀ = 34.19). A single-indicator mixture drops political-ideology null support (BF₀₁ = 3,987 to 2.26), reflecting a positive bias-expectations association with largely post-treatment conservatism. Unweighted survey trends survived wave-level modelling, perceived valuing of group differences rose substantially (0.74, 95% CI [0.63, 0.84] SD) after Study 4 rescaling, and Study 6’s explicitly exclusive wording retained strong threat evidence on scripted and documented samples. Sampling divergences in registered pooled Bayesian models leave White inclusion, White valuing, pooled minority valuing, and other moderators unresolved, although most native targets reproduced within tolerance. Within these bundled vignettes and anticipated outcomes, multicultural wording shifted belonging and bias rather than leaving threat unchanged.
 
 1 Introduction
 
-Organisations often adopt multicultural diversity statements that recognise group differences rather than colourblind statements stressing sameness. Earlier experiments argued that multicultural framing triggers an exclusion response among White Americans, raising anticipated bias and lowering fit (Dover et al., 2016; Plaut et al., 2011; Stevens et al., 2008). Ballinger & Crocker (2021) advanced a competing nonzero-sum account. Across a 2008–2018 General Social Survey (GSS) analysis, five vignette experiments, and a seven-study internal meta-analysis, they concluded that White Americans increasingly view diversity policies in nonzero-sum terms and experience social identity threat only under explicit exclusion.
+Organisations often adopt multicultural diversity statements that recognise group differences rather than colourblind statements stressing sameness. Theoretical work argued that multicultural framing can trigger an exclusion response among White Americans (Stevens et al., 2008). Earlier experiments likewise reported heightened anticipated bias and lower fit (Dover et al., 2016; Plaut et al., 2011). Ballinger & Crocker (2021) advanced a competing nonzero-sum account. Across a 2008–2018 General Social Survey (GSS) analysis, five vignette experiments, and a seven-study internal meta-analysis, they concluded that White Americans increasingly view diversity policies in nonzero-sum terms and experience social identity threat only under explicit exclusion.
 
-Three features of the published evidence motivate a formal robustness reproduction. First, in the authors’ own meta-analysis (Table 9, p. 77) and Study 4 (Table 3, p. 47), multicultural wording credibly raised bias expectations and lowered belonging. Yet the headline narrative inferred no threat because an omnibus multivariate Bayes factor favoured the null model. Second, the authors derived a region of practical equivalence (ROPE) on p. 20 and p. 75 for design sensitivity, yet never applied an equivalence criterion to the observed effects (Kruschke, 2018; Lakens et al., 2018). Third, static pre-registration inspection of the deposited code flagged concrete mismatches with the text, including raw Likert scores labelled as z-scores in Study 4, arm-pair frames built before exclusions in Study 5 and Study 6, and a mis-coded contrast for all-inclusive multiculturalism (AIM). Our prior-knowledge search found no published correction, direct replication, or computational reanalysis of Ballinger & Crocker (2021), though later work stressed that reactions depend on threatened self-aspects and separate zero-sum versus win-win beliefs (Ballinger et al., 2024; Rios, 2022).
+Three features of the published evidence motivate a formal robustness reproduction. First, multicultural wording credibly raised bias expectations and lowered belonging in the authors’ own meta-analysis (Table 9, p. 77) and Study 4 (Table 3, p. 47). Throughout this article, page locators cite PDF pages of the accepted manuscript released with the project (submitted May 2020; published in 2021 in Journal of Personality and Social Psychology), whose pagination differs from the journal issue. Supplement locators cite PDF pages of the online supplemental tables. On p. 78, the authors explicitly noted these credible pooled shifts and questioned their practical significance. Yet their headline narrative inferred no threat from an omnibus four-indicator null Bayes factor. Second, the authors derived a region of practical equivalence (ROPE) on p. 20 and p. 75 for design sensitivity, without testing observed effects against an equivalence bound (Kruschke, 2018; Lakens et al., 2018). Third, pre-registration code inspection flagged concrete mismatches with the text: Study 4 outcome columns left on shifted raw units, arm-pair frames built before exclusions in Studies 5–6, and a mis-coded contrast for all-inclusive multiculturalism (AIM). Our prior-knowledge search found no published correction, direct replication, or computational reanalysis of Ballinger & Crocker (2021). Later work stressed that reactions depend on threatened self-aspects and separate zero-sum versus win-win beliefs (Ballinger et al., 2024; Rios, 2022).
 
-We conducted a full native computational reproduction, a clean-room recode from the Methods text, and 9 pre-registered robustness checks. Our results reshape the headline conclusions. Pooled reduced belonging exceeds the authors’ own harm margin, bias expectations rise credibly across common-slope and random-slope models, and an unreported Study 4 identity-concerns scale shows strong evidence of heightened threat. Null claims about political-ideology moderation collapse once single-indicator moderation is permitted. Conversely, unweighted GSS trends survive wave-level modelling, perceived valuing of group differences rises substantially after correcting Study 4’s scaling error, and multivariate null Bayes factors survive Study 4 rescaling, random slopes, and documented exclusions. Persistent sampling divergences in pooled Bayesian models leave White inclusion, White valuing, and most moderation tests unresolved under the authors’ prior family.
+We conducted a native computational reproduction, an independent clean-room recode from the Methods text, and 9 pre-registered robustness checks. On the registered equivalence rule, pooled reduced belonging crosses the authors’ design-sensitivity margin at its point estimate while its interval spans that reference. Pooled bias expectations also rise credibly across common-slope and random-slope models, and the between-policy contrast on Study 4’s identity-concerns scale yields strong corroborating threat evidence. Replacing the four-slope moderation alternative with a single-indicator mixture collapses strong null support for political ideology without establishing moderation. Conversely, unweighted GSS trends survive wave-level modelling, perceived valuing of group differences rises substantially after rescaling Study 4, and Study 6’s explicit-exclusion threat contrast persists under documented exclusions. Persistent sampling divergences in registered pooled Bayesian models leave White inclusion, White valuing, pooled minority valuing, and most moderators unresolved under the authors’ prior family.
 
 2 Original Study and Registered Robustness Plan
 
-Ballinger & Crocker (2021) tested whether White Americans respond to multicultural mission statements with identity threat or nonzero-sum views across one survey analysis, five reported experiments, and an internal meta-analysis adding Study 6p and Study 7. All page locators here cite PDF pages of the accepted manuscript released with the project (submitted May 2020; published in 2021 in Journal of Personality and Social Psychology), whose pagination differs from the journal issue; supplement locators cite PDF pages of the online supplemental tables.
+Ballinger & Crocker (2021) tested whether White Americans respond to multicultural mission statements with identity threat or nonzero-sum views. The paper reports one survey analysis, five experiments, and an internal meta-analysis adding supplemental Study 6p and Study 7.
 
-Study 1 analysed six biennial GSS waves from 2008 to 2018 (National Opinion Research Center, 2018), described in text as 10,269 non-Hispanic White U.S. adult household residents (p. 14). Using ordinary least squares on standardised single items, the authors regressed 4-point hiring support for Black people and 3-point perceived job harm to Whites on year centred at 2008, alongside quadratic and demographic-adjusted models (pp. 15–16). Collected between September 2016 and September 2019, Studies 2–6 randomly assigned White U.S. undergraduates at The Ohio State University (Study 2, N = 199; Study 5, N = 327 reported) and U.S. Mechanical Turk adults (Study 3, N = 221; Study 4, N = 393; Study 6, N = 277 reported) to read a fictitious company mission statement. The core contrast compared colourblind sameness wording (−0.5) against multicultural wording celebrating diversity and considering ethnicity in employment decisions (+0.5). Studies 2–3 crossed policy with imagined coworker race; Study 4 crossed policy with status-threat information; Study 5 and Study 6 added AIM, control (Study 5), or explicitly exclusive multicultural arms (Study 6).
+Study 1 analysed six biennial GSS waves from 2008 to 2018 (National Opinion Research Center, 2018), described as 10,269 non-Hispanic White U.S. adult household residents (p. 14). Using ordinary least squares on standardised single items, the authors regressed 4-point hiring support for Black people and 3-point perceived job harm to Whites on year centred at 2008, alongside quadratic and demographic-adjusted models (pp. 15–16). Collected between September 2016 and September 2019, Studies 2–6 randomly assigned White U.S. undergraduates at The Ohio State University (Study 2, N = 199; Study 5, N = 327 reported) and U.S. Mechanical Turk adults (Study 3, N = 221; Study 4, N = 393; Study 6, N = 277 reported) to read a fictitious company mission statement. The core contrast compared colourblind sameness wording (−0.5) against multicultural wording celebrating diversity and considering ethnicity in employment decisions (+0.5). Studies 2–3 crossed policy with imagined coworker race; Study 4 crossed policy with status-threat information; Study 5 and Study 6 added AIM, control (Study 5), or explicitly exclusive multicultural arms (Study 6).
 
-Across experiments, anticipated social identity threat was modelled jointly via four within-study standardised self-report indicators: bias expectations, reverse-scored belonging, negative affect towards a coworker, and reverse-scored group performance expectations. Positive values therefore denote greater anticipated threat throughout this article. Studies 4–6 also measured single-item White inclusion, single-item valuing of Whites’ differences, a three-item valuing of minorities’ differences composite, and perceived valuing of group differences on 1–7 scales, where natural positive values denote greater inclusion or valuing. Bayesian models ran four chains of 10,000 iterations with 5,000 warm-up draws. They placed unit-normal priors on intercepts and slopes, student-t priors with 3 degrees of freedom and scale 10 on scale parameters, and flat lkj(1) priors on residual correlations (pp. 27–28). The authors evaluated threat and moderation using null-over-alternative Bayes factors, citing Jeffreys (1961) categories and the Savage–Dickey density ratio on p. 30 while treating 95% intervals excluding zero as credible. They acknowledged that Study 1 was cross-sectional and open to norm or efficacy accounts (p. 14, p. 18), and that pooled bias and belonging effects were small (p. 78). They also noted that student and online samples were younger and more liberal than the public, that all experiments shared one vignette, and that their ROPE ignored study random effects (pp. 88–89; p. 75, footnote 18).
+Anticipated social identity threat was modelled jointly via four within-study standardised self-report indicators: bias expectations, reverse-scored belonging, negative affect towards a coworker, and reverse-scored group performance expectations. Positive values therefore denote greater anticipated threat throughout this article. Outcome availability varied across studies on 1–7 scales where natural positive values denote greater inclusion or valuing. All 7 studies measured perceived valuing of group differences (n = 1,414 pooled). Studies 4–6 plus Study 6p and Study 7 contributed single-item White inclusion (k = 5, n = 960 pooled). Studies 4–5 plus Study 6p and Study 7 measured single-item White valuing and three-item minority valuing (k = 4, n = 801 pooled); Study 6 contributed inclusion and group valuing, not White or minority valuing. Because Study 6p omitted performance expectations, the four-indicator pooled threat model fitted n = 1,354 complete cases across 6 studies from 1,998 pre-filter rows, retaining individual-study quality failures after the race filter. Study 4 also collected a three-item identity-concerns scale whose items, reliability, and correlations appeared on p. 43 (footnote 12) without a between-policy test.
 
-This reproduction was planned, executed, audited, and written by an AI agent team across independent models, with human oversight limited to repository sponsorship and sign-off (Supplement Section F). To keep robustness checks outcome-blind, three planning models inspected only the paper, supplement, schema summaries, static code listings, and prior-knowledge notes while raw data remained sealed. An independent online paper-only reviewer (ReviScope) also reviewed the paper and supplement. Its tool-call log was audited before planning so only outcome-blind critiques informed registration, while six data-aware items were quarantined for retrospective review (Supplement Section E). A synthesis model registered 9 checks on 2026-12-09 via Git tag ballinger-2020-jpsp-tier1-lock and a timestamped GitHub release after synthetic-data auditing (Supplement Section A).
+Bayesian models ran four chains of 10,000 iterations with 5,000 warm-up draws. They placed unit-normal priors on intercepts and slopes, student-t(3, 0, 10) priors on scale parameters, and flat lkj(1) priors on residual correlations (pp. 27–28). The authors used null-over-alternative Bayes factors, citing Jeffreys (1961) categories and the Savage–Dickey ratio on p. 30 while treating 95% intervals excluding zero as credible. They acknowledged Study 1’s cross-sectional limits (pp. 14, 18), noted the credible pooled bias and belonging shifts while questioning their practical significance (p. 78), and highlighted younger, more liberal samples, a single vignette, and a design-sensitivity ROPE ignoring study random effects (pp. 88–89; p. 75, footnote 18).
 
-Every check compares one alternative against an original-code rerun on a common threshold so estimate shifts are separated from criterion shifts. Null-claim Bayes factors required BF₀₁ of at least 10 for strong claims (threat, moderation, AIM) and at least 3 for moderate claims (White inclusion and valuing). The equivalence check applied a one-sided test against the authors’ own 0.179 SD pooled margin using 95% equal-tailed intervals (matching the authors’ code, with highest-density intervals checked beside them). Directional positive claims (GSS trends and perceived valuing) required positive intervals reaching at least half the original rerun estimate, a strictly descriptive within-sample benchmark. Every Bayesian fit had to pass strict Markov chain Monte Carlo (MCMC) gates requiring split R-hat at most 1.01, bulk and tail effective sample sizes of at least 400, and zero divergences. Bridge-sampling stability required 10 repetitions with a log-marginal-likelihood range of at most 0.20, triggering one high-precision refit at 20,000 iterations with adapt_delta = 0.999 and max_treedepth = 15 if convergence failed. Table 1 summarises all 9 registered checks; formal six-tier decision rules, contested choices, and the formal scorecard appear in Supplement Sections A and C.
+An AI agent team planned, executed, audited, and wrote this reproduction across independent models, with human oversight limited to repository sponsorship and sign-off (Supplement Section F). All 9 registered checks are outcome-blind in the protocol sense. Three planning models inspected only the manuscript, supplement, prior-knowledge inventory, schema summaries, and static code while raw data and reruns remained sealed. An external review tool (ReviScope) was launched on the manuscript and supplement PDFs alone. An independent tool-log audit verified 95 of 101 eligible findings as outcome-blind (unfinished stages affected no eligible findings). One verification session read the original Study 1 R script, so its 6 batch-one design findings were quarantined solely for post-registration scope qualification (Supplement Section E). A synthesis model registered the 9 checks on 2026-12-09 via Git tag ballinger-2020-jpsp-tier1-lock and a timestamped GitHub release after synthetic-data auditing (Supplement Section A).
+
+Every check compares one alternative against a registered reference on a common threshold, separating estimate shifts from criterion shifts. Null-claim Bayes factors required BF₀₁ of at least 10 for strong claims (threat, moderation, AIM) and at least 3 for moderate claims (White inclusion and valuing). Equivalence testing applied a one-sided test against the authors’ 0.179 SD pooled design-sensitivity margin using 95% equal-tailed intervals (with highest-density intervals checked alongside). Directional positive claims (GSS trends and perceived valuing) required a wholly positive 95% interval and a point estimate at least half the original rerun estimate, a strictly descriptive within-sample benchmark. Every Bayesian fit required split R-hat at most 1.01, bulk and tail effective sample sizes of at least 400, and zero divergences; failing a completed fit triggered one high-precision refit at 20,000 iterations with adapt_delta = 0.999 and max_treedepth = 15. Bayes factors used the difference of model-specific median log marginal likelihoods across 10 bridge-sampling repetitions. A log-marginal-likelihood range above 0.20 first triggered warp3 bridge sampling on the same draws before falling back to a high-precision refit with normal bridge sampling. Table 1 summarises all 9 checks in plain language; formal decision rules and exact formulas appear in Supplement Sections A and C.
 
 Table 1: Registered Robustness Checks and Their Justification
 
-Check
+Registered check
 
 Assumption or threat tested
 
-Analytical change
+Scientific justification
 
 Role
 
-T1-01
+Study 4 rescaling
 
-Study 4 ‘Z’ columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior
+Study 4 outcomes remained on shifted raw units, mixing scales across studies and under unit-normal priors.
 
-Re-standardise each Study 4 column that fails the unit gate, (Z - mean) / SD on the locked frame, in the Study 4 CSV and the Study 4 sheet of the pooled standardised workbook; models, priors, seeds and settings as the anchor
+Restores within-study SD units in Study 4 and pooled models.
 
-Core
+Core (correction)
 
-T1-02
+Field-calibrated prior scale
 
-every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move
+Unit-normal priors on four slopes place wide mass on large effects, favouring the null even when indicators shift.
 
-Prior SD on the tested coefficients from 1 to 0.524 = sqrt(0.43^2 + 0.30^2): the policy coefficient on each response for the threat, inclusion, valuing and AIM cells, and the four interaction coefficients for the moderator cells; null models reused; corrected Study 4 basis
-
-Core / Sensitivity
-
-T1-03
-
-absence is inferred from intervals that include zero and from a joint BF01 that overrides credible increases on single indicators, without bounding the effect the data still allow
-
-Decision rule only, no refit: one-sided equivalence of each meta-analytic policy coefficient (corrected Study 4 basis) against the paper’s margin of .179, on the 95% equal-tailed interval of the coefficient oriented so that positive is the direction the claim denies, with both interval ends floored at -.179
-
-Core
-
-T1-04
-
-the claim denies moderation on any indicator, but each alternative frees the interaction on all four indicators, so moderation confined to one indicator is penalised as if it had to appear on four
-
-Alternative hypothesis replaced by an equal-weight mixture of four models that each add the interaction on one indicator (original priors); BF10 is the mean of the four single-indicator BF10 values against the same main-effects null on identical rows
+Tests sensitivity using the authors’ cited social-psychology benchmark (SD 0.524).
 
 Core / Sensitivity
 
-T1-05
+One-sided equivalence testing
 
-the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them
+Absence was inferred from zero-spanning intervals and omnibus Bayes factors without bounding allowable increases.
 
-Add a study-level random policy slope to both the null and the alternative meta-analytic model, (1 + DiversityCBMC.f | Study), with the inseparable companion priors normal(0, 0.5) on the slope SD and lkj(2) on the intercept-slope correlation; corrected Study 4 basis
-
-Core
-
-T1-06
-
-respondent-level least squares treats six survey waves as if wave means departed from the trend by sampling error alone, although inference on a trend across six waves has about four degrees of freedom
-
-Add a random intercept for survey wave, lmer(y ~ Year_c + (1 | factor(Year))), and test the year coefficient with Kenward-Roger standard errors and degrees of freedom; same rows, coding and standardisation
+Tests each pooled estimate against the authors’ 0.179 SD design-sensitivity margin.
 
 Core
 
-T1-07
+Single-indicator moderation mixture
 
-the Study 5 and 6 models run on arm-pair frames built before the race and data-quality filters, so the analyses printed for N = 327 and N = 277 are all-participant analyses
+Freeing four moderation slopes at once spreads prior mass across four dimensions when only one indicator may vary.
 
-Apply Race == 8 and Master_Outlier == 0 before building the same arm-pair frames; released Z scores, models, priors, seeds and settings as the anchor
+Averages four single-indicator interaction models to detect single-outcome moderation.
+
+Core / Sensitivity
+
+Study-level random policy slopes
+
+Pooled models fitted random intercepts only, treating the policy slope as constant across studies.
+
+Matches the paper’s multilevel equations and quantifies cross-study heterogeneity.
+
+Core
+
+Survey wave-level variance
+
+Respondent-level OLS ignored shared wave-level variance across six GSS waves (about four effective df).
+
+Accounts for wave shocks via random survey-year intercepts and Kenward–Roger df.
+
+Core
+
+Documented sample exclusions
+
+Studies 5 and 6 built arm-pair frames before race and quality filters, fitting unfiltered samples.
+
+Checks whether stated exclusions alter conclusions (sensitivity: changed estimand).
 
 Sensitivity
 
-T1-08
+All-inclusive policy contrast coding
 
-the all-inclusive versus multicultural recode leaves the all-inclusive arm at 3, a contrast 3.5 units wide that shrinks the coefficient and widens the effective prior, inflating BF01
+Study 6 supplemental and Study 6p scripts coded AIM at 3 instead of +0.5, inflating null Bayes factors.
 
-Recode the multicultural arm to -0.5 and the all-inclusive arm to +0.5 on each script’s own frame; null models reused; all else as the anchor
-
-Sensitivity
-
-T1-09
-
-Study 4 collected a three-item identity-concerns scale, the measure closest to the paper’s definition of identity threat, and reports only its correlations, not the policy contrast
-
-Fit the paper’s univariate null and alternative models to the within-study z-score of the mean of Concerns_1 to Concerns_3 in Study 4 (Race == 8); the anchor is the same template on bias expectations
+Restores the intended one-unit contrast between standard and all-inclusive policies.
 
 Sensitivity
 
-Note. Core checks test headline claims on the same target estimand; sensitivity checks address secondary claims, changed estimands, or unreported measures and never alter formal claim ratings. Full specifications and formal ratings appear in Supplement Section A.
+Study 4 identity-concerns contrast
+
+Study 4 measured a three-item identity-concerns scale but reported only its correlations.
+
+Evaluates the between-policy contrast on a direct identity-threat measure.
+
+Sensitivity
+
+Note. Core checks test headline claims on the same target estimand; sensitivity checks address secondary claims, changed estimands, or separate outcomes and never alter formal claim ratings. Exact specifications and formal ratings appear in Supplement Sections A and C.
 
 3 Computational Reproduction
 
-All six focal claims and all 342 extracted target values from Ballinger & Crocker (2021) were open and computable in native R from the public OSF deposit, with zero restricted or exempted datasets (0 unavailable records). Running the original scripts reproduced Study 1 cleanly (37 of 37 targets within tolerance) and most single-study experimental tables. Before any retrospective adjustment, 233 of 342 targets matched at printed rounding precision, and 36 additional stochastic targets fell within rounding plus three times Monte Carlo standard error (269 within tolerance overall). Only 3 targets showed minor deviations, 5 showed material discrepancies on printed pooled counts, and 65 failed strict automated gates (Supplement Section B).
+All six focal claims and all 342 extracted targets from Ballinger & Crocker (2021) were open and computable in native R from the OSF deposit (0 unavailable records). The native rerun reproduced Study 1 cleanly (37 of 37 targets within tolerance) and most single-study tables. Before any retrospective adjustment, 233 of 342 native targets matched printed precision or inequalities, and 36 additional stochastic targets fell within rounding plus three times Monte Carlo standard error (269 within tolerance overall). Only 3 targets showed minor deviations, 5 showed material discrepancies on printed pooled counts, and 65 failed strict automated gates (Supplement Section B).
 
-Separating runtime behaviour, third-party software bugs, and author-code correctness clarifies every discrepancy. On runtime behaviour, all 15 original scripts initially stopped on author-specific Dropbox paths. Patching only file paths enabled native execution in pinned R 4.6.1 with brms 2.22.0, rstan 2.32.7, and bridgesampling 1.2-1 (Bürkner, 2017; Gronau et al., 2020). Explicit release-era nuisance priors (student-t(3, 0, 10)) preserved the original models, and nine scripted seeds exceeding R’s 32-bit integer limit triggered RStan’s fallback seed draw in the original rerun and standardised replacement in registered checks. We found zero third-party statistical software bugs; an early shared-compilation pointer failure in our own runner resolved once RStan managed compilation.
+Separating runtime behaviour, third-party software bugs, and author-code correctness clarifies every discrepancy. All 15 released OSF scripts stopped initially on author-specific Dropbox paths. Local copies needed only file-path edits, but executing the native rerun in pinned R 4.6.1 with brms 2.22.0, rstan 2.32.7, and bridgesampling 1.2-1 (Bürkner, 2017; Gronau et al., 2020) did not run every script linearly end to end. Instead, the native driver evaluated focal target expressions in source order, skipped unrelated fits, reconstructed pairwise Cohen’s d in Studies 5–6 from Tukey frames, and logged and continued past isolated non-focal errors (Study 1 referencing centred year before assignment, Study 2 referencing a policy factor before definition, and Study 6 referencing an absent raw negative-affect column). None of those isolated errors affected focal values. Native fits retained the scripts’ priors, seeds, and pinned-library defaults (with RStan drawing fallback seeds for 32-bit integer overflows). By contrast, registered checks explicitly set release-era student-t(3, 0, 10) priors and a fixed replacement seed for overflowing seeds; nine of 250 scripted brm() calls overflowed, four belonging to planned models. We found zero third-party statistical software bugs; an early runner pointer error resolved once RStan managed compilation.
 
-Auditing the authors’ code against their Methods text revealed four verifiable coding and reporting issues. First, all 13 Study 4 “Z” columns in both the CSV and pooled standardised workbook remained on raw 1–7 units (standard deviations 0.87 to 2.29, slope 1.000 against raw composites, consistent with omitting parentheses as X − mean/sd). Second, Study 5 and Study 6 built arm-pair frames before applying race and data-quality filters. Consequently, published Bayesian models ran on unfiltered pairs (183, 159, and 160 rows) rather than documented subsamples (169, 138, and 145 rows), reconciling Study 6’s printed counts with its N = 277 sample. Third, Study 6 supplemental and Study 6p scripts left AIM coded at 3 instead of +0.5, creating a 3.5-unit contrast that shrank slopes and inflated BF₀₁. Fourth, the GSS workbook omitted Hispanic-origin identifiers and survey weights, while the Methods named Savage–Dickey ratios (p. 30) and highest-density intervals (p. 29) even though scripts computed bridge-sampling Bayes factors and equal-tailed intervals.
+Auditing the authors’ code against their Methods text separated three verified implementation errors from reporting and data-deposit limitations. First, all 13 tested Study 4 “Z” columns in both the CSV and pooled workbook remained on shifted raw units. On the all-record frame, standard deviations spanned 0.87 to 2.29 with unit slope (1.000) and a constant offset against raw composites, placing shifted values outside 1–7 on some columns (consistent with an operator-precedence slip such as omitting parentheses, though the historical preprocessing code was not released). Second, Study 5 and Study 6 scripts built arm-pair frames before race and quality filters. Published Bayesian models therefore ran on unfiltered pairs (183, 159, and 160 rows) instead of documented subsamples (169, 138, and 145 rows). Third, Study 6 supplemental and Study 6p scripts left AIM coded at 3 instead of +0.5, creating a 3.5-unit contrast that shrank slopes and inflated BF₀₁. Separately from those coding errors, the GSS workbook omitted Hispanic-origin identifiers and survey weights, and the Methods named Savage–Dickey ratios (p. 30) and highest-density intervals (p. 29) while scripts ran bridge sampling and equal-tailed quantiles.
 
-Two retrospective diagnostics explain the largest blocks of non-reproducing targets (Supplement Section D). Harmonising the metadata label mismatch between stated Savage–Dickey ratios and scripted bridge sampling altered 43 comparisons across pipelines. In the native rerun, 24 of 29 affected targets moved within tolerance (lifting agreement from 269 to 293 of 342), 1 showed a minor deviation, and 4 failed MCMC gates. The remaining 36 non-reproducing targets arose from post-warm-up MCMC divergences in pooled moderation and valuing models driven by wide student-t(3, 0, 10) priors on near-zero study intercept variances (Neal, 2003). Five printed pooled counts remain small unresolved discrepancies (1,415 vs. 1,408 for political ideology; 802 vs. 801 for White and minority valuing).
+Two retrospective diagnostics explain the largest blocks of non-reproducing targets without altering any official count or claim rating (Supplement Section D). First, a metadata-only diagnostic harmonised the generic Bayes-factor target label against bridge-sampling reruns without changing any draw. Across 43 altered comparisons across pipelines, 24 of 29 affected native targets newly met tolerance (diagnostic total 293 of 342), 1 became a minor deviation, and 4 still failed MCMC gates. After retagging, 40 native targets still failed convergence gates (the 36 direct failures plus those 4 Bayes factors), concentrated in pooled coworker-race, need-to-belong, and minority-valuing models; native pooled White-inclusion and White-valuing slope fits converged. Five printed pooled counts remain unresolved discrepancies (1,415 printed vs. 1,408 available on three outcomes and 1,352 complete cases for ideology; 802 vs. 801 for White and minority valuing), with no proven cause identified.
 
-An independent clean-room recode from the Methods text confirmed the experimental patterns while exposing Study 4’s scaling error and Study 5 and Study 6’s exclusions. In Study 1, adjusted-model differences between pipelines vanished completely (maximum difference below 3.8e-17) once a retrospective diagnostic isolated coding of the 112 respondents aged 89 or older (excluded originally vs. coded 89 in the recode; Supplement Section D). Across all eligible Bayesian checks, bridge sampling and Savage–Dickey ratios agreed within 0.174 log units, and equal-tailed versus highest-density intervals never disagreed on zero inclusion across 757 checked coefficients.
+An independent clean-room recode recovered the main experimental directions (positive pooled bias and belonging shifts, higher perceived valuing of group differences, and heightened threat under Study 6 explicit exclusion) while exposing Study 4’s scaling error and Studies 5–6’s exclusion order. Numerically, official concordance was lower against the paper (130 within tolerance, 16 minor, 71 material, 125 gate failures) and against the native rerun (128 within tolerance, 107 material, 107 gate failures). Those gaps reflect simultaneous differences in post-exclusion re-standardisation, shortest highest-density intervals, five bridge repetitions, and multilevel divergences (Supplement Section B). In Study 1, a retrospective diagnostic isolated coding of the 112 respondents aged 89 or older (excluded originally vs. coded 89 in the recode). Under matching age coding, each diagnostic fit matched its own saved pipeline to machine precision (maximum difference 3.8e-17 vs. recode; 0 vs. native). Between pipelines, lower-endpoint coding minus exclusion shifted adjusted support curvature by −0.000291, 95% CI [−0.000515, −0.000066] SD/year² and adjusted harm by −0.000329, 95% CI [−0.001168, 0.000510] SD/year (paired respondent-level sandwich intervals; Supplement Section D). Across eligible prior-calibration comparisons with both estimators, bridge sampling and Savage–Dickey ratios agreed within 0.174 log units. Across 757 non-intercept coefficients in passing registered fits, equal-tailed and highest-density intervals never disagreed on zero inclusion.
 
 4 Results
 
 Figure 1: Pooled Multicultural Versus Colourblind Effects on Anticipated Identity Threat and Study 4 Identity Concerns
 
-Note. Positive values indicate greater anticipated threat under multicultural relative to colourblind mission statements on the Study 4 rescaled basis. Points show posterior means and bars show 95% equal-tailed credible intervals (unfloored). The dashed line marks the authors’ stated pooled equivalence margin (0.179 SD).
+Note. Positive values indicate greater anticipated threat under multicultural relative to colourblind statements (Study 4 rescaled). Points show posterior means and bars show 95% equal-tailed credible intervals (unfloored). Dashed lines mark the authors’ separate design-sensitivity margins (0.179 SD pooled; 0.161 SD Study 4).
 
 4.1 Multicultural Framing Raises Anticipated Bias, Lower Belonging, and Identity Concerns
 
-The clearest update to Ballinger & Crocker (2021) concerns their headline claim that a multicultural versus colourblind mission statement did not increase White participants’ anticipated social identity threat. As Figure 1 shows, evaluating pooled threat against the authors’ own 0.179 SD equivalence margin contradicts the no-threat conclusion. Across six pooled studies (n = 1,354 complete cases, rescaled for Study 4), multicultural framing credibly increased reduced belonging (0.20, 95% CI [0.09, 0.30] SD) beyond the harm margin. It also credibly raised bias expectations (0.17, 95% CI [0.06, 0.27] SD), with an upper bound well above the margin. Only performance expectations fell wholly inside the margin (0.06, 95% CI [−0.04, 0.17] SD), while negative affect spanned both zero and values above it (0.09, 95% CI [−0.01, 0.19] SD).
+The clearest update to Ballinger & Crocker (2021) concerns their claim that a multicultural versus colourblind statement did not increase White participants’ anticipated identity threat. As Figure 1 shows, evaluating pooled threat on the registered one-sided equivalence rule against the authors’ 0.179 SD design-sensitivity margin contradicts that claim. Across 6 pooled studies (n = 1,354 complete cases, Study 4 rescaled), reduced belonging (0.20, 95% CI [0.09, 0.30] SD) fails the no-increase rule because its interval excludes zero and its point estimate (0.197 SD) exceeds 0.179 SD. Both the belonging interval and the bias-expectations interval (0.17, 95% CI [0.06, 0.27] SD) span that design reference, supporting a directional shift more clearly than a shift exceeding 0.179 SD. Performance expectations fit wholly inside the margin on the common slope (0.06, 95% CI [−0.04, 0.17] SD). Negative affect (0.09, 95% CI [−0.01, 0.19] SD) spans both zero and increases beyond 0.179 SD, providing no assurance that coworker affect was unaffected.
 
-Separating estimate shifts from criterion shifts shows why this conclusion changes. The rescaled bias and belonging slopes closely match the authors’ printed Table 9 values (.18 and .21 SD). The verdict flips because replacing an omnibus null Bayes factor (BF₀₁ = 79.27) with the authors’ own equivalence margin directly confronts credible indicator-level increases. Adding study-level random policy slopes raises the omnibus null Bayes factor from 104.31 to 247.92, yet leaves both indicator-level increases intact. Reduced belonging remains above the margin (0.19, 95% CI [0.06, 0.33] SD) and bias expectations remain credibly positive (0.16, 95% CI [0.03, 0.30] SD), matching two-stage frequentist pooling in Supplement Section C.
+Separating estimate shifts from criterion shifts shows why this conclusion changes. On the rescaled basis, bias and belonging slopes closely match Table 9 (.18 and .21 SD), which the authors noted on p. 78 while questioning practical magnitude. The conclusion flips because replacing an omnibus null Bayes factor (corrected BF₀₁ = 104.31; printed 79.27) with the authors’ design-sensitivity margin directly confronts those indicator-level shifts. Adding study-level random policy slopes raises the omnibus null Bayes factor from 104.31 to 247.92, yet leaves both shifts intact. Reduced belonging (0.19, 95% CI [0.06, 0.33] SD) still crosses 0.179 SD at its point estimate while spanning it, and bias expectations remain credibly positive (0.16, 95% CI [0.03, 0.30] SD), matching two-stage frequentist pooling in Supplement Section C.
 
-Two additional checks explain how the omnibus Bayes factor masked these increases. First, independent normal(0, 1) priors on four standardised slopes penalise the alternative four-fold for implausibly large effects, letting two near-zero outcomes outweigh two credible shifts. Narrowing the prior SD to 0.524, derived from the authors’ own cited social-psychology benchmark (d = 0.43, SD = 0.30; p. 28; Richard et al. (2003)), drops null support below 10 in Study 4 and the meta-analysis (Table 2), while Studies 2, 3, 5, and 6 stay above 10. Under a tighter half-scale prior of 0.25, Bayes factors flip towards increased threat in Study 4 (BF₀₁ = 0.45) and the meta-analysis (BF₀₁ = 0.75). A directional all-positive alternative at the 0.524 scale also leans towards threat (BF₁₀ = 2.97 in Study 4; BF₁₀ = 1.52 pooled). Second, Study 4 collected an unreported three-item identity-concerns scale measuring direct worry about race-based devaluation, the measure closest to the paper’s definition of identity threat (p. 7). Multicultural framing strongly raised identity concerns (0.34, 95% CI [0.15, 0.54] SD, BF₁₀ = 34.19, rising to BF₁₀ = 55.30 under the 0.524 prior), well above Study 4’s 0.161 SD margin. 
+Two further checks clarify how prior scale and outcome selection shape threat evidence. First, independent unit-normal priors on four slopes spread prior mass widely across four dimensions. Narrowing the prior SD to 0.524 (from the authors’ cited benchmark, d = 0.43, SD = 0.30; p. 28; Richard et al. (2003); judged equally defensible) still favours the null in the pooled model (BF₀₁ = 8.96) and Study 4 (BF₀₁ = 3.11), moving both from strong (≥ 10) to moderate (3–10) support (Table 2). Study 6 sits just above 10 (BF₀₁ = 10.07), while Study 2, Study 3, and Study 5 remain well above 10. In a separate tighter stress test (prior SD 0.25), the unconstrained two-sided four-slope model yields BF₀₁ = 0.45 in Study 4 (BF₁₀ = 2.21) and BF₀₁ = 0.75 pooled (BF₁₀ = 1.33). Those values weakly favour non-zero effects in either direction (below the moderate threshold of 3), not directional increases. The separate directional all-positive test at SD 0.524 also stays below 3 (BF₁₀ = 2.97 in Study 4; BF₁₀ = 1.52 pooled). Second, Study 4 collected a three-item identity-concerns scale whose items, reliability, and correlations the authors reported on p. 43 (footnote 12) without testing the policy contrast. Running that contrast as a separate outcome yields strong threat evidence (0.34, 95% CI [0.15, 0.54] SD, BF₁₀ = 34.19; BF₁₀ = 55.30 under SD 0.524). Its point estimate sits well above Study 4’s 0.161 SD design reference while its lower bound crosses just below it. 
 
-Table 2: Key Empirical Comparisons Across Focal Claims: Original-Code Rerun Versus Registered Alternatives
+Table 2: Key Empirical Comparisons Across Focal Claims: Registered References Versus Alternatives
 
 Comparison
 
-Original-code rerun
+Change (basis)
+
+Registered reference
 
 Registered alternative
 
-Pooled reduced belonging (vs. 0.179 SD margin)
+Pooled reduced belonging
 
-0.21, 95% CI [0.10, 0.32] SD
+Rule only (S4 rescaled)
 
-0.20, 95% CI [0.09, 0.30] SD (above margin)
+0.20, 95% CI [0.09, 0.30] SD; BF₀₁ = 104.31
 
-Pooled bias expectations (vs. 0.179 SD margin)
+Same draws; est. >= 0.179 (CI spans margin)
 
-0.18, 95% CI [0.07, 0.29] SD
+Pooled bias expectations
 
-0.17, 95% CI [0.06, 0.27] SD (above zero)
+Rule only (S4 rescaled)
 
-Pooled threat BF₀₁ (prior SD 1 vs. 0.524)
+0.17, 95% CI [0.06, 0.27] SD; BF₀₁ = 104.31
 
-BF₀₁ = 104.31
+Same draws; CI > 0, est. < 0.179 (CI spans)
+
+Pooled threat BF₀₁
+
+Prior 1 to 0.524 (S4 rescaled)
+
+BF₀₁ = 104.31 (printed 79.27)
 
 BF₀₁ = 8.96
 
-Study 4 threat BF₀₁ (prior SD 1 vs. 0.524)
+Study 4 threat BF₀₁
 
-BF₀₁ = 31.05
+Prior 1 to 0.524 (S4 rescaled)
+
+BF₀₁ = 31.05 (printed 23.36)
 
 BF₀₁ = 3.11
 
-Study 4 unreported identity concerns
+Study 4 identity concerns
 
-BF₀₁ = 0.14 (bias anchor)
+Outcome (S4 rescaled)
 
-0.34, 95% CI [0.15, 0.54] SD, BF₀₁ = 0.03
+BF₀₁ = 0.14 (bias contrast)
 
-Political ideology moderation BF₀₁ (4-DV vs. 1-DV mix)
+0.34, 95% CI [0.15, 0.54] SD; BF₁₀ = 34.19
 
-BF₀₁ = 3,987
+Political ideology moderation
+
+4-slope to 1-slope mix (S4 rescaled)
+
+BF₀₁ = 3,987 (printed 1,872.98)
 
 BF₀₁ = 2.26
 
-Pooled group differences valued (Study 4 rescaled)
+Pooled group differences valued
 
-1.06, 95% CI [0.92, 1.20] SD
+Scoring (raw+SD to S4 rescaled)
+
+1.06, 95% CI [0.92, 1.20] (raw+SD units)
 
 0.74, 95% CI [0.63, 0.84] SD
 
-Pooled minorities’ differences valued (2-stage REML)
+Pooled minorities’ differences valued
 
-0.30, 95% CI [0.15, 0.46] SD (divergent)
+Bayesian to 2-stage REML (rescaled)
 
-0.26, 95% CI [0.14, 0.39] SD (REML)
+0.27, 95% CI [0.13, 0.40] SD (failed gate)
 
-Study 6 exclusive vs. standard MC threat
+0.26, 95% CI [0.14, 0.39] SD (REML; ineligible)
+
+Study 6 exclusive vs. standard MC
+
+Scripted to documented exclusions
 
 BF₁₀ = 96.44 (n = 160)
 
 BF₁₀ = 53.96 (n = 145)
 
-Study 1 GSS hiring support (wave random intercept)
+Study 1 GSS hiring support
+
+OLS to wave random intercept (KR)
 
 0.026, 95% CI [0.019, 0.033] SD/yr
 
 0.026, 95% CI [0.008, 0.044] SD/yr
 
-Study 1 GSS perceived harm (wave random intercept)
+Study 1 GSS perceived harm
+
+OLS to wave random intercept (KR)
 
 −0.013, 95% CI [−0.020, −0.005] SD/yr
 
 −0.013, 95% CI [−0.023, −0.003] SD/yr
 
-Note. Positive experimental values denote higher threat or greater perceived valuing; Study 1 slopes are in natural SD-per-year units. BF₀₁ favours the null; BF₁₀ favours the alternative. Full results across all registered comparisons appear in Supplement Section C.
+Note. Positive experimental values denote higher threat or greater perceived valuing; Study 1 slopes are in natural SD-per-year units. Each row states the exact single change and data basis (with printed raw- or unmatched-unit values in parentheses where Study 4 rescaling changed the reference). Full deciding cells and secondary outputs appear in Supplement Section C.
 
-4.2 Political Ideology Moderation Hinges on the Four-Indicator Assumption
+4.2 Political Ideology Moderation Depends on the Alternative Hypothesis Space
 
-Ballinger & Crocker (2021) concluded that policy effects on threat did not depend on political ideology, ethnic identification, need to belong, or imagined coworker race. For political ideology, however, that null test required conservatism to moderate all four indicators simultaneously. Replacing that omnibus alternative with an equal-weight mixture of four single-indicator moderation models tests whether ideology moderates any single outcome without four-fold penalisation. Doing so collapsed political-ideology null support from BF₀₁ = 3,987 to BF₀₁ = 2.26 (Table 2). Conservatism interacted positively with multicultural framing on bias expectations (0.10, 95% CI [0.03, 0.18] SD, BF₁₀ = 1.60; joint model 0.12, 95% CI [0.01, 0.22] SD), whereas the other three indicators showed little interaction (BF₁₀ = 0.050 to 0.067). A parallel sensitivity test on Study 4 status-threat moderation similarly reduced BF₀₁ from 850.40 to 5.64.
+Ballinger & Crocker (2021) concluded that policy effects on threat did not depend on political ideology, ethnic identification, need to belong, or coworker race. Their full alternative freed an interaction slope on each of the four threat indicators. That model allows any pattern of magnitudes rather than requiring all four responses to move, but placing four free unit-normal slopes spreads prior mass across four dimensions. Replacing that alternative with an equal-weight mixture of four single-indicator models (each fixing three interactions to zero and averaging the four component BF₁₀ values) dropped political-ideology null support from BF₀₁ = 3,987 to BF₀₁ = 2.26 (Table 2). That value falls below 3 and does not strongly discriminate between hypotheses, removing strong null support without establishing moderation. Across the four components, bias expectations showed a positive interaction slope (0.104, 95% CI [0.030, 0.178] SD, BF₁₀ = 1.60; joint model 0.119, 95% CI [0.015, 0.223] SD), while the other three indicators showed BF₁₀ from 0.050 to 0.067. Because ideology was measured rather than manipulated, and measured after treatment in Studies 2–6, this slope represents a conditional association rather than a causal effect of conservatism. A parallel sensitivity test on Study 4 status-threat moderation reduced BF₀₁ from 850.40 to 5.64.
 
-Two methodological issues leave the remaining moderation claims unsettled. First, pooled Bayesian models for need to belong, coworker race, and most ethnic-identification checks failed MCMC convergence with persistent divergences even after high-precision refits, owing to near-zero study intercept variances under wide student-t(3, 0, 10) priors (Supplement Section C). Only ethnic identification under Study 4 rescaling (BF₀₁ = 39,321) and political ideology under the calibrated prior (BF₀₁ = 307.81) passed convergence gates. Second, Studies 2–6 measured individual-difference moderators after the policy manipulation and threat outcomes, risking post-treatment bias (Montgomery et al., 2018). Our timing diagnostic showed that multicultural framing significantly lowered post-treatment need to belong in Study 4 (−0.29, 95% CI [−0.48, −0.09] SD), although Study 7’s counterbalanced order showed no clear order shifts.
+Two issues leave the remaining moderation claims unsettled. First, registered pooled Bayesian models for need to belong, coworker race, and several ethnic-identification and ideology checks failed MCMC convergence with persistent divergences even after high-precision refits (Supplement Section C). Near-zero between-study intercept variance under wide student-t(3, 0, 10) priors offers a plausible geometric explanation (Neal, 2003), though no registered fit isolated alternative nuisance priors. Only ethnic identification under Study 4 rescaling (BF₀₁ = 39,321) and political ideology under the calibrated full alternative (BF₀₁ = 307.81) passed convergence gates. Second, measuring individual-difference moderators after policy exposure in Studies 2–6 risks post-treatment bias (Montgomery et al., 2018). Multicultural framing significantly lowered post-treatment need to belong in Study 4 (−0.29, 95% CI [−0.48, −0.09] SD). In Study 7’s counterbalanced order comparison, no 95% interval excluded zero; the largest order point estimate was 0.101, 95% CI [−0.121, 0.323] SD for political ideology, allowing modest order effects in either direction (Supplement Section C).
 
-4.3 Perceived Valuing of Diversity Rises Clearly While White Inclusion Remains Unsettled
+4.3 Perceived Valuing of Group Differences Rises Clearly While Pooled Minority Valuing and White Inclusion Remain Unsettled
 
-The nonzero-sum pattern divides cleanly between perceived valuing of diversity and perceived White inclusion. Confirming the authors’ positive claim, multicultural framing substantially raised perceived valuing of group differences even after fixing Study 4’s scaling error. Rescaling removed 0.32 SD of raw-unit inflation, leaving a large positive effect under common-slope (Table 2) and random-slope models (0.73, 95% CI [0.52, 0.96] SD). Perceived valuing of minorities’ differences also rose cleanly in rescaled Study 4 (0.27, 95% CI [0.08, 0.47] SD) and in frequentist two-stage pooling (Table 2). However, pooled Bayesian minorities-valued models failed MCMC convergence, and Study 5 alone did not exclude zero (BF₀₁ = 1.72), so the original abstract’s “Studies 4–5” phrasing overstated single-study consistency.
+The nonzero-sum outcomes divide between a confirmed gain on general group valuing and unresolved pooled Bayesian comparisons on minority valuing, White inclusion, and White valuing. Multicultural framing substantially raised perceived valuing of group differences after rescaling Study 4. Rescaling produced a numerical decrease of 0.32 points from the original unmatched-unit estimate (1.06), leaving a large standardised gain under common-slope (Table 2) and random-slope models (0.73, 95% CI [0.52, 0.96] SD). Perceived valuing of minorities’ differences also rose in rescaled Study 4 (0.27, 95% CI [0.08, 0.47] SD) and in two-stage frequentist pooling (Table 2). However, the required pooled Bayesian minority-valuing models failed MCMC convergence (leaving the two-stage fallback without an eligible reference), and Study 5 alone did not exclude zero (BF₀₁ = 1.72). That leaves the joint valuing claim open in the registered framework, independently of White inclusion and White valuing.
 
-Whether multicultural framing left White inclusion and valuing of Whites’ differences unchanged remains unsettled under the authors’ pooled Bayesian model. Every pooled Bayesian model for White inclusion and White valuing failed MCMC convergence with persistent divergences even after high-precision refits. In single studies that converged, Study 4 favoured the null after rescaling (White inclusion BF₀₁ = 9.75, or 5.17 under the 0.524 prior; White valuing BF₀₁ = 8.28, or 4.42), whereas Study 5 White valuing offered weak support even before prior calibration (BF₀₁ = 2.54, dropping to 1.45). Frequentist two-stage random-effects cross-checks produced wide intervals spanning sizable negative effects for White inclusion (−0.08, 95% CI [−0.35, 0.19] SD, tau = 0.15) and White valuing (0.02, 95% CI [−0.29, 0.33] SD, tau = 0.11). That width reflects study-level heterogeneity such as lower White inclusion in Study 7 (−0.41 SD). Moreover, 43% to 64% of valuing ratings in Studies 4–5 hit the scale maximum of 7, compressing variance (Supplement Section C). 
+Whether multicultural framing left White inclusion and White valuing unchanged also remains unsettled in the registered comparisons. Although the native rerun converged for delivered pooled White-inclusion and White-valuing slopes (and the delivered-basis White-valuing equivalence check passed its gate), every registered comparison requiring Study 4-corrected pooled Bayesian models for White inclusion and White valuing failed MCMC convergence with persistent divergences even after high-precision refits. In single studies that converged, Study 4 favoured the null after rescaling (White inclusion BF₀₁ = 9.75, or 5.17 under SD 0.524; White valuing BF₀₁ = 8.28, or 4.42). Study 5 White valuing fell below 3 even before prior calibration (BF₀₁ = 2.54, dropping to 1.45). Two-stage frequentist REML cross-checks produced wide intervals spanning losses and gains for White inclusion (−0.08, 95% CI [−0.35, 0.19] SD, tau = 0.15) and White valuing (0.02, 95% CI [−0.29, 0.33] SD, tau = 0.11), reflecting heterogeneity such as lower White inclusion in Study 7 (−0.41 SD). Moreover, 43.0% to 64.4% of Study 4–5 valuing ratings sat at the scale maximum of 7 (versus 12.2% to 23.8% for inclusion), compressing variance (Supplement Section C). 
 
 4.4 Coding Errors Affect Secondary Comparisons More Than Headline Experimental Contrasts
 
-Fixing the three verified author-code errors yields two confirmations and one sharp shift on a secondary claim. First, correcting Study 4’s raw-unit scaling error actually increased multivariate null Bayes factors for colourblind versus multicultural threat, from BF₀₁ = 23.29 to 31.05 in Study 4 and from BF₀₁ = 87.53 to 104.31 pooled.
+Fixing the three verified author-code errors yields two confirmations and one sharp shift on a secondary claim. First, rescaling Study 4 raised multivariate null Bayes factors for colourblind versus multicultural threat, from BF₀₁ = 23.29 to 31.05 in Study 4 and from BF₀₁ = 87.53 to 104.31 pooled.
 
-Second, refitting Study 5 and Study 6 on their documented post-exclusion samples preserved both primary contrasts. For colourblind versus multicultural threat, applying exclusions raised null support in Study 5 (BF₀₁ = 1,450 to 1,992) and Study 6 (BF₀₁ = 93.48 to 477.73). Similarly, Study 6’s finding that explicitly exclusive multiculturalism increases threat relative to standard multiculturalism remained strongly supported on the documented sample (Table 2; race-only BF₁₀ = 96.29), alongside lower perceived White inclusion (1.26, 95% CI [0.47, 2.06] raw points, p < .001). Because data-quality exclusions condition on post-assignment comprehension checks, this check alters the causal estimand and provides a sensitivity benchmark rather than a same-estimand core test.
+Second, refitting Study 5 and Study 6 on documented post-exclusion samples preserved colourblind-versus-multicultural null contrasts in both studies and the explicit-exclusion threat increase in Study 6 alone. Applying exclusions raised colourblind-versus-multicultural null support in Study 5 (BF₀₁ = 1,450 to 1,992) and Study 6 (BF₀₁ = 93.48 to 477.73). In Study 6, comparing explicitly exclusive against standard multicultural wording retained strong threat evidence on the scripted pair (BF₁₀ = 96.44, n = 160), the documented pair (BF₁₀ = 53.96, n = 145), and the race-only pair (BF₁₀ = 96.29, n = 160). In the separate four-arm Tukey check (N = 277, df = 273), standard multicultural minus exclusive multicultural on raw 1–7 White inclusion was 1.26, 95% CI [0.47, 2.06] points (p < .001), meaning perceived inclusion was 1.26 points lower under explicit exclusion. This confirms the Study 6 positive contrast on the assigned wording package, though it rests on one study, cannot separate felt exclusion from explicit devaluation or employment rules, and carries no same-estimand core test because comprehension exclusions condition on post-assignment responses.
 
-Third, fixing the AIM contrast coding bug in Study 6 supplemental and Study 6p scripts sharply reduced null support for the secondary claim that explicitly including Whites does not lower threat. Correcting the contrast from [−0.5, 3] to [−0.5, +0.5] dropped Study 6 BF₀₁ from 703.80 to 5.95 with exclusions and from 218.51 to 1.76 overall. Study 6p retained strong null support (29.42), as did Study 5 under the 0.524 prior (55.54), while pooled AIM failed convergence. 
+Third, fixing the AIM contrast bug sharply lowered null support for the secondary claim that explicitly including Whites does not reduce threat. Recoding [−0.5, 3] to [−0.5, +0.5] dropped Study 6 BF₀₁ from 703.80 to 5.95 on the quality-excluded frame (n = 140, outlier filter alone) and from 218.51 to 1.76 overall (n = 167). The three-indicator Study 6p pilot (n = 63, lacking performance expectations) retained strong null support (29.42), as did Study 5 under SD 0.524 (55.54), while pooled AIM failed convergence. 
 
 4.5 Unweighted Survey Trends Survive Wave-Level Variance, With Scope and Partisan Limits
 
@@ -278,31 +304,31 @@ Figure 2: Biennial General Social Survey Wave Means for White Respondents, 2008
 
 Note. Points show unweighted biennial General Social Survey means for White respondents (n = 6,472 for hiring support; n = 6,515 for perceived harm), standardised across 2008–2018. Bars show 95% t-based confidence intervals for each wave mean.
 
-Confirming Study 1 in the released unweighted data, both 2008–2018 linear trends survived modelling wave-level variance across the six biennial surveys (Bates et al., 2015; Halekoh & Højsgaard, 2014). Respondent-level OLS ignores shared wave-level shocks, whereas inference across six waves has roughly four effective degrees of freedom. Adding a random wave intercept with Kenward–Roger degrees of freedom widened intervals yet preserved both slopes in Table 2: hiring support rose (df = 4.08, wave variance = 0.0019) and perceived harm declined (df = 4.21, singular zero wave variance). Small-sample cluster-robust CR2 inference (Pustejovsky & Tipton, 2018) agreed closely (0.026, 95% CI [0.009, 0.043] and −0.013, 95% CI [−0.018, −0.007] SD/yr).
+Confirming Study 1 in the unweighted data, both 2008–2018 linear trends survived wave-level variance modelling across the six surveys (Bates et al., 2015; Halekoh & Højsgaard, 2014). Respondent-level OLS ignores shared wave shocks, whereas six waves provide roughly four effective degrees of freedom. Adding a random wave intercept with Kenward–Roger degrees of freedom widened intervals yet preserved both slopes (Table 2): hiring support rose (df = 4.08, wave variance = 0.0019) and perceived harm declined (df = 4.21, singular zero wave variance). Small-sample CR2 inference (Pustejovsky & Tipton, 2018) agreed closely (0.026, 95% CI [0.009, 0.043] and −0.013, 95% CI [−0.018, −0.007] SD/yr).
 
-Three limits bound what these trends establish. First, Figure 2 shows that preferential-hiring support stayed flat from −0.11 SD in 2008 to −0.07 SD in 2014, before jumping to 0.10 SD in 2016 and 0.16 SD in 2018. Over the decade, support changed by 0.26, 95% CI [0.17, 0.35] SD while perceived harm changed by −0.13, 95% CI [−0.21, −0.04] SD. Under a wave random intercept, the demographic-adjusted quadratic slope became non-significant (p = .137; Supplement Section C). Second, missing GSS survey weights, strata, primary sampling units, and Hispanic-origin codes leave national non-Hispanic White population inference unverified, and single preferential-hiring items do not directly measure nonzero-sum views of corporate statements. Third, our reproduction audit of the Study 1 script (found outside the registered check, beside the reported results) showed that the authors fitted both linear and quadratic party-by-time terms on hiring support, printed only the quadratic term (p = .068, p. 16), and omitted the linear term. Testing one collinear polynomial term in isolation misses their combined effect: a joint two-degree-of-freedom test shows strong partisan divergence (F(2, 6246) = 16.61, p < .001; Supplement Section A).
+Three limits bound what these unweighted trends establish. First, Figure 2 shows that hiring-support wave means fluctuated across early waves (−0.11 SD in 2008, −0.08 in 2010, −0.02 in 2012, and −0.07 in 2014, with no test establishing a flat early period) before rising to 0.10 in 2016 and 0.16 in 2018. In a Welch two-sample endpoint comparison of independent 2018 and 2008 respondents, support was higher by 0.26, 95% CI [0.17, 0.35] SD and harm was lower by 0.13, 95% CI [0.04, 0.21] SD. Under a wave random intercept, the demographic-adjusted quadratic slope became non-significant (p = .137; Supplement Section C). Second, missing GSS survey weights, strata, sampling units, and Hispanic-origin codes leave national non-Hispanic White population inference unverified, and single preferential-hiring items do not directly measure nonzero-sum views of corporate statements. Third, our pre-registration static code audit flagged a reporting issue outside the registered checks: the Study 1 script fitted both linear and quadratic party-by-time terms on hiring support, printed only the quadratic term (p = .068, p. 16), and omitted the linear term. A joint two-degree-of-freedom test shows that trajectories differed across party identification (F(2, 6246) = 16.61, p < .001; Supplement Section A), without isolating which partisan groups shifted most.
 
 5 Discussion
 
-Readers should revise three headline conclusions from Ballinger & Crocker (2021) while retaining two substantiated findings. First, multicultural versus colourblind mission statements did not leave White participants’ anticipated identity threat unchanged. Across the meta-analysis, multicultural framing credibly raised bias expectations (0.17 SD) and reduced belonging (0.20 SD), with reduced belonging exceeding the authors’ own 0.179 SD margin under both common and random slopes. Those shifts already appeared in Table 9, yet were overridden by an omnibus four-indicator null Bayes factor built on wide unit-normal priors. Calibrating priors to the authors’ cited field benchmark weakens null support below 10 in Study 4 and the meta-analysis, while Study 4’s unreported identity-concerns scale reveals strong threat increases (0.34 SD). The evidence therefore supports a differentiated view: generic multicultural wording elevated bias expectations, lowered belonging, and raised race-based threat concerns without credibly worsening coworker affect or expected performance.
+Readers should revise two headline conclusions from Ballinger & Crocker (2021), treat several pooled Bayesian claims as unresolved, and retain three substantiated patterns. First, within the tested bundled vignette and anticipated self-report measures, multicultural versus colourblind wording did not leave White respondents’ identity threat unchanged. Pooled reduced belonging (0.20 SD) crosses the authors’ 0.179 SD design-sensitivity reference at its point estimate under common and random slopes, while its 95% interval spans smaller and larger effects around that margin. Pooled bias expectations also rise credibly (0.17 SD). Both shifts appeared in Table 9 and were discussed on p. 78, yet the headline narrative favoured the null via an omnibus Bayes factor under wide unit-normal priors. Calibrating priors to the cited field benchmark weakens null support from strong to moderate in Study 4 and the meta-analysis, and Study 4’s separate identity-concerns contrast yields strong threat evidence (0.34 SD). The pattern is therefore differentiated: expected bias, reduced belonging, and race-based concerns rose, performance expectations fit inside the pooled margin, and coworker negative affect spanned zero and increases beyond that margin.
 
-Second, the evidence does not establish invariance across political ideology or individual differences. Allowing political-ideology moderation on a single indicator rather than all four simultaneously collapses null support from nearly four thousand to barely above two, driven by higher multicultural bias expectations among conservatives. This pattern fits frameworks showing that responses to diversity ideologies depend on specific threatened self-aspects and individual beliefs (Ballinger et al., 2024; Rios, 2022). Moreover, measuring moderators after treatment compromised baseline interpretation, evidenced by the post-treatment drop in Study 4 need to belong, while severe MCMC funnel divergences left need to belong, coworker race, and pooled White inclusion or valuing unresolved.
+Second, the evidence does not establish invariance across political ideology or other moderators. Allowing an interaction on one indicator rather than freeing four slopes drops political-ideology null support from nearly four thousand to barely above two. That shift removes strong null support without confirming moderation, reflecting a positive conditional association on bias expectations with largely post-treatment conservatism (Ballinger et al., 2024; Rios, 2022). Post-treatment moderator measurement in Studies 2–6 compromised baseline interpretation, shown by the Study 4 need-to-belong shift, while persistent divergences left registered pooled models for need to belong, coworker race, and several other checks unresolved.
 
-Third, several parts of the original research stand up well. Unweighted 2008–2018 White GSS trends survive wave-level variance modelling, though missing survey design variables leave national inference unverified and a joint test indicates partisan divergence on hiring support. Experimentally, multicultural wording substantially raised perceived valuing of group differences even after rescaling Study 4, and perceived valuing of minorities’ differences rose cleanly in Study 4 and two-stage pooling. Refitting Study 5 and Study 6 on documented post-exclusion samples also preserved strong evidence that explicitly exclusive multiculturalism heightens threat relative to standard multiculturalism, confirming that overt exclusion amplifies threat even if bundled wording cannot separate felt exclusion from explicit devaluation or hiring rules.
+Third, three empirical patterns stand up well alongside two open questions in the nonzero-sum framework. Unweighted 2008–2018 White GSS trends survive wave-level modelling, though missing survey design variables leave national inference unverified and a joint test indicates differing trajectories across party identification. Experimentally, multicultural wording substantially raised perceived valuing of group differences (0.74 SD) after Study 4 rescaling. Perceived valuing of minorities’ differences also rose in Study 4 and two-stage pooling, yet the required pooled Bayesian minority-valuing comparison failed sampler diagnostics. That leaves the joint valuing claim open alongside the separate unresolved pooled Bayesian comparisons for White inclusion and White valuing. Finally, in Study 6 alone, explicitly exclusive versus standard multicultural wording preserved strong threat evidence on scripted and documented samples (distinct from the preserved colourblind-versus-multicultural null contrasts in Study 5 and Study 6). Overt exclusion in that assigned wording package amplified threat, though it cannot separate felt exclusion from explicit devaluation or hiring rules and does not support the original abstract’s claim that only exclusive wording threatened Whites.
 
-Both the original article and this reproduction carry clear limitations. In Ballinger & Crocker (2021), all experiments used anticipated self-reports to one hypothetical vignette bundling cultural celebration with race-conscious employment rules, alongside ceiling-compressed single items and Studies 2–3 belonging items overlapping with inclusion. In our reproduction, preserving the authors’ student-t(3, 0, 10) random-intercept prior kept each registered check strictly single-change, but inherited the zero-variance funnel geometry that blocked Bayesian convergence on pooled inclusion, valuing, and several moderation models. Future reanalyses using weakly regularised hierarchical priors or ordinal models for ceiling-clustered valuing items could resolve those posteriors cleanly. Likewise, our half-anchor directional benchmarks are descriptive within-sample references, and the 0.179 SD equivalence margin came from design-power calculations; whether a 0.20 SD drop in anticipated belonging alters workplace behaviour requires field experiments rather than vignette reanalysis.
+Both studies carry clear limitations. In Ballinger & Crocker (2021), all experiments elicited anticipated self-reports from White students and online respondents to one vignette bundling cultural celebration with race-conscious employment rules, alongside ceiling-compressed single items and Studies 2–3 belonging items overlapping with inclusion. In our reproduction, preserving the student-t(3, 0, 10) random-intercept prior kept checks single-change, but persistent divergences blocked convergence on registered pooled comparisons for White inclusion, White valuing, minority valuing, and several moderators. Near-zero between-study variance under a wide scale prior is a plausible explanation, though no registered isolation fit tested alternative nuisance priors or ordinal models. Likewise, our half-anchor benchmarks are descriptive within-sample references, and the 0.179 SD margin came from design-sensitivity calculations rather than an established workplace threshold; whether a 0.20 SD shift in anticipated belonging alters workplace behaviour requires field experiments.
 
 5.1 Social Impact and Responsibility
 
-Claims that multicultural policies carry no identity threat for White employees unless Whites are explicitly excluded can directly shape organisational diversity statements and legal debates. Treating the original headline null as settled risks overlooking modest but reliable increases in anticipated bias and lowered belonging, particularly among politically conservative employees. Equally, our findings do not imply that multicultural policies inevitably provoke workplace hostility or harm performance. Perceived valuing of diversity rose sharply, coworker affect and performance expectations did not credibly worsen, and overt exclusion provoked much stronger threat than standard multiculturalism. Organisations should treat generic wording as carrying modest trade-offs that warrant local evaluation rather than extrapolating directly from hypothetical vignettes.
+Claims that multicultural policies carry no identity threat for White employees unless Whites are explicitly excluded can shape organisational diversity statements and legal debates. Within the scope of the tested bundled vignette and anticipated self-reports from student and online samples, treating the headline null as settled overlooks modest directional increases in anticipated bias and lowered belonging, alongside a conditional bias-expectations association with conservatism. Equally, these vignette results neither identify an effect of generic workplace diversity wording on employees nor show that multicultural policies provoke hostility or lower performance: perceived valuing of group differences rose sharply, performance expectations fit within the pooled design margin, coworker negative affect remained uncertain, and Study 6’s overt exclusion provoked much stronger threat than standard multiculturalism. Organisations should evaluate specific wordings locally rather than extrapolating directly from hypothetical vignettes.
 
-This AI-authored robustness reproduction also carries distinct social and epistemic risks. Automated multi-model pipelines can execute exhaustive code audits, pre-registered checks, and clean-room recodes rapidly, yet readers may over-trust automated outputs or misread convergence failures and equivalence rejections as sweeping indictments of original authors. Reputational harm is acute if verifiable coding errors, such as Study 4’s missing parentheses or Study 5 and Study 6’s subset order, are misread as misconduct rather than routine technical errors with varied substantive impact. Moreover, AI planning and auditing remain bounded by released data and pre-registered rules, and cannot replace human scholarly judgement or new field evidence. Publishing complete provenance logs, blinded review audits, and explicit AI authorship and human oversight disclosures is therefore essential so readers can verify every step independently.
+This AI-authored robustness reproduction also carries distinct social and epistemic risks. Automated multi-model pipelines can execute exhaustive code audits, pre-registered checks, and clean-room recodes rapidly, yet readers may over-trust automated outputs or misread convergence failures and equivalence rejections as sweeping indictments of original authors. Reputational harm is acute if verifiable coding errors, such as Study 4’s raw-unit scaling error or Studies 5–6’s subset order, are misread as misconduct rather than routine technical mistakes with varied consequences. Moreover, AI planning and auditing remain bounded by released data and pre-registered rules, and cannot replace human scholarly judgement or new field evidence. Publishing complete provenance logs, tool-log blinding audits, and explicit AI authorship and human oversight disclosures is therefore essential so readers can verify every step independently.
 
 Statements
 
 Transparency Statement
 
-This robustness reproduction of Ballinger & Crocker (2021) follows the StaRT reporting guidance. All raw data files, stimuli, questionnaires, and R scripts were obtained from the public OSF deposit (https://osf.io/z4umr/, p. 3 of the accepted manuscript); Study 1 uses public-use General Social Survey data (National Opinion Research Center, 2018). Sample flows as released and audited were: Study 1, N = 10,269 White GSS respondents across 2008–2018 (6,472 valid for hiring support and 6,515 for perceived harm, with 112 respondents aged 89 or older excluded in original adjusted models); Study 2, N = 199 White undergraduates; Study 3, 221 retained of 258 MTurk respondents after quality exclusions; Study 4, N = 393 non-Hispanic White MTurk respondents after race and VPN screening; Study 5, 365 raw undergraduate rows reduced to 357 White rows and 327 after quality exclusions (183 vs. 169 in the colourblind–multicultural pair); Study 6, 324 raw MTurk rows reduced to 323 White rows and 277 after quality exclusions (159 vs. 138 for colourblind–multicultural and 160 vs. 145 for multicultural–exclusive); and the internal meta-analysis pooled N = 1,998 rows across seven studies (including supplemental Study 6p and Study 7), yielding 1,354 complete cases in the pooled threat model. 
+This robustness reproduction of Ballinger & Crocker (2021) follows structured transparency reporting for computational and robustness reproductions, documenting every sample flow, exclusion, pre-registered check, and post-registration diagnostic. All raw data files, stimuli, questionnaires, and R scripts were obtained from the public OSF deposit (https://osf.io/z4umr/, p. 3 of the accepted manuscript); Study 1 uses public-use General Social Survey data (National Opinion Research Center, 2018). Sample flows as released and audited were: Study 1, N = 10,269 White GSS respondents across 2008–2018 (6,472 valid for hiring support and 6,515 for perceived harm, with 112 respondents aged 89 or older excluded in original adjusted models); Study 2, N = 199 White undergraduates; Study 3, 221 retained of 258 MTurk respondents after quality exclusions; Study 4, N = 393 non-Hispanic White MTurk respondents after race and VPN screening; Study 5, 365 raw undergraduate rows reduced to 357 White rows and 327 after quality exclusions (183 vs. 169 in the colourblind–multicultural pair); Study 6, 324 raw MTurk rows reduced to 323 White rows and 277 after quality exclusions (159 vs. 138 for colourblind–multicultural and 160 vs. 145 for multicultural–exclusive); and the internal meta-analysis combined N = 1,998 rows across seven sheets (including supplemental Study 6p and Study 7), reduced to 1,974 after the race filter while retaining individual-study quality failures, yielding 1,354 complete cases across 6 studies in the four-indicator threat model, 960 across 5 studies for White inclusion, 801 across 4 studies for White and minority valuing, 1,414 across 7 studies for group valuing, and 1,352 complete cases for political-ideology moderation. 
 
 Protocol Registration
 
@@ -310,7 +336,7 @@ The analysis plan was registered prior to opening the raw data on 2026-12-09 und
 
 AI Authorship and Author Contributions (CRediT)
 
-This article was conceived, executed, audited, and written by an AI agent team orchestrated through T3 Code, with ReviScope providing independent paper-only review during planning. Separate models handled planning, native rerun, clean-room recode, robustness execution, code and verdict auditing, drafting, accuracy and editorial review, and cold replay; complete model-by-role CRediT contributions, provider bindings, and effort settings appear in Supplement Section F. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+This article was conceived, executed, audited, and written by an AI agent team orchestrated through T3 Code, with ReviScope launched on the manuscript and supplement PDFs alone during planning and audited at the tool-log level so six data-aware items were quarantined (Supplement Section E). Separate models have completed planning, native rerun, clean-room recode, robustness execution, code and verdict auditing, drafting, accuracy review, and accuracy revision, while independent models are assigned for the pending editorial polish, final regression gate, and cold clean-room replay; complete model-by-role CRediT contributions, completion status, provider bindings, and effort settings appear in Supplement Section F. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
 
 Conflicts of Interest and Connection to Original Authors
 
