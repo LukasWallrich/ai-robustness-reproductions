@@ -1,48 +1,54 @@
-# Final style and accuracy regression gate (Step 6E, recheck after the micro-fix)
+# Final style and accuracy regression gate (Step 6E, final pass after the second micro-fix)
 
-**Verdict: one sentence still needs a one-clause repair.** The micro-fix resolved all six items from the first gate (G1–G6) without garbling anything, but the sentence rewritten for G5 now attributes all 40 non-converged values to three model families when one of them belongs to a fourth, political ideology. Nothing else blocks publication.
+**Verdict: one sentence needs a scope repair.** The second micro-fix resolved R1 cleanly and introduced nothing new. A fresh read against the pre-6D text found one regression that Step 6D's trimming introduced and that both earlier gate passes missed: a sentence in §4.1 now states a result for all models that holds only for the pooled model, Study 4 and Study 6. Three single studies kept null support under the same test, so the sentence drops counter-evidence and contradicts Supplement Table S13. Nothing else blocks publication.
 
-This file replaces the first gate report (commit `9b357f8`, `GATE: MICRO-FIX (6 items)`).
+This file replaces the second gate report (commit `c44e7b3`, `GATE: MICRO-FIX (1 item)`).
 
-Reviewed: `manuscript/rendered/manuscript_with_supplement.pdf` (48 pages: main 1–11, supplement S1–S37), `results/prose_audit.json`, `results/verdicts.json`, `review/editorial/round1_review.md`, `review/editorial/round2_editorial.md`, `review/editorial/round2_disposition.md` and `rubrics/style_and_editorial.md`. The three PDFs match the hashes in `results/render_receipt.json`. The main article was read in full and all 11 pages inspected at reading size. Since the first gate, the rendered main text differs only in the eight passages edited for G1–G6, and the supplement PDF differs only in its timestamp metadata, so the first gate's page-by-page checks of the supplement carry over; all 48 pages of the merged PDF were rasterised again to confirm the merge. No manuscript or analysis file was edited.
+Reviewed: `manuscript/rendered/manuscript_with_supplement.pdf` (48 pages: main 1–11, supplement S1–S37), `results/prose_audit.json`, `results/verdicts.json`, `review/editorial/round1_review.md`, `review/editorial/round2_editorial.md` and `rubrics/style_and_editorial.md`. The three PDFs match the hashes in `results/render_receipt.json`, and the merged PDF's text equals the main and supplement PDFs joined. The main article was read in full. Its numbers were traced to `results/verdicts.json`, `results/concordance.json`, `results/tier2/T2-02.json` and the supplement tables. No manuscript or analysis file was edited.
 
 ## 1. Item for the micro-fix
 
-### R1 · §3, paragraph 1, last sentence (p. 3) · One of the 40 non-converged values is assigned to the wrong models
+### R2 · §4.1, paragraph 3, sentence 6 (p. 6, lines 1–2) · Stress-prior result stated without its scope
 
-- Quote: "Combining those 4 targets with the 36 direct failures gives 40 values where the authors' pooled models for coworker race, need to belong, and minority valuing failed convergence (Supplement Sections B and D)."
-- Problem: the 36 direct failures do all sit in those three model families (16 coworker-race, 16 need-to-belong and 4 minority-valuing values in `results/concordance.json`). The 4 Bayes factors that still fail after the label is harmonised are `t10_cow_bf01`, `t10_ntb_bf01`, `t9_mval_bf01` and `t10_pol_bf01` (`results/tier2/T2-02.json`, "harmonised: Not reproducible", "convergence diagnostics failed"). The fourth is the pooled political-ideology moderation Bayes factor: its rerun null model had one divergent transition (rerun 1,771.71 against the printed 1,872.98), while the political-ideology coefficients reproduced within tolerance. So 39 of the 40 values fit the sentence and one does not. The sentence also sits uneasily with §4.2 (p. 7), which lists "the unrescaled-to-rescaled comparison for political ideology" among the convergence failures, and with Supplement Table S10. Before the micro-fix the sentence said that the 40 targets "showed that several of the authors' own pooled Bayesian models" for the three families failed, which did not claim that all 40 belonged to them; the rewrite for G5 made the list exhaustive.
-- Fix: add political ideology to the sentence, limited to its Bayes factor. For example: "... gives 40 values that failed convergence checks in the authors' pooled models for coworker race, need to belong and minority valuing and, for its Bayes factor only, political-ideology moderation." This wording adds no hand-typed count.
+- Quote: "Tighter stress priors (SD 0.25) and a directional all-positive prior (SD 0.524) did not reach moderate support for either hypothesis (Supplement Section C)."
+- Problem: the sentence follows one that names Study 6, Study 2, Study 3 and Study 5, and it carries no scope of its own, so it reads as covering every threat model. Supplement Table S13 (p. S28) shows it holds for three of the six:
 
-## 2. The six items from the first gate are resolved
+  | Model | Stress prior (SD 0.25), BF₀₁ | All-positive prior (SD 0.524), BF₁₀ | Sentence holds |
+  |---|---|---|---|
+  | Pooled | 0.75 | 1.52 | Yes |
+  | Study 4 | 0.45 | 2.97 | Yes |
+  | Study 6 | 1.58 | 1.08 | Yes |
+  | Study 2 | 5.56 | 0.03 | No: moderate null support under the stress prior |
+  | Study 3 | 11.33 | 0.07 | No: strong null support |
+  | Study 5 | 11.57 | 0.02 | No: strong null support |
 
-| Item | Location | Now reads | Check |
-|---|---|---|---|
-| G1 | §2, paragraph 5 (p. 2) | "For their pooled sample (*n* = 1,417), Ballinger and Crocker (2021) simulated the widest region around zero their design could exclude with 80% power" | Matches p. 75 of the accepted manuscript ("(n = 1,417) ... maximum ROPE of [-.179, .179] 80% of the time"). The unsupported timing claim is gone. |
-| G2 | §3, paragraph 4 (p. 4) | "Rather than executing every script linearly end to end, our runner evaluated focal analyses in source order, kept the scripts' own seeds, and continued past isolated non-focal errors that affected no focal value" | Matches Supplement Section B (p. S12). |
-| G3 | §4.1, paragraph 2 (p. 5); Table 2 note (p. 6) | "(printed BF₀₁ = 79.27; rescaled 104.31)"; the note now separates values marked "printed" from "joint" values | Both labels agree with the §4 opening paragraph and Table 2 rows 1–3. |
-| G4 | §2, paragraph 4 (p. 2); AI Authorship statement (p. 10) | "That audit found that one verification session had read the original Study 1 script, so its six findings were excluded from planning" | Matches Supplement Section E (p. S32). The statement now says "operating under a paper-only remit". |
-| G5 | §3, paragraph 1 (p. 3) | "29 flags involved a generic label mismatch ... 24 met tolerance (diagnostic agreement 293 of 342), 1 became a minor deviation, and 4 still failed convergence checks" | The counts now add up (29 + 36 = 65; 269 + 24 = 293; 36 + 4 = 40). R1 concerns the sentence that follows. |
-| G6 | Abstract, sentences 1–2 (p. 1) | "Ballinger and Crocker (2021) analysed ... Their abstract concluded that" | Attribution sits on the right verb. The abstract is 244 words. |
+  In Studies 2, 3 and 5 the all-positive Bayes factors also favour the null strongly (their reciprocals run from about 14 to 50).
+- Origin: Step 6D (commit `a9d2d7f`, finding S06). The pre-6D text limited the claim to "in Study 4" and "pooled" and gave those four values. The compression into one sentence removed the limit. The sentence has been unchanged since, so neither micro-fix caused it.
+- Why it matters: a reader concludes that a tighter prior removes null support everywhere. That overstates the case against Ballinger and Crocker's no-threat conclusion and omits sensitivity evidence in their favour.
+- Fix: restore the scope and keep the counter-evidence in one clause. For example: "In the pooled model, Study 4 and Study 6, tighter stress priors (SD 0.25) and a directional all-positive prior (SD 0.524) did not reach moderate support for either hypothesis, whereas Studies 2, 3 and 5 kept at least moderate null support under both (Supplement Section C)." This adds no empirical digits.
+
+## 2. R1 from the second gate is resolved
+
+§3, paragraph 1, last sentence (p. 3) now reads: "Combining those 4 targets with the 36 direct failures gives 40 values that failed convergence in the authors' pooled models for coworker race, need to belong, and minority valuing, and in the Bayes factor only for political-ideology moderation (Supplement Sections B and D)."
+
+This matches the saved output. The 36 direct failures are 16 coworker-race, 16 need-to-belong and 4 minority-valuing values (`results/concordance.json`). The 4 Bayes factors that still fail after label harmonisation are those for coworker race, need to belong, minority valuing and political ideology (`results/tier2/T2-02.json`). The sentence also agrees with §4.2 (p. 7) and with Supplement Sections B and D (pp. S13, S31–S32). It is the only change to the manuscript source since the second gate.
 
 ## 3. What else was checked and holds
 
-**No new regression in the edited passages.** No broken syntax, no point estimate confused with an interval bound, no new overclaim or absence wording. The two numbers the micro-fix introduced (1,417 and 79.27) resolve in `intake/original_values.yaml`. The pooled sample in §2 (*n* = 1,417, the authors' Table 9 count) differs from the 1,354 in §4.1 because the registered models use complete cases on all four indicators in six studies; Supplement Table S7 gives both.
+**Regressions from Step 6D.** Apart from R2, no broken syntax, no point estimate confused with an interval bound, no new overclaim and no absence wording. I listed the 42 numbers that Step 6D removed from the main text and checked each summary sentence that replaced them. The others remain accurate: for example, "The other three indicators strongly favoured the null (BF₀₁ = 14.89 to 20.10)" matches Supplement Section C (p. S24) and "No order difference excluded zero" matches Supplement Table S15.
 
-**Abstract, tables and body agree.** Belonging (0.20 [0.09, 0.30]), bias expectations (0.17 [0.06, 0.27]), the 0.179 SD margin, Study 4 identity concerns (0.34 [0.15, 0.54], BF₁₀ = 34.19), political ideology (BF₀₁ = 3,987 to 2.26) and group valuing (0.74 [0.63, 0.84]) are identical in the abstract, §4, Table 2 and Figure 1.
+**Abstract, tables and body agree.** Belonging (0.20 [0.09, 0.30]), bias expectations (0.17 [0.06, 0.27]), the 0.179 SD margin, Study 4 identity concerns (0.34 [0.15, 0.54], BF₁₀ = 34.19), political ideology (BF₀₁ = 3,987 to 2.26) and group valuing (0.74 [0.63, 0.84]) are identical in the abstract, §4, Table 2 and Figure 1, and match `results/verdicts.json`. The reproduction counts add up (233 + 36 = 269; 269 + 3 + 5 + 65 = 342; 29 + 36 = 65; 269 + 24 = 293). The eleven pooled moderation comparisons in §4.2 split three passing and eight failing, as in Supplement Table S11. The abstract is 243 words.
 
-**Content that had to survive trimming is intact.** The first gate's checks stand, because the text outside the eight edited passages is unchanged: every key finding with its estimate and uncertainty; the sensitivity results that cut the other way (the joint null Bayes factor rising to 247.92 under random slopes, null support above 10 in Studies 2, 3, 5 and 6 under the narrower prior, ideology invariance at BF₀₁ = 307.81 under that prior, retained null support in Study 6p and Study 5); the three author-code errors, the two harmless reporting mismatches and the statement on third-party software; the AI authorship statement with its pointer to the model-by-role CRediT table in Supplement Section F; and the Social Impact section covering both the original claims and this reproduction.
+**Content that had to survive trimming.** Present and intact: every key finding with its estimate and uncertainty; the sensitivity results that favour the original conclusions (joint null Bayes factor rising to 247.92 under random slopes, null support above 10 in Studies 2, 3, 5 and 6 under the 0.524 prior, ideology invariance at BF₀₁ = 307.81 under that prior, retained null support in Study 6p and Study 5 for all-inclusive wording), with the one exception in R2; the three author-code errors, the two harmless reporting mismatches and the statement on third-party software; the AI authorship statement with its pointer to the model-by-role CRediT table in Supplement Section F; and the Social Impact section covering both the original claims and this reproduction.
 
-**Jargon and category words.** No formal verdict category is used as a prose word in the main text ("cluster-robust" is the only hit, as a method name), no internal claim or check ID appears, and none of the pipeline vocabulary flagged in round 2 has returned. Spelling is British apart from the proper name "National Opinion Research Center".
+**Jargon and category words.** No formal verdict category appears as a prose word in the main text ("cluster-robust" is a method name), no internal claim, check or choice ID appears, and none of the pipeline vocabulary flagged in round 2 has returned. Spelling is British apart from the proper name "National Opinion Research Center" and reference titles.
 
-**Visual sanity.** No clipped, overlapping or illegible exhibit on any of the 48 pages. Table 1, Table 2 and both figures are legible, with titles above and notes below. The Table S10 landscape pages are clean. No prime character ("′") in any of the three PDFs, no unresolved citation or cross-reference, and the only placeholders are the intended human sign-off fields.
+**Visual sanity.** All 48 pages were rasterised. I inspected the 11 main pages and 33 of the 37 supplement pages (all 29 portrait pages and four of the eight landscape pages of Table S10); the supplement text is identical to the render inspected page by page at the first gate. No text box lies within 10 pt of a page edge and no ink touches an edge on any page. Table 1, Table 2 and both figures are legible, with titles above and notes below. No prime character ("′") in any PDF, no unresolved citation or cross-reference, and the only placeholders are the intended human sign-off fields.
 
 ## 4. Optional, not counted
 
-These three were listed in the first gate and are unchanged.
-
-1. Table S21 (pp. S34–S35): the rows for this gate and the cold replay still read "Assigned (post-polish verification)" and should be updated when those steps complete, so the table is true at release.
-2. §5, last sentence (p. 9): "verifying national trends with full GSS design weights and Hispanic-origin codes, requires new empirical data" merges two needs. Only the workplace question needs new data; the survey check needs the fuller public GSS file.
-3. §5, paragraph 1 (p. 8): Stevens et al. (2008) is cited among "earlier evidence that multicultural framing elicits threat", although the Introduction presents it as theoretical work.
+1. §4, opening paragraph (p. 4): "(87.53 on unrescaled rerun)" is the registered check's high-precision reference refit (Supplement Table S11). Supplement Table S10 lists the script rerun of the same Bayes factor as 80.081, so "87.53 in the registered reference refit" would stop a reader from thinking the two disagree.
+2. §4.5, paragraph 2 (p. 8): "from 2008 to 2014 (−0.11 to −0.07 SD ...)" reads as a range but gives the 2008 and 2014 means; the 2012 mean in Figure 2 is higher (about −0.02).
+3. Table S21 (pp. S34–S35): the rows for this gate and the cold replay still read "Assigned (post-polish verification)" and should be updated when those steps complete.
 
 GATE: MICRO-FIX (1 item)
