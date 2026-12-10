@@ -46,8 +46,16 @@ All six counted items (`G1`–`G6`) from `review/editorial/final_gate.md` (`GATE
 | **G5** | Changed | `manuscript/manuscript.qmd` (§3, paragraph 1, line 69) | Reworded the breakdown of the 65 non-reproducible flags so the counts add up cleanly without double-counting the 4 overlapping convergence failures: 29 flags involved the generic label mismatch (24 met tolerance for 293/342 diagnostic agreement, 1 became a minor deviation, and 4 still failed convergence), and combining those 4 with the 36 direct failures gives the 40 targets showing pooled-model non-convergence. |
 | **G6** | Changed | `manuscript/manuscript.qmd` (Abstract, sentences 1–2, line 33) | Moved the location marker from the analysis sentence to the conclusion sentence (`"Ballinger and Crocker (2021) analysed ... Their abstract concluded that ..."`), shortening the rendered abstract by two words. |
 
+### Post-6E Recheck Micro-Fix (`review/editorial/final_gate.md`, `GATE: MICRO-FIX (1 item)`)
+
+Resolved the single counted item (`R1`) strictly within `manuscript/manuscript.qmd`; the three uncounted optional notes in `final_gate.md` §4 were left untouched per post-6E micro-fix scope.
+
+| ID | Status | Exact location changed | Summary of resolution |
+|---|---|---|---|
+| **R1** | Changed | `manuscript/manuscript.qmd` (§3, paragraph 1, last sentence, line 69) | Corrected the attribution of the 40 non-converged values (36 direct failures in `results/concordance.json` across coworker race, need to belong, and minority valuing plus 4 post-harmonisation Bayes factors in `results/tier2/T2-02.json`: `t10_cow_bf01`, `t10_ntb_bf01`, `t9_mval_bf01`, and `t10_pol_bf01`) to state explicitly `"40 values that failed convergence in the authors' pooled models for coworker race, need to belong, and minority valuing, and in the Bayes factor only for political-ideology moderation"`, with no hand-typed counts. |
+
 ## Verification summary
 
-- `verify_render.py --study .`: **PASS** — verified all 6 outputs (`manuscript.html`, `manuscript.pdf` [11 pp.], `manuscript.docx`, `supplement.html`, `supplement.pdf` [37 pp., paginated S1–S37], `manuscript_with_supplement.pdf` [48 pp.]) and 733 manuscript numeric tokens.
-- `audit_prose.py --study . --rendered manuscript/rendered/manuscript.html --rendered manuscript/rendered/supplement.html --verdicts results/verdicts.json --advisory-style --out results/prose_audit.json`: **PASS** — `0 hard failures; 0 soft findings` (source Abstract 203 words / rendered Abstract ~244 words; rendered main text including tables 4,679 words; mean sentence length 21.0 words; 5.1% > 35 words; 7 multi-parenthetical sentences; 0.0 em dashes per 1,000 words).
+- `make restore`: **PASS** — verified pinned report library (`env/render/library`) and 205 pinned analysis namespaces + synthetic helper checks in R 4.6.1 and a clean PSOCK child.
+- `make check` (`verify_render.py --study .`, `audit_prose.py`, and `verdict_engine.py verdicts --study . --check`): **PASS** — verified all 6 outputs (`manuscript.html`, `manuscript.pdf` [11 pp.], `manuscript.docx`, `supplement.html`, `supplement.pdf` [37 pp., paginated S1–S37], `manuscript_with_supplement.pdf` [48 pp.]) and 733 manuscript numeric tokens; `0 hard failures; 0 soft findings` (source Abstract 203 words / rendered Abstract ~244 words; rendered main text including tables 4,689 words; mean sentence length 21.1 words; 5.6% > 35 words; 7 multi-parenthetical sentences; 0.0 em dashes per 1,000 words); computed verdicts match `results/verdicts.json`.
 - Visual inspection: rasterised and visually inspected all 48 PDF pages (11 main + 37 supplement) in `/tmp` and deleted temporary PNGs afterward; confirmed zero clipped, overlapping, poorly floated, or illegible exhibits.
