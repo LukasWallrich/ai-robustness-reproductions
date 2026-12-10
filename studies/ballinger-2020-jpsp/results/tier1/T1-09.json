@@ -1,0 +1,650 @@
+{
+  "id": "T1-09",
+  "checks_sha256": "46ca14febdabbccabe7943830d3c85204b364c868e597ee5a3cea1e8f8345960",
+  "execution_status": "complete",
+  "cells": {
+    "s4_identity_concerns": {
+      "evidence_status": "eligible",
+      "gate": {
+        "pass": true
+      },
+      "route": "primary",
+      "anchor": {
+        "bf10": 7.06390863083144,
+        "log_bf10": 1.95499852873775,
+        "evidence_status": "eligible",
+        "mcmc_gate_pass": true,
+        "coefficients": {
+          "ZBECUT": {
+            "Intercept": {
+              "estimate": 0.00352029006366484,
+              "sd": 0.0503737548714867,
+              "ci": [-0.0954584005710762, 0.102858409476541],
+              "ci_level": 95,
+              "hdi": [-0.100872236486801, 0.0972149934813448]
+            },
+            "x": {
+              "estimate": 0.29294709388158,
+              "sd": 0.100582641242225,
+              "ci": [0.0935598193453708, 0.491212373729783],
+              "ci_level": 95,
+              "hdi": [0.0982835526991481, 0.495095612201399]
+            }
+          }
+        },
+        "fits": {
+          "null": "fit_d68e22cbae9e8c3b",
+          "alt": "fit_ad26cad8384163f5"
+        },
+        "threshold_adjacent": false
+      },
+      "alternative": {
+        "bf10": 34.1852008877002,
+        "log_bf10": 3.53179282783526,
+        "evidence_status": "eligible",
+        "mcmc_gate_pass": true,
+        "coefficients": {
+          "concerns": {
+            "Intercept": {
+              "estimate": 0.00737574977472677,
+              "sd": 0.0504716578545057,
+              "ci": [-0.0918048948453864, 0.106616748008952],
+              "ci_level": 95,
+              "hdi": [-0.0924059123874906, 0.105785362244975]
+            },
+            "x": {
+              "estimate": 0.343249061035434,
+              "sd": 0.100438303541301,
+              "ci": [0.146897091471121, 0.540462403946237],
+              "ci_level": 95,
+              "hdi": [0.146901341489387, 0.540493729661628]
+            }
+          }
+        },
+        "fits": {
+          "null": "fit_326488ec0907e762",
+          "alt": "fit_eb4b06387e47ce9d"
+        },
+        "threshold_adjacent": false
+      },
+      "threshold_adjacent": false
+    }
+  },
+  "reported": {
+    "s4_identity_concerns": {
+      "narrowed": {
+        "bf10": 55.3043114742068,
+        "log_bf10": 4.01285087066469,
+        "evidence_status": "eligible",
+        "mcmc_gate_pass": true,
+        "coefficients": {
+          "concerns": {
+            "Intercept": {
+              "estimate": 0.00643582645927281,
+              "sd": 0.0504791256625875,
+              "ci": [-0.0925241412605446, 0.10414574226685],
+              "ci_level": 95,
+              "hdi": [-0.0948770186149413, 0.101690744790018]
+            },
+            "x": {
+              "estimate": 0.333684061912701,
+              "sd": 0.0984798490839097,
+              "ci": [0.138958997222719, 0.526869671971794],
+              "ci_level": 95,
+              "hdi": [0.135738627055292, 0.523879376060226]
+            }
+          }
+        },
+        "fits": {
+          "null": "fit_326488ec0907e762",
+          "alt": "fit_df4b9dfd3cbd2203"
+        }
+      },
+      "study_margin": {
+        "estimate": 0.343249061035434,
+        "sd": 0.100438303541301,
+        "ci": [0.146897091471121, 0.540462403946237],
+        "ci_level": 95,
+        "hdi": [0.146901341489387, 0.540493729661628],
+        "unfloored_ci": [0.146897091471121, 0.540462403946237],
+        "margin": 0.161
+      }
+    }
+  },
+  "fits": {
+    "fit_d68e22cbae9e8c3b": {
+      "seed": 20260903,
+      "n_rows": 393,
+      "rows_by_study_arm": [
+        {
+          "study": "4",
+          "arm": "CB",
+          "Freq": 204
+        },
+        {
+          "study": "4",
+          "arm": "MC",
+          "Freq": 189
+        }
+      ],
+      "outcomes": "ZBECUT",
+      "predictors": [
+        []
+      ],
+      "prior_scale": 1,
+      "group": "none",
+      "gates": {
+        "primary": {
+          "pass": true,
+          "rhat": 1.0004520238201,
+          "ess_bulk": 8644.68488905363,
+          "ess_tail": 11243.4248826642,
+          "divergences": 0
+        }
+      },
+      "bridges": {
+        "normal": {
+          "pass": true,
+          "method": "normal",
+          "logml": [-566.368166787914, -566.368268469757, -566.368457652491, -566.368192155357, -566.36764217442, -566.368066569374, -566.367709920309, -566.36855296849, -566.367835449684, -566.368594571864],
+          "median": -566.368179471635,
+          "spread": 0.000952397444279995
+        }
+      },
+      "source": {
+        "gate": {
+          "pass": true,
+          "rhat": 1.0004520238201,
+          "ess_bulk": 8644.68488905363,
+          "ess_tail": 11243.4248826642,
+          "divergences": 0
+        },
+        "parameters": [
+          {
+            "variable": "Intercept",
+            "rhat": 1.00003890484638,
+            "ess_bulk": 17730.6331215362,
+            "ess_tail": 12946.3612369482
+          },
+          {
+            "variable": "sigma",
+            "rhat": 1.0004520238201,
+            "ess_bulk": 18365.9384075754,
+            "ess_tail": 13692.3119070921
+          },
+          {
+            "variable": "lprior",
+            "rhat": 1.00008320714752,
+            "ess_bulk": 10515.4434278781,
+            "ess_tail": 11243.4248826642
+          },
+          {
+            "variable": "b_Intercept",
+            "rhat": 1.00003890484638,
+            "ess_bulk": 17730.6331215362,
+            "ess_tail": 12946.3612369482
+          },
+          {
+            "variable": "lp__",
+            "rhat": 1.00014791159946,
+            "ess_bulk": 8644.68488905363,
+            "ess_tail": 12241.2155687365
+          }
+        ],
+        "coefficients": {
+          "ZBECUT": {
+            "Intercept": {
+              "estimate": -0.00326948361079605,
+              "sd": 0.0506956768067161,
+              "ci": [-0.103360192378232, 0.0959542517976334],
+              "ci_level": 95,
+              "hdi": [-0.101298091749387, 0.0977398497952331]
+            }
+          }
+        },
+        "slope_sds": []
+      },
+      "final": {
+        "same_as": "source"
+      },
+      "source_route": "primary",
+      "route": "primary",
+      "logml": -566.368179471635
+    },
+    "fit_ad26cad8384163f5": {
+      "seed": 20260904,
+      "n_rows": 393,
+      "rows_by_study_arm": [
+        {
+          "study": "4",
+          "arm": "CB",
+          "Freq": 204
+        },
+        {
+          "study": "4",
+          "arm": "MC",
+          "Freq": 189
+        }
+      ],
+      "outcomes": "ZBECUT",
+      "predictors": [
+        "x"
+      ],
+      "prior_scale": 1,
+      "group": "none",
+      "gates": {
+        "primary": {
+          "pass": true,
+          "rhat": 1.00028691404739,
+          "ess_bulk": 10335.8500590113,
+          "ess_tail": 13115.0790789118,
+          "divergences": 0
+        }
+      },
+      "bridges": {
+        "normal": {
+          "pass": true,
+          "method": "normal",
+          "logml": [-564.412357999725, -564.412979580525, -564.414248879739, -564.412890557087, -564.413217380862, -564.413605199784, -564.413392273432, -564.413144504933, -564.412878110136, -564.413698423927],
+          "median": -564.413180942898,
+          "spread": 0.00189088001309301
+        }
+      },
+      "source": {
+        "gate": {
+          "pass": true,
+          "rhat": 1.00028691404739,
+          "ess_bulk": 10335.8500590113,
+          "ess_tail": 13115.0790789118,
+          "divergences": 0
+        },
+        "parameters": [
+          {
+            "variable": "b[1]",
+            "rhat": 1.00007719208952,
+            "ess_bulk": 21601.4702014168,
+            "ess_tail": 15466.0537360838
+          },
+          {
+            "variable": "Intercept",
+            "rhat": 1.00018098571088,
+            "ess_bulk": 20084.8446526238,
+            "ess_tail": 15450.8149112925
+          },
+          {
+            "variable": "sigma",
+            "rhat": 1.00028691404739,
+            "ess_bulk": 20009.2131124227,
+            "ess_tail": 14736.0355230075
+          },
+          {
+            "variable": "lprior",
+            "rhat": 1.00006321125148,
+            "ess_bulk": 21515.8304635765,
+            "ess_tail": 15463.1350996524
+          },
+          {
+            "variable": "b_Intercept",
+            "rhat": 1.00018883292329,
+            "ess_bulk": 20123.3236729273,
+            "ess_tail": 15239.7973697054
+          },
+          {
+            "variable": "lp__",
+            "rhat": 1.00022341250388,
+            "ess_bulk": 10335.8500590113,
+            "ess_tail": 13115.0790789118
+          }
+        ],
+        "coefficients": {
+          "ZBECUT": {
+            "Intercept": {
+              "estimate": 0.00352029006366484,
+              "sd": 0.0503737548714867,
+              "ci": [-0.0954584005710762, 0.102858409476541],
+              "ci_level": 95,
+              "hdi": [-0.100872236486801, 0.0972149934813448]
+            },
+            "x": {
+              "estimate": 0.29294709388158,
+              "sd": 0.100582641242225,
+              "ci": [0.0935598193453708, 0.491212373729783],
+              "ci_level": 95,
+              "hdi": [0.0982835526991481, 0.495095612201399]
+            }
+          }
+        },
+        "slope_sds": []
+      },
+      "final": {
+        "same_as": "source"
+      },
+      "source_route": "primary",
+      "route": "primary",
+      "logml": -564.413180942898
+    },
+    "fit_326488ec0907e762": {
+      "seed": 20260901,
+      "n_rows": 393,
+      "rows_by_study_arm": [
+        {
+          "study": "4",
+          "arm": "CB",
+          "Freq": 204
+        },
+        {
+          "study": "4",
+          "arm": "MC",
+          "Freq": 189
+        }
+      ],
+      "outcomes": "concerns",
+      "predictors": [
+        []
+      ],
+      "prior_scale": 1,
+      "group": "none",
+      "gates": {
+        "primary": {
+          "pass": true,
+          "rhat": 1.00029518339888,
+          "ess_bulk": 9414.00235202644,
+          "ess_tail": 12052.7408924497,
+          "divergences": 0
+        }
+      },
+      "bridges": {
+        "normal": {
+          "pass": true,
+          "method": "normal",
+          "logml": [-567.458605861096, -567.458602228462, -567.458847853834, -567.459035192047, -567.459268655581, -567.458795421472, -567.458857353055, -567.458362935192, -567.458615321269, -567.458968792424],
+          "median": -567.458821637653,
+          "spread": 0.000905720389937414
+        }
+      },
+      "source": {
+        "gate": {
+          "pass": true,
+          "rhat": 1.00029518339888,
+          "ess_bulk": 9414.00235202644,
+          "ess_tail": 12052.7408924497,
+          "divergences": 0
+        },
+        "parameters": [
+          {
+            "variable": "Intercept",
+            "rhat": 1.00004327593476,
+            "ess_bulk": 16949.1243827552,
+            "ess_tail": 12959.5515707628
+          },
+          {
+            "variable": "sigma",
+            "rhat": 0.99999727713652,
+            "ess_bulk": 18187.9067548739,
+            "ess_tail": 13161.2912636475
+          },
+          {
+            "variable": "lprior",
+            "rhat": 1.00008111875939,
+            "ess_bulk": 10850.9625184397,
+            "ess_tail": 12304.1287506486
+          },
+          {
+            "variable": "b_Intercept",
+            "rhat": 1.00004327593476,
+            "ess_bulk": 16949.1243827552,
+            "ess_tail": 12959.5515707628
+          },
+          {
+            "variable": "lp__",
+            "rhat": 1.00029518339888,
+            "ess_bulk": 9414.00235202644,
+            "ess_tail": 12052.7408924497
+          }
+        ],
+        "coefficients": {
+          "concerns": {
+            "Intercept": {
+              "estimate": 0.000338859689762688,
+              "sd": 0.0502441262364526,
+              "ci": [-0.0979949339029195, 0.0990003141653112],
+              "ci_level": 95,
+              "hdi": [-0.0988694522750905, 0.0978043064669044]
+            }
+          }
+        },
+        "slope_sds": []
+      },
+      "final": {
+        "same_as": "source"
+      },
+      "source_route": "primary",
+      "route": "primary",
+      "logml": -567.458821637653
+    },
+    "fit_eb4b06387e47ce9d": {
+      "seed": 20260902,
+      "n_rows": 393,
+      "rows_by_study_arm": [
+        {
+          "study": "4",
+          "arm": "CB",
+          "Freq": 204
+        },
+        {
+          "study": "4",
+          "arm": "MC",
+          "Freq": 189
+        }
+      ],
+      "outcomes": "concerns",
+      "predictors": [
+        "x"
+      ],
+      "prior_scale": 1,
+      "group": "none",
+      "gates": {
+        "primary": {
+          "pass": true,
+          "rhat": 1.00019667087494,
+          "ess_bulk": 9650.25526964487,
+          "ess_tail": 12987.2699759017,
+          "divergences": 0
+        }
+      },
+      "bridges": {
+        "normal": {
+          "pass": true,
+          "method": "normal",
+          "logml": [-563.926538593361, -563.926479397945, -563.927366703155, -563.926867113604, -563.927719511585, -563.926534521124, -563.92719050603, -563.927299256756, -563.927260723319, -563.925905498317],
+          "median": -563.927028809817,
+          "spread": 0.00181401326778996
+        }
+      },
+      "source": {
+        "gate": {
+          "pass": true,
+          "rhat": 1.00019667087494,
+          "ess_bulk": 9650.25526964487,
+          "ess_tail": 12987.2699759017,
+          "divergences": 0
+        },
+        "parameters": [
+          {
+            "variable": "b[1]",
+            "rhat": 1.00018696616442,
+            "ess_bulk": 20337.160517496,
+            "ess_tail": 15355.1576680992
+          },
+          {
+            "variable": "Intercept",
+            "rhat": 1.00009534517112,
+            "ess_bulk": 20131.4930176016,
+            "ess_tail": 14933.1500219696
+          },
+          {
+            "variable": "sigma",
+            "rhat": 1.00006693970428,
+            "ess_bulk": 19576.0816800574,
+            "ess_tail": 12987.2699759017
+          },
+          {
+            "variable": "lprior",
+            "rhat": 1.00017476744409,
+            "ess_bulk": 20746.7304732178,
+            "ess_tail": 15054.2525204168
+          },
+          {
+            "variable": "b_Intercept",
+            "rhat": 1.00007965778475,
+            "ess_bulk": 20205.1490948536,
+            "ess_tail": 15141.4982068667
+          },
+          {
+            "variable": "lp__",
+            "rhat": 1.00019667087494,
+            "ess_bulk": 9650.25526964487,
+            "ess_tail": 13157.7939659103
+          }
+        ],
+        "coefficients": {
+          "concerns": {
+            "Intercept": {
+              "estimate": 0.00737574977472677,
+              "sd": 0.0504716578545057,
+              "ci": [-0.0918048948453864, 0.106616748008952],
+              "ci_level": 95,
+              "hdi": [-0.0924059123874906, 0.105785362244975]
+            },
+            "x": {
+              "estimate": 0.343249061035434,
+              "sd": 0.100438303541301,
+              "ci": [0.146897091471121, 0.540462403946237],
+              "ci_level": 95,
+              "hdi": [0.146901341489387, 0.540493729661628]
+            }
+          }
+        },
+        "slope_sds": []
+      },
+      "final": {
+        "same_as": "source"
+      },
+      "source_route": "primary",
+      "route": "primary",
+      "logml": -563.927028809817
+    },
+    "fit_df4b9dfd3cbd2203": {
+      "seed": 20260905,
+      "n_rows": 393,
+      "rows_by_study_arm": [
+        {
+          "study": "4",
+          "arm": "CB",
+          "Freq": 204
+        },
+        {
+          "study": "4",
+          "arm": "MC",
+          "Freq": 189
+        }
+      ],
+      "outcomes": "concerns",
+      "predictors": [
+        "x"
+      ],
+      "prior_scale": 0.524,
+      "group": "none",
+      "gates": {
+        "primary": {
+          "pass": true,
+          "rhat": 1.00046264527625,
+          "ess_bulk": 10788.866881855,
+          "ess_tail": 14572.5198022675,
+          "divergences": 0
+        }
+      },
+      "bridges": {
+        "normal": {
+          "pass": true,
+          "method": "normal",
+          "logml": [-563.446180169955, -563.446600865206, -563.44545036883, -563.445907337694, -563.445645368402, -563.44592639643, -563.446053355842, -563.446015137546, -563.445695991763, -563.446194226245],
+          "median": -563.445970766988,
+          "spread": 0.00115049637565789
+        }
+      },
+      "source": {
+        "gate": {
+          "pass": true,
+          "rhat": 1.00046264527625,
+          "ess_bulk": 10788.866881855,
+          "ess_tail": 14572.5198022675,
+          "divergences": 0
+        },
+        "parameters": [
+          {
+            "variable": "b[1]",
+            "rhat": 1.00046264527625,
+            "ess_bulk": 21163.4457645716,
+            "ess_tail": 15020.9714616643
+          },
+          {
+            "variable": "Intercept",
+            "rhat": 1.0002612761163,
+            "ess_bulk": 21110.8084065415,
+            "ess_tail": 14572.5198022675
+          },
+          {
+            "variable": "sigma",
+            "rhat": 0.999944814191364,
+            "ess_bulk": 20078.4443640541,
+            "ess_tail": 15382.4929939024
+          },
+          {
+            "variable": "lprior",
+            "rhat": 1.00046034434262,
+            "ess_bulk": 21203.3037996204,
+            "ess_tail": 15020.611328757
+          },
+          {
+            "variable": "b_Intercept",
+            "rhat": 1.00019708337658,
+            "ess_bulk": 21106.4089492544,
+            "ess_tail": 14756.2468785814
+          },
+          {
+            "variable": "lp__",
+            "rhat": 1.00027612924983,
+            "ess_bulk": 10788.866881855,
+            "ess_tail": 14678.7481024766
+          }
+        ],
+        "coefficients": {
+          "concerns": {
+            "Intercept": {
+              "estimate": 0.00643582645927281,
+              "sd": 0.0504791256625875,
+              "ci": [-0.0925241412605446, 0.10414574226685],
+              "ci_level": 95,
+              "hdi": [-0.0948770186149413, 0.101690744790018]
+            },
+            "x": {
+              "estimate": 0.333684061912701,
+              "sd": 0.0984798490839097,
+              "ci": [0.138958997222719, 0.526869671971794],
+              "ci_level": 95,
+              "hdi": [0.135738627055292, 0.523879376060226]
+            }
+          }
+        },
+        "slope_sds": []
+      },
+      "final": {
+        "same_as": "source"
+      },
+      "source_route": "primary",
+      "route": "primary",
+      "logml": -563.445970766988
+    }
+  }
+}

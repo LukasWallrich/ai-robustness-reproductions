@@ -1,0 +1,66 @@
+{
+  "id": "T2-01",
+  "status": "confirmed",
+  "trigger": "The adjusted GSS coefficients differ between the two pipelines.",
+  "question": "Does treatment of the open-ended oldest age category explain the difference?",
+  "finding": "Changing the treatment of the oldest age category reproduces both pipelines' adjusted estimates and intervals.",
+  "models": {
+    "lower_endpoint": {
+      "s1_aa_quad_ctrl": {
+        "n": 6233,
+        "estimate": 0.00334981871871175,
+        "se": 0.00125833568359537,
+        "p": 0.00778537440994011,
+        "ci": [0.000883046547475222, 0.00581659088994828],
+        "ci_level": 95,
+        "max_abs_difference_from_saved": 4.33680868994202e-18
+      },
+      "s1_zs_lin_ctrl": {
+        "n": 6258,
+        "estimate": -0.0116787354945598,
+        "se": 0.00364305329801198,
+        "p": 0.00135386407715751,
+        "ci": [-0.0188203713428651, -0.00453709964625442],
+        "ci_level": 95,
+        "max_abs_difference_from_saved": 3.81639164714898e-17
+      }
+    },
+    "excluded": {
+      "s1_aa_quad_ctrl": {
+        "n": 6172,
+        "estimate": 0.00364043426310414,
+        "se": 0.00126565414041444,
+        "p": 0.00403713579661016,
+        "ci": [0.00115931061755454, 0.00612155790865374],
+        "ci_level": 95,
+        "max_abs_difference_from_saved": 0
+      },
+      "s1_zs_lin_ctrl": {
+        "n": 6195,
+        "estimate": -0.0113497200288258,
+        "se": 0.00365972074601055,
+        "p": 0.00193570313048285,
+        "ci": [-0.0185240439414363, -0.00417539611621523],
+        "ci_level": 95,
+        "max_abs_difference_from_saved": 0
+      }
+    }
+  },
+  "lower_endpoint_minus_excluded": {
+    "s1_aa_quad_ctrl": {
+      "estimate": -0.000290615544392389,
+      "se": 0.000114653959945345,
+      "ci": [-0.000515333176570163, -6.5897912214614e-05],
+      "ci_level": 95,
+      "method": "Paired respondent-level sandwich interval conditional on the outcome scale"
+    },
+    "s1_zs_lin_ctrl": {
+      "estimate": -0.000329015465733978,
+      "se": 0.000428180448363537,
+      "ci": [-0.00116823372341072, 0.000510202791942767],
+      "ci_level": 95,
+      "method": "Paired respondent-level sandwich interval conditional on the outcome scale"
+    }
+  },
+  "oldest_age_records": 112
+}
