@@ -1,0 +1,7566 @@
+Supplement: Anticipated Bias and Reduced Belonging Challenge Null Threat Claims in Ballinger and Crocker (2021)
+
+ 
+ 
+ 
+ 
+
+ 
+
+A. Registered Plan and Formal Scorecard
+
+The pre-registered analysis plan is protocol/tier1_plan.md (machine-readable ledger protocol/checks.json). Table 1 records the registration tag, commit hash, timestamp, cryptographic plan digest, and published GitHub release URL. No post-registration amendments were made; every check ran strictly as registered.
+
+Formal ratings follow a deterministic six-tier decision hierarchy implemented in scripts/claim_rules.py and scripts/verdict_engine.py. At the comparison (cell) level, each alternative is evaluated against the original-code rerun on the registered rule. For directional positive rules (T1-01 and T1-05 on C3-B, and T1-06 on C1, with harm_linear multiplied by −1 so positive denotes declining harm, against a descriptive half-anchor benchmark δ = 0.5 × b₀), holds requires the 95% interval wholly above zero and b ≥ δ; weakened_smaller requires wholly above zero with b < δ; weakened_uncertain applies when the interval includes zero, reaches δ, and is at most 1.5 times the original-code interval width; indeterminate applies if wider; and does_not_hold applies if wholly below zero or including zero while excluding δ. For fixed-margin equivalence rules (T1-03 on C2 and C3-A against the paper’s 0.179 SD pooled margin, with C3-A multiplied by −1 so positive denotes lower inclusion or valuing, and both interval bounds floored at −0.179 for a one-sided test), holds requires the floored 95% interval inside [−0.179, 0.179]; does_not_hold applies when the interval excludes zero and b ≥ 0.179; weakened_uncertain applies when it excludes zero with b < 0.179; otherwise indeterminate. For Bayes-factor rules (null-support BF₀₁ with thresholds 10 and 3 for C2, C5, SC1, and SC3, and 3 and 3 for C3-A and T1-09; alternative-support BF₁₀ with thresholds 10 and 3 for C4), holds requires support at or above the higher threshold, weakened_smaller at or above the moderate threshold, does_not_hold at or below the reciprocal of the moderate threshold, and indeterminate otherwise. 
+
+Each check leg takes the weakest rating among its required cells under all logic, and any cell failing sampler or bridge-sampling gates after the pre-registered fallback refit (F1) is marked infeasible and counts as indeterminate. The first matching tier assigns each overall focal rating from core legs only (same_estimand, focal target): no core leg or every core leg infeasible gives Untested; a correction leg that does not hold gives Not supported; an equally_defensible leg that does not hold gives Fragile; an indeterminate correction leg or all-indeterminate core legs give Indeterminate; any remaining weakened core leg or unresolved design/construct threat gives Qualified; otherwise Robust to the threats tested. Every focal target carries at least one unresolved threat, so none can reach Robust. Separate legs (T1-07, T1-08, T1-09, and secondary-target legs) never alter formal ratings. Table 2 gives the formal scorecard.
+
+Table 1: Registration Record and Published GitHub Release
+
+Field
+
+Value
+
+Tag
+
+ballinger-2020-jpsp-tier1-lock
+
+Commit
+
+31dae2a6a111127d92350d4b1c14cb81fe254ec7
+
+Locked (UTC)
+
+2026-12-09T18:03:20.062398+00:00
+
+Plan digest
+
+8ced9544a2c8187e1f881fffd936a17710aa4b705f84561508c9b76e08af3c10
+
+GitHub release URL
+
+https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/ballinger-2020-jpsp-tier1-lock
+
+Note. Registration occurred prior to unsealing raw data files. Zero post-registration amendments were filed.
+
+Table 2: Formal Claim-Level Scorecard: Computational Reproduction, Registered Ratings, and Scope
+
+Claim
+
+Original claim
+
+Reproduced
+
+Verdict
+
+What was tested
+
+C1
+
+From 2008 to 2018 White GSS respondents became more supportive of preferential hiring and promotion of Black people and less likely to expect a White person to lose a job or promotion to an equally or less qualified Black person (Study 1).
+
+37 / 37
+
+Qualified
+
+Withstood 1 of 1 core check: respondent-level least squares treats six survey waves as if wave means departed from the trend by sampling error alone, although inference on a trend across six waves has about four degrees of freedom. Not testable here: The released GSS extract has no survey weight, stratum or primary sampling unit, so a design-based trend cannot be estimated; The extract has no Hispanic-origin field, so the non-Hispanic restriction the paper states for its population can be neither applied nor checked; Don’t-know and no-answer responses are dropped, and no informative bound on their effect on the trends could be defended; Each trend rests on one survey item about preferential hiring of Black people, so the generalisation to diversity policies and to nonzero-sum views cannot be tested. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2
+
+Reading a multicultural rather than a colorblind company mission statement did not increase White participants’ anticipated social identity threat (bias expectations, reduced belonging, negative affect, lower performance expectations) in Studies 2 to 6 or in the internal meta-analysis.
+
+106 / 117
+
+Fragile
+
+Withstood 2 of 4 core checks: Study 4 ‘Z’ columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior; the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them. Others: every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move (smaller estimate); absence is inferred from intervals that include zero and from a joint BF01 that overrides credible increases on single indicators, without bounding the effect the data still allow (did not hold). Not testable here: In Studies 2 and 3 belonging is measured as feeling included in the company’s definition of diversity, which overlaps with the exclusion construct; the released composites cannot separate the two; Each arm is a package of cues in one fictitious-company vignette, so the result cannot be extended to weaker, differently worded or implemented policies; The outcomes are anticipated self-reports; their sensitivity is shown only against an overtly exclusive statement, so subtler or in-situation threat responses cannot be ruled out.
+
+C3-A
+
+The multicultural (vs. colorblind) policy did not make White participants feel less included in the company’s diversity efforts or feel that their own group differences were valued less.
+
+28 / 37
+
+Indeterminate
+
+Withstood 0 of 4 core checks. Others: Study 4 ‘Z’ columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior (unresolved); every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move (unresolved); absence is inferred from intervals that include zero and from a joint BF01 that overrides credible increases on single indicators, without bounding the effect the data still allow (unresolved); the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them (unresolved). Not testable here: Between 42% and 62% of responses on the valuing items sit at the scale maximum, which limits how much change the items can register and cannot be modelled without changing the scale; Separate absolute ratings of each group cannot show that participants saw minority gains and White inclusion as independent; no released measure asks about the trade-off directly; Study 6 enters this claim through a non-significant pairwise test and the pooled model only.
+
+C3-B
+
+The multicultural (vs. colorblind) policy increased how much White participants thought the company valued group differences in general and the differences of racial minorities in particular.
+
+28 / 39
+
+Indeterminate
+
+Withstood 0 of 2 core checks. Others: Study 4 ‘Z’ columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior (unresolved); the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them (unresolved). Not testable here: The two statements differ in several cues at once (principle for harmony and the role of ethnic background in employment decisions), so the source of the higher valuing ratings cannot be isolated. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C4
+
+A multicultural policy that values only the differences of non-White minorities increased White participants’ identity threat relative to the standard multicultural policy (Study 6).
+
+26 / 28
+
+Untested
+
+No eligible check tested this claim: No core check. The refit on the documented sample (T1-07) conditions on comprehension checks answered after assignment, so it changes the estimand and is reported beside the claim. The only same-estimand alternative, restricting to White participants, removes one record of 324 in Study 6 and could not inform a label. No other analytic choice behind this claim passed both selection screens..
+
+C5
+
+The effect of the multicultural (vs. colorblind) policy on identity threat does not depend on ethnic identification, need to belong, political ideology or the race of the imagined coworker (meta-analysis).
+
+44 / 84
+
+Indeterminate
+
+Withstood 0 of 3 core checks. Others: Study 4 ‘Z’ columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior (unresolved); every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move (unresolved); the claim denies moderation on any indicator, but each alternative frees the interaction on all four indicators, so moderation confined to one indicator is penalised as if it had to appear on four (unresolved). Not testable here: In Studies 2 to 6 the individual-difference moderators were measured after the manipulation and the outcomes, so moderation by pre-existing differences cannot be established from those studies; Only linear interactions are tested; no released design supports a test of other forms.
+
+Note. “Reproduced” reports targets matching within concordance tolerance out of all computable targets in the native R rerun prior to T2-02 metadata harmonisation.
+
+Table 3 lists all focal and secondary claims with their source locations in the accepted manuscript (intake/paper.pdf), Table 4 gives every registered check specification, and Table 5 records pre- and post-result positions on all contested original choices alongside their articulated alternatives.
+
+Table 3: Focal and Secondary Claims, Source Locations, and Combination Logic
+
+Claim
+
+What was claimed
+
+Location
+
+How its parts combine
+
+C1
+
+From 2008 to 2018 White GSS respondents became more supportive of preferential hiring and promotion of Black people and less likely to expect a White person to lose a job or promotion to an equally or less qualified Black person (Study 1).
+
+p. 4
+
+Holds if both unadjusted linear year trends hold: positive for support (AFFRMACT) and negative for perceived harm to Whites (DISCAFF), each with a 95% interval excluding zero (p < .05 implied).
+
+C2
+
+Reading a multicultural rather than a colorblind company mission statement did not increase White participants’ anticipated social identity threat (bias expectations, reduced belonging, negative affect, lower performance expectations) in Studies 2 to 6 or in the internal meta-analysis.
+
+p. 4
+
+Holds if in each of Studies 2, 3, 4, 5 and 6 and in the meta-analysis the multivariate Bayes factor across the four indicators favours the null model (BF01 above 1, labelled with Jeffreys categories; the weakest printed label is ‘strong’).
+
+C3-A
+
+The multicultural (vs. colorblind) policy did not make White participants feel less included in the company’s diversity efforts or feel that their own group differences were valued less.
+
+p. 4
+
+Holds if there is no decrease in perceived inclusion of Whites (Studies 4, 5, 6 and the meta-analysis) and none in the valuing of Whites’ differences (Studies 4, 5 and the meta-analysis): interval including zero and BF01 above 1 (‘moderately favored’ at BF01 = 5.00).
+
+C3-B
+
+The multicultural (vs. colorblind) policy increased how much White participants thought the company valued group differences in general and the differences of racial minorities in particular.
+
+p. 4
+
+Holds if perceived valuing of group differences is higher under the multicultural policy (Studies 4, 5 and the meta-analysis) and perceived valuing of minorities’ differences is higher (Study 4 and the meta-analysis), each with an interval excluding zero. In Study 5 the minorities-valued interval includes zero (BF01 = 1.72), so that study is not part of this logic.
+
+C4
+
+A multicultural policy that values only the differences of non-White minorities increased White participants’ identity threat relative to the standard multicultural policy (Study 6).
+
+p. 4
+
+Holds if the multivariate Bayes factor for exclusive versus standard multicultural policy strongly favours the alternative (printed BF01 = .01), with lower perceived inclusion of Whites in the exclusive condition as a precondition.
+
+C5
+
+The effect of the multicultural (vs. colorblind) policy on identity threat does not depend on ethnic identification, need to belong, political ideology or the race of the imagined coworker (meta-analysis).
+
+p. 4
+
+Holds if for all four moderators the Bayes factor favours the main-effects model over the interaction model (‘strongly supported’).
+
+SC1
+
+Explicitly including Whites in the policy (all-inclusive multiculturalism) did not lower identity threat relative to the standard multicultural policy.
+
+p. 80
+
+Secondary claim; diagnostic only, no verdict
+
+SC3
+
+Status-threat information did not change the effect of the policy on identity threat in Study 4.
+
+p. 48
+
+Secondary claim; diagnostic only, no verdict
+
+Table 4: Full Specification of Registered Checks, Standing, Estimand Relation, and Blinding
+
+Check
+
+Claims
+
+Threat
+
+Change
+
+Standing
+
+Estimand
+
+Blinding
+
+T1-01
+
+C2, C3-A, C3-B, C5
+
+Study 4 ‘Z’ columns are on raw 1-7 units, so Table 3 is not in SD units and Study 4 enters every pooled model on a different scale under one slope, one residual SD and one normal(0, 1) prior
+
+Re-standardise each Study 4 column that fails the unit gate, (Z - mean) / SD on the locked frame, in the Study 4 CSV and the Study 4 sheet of the pooled standardised workbook; models, priors, seeds and settings as the anchor
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-02
+
+C2, C3-A, C5, SC1
+
+every alternative model puts normal(0, 1) on each tested standardised coefficient, so a four-indicator BF01 penalises the alternative four-fold and can favour the null while indicators credibly move
+
+Prior SD on the tested coefficients from 1 to 0.524 = sqrt(0.43^2 + 0.30^2): the policy coefficient on each response for the threat, inclusion, valuing and AIM cells, and the four interaction coefficients for the moderator cells; null models reused; corrected Study 4 basis
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-03
+
+C2, C3-A
+
+absence is inferred from intervals that include zero and from a joint BF01 that overrides credible increases on single indicators, without bounding the effect the data still allow
+
+Decision rule only, no refit: one-sided equivalence of each meta-analytic policy coefficient (corrected Study 4 basis) against the paper’s margin of .179, on the 95% equal-tailed interval of the coefficient oriented so that positive is the direction the claim denies, with both interval ends floored at -.179
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-04
+
+C5, SC3
+
+the claim denies moderation on any indicator, but each alternative frees the interaction on all four indicators, so moderation confined to one indicator is penalised as if it had to appear on four
+
+Alternative hypothesis replaced by an equal-weight mixture of four models that each add the interaction on one indicator (original priors); BF10 is the mean of the four single-indicator BF10 values against the same main-effects null on identical rows
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-05
+
+C2, C3-A, C3-B
+
+the pooled models fit a study random intercept only, so the policy effect is pooled as if identical across studies and its uncertainty is understated for a claim generalised across them
+
+Add a study-level random policy slope to both the null and the alternative meta-analytic model, (1 + DiversityCBMC.f | Study), with the inseparable companion priors normal(0, 0.5) on the slope SD and lkj(2) on the intercept-slope correlation; corrected Study 4 basis
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-06
+
+C1
+
+respondent-level least squares treats six survey waves as if wave means departed from the trend by sampling error alone, although inference on a trend across six waves has about four degrees of freedom
+
+Add a random intercept for survey wave, lmer(y ~ Year_c + (1 | factor(Year))), and test the year coefficient with Kenward-Roger standard errors and degrees of freedom; same rows, coding and standardisation
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-07
+
+C2, C4
+
+the Study 5 and 6 models run on arm-pair frames built before the race and data-quality filters, so the analyses printed for N = 327 and N = 277 are all-participant analyses
+
+Apply Race == 8 and Master_Outlier == 0 before building the same arm-pair frames; released Z scores, models, priors, seeds and settings as the anchor
+
+correction
+
+changed estimand
+
+outcome blind
+
+T1-08
+
+SC1
+
+the all-inclusive versus multicultural recode leaves the all-inclusive arm at 3, a contrast 3.5 units wide that shrinks the coefficient and widens the effective prior, inflating BF01
+
+Recode the multicultural arm to -0.5 and the all-inclusive arm to +0.5 on each script’s own frame; null models reused; all else as the anchor
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-09
+
+C2
+
+Study 4 collected a three-item identity-concerns scale, the measure closest to the paper’s definition of identity threat, and reports only its correlations, not the policy contrast
+
+Fit the paper’s univariate null and alternative models to the within-study z-score of the mean of Concerns_1 to Concerns_3 in Study 4 (Race == 8); the anchor is the same template on bias expectations
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+Table 5: Positions on Contested Original Choices and Articulated Alternatives
+
+Choice
+
+Original choice
+
+Alternative
+
+Claims
+
+Position before results
+
+Final position
+
+Basis
+
+B1
+
+Study 4 dependent measures enter the models on raw 1-7 units although the paper describes them as standardised within study
+
+Re-standardise each Study 4 column that fails the unit gate, (Z - mean) / SD on the locked frame, in the Study 4 CSV and the Study 4 sheet of the pooled standardised workbook; models, priors, seeds and settings as the anchor
+
+C2, C3-A, C3-B, C5
+
+Error
+
+Error
+
+T1-01’s deterministic unit gate confirmed that all 13 Study 4 ‘Z’ columns in both the CSV and the pooled standardized workbook fail standardization on both all-record and Race == 8 frames (raw 1-7 units with SDs 1.15-1.98 and slope 1.000 against raw CSV composites, consistent with X - mean/sd), contradicting the paper’s stated within-study standardization and SD-unit priors.
+
+B2
+
+normal(0, 1) prior on every tested standardised coefficient in the alternative models
+
+Prior SD on the tested coefficients from 1 to 0.524 = sqrt(0.43^2 + 0.30^2): the policy coefficient on each response for the threat, inclusion, valuing and AIM cells, and the four interaction coefficients for the moderator cells; null models reused; corrected Study 4 basis
+
+C2, C3-A, C5, SC1
+
+Equally defensible
+
+Equally defensible
+
+Neither a consensus prohibition on unit-normal priors nor a preregistration fixing N(0, 1) was established. N(0, 0.524) is directly anchored in the paper’s own cited field benchmark (d = 0.43, SD = 0.30, p. 28) and reduces the four-fold Occam penalty on multivariate null Bayes factors, while N(0, 1) remains a common default.
+
+B3
+
+absence inferred from intervals that include zero and from a joint Bayes factor, with the stated region of practical equivalence left unused
+
+Decision rule only, no refit: one-sided equivalence of each meta-analytic policy coefficient (corrected Study 4 basis) against the paper’s margin of .179, on the 95% equal-tailed interval of the coefficient oriented so that positive is the direction the claim denies, with both interval ends floored at -.179
+
+C2, C3-A
+
+Equally defensible
+
+Equally defensible
+
+Testing absence against a fixed equivalence margin is standard practice and uses the paper’s own stated +/-0.179 ROPE (p. 75, Table S3), whereas the paper explicitly adopted HDI-includes-zero and multivariate BF01 as its reporting criteria and derived the ROPE from design-power calculations, leaving substantive status of the margin contested.
+
+B4
+
+the moderation alternative frees the interaction on all four threat indicators at once
+
+Alternative hypothesis replaced by an equal-weight mixture of four models that each add the interaction on one indicator (original priors); BF10 is the mean of the four single-indicator BF10 values against the same main-effects null on identical rows
+
+C5, SC3
+
+Equally defensible
+
+Equally defensible
+
+Because the paper treats the four threat indicators as distinct responses (pp. 22-24) rather than predicting simultaneous moderation on all four, both the omnibus four-indicator interaction alternative and an equal-weight mixture of single-indicator alternatives are legitimate operationalizations of the moderation hypothesis.
+
+B5
+
+common policy slope across studies (study random intercept only), while the paper’s equations show study-level random slopes
+
+Add a study-level random policy slope to both the null and the alternative meta-analytic model, (1 + DiversityCBMC.f | Study), with the inseparable companion priors normal(0, 0.5) on the slope SD and lkj(2) on the intercept-slope correlation; corrected Study 4 basis
+
+C2, C3-A, C3-B
+
+Equally defensible
+
+Equally defensible
+
+The paper’s level-two equations (pp. 75-76) show study-level random slopes while the prose and code fit random intercepts only. With 4 to 7 studies, slope variance is weakly identified, so a common-slope model is a legitimate summary of the included experiments whereas random slopes are preferable for generalizing across studies.
+
+B6
+
+respondent-level least squares across six survey waves
+
+Add a random intercept for survey wave, lmer(y ~ Year_c + (1 | factor(Year))), and test the year coefficient with Kenward-Roger standard errors and degrees of freedom; same rows, coding and standardisation
+
+C1
+
+Equally defensible
+
+Equally defensible
+
+Wave-level random-intercept variance in T1-06 is non-zero for AFFRMACT support (0.00189, reflecting the post-2014 jump) but estimated at zero (singular fit) for DISCAFF perceived harm. Because wave variance is neither clearly above zero across both outcomes nor zero across both, both OLS and wave random-intercept REML with Kenward-Roger df remain defensible.
+
+B7
+
+arm-pair frames built before the race and data-quality filters, so the Study 5 and 6 models run on all participants while the text reports the filtered samples
+
+Apply Race == 8 and Master_Outlier == 0 before building the same arm-pair frames; released Z scores, models, priors, seeds and settings as the anchor
+
+C2, C4
+
+Error
+
+Error
+
+T1-07’s count audit confirms that the Study 5 and 6 scripts build arm-pair data frames before applying Race == 8 and Master_Outlier == 0 filters, so the Bayesian models ran on all-participant pairs (183, 159, 160) rather than the documented filtered samples (169, 138, 145 from totals 327 and 277). While this code-text mismatch is an error, applying the post-assignment comprehension filters changes the estimand.
+
+B8
+
+the all-inclusive arm is left at level 3 in the contrast with the multicultural arm (Studies 6 and 6p)
+
+Recode the multicultural arm to -0.5 and the all-inclusive arm to +0.5 on each script’s own frame; null models reused; all else as the anchor
+
+SC1
+
+Error
+
+Error
+
+T1-08’s coding gate confirms that Study 6 supplemental (Exclusions and All) and Study 6p scripts recode level 2 to -0.5 and level 4 to +0.5 while leaving AIM (level 3) at 3, producing a 3.5-unit contrast [-0.5, 3] instead of [-0.5, +0.5] and artificially inflating BF01.
+
+B9
+
+Bayes factors computed by bridge sampling while the Methods name the Savage-Dickey density ratio (p. 30)
+
+—
+
+C2, C3-A, C4, C5
+
+Equally defensible
+
+Equally defensible
+
+Bridge sampling and the Savage-Dickey density ratio target the same marginal likelihood ratio for nested models with matching nuisance priors, and across all eligible T1-02 cells the maximum absolute log-BF discrepancy is 0.174 (well below the 0.5 threshold), although naming Savage-Dickey on p. 30 while executing bridge sampling is a reporting inaccuracy.
+
+B10
+
+the Study 4 identity-concerns scale is reported through correlations only
+
+Fit the paper’s univariate null and alternative models to the within-study z-score of the mean of Concerns_1 to Concerns_3 in Study 4 (Race == 8); the anchor is the same template on bias expectations
+
+C2
+
+Equally defensible
+
+Equally defensible
+
+Study 4’s three-item identity-concerns scale was not preregistered as a validation-only measure and aligns closely with the paper’s definition of identity threat (p. 7); reporting its policy contrast is at least as defensible as reporting only its correlations (fn. 12, p. 43).
+
+B11
+
+equal-tailed posterior intervals printed under the label HDI
+
+—
+
+C2, C3-A, C3-B, C4, C5
+
+Equally defensible
+
+Equally defensible
+
+Across all 757 non-intercept coefficients in passing Tier 1 fits, 95% equal-tailed intervals and 95% highest-density intervals never disagree on zero inclusion. Both interval summaries are standard for near-symmetric Gaussian posteriors, though printing equal-tailed quantiles under the label ‘HDI’ is imprecise.
+
+B12
+
+moderation of the Study 1 support trend by party identification reported through one of the two interaction terms the script fits (p = .068, p. 16)
+
+—
+
+C1
+
+Inferior
+
+Inferior
+
+The Study 1 script fits both Year_c * R_Conservative_z and YearSq_c * R_Conservative_z, but the paper reports only the quadratic interaction (p = .068, p. 16) and omits the linear interaction from both the manuscript and supplement. Testing a single term of a collinear raw polynomial in isolation is inferior to a joint 2-df F-test, which shows highly significant partisan moderation of the support trend (F(2, 6246) = 16.61, p = 6.37e-8).
+
+B. Value-by-Value Concordance
+
+All 342 targets from Ballinger & Crocker (2021) were open and computable in native R (anchor_mode = native, reproduction_scope = full, 0 restricted or unavailable records); no cross-language script translation was required. All 15 released OSF R scripts required only local file-path patches to point to data/raw/ and local checkpoint folders (analysis/01_anchor/PATCHES.md). 
+
+Concordance tolerances separate printed-precision agreement from Monte Carlo tolerance agreement. For deterministic values, Exact requires agreement within half a printed rounding unit (±0.5 × 10^−d for d printed decimal places) and exact integer agreement for counts. For stochastic MCMC and bridge-sampling values, Exact allows half a printed rounding unit plus 3 × MCSE. Values outside Exact with the same sign and inferential conclusion within the larger of 5% or one printed unit are Minor deviation; larger differences, sign flips, or count mismatches are Material discrepancy; values failing convergence or method-label gates are Not reproducible. Across all 342 native-rerun targets before T2-02 metadata harmonisation, 233 matched at printed rounding precision and 36 additional stochastic targets fell within rounding plus 3 × MCSE (269 Exact total), alongside 3 Minor deviations (s4_gdval_df2, s5_gdval_d, t10_ethid_perf_b), 5 Material discrepancies on printed pooled counts (1,415 vs. 1,408 for t10_pol_*_n; 802 vs. 801 for t9_wval_n and t9_mval_n), and 65 Not reproducible (29 from the bayes_factor/bridge_sampling metadata mismatch resolved by T2-02, and 36 from MCMC divergences in t10_cow_*, t10_ntb_*, and t9_mval_*). Table 6 reconciles Study 5 and Study 6 sample counts behind B7 and T1-07, and Table 7 gives the full concordance ledger.
+
+Table 6: Reconciliation of Study 5 and Study 6 Printed Pair Counts Against Scripted and Documented Samples
+
+Comparison
+
+Printed n
+
+Scripted all-row pair
+
+Race-filtered pair
+
+Documented post-exclusion pair
+
+Study 5: CB vs. MC
+
+183
+
+183
+
+180
+
+169
+
+Study 6: CB vs. MC
+
+159
+
+159
+
+158
+
+138
+
+Study 6: MC vs. AIM
+
+167
+
+167
+
+167
+
+140
+
+Study 6: MC vs. EMC
+
+160
+
+160
+
+160
+
+145
+
+Note. Scripted arm-pair frames in Study 5 and Study 6 were built before applying race (Race == 8) and data-quality (Master_Outlier == 0) filters, explaining why Study 6’s printed pair counts could not be subsets of its reported N = 277 sample. 
+
+Table 7: Value-by-Value Concordance Against Original R Code and Clean-Room Recode
+
+Value
+
+Reported
+
+Original code
+
+Recode
+
+Reported vs original code
+
+Reported vs recode
+
+Attributed cause
+
+meta_incl_bf01_text: Bayes factor BF01 (null over alternative model): meta-analysis colorblind vs multicultural, Whites included (text)
+
+8.09
+
+8.694
+
+8.675
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+meta_k_studies: internal meta-analysis: number of studies in which participants are nested
+
+7
+
+7
+
+7
+
+Exact
+
+Exact
+
+—
+
+meta_n_total: internal meta-analysis: total number of participants across studies
+
+1,998
+
+1998
+
+1998
+
+Exact
+
+Exact
+
+—
+
+meta_threat_bf01_text: Bayes factor BF01 (null over alternative model): meta-analysis colorblind vs multicultural, identity threat (text)
+
+79.27
+
+80.081
+
+101.982
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+s1_aa_lin_b: linear effect of survey year on standardized support for affirmative action (AFFRMACT): coefficient
+
+.026
+
+0.026
+
+0.026
+
+Exact
+
+Exact
+
+—
+
+s1_aa_lin_ci_hi: linear effect of survey year on standardized support for affirmative action (AFFRMACT): upper bound of 95% CI
+
+.0334
+
+0.033
+
+0.033
+
+Exact
+
+Exact
+
+—
+
+s1_aa_lin_ci_lo: linear effect of survey year on standardized support for affirmative action (AFFRMACT): lower bound of 95% CI
+
+.0190
+
+0.019
+
+0.019
+
+Exact
+
+Exact
+
+—
+
+s1_aa_lin_p: linear effect of survey year on standardized support for affirmative action (AFFRMACT): p value
+
+< .001
+
+1.22e-12
+
+1.22e-12
+
+Exact
+
+Exact
+
+—
+
+s1_aa_lin_se: linear effect of survey year on standardized support for affirmative action (AFFRMACT): standard error
+
+.004
+
+0.004
+
+0.004
+
+Exact
+
+Exact
+
+—
+
+s1_aa_quad_b: quadratic effect of survey year on standardized support for affirmative action: coefficient
+
+.003
+
+0.003
+
+0.003
+
+Exact
+
+Exact
+
+—
+
+s1_aa_quad_ci_hi: quadratic effect of survey year on standardized support for affirmative action: upper bound of 95% CI
+
+.0054
+
+0.005
+
+0.005
+
+Exact
+
+Exact
+
+—
+
+s1_aa_quad_ci_lo: quadratic effect of survey year on standardized support for affirmative action: lower bound of 95% CI
+
+.0004
+
+4.22e-04
+
+4.22e-04
+
+Exact
+
+Exact
+
+—
+
+s1_aa_quad_ctrl_b: quadratic effect of survey year on standardized support for affirmative action, controlling for sex, age, education and party identification: coefficient
+
+.004
+
+0.004
+
+0.003
+
+Exact
+
+Minor deviation
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_aa_quad_ctrl_ci_hi: quadratic effect of survey year on standardized support for affirmative action, controlling for sex, age, education and party identification: upper bound of 95% CI
+
+.0061
+
+0.006
+
+0.006
+
+Exact
+
+Minor deviation
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_aa_quad_ctrl_ci_lo: quadratic effect of survey year on standardized support for affirmative action, controlling for sex, age, education and party identification: lower bound of 95% CI
+
+.0012
+
+0.001
+
+8.83e-04
+
+Exact
+
+Material discrepancy
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_aa_quad_ctrl_p: quadratic effect of survey year on standardized support for affirmative action, controlling for sex, age, education and party identification: p value
+
+.004
+
+0.004
+
+0.008
+
+Exact
+
+Material discrepancy
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_aa_quad_ctrl_se: quadratic effect of survey year on standardized support for affirmative action, controlling for sex, age, education and party identification: standard error
+
+.001
+
+0.001
+
+0.001
+
+Exact
+
+Exact
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_aa_quad_p: quadratic effect of survey year on standardized support for affirmative action: p value
+
+.022
+
+0.022
+
+0.022
+
+Exact
+
+Exact
+
+—
+
+s1_aa_quad_se: quadratic effect of survey year on standardized support for affirmative action: standard error
+
+.001
+
+0.001
+
+0.001
+
+Exact
+
+Exact
+
+—
+
+s1_n_2008: number of non-Hispanic White GSS respondents in the 2008 wave
+
+1,559
+
+1559
+
+1559
+
+Exact
+
+Exact
+
+—
+
+s1_n_2010: number of non-Hispanic White GSS respondents in the 2010 wave
+
+1,550
+
+1550
+
+1550
+
+Exact
+
+Exact
+
+—
+
+s1_n_2012: number of non-Hispanic White GSS respondents in the 2012 wave
+
+1,477
+
+1477
+
+1477
+
+Exact
+
+Exact
+
+—
+
+s1_n_2014: number of non-Hispanic White GSS respondents in the 2014 wave
+
+1,890
+
+1890
+
+1890
+
+Exact
+
+Exact
+
+—
+
+s1_n_2016: number of non-Hispanic White GSS respondents in the 2016 wave
+
+2,100
+
+2100
+
+2100
+
+Exact
+
+Exact
+
+—
+
+s1_n_2018: number of non-Hispanic White GSS respondents in the 2018 wave
+
+1,693
+
+1693
+
+1693
+
+Exact
+
+Exact
+
+—
+
+s1_n_total: number of non-Hispanic White GSS respondents across 2008-2018 waves
+
+10,269
+
+10269
+
+10269
+
+Exact
+
+Exact
+
+—
+
+s1_zs_lin_b: linear effect of survey year on standardized belief that Whites are harmed by affirmative action (DISCAFF): coefficient
+
+−.013
+
+−0.013
+
+−0.013
+
+Exact
+
+Exact
+
+—
+
+s1_zs_lin_ci_hi: linear effect of survey year on standardized belief that Whites are harmed by affirmative action (DISCAFF): upper bound of 95% CI
+
+−.0054
+
+−0.005
+
+−0.005
+
+Exact
+
+Exact
+
+—
+
+s1_zs_lin_ci_lo: linear effect of survey year on standardized belief that Whites are harmed by affirmative action (DISCAFF): lower bound of 95% CI
+
+−.0198
+
+−0.020
+
+−0.020
+
+Exact
+
+Exact
+
+—
+
+s1_zs_lin_ctrl_b: linear effect of survey year on standardized belief that Whites are harmed by affirmative action, controlling for sex, age, education and party identification: coefficient
+
+−.011
+
+−0.011
+
+−0.012
+
+Exact
+
+Minor deviation
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_zs_lin_ctrl_ci_hi: linear effect of survey year on standardized belief that Whites are harmed by affirmative action, controlling for sex, age, education and party identification: upper bound of 95% CI
+
+−.0042
+
+−0.004
+
+−0.005
+
+Exact
+
+Material discrepancy
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_zs_lin_ctrl_ci_lo: linear effect of survey year on standardized belief that Whites are harmed by affirmative action, controlling for sex, age, education and party identification: lower bound of 95% CI
+
+−.0185
+
+−0.019
+
+−0.019
+
+Exact
+
+Minor deviation
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_zs_lin_ctrl_p: linear effect of survey year on standardized belief that Whites are harmed by affirmative action, controlling for sex, age, education and party identification: p value
+
+.002
+
+0.002
+
+0.001
+
+Exact
+
+Minor deviation
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_zs_lin_ctrl_se: linear effect of survey year on standardized belief that Whites are harmed by affirmative action, controlling for sex, age, education and party identification: standard error
+
+.004
+
+0.004
+
+0.004
+
+Exact
+
+Exact
+
+Retaining the top-coded oldest respondents at the lower age bound gives the independent recode. Excluding those respondents recovers the script’s estimates and uncertainty.
+
+s1_zs_lin_p: linear effect of survey year on standardized belief that Whites are harmed by affirmative action (DISCAFF): p value
+
+.001
+
+5.85e-04
+
+5.85e-04
+
+Exact
+
+Exact
+
+—
+
+s1_zs_lin_se: linear effect of survey year on standardized belief that Whites are harmed by affirmative action (DISCAFF): standard error
+
+.004
+
+0.004
+
+0.004
+
+Exact
+
+Exact
+
+—
+
+s1_zs_quad_b: quadratic effect of survey year on standardized belief that Whites are harmed by affirmative action: coefficient
+
+−.001
+
+-6.13e-04
+
+-6.13e-04
+
+Exact
+
+Exact
+
+—
+
+s1_zs_quad_ci_hi: quadratic effect of survey year on standardized belief that Whites are harmed by affirmative action: upper bound of 95% CI
+
+.0018
+
+0.002
+
+0.002
+
+Exact
+
+Exact
+
+—
+
+s1_zs_quad_ci_lo: quadratic effect of survey year on standardized belief that Whites are harmed by affirmative action: lower bound of 95% CI
+
+−.0031
+
+−0.003
+
+−0.003
+
+Exact
+
+Exact
+
+—
+
+s1_zs_quad_p: quadratic effect of survey year on standardized belief that Whites are harmed by affirmative action: p value
+
+.626
+
+0.626
+
+0.626
+
+Exact
+
+Exact
+
+—
+
+s1_zs_quad_se: quadratic effect of survey year on standardized belief that Whites are harmed by affirmative action: standard error
+
+.001
+
+0.001
+
+0.001
+
+Exact
+
+Exact
+
+—
+
+s2_n: Study 2: number of participants included in reported analyses
+
+199
+
+199
+
+199
+
+Exact
+
+Exact
+
+—
+
+s2_threat_bf01_text: Bayes factor BF01 (null over alternative model): Study 2 colorblind vs multicultural, identity threat (text)
+
+671.91
+
+671.250
+
+673.664
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.
+
+s3_n: Study 3: number of participants included in reported analyses after exclusions
+
+221
+
+221
+
+221
+
+Exact
+
+Exact
+
+—
+
+s3_threat_bf01_text: Bayes factor BF01 (null over alternative model): Study 3 colorblind vs multicultural, identity threat (text)
+
+1,306.33
+
+1311.037
+
+1199.975
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The recode and script use independently generated draws and different nuisance-prior conventions. The recode also recomputes scale scores.
+
+s4_gdval_cb_mean: Study 4 manipulation check, perceived valuing of group differences: mean in colorblind condition
+
+4.14
+
+4.142
+
+4.142
+
+Exact
+
+Exact
+
+—
+
+s4_gdval_cb_sd: Study 4 manipulation check, perceived valuing of group differences: SD in colorblind condition
+
+2.46
+
+2.462
+
+2.462
+
+Exact
+
+Exact
+
+—
+
+s4_gdval_d: Study 4 manipulation check, perceived valuing of group differences: Cohen’s d
+
+1.09
+
+1.091
+
+1.091
+
+Exact
+
+Exact
+
+—
+
+s4_gdval_df1: Study 4 manipulation check, perceived valuing of group differences: Welch F numerator df
+
+1
+
+1
+
+1
+
+Exact
+
+Exact
+
+—
+
+s4_gdval_df2: Study 4 manipulation check, perceived valuing of group differences: Welch F denominator df
+
+295.30
+
+295.034
+
+295.034
+
+Minor deviation
+
+Minor deviation
+
+Unresolved. The two independent calculations agree and differ slightly from the printed value.
+
+s4_gdval_f: Study 4 manipulation check, perceived valuing of group differences: Welch F statistic
+
+122.48
+
+122.477
+
+122.477
+
+Exact
+
+Exact
+
+—
+
+s4_gdval_mc_mean: Study 4 manipulation check, perceived valuing of group differences: mean in multicultural condition
+
+6.27
+
+6.270
+
+6.270
+
+Exact
+
+Exact
+
+—
+
+s4_gdval_mc_sd: Study 4 manipulation check, perceived valuing of group differences: SD in multicultural condition
+
+1.17
+
+1.170
+
+1.170
+
+Exact
+
+Exact
+
+—
+
+s4_gdval_p: Study 4 manipulation check, perceived valuing of group differences: p value
+
+< .001
+
+4.84e-24
+
+4.84e-24
+
+Exact
+
+Exact
+
+—
+
+s4_incl_bf01_text: Bayes factor BF01 (null over alternative model): Study 4 colorblind vs multicultural, Whites included (text)
+
+5.00
+
+5.002
+
+9.786
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+s4_n: Study 4: number of participants included in reported analyses
+
+393
+
+393
+
+393
+
+Exact
+
+Exact
+
+—
+
+s4_threat_bf01_text: Bayes factor BF01 (null over alternative model): Study 4 colorblind vs multicultural, identity threat (text)
+
+23.36
+
+23.204
+
+31.276
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+s5_gdval_cb_mean: Study 5 manipulation check, perceived valuing of group differences, multicultural vs colorblind pairwise comparison: mean in colorblind condition
+
+5.05
+
+5.046
+
+5.046
+
+Exact
+
+Exact
+
+—
+
+s5_gdval_cb_sd: Study 5 manipulation check, perceived valuing of group differences, multicultural vs colorblind pairwise comparison: SD in colorblind condition
+
+2.18
+
+2.183
+
+2.183
+
+Exact
+
+Exact
+
+—
+
+s5_gdval_d: Study 5 manipulation check, perceived valuing of group differences, multicultural vs colorblind pairwise comparison: Cohen’s d
+
+0.68
+
+0.673
+
+0.673
+
+Minor deviation
+
+Minor deviation
+
+Unresolved. The two independent calculations agree and differ slightly from the printed value.
+
+s5_gdval_df: Study 5 manipulation check, perceived valuing of group differences, multicultural vs colorblind pairwise comparison: t degrees of freedom
+
+323
+
+323
+
+323
+
+Exact
+
+Exact
+
+—
+
+s5_gdval_mc_mean: Study 5 manipulation check, perceived valuing of group differences, multicultural vs colorblind pairwise comparison: mean in multicultural condition
+
+6.23
+
+6.232
+
+6.232
+
+Exact
+
+Exact
+
+—
+
+s5_gdval_mc_sd: Study 5 manipulation check, perceived valuing of group differences, multicultural vs colorblind pairwise comparison: SD in multicultural condition
+
+1.16
+
+1.158
+
+1.158
+
+Exact
+
+Exact
+
+—
+
+s5_gdval_p: Study 5 manipulation check, perceived valuing of group differences, multicultural vs colorblind pairwise comparison: p value
+
+< .001
+
+2.94e-05
+
+2.94e-05
+
+Exact
+
+Exact
+
+—
+
+s5_gdval_t: Study 5 manipulation check, perceived valuing of group differences, multicultural vs colorblind pairwise comparison: t statistic
+
+−4.64
+
+−4.644
+
+−4.644
+
+Exact
+
+Exact
+
+—
+
+s5_n: Study 5: number of participants included in reported analyses after exclusions
+
+327
+
+327
+
+327
+
+Exact
+
+Exact
+
+—
+
+s5_threat_bf01_text: Bayes factor BF01 (null over alternative model): Study 5 colorblind vs multicultural, identity threat (text)
+
+1,449.85
+
+1452.243
+
+1865.505
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+s6_incl_cm_df: Study 6 perceived inclusion of Whites, multicultural vs colorblind pairwise comparison: t degrees of freedom
+
+273
+
+273
+
+273
+
+Exact
+
+Exact
+
+—
+
+s6_incl_cm_p: Study 6 perceived inclusion of Whites, multicultural vs colorblind pairwise comparison: Tukey-adjusted p value
+
+.638
+
+0.638
+
+0.638
+
+Exact
+
+Exact
+
+—
+
+s6_incl_cm_t: Study 6 perceived inclusion of Whites, multicultural vs colorblind pairwise comparison: t statistic
+
+1.18
+
+1.183
+
+1.183
+
+Exact
+
+Exact
+
+—
+
+s6_incl_exc_d: Study 6 perceived inclusion of Whites, exclusive multicultural vs multicultural pairwise comparison: Cohen’s d
+
+0.65
+
+0.649
+
+0.649
+
+Exact
+
+Exact
+
+—
+
+s6_incl_exc_df: Study 6 perceived inclusion of Whites, exclusive multicultural vs multicultural pairwise comparison: t degrees of freedom
+
+273
+
+273
+
+273
+
+Exact
+
+Exact
+
+—
+
+s6_incl_exc_mean: Study 6 perceived inclusion of Whites, exclusive multicultural vs multicultural pairwise comparison: mean in exclusive multicultural condition
+
+2.90
+
+2.903
+
+2.903
+
+Exact
+
+Exact
+
+—
+
+s6_incl_exc_p: Study 6 perceived inclusion of Whites, exclusive multicultural vs multicultural pairwise comparison: Tukey-adjusted p value
+
+< .001
+
+3.19e-04
+
+3.19e-04
+
+Exact
+
+Exact
+
+—
+
+s6_incl_exc_sd: Study 6 perceived inclusion of Whites, exclusive multicultural vs multicultural pairwise comparison: SD in exclusive multicultural condition
+
+1.93
+
+1.929
+
+1.929
+
+Exact
+
+Exact
+
+—
+
+s6_incl_exc_t: Study 6 perceived inclusion of Whites, exclusive multicultural vs multicultural pairwise comparison: t statistic
+
+4.10
+
+4.098
+
+4.098
+
+Exact
+
+Exact
+
+—
+
+s6_incl_mc_mean: Study 6 perceived inclusion of Whites, exclusive multicultural vs multicultural pairwise comparison: mean in multicultural condition
+
+4.16
+
+4.164
+
+4.164
+
+Exact
+
+Exact
+
+—
+
+s6_incl_mc_sd: Study 6 perceived inclusion of Whites, exclusive multicultural vs multicultural pairwise comparison: SD in multicultural condition
+
+1.96
+
+1.958
+
+1.958
+
+Exact
+
+Exact
+
+—
+
+s6_n: Study 6: number of participants included in reported analyses after exclusions
+
+277
+
+277
+
+277
+
+Exact
+
+Exact
+
+—
+
+s6_n_mc_exc: Study 6: number of participants in the multicultural and exclusive multicultural conditions combined
+
+160
+
+160
+
+160
+
+Exact
+
+Exact
+
+—
+
+s6_threat_bf01_text: Bayes factor BF01 (null over alternative model): Study 6 multicultural vs exclusive multicultural, identity threat (text)
+
+.01
+
+0.010
+
+0.018
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t10_cow_belong_b: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+−.08
+
+−0.085
+
+−0.091
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_belong_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Belonging (reverse-scored): upper bound of 95% HDI
+
+.27
+
+0.274
+
+0.255
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_belong_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Belonging (reverse-scored): lower bound of 95% HDI
+
+−.44
+
+−0.449
+
+−0.459
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_belong_n: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Belonging (reverse-scored): total sample size
+
+457
+
+457
+
+457
+
+Exact
+
+Exact
+
+—
+
+t10_cow_belong_se: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Belonging (reverse-scored): posterior standard error
+
+.18
+
+0.184
+
+0.184
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_bf01: Bayes factor BF01 (null over alternative model): main effects model over interaction model with coworker race, multivariate identity threat
+
+92.82
+
+154.080
+
+115.162
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_bias_b: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Bias expectations: posterior standardized effect (beta_est)
+
+−.27
+
+−0.272
+
+−0.277
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_bias_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Bias expectations: upper bound of 95% HDI
+
+.09
+
+0.090
+
+0.077
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_bias_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Bias expectations: lower bound of 95% HDI
+
+−.63
+
+−0.633
+
+−0.638
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_bias_n: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Bias expectations: total sample size
+
+457
+
+457
+
+457
+
+Exact
+
+Exact
+
+—
+
+t10_cow_bias_se: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Bias expectations: posterior standard error
+
+.18
+
+0.183
+
+0.184
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_negaff_b: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Negative affect: posterior standardized effect (beta_est)
+
+−.17
+
+−0.175
+
+−0.175
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_negaff_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Negative affect: upper bound of 95% HDI
+
+.19
+
+0.179
+
+0.173
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_negaff_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Negative affect: lower bound of 95% HDI
+
+−.52
+
+−0.528
+
+−0.532
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_negaff_n: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Negative affect: total sample size
+
+457
+
+457
+
+457
+
+Exact
+
+Exact
+
+—
+
+t10_cow_negaff_se: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Negative affect: posterior standard error
+
+.18
+
+0.180
+
+0.179
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_perf_b: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+.08
+
+0.074
+
+0.073
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_perf_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.43
+
+0.433
+
+0.432
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_perf_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.28
+
+−0.281
+
+−0.275
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_cow_perf_n: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Performance expectations (reverse-scored): total sample size
+
+457
+
+457
+
+457
+
+Exact
+
+Exact
+
+—
+
+t10_cow_perf_se: meta-analysis interaction of colorblind vs multicultural policy with coworker race, Performance expectations (reverse-scored): posterior standard error
+
+.18
+
+0.182
+
+0.180
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_belong_b: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.02
+
+0.020
+
+−0.007
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_belong_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Belonging (reverse-scored): upper bound of 95% HDI
+
+.12
+
+0.120
+
+0.099
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_belong_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Belonging (reverse-scored): lower bound of 95% HDI
+
+−.08
+
+−0.081
+
+−0.112
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_belong_n: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Belonging (reverse-scored): total sample size
+
+1,354
+
+1354
+
+1354
+
+Exact
+
+Exact
+
+—
+
+t10_ethid_belong_se: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Belonging (reverse-scored): posterior standard error
+
+.05
+
+0.051
+
+0.054
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_bf01: Bayes factor BF01 (null over alternative model): main effects model over interaction model with ethnic identification, multivariate identity threat
+
+7.86e4
+
+77240.871
+
+38381.877
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_bias_b: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Bias expectations: posterior standardized effect (beta_est)
+
+−.03
+
+−0.029
+
+−0.057
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_bias_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Bias expectations: upper bound of 95% HDI
+
+.07
+
+0.071
+
+0.046
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_bias_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Bias expectations: lower bound of 95% HDI
+
+−.13
+
+−0.129
+
+−0.159
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_bias_n: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Bias expectations: total sample size
+
+1,354
+
+1354
+
+1354
+
+Exact
+
+Exact
+
+—
+
+t10_ethid_bias_se: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Bias expectations: posterior standard error
+
+.05
+
+0.051
+
+0.052
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_negaff_b: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Negative affect: posterior standardized effect (beta_est)
+
+−.01
+
+−0.012
+
+−0.009
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_negaff_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Negative affect: upper bound of 95% HDI
+
+.09
+
+0.090
+
+0.094
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_negaff_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Negative affect: lower bound of 95% HDI
+
+−.12
+
+−0.114
+
+−0.114
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_negaff_n: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Negative affect: total sample size
+
+1,354
+
+1354
+
+1354
+
+Exact
+
+Exact
+
+—
+
+t10_ethid_negaff_se: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Negative affect: posterior standard error
+
+.05
+
+0.053
+
+0.053
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_perf_b: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+.03
+
+0.036
+
+0.040
+
+Minor deviation
+
+Not reproducible
+
+Unresolved. The release does not supply the historical Monte Carlo errors for this printed summary. A difference between draws or historical software settings remains possible.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_perf_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.13
+
+0.131
+
+0.147
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_perf_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.06
+
+−0.059
+
+−0.064
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ethid_perf_n: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Performance expectations (reverse-scored): total sample size
+
+1,354
+
+1354
+
+1354
+
+Exact
+
+Exact
+
+—
+
+t10_ethid_perf_se: meta-analysis interaction of colorblind vs multicultural policy with ethnic identification, Performance expectations (reverse-scored): posterior standard error
+
+.05
+
+0.048
+
+0.054
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_belong_b: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.07
+
+0.074
+
+0.075
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_belong_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Belonging (reverse-scored): upper bound of 95% HDI
+
+.20
+
+0.198
+
+0.194
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_belong_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Belonging (reverse-scored): lower bound of 95% HDI
+
+−.05
+
+−0.049
+
+−0.041
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_belong_n: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Belonging (reverse-scored): total sample size
+
+1,096
+
+1096
+
+1096
+
+Exact
+
+Exact
+
+—
+
+t10_ntb_belong_se: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Belonging (reverse-scored): posterior standard error
+
+.06
+
+0.063
+
+0.060
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_bf01: Bayes factor BF01 (null over alternative model): main effects model over interaction model with need to belong, multivariate identity threat
+
+6,407.93
+
+6682.193
+
+7731.932
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_bias_b: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Bias expectations: posterior standardized effect (beta_est)
+
+−.02
+
+−0.017
+
+−0.010
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_bias_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Bias expectations: upper bound of 95% HDI
+
+.11
+
+0.110
+
+0.112
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_bias_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Bias expectations: lower bound of 95% HDI
+
+−.14
+
+−0.141
+
+−0.121
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_bias_n: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Bias expectations: total sample size
+
+1,096
+
+1096
+
+1096
+
+Exact
+
+Exact
+
+—
+
+t10_ntb_bias_se: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Bias expectations: posterior standard error
+
+.06
+
+0.064
+
+0.059
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_negaff_b: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Negative affect: posterior standardized effect (beta_est)
+
+.07
+
+0.074
+
+0.066
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_negaff_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Negative affect: upper bound of 95% HDI
+
+.20
+
+0.200
+
+0.179
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_negaff_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Negative affect: lower bound of 95% HDI
+
+−.05
+
+−0.052
+
+−0.053
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_negaff_n: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Negative affect: total sample size
+
+1,096
+
+1096
+
+1096
+
+Exact
+
+Exact
+
+—
+
+t10_ntb_negaff_se: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Negative affect: posterior standard error
+
+.07
+
+0.065
+
+0.059
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_perf_b: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+.08
+
+0.078
+
+0.091
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_perf_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.19
+
+0.193
+
+0.210
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_perf_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.04
+
+−0.036
+
+−0.026
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_ntb_perf_n: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Performance expectations (reverse-scored): total sample size
+
+1,096
+
+1096
+
+1096
+
+Exact
+
+Exact
+
+—
+
+t10_ntb_perf_se: meta-analysis interaction of colorblind vs multicultural policy with need to belong, Performance expectations (reverse-scored): posterior standard error
+
+.06
+
+0.059
+
+0.061
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_belong_b: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.06
+
+0.063
+
+0.028
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_belong_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Belonging (reverse-scored): upper bound of 95% HDI
+
+.13
+
+0.133
+
+0.133
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_belong_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Belonging (reverse-scored): lower bound of 95% HDI
+
+−.01
+
+−0.007
+
+−0.074
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_belong_n: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Belonging (reverse-scored): total sample size
+
+1,415
+
+1408
+
+1408
+
+Material discrepancy
+
+Material discrepancy
+
+Unresolved. Both implementations count records observed on the individual outcome, policy and ideology and recover the same denominator. The paper reports a different count.
+
+t10_pol_belong_se: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Belonging (reverse-scored): posterior standard error
+
+.04
+
+0.036
+
+0.053
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_bf01: Bayes factor BF01 (null over alternative model): main effects model over interaction model with political ideology, multivariate identity threat
+
+1,872.98
+
+1771.707
+
+3809.156
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_bias_b: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Bias expectations: posterior standardized effect (beta_est)
+
+.12
+
+0.117
+
+0.118
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_bias_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Bias expectations: upper bound of 95% HDI
+
+.19
+
+0.186
+
+0.220
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_bias_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Bias expectations: lower bound of 95% HDI
+
+.05
+
+0.047
+
+0.016
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_bias_n: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Bias expectations: total sample size
+
+1,415
+
+1408
+
+1408
+
+Material discrepancy
+
+Material discrepancy
+
+Unresolved. Both implementations count records observed on the individual outcome, policy and ideology and recover the same denominator. The paper reports a different count.
+
+t10_pol_bias_se: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Bias expectations: posterior standard error
+
+.04
+
+0.036
+
+0.052
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_negaff_b: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Negative affect: posterior standardized effect (beta_est)
+
+.02
+
+0.017
+
+0.004
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_negaff_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Negative affect: upper bound of 95% HDI
+
+.09
+
+0.090
+
+0.110
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_negaff_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Negative affect: lower bound of 95% HDI
+
+−.06
+
+−0.056
+
+−0.100
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_negaff_n: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Negative affect: total sample size
+
+1,415
+
+1408
+
+1408
+
+Material discrepancy
+
+Material discrepancy
+
+Unresolved. Both implementations count records observed on the individual outcome, policy and ideology and recover the same denominator. The paper reports a different count.
+
+t10_pol_negaff_se: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Negative affect: posterior standard error
+
+.04
+
+0.037
+
+0.053
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_perf_b: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+.01
+
+0.013
+
+−0.010
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_perf_hdi_hi: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.08
+
+0.079
+
+0.097
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_perf_hdi_lo: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.05
+
+−0.054
+
+−0.113
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t10_pol_perf_n: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Performance expectations (reverse-scored): total sample size
+
+1,352
+
+1352
+
+1352
+
+Exact
+
+Exact
+
+—
+
+t10_pol_perf_se: meta-analysis interaction of colorblind vs multicultural policy with political ideology, Performance expectations (reverse-scored): posterior standard error
+
+.03
+
+0.034
+
+0.054
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t1_belong_b: Study 2 colorblind vs multicultural, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.01
+
+0.014
+
+0.015
+
+Exact
+
+Exact
+
+—
+
+t1_belong_hdi_hi: Study 2 colorblind vs multicultural, Belonging (reverse-scored): upper bound of 95% HDI
+
+.29
+
+0.291
+
+0.287
+
+Exact
+
+Exact
+
+—
+
+t1_belong_hdi_lo: Study 2 colorblind vs multicultural, Belonging (reverse-scored): lower bound of 95% HDI
+
+−.27
+
+−0.263
+
+−0.264
+
+Exact
+
+Exact
+
+—
+
+t1_belong_se: Study 2 colorblind vs multicultural, Belonging (reverse-scored): posterior standard error
+
+.14
+
+0.141
+
+0.141
+
+Exact
+
+Exact
+
+—
+
+t1_bias_b: Study 2 colorblind vs multicultural, Bias expectations: posterior standardized effect (beta_est)
+
+.17
+
+0.171
+
+0.173
+
+Exact
+
+Exact
+
+—
+
+t1_bias_hdi_hi: Study 2 colorblind vs multicultural, Bias expectations: upper bound of 95% HDI
+
+.45
+
+0.444
+
+0.444
+
+Exact
+
+Exact
+
+—
+
+t1_bias_hdi_lo: Study 2 colorblind vs multicultural, Bias expectations: lower bound of 95% HDI
+
+−.11
+
+−0.101
+
+−0.104
+
+Exact
+
+Exact
+
+—
+
+t1_bias_se: Study 2 colorblind vs multicultural, Bias expectations: posterior standard error
+
+.14
+
+0.138
+
+0.140
+
+Exact
+
+Exact
+
+—
+
+t1_negaff_b: Study 2 colorblind vs multicultural, Negative affect: posterior standardized effect (beta_est)
+
+< .01
+
+0.002
+
+0.004
+
+Exact
+
+Exact
+
+—
+
+t1_negaff_hdi_hi: Study 2 colorblind vs multicultural, Negative affect: upper bound of 95% HDI
+
+.28
+
+0.281
+
+0.281
+
+Exact
+
+Exact
+
+—
+
+t1_negaff_hdi_lo: Study 2 colorblind vs multicultural, Negative affect: lower bound of 95% HDI
+
+−.27
+
+−0.279
+
+−0.277
+
+Exact
+
+Exact
+
+—
+
+t1_negaff_se: Study 2 colorblind vs multicultural, Negative affect: posterior standard error
+
+.14
+
+0.142
+
+0.142
+
+Exact
+
+Exact
+
+—
+
+t1_perf_b: Study 2 colorblind vs multicultural, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+−.10
+
+−0.103
+
+−0.101
+
+Exact
+
+Exact
+
+—
+
+t1_perf_hdi_hi: Study 2 colorblind vs multicultural, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.18
+
+0.173
+
+0.182
+
+Exact
+
+Exact
+
+—
+
+t1_perf_hdi_lo: Study 2 colorblind vs multicultural, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.38
+
+−0.372
+
+−0.375
+
+Exact
+
+Exact
+
+—
+
+t1_perf_se: Study 2 colorblind vs multicultural, Performance expectations (reverse-scored): posterior standard error
+
+.14
+
+0.140
+
+0.141
+
+Exact
+
+Exact
+
+—
+
+t1_threat_bf01: Bayes factor BF01 (null over alternative model): Study 2 colorblind vs multicultural, multivariate identity threat (table)
+
+671.91
+
+671.250
+
+673.664
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.
+
+t2_belong_b: Study 3 colorblind vs multicultural, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.14
+
+0.137
+
+0.133
+
+Exact
+
+Exact
+
+—
+
+t2_belong_hdi_hi: Study 3 colorblind vs multicultural, Belonging (reverse-scored): upper bound of 95% HDI
+
+.41
+
+0.405
+
+0.394
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The recode and script use independently generated draws and different nuisance-prior conventions. The recode also recomputes scale scores.
+
+t2_belong_hdi_lo: Study 3 colorblind vs multicultural, Belonging (reverse-scored): lower bound of 95% HDI
+
+−.14
+
+−0.133
+
+−0.127
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode and script use independently generated draws and different nuisance-prior conventions. The recode also recomputes scale scores.
+
+t2_belong_se: Study 3 colorblind vs multicultural, Belonging (reverse-scored): posterior standard error
+
+.14
+
+0.137
+
+0.134
+
+Exact
+
+Exact
+
+—
+
+t2_bias_b: Study 3 colorblind vs multicultural, Bias expectations: posterior standardized effect (beta_est)
+
+.08
+
+0.081
+
+0.083
+
+Exact
+
+Exact
+
+—
+
+t2_bias_hdi_hi: Study 3 colorblind vs multicultural, Bias expectations: upper bound of 95% HDI
+
+.33
+
+0.334
+
+0.339
+
+Exact
+
+Exact
+
+—
+
+t2_bias_hdi_lo: Study 3 colorblind vs multicultural, Bias expectations: lower bound of 95% HDI
+
+−.17
+
+−0.175
+
+−0.180
+
+Exact
+
+Exact
+
+—
+
+t2_bias_se: Study 3 colorblind vs multicultural, Bias expectations: posterior standard error
+
+.13
+
+0.129
+
+0.133
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The recode and script use independently generated draws and different nuisance-prior conventions. The recode also recomputes scale scores.
+
+t2_negaff_b: Study 3 colorblind vs multicultural, Negative affect: posterior standardized effect (beta_est)
+
+.18
+
+0.179
+
+0.187
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The recode and script use independently generated draws and different nuisance-prior conventions. The recode also recomputes scale scores.
+
+t2_negaff_hdi_hi: Study 3 colorblind vs multicultural, Negative affect: upper bound of 95% HDI
+
+.43
+
+0.431
+
+0.446
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The recode and script use independently generated draws and different nuisance-prior conventions. The recode also recomputes scale scores.
+
+t2_negaff_hdi_lo: Study 3 colorblind vs multicultural, Negative affect: lower bound of 95% HDI
+
+−.07
+
+−0.076
+
+−0.079
+
+Exact
+
+Exact
+
+—
+
+t2_negaff_se: Study 3 colorblind vs multicultural, Negative affect: posterior standard error
+
+.13
+
+0.129
+
+0.134
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The recode and script use independently generated draws and different nuisance-prior conventions. The recode also recomputes scale scores.
+
+t2_perf_b: Study 3 colorblind vs multicultural, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+.10
+
+0.103
+
+0.107
+
+Exact
+
+Exact
+
+—
+
+t2_perf_hdi_hi: Study 3 colorblind vs multicultural, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.36
+
+0.358
+
+0.365
+
+Exact
+
+Exact
+
+—
+
+t2_perf_hdi_lo: Study 3 colorblind vs multicultural, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.15
+
+−0.153
+
+−0.153
+
+Exact
+
+Exact
+
+—
+
+t2_perf_se: Study 3 colorblind vs multicultural, Performance expectations (reverse-scored): posterior standard error
+
+.13
+
+0.130
+
+0.133
+
+Exact
+
+Exact
+
+—
+
+t2_threat_bf01: Bayes factor BF01 (null over alternative model): Study 3 colorblind vs multicultural, multivariate identity threat (table)
+
+1,306.33
+
+1311.037
+
+1199.975
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The recode and script use independently generated draws and different nuisance-prior conventions. The recode also recomputes scale scores.
+
+t3_belong_b: Study 4 colorblind vs multicultural (main effect), Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.33
+
+0.335
+
+0.299
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_belong_hdi_hi: Study 4 colorblind vs multicultural (main effect), Belonging (reverse-scored): upper bound of 95% HDI
+
+.55
+
+0.555
+
+0.490
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_belong_hdi_lo: Study 4 colorblind vs multicultural (main effect), Belonging (reverse-scored): lower bound of 95% HDI
+
+.12
+
+0.113
+
+0.101
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_belong_se: Study 4 colorblind vs multicultural (main effect), Belonging (reverse-scored): posterior standard error
+
+.11
+
+0.111
+
+0.099
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_bias_b: Study 4 colorblind vs multicultural (main effect), Bias expectations: posterior standardized effect (beta_est)
+
+.33
+
+0.333
+
+0.289
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_bias_hdi_hi: Study 4 colorblind vs multicultural (main effect), Bias expectations: upper bound of 95% HDI
+
+.56
+
+0.554
+
+0.482
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_bias_hdi_lo: Study 4 colorblind vs multicultural (main effect), Bias expectations: lower bound of 95% HDI
+
+.11
+
+0.107
+
+0.093
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_bias_se: Study 4 colorblind vs multicultural (main effect), Bias expectations: posterior standard error
+
+.11
+
+0.114
+
+0.100
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_incl_b: Study 4 colorblind vs multicultural, Whites included: posterior standardized effect (beta_est)
+
+.03
+
+0.033
+
+0.017
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_incl_bf01: Bayes factor BF01 (null over alternative model): Study 4 colorblind vs multicultural, Whites included
+
+5.00
+
+5.002
+
+9.786
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_incl_hdi_hi: Study 4 colorblind vs multicultural, Whites included: upper bound of 95% HDI
+
+.42
+
+0.418
+
+0.212
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_incl_hdi_lo: Study 4 colorblind vs multicultural, Whites included: lower bound of 95% HDI
+
+−.36
+
+−0.358
+
+−0.188
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_incl_se: Study 4 colorblind vs multicultural, Whites included: posterior standard error
+
+.20
+
+0.198
+
+0.101
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_mval_b: Study 4 colorblind vs multicultural, Minorities’ differences valued: posterior standardized effect (beta_est)
+
+.35
+
+0.353
+
+0.280
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_mval_bf01: Bayes factor BF01 (null over alternative model): Study 4 colorblind vs multicultural, Minorities’ differences valued
+
+0.16
+
+0.164
+
+0.203
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_mval_hdi_hi: Study 4 colorblind vs multicultural, Minorities’ differences valued: upper bound of 95% HDI
+
+.60
+
+0.602
+
+0.469
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_mval_hdi_lo: Study 4 colorblind vs multicultural, Minorities’ differences valued: lower bound of 95% HDI
+
+.10
+
+0.105
+
+0.072
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_mval_se: Study 4 colorblind vs multicultural, Minorities’ differences valued: posterior standard error
+
+.13
+
+0.126
+
+0.101
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_negaff_b: Study 4 colorblind vs multicultural (main effect), Negative affect: posterior standardized effect (beta_est)
+
+.06
+
+0.064
+
+0.053
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_negaff_hdi_hi: Study 4 colorblind vs multicultural (main effect), Negative affect: upper bound of 95% HDI
+
+.31
+
+0.305
+
+0.252
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_negaff_hdi_lo: Study 4 colorblind vs multicultural (main effect), Negative affect: lower bound of 95% HDI
+
+−.18
+
+−0.181
+
+−0.142
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_negaff_se: Study 4 colorblind vs multicultural (main effect), Negative affect: posterior standard error
+
+.12
+
+0.124
+
+0.100
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_perf_b: Study 4 colorblind vs multicultural (main effect), Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+.08
+
+0.082
+
+0.095
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_perf_hdi_hi: Study 4 colorblind vs multicultural (main effect), Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.26
+
+0.255
+
+0.290
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_perf_hdi_lo: Study 4 colorblind vs multicultural (main effect), Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.09
+
+−0.088
+
+−0.106
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_perf_se: Study 4 colorblind vs multicultural (main effect), Performance expectations (reverse-scored): posterior standard error
+
+.09
+
+0.088
+
+0.101
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_threat_bf01: Bayes factor BF01 (null over alternative model): Study 4 colorblind vs multicultural, multivariate identity threat (table)
+
+23.36
+
+23.204
+
+31.276
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_wval_b: Study 4 colorblind vs multicultural, Whites’ differences valued: posterior standardized effect (beta_est)
+
+−.10
+
+−0.098
+
+−0.061
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_wval_bf01: Bayes factor BF01 (null over alternative model): Study 4 colorblind vs multicultural, Whites’ differences valued
+
+5.21
+
+5.219
+
+8.229
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_wval_hdi_hi: Study 4 colorblind vs multicultural, Whites’ differences valued: upper bound of 95% HDI
+
+.22
+
+0.215
+
+0.141
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_wval_hdi_lo: Study 4 colorblind vs multicultural, Whites’ differences valued: lower bound of 95% HDI
+
+−.41
+
+−0.407
+
+−0.259
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t3_wval_se: Study 4 colorblind vs multicultural, Whites’ differences valued: posterior standard error
+
+.16
+
+0.159
+
+0.102
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The recode rescales raw Study 4 measures on its analysis frame. The anchor fits the delivered scores. Nuisance priors and draws also differ.
+
+t5_belong_b: Study 5 colorblind vs multicultural, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.12
+
+0.115
+
+0.075
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_belong_hdi_hi: Study 5 colorblind vs multicultural, Belonging (reverse-scored): upper bound of 95% HDI
+
+.39
+
+0.387
+
+0.354
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_belong_hdi_lo: Study 5 colorblind vs multicultural, Belonging (reverse-scored): lower bound of 95% HDI
+
+−.16
+
+−0.155
+
+−0.204
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_belong_se: Study 5 colorblind vs multicultural, Belonging (reverse-scored): posterior standard error
+
+.14
+
+0.138
+
+0.143
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_bias_b: Study 5 colorblind vs multicultural, Bias expectations: posterior standardized effect (beta_est)
+
+.08
+
+0.076
+
+0.078
+
+Exact
+
+Exact
+
+—
+
+t5_bias_hdi_hi: Study 5 colorblind vs multicultural, Bias expectations: upper bound of 95% HDI
+
+.37
+
+0.363
+
+0.383
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_bias_hdi_lo: Study 5 colorblind vs multicultural, Bias expectations: lower bound of 95% HDI
+
+−.21
+
+−0.211
+
+−0.218
+
+Exact
+
+Exact
+
+—
+
+t5_bias_se: Study 5 colorblind vs multicultural, Bias expectations: posterior standard error
+
+.15
+
+0.146
+
+0.153
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_incl_b: Study 5 colorblind vs multicultural, Whites included: posterior standardized effect (beta_est)
+
+.10
+
+0.096
+
+0.121
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_incl_bf01: Bayes factor BF01 (null over alternative model): Study 5 colorblind vs multicultural, Whites included
+
+5.52
+
+5.535
+
+4.792
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_incl_hdi_hi: Study 5 colorblind vs multicultural, Whites included: upper bound of 95% HDI
+
+.39
+
+0.385
+
+0.412
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_incl_hdi_lo: Study 5 colorblind vs multicultural, Whites included: lower bound of 95% HDI
+
+−.19
+
+−0.199
+
+−0.184
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_incl_se: Study 5 colorblind vs multicultural, Whites included: posterior standard error
+
+.15
+
+0.148
+
+0.152
+
+Exact
+
+Exact
+
+—
+
+t5_mval_b: Study 5 colorblind vs multicultural, Minorities’ differences valued: posterior standardized effect (beta_est)
+
+.23
+
+0.232
+
+0.325
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_mval_bf01: Bayes factor BF01 (null over alternative model): Study 5 colorblind vs multicultural, Minorities’ differences valued
+
+1.72
+
+1.718
+
+0.466
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_mval_hdi_hi: Study 5 colorblind vs multicultural, Minorities’ differences valued: upper bound of 95% HDI
+
+.50
+
+0.499
+
+0.603
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_mval_hdi_lo: Study 5 colorblind vs multicultural, Minorities’ differences valued: lower bound of 95% HDI
+
+−.03
+
+−0.038
+
+0.056
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_mval_se: Study 5 colorblind vs multicultural, Minorities’ differences valued: posterior standard error
+
+.14
+
+0.137
+
+0.140
+
+Exact
+
+Exact
+
+—
+
+t5_negaff_b: Study 5 colorblind vs multicultural, Negative affect: posterior standardized effect (beta_est)
+
+−.11
+
+−0.104
+
+−0.074
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_negaff_hdi_hi: Study 5 colorblind vs multicultural, Negative affect: upper bound of 95% HDI
+
+.18
+
+0.178
+
+0.234
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_negaff_hdi_lo: Study 5 colorblind vs multicultural, Negative affect: lower bound of 95% HDI
+
+−.39
+
+−0.392
+
+−0.372
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_negaff_se: Study 5 colorblind vs multicultural, Negative affect: posterior standard error
+
+.15
+
+0.146
+
+0.156
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_perf_b: Study 5 colorblind vs multicultural, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+−.01
+
+−0.014
+
+0.045
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_perf_hdi_hi: Study 5 colorblind vs multicultural, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.29
+
+0.283
+
+0.357
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_perf_hdi_lo: Study 5 colorblind vs multicultural, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.32
+
+−0.317
+
+−0.264
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_perf_se: Study 5 colorblind vs multicultural, Performance expectations (reverse-scored): posterior standard error
+
+.15
+
+0.153
+
+0.159
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_threat_bf01: Bayes factor BF01 (null over alternative model): Study 5 colorblind vs multicultural, multivariate identity threat (table)
+
+1,449.85
+
+1452.243
+
+1865.505
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_wval_b: Study 5 colorblind vs multicultural, Whites’ differences valued: posterior standardized effect (beta_est)
+
+.21
+
+0.210
+
+0.241
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_wval_bf01: Bayes factor BF01 (null over alternative model): Study 5 colorblind vs multicultural, Whites’ differences valued
+
+2.53
+
+2.535
+
+1.980
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_wval_hdi_hi: Study 5 colorblind vs multicultural, Whites’ differences valued: upper bound of 95% HDI
+
+.51
+
+0.511
+
+0.560
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_wval_hdi_lo: Study 5 colorblind vs multicultural, Whites’ differences valued: lower bound of 95% HDI
+
+−.09
+
+−0.090
+
+−0.063
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t5_wval_se: Study 5 colorblind vs multicultural, Whites’ differences valued: posterior standard error
+
+.15
+
+0.154
+
+0.159
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_belong_b: Study 6 multicultural vs exclusive multicultural, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.61
+
+0.607
+
+0.668
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_belong_hdi_hi: Study 6 multicultural vs exclusive multicultural, Belonging (reverse-scored): upper bound of 95% HDI
+
+.93
+
+0.924
+
+0.993
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_belong_hdi_lo: Study 6 multicultural vs exclusive multicultural, Belonging (reverse-scored): lower bound of 95% HDI
+
+.29
+
+0.286
+
+0.335
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_belong_se: Study 6 multicultural vs exclusive multicultural, Belonging (reverse-scored): posterior standard error
+
+.16
+
+0.162
+
+0.168
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_bias_b: Study 6 multicultural vs exclusive multicultural, Bias expectations: posterior standardized effect (beta_est)
+
+.40
+
+0.402
+
+0.401
+
+Exact
+
+Exact
+
+—
+
+t8_bias_hdi_hi: Study 6 multicultural vs exclusive multicultural, Bias expectations: upper bound of 95% HDI
+
+.72
+
+0.722
+
+0.732
+
+Exact
+
+Exact
+
+—
+
+t8_bias_hdi_lo: Study 6 multicultural vs exclusive multicultural, Bias expectations: lower bound of 95% HDI
+
+.07
+
+0.079
+
+0.064
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_bias_se: Study 6 multicultural vs exclusive multicultural, Bias expectations: posterior standard error
+
+.17
+
+0.164
+
+0.172
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_negaff_b: Study 6 multicultural vs exclusive multicultural, Negative affect: posterior standardized effect (beta_est)
+
+.09
+
+0.090
+
+0.079
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_negaff_hdi_hi: Study 6 multicultural vs exclusive multicultural, Negative affect: upper bound of 95% HDI
+
+.42
+
+0.412
+
+0.415
+
+Exact
+
+Exact
+
+—
+
+t8_negaff_hdi_lo: Study 6 multicultural vs exclusive multicultural, Negative affect: lower bound of 95% HDI
+
+−.24
+
+−0.243
+
+−0.261
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_negaff_se: Study 6 multicultural vs exclusive multicultural, Negative affect: posterior standard error
+
+.17
+
+0.166
+
+0.174
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_perf_b: Study 6 multicultural vs exclusive multicultural, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+−.16
+
+−0.164
+
+−0.118
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_perf_hdi_hi: Study 6 multicultural vs exclusive multicultural, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.19
+
+0.176
+
+0.240
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_perf_hdi_lo: Study 6 multicultural vs exclusive multicultural, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.51
+
+−0.507
+
+−0.483
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_perf_se: Study 6 multicultural vs exclusive multicultural, Performance expectations (reverse-scored): posterior standard error
+
+.18
+
+0.174
+
+0.184
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t8_threat_bf01: Bayes factor BF01 (null over alternative model): Study 6 multicultural vs exclusive multicultural, multivariate identity threat (table)
+
+.010
+
+0.010
+
+0.018
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+t9_belong_b: meta-analysis colorblind vs multicultural, Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.21
+
+0.205
+
+0.197
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_belong_hdi_hi: meta-analysis colorblind vs multicultural, Belonging (reverse-scored): upper bound of 95% HDI
+
+.32
+
+0.315
+
+0.306
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_belong_hdi_lo: meta-analysis colorblind vs multicultural, Belonging (reverse-scored): lower bound of 95% HDI
+
+.10
+
+0.098
+
+0.096
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_belong_n: meta-analysis colorblind vs multicultural, Belonging (reverse-scored): total sample size
+
+1,417
+
+1417
+
+1417
+
+Exact
+
+Exact
+
+—
+
+t9_belong_se: meta-analysis colorblind vs multicultural, Belonging (reverse-scored): posterior standard error
+
+.06
+
+0.056
+
+0.053
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_bias_b: meta-analysis colorblind vs multicultural, Bias expectations: posterior standardized effect (beta_est)
+
+.18
+
+0.179
+
+0.169
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_bias_hdi_hi: meta-analysis colorblind vs multicultural, Bias expectations: upper bound of 95% HDI
+
+.29
+
+0.288
+
+0.270
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_bias_hdi_lo: meta-analysis colorblind vs multicultural, Bias expectations: lower bound of 95% HDI
+
+.07
+
+0.070
+
+0.061
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_bias_n: meta-analysis colorblind vs multicultural, Bias expectations: total sample size
+
+1,417
+
+1417
+
+1417
+
+Exact
+
+Exact
+
+—
+
+t9_bias_se: meta-analysis colorblind vs multicultural, Bias expectations: posterior standard error
+
+.06
+
+0.056
+
+0.054
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_gdval_b: meta-analysis colorblind vs multicultural, Group differences valued: posterior standardized effect (beta_est)
+
+1.06
+
+1.057
+
+0.736
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_gdval_bf01: Bayes factor BF01 (null over alternative model): meta-analysis colorblind vs multicultural, group differences valued
+
+0.01e-5
+
+8.08e-42
+
+2.85e-40
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_gdval_hdi_hi: meta-analysis colorblind vs multicultural, Group differences valued: upper bound of 95% HDI
+
+1.20
+
+1.201
+
+0.841
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_gdval_hdi_lo: meta-analysis colorblind vs multicultural, Group differences valued: lower bound of 95% HDI
+
+.91
+
+0.911
+
+0.638
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_gdval_n: meta-analysis colorblind vs multicultural, Group differences valued: total sample size
+
+1,414
+
+1414
+
+1414
+
+Exact
+
+Exact
+
+—
+
+t9_gdval_se: meta-analysis colorblind vs multicultural, Group differences valued: posterior standard error
+
+.07
+
+0.073
+
+0.052
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_incl_b: meta-analysis colorblind vs multicultural, Whites included: posterior standardized effect (beta_est)
+
+−.06
+
+−0.062
+
+−0.070
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_incl_bf01: Bayes factor BF01 (null over alternative model): meta-analysis colorblind vs multicultural, Whites included
+
+8.09
+
+8.694
+
+8.675
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_incl_hdi_hi: meta-analysis colorblind vs multicultural, Whites included: upper bound of 95% HDI
+
+.12
+
+0.125
+
+0.056
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_incl_hdi_lo: meta-analysis colorblind vs multicultural, Whites included: lower bound of 95% HDI
+
+−.25
+
+−0.245
+
+−0.193
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_incl_n: meta-analysis colorblind vs multicultural, Whites included: total sample size
+
+960
+
+960
+
+960
+
+Exact
+
+Exact
+
+—
+
+t9_incl_se: meta-analysis colorblind vs multicultural, Whites included: posterior standard error
+
+.10
+
+0.095
+
+0.063
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_mval_b: meta-analysis colorblind vs multicultural, Minorities’ differences valued: posterior standardized effect (beta_est)
+
+.30
+
+0.303
+
+0.270
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_mval_bf01: Bayes factor BF01 (null over alternative model): meta-analysis colorblind vs multicultural, Minorities’ differences valued
+
+0.01
+
+0.011
+
+0.012
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_mval_hdi_hi: meta-analysis colorblind vs multicultural, Minorities’ differences valued: upper bound of 95% HDI
+
+.46
+
+0.461
+
+0.405
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_mval_hdi_lo: meta-analysis colorblind vs multicultural, Minorities’ differences valued: lower bound of 95% HDI
+
+.15
+
+0.147
+
+0.129
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_mval_n: meta-analysis colorblind vs multicultural, Minorities’ differences valued: total sample size
+
+802
+
+801
+
+801
+
+Material discrepancy
+
+Material discrepancy
+
+Unresolved. Both implementations recover the same valid count for the individual valuing outcome in its registered study subset. The paper reports a different count.
+
+t9_mval_se: meta-analysis colorblind vs multicultural, Minorities’ differences valued: posterior standard error
+
+.08
+
+0.080
+
+0.071
+
+Not reproducible
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_negaff_b: meta-analysis colorblind vs multicultural, Negative affect: posterior standardized effect (beta_est)
+
+.09
+
+0.093
+
+0.091
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_negaff_hdi_hi: meta-analysis colorblind vs multicultural, Negative affect: upper bound of 95% HDI
+
+.21
+
+0.207
+
+0.200
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_negaff_hdi_lo: meta-analysis colorblind vs multicultural, Negative affect: lower bound of 95% HDI
+
+−.02
+
+−0.019
+
+−0.011
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_negaff_n: meta-analysis colorblind vs multicultural, Negative affect: total sample size
+
+1,417
+
+1417
+
+1417
+
+Exact
+
+Exact
+
+—
+
+t9_negaff_se: meta-analysis colorblind vs multicultural, Negative affect: posterior standard error
+
+.06
+
+0.058
+
+0.054
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_perf_b: meta-analysis colorblind vs multicultural, Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+.06
+
+0.059
+
+0.064
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_perf_hdi_hi: meta-analysis colorblind vs multicultural, Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.16
+
+0.159
+
+0.173
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_perf_hdi_lo: meta-analysis colorblind vs multicultural, Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.04
+
+−0.043
+
+−0.037
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_perf_n: meta-analysis colorblind vs multicultural, Performance expectations (reverse-scored): total sample size
+
+1,354
+
+1354
+
+1354
+
+Exact
+
+Exact
+
+—
+
+t9_perf_se: meta-analysis colorblind vs multicultural, Performance expectations (reverse-scored): posterior standard error
+
+.05
+
+0.052
+
+0.054
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_threat_bf01: Bayes factor BF01 (null over alternative model): meta-analysis colorblind vs multicultural, multivariate identity threat (table)
+
+79.27
+
+80.081
+
+101.982
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_wval_b: meta-analysis colorblind vs multicultural, Whites’ differences valued: posterior standardized effect (beta_est)
+
+−.02
+
+−0.018
+
+-8.19e-04
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_wval_bf01: Bayes factor BF01 (null over alternative model): meta-analysis colorblind vs multicultural, Whites’ differences valued
+
+11.26
+
+10.637
+
+13.884
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_wval_hdi_hi: meta-analysis colorblind vs multicultural, Whites’ differences valued: upper bound of 95% HDI
+
+.17
+
+0.165
+
+0.143
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_wval_hdi_lo: meta-analysis colorblind vs multicultural, Whites’ differences valued: lower bound of 95% HDI
+
+−.21
+
+−0.202
+
+−0.137
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+t9_wval_n: meta-analysis colorblind vs multicultural, Whites’ differences valued: total sample size
+
+802
+
+801
+
+801
+
+Material discrepancy
+
+Material discrepancy
+
+Unresolved. Both implementations recover the same valid count for the individual valuing outcome in its registered study subset. The paper reports a different count.
+
+t9_wval_se: meta-analysis colorblind vs multicultural, Whites’ differences valued: posterior standard error
+
+.09
+
+0.094
+
+0.072
+
+Exact
+
+Not reproducible
+
+The saved diagnostics fail the comparator’s convergence gate. The numerical source of any point-estimate difference remains unresolved.
+
+ts36_belong_b: Study 6 colorblind vs multicultural (online supplement), Belonging (reverse-scored): posterior standardized effect (beta_est)
+
+.25
+
+0.247
+
+0.175
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_belong_hdi_hi: Study 6 colorblind vs multicultural (online supplement), Belonging (reverse-scored): upper bound of 95% HDI
+
+.51
+
+0.515
+
+0.468
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_belong_hdi_lo: Study 6 colorblind vs multicultural (online supplement), Belonging (reverse-scored): lower bound of 95% HDI
+
+−.02
+
+−0.026
+
+−0.115
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_belong_se: Study 6 colorblind vs multicultural (online supplement), Belonging (reverse-scored): posterior standard error
+
+.14
+
+0.137
+
+0.149
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_bias_b: Study 6 colorblind vs multicultural (online supplement), Bias expectations: posterior standardized effect (beta_est)
+
+.10
+
+0.099
+
+0.094
+
+Exact
+
+Exact
+
+—
+
+ts36_bias_hdi_hi: Study 6 colorblind vs multicultural (online supplement), Bias expectations: upper bound of 95% HDI
+
+.38
+
+0.383
+
+0.395
+
+Exact
+
+Minor deviation
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_bias_hdi_lo: Study 6 colorblind vs multicultural (online supplement), Bias expectations: lower bound of 95% HDI
+
+−.18
+
+−0.177
+
+−0.196
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_bias_se: Study 6 colorblind vs multicultural (online supplement), Bias expectations: posterior standard error
+
+.14
+
+0.143
+
+0.151
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_negaff_b: Study 6 colorblind vs multicultural (online supplement), Negative affect: posterior standardized effect (beta_est)
+
+.28
+
+0.273
+
+0.250
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_negaff_hdi_hi: Study 6 colorblind vs multicultural (online supplement), Negative affect: upper bound of 95% HDI
+
+.56
+
+0.557
+
+0.555
+
+Exact
+
+Exact
+
+—
+
+ts36_negaff_hdi_lo: Study 6 colorblind vs multicultural (online supplement), Negative affect: lower bound of 95% HDI
+
+−.01
+
+−0.015
+
+−0.043
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_negaff_se: Study 6 colorblind vs multicultural (online supplement), Negative affect: posterior standard error
+
+.14
+
+0.145
+
+0.153
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_perf_b: Study 6 colorblind vs multicultural (online supplement), Performance expectations (reverse-scored): posterior standardized effect (beta_est)
+
+.26
+
+0.259
+
+0.176
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_perf_hdi_hi: Study 6 colorblind vs multicultural (online supplement), Performance expectations (reverse-scored): upper bound of 95% HDI
+
+.57
+
+0.564
+
+0.503
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_perf_hdi_lo: Study 6 colorblind vs multicultural (online supplement), Performance expectations (reverse-scored): lower bound of 95% HDI
+
+−.04
+
+−0.049
+
+−0.151
+
+Exact
+
+Material discrepancy
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_perf_se: Study 6 colorblind vs multicultural (online supplement), Performance expectations (reverse-scored): posterior standard error
+
+.16
+
+0.157
+
+0.168
+
+Exact
+
+Exact
+
+Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+ts36_threat_bf01: Bayes factor BF01 (null over alternative model): Study 6 colorblind vs multicultural, multivariate identity threat (online supplement table)
+
+93.04
+
+92.769
+
+467.149
+
+Not reproducible
+
+Not reproducible
+
+The original and rerun method labels differ. Matching the labels removes the comparator’s method-mismatch gate. Any remaining numerical difference is unresolved.; Unresolved numerical attribution. The script creates the arm pair before the quality filter. The recode uses the filtered sample and recomputes its standard scores. The reproduction comparison varies both choices.
+
+C. Full Output and Operational Specifications of Registered Checks
+
+Table 8 reports every comparison across all 9 registered checks (36 eligible and 19 infeasible cells out of 55 total). All Bayesian checks used pinned brms (2.22.0), rstan (2.32.7), and bridgesampling (1.2-1), with 4 chains, 10,000 iterations (5,000 warm-up, 20,000 retained draws; adapt_delta = 0.99 in grouped models), explicit student-t(3, 0, 10) priors on residual and group-level SDs and lkj(1) on residual correlations with set_rescor(TRUE), and bridgesampling::bridge_sampler(method = "normal", repetitions = 10) (log-ML spread gate ≤ 0.20). Overflowing scripted seeds above 2,147,483,647 were replaced by 20261209; new fits used 20260000 + 100 × check + index. To make the full grid tractable without altering the posterior, analysis/03_tier1/model.R evaluated the Gaussian observation likelihood via an exact within-study QR sufficient-statistic rotation; independent verification in review/step4_code_audit.md confirmed log-posterior and gradient agreement within 2 × 10^−11 against uncompressed brms on real study data. 
+
+Infeasible cells and MCMC funnel diagnostics. All 19 infeasible cells (T1-01: meta_incl, meta_wval, meta_mval, mod_ntb, mod_pol; T1-02: meta_incl, meta_wval, mod_ethid, mod_ntb, mod_cow, meta_aim_threat; T1-03: meta_incl, meta_wval; T1-04: mod_ethid, mod_ntb, mod_cow; T1-05: meta_incl_rs, meta_wval_rs, meta_mval_rs) completed both primary fits and pre-registered F1 refits (adapt_delta = 0.999, max_treedepth = 15, 20,000 iterations / 10,000 warm-up) and failed Gate G-MCMC solely due to post-warm-up divergent transitions induced by Neal’s funnel geometry (Neal, 2003) when placing student-t(3, 0, 10) on a near-zero study intercept SD for within-study z-scored outcomes. No cell failed due to timeout or interruption. In T1-05.meta_mval_rs, fallback F2 (two-stage frequentist REML) completed cleanly at 0.26, 95% CI [0.14, 0.39], but the cell remained infeasible because its benchmark anchor fit also failed G-MCMC.
+
+Study 4 rescaling (T1-01). All 13 of 13 tested Z* columns failed |mean| ≤ 0.0001 and |SD − 1| ≤ 0.0001 on both all-record and Race == 8 frames in both files (slope 1.000 against raw CSV composites). Study 5’s four threat Z-columns passed on the all-record frame and failed on Race == 8, selecting frame = "all" ((Z − mean) / SD on all non-missing Study 4 records). For s4_mval, raw anchor draws were divided by the Study 4 frame SD so both sides are in SD units. 
+
+Prior scale calibration (T1-02). Prior SD was calibrated as the root sum of squares of 0.43 and 0.30, yielding 0.524 from Richard et al. (2003) (cited p. 28). Main-effect stress prior was 0.25 and interaction stress prior was 0.262. Directional all-positive encompassing-prior BF₁₀ multiplies BF₁₀ by the posterior probability that all four slopes are positive divided by one-sixteenth. Across all eligible cells, Savage–Dickey density-ratio cross-checks (univariate kernel density at zero; multivariate normal approximation via mvtnorm at zero) agreed with bridge sampling within 0.174 log units (zero cells exceeded the 0.5 log-unit flag). Four cells were flagged threshold_adjacent (within a factor of 1.25 of a threshold): s4_threat, s6_threat, meta_threat, and s5_incl. 
+
+Equivalence bounds and ceiling clustering (T1-03). Equivalence cells used T1-01 corrected posterior draws with no refit, flooring 95% equal-tailed interval bounds at −0.179 (C3-A multiplied by −1). At the wider ±0.20 margin, meta_belong (0.197) sits just below 0.20 while its upper bound (0.302) still exceeds 0.20. Ceiling shares at scale maximum 7 were 54.9% (CB) and 50.8% (MC) for Study 4 Whites valued, 58.3% and 61.9% for Study 4 minorities valued, 43.0% and 56.7% for Study 5 Whites valued, and 52.7% and 64.4% for Study 5 minorities valued. 
+
+Single-indicator moderation mixture and timing (T1-04). Alternative BF₁₀ is the equal-weight mean of four models each adding Diversity × Moderator to one indicator (normal(0, 1) prior, set_rescor(TRUE)). For mod_pol, component BF₁₀ values were 1.595 (bias), 0.060 (belonging), 0.050 (negative affect), and 0.067 (performance). The post-treatment timing diagnostic showed a negative MC-minus-CB shift on Study 4 Need to Belong (−0.29, 95% CI [−0.48, −0.09] SD) and no interval excluding zero in Study 7’s counterbalanced order comparison (all order differences within 0.10 SD). 
+
+Random policy slopes, wave models, and sensitivity checks (T1-05 to T1-09). T1-05 added (1 + DiversityCBMC.f | Study) to both null and alternative with companion priors normal(0, 0.5) on slope SD and lkj(2) on correlation; Table 9 reports frequentist two-stage REML (metafor::rma, Knapp–Hartung intervals; Viechtbauer (2010)) cross-checks. T1-06 fitted lme4::lmer(y ~ Year_c + (1 | factor(Year)), REML = TRUE) with Kenward–Roger SEs (pbkrtest) and CR2 Satterthwaite cross-checks (clubSandwich); demographic-adjusted wave-intercept models gave YearSq_c = 0.0035, 95% CI [−0.0020, 0.0090] (p = .137) for support and Year_c = −0.0113, 95% CI [−0.0213, −0.0014] (p = .034) for perceived harm. T1-07 race-only refits preserved anchor Bayes factors (s6_mcemc BF₁₀ = 96.29). T1-08 confirmed [−0.5, 3] coding on all three frames; corrected AIM-versus-MC inclusion models strengthened inclusion support (Study 6 exclusions BF₁₀ = 143.98 vs. BF₁₀ = 48.71). T1-09 averaged Concerns_1 to Concerns_3 (1–7, complete cases on Race == 8), standardised on the locked Study 4 frame of T1-01, and verified strong threat support under both normal(0, 1) (BF₁₀ = 34.19) and normal(0, 0.524) (BF₁₀ = 55.30). 
+
+Table 8: Full Results Across All Comparisons in the Nine Registered Checks
+
+Check
+
+Comparison
+
+Original analysis rerun
+
+Alternative
+
+Evidence
+
+Label
+
+Basis
+
+T1-01-C2
+
+s4 threat
+
+BF₁₀ = 0.04
+
+BF₁₀ = 0.03
+
+primary
+
+holds
+
+computed
+
+T1-01-C2
+
+meta threat
+
+BF₁₀ = 0.01
+
+BF₁₀ = 0.01
+
+F1
+
+holds
+
+computed
+
+T1-01-C3-A
+
+s4 incl
+
+BF₁₀ = 0.20
+
+BF₁₀ = 0.10
+
+primary
+
+holds
+
+computed
+
+T1-01-C3-A
+
+s4 wval
+
+BF₁₀ = 0.19
+
+BF₁₀ = 0.12
+
+primary
+
+holds
+
+computed
+
+T1-01-C3-A
+
+meta incl
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-01-C3-A
+
+meta wval
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-01-C3-B
+
+s4 mval
+
+BF₁₀ = 6.06
+
+BF₁₀ = 4.83
+
+primary
+
+holds
+
+computed
+
+T1-01-C3-B
+
+meta mval
+
+0.30 [0.15, 0.46]
+
+0.27 [0.13, 0.40]
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-01-C3-B
+
+meta gdval
+
+BF₁₀ = 117121324589889002601760860297571250208768.00
+
+BF₁₀ = 3515643925720129927420500392682515857408.00
+
+primary
+
+holds
+
+computed
+
+T1-01-C5
+
+mod ethid
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.00
+
+F1
+
+holds
+
+computed
+
+T1-01-C5
+
+mod ntb
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-01-C5
+
+mod pol
+
+—
+
+BF₁₀ = 0.00
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-02-C2
+
+s2 threat
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.02
+
+primary
+
+holds
+
+computed
+
+T1-02-C2
+
+s3 threat
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.01
+
+primary
+
+holds
+
+computed
+
+T1-02-C2
+
+s4 threat
+
+BF₁₀ = 0.03
+
+BF₁₀ = 0.32
+
+primary
+
+weakened_smaller
+
+computed
+
+T1-02-C2
+
+s5 threat
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.01
+
+primary
+
+holds
+
+computed
+
+T1-02-C2
+
+s6 threat
+
+BF₁₀ = 0.01
+
+BF₁₀ = 0.10
+
+primary
+
+holds
+
+computed
+
+T1-02-C2
+
+meta threat
+
+BF₁₀ = 0.01
+
+BF₁₀ = 0.11
+
+F1
+
+weakened_smaller
+
+computed
+
+T1-02-C3-A
+
+s4 incl
+
+BF₁₀ = 0.10
+
+BF₁₀ = 0.19
+
+primary
+
+holds
+
+computed
+
+T1-02-C3-A
+
+s4 wval
+
+BF₁₀ = 0.12
+
+BF₁₀ = 0.23
+
+primary
+
+holds
+
+computed
+
+T1-02-C3-A
+
+s5 incl
+
+BF₁₀ = 0.18
+
+BF₁₀ = 0.33
+
+primary
+
+holds
+
+computed
+
+T1-02-C3-A
+
+s5 wval
+
+BF₁₀ = 0.39
+
+BF₁₀ = 0.69
+
+primary
+
+indeterminate
+
+computed
+
+T1-02-C3-A
+
+meta incl
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-02-C3-A
+
+meta wval
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-02-C5
+
+mod ethid
+
+BF₁₀ = 0.00
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-02-C5
+
+mod ntb
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-02-C5
+
+mod pol
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.00
+
+F1
+
+holds
+
+computed
+
+T1-02-C5
+
+mod cow
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-02-SC1
+
+s5 aim threat
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.02
+
+primary
+
+holds
+
+computed
+
+T1-02-SC1
+
+meta aim threat
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-03-C2
+
+meta bias
+
+0.17 [0.06, 0.27]
+
+0.17 [0.06, 0.27]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-03-C2
+
+meta belong
+
+0.20 [0.09, 0.30]
+
+0.20 [0.09, 0.30]
+
+primary
+
+does_not_hold
+
+computed
+
+T1-03-C2
+
+meta negaff
+
+0.09 [−0.01, 0.19]
+
+0.09 [−0.01, 0.19]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2
+
+meta perf
+
+0.06 [−0.04, 0.17]
+
+0.06 [−0.04, 0.17]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3-A
+
+meta incl
+
+0.07 [−0.05, 0.19]
+
+0.07 [−0.05, 0.19]
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-03-C3-A
+
+meta wval
+
+0.00 [−0.14, 0.14]
+
+0.00 [−0.14, 0.14]
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-04-C5
+
+mod ethid
+
+BF₁₀ = 0.00
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-04-C5
+
+mod ntb
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-04-C5
+
+mod pol
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.44
+
+F1
+
+indeterminate
+
+computed
+
+T1-04-C5
+
+mod cow
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-04-SC3
+
+s4 status
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.18
+
+primary
+
+weakened_smaller
+
+computed
+
+T1-05-C2
+
+meta threat rs
+
+BF₁₀ = 0.01
+
+BF₁₀ = 0.00
+
+F1
+
+holds
+
+computed
+
+T1-05-C3-A
+
+meta incl rs
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-05-C3-A
+
+meta wval rs
+
+—
+
+—
+
+The listed fits failed the sampler diagnostic gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-05-C3-B
+
+meta mval rs
+
+0.27 [0.13, 0.40]
+
+0.26 [0.14, 0.39]
+
+The two-stage alternative completed. The reference coefficient used for the benchmark failed the sampler gate after the registered refit.
+
+indeterminate
+
+computed
+
+T1-05-C3-B
+
+meta gdval rs
+
+BF₁₀ = 3515643925720129927420500392682515857408.00
+
+BF₁₀ = 651.03
+
+F1
+
+holds
+
+computed
+
+T1-06-C1
+
+support linear
+
+0.03 [0.02, 0.03]
+
+0.03 [0.01, 0.04]
+
+primary
+
+holds
+
+computed
+
+T1-06-C1
+
+harm linear
+
+0.01 [0.01, 0.02]
+
+0.01 [0.00, 0.02]
+
+primary
+
+holds
+
+computed
+
+T1-07-C2
+
+s5 cbmc documented
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.00
+
+primary
+
+holds
+
+computed
+
+T1-07-C2
+
+s6 cbmc documented
+
+BF₁₀ = 0.01
+
+BF₁₀ = 0.00
+
+primary
+
+holds
+
+computed
+
+T1-07-C4
+
+s6 mcemc documented
+
+BF₁₀ = 96.44
+
+BF₁₀ = 53.96
+
+primary
+
+holds
+
+computed
+
+T1-08-SC1
+
+s6 exclusions aim
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.17
+
+primary
+
+weakened_smaller
+
+computed
+
+T1-08-SC1
+
+s6 all aim
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.57
+
+primary
+
+indeterminate
+
+computed
+
+T1-08-SC1
+
+s6p aim
+
+BF₁₀ = 0.00
+
+BF₁₀ = 0.03
+
+primary
+
+holds
+
+computed
+
+T1-09-C2
+
+s4 identity concerns
+
+BF₁₀ = 7.06
+
+BF₁₀ = 34.19
+
+primary
+
+does_not_hold
+
+computed
+
+Table 9: Two-Stage Frequentist Random-Effects (REML, Knapp–Hartung) Cross-Checks Across Pooled Outcomes
+
+Outcome
+
+k studies
+
+REML estimate (95% CI)
+
+tau
+
+Bias expectations
+
+6
+
+0.17, 95% CI [0.06, 0.28]
+
+0.000
+
+Reduced belonging
+
+6
+
+0.20, 95% CI [0.08, 0.32]
+
+0.000
+
+Negative affect
+
+6
+
+0.10, 95% CI [−0.03, 0.22]
+
+0.000
+
+Lower performance expectations
+
+6
+
+0.06, 95% CI [−0.05, 0.18]
+
+0.000
+
+Whites included
+
+5
+
+−0.08, 95% CI [−0.35, 0.19]
+
+0.151
+
+Whites’ differences valued
+
+4
+
+0.02, 95% CI [−0.29, 0.33]
+
+0.112
+
+Minorities’ differences valued
+
+4
+
+0.26, 95% CI [0.14, 0.39]
+
+0.000
+
+Group differences valued
+
+7
+
+0.73, 95% CI [0.51, 0.95]
+
+0.173
+
+Note. Each study-level slope was estimated by OLS on within-study standardised outcomes (Study 4 rescaled) and pooled with metafor::rma(method = "REML", test = "knha"). Positive values denote higher threat for the first four outcomes or greater inclusion and valuing for the last four outcomes.
+
+D. Retrospective Diagnostics
+
+Two retrospective diagnostics were registered in protocol/tier2_tickets.md after computational reproduction and before Step 4A execution; neither alters any registered check or claim rating (Table 10). First, T2-01 isolated how Study 1 coded the 112 GSS respondents aged 89 or older (excluded in the original script vs. coded 89 in the clean-room recode), reproducing both saved pipelines’ adjusted estimates, standard errors, p-values, and 95% intervals to machine precision (maximum absolute difference 3.8e-17). Second, T2-02 harmonised the bayes_factor vs. bridge_sampling metadata label in memory without changing any numeric estimate or convergence flag: across 43 changed comparisons in the two pipelines, 24 of 29 affected native-rerun targets moved from Not reproducible to Exact (lifting native Exact concordance from 269 to 293 of 342), 1 (t9_gdval_bf01) moved to Minor deviation, and 4 remained Not reproducible due to MCMC divergences.
+
+Six data-aware external review candidates quarantined in protocol/postlock_external_candidates.md (covering GSS survey weights and ballot denominators, GSS item construct scope, period-vs.-cohort identification, bundled employment-rule cues, shared-impression confounding in separate group ratings, and entangled exclusion cues in Study 6) were triaged in protocol/tier2_tickets.md solely as non-identifiable design or construct scope qualifications; none was promoted to Tier 1 or altered any verdict.
+
+Table 10: Retrospective Diagnostics Opened After Plan Registration
+
+Ticket
+
+Trigger
+
+Question
+
+Status
+
+Finding
+
+T2-01
+
+The adjusted GSS coefficients differ between the two pipelines.
+
+Does treatment of the open-ended oldest age category explain the difference?
+
+confirmed
+
+Changing the treatment of the oldest age category reproduces both pipelines’ adjusted estimates and intervals.
+
+T2-02
+
+Paper and rerun metadata name the Bayes-factor method differently.
+
+Does the method label itself change the comparison?
+
+confirmed
+
+Harmonising the method label changes the classification for some comparisons.
+
+E. External Review Audit, Proposals Considered, and Dissent
+
+An independent online paper-only review was executed using ReviScope (version 0.5.0a1, profile social_psychology) on the manuscript and supplement PDFs alone, spanning 69 stages and 918 tool calls (reviewer and verifier models listed in Supplement Section F). Before planning models saw any external critique, an independent LLM tool-log auditor audited every tool call in provenance/reviscope.json. Of 101 eligible findings, 95 were verified outcome_blind (synthesised into ten pre-registration external candidates X-01 to X-10), while 6 batch-one design findings were classified data_aware because one verification session accessed OSF z4umr and read the Study 1 R script; those six items were quarantined exclusively into post-lock review (Section D). Among X-01 to X-10, X-07 was adopted as sensitivity check T1-09, X-02, X-03, X-04, and X-06 overlapped with planning memos or reported diagnostics (T1-07, T1-04, T1-05, T1-06), and X-01, X-05, X-08, X-09, and X-10 were recorded as untestable design or construct limits. The prior-knowledge inventory (intake/prior_knowledge.md) was available to planners pre-registration (not withheld via --blind-to-prior) and documented zero published corrections, direct replications, or computational reanalyses.
+
+Table 11 maps every registered check to its proposing blinded planning memo (with revealed model and focus) and blinding status, Table 12 lists proposals evaluated and omitted from execution, and Table 13 records methodological disagreements resolved during plan synthesis.
+
+Table 11: Source Proposals and Blinding Status of Each Registered Check
+
+Check
+
+Proposed in
+
+Blinding
+
+T1-01
+
+Memo A (gemini-4-neon, design); Memo B (claude-opus-5-5, inference); Memo C (gpt-6.2-astra, data)
+
+outcome blind
+
+T1-02
+
+Memo A (gemini-4-neon, design); Memo B (claude-opus-5-5, inference); Memo C (gpt-6.2-astra, data)
+
+outcome blind
+
+T1-03
+
+Memo A (gemini-4-neon, design); Memo B (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-04
+
+Memo C (gpt-6.2-astra, data); X-03
+
+outcome blind
+
+T1-05
+
+Memo A (gemini-4-neon, design); X-04
+
+outcome blind
+
+T1-06
+
+Memo B (claude-opus-5-5, inference); X-06
+
+outcome blind
+
+T1-07
+
+Memo A (gemini-4-neon, design); Memo C (gpt-6.2-astra, data); X-02
+
+outcome blind
+
+T1-08
+
+Memo A (gemini-4-neon, design)
+
+outcome blind
+
+T1-09
+
+X-07
+
+outcome blind
+
+Table 12: Analytical Proposals Considered During Planning and Not Run
+
+Proposal
+
+Reason not run
+
+Memo A Check 1: directional, calibrated, two-indicator Bayes factor with equivalence, as a unit
+
+Changes prior scale, direction, indicator set, composite and decision rule together, and its indicator pair is the two effects the printed tables already show moving; its parts are in T1-02, T1-03 and T1-04.
+
+Memo A Check 4: ordinal, discrete-wave and HC3 models for Study 1
+
+A bundle of four changes; an ordinal model will not change the sign of a mean trend on a 3- or 4-point item, and HC3 in a large unclustered sample is theatre; T1-06 tests the six-wave concern.
+
+Memo A Check 5: heteroscedastic, full-factorial, within-pair-standardised and ordinal models
+
+Foreseeable in near-balanced randomised arms; the ordinal models change the scale.
+
+Memo C Check 3: GSS item-nonresponse bounds
+
+A stress test that fails the flip test: the bound crosses zero only under an extreme assignment of nonrespondents that no sceptic would credit.
+
+Applying Master_Outlier == 0 inside the meta-analysis (Memo A Check 2b)
+
+The printed pooled sample sizes show the meta-analysis as an all-participant analysis, so there is no mismatch with the text, and the filter is post-assignment.
+
+Random interaction slopes for the moderation models (Memo A Check 3)
+
+Three slope variances from six or seven studies, two for coworker race; not identified.
+
+Equivalence margin of 0.10 for the interactions (Memo A)
+
+No source gives a margin for an interaction, so the moderation claim is tested by Bayes factor only.
+
+Joint and party-stratified tests of Study 1 moderation; the unreported natracey item (Memo A)
+
+No margin can be defended for an absence-of-moderation claim there, stratified trends are subgroup estimands, and no claim attaches to natracey; the one-coefficient reporting is recorded as choice B12.
+
+Subgroup meta-regressions by belonging measure and sample type (Memo A)
+
+Two studies against five; diagnostic at most.
+
+Race-only frames for Studies 5 and 6 as a deciding core cell (shortlist SL-7, contingent)
+
+The frames differ from the anchor by at most 8 of 365 records in Study 5 and 1 of 324 in Study 6, so the cell fails the flip test; it is reported in T1-07.
+
+External margin of 0.20, stress margin of 0.10 and per-study margins as deciding equivalence cells
+
+Variants of one choice; the paper’s stated .179 is fixed and decides, the others are reported in T1-03.
+
+Half-scale prior and directional alternative as deciding cells
+
+Variants of the prior on the alternative; one equally defensible check per assumption may be core, so they are reported in T1-02.
+
+Two-stage random-effects pooling as the deciding estimate for the random-slope check
+
+It yields no Bayes factor for the paper’s criterion; kept as cross-check and as fallback for the directional cells of T1-05.
+
+Per-cell Jeffreys thresholds (Memo B)
+
+A leg carries one rule; the rubric defaults of 10 and 3 are used and cells near a threshold are flagged.
+
+X-01, X-05, X-08, X-09, X-10: scope, construct, bundled-manipulation and mechanism concerns
+
+Limits the released data cannot test; each is carried into the unresolved threats of the claim it concerns.
+
+X-06: separate check of Figure 1a against the reported trend
+
+A figure-to-text mismatch belongs to the reproduction step; T1-06 reports the wave means and the 2018-minus-2008 difference.
+
+Table 13: Recorded Methodological Disagreements and Resolutions During Plan Synthesis
+
+Disagreement
+
+Resolution
+
+Memo A: the documented-sample refit of Studies 5 and 6 should be a core same-estimand correction.
+
+Not adopted: the quality filter conditions on post-assignment checks. Reported beside C2 and C4; C4 reads Untested.
+
+Shortlist (provisional): the race-only cell could give C2 and C4 a core leg.
+
+Not adopted: one record differs in Study 6 and at most eight in Study 5, so the cell is reported only.
+
+Memo A: the random policy slope is a correction because the Methods equations specify it.
+
+Equally defensible: the paper contradicts itself, and nothing shows common-slope pooling to be invalid for this target.
+
+Memo C: no design-power region of practical equivalence is a substantive margin, so no equivalence test should run.
+
+T1-03 runs with the paper’s .179 as an equally defensible core leg; the objection is recorded in choice B3 and the cells are also reported at 0.20 and 0.10.
+
+Memo A: the equivalence margin should be the external 0.20.
+
+Reported cell; the paper’s own margin is fixed and close to it.
+
+Memos B and C: later checks should decide on the delivered Study 4 columns.
+
+Corrected columns decide once the unit gate confirms the defect; delivered-column results are reported.
+
+Memo B: Jeffreys thresholds taken from each printed label.
+
+Rubric defaults: claimed 10 and moderate 3 where the paper says strong, 3 and 3 where it says moderately favored.
+
+Memo C: the C2 leg of the prior check should rest on the pooled model alone.
+
+All six cells, following the claim’s own logic; per-cell results are reported.
+
+Memo A: the Study 4 standardisation frame should be Race == 8.
+
+All non-missing records unless Study 5’s delivered columns identify the race frame.
+
+Memo C: anchor nuisance priors should be the pinned defaults.
+
+Explicit student_t(3, 0, 10), which the paper states and the release-era software used.
+
+Memo A: adapt_delta = .99 in every model.
+
+As each script sets it; raised only when the convergence gate fails.
+
+Memos A and C: highest-density intervals should decide.
+
+Equal-tailed intervals decide because the code computes them; both are reported.
+
+Memo C: the positive C3 parts should need BF10 of at least 3 with a positive interval.
+
+Directional rule with a descriptive half-anchor benchmark; the Bayes factors are reported.
+
+Memos A and C: bridge sampling by warp-3 with five repetitions, or two independent fit pairs.
+
+The anchor’s normal method with ten repetitions and a 0.20 log-unit gate; warp-3 is the locked fallback and the Savage-Dickey ratio an independent cross-check.
+
+Memo B: the Study 4 defect is centring without scaling.
+
+Left to the unit gate, which records the mapping; the correction is the same either way.
+
+F. Environment, AI Roles, and CRediT Contributions
+
+Table 14 lists the AI models, providers, reasoning-effort settings, and CRediT contributions across every pipeline role, and Table 15 lists the pinned R packages in the restored analysis environment (env/packages.json).
+
+Table 14: AI Models, Providers, Effort Settings, and CRediT Contributions by Pipeline Role
+
+Role
+
+Provider
+
+Model
+
+Effort
+
+CRediT contribution
+
+coordinator
+
+antigravity
+
+gemini-4-neon
+
+xhigh
+
+Project administration, Supervision
+
+2A-design
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Methodology (design and theory threats)
+
+2C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Validation (pre-registration audit)
+
+3B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Software, Validation (independent recode)
+
+4B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Validation (independent analysis audit)
+
+5
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – original draft
+
+6B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – review & editing (accuracy revision)
+
+6D
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – review & editing, Data curation (packaging)
+
+1A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Data curation, Software (environment)
+
+3A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Formal analysis (original-code rerun)
+
+7
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Validation (cold clean-room replay)
+
+2A-data
+
+codex
+
+gpt-6.2-astra
+
+high
+
+Methodology (data-processing threats)
+
+4A
+
+codex
+
+gpt-6.2-astra
+
+high
+
+Formal analysis, Software, Visualization
+
+6A
+
+codex
+
+gpt-6.2-astra
+
+high
+
+Writing – review & editing (accuracy)
+
+1B
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Conceptualization (claims and targets)
+
+2A-inference
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Methodology (inference threats)
+
+2B
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Methodology (plan synthesis and registration)
+
+6C
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Writing – review & editing (editorial polish)
+
+6E
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Validation (final regression check)
+
+reviscope-reviewer
+
+codex
+
+gpt-6.2-sol
+
+high
+
+Methodology (independent paper-only review)
+
+reviscope-verifier
+
+claude
+
+claude-opus-5-5
+
+high
+
+Validation (external review verification)
+
+Table 15: Pinned R Analysis Packages
+
+Package
+
+Version
+
+abind
+
+1.4-8
+
+askpass
+
+1.2.1
+
+backports
+
+1.5.1
+
+base64enc
+
+0.1-6
+
+BayesCombo
+
+1.0
+
+bayesplot
+
+1.17.0
+
+BH
+
+1.90.0-1
+
+bit
+
+4.6.0
+
+bit64
+
+4.8.6
+
+blob
+
+1.3.0
+
+boot
+
+1.3-32
+
+bridgesampling
+
+1.2-1
+
+brms
+
+2.22.0
+
+Brobdingnag
+
+1.3-1
+
+broom
+
+1.0.13
+
+bslib
+
+0.12.0
+
+cachem
+
+1.1.0
+
+callr
+
+3.8.0
+
+car
+
+3.1-5
+
+carData
+
+3.0-6
+
+cellranger
+
+1.1.0
+
+checkmate
+
+2.3.4
+
+cli
+
+3.6.6
+
+clipr
+
+0.8.1
+
+clubSandwich
+
+0.7.1
+
+cluster
+
+2.1.8.3
+
+coda
+
+0.19-4.1
+
+codetools
+
+0.2-20
+
+colorspace
+
+2.1-4
+
+CompQuadForm
+
+1.4.4
+
+conflicted
+
+1.2.1
+
+cowplot
+
+1.2.0
+
+cpp11
+
+0.5.5
+
+crayon
+
+1.5.3
+
+curl
+
+8.2.0
+
+data.table
+
+1.18.6.1
+
+DBI
+
+1.4.0
+
+dbplyr
+
+2.6.0
+
+Deriv
+
+4.3.6
+
+desc
+
+1.4.3
+
+digest
+
+0.6.39
+
+distributional
+
+0.9.0
+
+doBy
+
+4.7.2
+
+dplyr
+
+1.2.1
+
+dtplyr
+
+1.3.3
+
+effsize
+
+0.8.0
+
+emmeans
+
+1.4.8
+
+estimability
+
+2.0.0
+
+estimatr
+
+2.1.0
+
+evaluate
+
+1.0.5
+
+farver
+
+2.1.2
+
+fastmap
+
+1.2.0
+
+fontawesome
+
+0.5.3
+
+forcats
+
+1.0.1
+
+forecast
+
+9.0.2
+
+foreign
+
+0.8-92
+
+Formula
+
+1.2-6
+
+fracdiff
+
+1.5-4
+
+fs
+
+2.1.0
+
+future
+
+1.83.0
+
+future.apply
+
+1.21.0
+
+gargle
+
+1.7.0
+
+generics
+
+0.1.4
+
+GGally
+
+2.5.0
+
+ggdist
+
+3.3.3
+
+ggmcmc
+
+1.5.1.2
+
+ggplot2
+
+4.0.5
+
+ggridges
+
+0.5.7
+
+ggstats
+
+0.14.0
+
+globals
+
+0.20.0
+
+glue
+
+1.8.1
+
+googledrive
+
+2.2.0
+
+googlesheets4
+
+1.1.3
+
+gridExtra
+
+2.3.1
+
+gsl
+
+2.1-9
+
+gtable
+
+0.3.6
+
+haven
+
+2.6.0
+
+highr
+
+0.12
+
+Hmisc
+
+5.3-2
+
+hms
+
+1.1.4
+
+htmlTable
+
+2.5.0
+
+htmltools
+
+0.5.9
+
+htmlwidgets
+
+1.6.4
+
+httr
+
+1.4.9
+
+ids
+
+1.0.1
+
+inline
+
+0.3.21
+
+isoband
+
+0.3.0
+
+jquerylib
+
+0.1.4
+
+jsonlite
+
+2.0.0
+
+knitr
+
+1.52
+
+labeling
+
+0.4.3
+
+lattice
+
+0.23-1
+
+lifecycle
+
+1.0.5
+
+listenv
+
+1.1.0
+
+lme4
+
+2.1-0
+
+lmtest
+
+0.9-40
+
+loo
+
+2.10.1
+
+lsr
+
+0.5
+
+lubridate
+
+1.9.5
+
+magrittr
+
+2.0.5
+
+MASS
+
+7.3-66
+
+mathjaxr
+
+2.0-0
+
+Matrix
+
+1.7-7
+
+MatrixModels
+
+0.5-4
+
+matrixStats
+
+1.5.0
+
+memoise
+
+2.0.1
+
+meta
+
+4.13-0
+
+metacor
+
+1.0-2.1
+
+metadat
+
+1.6-0
+
+metafor
+
+5.2-1
+
+mgcv
+
+1.9-5
+
+mime
+
+0.13
+
+minqa
+
+1.2.8
+
+mitools
+
+2.7
+
+mnormt
+
+2.1.2
+
+modelr
+
+0.1.11
+
+mvtnorm
+
+1.5-0
+
+nleqslv
+
+3.3.7
+
+nlme
+
+3.1-172
+
+nloptr
+
+2.2.1
+
+nnet
+
+7.3-21
+
+numDeriv
+
+2016.8-1.1
+
+openssl
+
+3.0.0
+
+otel
+
+0.3.0
+
+parallelly
+
+1.50.0
+
+patchwork
+
+1.3.2
+
+pbapply
+
+1.7-5
+
+pbkrtest
+
+0.5.5
+
+pillar
+
+1.11.1
+
+pkgbuild
+
+1.4.8
+
+pkgconfig
+
+2.0.3
+
+plyr
+
+1.8.9
+
+posterior
+
+1.8.1
+
+prettyunits
+
+1.2.0
+
+processx
+
+3.10.0
+
+progress
+
+1.2.3
+
+ps
+
+1.9.3
+
+psych
+
+2.0.7
+
+purrr
+
+1.2.2
+
+quadprog
+
+1.5-8
+
+quantreg
+
+6.1
+
+QuickJSR
+
+1.11.0
+
+R6
+
+2.6.1
+
+ragg
+
+1.5.2
+
+rappdirs
+
+0.3.4
+
+rbibutils
+
+2.4.1
+
+RColorBrewer
+
+1.1-3
+
+Rcpp
+
+1.1.2
+
+RcppArmadillo
+
+15.8.0-1
+
+RcppEigen
+
+0.5.0.1-1
+
+RcppParallel
+
+6.2.1
+
+Rdpack
+
+2.6.6
+
+readr
+
+2.2.0
+
+readxl
+
+1.6.0
+
+reformulas
+
+0.4.4
+
+reghelper
+
+0.3.6
+
+rematch
+
+2.0.0
+
+rematch2
+
+2.1.2
+
+renv
+
+1.3.1
+
+reprex
+
+2.1.1
+
+reshape2
+
+1.4.5
+
+rjags
+
+4-17
+
+rlang
+
+1.3.0
+
+rmarkdown
+
+2.32
+
+rmeta
+
+3.0
+
+rpart
+
+4.1.27
+
+rstan
+
+2.32.7
+
+rstantools
+
+2.7.1
+
+rstudioapi
+
+0.19.0
+
+rvest
+
+1.0.5
+
+S7
+
+1.0.1
+
+sandwich
+
+3.1-3
+
+sass
+
+0.5.0
+
+scales
+
+1.4.0
+
+selectr
+
+0.8-1
+
+SparseM
+
+1.84-2
+
+StanHeaders
+
+2.39.1.1
+
+stringi
+
+1.8.9
+
+stringr
+
+1.6.0
+
+survey
+
+4.5
+
+survival
+
+3.8-13
+
+sys
+
+3.4.3
+
+systemfonts
+
+1.3.5
+
+tensorA
+
+0.36.2.1
+
+textshaping
+
+1.1.0
+
+tibble
+
+3.3.1
+
+tidyr
+
+1.3.2
+
+tidyselect
+
+1.2.1
+
+tidyverse
+
+2.0.0
+
+timechange
+
+0.4.0
+
+timeDate
+
+4052.112
+
+tinytex
+
+0.62
+
+tzdb
+
+0.5.0
+
+urca
+
+1.3-4
+
+utf8
+
+1.2.6
+
+uuid
+
+1.2-2
+
+vctrs
+
+0.7.3
+
+viridisLite
+
+0.4.3
+
+vroom
+
+1.7.1
+
+withr
+
+3.0.3
+
+xfun
+
+0.63
+
+xml2
+
+1.6.0
+
+xtable
+
+1.8-8
+
+yaml
+
+2.3.12
+
+zoo
+
+1.9-1
+
+References
+
+Ballinger, T., & Crocker, J. (2021). Understanding Whites’ perceptions of multicultural policies: A (non)zero-sum framework? Journal of Personality and Social Psychology, 120(5), 1231–1260. https://doi.org/10.1037/pspi0000315
+
+Neal, R. M. (2003). Slice sampling. The Annals of Statistics, 31(3), 705–767. https://doi.org/10.1214/aos/1056562461
+
+Richard, F. D., Bond, C. F., & Stokes-Zoota, J. J. (2003). One hundred years of social psychology quantitatively described. Review of General Psychology, 7(4), 331–363. https://doi.org/10.1037/1089-2680.7.4.331
+
+Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3). https://doi.org/10.18637/jss.v036.i03
