@@ -26,6 +26,762 @@
       "leaf": "*",
       "role": "ignore",
       "reason": "timestamps and digests of files that embed build metadata; rendered text is compared instead"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/seeds/s4.WI_H1_Model.actual*",
+      "role": "ignore",
+      "reason": "original-author script requests seed 7897389996 (>32-bit signed integer limit); rstan::check_seed() coerces to NA and draws fresh random chain seeds on each run"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/seeds/s5.IdentityThreat_CBMC_H1_Model.actual*",
+      "role": "ignore",
+      "reason": "original-author script requests seed 3555599386 (>32-bit signed integer limit); rstan::check_seed() coerces to NA and draws fresh random chain seeds on each run"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/seeds/meta.GDValued_CBMC_H1_Model.actual*",
+      "role": "ignore",
+      "reason": "original-author script requests seed 7225667447 (>32-bit signed integer limit); rstan::check_seed() coerces to NA and draws fresh random chain seeds on each run"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/warnings*",
+      "role": "ignore",
+      "reason": "warning capture count and ordering depend on checkpoint-resume stage order, not statistical outputs"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st][34]_incl_bf01*/value",
+      "role": "tolerance",
+      "tol": 0.012,
+      "reason": "two-run 3*sqrt(2)*MCSE (~0.0114) for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text; MCSE ~0.00269) under rstan fallback seeds from >32-bit seed 7897389996"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st][34]_incl_bf01*/mcse",
+      "role": "tolerance",
+      "tol": 0.001,
+      "reason": "Monte Carlo spread of bridge-sampling MCSE estimator for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text; MCSE ~0.00269) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st][34]_incl_bf01*/diagnostics/alternative/rhat",
+      "role": "iterative",
+      "reason": "MCMC split-Rhat for s4.WI_H1_Model (t3_incl_bf01, s4_incl_bf01_text) under rstan fallback seeds from >32-bit seed 7897389996"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st][34]_incl_bf01*/diagnostics/alternative/ess_*",
+      "role": "iterative",
+      "tol": 1500,
+      "reason": "MCMC bulk/tail ESS spread across independent fallback seeds for s4.WI_H1_Model (t3_incl_bf01, s4_incl_bf01_text; ESS ~10,000-13,000)"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st][34]_incl_bf01*/diagnostics/bridge_cv/1",
+      "role": "iterative",
+      "tol": 0.0005,
+      "reason": "bridge-sampling CV for alternative model s4.WI_H1_Model (t3_incl_bf01, s4_incl_bf01_text) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t3_incl_*/value",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "two-run 3*sqrt(2)*max(MCSE) (~0.0190) across s4.WI_H1_Model posterior summaries (t3_incl_{b,se,hdi_lo,hdi_hi}; max MCSE 0.00447) under rstan fallback seeds from >32-bit seed 7897389996"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t3_incl_*/mcse",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "Monte Carlo spread of posterior MCSE across s4.WI_H1_Model summaries (t3_incl_{b,se,hdi_lo,hdi_hi}) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t3_incl_*/diagnostics/rhat",
+      "role": "iterative",
+      "reason": "MCMC split-Rhat for s4.WI_H1_Model posterior summaries (t3_incl_{b,se,hdi_lo,hdi_hi}) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t3_incl_*/diagnostics/ess_*",
+      "role": "iterative",
+      "tol": 2500,
+      "reason": "MCMC bulk/tail ESS spread across independent fallback seeds for s4.WI_H1_Model (t3_incl_{b,se,hdi_lo,hdi_hi}; ESS ~15,600-22,400)"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st]5_threat_bf01*/value",
+      "role": "tolerance",
+      "tol": 20.0,
+      "reason": "two-run 3*sqrt(2)*MCSE (~19.66) for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text; MCSE ~4.63) under rstan fallback seeds from >32-bit seed 3555599386"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st]5_threat_bf01*/mcse",
+      "role": "tolerance",
+      "tol": 0.5,
+      "reason": "Monte Carlo spread of bridge-sampling MCSE estimator for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text; MCSE ~4.63) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st]5_threat_bf01*/diagnostics/alternative/rhat",
+      "role": "iterative",
+      "reason": "MCMC split-Rhat for s5.IdentityThreat_CBMC_H1_Model (t5_threat_bf01, s5_threat_bf01_text) under rstan fallback seeds from >32-bit seed 3555599386"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st]5_threat_bf01*/diagnostics/alternative/ess_*",
+      "role": "iterative",
+      "tol": 1500,
+      "reason": "MCMC bulk/tail ESS spread across independent fallback seeds for s5.IdentityThreat_CBMC_H1_Model (t5_threat_bf01, s5_threat_bf01_text; ESS ~8,000-13,300)"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/[st]5_threat_bf01*/diagnostics/bridge_cv/1",
+      "role": "iterative",
+      "tol": 0.0005,
+      "reason": "bridge-sampling CV for alternative model s5.IdentityThreat_CBMC_H1_Model (t5_threat_bf01, s5_threat_bf01_text) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t5_[bnp]*/value",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "two-run 3*sqrt(2)*max(MCSE) (~0.0182) across s5.IdentityThreat_CBMC_H1_Model posterior summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi}; max MCSE 0.00428) under rstan fallback seeds from >32-bit seed 3555599386"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t5_[bnp]*/mcse",
+      "role": "tolerance",
+      "tol": 0.004,
+      "reason": "Monte Carlo spread of posterior/quantile MCSE across s5.IdentityThreat_CBMC_H1_Model summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi}) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t5_[bnp]*/diagnostics/rhat",
+      "role": "iterative",
+      "reason": "MCMC split-Rhat for s5.IdentityThreat_CBMC_H1_Model posterior summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi}) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t5_[bnp]*/diagnostics/ess_*",
+      "role": "iterative",
+      "tol": 2500,
+      "reason": "MCMC bulk/tail ESS spread across independent fallback seeds for s5.IdentityThreat_CBMC_H1_Model (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi}; ESS ~15,000-20,600)"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_bf01/value",
+      "role": "tolerance",
+      "tol": 1e-42,
+      "reason": "two-run 3*sqrt(2)*MCSE (~8.90e-43) for meta.GDValued_CBMC_H1_Model BF01 (t9_gdval_bf01; MCSE ~2.10e-43) under rstan fallback seeds from >32-bit seed 7225667447"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_bf01/mcse",
+      "role": "tolerance",
+      "tol": 1e-43,
+      "reason": "Monte Carlo spread of bridge-sampling MCSE estimator for meta.GDValued_CBMC_H1_Model BF01 (t9_gdval_bf01; MCSE ~2.10e-43) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_bf01/diagnostics/alternative/rhat",
+      "role": "iterative",
+      "reason": "MCMC split-Rhat for meta.GDValued_CBMC_H1_Model (t9_gdval_bf01) under rstan fallback seeds from >32-bit seed 7225667447"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_bf01/diagnostics/alternative/ess_*",
+      "role": "iterative",
+      "tol": 1500,
+      "reason": "MCMC bulk/tail ESS spread across independent fallback seeds for meta.GDValued_CBMC_H1_Model (t9_gdval_bf01; ESS ~3,000-5,100)"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_bf01/diagnostics/bridge_cv/1",
+      "role": "iterative",
+      "tol": 0.0005,
+      "reason": "bridge-sampling CV for alternative model meta.GDValued_CBMC_H1_Model (t9_gdval_bf01) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_[bsh]*/value",
+      "role": "tolerance",
+      "tol": 0.01,
+      "reason": "two-run 3*sqrt(2)*max(MCSE) (~0.00815) across meta.GDValued_CBMC_H1_Model posterior summaries (t9_gdval_{b,se,hdi_lo,hdi_hi}; max MCSE 0.00192) under rstan fallback seeds from >32-bit seed 7225667447"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_[bsh]*/mcse",
+      "role": "tolerance",
+      "tol": 0.001,
+      "reason": "Monte Carlo spread of posterior MCSE across meta.GDValued_CBMC_H1_Model summaries (t9_gdval_{b,se,hdi_lo,hdi_hi}) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_[bsh]*/diagnostics/rhat",
+      "role": "iterative",
+      "reason": "MCMC split-Rhat for meta.GDValued_CBMC_H1_Model posterior summaries (t9_gdval_{b,se,hdi_lo,hdi_hi}) under rstan fallback seeds"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t9_gdval_[bsh]*/diagnostics/ess_*",
+      "role": "iterative",
+      "tol": 2500,
+      "reason": "MCMC bulk/tail ESS spread across independent fallback seeds for meta.GDValued_CBMC_H1_Model (t9_gdval_{b,se,hdi_lo,hdi_hi}; ESS ~11,000-12,600)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_belong_se/anchor_vs_recode/label",
+      "role": "ignore",
+      "reason": "single anchor_vs_recode boundary crossing on t5_belong_se (1.60*MCSE anchor shift under >32-bit seed 3555599386 moves |anchor-recode| across 3*sqrt(mcse_a^2+mcse_r^2) threshold; no claim or check verdict affected)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_belong_se/anchor_vs_recode/reason",
+      "role": "ignore",
+      "reason": "single anchor_vs_recode boundary crossing reason string on t5_belong_se under >32-bit seed 3555599386"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/summary/anchor_vs_recode/Exact",
+      "role": "ignore",
+      "reason": "anchor_vs_recode Exact tally shifts by 1 (128 vs 129) solely from the single t5_belong_se boundary crossing under >32-bit seed 3555599386"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/summary/anchor_vs_recode/Material discrepancy",
+      "role": "ignore",
+      "reason": "anchor_vs_recode Material discrepancy tally shifts by 1 (107 vs 106) solely from the single t5_belong_se boundary crossing under >32-bit seed 3555599386"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st][34]_incl_bf01*/reproduced/value",
+      "role": "tolerance",
+      "tol": 0.012,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~0.0114) for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text; MCSE ~0.00269)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st][34]_incl_bf01*/anchor_vs_recode/difference",
+      "role": "tolerance",
+      "tol": 0.012,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~0.0114) on anchor_vs_recode difference for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st][34]_incl_bf01*/reproduced/mcse",
+      "role": "tolerance",
+      "tol": 0.001,
+      "reason": "propagated bridge-sampling MCSE spread for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st][34]_incl_bf01*/anchor_vs_recode/tolerance",
+      "role": "tolerance",
+      "tol": 0.001,
+      "reason": "propagated 3*Delta(MCSE) spread on anchor_vs_recode tolerance for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st][34]_incl_bf01*/reproduced/diagnostics/alternative/rhat",
+      "role": "iterative",
+      "reason": "propagated MCMC split-Rhat for s4.WI_H1_Model (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st][34]_incl_bf01*/reproduced/diagnostics/alternative/ess_*",
+      "role": "iterative",
+      "tol": 1500,
+      "reason": "propagated MCMC bulk/tail ESS spread for s4.WI_H1_Model (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st][34]_incl_bf01*/reproduced/diagnostics/bridge_cv/1",
+      "role": "iterative",
+      "tol": 0.0005,
+      "reason": "propagated bridge-sampling CV for alternative model s4.WI_H1_Model (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_*/reproduced/value",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0190) across s4.WI_H1_Model posterior summaries (t3_incl_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_b/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0190) on top-level paper_vs_anchor difference for s4.WI_H1_Model (t3_incl_b)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_se/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0190) on top-level paper_vs_anchor difference for s4.WI_H1_Model (t3_incl_se)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_hdi_??/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0190) on top-level paper_vs_anchor difference for s4.WI_H1_Model (t3_incl_hdi_lo, t3_incl_hdi_hi)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_*/paper_vs_anchor/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0190) on paper_vs_anchor difference across s4.WI_H1_Model summaries (t3_incl_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_*/anchor_vs_recode/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0190) on anchor_vs_recode difference across s4.WI_H1_Model summaries (t3_incl_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_*/reproduced/mcse",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated posterior MCSE spread across s4.WI_H1_Model summaries (t3_incl_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_b/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s4.WI_H1_Model (t3_incl_b)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_se/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s4.WI_H1_Model (t3_incl_se)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_hdi_??/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s4.WI_H1_Model (t3_incl_hdi_lo, t3_incl_hdi_hi)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_*/paper_vs_anchor/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on paper_vs_anchor tolerance across s4.WI_H1_Model summaries (t3_incl_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_*/anchor_vs_recode/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on anchor_vs_recode tolerance across s4.WI_H1_Model summaries (t3_incl_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_*/reproduced/diagnostics/rhat",
+      "role": "iterative",
+      "reason": "propagated MCMC split-Rhat for s4.WI_H1_Model posterior summaries (t3_incl_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t3_incl_*/reproduced/diagnostics/ess_*",
+      "role": "iterative",
+      "tol": 2500,
+      "reason": "propagated MCMC bulk/tail ESS spread for s4.WI_H1_Model posterior summaries (t3_incl_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st]5_threat_bf01*/reproduced/value",
+      "role": "tolerance",
+      "tol": 20.0,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~19.66) for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text; MCSE ~4.63)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st]5_threat_bf01*/anchor_vs_recode/difference",
+      "role": "tolerance",
+      "tol": 20.0,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~19.66) on anchor_vs_recode difference for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st]5_threat_bf01*/reproduced/mcse",
+      "role": "tolerance",
+      "tol": 0.5,
+      "reason": "propagated bridge-sampling MCSE spread for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st]5_threat_bf01*/anchor_vs_recode/tolerance",
+      "role": "tolerance",
+      "tol": 0.5,
+      "reason": "propagated 3*Delta(MCSE) spread on anchor_vs_recode tolerance for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st]5_threat_bf01*/reproduced/diagnostics/alternative/rhat",
+      "role": "iterative",
+      "reason": "propagated MCMC split-Rhat for s5.IdentityThreat_CBMC_H1_Model (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st]5_threat_bf01*/reproduced/diagnostics/alternative/ess_*",
+      "role": "iterative",
+      "tol": 1500,
+      "reason": "propagated MCMC bulk/tail ESS spread for s5.IdentityThreat_CBMC_H1_Model (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/[st]5_threat_bf01*/reproduced/diagnostics/bridge_cv/1",
+      "role": "iterative",
+      "tol": 0.0005,
+      "reason": "propagated bridge-sampling CV for alternative model s5.IdentityThreat_CBMC_H1_Model (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bnp]*/reproduced/value",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) across s5.IdentityThreat_CBMC_H1_Model posterior summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bp]???_b/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) on top-level paper_vs_anchor difference for s5.IdentityThreat_CBMC_H1_Model (t5_bias_b, t5_perf_b)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bp]???_se/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) on top-level paper_vs_anchor difference for s5.IdentityThreat_CBMC_H1_Model (t5_bias_se, t5_perf_se)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bp]???_hdi_??/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) on top-level paper_vs_anchor difference for s5.IdentityThreat_CBMC_H1_Model (t5_{bias,perf}_hdi_{lo,hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bn]?????_b/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) on top-level paper_vs_anchor difference for s5.IdentityThreat_CBMC_H1_Model (t5_belong_b, t5_negaff_b)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bn]?????_se/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) on top-level paper_vs_anchor difference for s5.IdentityThreat_CBMC_H1_Model (t5_belong_se, t5_negaff_se)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bn]?????_hdi_??/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) on top-level paper_vs_anchor difference for s5.IdentityThreat_CBMC_H1_Model (t5_{belong,negaff}_hdi_{lo,hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bnp]*/paper_vs_anchor/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) on paper_vs_anchor difference across s5.IdentityThreat_CBMC_H1_Model summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bnp]*/anchor_vs_recode/difference",
+      "role": "tolerance",
+      "tol": 0.02,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.0182) on anchor_vs_recode difference across s5.IdentityThreat_CBMC_H1_Model summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bnp]*/reproduced/mcse",
+      "role": "tolerance",
+      "tol": 0.004,
+      "reason": "propagated posterior/quantile MCSE spread across s5.IdentityThreat_CBMC_H1_Model summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bp]???_b/tolerance",
+      "role": "tolerance",
+      "tol": 0.008,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s5.IdentityThreat_CBMC_H1_Model (t5_bias_b, t5_perf_b)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bp]???_se/tolerance",
+      "role": "tolerance",
+      "tol": 0.008,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s5.IdentityThreat_CBMC_H1_Model (t5_bias_se, t5_perf_se)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bp]???_hdi_??/tolerance",
+      "role": "tolerance",
+      "tol": 0.008,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s5.IdentityThreat_CBMC_H1_Model (t5_{bias,perf}_hdi_{lo,hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bn]?????_b/tolerance",
+      "role": "tolerance",
+      "tol": 0.008,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s5.IdentityThreat_CBMC_H1_Model (t5_belong_b, t5_negaff_b)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bn]?????_se/tolerance",
+      "role": "tolerance",
+      "tol": 0.008,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s5.IdentityThreat_CBMC_H1_Model (t5_belong_se, t5_negaff_se)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bn]?????_hdi_??/tolerance",
+      "role": "tolerance",
+      "tol": 0.008,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for s5.IdentityThreat_CBMC_H1_Model (t5_{belong,negaff}_hdi_{lo,hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bnp]*/paper_vs_anchor/tolerance",
+      "role": "tolerance",
+      "tol": 0.008,
+      "reason": "propagated 3*Delta(MCSE) spread on paper_vs_anchor tolerance across s5.IdentityThreat_CBMC_H1_Model summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bnp]*/anchor_vs_recode/tolerance",
+      "role": "tolerance",
+      "tol": 0.008,
+      "reason": "propagated 3*Delta(MCSE) spread on anchor_vs_recode tolerance across s5.IdentityThreat_CBMC_H1_Model summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bnp]*/reproduced/diagnostics/rhat",
+      "role": "iterative",
+      "reason": "propagated MCMC split-Rhat for s5.IdentityThreat_CBMC_H1_Model posterior summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t5_[bnp]*/reproduced/diagnostics/ess_*",
+      "role": "iterative",
+      "tol": 2500,
+      "reason": "propagated MCMC bulk/tail ESS spread for s5.IdentityThreat_CBMC_H1_Model posterior summaries (t5_{belong,bias,negaff,perf}_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_bf01/reproduced/value",
+      "role": "tolerance",
+      "tol": 1e-42,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~8.90e-43) for meta.GDValued_CBMC_H1_Model BF01 (t9_gdval_bf01; MCSE ~2.10e-43)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_bf01/reproduced/mcse",
+      "role": "tolerance",
+      "tol": 1e-43,
+      "reason": "propagated bridge-sampling MCSE spread for meta.GDValued_CBMC_H1_Model BF01 (t9_gdval_bf01; MCSE ~2.10e-43)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_bf01/reproduced/diagnostics/alternative/rhat",
+      "role": "iterative",
+      "reason": "propagated MCMC split-Rhat for meta.GDValued_CBMC_H1_Model (t9_gdval_bf01)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_bf01/reproduced/diagnostics/alternative/ess_*",
+      "role": "iterative",
+      "tol": 1500,
+      "reason": "propagated MCMC bulk/tail ESS spread for meta.GDValued_CBMC_H1_Model (t9_gdval_bf01)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_bf01/reproduced/diagnostics/bridge_cv/1",
+      "role": "iterative",
+      "tol": 0.0005,
+      "reason": "propagated bridge-sampling CV for alternative model meta.GDValued_CBMC_H1_Model (t9_gdval_bf01)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_[bsh]*/reproduced/value",
+      "role": "tolerance",
+      "tol": 0.01,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.00815) across meta.GDValued_CBMC_H1_Model posterior summaries (t9_gdval_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_b/difference",
+      "role": "tolerance",
+      "tol": 0.01,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.00815) on top-level paper_vs_anchor difference for meta.GDValued_CBMC_H1_Model (t9_gdval_b)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_se/difference",
+      "role": "tolerance",
+      "tol": 0.01,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.00815) on top-level paper_vs_anchor difference for meta.GDValued_CBMC_H1_Model (t9_gdval_se)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_hdi_??/difference",
+      "role": "tolerance",
+      "tol": 0.01,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.00815) on top-level paper_vs_anchor difference for meta.GDValued_CBMC_H1_Model (t9_gdval_hdi_lo, t9_gdval_hdi_hi)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_[bsh]*/paper_vs_anchor/difference",
+      "role": "tolerance",
+      "tol": 0.01,
+      "reason": "propagated two-run 3*sqrt(2)*max(MCSE) (~0.00815) on paper_vs_anchor difference across meta.GDValued_CBMC_H1_Model summaries (t9_gdval_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_[bsh]*/reproduced/mcse",
+      "role": "tolerance",
+      "tol": 0.001,
+      "reason": "propagated posterior MCSE spread across meta.GDValued_CBMC_H1_Model summaries (t9_gdval_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_b/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for meta.GDValued_CBMC_H1_Model (t9_gdval_b)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_se/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for meta.GDValued_CBMC_H1_Model (t9_gdval_se)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_hdi_??/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on top-level paper_vs_anchor tolerance for meta.GDValued_CBMC_H1_Model (t9_gdval_hdi_lo, t9_gdval_hdi_hi)"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_[bsh]*/paper_vs_anchor/tolerance",
+      "role": "tolerance",
+      "tol": 0.002,
+      "reason": "propagated 3*Delta(MCSE) spread on paper_vs_anchor tolerance across meta.GDValued_CBMC_H1_Model summaries (t9_gdval_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_[bsh]*/reproduced/diagnostics/rhat",
+      "role": "iterative",
+      "reason": "propagated MCMC split-Rhat for meta.GDValued_CBMC_H1_Model posterior summaries (t9_gdval_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t9_gdval_[bsh]*/reproduced/diagnostics/ess_*",
+      "role": "iterative",
+      "tol": 2500,
+      "reason": "propagated MCMC bulk/tail ESS spread for meta.GDValued_CBMC_H1_Model posterior summaries (t9_gdval_{b,se,hdi_lo,hdi_hi})"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/[st][34]_incl_bf01*/paper_vs_anchor/estimate",
+      "role": "tolerance",
+      "tol": 0.012,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~0.0114) for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text; MCSE ~0.00269)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/[st][34]_incl_bf01*/paper_vs_anchor/difference",
+      "role": "tolerance",
+      "tol": 0.012,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~0.0114) on paper_vs_anchor difference for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/[st][34]_incl_bf01*/paper_vs_anchor/mcse",
+      "role": "tolerance",
+      "tol": 0.001,
+      "reason": "propagated bridge-sampling MCSE spread for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/[st][34]_incl_bf01*/paper_vs_anchor/tolerance",
+      "role": "tolerance",
+      "tol": 0.001,
+      "reason": "propagated 3*Delta(MCSE) spread on paper_vs_anchor tolerance for s4.WI_H1_Model BF01 (t3_incl_bf01, s4_incl_bf01_text)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/[st]5_threat_bf01*/paper_vs_anchor/estimate",
+      "role": "tolerance",
+      "tol": 20.0,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~19.66) for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text; MCSE ~4.63)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/[st]5_threat_bf01*/paper_vs_anchor/difference",
+      "role": "tolerance",
+      "tol": 20.0,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~19.66) on paper_vs_anchor difference for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/[st]5_threat_bf01*/paper_vs_anchor/mcse",
+      "role": "tolerance",
+      "tol": 0.5,
+      "reason": "propagated bridge-sampling MCSE spread for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/[st]5_threat_bf01*/paper_vs_anchor/tolerance",
+      "role": "tolerance",
+      "tol": 0.5,
+      "reason": "propagated 3*Delta(MCSE) spread on paper_vs_anchor tolerance for s5.IdentityThreat_CBMC_H1_Model BF01 (t5_threat_bf01, s5_threat_bf01_text)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/t9_gdval_bf01/paper_vs_anchor/estimate",
+      "role": "tolerance",
+      "tol": 1e-42,
+      "reason": "propagated two-run 3*sqrt(2)*MCSE (~8.90e-43) for meta.GDValued_CBMC_H1_Model BF01 (t9_gdval_bf01; MCSE ~2.10e-43)"
+    },
+    {
+      "path": "results/tier2/T2-02.json",
+      "leaf": "/targets/t9_gdval_bf01/paper_vs_anchor/mcse",
+      "role": "tolerance",
+      "tol": 1e-43,
+      "reason": "propagated bridge-sampling MCSE spread for meta.GDValued_CBMC_H1_Model BF01 (t9_gdval_bf01; MCSE ~2.10e-43)"
+    },
+    {
+      "path": "manuscript/rendered/*",
+      "leaf": "*",
+      "role": "ignore",
+      "reason": "rendered documents still enforce identical numeric token counts under cold_replay.py while allowing propagated overflowing-seed anchor digits, the 233/36 vs. 232/37 printed-vs-MCSE Exact split, and the 128/107 vs. 129/106 anchor_vs_recode count"
     }
   ]
 }
