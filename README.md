@@ -4,7 +4,7 @@ A seven-step, multi-model T3 Code workflow that takes a published quantitative s
 
 ## Overview
 
-Each study is coordinated by a single orchestrator delegating isolated stages across frontier models from three providers (**Google Antigravity / Gemini 4 Neon**, **OpenAI Codex / GPT-6.2 Sol & Astra**, and **Anthropic Claude / Opus 5.5 & Fable 5.2**), plus an integrated paper-only external review (**ReviScope**). No model culls its own check proposals or audits its own code or prose.
+Each study is coordinated by a single orchestrator delegating isolated stages across frontier models from three providers (**Google Antigravity / Gemini 4 Neon**, **OpenAI Codex / GPT-6.2 Sol & GPT-6.3 Astra**, and **Anthropic Claude / Opus 5.5 & Fable 5.2**), plus an integrated paper-only external review (**ReviScope**). No model culls its own check proposals or audits its own code or prose.
 
 ### Seven-step workflow
 

@@ -23,7 +23,7 @@
 | Coordinator | `antigravity` / `gemini-4-neon`, `thought_level: xhigh` | dispatch, gates, commits, tags, log, transcription conflicts |
 | Neon delegates | `gemini-4-neon`, `high`, fresh each time | 2A design, 2C, 3B, 4B, 5, 6A, 6C, 6E |
 | Sol | `codex` / `gpt-6.2-sol`, `medium` | 1A, 3A, 7 |
-| Astra | `codex` / `gpt-6.2-astra`, `high` | 2A data, 4A, 6B |
+| Astra | `codex` / `gpt-6.3-astra`, `high` | 2A data, 4A, 6B |
 | Opus | `claudeAgent` / `claude-opus-5-5`, `high` | 1B, 2A inference, reading of a contested label |
 | Fable | `claudeAgent` / `claude-fable-5-2`, `high` | 2B, 6D, 6F |
 | ReviScope | `gpt-6.2-sol`, `high`; verified by `claude-opus-5-5`, `high`; subscription CLIs | external candidates, Steps 1–2 (section 7) |

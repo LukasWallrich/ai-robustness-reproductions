@@ -40,7 +40,7 @@ Use with [PIPELINE.md](PIPELINE.md), [rubrics/](rubrics/) and [scripts/packets.j
 
 ---
 
-## Step 2A — Blinded Tier 1 ideation (three parallel delegates: `gemini-4-neon` design, identification and test–theory alignment; `gpt-6.2-astra` data processing, variable coding and missingness; `claude-opus-5-5` analytical good practice and inference)
+## Step 2A — Blinded Tier 1 ideation (three parallel delegates: `gemini-4-neon` design, identification and test–theory alignment; `gpt-6.3-astra` data processing, variable coding and missingness; `claude-opus-5-5` analytical good practice and inference)
 
 > Work only in `<PACKET>`: read `PACKET.json` and the files it lists, and open nothing outside it. You may look up general methods. Do not search the web for this paper's code, data or saved outputs (and if `intake/prior_knowledge.md` is absent, do not search for prior reanalyses or critiques of it either); your tool activity is audited before collection. Run nothing on study data.
 > Write `protocol/proposals/memo.md` in two parts:
@@ -87,7 +87,7 @@ Use with [PIPELINE.md](PIPELINE.md), [rubrics/](rubrics/) and [scripts/packets.j
 
 ---
 
-## Step 4A — Concordance, Tier 1, Tier 2 and figures (`gpt-6.2-astra`, `high`)
+## Step 4A — Concordance, Tier 1, Tier 2 and figures (`gpt-6.3-astra`, `high`)
 
 > Work in `<STUDY>`. Read `rubrics/result_contract.md` sections 4 to 6 and the locked `protocol/tier1_plan.md` and `protocol/checks.json`, which you may not edit. Generated JSON stores every computed number as a JSON number. Strings carry labels, statuses, identifiers and rule text; a computed number never appears inside a string. `TOOL` is `uv run --project ../.. --locked python ../../scripts`, run from the study directory.
 > 1. **Baseline concordance.** Run `TOOL/verdict_engine.py concordance --study .`. Register a ticket for any discrepancy that needs a diagnostic.
@@ -126,7 +126,7 @@ Use with [PIPELINE.md](PIPELINE.md), [rubrics/](rubrics/) and [scripts/packets.j
 > 2. **Exhibits, supplement layout and soft advisories:** apply the cover-the-prose exhibit test, ensure every table and figure is numbered with APA 7 title above and concise `*Note.*` below, set wide supplement tables in landscape so the supplement stays compact and legible, include a per-study visual where a headline is pooled, remove any stale unreferenced files in `manuscript/figures/`, and review every soft advisory in `results/prose_audit.json` (flagged stock words, pipeline jargon, dense numeric paragraphs, near-duplicate sentences, uncaptioned tables, supplement `snake_case` or inline bold, prose regex scraping) in context.
 > 3. **Verify and log.** Record a concise summary of structural and editorial edits in `review/editorial/stage1_editorial.md`. Run `TOOL/verify_render.py --study .` (all six outputs), `TOOL/audit_prose.py --study . --rendered manuscript/rendered/manuscript.html --rendered manuscript/rendered/supplement.html --verdicts results/verdicts.json --out results/prose_audit.json` (zero hard failures), and `TOOL/verdict_engine.py verdicts --study . --check`. Do not edit packaging files (`README.md`, `replay.json`, `SIGNOFF.md`, `codecheck.yml`) and do not commit. End with `STATUS: ok` or `STATUS: blocked: <reason>`.
 
-## Step 6B — Independent accuracy and spine audit (`gpt-6.2-astra`, fresh delegate, `high`)
+## Step 6B — Independent accuracy and spine audit (`gpt-6.3-astra`, fresh delegate, `high`)
 
 > Work in `<STUDY>`. Read ONLY `review/editorial/abstract.txt` first. Write and save Section 1 of `review/editorial/round1_review.md` before opening any other file: what the abstract alone tells you about the comparison, what was done, the reproduction and coding-error impact, the consequential update, and the uncertainty that matters.
 > Then read `rubrics/style_and_editorial.md`, `rubrics/verdict_calibration.md`, `review/editorial/manuscript.txt`, `review/editorial/supplement.txt`, the rendered PDFs, and the other inputs listed for role 6B in `scripts/packets.json` (list files opened). Do not edit manuscript or analysis files.
