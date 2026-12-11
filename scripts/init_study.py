@@ -32,11 +32,11 @@ COPIES = {"_quarto.yml": "manuscript/_quarto.yml", "apa.csl": "manuscript/apa.cs
 # Planned bindings (PIPELINE.md section 2). The coordinator confirms availability before dispatch.
 NEON = {"provider": "antigravity", "model": "gemini-4-neon"}
 MODELS = {"coordinator": {**NEON, "options": {"thought_level": "xhigh"}},
-          **{role: {**NEON, "options": {"thought_level": "high"}} for role in ("2A-design", "2C", "3B", "4B", "5", "6B", "6D")},
+          **{role: {**NEON, "options": {"thought_level": "high"}} for role in ("2A-design", "2C", "3B", "4B", "5", "6A", "6C", "6E")},
           **{role: {"provider": "codex", "model": "gpt-6.2-sol", "options": {"reasoningEffort": "medium"}} for role in ("1A", "3A", "7")},
-          **{role: {"provider": "codex", "model": "gpt-6.2-astra", "options": {"reasoningEffort": "high"}} for role in ("2A-data", "4A", "6A")},
+          **{role: {"provider": "codex", "model": "gpt-6.2-astra", "options": {"reasoningEffort": "high"}} for role in ("2A-data", "4A", "6B")},
           **{role: {"provider": "claudeAgent", "model": "claude-opus-5-5", "options": {"effort": "high"}} for role in ("1B", "2A-inference")},
-          **{role: {"provider": "claudeAgent", "model": "claude-fable-5-2", "options": {"effort": "high"}} for role in ("2B", "6C", "6E")},
+          **{role: {"provider": "claudeAgent", "model": "claude-fable-5-2", "options": {"effort": "high"}} for role in ("2B", "6D", "6F")},
           # Run by scripts/reviscope_track.py through subscription CLIs, not by delegate_task.
           "reviscope-reviewer": {"provider": "codex", "model": "gpt-6.2-sol", "options": {"reasoningEffort": "high"}},
           "reviscope-verifier": {"provider": "claude", "model": "claude-opus-5-5", "options": {"effort": "high"}}}

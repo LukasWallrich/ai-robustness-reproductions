@@ -107,6 +107,26 @@ repro_exact_printed <- function(pair = "paper_vs_anchor") {
 }
 repro_exact_mcse <- function(pair = "paper_vs_anchor")
   as.integer(repro_count("Exact", pair) - repro_exact_printed(pair))
+repro_numerical_exact <- function(pair = "paper_vs_anchor") {
+  ns <- .b()$concordance$numerical_summary[[pair]]
+  if (!is.null(ns) && !is.null(ns$numerical_exact_tolerance)) return(as.integer(ns$numerical_exact_tolerance))
+  as.integer(repro_count("Exact", pair))
+}
+repro_numerical_printed <- function(pair = "paper_vs_anchor") {
+  ns <- .b()$concordance$numerical_summary[[pair]]
+  if (!is.null(ns) && !is.null(ns$numerical_exact_printed)) return(as.integer(ns$numerical_exact_printed))
+  as.integer(repro_exact_printed(pair))
+}
+repro_diagnostic_flagged <- function(pair = "paper_vs_anchor") {
+  ns <- .b()$concordance$numerical_summary[[pair]]
+  if (!is.null(ns) && !is.null(ns$diagnostic_flagged)) return(as.integer(ns$diagnostic_flagged))
+  0L
+}
+repro_diagnostic_flagged_matching <- function(pair = "paper_vs_anchor") {
+  ns <- .b()$concordance$numerical_summary[[pair]]
+  if (!is.null(ns) && !is.null(ns$diagnostic_flagged_matching_numerical)) return(as.integer(ns$diagnostic_flagged_matching_numerical))
+  0L
+}
 
 # ---- Formatting ----
 .repro_number <- function(value) {
@@ -327,11 +347,12 @@ tbl_models <- function() .rows(.b()$state$models, function(x, n) {
   `4A` = "Formal analysis, Software, Visualization",
   `4B` = "Validation (independent analysis audit)",
   `5` = "Writing – original draft",
-  `6A` = "Writing – review & editing (accuracy)",
-  `6B` = "Writing – review & editing (accuracy revision)",
-  `6C` = "Writing – review & editing (editorial polish)",
-  `6D` = "Writing – review & editing, Data curation (packaging)",
-  `6E` = "Validation (final regression check)",
+  `6A` = "Writing – review & editing (first editorial pass)",
+  `6B` = "Writing – review & editing (accuracy & spine audit)",
+  `6C` = "Writing – review & editing (canonical accuracy revision)",
+  `6D` = "Writing – review & editing (informed editorial review)",
+  `6E` = "Writing – review & editing, Data curation (final polish & packaging)",
+  `6F` = "Validation (diff-scoped final gate)",
   `7` = "Validation (cold clean-room replay)",
   `reviscope-reviewer` = "Methodology (independent paper-only review)",
   `reviscope-verifier` = "Validation (external review verification)"

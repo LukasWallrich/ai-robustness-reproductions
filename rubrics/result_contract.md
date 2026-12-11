@@ -91,7 +91,7 @@ Write a rule as `judgement` only when no executable rule expresses it. A multi-p
 - `route` is `primary` or a locked fallback ID. A fallback also records `primary_gate: {"fit_completed": true, "pass": false, "observed": "..."}`.
 - `evidence_status: "infeasible"` needs `cause` (`nonidentified`, `insufficient_data`, `unavailable_inputs`, `failed_diagnostics`) and `reason`. Infeasibility is a statement about evidence, never about time, memory or a dropped session.
 - Further fields (full coefficient tables, diagnostics, variance components) are welcome under other names.
-- Generated JSON stores every computed number as a JSON number. Strings carry labels, statuses, identifiers and rule text; a computed number never appears inside a string.
+- Generated JSON stores every computed number as a JSON number. Strings carry labels, statuses, identifiers and rule text; a computed number never appears inside a string, and report helpers or manuscript chunks must never regex-parse numeric values out of free-text prose fields (`rationale`, `basis`, `takeaway`, `finding`, `judgements`). Any retrospective or audit-computed number reported in the manuscript must be stored as a typed JSON field (e.g., in `results/tier2/`).
 
 ## 5. Tier 2 results: `results/tier2/T2-01.json`
 
@@ -107,6 +107,8 @@ t2_exposure_b:
 ```
 
 `verdict_engine.py concordance` merges it into `results/concordance.json` (comparisons `paper_vs_anchor`, `paper_vs_recode`, `anchor_vs_recode`). Never edit that JSON by hand. A cause is stated as confirmed only when a run that changes nothing else shows it; a mechanism that could have produced the value is a candidate.
+
+When a stochastic recomputation returns a finite numeric value whose convergence diagnostics fail (e.g., non-zero MCMC divergences or R-hat > 1.01), `verdict_engine.py concordance` still classifies `label` as `"Not reproducible"` (`reason: "convergence diagnostics failed"`), while also recording typed numerical-closeness fields on that comparison (`diagnostic_failed: true`, `numerical_label`, `numerical_within_printed`, plus `difference` and `tolerance`) and emitting a top-level `numerical_summary` alongside `summary` for each comparison pair (`computable`, `numerical_exact_printed`, `numerical_exact_tolerance`, `numerical_minor`, `numerical_unquantified`, `numerical_material`, `numerical_not_reproducible`, `diagnostic_flagged`, `diagnostic_flagged_matching_numerical`). Reports use `numerical_summary` (via the report helpers) to separate numerical agreement from diagnostic/convergence flags cleanly.
 
 ## 7. Judgements and verdicts (Step 4B)
 

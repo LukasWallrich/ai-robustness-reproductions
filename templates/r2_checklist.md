@@ -1,6 +1,6 @@
 # *Replication Research* submission checklist: {{SLUG}}
 
-Taken from the [submission page](https://www.replicationresearch.org/about/submissions/) on 3 December 2026. Check it again before submitting. Evidence columns are completed in Step 6B; "author" rows stay open.
+Taken from the [submission page](https://www.replicationresearch.org/about/submissions/) on 3 December 2026. Check it again before submitting. Evidence columns are completed in Step 6E; "author" rows stay open.
 
 | Requirement | Evidence or owner |
 |---|---|

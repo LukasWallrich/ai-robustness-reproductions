@@ -1,5 +1,5 @@
 # Study commands. Run from the study directory of a repository checkout.
-# Step 6B keeps these targets and edits only the restore recipe if the analysis needs more.
+# Step 6E keeps these targets and edits only the restore recipe if the analysis needs more.
 TOOL := uv run --project ../.. --locked python ../../scripts
 
 .NOTPARALLEL:
