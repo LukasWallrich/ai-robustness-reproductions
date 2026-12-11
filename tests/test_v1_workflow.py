@@ -347,7 +347,7 @@ class GuidanceTest(unittest.TestCase):
         blocks = re.split(r"^## ", text, flags=re.M)[1:]
         roles = [re.match(r"Step (\w+) — ", b) for b in blocks[1:]]
         self.assertTrue(blocks[0].startswith("Coordinator brief\n"))
-        self.assertEqual([m.group(1) for m in roles], ["1A", "1B", "2A", "2B", "2C", "3A", "3B", "4A", "4B", "5", "6A", "6B", "6C", "6D", "6E", "7"])
+        self.assertEqual([m.group(1) for m in roles], ["1A", "1B", "2A", "2B", "2C", "3A", "3B", "4A", "4B", "5", "6A", "6B", "6C", "6D", "6E", "6F", "7"])
         for block in blocks:
             body = [line for line in block.splitlines()[1:] if line.strip() and line != "---"]
             self.assertTrue(all(line.startswith("> ") for line in body), block[:40])
@@ -1339,6 +1339,140 @@ class PipelineHardeningTest(unittest.TestCase):
             self.assertIn("Release tag: [[PENDING STEP 7]]", (study / "SIGNOFF.md").read_text())
             packets = read(SCRIPTS / "packets.json")
             self.assertIn("?manuscript/figures/", packets["4B"]["read"])
+
+    def test_concordance_separates_numerical_agreement_from_diagnostic_flags(self):
+        import verdict_engine as ve
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root / "protocol/checks.json", {"contract": "1.0"})
+            write(root / "intake/original_values.yaml", yaml.safe_dump({"values": {
+                "bf_ok": {"value": "10.50", "decimals": 2, "kind": "bf10", "method": "bridge_sampling"},
+                "bf_div": {"value": "104.31", "decimals": 2, "kind": "bf10", "method": "bridge_sampling"},
+                "bf_bad": {"value": "5.00", "decimals": 2, "kind": "bf10", "method": "bridge_sampling"},
+            }}))
+            write(root / "results/repro_anchor.json", {"values": {
+                "bf_ok": {"value": 10.50, "method": "bridge_sampling", "mcse": 0.05,
+                          "diagnostics": {"rhat": 1.000, "ess_bulk": 4000, "ess_tail": 4000, "divergences": 0, "converged": True}},
+                "bf_div": {"value": 104.312, "method": "bridge_sampling", "mcse": 0.4,
+                           "diagnostics": {"rhat": 1.0004, "ess_bulk": 5000, "ess_tail": 4500, "divergences": 2, "converged": True}},
+                "bf_bad": {"value": 2.00, "method": "bridge_sampling", "mcse": 0.05,
+                           "diagnostics": {"rhat": 1.000, "ess_bulk": 4000, "ess_tail": 4000, "divergences": 1, "converged": True}},
+            }})
+            conc = ve.concordance(root, root / "results/repro_anchor.json", None)
+            # Existing mechanical label still flags convergence failures as Not reproducible.
+            self.assertEqual(conc["values"]["bf_ok"]["paper_vs_anchor"]["label"], "Exact")
+            self.assertEqual(conc["values"]["bf_div"]["paper_vs_anchor"]["label"], "Not reproducible")
+            self.assertTrue(conc["values"]["bf_div"]["paper_vs_anchor"]["diagnostic_failed"])
+            self.assertEqual(conc["values"]["bf_div"]["paper_vs_anchor"]["numerical_label"], "Exact")
+            self.assertTrue(conc["values"]["bf_div"]["paper_vs_anchor"]["numerical_within_printed"])
+            self.assertEqual(conc["values"]["bf_bad"]["paper_vs_anchor"]["numerical_label"], "Material discrepancy")
+            self.assertFalse(conc["values"]["bf_bad"]["paper_vs_anchor"]["numerical_within_printed"])
+            ns = conc["numerical_summary"]["paper_vs_anchor"]
+            self.assertEqual(ns["computable"], 3)
+            self.assertEqual(ns["numerical_exact_printed"], 2)
+            self.assertEqual(ns["numerical_exact_tolerance"], 2)
+            self.assertEqual(ns["numerical_material"], 1)
+            self.assertEqual(ns["diagnostic_flagged"], 2)
+            self.assertEqual(ns["diagnostic_flagged_matching_numerical"], 1)
+
+            # Verify Python report helpers expose numerical_summary cleanly.
+            write(root / "results/concordance.json", conc)
+            write(root / "results/repro_recode.json", {"values": {}})
+            write(root / "results/verdicts.json", {"contract": "1.0", "lock": {}, "claims": {}, "checks": {}, "choices": {}})
+            write(root / "state/pipeline.json", {"models": {}})
+            write(root / "env/packages.json", {"packages": []})
+            (root / "results/tier1").mkdir(parents=True, exist_ok=True)
+            (root / "results/tier2").mkdir(parents=True, exist_ok=True)
+            py_script = """
+import sys, types
+sys.modules.setdefault("IPython", types.ModuleType("IPython"))
+disp = types.ModuleType("IPython.display")
+disp.Markdown = lambda x: x
+sys.modules.setdefault("IPython.display", disp)
+sys.path.insert(0, sys.argv[1])
+import quarto_helpers as q
+q.load_repro_bundle(sys.argv[2])
+assert q.repro_numerical_exact() == 2
+assert q.repro_numerical_printed() == 2
+assert q.repro_diagnostic_flagged() == 2
+assert q.repro_diagnostic_flagged_matching() == 1
+"""
+            proc = subprocess.run([sys.executable, "-c", py_script, str(REPO / "templates"), str(root)],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_audit_prose_advisories_and_rendered_health(self):
+        import audit_prose
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ms = root / "manuscript/manuscript.qmd"
+            supp = root / "manuscript/supplement.qmd"
+            ms_html = root / "manuscript/rendered/manuscript.html"
+            supp_html = root / "manuscript/rendered/supplement.html"
+            setup_r = root / "manuscript/setup.R"
+            stale_fig = root / "manuscript/figures/stale_unused.png"
+            used_fig = root / "manuscript/figures/used_plot.png"
+
+            write(ms, (
+                "# Abstract {#abstract}\n\n"
+                "We delve into the original study.\n\n"
+                "# Statements\n\n"
+                "Original study, social impact and responsibility, AI authorship, transparency, "
+                "protocol registration, data and code availability, file-drawer, conflicts of interest, "
+                "funding, CRediT, human responsibility [[HUMAN SIGN-OFF: sponsor]].\n"
+                "![](figures/used_plot.png)\n"
+            ))
+            write(supp, "# Supplement\n\nDetails for the original study.\n")
+            long_abs = " ".join(["word"] * 245)
+            write(ms_html, (
+                "<html><body><main>"
+                f"<section id='abstract'><h1>Abstract</h1><p>{long_abs}.</p></section>"
+                "<section id='results'><h1>Results</h1>"
+                "<p>The delivered-basis locked checks and target table used a convergence gate on native execution.</p>"
+                "<p>Across pooled experiments, multicultural vignettes shifted belonging and anticipated bias among White participants in the employment setting consistently.</p>"
+                "<p>Across pooled experiments, multicultural vignettes shifted belonging and anticipated bias among White respondents in the employment setting substantially.</p>"
+                "<p>Across all experimental conditions, survey waves, sensitivity specifications, and participant subgroups in this pooled analysis, the estimated effects across sixteen reported models were 0.11, 0.12, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.19, 0.20, 0.21, 0.22, 0.23, 0.24, 0.25, and 0.26 standard deviations.</p>"
+                "<table><tr><th>Basis</th><th>BF</th></tr><tr><td>A</td><td>10</td></tr></table>"
+                "<div class='quarto-float-tbl'><figure><figcaption>Table 1</figcaption><table><tr><th>Ok</th></tr><tr><td>1</td></tr></table></figure></div>"
+                "</section></main></body></html>"
+            ))
+            write(supp_html, (
+                "<html><body><main>"
+                "<p>This supplement paragraph contains <strong>an inline bold editorial phrase</strong> and a doubled stop..</p>"
+                "<div class='quarto-float-tbl'><figure><figcaption>Table S1</figcaption>"
+                "<table><tr><th>Check</th><th>Status</th><th>Rule</th></tr>"
+                "<tr><td>weakened_uncertain</td><td>Assigned (post-polish)</td><td>BF (claimed , mod )</td></tr>"
+                "</table></figure></div>"
+                "</main></body></html>"
+            ))
+            write(setup_r, 'get_f <- function() regmatches(judgements$basis, regexpr("[0-9]+", judgements$basis))\n')
+            stale_fig.parent.mkdir(parents=True, exist_ok=True)
+            stale_fig.write_bytes(b"png")
+            used_fig.write_bytes(b"png")
+
+            res = audit_prose.audit([ms, supp], [ms_html, supp_html], None, base=root)
+            self.assertTrue(res["pass"], res["hard_failures"])
+            self.assertIn("mechanical", res["scope"])
+            soft_details = "\n".join(f"{f['check']}: {f['detail']}" for f in res["soft_findings"])
+            for expected_fragment in (
+                "A5: advisory word/phrase: delve",
+                "A5: pipeline jargon in rendered main prose",
+                "A9: rendered abstract is 245 words",
+                "A10: near-duplicate sentences",
+                "A10: dense numeric paragraph",
+                "A10: uncaptioned/unnumbered table: Basis | BF",
+                "A10: snake_case tokens in rendered supplement tables",
+                "A10: stale 'Assigned' status",
+                "A10: blank threshold placeholder",
+                "A10: doubled full stop",
+                "A10: bold phrases inside running supplement prose",
+                "A1: possible regex extraction of numbers from prose field",
+                "A10: unreferenced figure file in manuscript/figures/: stale_unused.png",
+            ):
+                self.assertIn(expected_fragment, soft_details, f"Missing expected soft finding {expected_fragment!r} in:\n{soft_details}")
+            # Captioned table and used_plot.png must NOT be flagged.
+            self.assertNotIn("used_plot.png", soft_details)
+            self.assertNotIn("Ok | 1", soft_details)
 
 
 class BlindingAndPriorWorkflowTest(WorkflowTest):

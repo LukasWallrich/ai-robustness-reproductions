@@ -14,19 +14,19 @@ format:
 <!--
 Version 1.0 starter, opened against the saved outputs of Steps 1-4 (rubrics/result_contract.md).
 Follow rubrics/verdict_calibration.md and rubrics/style_and_editorial.md.
-Bind every empirical number, status and label through quarto_helpers.py. Inline Python, for example:
+Bind every empirical number, status and label through quarto_helpers.py (never regex-parse prose fields). Inline Python:
   fmt_est_ci(t1_val("T1-01", "cell", "alternative", "estimate"), t1_val("T1-01", "cell", "alternative", "ci"))
-  orig_val("target_id")   repro_exact_printed()   repro_count("Exact")   fmt_int(repro_unavailable())
+  orig_val("target_id")   repro_numerical_printed()   repro_numerical_exact()   repro_diagnostic_flagged()
 Keep formal verdict categories (Robust, Qualified, Fragile, Not supported, Indeterminate, Untested)
-in Supplement Section A, not as ordinary prose words or as a main-text scorecard. Keep internal IDs
+out of running prose (the full scorecard lives in Supplement Section A; a compact claim summary table
+may appear in Results only when genuinely helpful for multi-claim studies). Keep internal IDs
 (C1, T1-01, B1, X-01, F1) in tables and supplement cross-references, not section headings or running prose.
-Use "registered checks" (not "locked checks"), never use unexplained jargon ("oriented", bare "joint significance"),
-and state why each check or diagnostic matters. Target ~3,500-4,800 rendered main words including main-text
-tables (excluding Statements and References), mean sentence length <= 26 words, captions <= 65 words.
-Follow APA 7 exhibit formatting: place short titles ABOVE both figures and tables (`fig-cap:`/`tbl-cap:`),
-and put explanatory legends or abbreviations in a `::: {.exhibit-note}` `*Note.* ...` block beneath the exhibit.
-You may draw 1-2 crisp headline figures directly in a chunk from saved results/*.json (or cite a saved figure).
-Replace every TO DRAFT marker; the audit fails while one remains. Delete these comments before Step 6A.
+Use "registered checks" (not "locked checks"), avoid pipeline jargon, and state why each check matters.
+Target ~3,500-4,800 rendered main words including main-text tables (excluding Statements and References)
+and captions <= 65 words. Follow APA 7 exhibit formatting: place short titles ABOVE both figures and
+tables (`fig-cap:`/`tbl-cap:`), and put explanatory notes in a `::: {.exhibit-note}` `*Note.* ...` block beneath.
+You may draw 1-2 crisp headline figures directly in a chunk from saved results/*.json (remove any stale
+unreferenced files from manuscript/figures/). Replace every TO DRAFT marker. Delete these comments before Step 6A.
 -->
 
 ```{python}
@@ -38,12 +38,13 @@ load_repro_bundle("..")
 
 # Abstract {.unnumbered #abstract}
 
-<!-- 150-250 words for a reader who opens nothing else. (1) What the original study tested, in whom, and concluded
-(accurately attributing each claim to its section). (2) Briefly what we did (rerun, independent recode, registered checks).
-(3) The result most likely to change belief, with estimate and interval stated once in a consistent sign convention.
-(4) Other focal findings, strongest first. (5) The main live uncertainty (including counter-evidence from sensitivity checks),
-plus a concise implication. Keep reproduction counts, formal verdict categories, registration mechanics and check IDs out
-of the abstract. Name software only if a software bug is itself a core finding. -->
+<!-- Style D concept-first abstract (160-210 rendered words, envelope 140-230) for a reader who opens nothing else.
+(1) Original study, population/design, and conclusion attributed to exact location.
+(2) What we did + headline numerical reproduction outcome + actual substantive consequence of any verified coding errors in the same sentence.
+(3) Core interpretive/substantive update crediting what the original authors already printed, carrying only the 2-3 headline numbers in one sign convention (no BF parade or stacked caveats).
+(4) Brief grouping of what held, shifted, or remained unresolved (noting non-independence if a secondary outcome is named).
+(5) Sharp conceptual closing takeaway on scope and practical meaning.
+Keep formal verdict categories, registration mechanics, check IDs, and software names (unless a bug is a core finding) out of the abstract. -->
 
 [[TO DRAFT: abstract]]
 
@@ -79,8 +80,7 @@ reproduction is partial (repro_scope() == "partial"), state clearly up front whi
 reproduced vs. restricted/exempted and left Untested. Where original scripts were faithfully translated from an
 unavailable runtime (anchor_mode() == "translated", e.g., Stata to Python), state this explicitly and never describe the
 translated run as native execution of the original software; offload detailed package/estimator mappings to Supplement B.
-Distinguish values matching at printed precision (repro_exact_printed()) from values within rounding plus Monte Carlo
-tolerance (repro_count("Exact")), and never describe MCSE-toleranced matches as "exactly as printed". Separately report:
+Distinguish numerical agreement (repro_numerical_printed() at printed precision and repro_numerical_exact() within rounding plus Monte Carlo tolerance) from diagnostic/convergence flags (repro_diagnostic_flagged(), stating how many flagged values still agree numerically via repro_diagnostic_flagged_matching()), and never describe MCSE-toleranced matches as "exactly as printed". Separately report:
 (a) runtime/dependency bit-rot or cross-language software-mapping nuances, (b) third-party software bugs, and
 (c) substantive author-code correctness (did the original code faithfully implement the stated exclusions, scoring and
 models?). Report the blind recode's substantive agreement (offloading full target counts, patch/translation diffs and

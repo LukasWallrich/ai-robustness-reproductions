@@ -67,10 +67,11 @@ def diagnostics(row, method):
     return diag.get("valid") is True or diag.get("converged") is True
 
 
-def mcse_of(row, method):
+def mcse_of(row, method, allow_failed_diagnostics=False):
     """Monte Carlo error, or None when a single run carries no usable error estimate."""
     if row.get("diagnostics") and not diagnostics(row, method):
-        raise ValueError("convergence diagnostics failed")
+        if not allow_failed_diagnostics:
+            raise ValueError("convergence diagnostics failed")
     if row.get("mcse") is None:
         return None
     if not row.get("diagnostics"):
@@ -130,11 +131,17 @@ def compare_detail(original, run, machine=False):
             within = (value > lo or left_closed and value == lo) and (value < hi or right_closed and value == hi)
             if within or not stochastic:
                 return (EXACT if within else MATERIAL), f"reported inequality {printed}", {}
-            error = mcse_of(run, method)
+            diag_failed = bool(run.get("diagnostics") and not diagnostics(run, method))
+            error = mcse_of(run, method, allow_failed_diagnostics=True)
             if error is None:
-                return UNQUANTIFIED, f"outside reported inequality {printed}; single run without Monte Carlo error", {}
-            near = value + 3 * error > lo and value - 3 * error < hi
-            return (EXACT if near else MATERIAL), f"reported inequality {printed}, within 3 MCSE: {near}", {}
+                num_label, num_reason = UNQUANTIFIED, f"outside reported inequality {printed}; single run without Monte Carlo error"
+            else:
+                near = value + 3 * error > lo and value - 3 * error < hi
+                num_label, num_reason = (EXACT if near else MATERIAL), f"reported inequality {printed}, within 3 MCSE: {near}"
+            if diag_failed:
+                return NOT_REPRODUCIBLE, "convergence diagnostics failed", {
+                    "diagnostic_failed": True, "numerical_label": num_label, "numerical_within_printed": False}
+            return num_label, num_reason, {}
         value = dec(reproduced_text)
         anchor = dec(printed)
         diff = abs(anchor - value)
@@ -148,11 +155,16 @@ def compare_detail(original, run, machine=False):
         tol = D(0) if machine else unit / 2
         note = ""
         unquantified = False
+        diag_failed = False
         if "method" in original and "method" in run and method != str(original["method"]).lower():
             raise ValueError("inconsistent estimation methods across runs")
         if stochastic:
-            right = mcse_of(run, method)
-            left = mcse_of(original, method) if (machine or original.get("diagnostics")) else (
+            if run.get("diagnostics") and not diagnostics(run, method):
+                diag_failed = True
+            if (machine or original.get("diagnostics")) and original.get("diagnostics") and not diagnostics(original, method):
+                diag_failed = True
+            right = mcse_of(run, method, allow_failed_diagnostics=True)
+            left = mcse_of(original, method, allow_failed_diagnostics=True) if (machine or original.get("diagnostics")) else (
                 dec(original["mcse"]) if original.get("mcse") is not None else None)
             if left is not None and left < 0:
                 raise ValueError("original MCSE must be nonnegative")
@@ -184,26 +196,34 @@ def compare_detail(original, run, machine=False):
             raise ValueError("invalid p value")
         f_diff, f_tol = float(diff), float(tol)
         metrics = {"difference": f_diff, "tolerance": f_tol} if math.isfinite(f_diff) and math.isfinite(f_tol) else {}
+        within_printed = (not machine) and (diff <= unit / 2)
         # A value inside the printed rounding interval is what was printed, whatever side of alpha it falls on.
         if diff <= tol:
-            return EXACT, f"within tolerance{note}", metrics
-        if unquantified:
-            return UNQUANTIFIED, f"outside tolerance{note}", metrics
-        if machine:
-            return MATERIAL, f"exceeds rerun tolerance{note}", metrics
-        inference = None
-        if kind in P_KINDS:
-            inference = (anchor < alpha) != (value < alpha)
-        elif "p" in original and "p" in run:
-            inference = (dec(original["p"]) < alpha) != (dec(run["p"]) < alpha)
-        elif "significant" in original and "significant" in run:
-            inference = str(original["significant"]).lower() != str(run["significant"]).lower()
-        if anchor * value < 0 or inference:
-            return MATERIAL, "sign or inferential conclusion changed" + note, metrics
-        if diff <= max(abs(anchor) * D(".05"), unit):
-            checked = "" if inference is not None else "; inferential conclusion not checked (no companion p value)"
-            return MINOR, f"outside printed interval; within relative or printed-unit allowance{note}{checked}", metrics
-        return MATERIAL, "outside minor-deviation allowance" + note, metrics
+            num_label, num_reason = EXACT, f"within tolerance{note}"
+        elif unquantified:
+            num_label, num_reason = UNQUANTIFIED, f"outside tolerance{note}"
+        elif machine:
+            num_label, num_reason = MATERIAL, f"exceeds rerun tolerance{note}"
+        else:
+            inference = None
+            if kind in P_KINDS:
+                inference = (anchor < alpha) != (value < alpha)
+            elif "p" in original and "p" in run:
+                inference = (dec(original["p"]) < alpha) != (dec(run["p"]) < alpha)
+            elif "significant" in original and "significant" in run:
+                inference = str(original["significant"]).lower() != str(run["significant"]).lower()
+            if anchor * value < 0 or inference:
+                num_label, num_reason = MATERIAL, "sign or inferential conclusion changed" + note
+            elif diff <= max(abs(anchor) * D(".05"), unit):
+                checked = "" if inference is not None else "; inferential conclusion not checked (no companion p value)"
+                num_label, num_reason = MINOR, f"outside printed interval; within relative or printed-unit allowance{note}{checked}"
+            else:
+                num_label, num_reason = MATERIAL, "outside minor-deviation allowance" + note
+        if diag_failed:
+            return NOT_REPRODUCIBLE, "convergence diagnostics failed", {
+                **metrics, "diagnostic_failed": True, "numerical_label": num_label,
+                "numerical_within_printed": bool(within_printed)}
+        return num_label, num_reason, metrics
     except (ValueError, InvalidOperation, ArithmeticError) as exc:
         return NOT_REPRODUCIBLE, str(exc), {}
 
@@ -236,6 +256,52 @@ def tally(comparisons, pair):
         else:
             counts[item[pair]["label"]] += 1
     return {"computable": sum(counts.values()), **counts, "unavailable_source_records": unavailable}
+
+
+def _printed_decimals(orig):
+    places = orig.get("decimals")
+    if places is not None:
+        return int(places)
+    val = normalise(orig.get("printed", orig.get("value", ""))).rstrip("%").strip()
+    return len(val.split(".", 1)[1]) if "." in val else 0
+
+
+def tally_numerical(comparisons, pair):
+    """Separate pure numerical closeness from diagnostic/convergence flags."""
+    counts = dict.fromkeys(AXIS_A, 0)
+    printed_exact = 0
+    diag_flagged = 0
+    diag_flagged_matching = 0
+    for key, item in comparisons.items():
+        row = item[pair]
+        if key and row.get("unavailable"):
+            continue
+        if row.get("diagnostic_failed"):
+            diag_flagged += 1
+            num_label = row.get("numerical_label", NOT_REPRODUCIBLE)
+            counts[num_label] += 1
+            if num_label == EXACT:
+                diag_flagged_matching += 1
+            if row.get("numerical_within_printed"):
+                printed_exact += 1
+        else:
+            lbl = row["label"]
+            counts[lbl] += 1
+            if lbl == EXACT:
+                diff = row.get("difference")
+                if diff is None or float(diff) <= 0.5 * 10 ** (-_printed_decimals(item.get("original") or {})) + 1e-12:
+                    printed_exact += 1
+    return {
+        "computable": sum(counts.values()),
+        "numerical_exact_printed": printed_exact,
+        "numerical_exact_tolerance": counts[EXACT],
+        "numerical_minor": counts[MINOR],
+        "numerical_unquantified": counts[UNQUANTIFIED],
+        "numerical_material": counts[MATERIAL],
+        "numerical_not_reproducible": counts[NOT_REPRODUCIBLE],
+        "diagnostic_flagged": diag_flagged,
+        "diagnostic_flagged_matching_numerical": diag_flagged_matching,
+    }
 
 
 def _finite_or_printed(typed, printed):
@@ -314,6 +380,7 @@ def concordance(root, reproduced, recode, causes=None):
     if v1:
         pairs = ("paper_vs_anchor", *(("paper_vs_recode", "anchor_vs_recode") if recode else ()))
         result["summary"] = {pair: tally(comparisons, pair) for pair in pairs}
+        result["numerical_summary"] = {pair: tally_numerical(comparisons, pair) for pair in pairs}
         result["anchor_mode"] = anchor_mode
         if original_lang:
             result["original_lang"] = original_lang

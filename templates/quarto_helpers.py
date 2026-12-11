@@ -170,6 +170,26 @@ def repro_exact_mcse(pair="paper_vs_anchor"):
     return int(repro_count("Exact", pair) - repro_exact_printed(pair))
 
 
+def repro_numerical_exact(pair="paper_vs_anchor"):
+    ns = (_b()["concordance"].get("numerical_summary") or {}).get(pair) or {}
+    return int(ns["numerical_exact_tolerance"]) if "numerical_exact_tolerance" in ns else int(repro_count("Exact", pair))
+
+
+def repro_numerical_printed(pair="paper_vs_anchor"):
+    ns = (_b()["concordance"].get("numerical_summary") or {}).get(pair) or {}
+    return int(ns["numerical_exact_printed"]) if "numerical_exact_printed" in ns else int(repro_exact_printed(pair))
+
+
+def repro_diagnostic_flagged(pair="paper_vs_anchor"):
+    ns = (_b()["concordance"].get("numerical_summary") or {}).get(pair) or {}
+    return int(ns.get("diagnostic_flagged", 0))
+
+
+def repro_diagnostic_flagged_matching(pair="paper_vs_anchor"):
+    ns = (_b()["concordance"].get("numerical_summary") or {}).get(pair) or {}
+    return int(ns.get("diagnostic_flagged_matching_numerical", 0))
+
+
 # ---- Formatting ----
 def _number(value):
     if isinstance(value, bool) or value is None:
@@ -432,11 +452,12 @@ _CREDIT_MAP = {
     "4A": "Formal analysis, Software, Visualization",
     "4B": "Validation (independent analysis audit)",
     "5": "Writing – original draft",
-    "6A": "Writing – review & editing (accuracy)",
-    "6B": "Writing – review & editing (accuracy revision)",
-    "6C": "Writing – review & editing (editorial polish)",
-    "6D": "Writing – review & editing, Data curation (packaging)",
-    "6E": "Validation (final regression check)",
+    "6A": "Writing – review & editing (first editorial pass)",
+    "6B": "Writing – review & editing (accuracy & spine audit)",
+    "6C": "Writing – review & editing (canonical accuracy revision)",
+    "6D": "Writing – review & editing (informed editorial review)",
+    "6E": "Writing – review & editing, Data curation (final polish & packaging)",
+    "6F": "Validation (diff-scoped final gate)",
     "7": "Validation (cold clean-room replay)",
     "reviscope-reviewer": "Methodology (independent paper-only review)",
     "reviscope-verifier": "Validation (external review verification)",

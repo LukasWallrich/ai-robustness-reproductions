@@ -65,12 +65,15 @@ def main():
         others = [p.parents[1] for p in sorted(root.parent.glob("*/state/pipeline.json")) if p.parents[1] != root]
         clash = [p.name for p in others if same_paper(root, p, state)]
         add("no earlier study of this paper in the checkout", not clash, clash or "none")
-        wanted = {"coordinator", "1A", "1B", "2A-design", "2A-data", "2A-inference", "2B", "2C", "3A", "3B", "4A", "4B", "5", "6B", "7",
+        wanted = {"coordinator", "1A", "1B", "2A-design", "2A-data", "2A-inference", "2B", "2C", "3A", "3B", "4A", "4B", "5", "7",
                   "reviscope-reviewer", "reviscope-verifier"}
         present = set(state.get("models", {}))
         missing = sorted(wanted - present)
-        if not ({"6A", "6C", "6D", "6E"} <= present or {"6A", "6C", "6D"} <= present or {"6A-accuracy", "6A-editorial"} <= present or "6A" in present):
-            missing.extend(sorted({"6A", "6C", "6D", "6E"} - present))
+        if not ({"6A", "6B", "6C", "6D", "6E", "6F"} <= present
+                or {"6A", "6B", "6C", "6D", "6E"} <= present
+                or {"6A", "6B", "6C", "6D"} <= present
+                or {"6A-accuracy", "6A-editorial", "6B"} <= present):
+            missing.extend(sorted({"6A", "6B", "6C", "6D", "6E", "6F"} - present))
         add("model bindings", not missing, missing)
         coordinator = state.get("models", {}).get("coordinator", {})
         add("coordinator effort", coordinator.get("options", {}).get("thought_level") == "xhigh", coordinator)

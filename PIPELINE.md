@@ -8,7 +8,7 @@
 
 ## 1. Principles
 
-1. **Seven steps, one coordinator.** Neon (xhigh) is the sole coordinator on OpenClaw. Seventeen prompts in [BRIEFS.md](BRIEFS.md) drive the work, with ReviScope as an integrated tool; standards are in [rubrics/](rubrics/). Sequential accuracy review (6A → 6B), editorial polish (6C → 6D), and a final regression gate (6E). Papers are AI-authored by the agent team with model-specific CRediT attribution.
+1. **Seven steps, one coordinator.** Neon (xhigh) is the sole coordinator on OpenClaw. Eighteen prompts in [BRIEFS.md](BRIEFS.md) drive the work, with ReviScope as an integrated tool; standards are in [rubrics/](rubrics/). Step 6 runs a first editorial & structural pass (6A), independent accuracy & spine audit plus canonical-location revision with Protected Distinctions (6B → 6C), two-phase informed editorial review & final polish/packaging (6D → 6E), and a fast diff-scoped final gate (6F). Papers are AI-authored by the agent team with model-specific CRediT attribution.
 2. **Plan before data.** Raw data are sealed at the end of Step 1 and unsealed only after the plan is committed and tagged. Planning agents see the published article, screened code and a univariate schema. In default scientific mode, published critiques and reanalyses of the paper are compiled in `intake/prior_knowledge.md` during Step 1 and any check they inform is tagged `blinding: "prior_informed"` (a `prior_informed` correction may be core with explicit disclosure; a `prior_informed` equally defensible check stays `separate`). Benchmark runs pass `init_study.py --blind-to-prior` to withhold prior critiques mechanically until after the lock.
 3. **Independent views.** Three ideators from three vendors, a paper-only reviewer they never see, a separate cull, a separate audit, a recode blind to the original code, a separate analysis audit and a cross-vendor review. No model culls its own proposals or audits its own code or prose.
 4. **Locked rules decide labels.** Executable rules are recomputed from saved estimates by `scripts/claim_rules.py`. A rule that cannot be executed is marked as a judgement in the plan and in every report. Retrospective findings never rewrite a label.
@@ -21,14 +21,14 @@
 | Role | Model (`delegate_task`) | Steps |
 |---|---|---|
 | Coordinator | `antigravity` / `gemini-4-neon`, `thought_level: xhigh` | dispatch, gates, commits, tags, log, transcription conflicts |
-| Neon delegates | `gemini-4-neon`, `high`, fresh each time | 2A design, 2C, 3B, 4B, 5, 6B, 6D |
+| Neon delegates | `gemini-4-neon`, `high`, fresh each time | 2A design, 2C, 3B, 4B, 5, 6A, 6C, 6E |
 | Sol | `codex` / `gpt-6.2-sol`, `medium` | 1A, 3A, 7 |
-| Astra | `codex` / `gpt-6.2-astra`, `high` | 2A data, 4A, 6A |
+| Astra | `codex` / `gpt-6.2-astra`, `high` | 2A data, 4A, 6B |
 | Opus | `claudeAgent` / `claude-opus-5-5`, `high` | 1B, 2A inference, reading of a contested label |
-| Fable | `claudeAgent` / `claude-fable-5-2`, `high` | 2B, 6C, 6E |
+| Fable | `claudeAgent` / `claude-fable-5-2`, `high` | 2B, 6D, 6F |
 | ReviScope | `gpt-6.2-sol`, `high`; verified by `claude-opus-5-5`, `high`; subscription CLIs | external candidates, Steps 1–2 (section 7) |
 
-`scripts/init_study.py` writes these bindings to `state/pipeline.json`. A model is changed only with human approval, recorded there before dispatch. Neon coordinates, audits and writes, always through separate delegates; the cross-vendor checks on that are 3A against 3B, the executable rules, 6A and 7.
+`scripts/init_study.py` writes these bindings to `state/pipeline.json`. A model is changed only with human approval, recorded there before dispatch. Neon coordinates, audits and writes, always through separate delegates; the cross-vendor checks on that are 3A against 3B, the executable rules, 6B, 6D/6F and 7.
 
 ## 3. Steps
 
@@ -38,13 +38,13 @@
 | **2 Plan** | 2A three blinded memos → anonymised → 2B Fable: shortlist → ReviScope tool-call-log blinding audit & split collect (`X-` pre-lock vs `PX-` post-lock) → 2B: plan, handoff (marking claim `availability`: `open`, `partial`, or `restricted`) → 2C Neon: standing and executability audit → repairs by a fresh 2B, recheck by 2C | 2A/2B/2C web-search activity audited; `LOCK: PASS`; receipt committed; tag `<slug>-tier1-lock` (and GitHub release registration where remote exists); unsealed |
 | **3 Reproduce** | 3A Sol: original code (unmodified native execution when available, or faithful line-by-line translation into `analysis/01_anchor/` when `translated: true`; restricted targets exported as `restricted_data`; writes `intake/prior_knowledge.md` if deferred under `--blind-to-prior`). In parallel 3B Neon: clean-room recode from Methods and open data, without the original code. | One row per target in both files, none pending; 3B activity checked against its deny list |
 | **4 Analyse** | 4A Astra: concordance, all Tier 1 checks, 0–4 Tier 2 tickets (triaging any post-lock `PX-` candidates), figures → 4B Neon: audit, judgements, computed verdicts. Defects go to a fresh 4A, then back to 4B. | `check-results` passes; `AUDIT: PASS`; `verdicts --check` passes |
-| **5 Write** | Neon: manuscript, supplement, headline figure from saved JSON, verified references | All outputs render (including `manuscript_with_supplement.pdf`); no hard prose failure |
-| **6 Review** | Sequential: 6A Astra (problem-focused accuracy & spine audit) → quotes verified → 6B Neon (accuracy revision) → 6C Fable (problem-focused editorial & parsimony review on accuracy-final PDFs) → quotes verified → 6D Neon (editorial polish, visual PDF check, release package) → 6E Fable (final style & accuracy regression gate; max 1 targeted 6D micro-fix if needed) | Every HARD finding from 6A and 6C answered; `GATE: PASS` in 6E; all outputs (including `manuscript_with_supplement.pdf`); manifest; tag `<slug>-release` |
+| **5 Write** | Neon: saved outline (`review/editorial/outline.md`), manuscript, supplement, headline figure from saved JSON, verified references | All outputs render (including `manuscript_with_supplement.pdf`); no hard prose failure |
+| **6 Review** | Sequential: 6A Neon (first editorial & structural pass) → 6B Astra (problem-focused accuracy & spine audit) → quotes verified → 6C Neon (canonical-location accuracy revision + Protected Distinctions list) → 6D Fable (two-phase informed editorial review: cold readability first, then Protected Distinctions alignment) → quotes verified → 6E Neon (final polish, Protected Distinctions audit, visual PDF check, release package) → 6F Fable (fast diff-scoped final gate; max 1 targeted 6E micro-fix if needed) | Every HARD finding from 6B and 6D answered; Protected Distinctions preserved at canonical homes; `GATE: PASS` in 6F; all outputs (including `manuscript_with_supplement.pdf`); manifest; tag `<slug>-release` |
 | **7 Cold audit** | Sol in a fresh worktree: integrity → restore → documents → full recomputation (or compare-only re-audit on packaging-only fixes) | `COLD AUDIT: PASS` |
 
 `TASKS.md` shows `S1`–`S7`. `update_tasks.py` refuses to complete a stage before earlier ones, without a receipt, or while `review/BLOCKER.md` exists.
 
-**Repair ownership.** Plan: fresh 2B, then 2C. Analysis, results and figures: fresh 4A, then 4B. Prose and packaging: 6B (accuracy) or 6D (editorial and packaging). Intake and environment: 1A or 1B. The coordinator repairs only dispatch, tooling and git state, and logs it.
+**Repair ownership.** Plan: fresh 2B, then 2C. Analysis, results and figures: fresh 4A, then 4B. Prose and packaging: 6A (first structural edit), 6C (canonical accuracy revision), or 6E (final editorial polish and packaging). Intake and environment: 1A or 1B. The coordinator repairs only dispatch, tooling and git state, and logs it.
 
 ## 4. What each delegate receives
 
@@ -97,4 +97,4 @@ This repository contains the current **v1.0** pipeline (`"pipeline": "1.0"` in `
 
 ## 9. Judging a run
 
-At handoff the coordinator reports four outcomes separately, using existing evidence and no further review: **technical reproducibility** (cold audit), **scientific interpretation** (6A traced each consequential claim; scope and retrospective status are right), **reader value** (the abstract alone gives comparison, update and uncertainty) and **autonomy** (manual interventions and their causes).
+At handoff the coordinator reports four outcomes separately, using existing evidence and no further review: **technical reproducibility** (cold audit), **scientific interpretation** (6B traced each consequential claim; scope, semantic integrity and retrospective status are right), **reader value** (the Style D abstract alone gives comparison, update and uncertainty cleanly) and **autonomy** (manual interventions and their causes).
