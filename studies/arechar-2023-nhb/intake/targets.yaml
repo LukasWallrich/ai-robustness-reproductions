@@ -1,0 +1,594 @@
+# Targets for arechar-2023-nhb (Step 1, extractor B). Pages: main paper = PDF page of intake/paper.pdf
+# (journal page = PDF page + 1501); s7_* targets = PDF page of intake/supplement.pdf. No values.
+values:
+  p3_pref_thinking_b:
+    kind: "coef"
+    page: 3
+    claim: "C1"
+    describes: "meta-analytic veracity x self-reported preference for analytic thinking interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_pref_thinking_z:
+    kind: "stat"
+    page: 3
+    claim: "C1"
+    describes: "z statistic for the meta-analytic veracity x self-reported preference for analytic thinking interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_pref_thinking_p:
+    kind: "p"
+    page: 3
+    claim: "C1"
+    describes: "P value for the meta-analytic veracity x self-reported preference for analytic thinking interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_pref_thinking_ci_lo:
+    kind: "ci_lo"
+    page: 3
+    claim: "C1"
+    describes: "lower 95% CI bound of the meta-analytic veracity x self-reported preference for analytic thinking interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_pref_thinking_ci_hi:
+    kind: "ci_hi"
+    page: 3
+    claim: "C1"
+    describes: "upper 95% CI bound of the meta-analytic veracity x self-reported preference for analytic thinking interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_crt_b:
+    kind: "coef"
+    page: 3
+    claim: "C1"
+    describes: "meta-analytic veracity x CRT score interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_crt_z:
+    kind: "stat"
+    page: 3
+    claim: "C1"
+    describes: "z statistic for the meta-analytic veracity x CRT score interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_crt_p:
+    kind: "p"
+    page: 3
+    claim: "C1"
+    describes: "P value for the meta-analytic veracity x CRT score interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_crt_ci_lo:
+    kind: "ci_lo"
+    page: 3
+    claim: "C1"
+    describes: "lower 95% CI bound of the meta-analytic veracity x CRT score interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p3_crt_ci_hi:
+    kind: "ci_hi"
+    page: 3
+    claim: "C1"
+    describes: "upper 95% CI bound of the meta-analytic veracity x CRT score interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_imp_accuracy_b:
+    kind: "coef"
+    page: 4
+    claim: "C1"
+    describes: "meta-analytic veracity x importance-of-accuracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_imp_accuracy_z:
+    kind: "stat"
+    page: 4
+    claim: "C1"
+    describes: "z statistic for the meta-analytic veracity x importance-of-accuracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_imp_accuracy_p:
+    kind: "p"
+    page: 4
+    claim: "C1"
+    describes: "P value for the meta-analytic veracity x importance-of-accuracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_imp_accuracy_ci_lo:
+    kind: "ci_lo"
+    page: 4
+    claim: "C1"
+    describes: "lower 95% CI bound of the meta-analytic veracity x importance-of-accuracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_imp_accuracy_ci_hi:
+    kind: "ci_hi"
+    page: 4
+    claim: "C1"
+    describes: "upper 95% CI bound of the meta-analytic veracity x importance-of-accuracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_evidence_cues_b:
+    kind: "coef"
+    page: 4
+    claim: "C1"
+    describes: "meta-analytic veracity x evidence-over-party-cues interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_evidence_cues_z:
+    kind: "stat"
+    page: 4
+    claim: "C1"
+    describes: "z statistic for the meta-analytic veracity x evidence-over-party-cues interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_evidence_cues_p:
+    kind: "p"
+    page: 4
+    claim: "C1"
+    describes: "P value for the meta-analytic veracity x evidence-over-party-cues interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_evidence_cues_ci_lo:
+    kind: "ci_lo"
+    page: 4
+    claim: "C1"
+    describes: "lower 95% CI bound of the meta-analytic veracity x evidence-over-party-cues interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_evidence_cues_ci_hi:
+    kind: "ci_hi"
+    page: 4
+    claim: "C1"
+    describes: "upper 95% CI bound of the meta-analytic veracity x evidence-over-party-cues interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_democracy_b:
+    kind: "coef"
+    page: 4
+    claim: "C2"
+    describes: "meta-analytic veracity x importance-of-democracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_democracy_z:
+    kind: "stat"
+    page: 4
+    claim: "C2"
+    describes: "z statistic for the meta-analytic veracity x importance-of-democracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_democracy_p:
+    kind: "p"
+    page: 4
+    claim: "C2"
+    describes: "P value for the meta-analytic veracity x importance-of-democracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_democracy_ci_lo:
+    kind: "ci_lo"
+    page: 4
+    claim: "C2"
+    describes: "lower 95% CI bound of the meta-analytic veracity x importance-of-democracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_democracy_ci_hi:
+    kind: "ci_hi"
+    page: 4
+    claim: "C2"
+    describes: "upper 95% CI bound of the meta-analytic veracity x importance-of-democracy interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_ind_resp_b:
+    kind: "coef"
+    page: 4
+    claim: "C2"
+    describes: "meta-analytic veracity x individual-responsibility-over-government-support interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_ind_resp_z:
+    kind: "stat"
+    page: 4
+    claim: "C2"
+    describes: "z statistic for the meta-analytic veracity x individual-responsibility-over-government-support interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_ind_resp_p:
+    kind: "p"
+    page: 4
+    claim: "C2"
+    describes: "P value for the meta-analytic veracity x individual-responsibility-over-government-support interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_ind_resp_ci_lo:
+    kind: "ci_lo"
+    page: 4
+    claim: "C2"
+    describes: "lower 95% CI bound of the meta-analytic veracity x individual-responsibility-over-government-support interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_ind_resp_ci_hi:
+    kind: "ci_hi"
+    page: 4
+    claim: "C2"
+    describes: "upper 95% CI bound of the meta-analytic veracity x individual-responsibility-over-government-support interaction"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    unit: "change in truth discernment (0-1 rating scale) per SD of the individual difference"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_pref_thinking_b:
+    kind: "coef"
+    page: 25
+    claim: "C1"
+    describes: "Supplementary Table S7 linear model with controls: meta-analytic veracity x Preference for Thinking interaction"
+    table: "S7"
+    row: "Preference for Thinking"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_pref_thinking_p:
+    kind: "p"
+    page: 25
+    claim: "C1"
+    describes: "Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Preference for Thinking interaction"
+    table: "S7"
+    row: "Preference for Thinking"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_thinking_perf_b:
+    kind: "coef"
+    page: 25
+    claim: "C1"
+    describes: "Supplementary Table S7 linear model with controls: meta-analytic veracity x Thinking Performance interaction"
+    table: "S7"
+    row: "Thinking Performance"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_thinking_perf_p:
+    kind: "p"
+    page: 25
+    claim: "C1"
+    describes: "Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Thinking Performance interaction"
+    table: "S7"
+    row: "Thinking Performance"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_imp_accuracy_b:
+    kind: "coef"
+    page: 25
+    claim: "C1"
+    describes: "Supplementary Table S7 linear model with controls: meta-analytic veracity x Imp. of Accuracy interaction"
+    table: "S7"
+    row: "Imp. of Accuracy"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_imp_accuracy_p:
+    kind: "p"
+    page: 25
+    claim: "C1"
+    describes: "Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Imp. of Accuracy interaction"
+    table: "S7"
+    row: "Imp. of Accuracy"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_evidence_cues_b:
+    kind: "coef"
+    page: 25
+    claim: "C1"
+    describes: "Supplementary Table S7 linear model with controls: meta-analytic veracity x Evidence over Cues interaction"
+    table: "S7"
+    row: "Evidence over Cues"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_evidence_cues_p:
+    kind: "p"
+    page: 25
+    claim: "C1"
+    describes: "Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Evidence over Cues interaction"
+    table: "S7"
+    row: "Evidence over Cues"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_democracy_b:
+    kind: "coef"
+    page: 25
+    claim: "C2"
+    describes: "Supplementary Table S7 linear model with controls: meta-analytic veracity x Imp. of Democracy interaction"
+    table: "S7"
+    row: "Imp. of Democracy"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_democracy_p:
+    kind: "p"
+    page: 25
+    claim: "C2"
+    describes: "Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Imp. of Democracy interaction"
+    table: "S7"
+    row: "Imp. of Democracy"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_ind_resp_b:
+    kind: "coef"
+    page: 25
+    claim: "C2"
+    describes: "Supplementary Table S7 linear model with controls: meta-analytic veracity x Individual Responsibility interaction"
+    table: "S7"
+    row: "Individual Responsibility"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  s7_ind_resp_p:
+    kind: "p"
+    page: 25
+    claim: "C2"
+    describes: "Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Individual Responsibility interaction"
+    table: "S7"
+    row: "Individual Responsibility"
+    column: "(3) Linear, With controls"
+    model: "perceived accuracy ~ veracity x z-scored individual difference, with age, sex, education, SES controls (and their veracity interactions, quadratic age and SES); Accuracy condition"
+    method_detail: "Supplementary Table S7 (supplement PDF page); random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p4_fig3_n_participants:
+    kind: "count"
+    page: 4
+    claim: "C1"
+    describes: "participants in the Accuracy-condition individual-difference models (Fig. 3; also underlies C2)"
+    table: "Fig. 3 caption"
+  p4_fig3_n_ratings:
+    kind: "count"
+    page: 4
+    claim: "C1"
+    describes: "ratings in the Accuracy-condition individual-difference models (Fig. 3; also underlies C2)"
+    table: "Fig. 3 caption"
+  p5_prompt_b:
+    kind: "coef"
+    page: 5
+    claim: "C3"
+    describes: "meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    unit: "not stated in text; reported with Fig. 5a/5d, which plot per cent change in sharing discernment relative to the Sharing condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_prompt_z:
+    kind: "stat"
+    page: 5
+    claim: "C3"
+    describes: "z statistic for the meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_prompt_p:
+    kind: "p"
+    page: 5
+    claim: "C3"
+    describes: "P value for the meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_prompt_ci_lo:
+    kind: "ci_lo"
+    page: 5
+    claim: "C3"
+    describes: "lower 95% CI bound of the meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    unit: "not stated in text; reported with Fig. 5a/5d, which plot per cent change in sharing discernment relative to the Sharing condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_prompt_ci_hi:
+    kind: "ci_hi"
+    page: 5
+    claim: "C3"
+    describes: "upper 95% CI bound of the meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    unit: "not stated in text; reported with Fig. 5a/5d, which plot per cent change in sharing discernment relative to the Sharing condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_prompt_het_chi2:
+    kind: "stat"
+    page: 5
+    claim: "C3"
+    describes: "chi-squared heterogeneity statistic for the Prompt effect across countries"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_prompt_het_p:
+    kind: "p"
+    page: 5
+    claim: "C3"
+    describes: "P value of the heterogeneity test for the Prompt effect"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_prompt_i2:
+    kind: "other"
+    page: 5
+    claim: "C3"
+    describes: "I-squared for the Prompt effect across countries (printed with a per cent label)"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_prompt_i2_ci_lo:
+    kind: "ci_lo"
+    page: 5
+    claim: "C3"
+    describes: "lower CI bound of I-squared for the Prompt effect"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_prompt_i2_ci_hi:
+    kind: "ci_hi"
+    page: 5
+    claim: "C3"
+    describes: "upper CI bound of I-squared for the Prompt effect"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_tips_b:
+    kind: "coef"
+    page: 5
+    claim: "C3"
+    describes: "meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    unit: "not stated in text; reported with Fig. 5a/5d, which plot per cent change in sharing discernment relative to the Sharing condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_tips_z:
+    kind: "stat"
+    page: 5
+    claim: "C3"
+    describes: "z statistic for the meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_tips_p:
+    kind: "p"
+    page: 5
+    claim: "C3"
+    describes: "P value for the meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_tips_ci_lo:
+    kind: "ci_lo"
+    page: 5
+    claim: "C3"
+    describes: "lower 95% CI bound of the meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    unit: "not stated in text; reported with Fig. 5a/5d, which plot per cent change in sharing discernment relative to the Sharing condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_tips_ci_hi:
+    kind: "ci_hi"
+    page: 5
+    claim: "C3"
+    describes: "upper 95% CI bound of the meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment"
+    model: "sharing intention ~ veracity x condition dummies, no demographic controls"
+    unit: "not stated in text; reported with Fig. 5a/5d, which plot per cent change in sharing discernment relative to the Sharing condition"
+    method_detail: "random-effects meta-analysis across 16 countries of per-country rating-level linear regressions (two-way clustered robust SEs on participant and headline)"
+  p5_tips_het_chi2:
+    kind: "stat"
+    page: 5
+    claim: "C3"
+    describes: "chi-squared heterogeneity statistic for the Tips effect across countries"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_tips_het_p:
+    kind: "p"
+    page: 5
+    claim: "C3"
+    describes: "P value of the heterogeneity test for the Tips effect"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_tips_i2:
+    kind: "other"
+    page: 5
+    claim: "C3"
+    describes: "I-squared for the Tips effect across countries (printed with a per cent label)"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_tips_i2_ci_lo:
+    kind: "ci_lo"
+    page: 5
+    claim: "C3"
+    describes: "lower CI bound of I-squared for the Tips effect"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p5_tips_i2_ci_hi:
+    kind: "ci_hi"
+    page: 5
+    claim: "C3"
+    describes: "upper CI bound of I-squared for the Tips effect"
+    method_detail: "between-country heterogeneity of the random-effects meta-analysis"
+  p7_fig5_n_participants:
+    kind: "count"
+    page: 7
+    claim: "C3"
+    describes: "participants in the intervention analyses (Fig. 5a-d)"
+    table: "Fig. 5 caption"
+  p7_fig5_n_ratings:
+    kind: "count"
+    page: 7
+    claim: "C3"
+    describes: "ratings in the intervention analyses (Fig. 5a-d)"
+    table: "Fig. 5 caption"
+  p8_crowd_k_most:
+    kind: "count"
+    page: 8
+    claim: "C4"
+    describes: "crowd size (ratings per headline) said to suffice in almost all countries for the higher AUC threshold"
+    method: "bootstrap"
+    method_detail: "AUC averaged over 1,000 resampled crowds of size k per headline, per country (Supplementary Section 1.4); not pre-registered"
+  p8_crowd_auc_most:
+    kind: "pct"
+    page: 8
+    claim: "C4"
+    describes: "AUC threshold exceeded in almost all countries at that crowd size"
+    method: "bootstrap"
+    method_detail: "AUC averaged over 1,000 resampled crowds of size k per headline, per country (Supplementary Section 1.4); not pre-registered"
+  p8_crowd_k_all:
+    kind: "count"
+    page: 8
+    claim: "C4"
+    describes: "crowd size (ratings per headline) said to suffice in all countries for the lower AUC threshold"
+    method: "bootstrap"
+    method_detail: "AUC averaged over 1,000 resampled crowds of size k per headline, per country (Supplementary Section 1.4); not pre-registered"
+  p8_crowd_auc_all:
+    kind: "pct"
+    page: 8
+    claim: "C4"
+    describes: "AUC threshold exceeded in all countries at that crowd size"
+    method: "bootstrap"
+    method_detail: "AUC averaged over 1,000 resampled crowds of size k per headline, per country (Supplementary Section 1.4); not pre-registered"
+  p1_abstract_n:
+    kind: "count"
+    page: 1
+    claim: "C3"
+    describes: "total participants, abstract"
+  p1_abstract_obs:
+    kind: "count"
+    page: 1
+    claim: "C3"
+    describes: "total observations (ratings), abstract"
+  p2_intro_n:
+    kind: "count"
+    page: 2
+    claim: "C3"
+    describes: "total participants, introduction"
+  p2_intro_obs:
+    kind: "count"
+    page: 2
+    claim: "C3"
+    describes: "total observations (ratings), introduction"
+  p9_began:
+    kind: "count"
+    page: 9
+    claim: "C3"
+    describes: "participants who began the survey (Methods)"
+  p9_screened_out:
+    kind: "count"
+    page: 9
+    claim: "C3"
+    describes: "participants screened out for no social media account or failed initial attention checks (Methods)"
+  p10_no_ratings:
+    kind: "count"
+    page: 10
+    claim: "C3"
+    describes: "screened-in participants who provided no ratings (Methods)"
+  p10_n_analysed:
+    kind: "count"
+    page: 10
+    claim: "C3"
+    describes: "respondents with at least one rating (Methods)"
+  p10_obs:
+    kind: "count"
+    page: 10
+    claim: "C3"
+    describes: "total observations (Methods)"
+  p10_n_complete:
+    kind: "count"
+    page: 10
+    claim: "C3"
+    describes: "respondents with a complete set of 20 ratings (Methods)"
+  p10_min_country_complete:
+    kind: "count"
+    page: 10
+    claim: "C3"
+    describes: "minimum number of complete responses in any country (Methods)"

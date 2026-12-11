@@ -1,0 +1,114 @@
+---
+title: "Country Comp Corona - AUC Analysis"
+author: "Jenny Allen"
+date: "5/12/21"
+output:
+  pdf_document: default
+  word_document: default
+  html_document:
+    df_print: paged
+header-includes: \usepackage{amsthm,mathtools}
+---
+
+```{r}
+setwd("~/Google Drive/MIT/vaccine_misinfo")
+source("~/Google Drive/MIT/fb_study/r_scripts/bootstrap_fns.R")
+```
+
+# Prepare Data
+
+```{r load country dataset}
+df <- read_dta("CR.dta") %>%
+  filter(Condition == 3) %>%
+  select(Country, starts_with("rating")) %>%
+  mutate(Country = as_factor(Country)) %>%
+  pivot_longer(starts_with("rating"), names_to = "headline", values_to = "avg_mt") %>%
+  filter(!is.na(avg_mt))
+
+df_nest <- df %>%
+  group_by(Country, headline) %>%
+  nest() %>%
+  mutate(Y = ifelse(as.numeric(str_remove(headline, "rating_")) > 30, 1, 0),
+         Y = factor(Y)) %>%
+  rename(D = data) %>%
+  ungroup()
+saveRDS(df_nest, "country_covid_auc.rds")
+```
+
+# Run the bootstrap
+
+```{r }
+num_iterations = 1000
+num_bootsraps = 50
+source_auc <- df_nest %>%
+  group_by(Country) %>%
+  nest() %>%
+  mutate(
+    out = map(data, wrap_bootstrap_all, df_fn = bootstrap_D, factor = 1, test_fn = single_auc),
+  )
+saveRDS(source_auc, "country_covid_auc_bootstraps.rds")
+```
+
+# Summarize and Save the data
+
+```{r}
+df_out <- readRDS("country_covid_auc_bootstraps.rds") %>%
+  unnest(out) %>%
+  group_by(n, Country) %>%
+  summarize(auc = mean(Y_corr), lb = quantile(Y_corr, .025), ub = quantile(Y_corr, .975))
+df_out <- df_out %>%
+  mutate(Country = case_when(
+    Country == "ar" ~ "Argentina",
+    Country == "au" ~ "Australia",
+    Country == "br" ~ "Brazil",
+    Country == "cn" ~ "China",
+    Country == "eg" ~ "Egypt",
+    Country == "es" ~ "Spain",
+    Country == "in" ~ "India",
+    Country == "it" ~ "Italy",
+    Country == "mx" ~ "Mexico",
+    Country == "ng" ~ "Nigeria",
+    Country == "pn" ~ "Philippines",
+    Country == "ru" ~ "Russia",
+    Country == "sa" ~ "S. Arabia",
+    Country == "uk" ~ "U.K.",
+    Country == "us" ~ "U.S.",
+    Country == "za" ~ "S. Africa",
+  ))
+sorted_countries <- df_out %>%
+  filter(n == 50) %>%
+  arrange(desc(auc)) %>%
+  pull(Country)
+df_out <- df_out %>%
+  mutate(Country = factor(Country, levels = sorted_countries))
+saveRDS(df_out, "country_auc_avgs.rds")
+```
+
+# AUC with CIs as a function of the Size of Crowd
+
+```{r}
+df_out %>%
+  ggplot() +
+  geom_point(aes(x = n, y = auc, color = Country)) +
+  geom_errorbar(aes(x = n, ymin=lb, ymax=ub), width=.2) +
+  xlab("Layperson ratings per article") + 
+  ylab(str_wrap("AUC predicting headline veracity", 40)) +
+  facet_wrap(~Country, ncol = 4) +
+  theme_light() +
+  theme(legend.position = "none")
+ggsave(filename = "plots/countries_auc.png", width = 8, height = 8)
+```
+
+# AUC as a function of the Size of Crowd, Single Plot
+
+```{r}
+df_out %>%
+  ggplot(aes(x = n, y = auc, color = Country)) +
+  scale_shape_manual(values = c(1:16)) +
+  geom_point(aes(shape = Country)) + 
+  geom_line() +
+  xlab("Layperson ratings per article") + 
+  ylab(str_wrap("AUC predicting headline veracity", 40)) +
+  theme_light()
+ggsave(filename = "plots/countries_auc_oneplot.png", width = 8, height = 6)
+```
