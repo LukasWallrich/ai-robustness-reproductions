@@ -1,5 +1,5 @@
 ---
-title: "Supplement: Pooled Truth-Discernment Associations and Sharing-Intention Effects Hold Across 16 Convenience Panels in Arechar et al. (2023), Whereas Universal, Majority-Country, and Fresh-Headline Crowd Guarantees Remain Unresolved"
+title: "Supplement: Pooled Truth-Discernment Associations and Sharing-Intention Effects Hold Across 16 Convenience Panels in Arechar et al. (2023), Whereas Country-Level Qualifiers and Fresh-Headline Crowd Thresholds Remain Unresolved"
 crossref:
   custom:
     - kind: float
@@ -57,7 +57,7 @@ Formal claim-level scorecard: computational reproduction, registered ratings, an
 :::
 
 ::: {.exhibit-note}
-*Note.* All nine focal sub-claims are open-data (`availability: open`) and outcome-blind. `Printed targets reproduced` reports exact printed-precision matches over each sub-claim's assigned `statistic_ids` in `protocol/checks.json` and cannot be summed across rows: `†` qualifier rows (`C1-B`, `C2-C`, `C2-D`) map only to the corresponding printed pooled coefficients because neither per-country intervals nor country sign counts were printed as numeric targets in @arechar2023 (plotted only as dots in Fig. 3); `‡` `C3-A` and `C3-B` share 13 study-level sample-flow and Fig. 5 total targets alongside 10 intervention-specific targets each.<!-- allow-num: 13, 10, 3, 5 --> Every formal rating is computed deterministically by `scripts/verdict_engine.py` from saved JSON results.
+*Note.* All nine focal sub-claims rely on open data and outcome-blind registered checks. `Printed targets reproduced` reports exact printed-precision matches over each sub-claim's assigned `statistic_ids` in `protocol/checks.json` and cannot be summed across rows: `†` qualifier rows (`C1-B`, `C2-C`, `C2-D`) map only to the corresponding printed pooled coefficients because neither per-country intervals nor country sign counts were printed as numeric targets in @arechar2023 (plotted only as dots in Fig. 3); `‡` `C3-A` and `C3-B` share 13 study-level sample-flow and Fig. 5 total targets alongside 10 intervention-specific targets each.<!-- allow-num: 13, 10, 3, 5 --> `Core check outcomes and scope` separates held, weakened (uncertain), unresolved, and failed core checks (zero core checks failed across all nine claims; an unresolved check never establishes absence). Keyed recurring notes: `[a]` every predictor was measured once after the 20 headline ratings, so task-induced shifts cannot be tested with released data; `[b]` effect magnitude was judged against a sample-descriptive half-rerun benchmark.<!-- allow-num: 20 --> Formal verdicts are computed deterministically by `scripts/verdict_engine.py` from `results/verdicts.json`.
 :::
 
 The detailed claim definitions, source locators, and registered specifications appear in @stbl-claims, @stbl-checks, and @stbl-choices below.
@@ -95,7 +95,7 @@ Positions on contested original choices before and after empirical results.
 :::
 
 ::: {.exhibit-note}
-*Note.* Contested-choice positions rest on method and design alone, never on whether an estimate moved. Choice `B6` moved from Equally defensible to Inferior after the translated rerun met the pre-registered criterion confirming that Figs. 5b–c correlate ratio Prompt effects despite captions and pre-registration describing raw differences.<!-- allow-num: 5 -->
+*Note.* Contested-choice positions rest on method and design alone, never on whether an estimate moved. Choice `B6` moved from Equally defensible to Inferior after the translated rerun met the pre-registered criterion confirming that Figs. 5b–c correlate ratio Prompt effects despite captions and pre-registration describing raw differences.<!-- allow-num: 5 --> The `Basis` column displays frozen judgement text from `results/verdicts.json` (retaining original wording and spelling); within that column, "the manuscript" refers to @arechar2023 and page citations pp. 7–9 refer to `intake/paper.pdf` PDF pages (journal pp. 1508–1510).<!-- allow-num: 7, 9, 1508, 1510 -->
 :::
 
 # B. Value-by-Value Concordance and Software Translation Mapping {.unnumbered #sec-supp-concordance}
@@ -139,7 +139,7 @@ To complement the pooled intervention results reported in the main text, @sfig-i
 ::: {#sfig-interventions}
 ```{r}
 #| fig-width: 7.2
-#| fig-height: 5.4
+#| fig-height: 5.6
 plot_interventions_by_country()
 ```
 
@@ -288,7 +288,7 @@ Recorded methodological disagreements during blinded planning and their resoluti
 
 All computational analyses executed in an isolated, pinned R 4.6.1 environment on Linux x86-64 (Ubuntu 24.04.4 LTS, 4 cores, 15.5 GiB RAM, Posit Package Manager CRAN snapshot dated 1 December 2026) restored via `bash env/restore.sh`; Quarto document rendering used a separate pinned reporting library (`env/render/renv.lock`) reading saved JSON and YAML outputs only.<!-- allow-num: 4.6.1, 86, 64, 24.04.4, 4, 15.5, 1 -->
 
-@stbl-models records every AI model, provider, effort setting, CRediT contribution, and current lifecycle status across the multi-stage pipeline, distinguishing completed stages (intake, blinded planning and audit, translated rerun and independent recode, robustness execution, code and verdict audit, initial manuscript drafting, and Stages 6A–6B), partial external-review stages (ReviScope, where some stages did not finish and five verification stages breached the OSF blocklist; Section E), the active Stage 6C canonical accuracy revision (with Stages 6D–6F scheduled within Step 6), and upcoming cold clean-room replay (Step 7).<!-- allow-num: 6, 7 --> Roles were separated by task and restricted information access, though model families recurred across stages as shown in @stbl-models. Human sign-off on sponsor oversight, competing interests, funding, repository DOI, and file-drawer attestations remains pending as marked in the main-text Statements. @stbl-packages summarises the core pinned analysis packages by task and directs readers to the full lockfile in the repository.
+@stbl-models records every AI model, provider, effort setting, lifecycle status, and CRediT contribution across the pipeline, distinguishing completed stages (intake, blinded planning and synthetic audit, translated rerun and independent recode, robustness execution, code and verdict audit, manuscript drafting, editorial review, accuracy revision, and final polish/packaging), partial external-review stages (ReviScope, where some stages did not finish and five verification stages breached the OSF blocklist; Section E), and pending post-packaging checks (diff-scoped final gate and independent cold clean-room replay). Roles were separated by task and restricted information access, though model families recurred across stages as shown in @stbl-models. Human sign-off on sponsor oversight, competing interests, funding, repository DOI, and file-drawer attestations remains pending as marked in the main-text Statements. @stbl-packages summarises the core pinned analysis packages by task and directs readers to the full lockfile in the repository.
 
 ```{=typst}
 #set table(inset: (x: 4pt, y: 2.8pt))
@@ -303,7 +303,7 @@ AI models, providers, effort settings, lifecycle status, and CRediT contribution
 :::
 
 ::: {.exhibit-note}
-*Note.* Lifecycle status reflects `state/pipeline.json` during Stage 6C: Steps 1–5 and Stages 6A–6B are complete, Stage 6C is active (Stages 6D–6F scheduled for informed editorial review, final polish/packaging, and diff-scoped final gate), and Step 7 (cold clean-room replay) is pending.<!-- allow-num: 1, 5, 6, 7 --> ReviScope external-review roles ran during Step 2 as a partial review under tool-call audit (`provenance/reviscope.json`; Section E).
+*Note.* Lifecycle status reflects release packaging: analysis, auditing, drafting, editorial review, accuracy revision, and final polish are complete; diff-scoped final verification, independent cold clean-room replay (Step 7), and human sign-off remain pending. ReviScope external-review roles ran during planning as a partial review under tool-call audit (`provenance/reviscope.json`; Section E).
 :::
 
 ```{=typst}

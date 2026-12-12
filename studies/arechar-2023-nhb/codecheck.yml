@@ -3,19 +3,27 @@ version: https://codecheck.org.uk/spec/config/1.0/
 
 # Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
 paper:
-  title: "[[TO DRAFT: manuscript title]]"
+  title: "Pooled Truth-Discernment Associations and Sharing-Intention Effects Hold Across 16 Convenience Panels in Arechar et al. (2023), Whereas Country-Level Qualifiers and Fresh-Headline Crowd Thresholds Remain Unresolved"
   authors:
     - name: "AI Robustness Reproduction Team"
   reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
 
 manifest:
   - file: results/concordance.json
-    comment: "Reported values against the original code and the recode"
+    comment: "Reported values against the translated original code and the independent blind recode"
   - file: results/verdicts.json
-    comment: "Check and claim verdicts"
+    comment: "Computed check and claim verdicts with registered lock metadata"
+  - file: manuscript/figures/crowd-accuracy.png
+    comment: "Figure 1: Expected layperson crowd accuracy at 10 and 15 ratings with 95% headline-sampling intervals"
+  - file: manuscript/figures/country-associations.png
+    comment: "Figure 2: Pooled and per-country truth-discernment associations across 16 countries"
   - file: manuscript/rendered/manuscript.html
-    comment: "Manuscript"
+    comment: "Rendered manuscript (HTML)"
+  - file: manuscript/rendered/manuscript.pdf
+    comment: "Rendered manuscript (PDF)"
   - file: manuscript/rendered/supplement.html
-    comment: "Supplement"
+    comment: "Rendered supplement (HTML)"
+  - file: manuscript/rendered/supplement.pdf
+    comment: "Rendered supplement (PDF)"
   - file: manuscript/rendered/manuscript_with_supplement.pdf
     comment: "Combined review PDF (manuscript + supplement)"

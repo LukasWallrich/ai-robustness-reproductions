@@ -6,23 +6,23 @@ Taken from the [submission page](https://www.replicationresearch.org/about/submi
 |---|---|
 | Preprint on a non-commercial repository with a DOI | author |
 | Cover letter: preprint DOI, at least two reviewer suggestions, badges applied for, reporting guideline; optional results-blind review request (reproductions) | author |
-| Preregistration link, or a statement that the study was not preregistered; deviations discussed | |
-| Data, materials and code linked in the manuscript, or reasons why sharing is not feasible | |
-| Reproduction instructions linked in the manuscript | |
-| Social Impact & Responsibility subsection in the body | |
-| Conflicts of interest, funding and CRediT | author |
-| Transparency statement: sample size, exclusions, manipulations, measures; connection to the original authors | |
-| AI use with model names and versions; authors reviewed all parts | |
-| File-drawer statement | |
-| Original study and claim disclosed; reproduction extends the original analyses | |
+| Preregistration link, or a statement that the study was not preregistered; deviations discussed | Pre-registered before opening raw data on 2026-12-12 under Git tag `arechar-2023-nhb-tier1-lock` (GitHub release: `https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/arechar-2023-nhb-tier1-lock`); zero post-registration amendments; three retrospective diagnostics (`T2-01`–`T2-03`) labelled explicitly (Manuscript Protocol Registration; Supplement Section A Table S1 and Section D). |
+| Data, materials and code linked in the manuscript, or reasons why sharing is not feasible | Original OSF deposit (`https://osf.io/g65qu/`, `doi:10.1038/s41562-023-01641-6`) linked in Manuscript Statements (Data, Code and Reproducibility) with SHA-256 inventory (`intake/inventory.json`) and rights explanation (`intake/rights.md`: no reuse licence on OSF, so raw source files are referenced rather than mirrored); repository DOI placeholder left for human sponsor (`[[HUMAN SIGN-OFF: repository DOI]]`). |
+| Reproduction instructions linked in the manuscript | Linked in Manuscript Statements (Data, Code and Reproducibility) to `README.md`, `Makefile`, `env/renv.lock`, `env/render/renv.lock`, and `codecheck.yml` (`make verify`, `make restore`, `make check`, `make reproduce`). |
+| Social Impact & Responsibility subsection in the body | Manuscript Section 5.1 (`Social Impact and Responsibility`), addressing both real-world deployment/policy implications of this headline and epistemic/blinding risks of AI-authored reproductions. |
+| Conflicts of interest, funding and CRediT | author (placeholders in Manuscript Statements; model-specific CRediT table in Supplement Section F, Table S17). |
+| Transparency statement: sample size, exclusions, manipulations, measures; connection to the original authors | Manuscript Statements (`Transparency Statement`, following StaRT guidance, pointing to Section 2.1 and Tables S9 and S12 for full screening reconciliation and denominators); connection to original authors left for human sponsor (`Conflicts of Interest and Connection to Original Authors`). |
+| AI use with model names and versions; authors reviewed all parts | Manuscript Section 2.2, Statements (`AI Authorship and Author Contributions`), and Supplement Section F (Table S17 listing every model, provider, effort setting, lifecycle status, and CRediT contribution, plus recurring model-family disclosure and ReviScope breach audit in Section E); human review confirmation left for sponsor sign-off (`[[HUMAN SIGN-OFF: ...]]`). |
+| File-drawer statement | Manuscript Statements (`File-Drawer Statement`), reporting all eight registered checks, all three post-registration diagnostics, and all proposals considered and not run (Supplement Sections D and E); project-level attestation left for human sponsor. |
+| Original study and claim disclosed; reproduction extends the original analyses | Manuscript Title, Abstract, Sections 1–2, and Table 4 disclose @arechar2023 and all nine focal sub-claims plus two secondary diagnostics; computational reproduction (Section 3) is extended by eight pre-registered robustness checks and three retrospective diagnostics (Sections 4 and Supplement Sections C–D). |
 | No authorship overlap with the original article | author |
-| Rights to publish all figures, images and data; licences compatible with the deposit | |
-| Pre-submission checks (statcheck, non-cited replications, retracted references) | |
+| Rights to publish all figures, images and data; licences compatible with the deposit | All reproduction figures (`manuscript/figures/crowd-accuracy.png`, `manuscript/figures/country-associations.png`, and Supplement Figure S1) and code are newly authored from saved JSON outputs; raw OSF files and original author scripts carry no reuse licence and remain untracked (`intake/rights.md`). |
+| Pre-submission checks (statcheck, non-cited replications, retracted references) | All 18 references verified via Crossref API / publisher records (`review/reference_check.json`), including the Author Correction (`@arechar2023corr`) and Institute for Replication comment (`@lefoll2025`); automated render/numeric parity and prose audit pass with 0 hard failures (`results/render_receipt.json`, `results/prose_audit.json`); `verdict_engine.py verdicts --check` passes. |
 
 | Badge | Evidence | Apply? |
 |---|---|---|
-| Open Data | | author |
-| Open Materials | | author |
-| Open Code | | author |
-| Preregistered | needs a registration; the lock tag alone is self-attested | author |
-| Code works | external check; the local cold audit supports the application | author |
+| Open Data | Original data are publicly downloadable at `https://osf.io/g65qu/` (`intake/inventory.json` records SHA-256 digests); raw files are not mirrored due to absent OSF reuse licence (`intake/rights.md`). All derived JSON results are open in `results/`. | author |
+| Open Materials | Original survey instruments and codebook are publicly accessible at `https://osf.io/g65qu/`; reproduction protocol, registered plan (`protocol/`), and audit records (`review/`) are open in the repository. | author |
+| Open Code | All translated anchor code, independent recode, Tier 1/Tier 2 check scripts, figure scripts, and Quarto manuscript sources are open under `analysis/` and `manuscript/`, with pinned libraries in `env/renv.lock` and `env/render/renv.lock`. | author |
+| Preregistered | Pre-registered before opening raw data via Git tag `arechar-2023-nhb-tier1-lock` and GitHub release (`https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/arechar-2023-nhb-tier1-lock`); needs a formal external registry if required by the badge, as the Git lock tag alone is self-attested. | author |
+| Code works | `codecheck.yml`, `Makefile`, `replay.json`, and `README.md` are packaged for cold replay; local Step 7 cold clean-room audit pending prior to external CODECHECK application. | author |
