@@ -66,7 +66,8 @@ for entry in inv["files"]:
     p = Path(entry["path"])
     assert p.is_file(), f"Missing {p}"
     got = hashlib.sha256(p.read_bytes()).hexdigest()
-    assert got == entry["sha256"], f"Digest mismatch for {p}: {got} != {entry[\"sha256\"]}"
+    expected = entry["sha256"]
+    assert got == expected, f"Digest mismatch for {p}: {got} != {expected}"
     print("OK", p)
 for name in ("combined data OSF.dta", "manager survey data OSF.dta", "replication code.do", "41562_2023_1703_MOESM4_ESM.xlsx"):
     src = Path("data/raw/upstream") / name
