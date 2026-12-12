@@ -1,0 +1,4662 @@
+Supplement: Pooled Worker-Effort Reductions Under Stated Managerial Bias Withstand Analytical Checks in Five Online Experiments, While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unverified
+
+ 
+ 
+ 
+ 
+
+ 
+
+A. Registered Plan and Formal Scorecard
+
+The pre-registered analysis plan (protocol/tier1_plan.md) and machine-readable specification (protocol/checks.json) were locked prior to unsealing the raw participant files; Table S1 records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of Heiserman & Simpson (2023) (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published Nature Human Behaviour pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). 
+
+Every registered check uses a two-sided 95% directional rule oriented so that the claimed direction is positive, with rerun baseline estimate \(b_0\) (interval width \(w_0\)), alternative estimate \(b_1\) and interval \([lo, hi]\), and fixed descriptive benchmark \(\delta = 0.5 \times |b_0|\) (“half the rerun baseline estimate in this sample”, never a substantive smallest effect size of interest). Individual cells are classified deterministically by scripts/claim_rules.py as holds if \(lo > 0\) and \(b_1 \ge \delta\); weakened_smaller if \(lo > 0\) and \(b_1 < \delta\); weakened_uncertain if \(lo \le 0 \le hi\), \(hi \ge \delta\), and \((hi - lo) \le 1.5 \times w_0\); indeterminate if \(lo \le 0 \le hi\), \(hi \ge \delta\), and \((hi - lo) > 1.5 \times w_0\) (or if a cell is infeasible); and does_not_hold if \(hi < 0\) or if the interval spans zero and excludes \(\delta\). Each leg takes the weakest label among its required cells (all cells required for C1 and C3; single cell for C2). Claim-level ratings aggregate core legs sequentially by first match using the six-tier hierarchy in Table S2; sensitivity checks (T1-03 through T1-08, including prior-informed checks T1-03 and T1-07) and retrospective diagnostics (T2-01 through T2-03) never alter claim-level ratings. Table S3 lists the four focal claims and their combination logic, Table S4 presents the formal claim-level scorecard, Table S5 gives the complete specification of all eight registered checks, and Table S6 summarises the pre-result and final methodological positions on the eight contested original choices (B1–B8, none of which changed after observing results).
+
+Table S1: Registration record for the pre-registered robustness plan.
+
+Field
+
+Value
+
+Registration tag
+
+heiserman-2023-nhb-tier1-lock
+
+Git commit
+
+a28bea595dd44ca5a7b9e31980dda0db76c55784
+
+Locked (UTC)
+
+2026-12-12T12:25:30.771958+00:00
+
+GitHub release URL
+
+https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/heiserman-2023-nhb-tier1-lock
+
+Plan SHA-256
+
+b0964a6e8b92fa82aa8c69e77de5137cf5f3e21a085b96d1cfed18e8e0132da6
+
+Checks SHA-256
+
+e826e3dfdb78b6a59c1e9e308cd0c1223388b6c9656f15b90637e4507f0dc77a
+
+Note. Values are drawn from results/verdicts.json and protocol/registration_release.json. Both SHA-256 digests verified unchanged after execution (standards_changed_since_lock empty). 
+
+Table S2: Six-tier aggregation hierarchy applied sequentially to core legs (first match applies).
+
+Priority
+
+Condition (first match applies to core legs)
+
+Claim label
+
+1
+
+No eligible core leg, or every core leg infeasible
+
+Untested
+
+2
+
+At least one correction core leg classified as does_not_hold
+
+Not supported
+
+3
+
+At least one equally defensible core leg classified as does_not_hold
+
+Fragile
+
+4
+
+A correction core leg is indeterminate, or every core leg is indeterminate
+
+Indeterminate
+
+5
+
+Any core leg other than holds, or any unresolved threat recorded
+
+Qualified
+
+6
+
+Every core leg holds and no unresolved threats remain
+
+Robust
+
+Note. Applied mechanically by scripts/verdict_engine.py over core legs only. Sensitivity legs, changed-estimand checks, prior-informed equally defensible checks, and retrospective diagnostics never determine claim labels.
+
+Table S3: Focal claims, published journal and PDF page locations, data availability, and combination logic.
+
+Claim
+
+Plain-language claim
+
+Published location
+
+Availability
+
+Combination logic
+
+C1
+
+Under a manager with a stated category preference, both disadvantaged and advantaged workers put in less effort than workers whose manager has no preference.
+
+p. 1890 (PDF p. 1)
+
+Open
+
+holds if the pooled standardised mean difference in effort (Studies 1-5, mini meta-analysis) is negative for disadvantaged versus control and for advantaged versus control; both cells are required
+
+C2
+
+The effort reduction is larger for disadvantaged than for advantaged workers.
+
+p. 1890 (PDF p. 1)
+
+Open
+
+holds if the pooled standardised mean difference in effort, disadvantaged minus advantaged, is negative (Studies 1-5, mini meta-analysis)
+
+C3
+
+The effects of the manager’s preference on effort are mediated by how strongly workers believe effort affects their chance of reward.
+
+p. 1890 (PDF p. 1)
+
+Open
+
+holds if the indirect effect of condition on standardised effort through the standardised effort-reward slope is negative for the advantaged and for the disadvantaged contrast with control (Studies 2-5); both cells are required
+
+C4
+
+Shown that one arbitrary category works 12% more than the other, managers judge the harder-working category more competent and more deserving of workplace advancement.
+
+p. 1890 (PDF p. 1)
+
+Partial
+
+holds if the mean of each bipolar item (recoded -3 to +3) exceeds 0 for competence, warmth, hire, work with and promote or bonus; all are required
+
+Note. Claim wording and combination logic are frozen from protocol/checks.json. Published locations cite Nature Human Behaviour journal pages alongside PDF pages of intake/paper.pdf. Partial availability on C4 reflects twelve unreleased excluded managers in Study 6.
+
+Table S4: Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
+
+Claim
+
+Original claim
+
+Availability
+
+Reproduced (translated code)
+
+Formal rating
+
+Scope and unresolved threats
+
+C1
+
+Under a manager with a stated category preference, both disadvantaged and advantaged workers put in less effort than workers whose manager has no preference.
+
+Open
+
+36 / 39 exact, 3 material
+
+Qualified
+
+Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample; 79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records; The control screen promises the promotion to the highest contributor, while both preference screens announce a possible override of performance, add a Favored star and repeat the preference; no arm is equally discretionary but category-neutral, so the contrasts with control cannot separate category favouritism from the loss of a guaranteed performance rule. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2
+
+The effort reduction is larger for disadvantaged than for advantaged workers.
+
+Open
+
+2 / 6 exact, 2 minor, 2 material
+
+Qualified
+
+Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample; 79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C3
+
+The effects of the manager’s preference on effort are mediated by how strongly workers believe effort affects their chance of reward.
+
+Open
+
+50 / 56 exact, 4 minor, 2 material
+
+Qualified
+
+Withstood 1 of 1 core check: one mediator-to-effort slope imposed across conditions although control slopes sit near the ceiling. Not testable here: The effort-reward slope was measured, not randomised, and the mediation was not preregistered; no adjustment on the released fields identifies the mediator-effort path, and T1-06 reports a sensitivity value only; No measure of stress, negative affect, guilt or inequity aversion exists, so the unmediated remainder cannot be attributed to any pathway; A rating step is a change in hypothetical rank relative to fictitious co-workers (Studies 3-5) or two tokens (Study 2), and no field places a worker on that scale, so the perceived return to the next unit of effort at the margin a worker actually faced is unobserved; Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C4
+
+Shown that one arbitrary category works 12% more than the other, managers judge the harder-working category more competent and more deserving of workplace advancement.
+
+Partial
+
+33 / 35 exact, 2 material (+3 unavailable)
+
+Untested
+
+No eligible check tested this claim: no check passes the flip test: the testable choices in the manager file (single-sample t-tests on bounded items, two missing item responses, multiplicity, the randomised colour label) cannot plausibly reverse means of 1.08 to 1.69 with n = 107, and the threats that could change the claim (no comparison arm, unmeasured prior attitudes, 12 unreleased exclusions) cannot be tested from the released records.
+
+Note. Reproduction counts cover computable printed targets per claim under the translated original-code rerun (Section B); Study 6 has 3 unavailable recruitment-count targets. Formal ratings follow Table S2 and travel with their full scope sentences from results/verdicts.json.
+
+Table S5: Complete specification of all eight registered checks, standing, estimand relation, role, and blinding status.
+
+Check
+
+Claims
+
+Threat tested
+
+Single declared change
+
+Standing
+
+Estimand relation
+
+Role
+
+Blinding
+
+T1-01
+
+C1, C2
+
+between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis
+
+keep the workbook’s per-study effects, weights, pooling scale and pooled estimate; replace its variance with the Knapp-Hartung variance truncated at the anchor variance and its reference with t on 4 degrees of freedom
+
+Equally defensible
+
+Same estimand
+
+Core
+
+Outcome blind
+
+T1-02
+
+C3
+
+one mediator-to-effort slope imposed across conditions although control slopes sit near the ceiling
+
+add the condition by mediator interaction to the outcome model on the anchor rows and take the total natural indirect effect a_t(b + theta_t), with delta-method inference and a normal reference
+
+Equally defensible
+
+Same estimand
+
+Core
+
+Outcome blind
+
+T1-03
+
+C1, C2
+
+exclusions that follow assignment (manipulation check, suspicion) may select on the effort response
+
+drop only the sample == 1 restriction for rows with an observed condition and outcome, rebuild per-arm inputs from raw tokens and recomputed log attempts, and pass them through the same translated workbook formulas
+
+Equally defensible
+
+Changed estimand
+
+Separate
+
+Prior informed
+
+T1-04
+
+C3
+
+a difference in significance between two direct effects read as a difference in mechanism
+
+on the anchor full model, test the difference between the disadvantaged and advantaged direct effects directly (Wald t, classical OLS variance); nothing is re-specified
+
+Correction
+
+Diagnostic
+
+Separate
+
+Outcome blind
+
+T1-05
+
+C3
+
+the mediator is the difference between two heavily bounded endpoint ratings and ignores the interior of the performance range
+
+on anchor rows with complete rating profiles, replace the rebuilt full-range slope with the interior slope (one scenario dropped at each end), standardised identically, with effort unchanged
+
+Equally defensible
+
+Changed estimand
+
+Separate
+
+Outcome blind
+
+T1-06
+
+C3
+
+the manipulation also shifts the overall expected chance of reward, which flattens the endpoint slope on bounded scales and may affect effort directly
+
+add the within-study standardised reward level (s2_tokens_mean or bonus_chance) as a second mediator in the anchor’s linear system and take the slope-specific product
+
+Equally defensible
+
+Diagnostic
+
+Separate
+
+Outcome blind
+
+T1-07
+
+C1, C2
+
+the log scale replaced the preregistered raw-count models after review and the smaller contrasts depend on the scale
+
+replace each per-study standardised mean difference with the probability of superiority on raw tokens or raw attempts (midranks, placement-value variance), pooled by inverse-variance equal effects with a normal reference; the cell estimate is A - 0.5
+
+Equally defensible
+
+Changed estimand
+
+Separate
+
+Prior informed
+
+T1-08
+
+C1, C2
+
+the preregistered count of correct searches is unreported, and higher accuracy among the disadvantaged offsets part of their lower attempt count
+
+in the Studies 3-5 mixed model of within-study standardised raw attempts (code line 151), replace the outcome with within-study standardised score; model, sample, contrasts and inference unchanged
+
+Equally defensible
+
+Changed estimand
+
+Separate
+
+Outcome blind
+
+Note. Exact registered descriptions from protocol/checks.json. Core checks govern claim ratings in Table S4; separate checks are sensitivity or diagnostic analyses reported alongside focal claims. Checks overlapping Torka et al. (2026) are marked prior-informed and restricted to separate status.
+
+Table S6: Methodological positions on the eight contested original choices before and after viewing results.
+
+Choice
+
+Original choice
+
+Articulated alternative
+
+Claims
+
+Pre-result position
+
+Final position
+
+Methodological basis
+
+B1
+
+common-effect mini meta-analysis with a normal reference over five studies that differ in outcome and population
+
+keep the workbook’s per-study effects, weights, pooling scale and pooled estimate; replace its variance with the Knapp-Hartung variance truncated at the anchor variance and its reference with t on 4 degrees of freedom
+
+C1, C2
+
+Equally defensible
+
+Equally defensible
+
+The translated workbook formulas implement valid conditional common-effect inverse-variance inference for these five samples following Goh, Hall & Rosenthal (2016), with no internal variance error. Heterogeneity-adjusted Knapp-Hartung t inference is standard when synthesising a small number of heterogeneous studies, and no methodological consensus settles the choice at k = 5.
+
+B2
+
+KHB decomposition with one mediator-to-effort slope for all three conditions
+
+add the condition by mediator interaction to the outcome model on the anchor rows and take the total natural indirect effect a_t(b + theta_t), with delta-method inference and a normal reference
+
+C3
+
+Equally defensible
+
+Equally defensible
+
+Allowing an exposure-by-mediator interaction with natural-effect formulas is recommended in causal mediation analysis (Valeri & VanderWeele 2013; VanderWeele 2015) and is motivated by the control-arm ceiling, whereas the no-interaction KHB model is valid and more efficient when the interaction is absent. Methodological standing does not depend on the observed interaction size.
+
+B3
+
+analytic sample conditions on a composite flag that includes manipulation-check and suspicion failures
+
+drop only the sample == 1 restriction for rows with an observed condition and outcome, rebuild per-arm inputs from raw tokens and recomputed log attempts, and pass them through the same translated workbook formulas
+
+C1, C2, C3
+
+Equally defensible
+
+Equally defensible
+
+The screening rules were preregistered in Studies 4 and 5 and include pre-assignment attention and bot checks, but the composite flag also includes post-assignment manipulation-check and suspicion exclusions. Because check-level exclusion reasons are unreleased, neither the analytic sample nor the all-assigned sample is decisively preferred.
+
+B4
+
+different mechanisms read from a significant against a non-significant direct effect and from two percentages without intervals
+
+on the anchor full model, test the difference between the disadvantaged and advantaged direct effects directly (Wald t, classical OLS variance); nothing is re-specified
+
+C3
+
+Inferior
+
+Inferior
+
+Inferring a mechanistic contrast from one significant and one non-significant direct effect and two uncalibrated percentage shares is methodologically weaker than testing the direct-effect contrast directly and quantifying share uncertainty with Fieller intervals (Gelman & Stern 2006; Nieuwenhuis, Forstmann & Wagenmakers 2011), even with hedged prose.
+
+B5
+
+mediator scored as the endpoint difference per step (the average of adjacent differences)
+
+on anchor rows with complete rating profiles, replace the rebuilt full-range slope with the interior slope (one scenario dropped at each end), standardised identically, with effort unchanged
+
+C3
+
+Equally defensible
+
+Equally defensible
+
+Accounting confirms the stored slope matches the mean of available adjacent rating differences to float precision, including on incomplete profiles where one partial profile exceeds the complete-profile range. Choosing between the full-range endpoint difference and an interior-range slope reflects construct scope rather than an analytical error.
+
+B6
+
+single-mediator model that omits the co-manipulated overall reward level
+
+add the within-study standardised reward level (s2_tokens_mean or bonus_chance) as a second mediator in the anchor’s linear system and take the slope-specific product
+
+C3
+
+Equally defensible
+
+Equally defensible
+
+A single-mediator model directly represents the stated coupling hypothesis, while adding the co-manipulated reward level probes a rival pathway. Because both belief measures were collected concurrently without separate manipulation, neither specification identifies path-specific causal effects.
+
+B7
+
+log-transformed attempts adopted after review in place of the preregistered raw-count models, supported by information criteria compared across response scales
+
+replace each per-study standardised mean difference with the probability of superiority on raw tokens or raw attempts (midranks, placement-value variance), pooled by inverse-variance equal effects with a normal reference; the cell estimate is A - 0.5
+
+C1, C2
+
+Equally defensible
+
+Equally defensible
+
+Log-transformed OLS, raw-count or negative-binomial models, and transformation-invariant rank effects each have defensible statistical rationales for skewed bounded counts, with no decisive winner on scale choice alone. However, the supplement’s cross-scale AIC and BIC comparison without a Jacobian adjustment is not a valid statistical ground for choosing the log scale.
+
+B8
+
+attempts reported and the preregistered count of correct searches left out of every table
+
+in the Studies 3-5 mixed model of within-study standardised raw attempts (code line 151), replace the outcome with within-study standardised score; model, sample, contrasts and inference unchanged
+
+C1, C2
+
+Equally defensible
+
+Equally defensible
+
+Both total attempts and correct searches were preregistered in Studies 4 and 5; attempts operationalise voluntary work effort directly, whereas correct searches measure productive output benefiting the organisation. Neither operationalisation is decisively wrong, though omitting the preregistered output measure limits productivity conclusions.
+
+Note. Each contested choice (B1–B8) is counted once regardless of how many focal claims it touches. Positions rest on method and design alone (results/verdicts.json and review/judgements.json); zero positions changed after viewing empirical outcomes.
+
+B. Value-by-Value Concordance and Software Translation
+
+Concordance compares every printed statistic against both the translated original-code run (paper_vs_anchor) and the independent clean-room recode (paper_vs_recode). A value is classified as Exact if it lies within the printed rounding interval (\(\pm 0.5 \times 10^{-d}\) for \(d\) printed decimals; integer counts require exact equality) or satisfies a printed inequality. For stochastic estimators the rubric adds \(3 \times \mathrm{MCSE}\), though all 136 computable targets in this study are deterministic (121 printed-precision matches, 0 Monte Carlo-toleranced matches, and 0 convergence or diagnostic flags). Values outside the rounding interval that preserve sign and inferential conclusion within the larger of 5% or one printed unit are classified as Minor deviation; larger differences or sign/inference changes are Material discrepancy. Cross-implementation comparisons (anchor_vs_recode: 83 of 136 exact) apply deterministic numerical tolerance (\(\max(10^{-10}, 10^{-8} \max(|a|, |b|))\) for closed-form estimators). Three targets (p1_n_managers, tab1_s6_n_total, p8_s6_n_total, all equal to 119) are unavailable source records because the twelve excluded Study 6 managers were omitted from the OSF deposit (no formal data restriction applies).
+
+Because Stata 14.2 was unavailable in our reproducible environment, every executable line of original/replication code.do and all formula blocks of the publisher Excel workbook (41562_2023_1703_MOESM4_ESM.xlsx) were translated faithfully into pinned R 4.6.1 (analysis/01_anchor/). Table S7 documents the Stata/Excel-to-R software mappings, including preserved author-code errors (invalid random-effects syntax on poisson and nbreg lines 232 and 241, and empty-sample normality tests on lines 303 and 304) and the one-sample t test for the Study 6 work-outcomes composite described in Supplementary Table 25 but omitted from the released script. Table S8 defines the concise attribution keys referenced in the full 139-target value-by-value concordance (Table S9; zero unattributed non-exact comparisons).
+
+Table S7: Stata 14.2 and Excel workbook to R 4.6.1 software and estimator mapping (verified in analysis/01_anchor/PATCHES.md). 
+
+Original Stata 14.2 / Excel operation
+
+Pinned R 4.6.1 translation (analysis/01_anchor/)
+
+Released .dta files, if filters, factor i. and ##
+
+haven::read_dta() preserving Stata widened floats, missing-sorts-high semantics on study >= filters, and control = 1 factor reference
+
+reg y i.cond
+
+stats::lm() unweighted OLS with classical covariance and residual-df t inference
+
+mixed y i.cond ‖ study: and estat df, method(residual)
+
+lme4::lmer(REML = FALSE) Gaussian ML; joint observed Hessian via numDeriv::hessian (conditional boundary covariance when study variance = 0); normal z reference; residual df = N − rank
+
+poisson, nbreg, mepoisson, menbreg
+
+stats::glm(poisson) and MASS::glm.nb() with observed Hessian; base R 7-point adaptive Gauss–Hermite quadrature (lme4::GHrule + nlminb / L-BFGS-B retry) for mixed count models
+
+khb reg z_ln_effort i.cond ‖ z_slope, disentangle
+
+Three complete-case equations; helper residual variance divided by N (matching Stata sureg default); first-order product variance; normal z reference (verified against public khb source)
+
+margins and pwcompare, mcompare(bonferroni)
+
+Counterfactual design averages with covariance propagation; Bonferroni linear-predictor contrasts preserved in logs while Figure 2 p-values come from unadjusted OLS contrasts
+
+ttest (one-sample and Welch) and prtest
+
+Base R one-sample t test, unequal-variance Welch t test, and pooled two-sample proportion z test
+
+Publisher Excel workbook (tokens and ln_numbersearches)
+
+XML formula graph verified against cached cells (max error = 0, tolerance 1e-6); pooled two-group SD, Cohen’s d, inverse-variance weights, literal 1.96 CI bounds, two-sided normal p
+
+Preserved author-code errors and omissions
+
+Retained failing lines 232 & 241 (invalid ‖ study: on poisson/nbreg), empty-sample sktest lines 303–304; added SI Table 25 work-outcomes composite t test omitted from do-file
+
+Note. Double vertical bars (‖) denote Stata’s || random-effects and khb separator syntax. Translation fidelity was audited against published tables, cached workbook cells, and public khb source formulas (analysis/01_anchor/PATCHES.md).
+
+Table S8: Key to attributed and unresolved causes referenced in Table S9.
+
+Key
+
+Attributed or unresolved cause
+
+K1
+
+The printed count matches all flagged rows. The fitted models exclude the unassigned Study 1 row with no outcome. The caption’s counting convention remains unresolved.
+
+K2
+
+Replacing the shipped standardised log effort with the recode’s rebuilt score on the same rows reproduces the small OLS test difference.
+
+K3
+
+Unresolved. The full-model statistic misses print with both sets of standardised scores. Reduced-model and helper variance choices do not affect this statistic.
+
+K4
+
+Replacing the shipped standardised effort and slope in turn with the recode’s within-arm pooled-SD scores reproduces the difference on identical mediation rows.
+
+K5
+
+The recode rebuilds standardised effort and omits the residualised mediator from the reduced equation, changing its residual variance and test.
+
+K6
+
+Unresolved. Both implementations include all complete mediation rows across Studies 2–5. The caption matches the analytic search-study count before mediator deletion, which does not identify its source.
+
+K7
+
+Unresolved. The release includes retained managers only. Recruitment totals cannot be checked.
+
+K8
+
+Counting all released rows versus requiring assignment changes the total by the unassigned Study 1 row. The abstract matches the former and Table 1 the latter.
+
+K9
+
+Substituting the mean of adjacent rating differences for the stored Study 2 slope reproduces the small differences in the same regression.
+
+K10
+
+ML with normal inference matches print. The recode uses REML and residual-df t inference, moving the upper limit across a rounding boundary.
+
+K11
+
+Changing ML to REML on the same rows accounts for the standard error difference.
+
+K12
+
+Unresolved. ML and REML yield the same control mean to printed precision. Truncation could account for the printed value.
+
+K13
+
+Unresolved. The bivariate fit is close but misses the printed coefficient. Adjusting for condition and rebuilding the scores moves the recode further away.
+
+K14
+
+Adding condition indicators to the bivariate regression and then rebuilding each standardised score reproduces the recode on the same Study 2 rows.
+
+K15
+
+The recode adds two condition indicators to the bivariate association on identical rows, reducing the residual degrees of freedom.
+
+K16
+
+The recode adjusts the bivariate association for condition, rebuilds both scores, and uses REML and residual-df t inference. Sequential substitutions reproduce the change.
+
+K17
+
+Unresolved. The printed residual degrees of freedom exceed the search-study sample. Neither the released bivariate model nor adjustment for condition recovers them.
+
+K18
+
+Holding the estimate and standard error fixed, the workbook’s literal critical value and the recode’s normal quantile reproduce the respective interval limits.
+
+K19
+
+Unresolved. Both the cached workbook result and rebuilt inputs yield the same rounded lower bound. Switching critical values does not recover print.
+
+K20
+
+Unresolved. The log sheet and both row-based reruns agree at the precision of Supplementary Table 8. The different main-text estimate has no established source.
+
+K21
+
+Unresolved. The discussion gives an approximate magnitude. Its rounding convention or choice of underlying contrast is undocumented.
+
+K22
+
+Substituting available-item means centred after averaging for the shipped centred composites reproduces the small one-sample differences.
+
+K23
+
+Unresolved. Neither the arithmetic nor geometric mean ratio on the Study 4 analytic sample recovers the stated vignette percentage.
+
+K24
+
+Rebuilding the standardised fields and changing the mediator helper covariance from the translated system divisor to residual degrees of freedom reproduces the difference.
+
+K25
+
+Replacing shipped effort with the recode’s within-arm pooled-SD score changes the reduced coefficient. Dropping the residualised mediator leaves the coefficient unchanged.
+
+Note. Cause keys (K1–K25) are generated directly from results/concordance.json attributions (protocol/concordance_causes.yaml and results/tier2/T2-01.json through T2-02.json). Every non-exact comparison in Table S9 carries at least one cause key.
+
+Table S9: Value-by-value concordance of all 139 reported targets against the translated original code and the independent clean-room recode (cause keys defined in Table S8).
+
+Target ID
+
+Claim
+
+Printed
+
+Translated
+
+Recode
+
+Vs. translated
+
+Vs. recode
+
+Cause key
+
+fig1_s2_n
+
+C3
+
+96
+
+96
+
+96
+
+Exact
+
+Exact
+
+—
+
+fig1_s35_n
+
+C3
+
+844
+
+844
+
+844
+
+Exact
+
+Exact
+
+—
+
+fig2_meta_adv_p
+
+C1
+
+0.003
+
+0.003
+
+0.003
+
+Exact
+
+Exact
+
+—
+
+fig2_meta_dis_p
+
+C1
+
+< 0.001
+
+2e-10
+
+2e-10
+
+Exact
+
+Exact
+
+—
+
+fig2_meta_n
+
+C1
+
+1,042
+
+1041
+
+1041
+
+Material discrepancy
+
+Material discrepancy
+
+K1
+
+fig2_s1_adv_p
+
+C1
+
+0.079
+
+0.079
+
+0.079
+
+Exact
+
+Exact
+
+—
+
+fig2_s1_dis_p
+
+C1
+
+< 0.001
+
+1.67e-04
+
+1.67e-04
+
+Exact
+
+Exact
+
+—
+
+fig2_s1_n
+
+C1
+
+102
+
+101
+
+101
+
+Material discrepancy
+
+Material discrepancy
+
+K1
+
+fig2_s2_adv_p
+
+C1
+
+0.256
+
+0.256
+
+0.256
+
+Exact
+
+Exact
+
+—
+
+fig2_s2_dis_p
+
+C1
+
+0.001
+
+0.001
+
+0.001
+
+Exact
+
+Exact
+
+—
+
+fig2_s2_n
+
+C1
+
+96
+
+96
+
+96
+
+Exact
+
+Exact
+
+—
+
+fig2_s3_adv_p
+
+C1
+
+0.593
+
+0.593
+
+0.593
+
+Exact
+
+Exact
+
+K2
+
+fig2_s3_dis_p
+
+C1
+
+0.228
+
+0.228
+
+0.228
+
+Exact
+
+Exact
+
+K2
+
+fig2_s3_n
+
+C1
+
+68
+
+68
+
+68
+
+Exact
+
+Exact
+
+—
+
+fig2_s4_adv_p
+
+C1
+
+0.046
+
+0.046
+
+0.046
+
+Exact
+
+Exact
+
+K2
+
+fig2_s4_dis_p
+
+C1
+
+< 0.001
+
+3.08e-04
+
+3.08e-04
+
+Exact
+
+Exact
+
+K2
+
+fig2_s4_n
+
+C1
+
+258
+
+258
+
+258
+
+Exact
+
+Exact
+
+—
+
+fig2_s5_adv_p
+
+C1
+
+0.250
+
+0.250
+
+0.250
+
+Exact
+
+Exact
+
+K2
+
+fig2_s5_dis_p
+
+C1
+
+0.002
+
+0.002
+
+0.002
+
+Exact
+
+Exact
+
+—
+
+fig2_s5_n
+
+C1
+
+518
+
+518
+
+518
+
+Exact
+
+Exact
+
+—
+
+fig3_adv_full_p
+
+C3
+
+0.601
+
+0.597
+
+0.614
+
+Minor deviation
+
+Minor deviation
+
+K3, K4
+
+fig3_adv_reduced_p
+
+C3
+
+0.015
+
+0.015
+
+0.016
+
+Exact
+
+Material discrepancy
+
+K5
+
+fig3_dis_full_p
+
+C3
+
+0.004
+
+0.004
+
+0.004
+
+Exact
+
+Exact
+
+K4
+
+fig3_dis_reduced_p
+
+C3
+
+< 0.001
+
+1.22e-08
+
+1.88e-08
+
+Exact
+
+Exact
+
+K5
+
+fig3_n
+
+C3
+
+844
+
+939
+
+939
+
+Material discrepancy
+
+Material discrepancy
+
+K6
+
+fig4_competence_p
+
+C4
+
+< 0.001
+
+1.76e-22
+
+1.76e-22
+
+Exact
+
+Exact
+
+—
+
+fig4_n
+
+C4
+
+107
+
+107
+
+107
+
+Exact
+
+Exact
+
+—
+
+fig4_warmth_p
+
+C4
+
+< 0.001
+
+1.67e-06
+
+1.67e-06
+
+Exact
+
+Exact
+
+—
+
+fig4_workoutcomes_p
+
+C4
+
+< 0.001
+
+4.42e-31
+
+4.42e-31
+
+Exact
+
+Exact
+
+—
+
+p1_n_managers
+
+C4
+
+119
+
+—
+
+—
+
+Source record unavailable
+
+Source record unavailable
+
+K7
+
+p1_n_total_s1_5
+
+C1
+
+1,184
+
+1184
+
+1183
+
+Exact
+
+Material discrepancy
+
+K8
+
+p2_n_analytic_s1_5
+
+C1
+
+1,041
+
+1041
+
+1041
+
+Exact
+
+Exact
+
+—
+
+p3_s2_slope_adv_b
+
+C3
+
+−0.17
+
+−0.165
+
+−0.165
+
+Exact
+
+Exact
+
+—
+
+p3_s2_slope_adv_ci_hi
+
+C3
+
+−0.04
+
+−0.037
+
+−0.037
+
+Exact
+
+Exact
+
+K9
+
+p3_s2_slope_adv_ci_lo
+
+C3
+
+−0.29
+
+−0.294
+
+−0.294
+
+Exact
+
+Exact
+
+K9
+
+p3_s2_slope_adv_df
+
+C3
+
+93
+
+93
+
+93
+
+Exact
+
+Exact
+
+—
+
+p3_s2_slope_adv_p
+
+C3
+
+0.012
+
+0.012
+
+0.012
+
+Exact
+
+Exact
+
+K9
+
+p3_s2_slope_ctrl_mean
+
+C3
+
+0.75
+
+0.753
+
+0.753
+
+Exact
+
+Exact
+
+K9
+
+p3_s2_slope_dis_b
+
+C3
+
+−0.25
+
+−0.253
+
+−0.253
+
+Exact
+
+Exact
+
+—
+
+p3_s2_slope_dis_ci_hi
+
+C3
+
+−0.12
+
+−0.123
+
+−0.123
+
+Exact
+
+Exact
+
+K9
+
+p3_s2_slope_dis_ci_lo
+
+C3
+
+−0.38
+
+−0.384
+
+−0.384
+
+Exact
+
+Exact
+
+—
+
+p3_s2_slope_dis_df
+
+C3
+
+93
+
+93
+
+93
+
+Exact
+
+Exact
+
+—
+
+p3_s2_slope_dis_p
+
+C3
+
+< 0.001
+
+2.11e-04
+
+2.11e-04
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_adv_b
+
+C3
+
+−6.12
+
+−6.124
+
+−6.124
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_adv_ci_hi
+
+C3
+
+−5.05
+
+−5.047
+
+−5.044
+
+Exact
+
+Minor deviation
+
+K10
+
+p3_s35_slope_adv_ci_lo
+
+C3
+
+−7.20
+
+−7.201
+
+−7.205
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_adv_df
+
+C3
+
+840
+
+840
+
+840
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_adv_p
+
+C3
+
+< 0.001
+
+7.63e-29
+
+6.5e-27
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_adv_se
+
+C3
+
+0.55
+
+0.550
+
+0.551
+
+Exact
+
+Exact
+
+K11
+
+p3_s35_slope_ctrl_mean
+
+C3
+
+22.17
+
+22.178
+
+22.178
+
+Minor deviation
+
+Minor deviation
+
+K12
+
+p3_s35_slope_dis_b
+
+C3
+
+−8.00
+
+−7.995
+
+−7.995
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_dis_ci_hi
+
+C3
+
+−6.92
+
+−6.921
+
+−6.918
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_dis_ci_lo
+
+C3
+
+−9.07
+
+−9.070
+
+−9.073
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_dis_df
+
+C3
+
+840
+
+840
+
+840
+
+Exact
+
+Exact
+
+—
+
+p3_s35_slope_dis_p
+
+C3
+
+< 0.001
+
+3.24e-48
+
+5.19e-43
+
+Exact
+
+Exact
+
+—
+
+p4_med_adv_pct
+
+C3
+
+76.8%
+
+76.770
+
+77.841
+
+Exact
+
+Minor deviation
+
+K4
+
+p4_med_dis_pct
+
+C3
+
+43.2%
+
+43.243
+
+43.795
+
+Exact
+
+Minor deviation
+
+K4
+
+p4_med_s2_slope_beta
+
+C3
+
+0.40
+
+0.409
+
+0.311
+
+Minor deviation
+
+Material discrepancy
+
+K13, K14
+
+p4_med_s2_slope_ci_hi
+
+C3
+
+0.61
+
+0.607
+
+0.508
+
+Exact
+
+Material discrepancy
+
+K14
+
+p4_med_s2_slope_ci_lo
+
+C3
+
+0.21
+
+0.210
+
+0.114
+
+Exact
+
+Material discrepancy
+
+K14
+
+p4_med_s2_slope_df
+
+C3
+
+94
+
+94
+
+92
+
+Exact
+
+Minor deviation
+
+K15
+
+p4_med_s2_slope_p
+
+C3
+
+< 0.001
+
+9.18e-05
+
+0.002
+
+Exact
+
+Material discrepancy
+
+K14
+
+p4_med_s35_slope_beta
+
+C3
+
+0.18
+
+0.178
+
+0.147
+
+Exact
+
+Material discrepancy
+
+K16
+
+p4_med_s35_slope_ci_hi
+
+C3
+
+0.24
+
+0.237
+
+0.214
+
+Exact
+
+Material discrepancy
+
+K16
+
+p4_med_s35_slope_ci_lo
+
+C3
+
+0.12
+
+0.120
+
+0.081
+
+Exact
+
+Material discrepancy
+
+K16
+
+p4_med_s35_slope_df
+
+C3
+
+936
+
+841
+
+839
+
+Material discrepancy
+
+Material discrepancy
+
+K17, K15
+
+p4_med_s35_slope_p
+
+C3
+
+< 0.001
+
+2.51e-09
+
+1.54e-05
+
+Exact
+
+Exact
+
+—
+
+p4_meta_adv_ctrl_ci_hi
+
+C1
+
+−0.08
+
+−0.077
+
+−0.077
+
+Exact
+
+Exact
+
+K18
+
+p4_meta_adv_ctrl_ci_lo
+
+C1
+
+−0.38
+
+−0.375
+
+−0.375
+
+Exact
+
+Exact
+
+K18
+
+p4_meta_adv_ctrl_d
+
+C1
+
+−0.23
+
+−0.226
+
+−0.226
+
+Exact
+
+Exact
+
+—
+
+p4_meta_adv_ctrl_p
+
+C1
+
+0.003
+
+0.003
+
+0.003
+
+Exact
+
+Exact
+
+—
+
+p4_meta_dis_adv_ci_hi
+
+C2
+
+−0.12
+
+−0.123
+
+−0.123
+
+Exact
+
+Exact
+
+K18
+
+p4_meta_dis_adv_ci_lo
+
+C2
+
+−0.43
+
+−0.425
+
+−0.425
+
+Minor deviation
+
+Minor deviation
+
+K19, K18
+
+p4_meta_dis_adv_d
+
+C2
+
+−0.25
+
+−0.274
+
+−0.274
+
+Material discrepancy
+
+Material discrepancy
+
+K20
+
+p4_meta_dis_adv_p
+
+C2
+
+< 0.001
+
+3.66e-04
+
+3.66e-04
+
+Exact
+
+Exact
+
+—
+
+p4_meta_dis_ctrl_ci_hi
+
+C1
+
+−0.34
+
+−0.338
+
+−0.338
+
+Exact
+
+Exact
+
+K18
+
+p4_meta_dis_ctrl_ci_lo
+
+C1
+
+−0.64
+
+−0.640
+
+−0.640
+
+Exact
+
+Exact
+
+K18
+
+p4_meta_dis_ctrl_d
+
+C1
+
+−0.49
+
+−0.489
+
+−0.489
+
+Exact
+
+Exact
+
+—
+
+p4_meta_dis_ctrl_p
+
+C1
+
+< 0.001
+
+2e-10
+
+2e-10
+
+Exact
+
+Exact
+
+—
+
+p4_n_analytic_s1_5
+
+C1
+
+1,041
+
+1041
+
+1041
+
+Exact
+
+Exact
+
+—
+
+p5_disc_adv_d_approx
+
+C2
+
+0.30
+
+0.226
+
+0.226
+
+Material discrepancy
+
+Material discrepancy
+
+K21
+
+p5_disc_dis_d_approx
+
+C2
+
+0.50
+
+0.489
+
+0.489
+
+Minor deviation
+
+Minor deviation
+
+K21
+
+p5_s6_competence_b
+
+C4
+
+1.08
+
+1.075
+
+1.075
+
+Exact
+
+Exact
+
+K22
+
+p5_s6_competence_ci_hi
+
+C4
+
+1.25
+
+1.246
+
+1.246
+
+Exact
+
+Exact
+
+K22
+
+p5_s6_competence_ci_lo
+
+C4
+
+0.90
+
+0.904
+
+0.904
+
+Exact
+
+Exact
+
+—
+
+p5_s6_competence_df
+
+C4
+
+106
+
+106
+
+106
+
+Exact
+
+Exact
+
+—
+
+p5_s6_competence_p
+
+C4
+
+< 0.001
+
+1.76e-22
+
+1.76e-22
+
+Exact
+
+Exact
+
+—
+
+p5_s6_hire_b
+
+C4
+
+1.67
+
+1.673
+
+1.673
+
+Exact
+
+Exact
+
+—
+
+p5_s6_hire_ci_hi
+
+C4
+
+1.88
+
+1.883
+
+1.883
+
+Exact
+
+Exact
+
+—
+
+p5_s6_hire_ci_lo
+
+C4
+
+1.46
+
+1.463
+
+1.463
+
+Exact
+
+Exact
+
+—
+
+p5_s6_hire_df
+
+C4
+
+106
+
+106
+
+106
+
+Exact
+
+Exact
+
+—
+
+p5_s6_hire_p
+
+C4
+
+< 0.001
+
+1.42e-29
+
+1.42e-29
+
+Exact
+
+Exact
+
+—
+
+p5_s6_promote_b
+
+C4
+
+1.69
+
+1.692
+
+1.692
+
+Exact
+
+Exact
+
+—
+
+p5_s6_promote_ci_hi
+
+C4
+
+1.90
+
+1.896
+
+1.896
+
+Exact
+
+Exact
+
+—
+
+p5_s6_promote_ci_lo
+
+C4
+
+1.49
+
+1.487
+
+1.487
+
+Exact
+
+Exact
+
+—
+
+p5_s6_promote_df
+
+C4
+
+106
+
+106
+
+106
+
+Exact
+
+Exact
+
+—
+
+p5_s6_promote_p
+
+C4
+
+< 0.001
+
+7.94e-31
+
+7.94e-31
+
+Exact
+
+Exact
+
+—
+
+p5_s6_stim_pct
+
+C4
+
+12%
+
+10.594
+
+10.594
+
+Material discrepancy
+
+Material discrepancy
+
+K23
+
+p5_s6_warmth_b
+
+C4
+
+0.43
+
+0.427
+
+0.427
+
+Exact
+
+Exact
+
+K22
+
+p5_s6_warmth_ci_hi
+
+C4
+
+0.59
+
+0.594
+
+0.594
+
+Exact
+
+Exact
+
+K22
+
+p5_s6_warmth_ci_lo
+
+C4
+
+0.26
+
+0.260
+
+0.260
+
+Exact
+
+Exact
+
+K22
+
+p5_s6_warmth_df
+
+C4
+
+106
+
+106
+
+106
+
+Exact
+
+Exact
+
+—
+
+p5_s6_warmth_p
+
+C4
+
+< 0.001
+
+1.67e-06
+
+1.67e-06
+
+Exact
+
+Exact
+
+—
+
+p5_s6_workwith_b
+
+C4
+
+1.42
+
+1.421
+
+1.421
+
+Exact
+
+Exact
+
+—
+
+p5_s6_workwith_ci_hi
+
+C4
+
+1.65
+
+1.653
+
+1.653
+
+Exact
+
+Exact
+
+—
+
+p5_s6_workwith_ci_lo
+
+C4
+
+1.19
+
+1.188
+
+1.188
+
+Exact
+
+Exact
+
+—
+
+p5_s6_workwith_df
+
+C4
+
+106
+
+106
+
+106
+
+Exact
+
+Exact
+
+—
+
+p5_s6_workwith_p
+
+C4
+
+< 0.001
+
+1.03e-21
+
+1.03e-21
+
+Exact
+
+Exact
+
+—
+
+p8_s6_n_analytic
+
+C4
+
+107
+
+107
+
+107
+
+Exact
+
+Exact
+
+—
+
+p8_s6_n_total
+
+C4
+
+119
+
+—
+
+—
+
+Source record unavailable
+
+Source record unavailable
+
+K7
+
+p8_s6_stim_pct
+
+C4
+
+12%
+
+10.594
+
+10.594
+
+Material discrepancy
+
+Material discrepancy
+
+K23
+
+stab15_log_adv_diff_b
+
+C3
+
+−.15
+
+−0.147
+
+−0.148
+
+Exact
+
+Exact
+
+K4
+
+stab15_log_adv_diff_p
+
+C3
+
+< .001
+
+4.81e-06
+
+3.78e-06
+
+Exact
+
+Exact
+
+K24
+
+stab15_log_adv_diff_se
+
+C3
+
+.03
+
+0.032
+
+0.032
+
+Exact
+
+Exact
+
+K24
+
+stab15_log_adv_full_b
+
+C3
+
+−.04
+
+−0.045
+
+−0.042
+
+Exact
+
+Exact
+
+K4
+
+stab15_log_adv_full_se
+
+C3
+
+.08
+
+0.084
+
+0.084
+
+Exact
+
+Exact
+
+K4
+
+stab15_log_adv_reduced_b
+
+C3
+
+−.19
+
+−0.192
+
+−0.191
+
+Exact
+
+Exact
+
+K25
+
+stab15_log_adv_reduced_se
+
+C3
+
+.08
+
+0.079
+
+0.080
+
+Exact
+
+Exact
+
+K5
+
+stab15_log_dis_diff_b
+
+C3
+
+−.19
+
+−0.194
+
+−0.196
+
+Exact
+
+Minor deviation
+
+K4
+
+stab15_log_dis_diff_p
+
+C3
+
+< .001
+
+2.18e-06
+
+1.65e-06
+
+Exact
+
+Exact
+
+K24
+
+stab15_log_dis_diff_se
+
+C3
+
+.04
+
+0.041
+
+0.041
+
+Exact
+
+Exact
+
+K24
+
+stab15_log_dis_full_b
+
+C3
+
+−.25
+
+−0.255
+
+−0.251
+
+Exact
+
+Exact
+
+K4
+
+stab15_log_dis_full_se
+
+C3
+
+.08
+
+0.088
+
+0.087
+
+Minor deviation
+
+Minor deviation
+
+K3, K4
+
+stab15_log_dis_reduced_b
+
+C3
+
+−.45
+
+−0.449
+
+−0.447
+
+Exact
+
+Exact
+
+K25
+
+stab15_log_dis_reduced_se
+
+C3
+
+.08
+
+0.079
+
+0.079
+
+Exact
+
+Exact
+
+K5
+
+stab25_workoutcomes_mean
+
+C4
+
+1.60
+
+1.595
+
+1.595
+
+Exact
+
+Exact
+
+—
+
+stab25_workoutcomes_se
+
+C4
+
+.10
+
+0.097
+
+0.097
+
+Exact
+
+Exact
+
+—
+
+tab1_s1_n_analytic
+
+C1
+
+101
+
+101
+
+101
+
+Exact
+
+Exact
+
+—
+
+tab1_s1_n_total
+
+C1
+
+101
+
+102
+
+101
+
+Material discrepancy
+
+Exact
+
+K8
+
+tab1_s2_n_analytic
+
+C1
+
+96
+
+96
+
+96
+
+Exact
+
+Exact
+
+—
+
+tab1_s2_n_total
+
+C1
+
+103
+
+103
+
+103
+
+Exact
+
+Exact
+
+—
+
+tab1_s3_n_analytic
+
+C1
+
+68
+
+68
+
+68
+
+Exact
+
+Exact
+
+—
+
+tab1_s3_n_total
+
+C1
+
+68
+
+68
+
+68
+
+Exact
+
+Exact
+
+—
+
+tab1_s4_n_analytic
+
+C1
+
+258
+
+258
+
+258
+
+Exact
+
+Exact
+
+—
+
+tab1_s4_n_total
+
+C1
+
+306
+
+306
+
+306
+
+Exact
+
+Exact
+
+—
+
+tab1_s5_n_analytic
+
+C1
+
+518
+
+518
+
+518
+
+Exact
+
+Exact
+
+—
+
+tab1_s5_n_total
+
+C1
+
+605
+
+605
+
+605
+
+Exact
+
+Exact
+
+—
+
+tab1_s6_n_analytic
+
+C4
+
+107
+
+107
+
+107
+
+Exact
+
+Exact
+
+—
+
+tab1_s6_n_total
+
+C4
+
+119
+
+—
+
+—
+
+Source record unavailable
+
+Source record unavailable
+
+K7
+
+Note. Printed values derive from reconciled intake (intake/original_values.yaml); translated and recode columns come from results/repro_anchor.json and results/repro_recode.json. Cause keys map to Table S8 (— denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked Source record unavailable.
+
+C. Full Results and Operational Specifications of Registered Checks
+
+Table S10 reports every labelled cell across all eight registered checks (19 cells across 12 legs). All 19 cells passed their pre-registered verification gates on the primary route without triggering fallback F1 (glmmTMB in T1-08).
+
+Operational specifications supporting full reproducibility are as follows. For the mini meta-analysis checks (T1-01, T1-03, T1-07), the XML formula graph of workbook sheet tokens and ln_numbersearches reproduced all cached study and pooled cells with zero discrepancy (max_cache_error = 0.00, gate tolerance 10−6), and recomputed log(numbersearches) matched ln_numbersearches within 8.8e-08 (tolerance 10−5). In T1-01, truncated Knapp–Hartung variance \(V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])\) matched metafor::rma.uni(method = "EE", test = "adhoc") within 2.2e-16 and Study 5’s condition/majority mapping audit found 0 conflicts alongside 79 full-row repeats (69 in Study 1, 10 in Study 2, zero in Studies 3–5). In T1-07, probability of superiority \(A = P(Y_{\mathrm{ref}} > Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})\) used midranks and placement-value variance \(S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}\), pooled by inverse-variance equal effects, with baseline Cohen’s d mapped via \(\Phi(-d/\sqrt{2}) - 0.5\) (reversing CI endpoints for the decreasing transform). 
+
+For the mediation checks (T1-02, T1-04, T1-05, T1-06), all baseline and alternative OLS systems satisfied decomposition and total-effect identities within 10−8, and all three stratified bootstraps (Mersenne-Twister / Inversion / Rejection, study-by-condition strata, quantile type 7; seeds 20,261,212 with B = 5,000, 20,261,213 with B = 20,000, and 20,261,214 with B = 5,000) completed with zero failed draws. Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced the shipped standardised variables within 10−5, checks T1-05, T1-06, and T1-08 applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (rebuilt_both = TRUE) while reporting shipped-field reruns alongside. In T1-08, both lme4::lmer(REML = FALSE) fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), as expected for within-study mean-centred outcomes. Table S11 details the study-by-arm exclusion flows and rank-order checks (T1-03), Table S12 compiles secondary mediation diagnostics (T1-02, T1-04, T1-05, T1-06), and Table S13 and Table S14 detail Studies 3–5 attempts versus preregistered correct searches and per-attempt accuracy (T1-08). 
+
+Table S10: Every labelled comparison across all eight registered checks, with rerun baselines, alternatives, descriptive benchmarks, routes, and computed cell and leg labels.
+
+Leg
+
+Role
+
+Comparison
+
+Rerun baseline [95% CI]
+
+Alternative [95% CI]
+
+Benchmark delta
+
+Route
+
+Cell label
+
+Leg label
+
+T1-01-C1
+
+Core
+
+Disadvantaged − control
+
+−0.489 [−0.640, −0.338]
+
+−0.489 [−0.782, −0.196]
+
+0.245
+
+Primary
+
+holds
+
+holds
+
+T1-01-C1
+
+Core
+
+Advantaged − control
+
+−0.226 [−0.375, −0.077]
+
+−0.226 [−0.437, −0.015]
+
+0.113
+
+Primary
+
+holds
+
+holds
+
+T1-01-C2
+
+Core
+
+Disadvantaged − advantaged
+
+−0.274 [−0.425, −0.123]
+
+−0.274 [−0.487, −0.060]
+
+0.137
+
+Primary
+
+holds
+
+holds
+
+T1-02-C3
+
+Core
+
+Advantaged indirect (TNIE)
+
+−0.147 [−0.210, −0.084]
+
+−0.191 [−0.297, −0.084]
+
+0.074
+
+Primary
+
+holds
+
+holds
+
+T1-02-C3
+
+Core
+
+Disadvantaged indirect (TNIE)
+
+−0.194 [−0.274, −0.114]
+
+−0.213 [−0.347, −0.079]
+
+0.097
+
+Primary
+
+holds
+
+holds
+
+T1-03-C1
+
+Separate
+
+Disadvantaged − control
+
+−0.489 [−0.640, −0.338]
+
+−0.471 [−0.613, −0.329]
+
+0.245
+
+Primary
+
+holds
+
+holds
+
+T1-03-C1
+
+Separate
+
+Advantaged − control
+
+−0.226 [−0.375, −0.077]
+
+−0.249 [−0.389, −0.108]
+
+0.113
+
+Primary
+
+holds
+
+holds
+
+T1-03-C2
+
+Separate
+
+Disadvantaged − advantaged
+
+−0.274 [−0.425, −0.123]
+
+−0.231 [−0.371, −0.091]
+
+0.137
+
+Primary
+
+holds
+
+holds
+
+T1-04-C3
+
+Separate
+
+Direct difference (dis − adv)
+
+−0.210 [−0.367, −0.053]
+
+−0.210 [−0.367, −0.053]
+
+0.105
+
+Primary
+
+holds
+
+holds
+
+T1-05-C3
+
+Separate
+
+Advantaged interior indirect
+
+−0.146 [−0.207, −0.084]
+
+−0.186 [−0.268, −0.104]
+
+0.073
+
+Primary
+
+holds
+
+holds
+
+T1-05-C3
+
+Separate
+
+Disadvantaged interior indirect
+
+−0.193 [−0.271, −0.115]
+
+−0.218 [−0.314, −0.123]
+
+0.096
+
+Primary
+
+holds
+
+holds
+
+T1-06-C3
+
+Separate
+
+Advantaged slope | level
+
+−0.142 [−0.204, −0.081]
+
+−0.143 [−0.204, −0.081]
+
+0.071
+
+Primary
+
+holds
+
+holds
+
+T1-06-C3
+
+Separate
+
+Disadvantaged slope | level
+
+−0.189 [−0.268, −0.110]
+
+−0.190 [−0.268, −0.111]
+
+0.095
+
+Primary
+
+holds
+
+holds
+
+T1-07-C1
+
+Separate
+
+Disadvantaged − control
+
+0.135 [0.095, 0.175]
+
+0.136 [0.095, 0.177]
+
+0.068
+
+Primary
+
+holds
+
+holds
+
+T1-07-C1
+
+Separate
+
+Advantaged − control
+
+0.063 [0.022, 0.105]
+
+0.068 [0.025, 0.111]
+
+0.032
+
+Primary
+
+holds
+
+holds
+
+T1-07-C2
+
+Separate
+
+Disadvantaged − advantaged
+
+0.077 [0.035, 0.118]
+
+0.070 [0.027, 0.113]
+
+0.038
+
+Primary
+
+holds
+
+holds
+
+T1-08-C1
+
+Separate
+
+Disadvantaged − control
+
+−0.309 [−0.471, −0.146]
+
+−0.252 [−0.415, −0.089]
+
+0.154
+
+Primary
+
+holds
+
+weakened_uncertain
+
+T1-08-C1
+
+Separate
+
+Advantaged − control
+
+−0.151 [−0.314, 0.012]
+
+−0.116 [−0.280, 0.047]
+
+0.075
+
+Primary
+
+weakened_uncertain
+
+weakened_uncertain
+
+T1-08-C2
+
+Separate
+
+Disadvantaged − advantaged
+
+−0.158 [−0.323, 0.007]
+
+−0.135 [−0.301, 0.030]
+
+0.079
+
+Primary
+
+weakened_uncertain
+
+weakened_uncertain
+
+Note. In T1-07, cell estimates are reported as \(A - 0.5\) in the positive direction (higher raw effort in the reference arm: control for the first two contrasts, advantaged for the third); all other cells are negative in the claimed direction. Benchmark \(\delta\) equals half the same-sample rerun baseline estimate in each cell (descriptive only). All 19 cells passed primary verification gates without fallback (results/tier1/T1-01.json–T1-08.json, results/verdicts.json). 
+
+Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus restored effort means, and strict control > advantaged > disadvantaged ordering (T1-03).
+
+Study
+
+Condition
+
+N assigned
+
+Analytic
+
+Excluded
+
+Exclusion rate
+
+Fisher p
+
+Retained mean
+
+Restored mean
+
+Strict order (before / after)
+
+Study 1
+
+Control
+
+34
+
+34
+
+0
+
+0.0%
+
+1.000
+
+6.74
+
+6.74
+
+Yes / Yes
+
+Study 1
+
+Advantaged
+
+32
+
+32
+
+0
+
+0.0%
+
+—
+
+5.53
+
+5.53
+
+—
+
+Study 1
+
+Disadvantaged
+
+35
+
+35
+
+0
+
+0.0%
+
+—
+
+4.14
+
+4.14
+
+—
+
+Study 2
+
+Control
+
+34
+
+30
+
+4
+
+11.8%
+
+.301
+
+6.83
+
+6.82
+
+Yes / Yes
+
+Study 2
+
+Advantaged
+
+35
+
+34
+
+1
+
+2.9%
+
+—
+
+6.00
+
+5.97
+
+—
+
+Study 2
+
+Disadvantaged
+
+34
+
+32
+
+2
+
+5.9%
+
+—
+
+4.38
+
+4.53
+
+—
+
+Study 3
+
+Control
+
+23
+
+23
+
+0
+
+0.0%
+
+1.000
+
+2.57
+
+2.57
+
+Yes / Yes
+
+Study 3
+
+Advantaged
+
+22
+
+22
+
+0
+
+0.0%
+
+—
+
+2.40
+
+2.40
+
+—
+
+Study 3
+
+Disadvantaged
+
+23
+
+23
+
+0
+
+0.0%
+
+—
+
+2.21
+
+2.21
+
+—
+
+Study 4
+
+Control
+
+103
+
+91
+
+12
+
+11.7%
+
+.307
+
+2.36
+
+2.38
+
+Yes / Yes
+
+Study 4
+
+Advantaged
+
+101
+
+85
+
+16
+
+15.8%
+
+—
+
+2.10
+
+2.04
+
+—
+
+Study 4
+
+Disadvantaged
+
+102
+
+82
+
+20
+
+19.6%
+
+—
+
+1.88
+
+1.93
+
+—
+
+Study 5
+
+Control
+
+200
+
+178
+
+22
+
+11.0%
+
+.124
+
+2.20
+
+2.20
+
+Yes / Yes
+
+Study 5
+
+Advantaged
+
+204
+
+167
+
+37
+
+18.1%
+
+—
+
+2.10
+
+2.09
+
+—
+
+Study 5
+
+Disadvantaged
+
+201
+
+173
+
+28
+
+13.9%
+
+—
+
+1.93
+
+1.92
+
+—
+
+Note. Counts cover all 1,183 assigned workers with observed effort (omitting the single unassigned Study 1 row). Fisher p tests independence of exclusion status across the three arms within each study (shown once per study on the control row). Retained and restored means are raw tokens in Studies 1–2 and natural-log number-search attempts in Studies 3–5 (results/tier1/T1-03.json).
+
+Table S12: Secondary mediation diagnostics from T1-02, T1-04, T1-05, and T1-06 (interaction tests, bootstraps, Fieller intervals, per-step rating contrasts, reward-level indirect effects, and confounding threshold).
+
+Check
+
+Diagnostic quantity
+
+Estimate
+
+95% interval
+
+Test / note
+
+T1-02
+
+Interaction 2-df F test (condition × slope)
+
+1.032
+
+—
+
+df = 2, 933; p = .357
+
+T1-02
+
+Advantaged TNIE (stratified bootstrap, B = 5,000)
+
+−0.191
+
+[−0.305, −0.083]
+
+0 / 5,000 failed
+
+T1-02
+
+Disadvantaged TNIE (stratified bootstrap, B = 5,000)
+
+−0.213
+
+[−0.364, −0.071]
+
+0 / 5,000 failed
+
+T1-02
+
+Advantaged PNIE
+
+−0.090
+
+[−0.191, 0.012]
+
+p = .083
+
+T1-02
+
+Advantaged mean natural indirect effect
+
+−0.140
+
+[−0.215, −0.065]
+
+Average of PNIE and TNIE
+
+T1-02
+
+Disadvantaged PNIE
+
+−0.118
+
+[−0.251, 0.015]
+
+p = .081
+
+T1-02
+
+Disadvantaged mean natural indirect effect
+
+−0.166
+
+[−0.261, −0.070]
+
+Average of PNIE and TNIE
+
+T1-02
+
+Studies 3–5 subset advantaged TNIE (n = 843)
+
+−0.158
+
+[−0.273, −0.044]
+
+Strictly negative
+
+T1-02
+
+Studies 3–5 subset disadvantaged TNIE (n = 843)
+
+−0.218
+
+[−0.365, −0.070]
+
+Strictly negative
+
+T1-04
+
+Indirect-effect difference (dis − adv)
+
+−0.047
+
+[−0.078, −0.015]
+
+p = .003
+
+T1-04
+
+Advantaged mediated share (Fieller set, B = 20,000)
+
+76.8%
+
+[34.0%, 320.9%]
+
+Bounded; overlaps 50%
+
+T1-04
+
+Disadvantaged mediated share (Fieller set, B = 20,000)
+
+43.2%
+
+[22.7%, 75.2%]
+
+Bounded; overlaps 50%
+
+T1-04
+
+Difference in mediated shares (dis − adv, pp)
+
+−33.5
+
+[−234.3, −0.2]
+
+Non-negative adv total draws: 0.42%
+
+T1-05
+
+Shipped-score indirect on bridge, advantaged (n = 934)
+
+−0.151
+
+[−0.215, −0.088]
+
+Matches shipped all-rows fit
+
+T1-05
+
+Shipped-score indirect on bridge, disadvantaged (n = 934)
+
+−0.199
+
+[−0.279, −0.118]
+
+Matches shipped all-rows fit
+
+T1-05
+
+Studies 3–5 step 1 (much lower → lower): adv / dis
+
++9.59 / +3.55
+
+[7.52, 11.65] / [1.48, 5.61]
+
+Percentage points (endpoint)
+
+T1-05
+
+Studies 3–5 step 2 (lower → same): adv / dis
+
+−6.18 / −14.36
+
+[−9.24, −3.12] / [−17.42, −11.30]
+
+Percentage points (interior)
+
+T1-05
+
+Studies 3–5 step 3 (same → higher): adv / dis
+
+−28.17 / −25.84
+
+[−31.46, −24.87] / [−29.14, −22.54]
+
+Percentage points (interior)
+
+T1-05
+
+Studies 3–5 step 4 (higher → much higher): adv / dis
+
++0.44 / +5.11
+
+[−2.02, 2.91] / [2.65, 7.58]
+
+Percentage points (endpoint)
+
+T1-06
+
+Reward-level indirect effect, advantaged
+
++0.013
+
+[−0.056, 0.081]
+
+p = .713
+
+T1-06
+
+Reward-level indirect effect, disadvantaged
+
+−0.013
+
+[−0.080, 0.055]
+
+p = .713
+
+T1-06
+
+Mediator correlation r(slope, level)
+
+0.040
+
+Arms: −0.13 (ctrl), −0.43 (adv), 0.38 (dis)
+
+All |r| < 0.95 gate
+
+T1-06
+
+Confounding threshold ρ* (ACME = 0)
+
+0.160
+
+—
+
+Residual correlation eliminating linear indirect effects
+
+Note. All diagnostics come from the pooled Studies 2–5 mediation sample (n = 939), except the Studies 3–5 subset (n = 843) and complete-profile bridge (n = 934). TNIE = total natural indirect effect; PNIE = pure natural indirect effect; pp = percentage points; ACME = average causal mediation effect (results/tier1/T1-02.json, T1-04.json, T1-05.json, T1-06.json).
+
+Table S13: Studies 3–5 attempts versus preregistered correct searches across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (T1-08, n = 844).
+
+Model
+
+Outcome
+
+Disadvantaged − control
+
+Advantaged − control
+
+Disadvantaged − advantaged
+
+Mixed ML (within-study SD, shipped)
+
+Total attempts
+
+−0.31 [−0.47, −0.15], p < .001
+
+−0.15 [−0.32, 0.01], p = .070
+
+−0.16 [−0.32, 0.01], p = .063
+
+Mixed ML (within-study SD, rebuilt)
+
+Total attempts
+
+−0.31 [−0.47, −0.15], p < .001
+
+−0.15 [−0.31, 0.01], p = .070
+
+−0.16 [−0.32, 0.01], p = .061
+
+Mixed ML (within-study SD, rebuilt)
+
+Correct searches
+
+−0.25 [−0.41, −0.09], p = .002
+
+−0.12 [−0.28, 0.05], p = .163
+
+−0.14 [−0.30, 0.03], p = .109
+
+Mixed ML (unstandardised count)
+
+Total attempts
+
+−2.54 [−3.87, −1.22], p < .001
+
+−1.25 [−2.57, 0.08], p = .066
+
+−1.30 [−2.64, 0.05], p = .058
+
+Mixed ML (unstandardised count)
+
+Correct searches
+
+−1.55 [−2.56, −0.54], p = .003
+
+−0.72 [−1.73, 0.30], p = .166
+
+−0.83 [−1.86, 0.19], p = .112
+
+Negative binomial (study FE, log link)
+
+Total attempts
+
+−0.22 [−0.34, −0.10], p < .001
+
+−0.10 [−0.22, 0.02], p = .092
+
+−0.12 [−0.24, 0.00], p = .052
+
+Negative binomial (study FE, log link)
+
+Correct searches
+
+−0.20 [−0.33, −0.07], p = .003
+
+−0.09 [−0.22, 0.04], p = .188
+
+−0.11 [−0.24, 0.02], p = .111
+
+Study 3 OLS (within-study SD, n = 68)
+
+Correct searches
+
+−0.65 [−1.23, −0.08], p = .025
+
+−0.06 [−0.64, 0.51], p = .824
+
+−0.59 [−1.17, −0.01], p = .045
+
+Study 4 OLS (within-study SD, n = 258)
+
+Correct searches
+
+−0.27 [−0.57, 0.03], p = .080
+
+−0.16 [−0.46, 0.13], p = .282
+
+−0.10 [−0.41, 0.20], p = .498
+
+Study 5 OLS (within-study SD, n = 518)
+
+Correct searches
+
+−0.19 [−0.40, 0.02], p = .074
+
+−0.10 [−0.31, 0.11], p = .352
+
+−0.09 [−0.30, 0.12], p = .403
+
+Note. Negative values denote lower attempts or fewer correct searches in the first-named arm. Standardised models use within-study SD units; unstandardised models are raw search counts; negative-binomial models report log-rate differences with study fixed effects (FE). Intervals are two-sided 95% confidence intervals (results/tier1/T1-08.json).
+
+Table S14: Mean per-attempt search accuracy (proportion correct) by study and condition in Studies 3–5 (T1-08).
+
+Study
+
+Control
+
+Advantaged
+
+Disadvantaged
+
+Study 3 (students, n = 68)
+
+56.3%
+
+65.3%
+
+50.6%
+
+Study 4 (mTurk, n = 258)
+
+67.9%
+
+72.1%
+
+72.1%
+
+Study 5 (mTurk, n = 518)
+
+70.2%
+
+69.0%
+
+73.3%
+
+Note. Computed across the real-effort analytic sample (n = 844) as mean ratio of correct searches to total attempts per participant (results/tier1/T1-08.json). Outcomes share participants with Table S13.
+
+D. Retrospective Post-Registration Diagnostics
+
+Three retrospective diagnostic tickets (T2-01, T2-02, T2-03) were opened after registration (protocol/tier2_tickets.md) to investigate cross-implementation concordance differences, Study 4 stimulus and count-model discrepancies raised during post-lock review, and sensitivity to the out-of-range Study 5 mediator record located by T1-05. None of these retrospective analyses alters any registered check or claim rating (Table S15).
+
+Specifically, T2-01 replaced one convention at a time on identical rows to show that all 53 machine-tolerance differences between the translated original code and clean-room recode trace cleanly to condition adjustment in the separate slope regressions, rebuilt within-arm standardisation, REML versus ML with t versus z reference, and unresidualised OLS reduced-model variance. T2-02 verified on Study 4’s analytic sample (n = 258) that neither the arithmetic mean ratio (10.59%, 95% CI [−12.52%, 39.82%]) nor the geometric mean ratio (24.03%, 95% CI [−6.02%, 63.70%]) recovers the 12% stimulus cited for Study 6, and that Study 4’s recomputed Poisson SEs (0.044 and 0.046) and NB2 SEs (0.108 and 0.109) match the opposite columns in Supplementary Table 9a while each model’s printed Wald p values match its own column. T2-03 confirmed that removing the incomplete Study 5 control record with stored slope 32.5 (n = 938) leaves both common-slope (−0.15, 95% CI [−0.21, −0.08] advantaged; −0.19, 95% CI [−0.28, −0.11] disadvantaged) and interaction (−0.19, 95% CI [−0.30, −0.08] advantaged; −0.21, 95% CI [−0.35, −0.08] disadvantaged) indirect effects virtually unchanged. Table S16 records the post-lock triage of all ten data-aware external candidates (PX-01 through PX-10), none of which was promoted to a registered check. 
+
+Table S15: Retrospective diagnostic tickets opened after registration (results/tier2/T2-01.json to T2-03.json).
+
+Ticket
+
+Trigger
+
+Question
+
+Status
+
+Retrospective finding
+
+T2-01
+
+Concordance flags differences between the translated estimates and the independent recode.
+
+Which changes in scoring, specification and inference account for the rerun differences?
+
+Confirmed
+
+The recode adjusts the slope association for condition and changes standardisation and variance conventions in the decomposition.
+
+T2-02
+
+The stimulus gap differs from both reruns and the count standard errors appear inconsistent with the tests.
+
+Do mean ratios recover the stimulus gap and do the count standard errors match the opposite model?
+
+Confirmed
+
+Neither mean ratio recovers the stated gap, and the standard errors match the opposite columns while the Wald tests match their own.
+
+T2-03
+
+The shipped mediator includes an out-of-range slope on an incomplete control profile.
+
+Do the common and arm-specific indirect effects remain negative after deleting the affected record?
+
+Confirmed
+
+All indirect effects remain negative with intervals below zero after deletion.
+
+Note. All three tickets are retrospective post-registration diagnostics executed after unsealing raw data; none alters any registered check or formal claim rating in Table S4.
+
+Table S16: Post-lock triage of data-aware external review candidates (protocol/postlock_external_candidates.md).
+
+Candidate
+
+Topic
+
+Post-lock disposition
+
+PX-01
+
+Condition-specific exclusion denominators and timing
+
+Observable worker flow covered in T1-03; pre-assignment logs and excluded managers unavailable
+
+PX-02
+
+Incompatible mediation N (844) and slope df (936)
+
+Estimation samples and residual df reconciled in T2-01 and translated rerun
+
+PX-03
+
+Unidentified Study 4 calculation for 12% Study 6 stimulus
+
+Tested retrospectively in T2-02 (neither arithmetic 10.59% nor geometric 24.03% recovers 12%)
+
+PX-04
+
+Claim that Study 6 managers lacked prior discriminatory attitudes
+
+Untestable from released data; logged as unresolved threat on C4
+
+PX-05
+
+Claim that Study 6 demonstrated a self-fulfilling prophecy
+
+Untestable from released data; logged as unresolved threat on C4
+
+PX-06
+
+Observational mediation causal attribution and unmeasured stress
+
+Untestable from released data; residual sensitivity ρ* reported in T1-06
+
+PX-07
+
+Study 4 SI Table 9a Poisson vs. NB2 standard errors and p-values
+
+Tested retrospectively in T2-02 (SEs match opposite columns while Wald p-values match own)
+
+PX-08
+
+Incompatible descriptions of random effects and standardisation in mediation
+
+Model conventions and scoring reconciled in T2-01
+
+PX-09
+
+Omission of preregistered correct-search counts
+
+Tested in registered check T1-08 (outcome-blind from paper and SI)
+
+PX-10
+
+Cross-scale AIC/BIC ranking without Jacobian adjustment
+
+Recorded under choice B7; transformation invariance tested in T1-07
+
+Note. Candidates PX-01 through PX-10 originated from ReviScope consistency findings classified as data-aware after one verification call fetched the live OSF file listing (Section E). None was promoted to a registered check. 
+
+E. Considered, Not Run, External Review, and Dissent
+
+During planning, prior published reproducibility findings (Torka et al., 2026) were available in intake/prior_knowledge.md (not withheld); any check overlapping those findings (T1-03 and T1-07) was explicitly marked prior-informed and restricted to sensitivity status so it could not alter claim-level verdicts. Independent paper-only review was executed online using ReviScope (0.5.0a1, profile social_psychology, reviewer gpt-6.2-sol, verifier claude-opus-5-5) on the article and supplement PDFs; the run finished partially (all nine review modules and verification stages completed, while two final editorial/reader aggregation stages hit an upstream payload limit). An independent cross-vendor audit of all 682 recorded ReviScope tool calls (provenance/reviscope.json) verified that shared upstream mapping was clean and zero calls accessed the publisher workbook or Torka et al. (2026), while documenting two boundary breaches: one consistency-verification call (verification-consistency-4#28) fetched the live OSF repository file listing, contaminating all 11 consistency findings as data-aware (routed strictly to post-lock triage as PX-01 through PX-10, with one additional finding beyond the cap of ten), and one excluded non-methodological leaf stage (verification-social_psychology_context-1#37–#40) downloaded replication code.do. All 46 remaining eligible methodological findings stayed outcome-blind, supplying the 10 pre-lock external candidates (X-01 through X-10). No external candidate was adopted as a standalone check because five overlapped memo proposals (X-03, X-04, X-05, X-07, X-10, with X-03/X-10 per-step contrasts added as a reported table in T1-05), four named untestable design limits already logged as unresolved threats (X-01, X-02, X-06, X-09), and one (X-08) was cut as literature positioning outside empirical re-estimation. 
+
+Table S17 attributes every registered check to its proposing blinded memos (now revealed to model and focus), prior knowledge, and external candidates; Table S18 lists every proposal considered and not run; and Table S19 records all twelve planning disagreements and their resolutions.
+
+Table S17: Origin and blinding status of each registered check, attributing blinded planning memos to their revealed models and focuses.
+
+Check
+
+Proposed in
+
+Blinding status
+
+T1-01
+
+Memo A (gemini-4-neon, design); Memo B (gpt-6.3-astra, data); Memo C (claude-opus-5-5, inference)
+
+Outcome blind
+
+T1-02
+
+Memo A (gemini-4-neon, design); Memo B (gpt-6.3-astra, data); Memo C (claude-opus-5-5, inference)
+
+Outcome blind
+
+T1-03
+
+Memo B (gpt-6.3-astra, data); Memo C (claude-opus-5-5, inference); Prior published critique
+
+Prior informed
+
+T1-04
+
+Memo C (claude-opus-5-5, inference); Memo B (gpt-6.3-astra, data)
+
+Outcome blind
+
+T1-05
+
+Memo B (gpt-6.3-astra, data); Memo A (gemini-4-neon, design); X-03; X-10
+
+Outcome blind
+
+T1-06
+
+Memo A (gemini-4-neon, design); Memo B (gpt-6.3-astra, data)
+
+Outcome blind
+
+T1-07
+
+Memo C (claude-opus-5-5, inference); Prior published critique
+
+Prior informed
+
+T1-08
+
+Memo A (gemini-4-neon, design)
+
+Outcome blind
+
+Note. Memo authorship was blinded during Stage 2 synthesis and revealed after execution from protocol/proposals/memo_map.json. Prior-informed checks overlap Torka et al. (2026) and are restricted to sensitivity status. 
+
+Table S18: Proposals and external candidates considered during planning and not executed as registered checks.
+
+Proposal
+
+Reason not run
+
+MA-5: equivalence test for SC4 at +/-0.20 SD
+
+no informed margin: the generic small-effect benchmark is not defended for a category-size interaction on log effort and a share of the paper’s own effects is estimated from the same sample; SC4 stays untested
+
+MA-5 companion and MC-T11: cond x s5_majority on the slope
+
+cannot discriminate: a one-SD re-coupling implies an effort shift below one standard error of the Study 5 interaction, and the exclusion restriction is doubtful
+
+MB-5: share of managers endorsing both competence and work outcomes (C4)
+
+fails the flip test: with standardised means of 1.18 to 1.60 a prevalence test against one half has no plausible outcome that contradicts the claim
+
+MA-3 Leg 3B: rho* sensitivity as its own check
+
+in a linear model it re-expresses the anchor’s partial association and has no outcome against the claim; reported inside T1-06
+
+MA-3: demographic-adjusted Studies 4-5 mediation refit
+
+changes the sample and adds nine covariates at once, and the demographics do not measure the named confounders
+
+MA-1: stated-versus-real meta-regression and Paule-Mandel fallback
+
+five estimates in a 2-versus-3 split cannot discriminate, and the closed-form label cell needs no fallback
+
+MA-1: REML random effects as the label cell of T1-01
+
+changes weights and point estimate together with the variance; reported inside T1-01
+
+MA-2: HC3 Wald tests; MB-4: joint bootstrap as a second core check for C3
+
+HC variants in a large unclustered sample are theatre, and no condition was shown under which a first-order interval for a product fails at n near 940; the bootstrap is reported in T1-02 and T1-04
+
+MA-3: all-levels OLS slope
+
+with five equally spaced levels it puts weight 0.8 on the endpoint difference and barely departs from the published score
+
+Leave-one-study-out, pooled negative binomial, study effects in KHB
+
+already reported in prior knowledge and SI Tables 9a and 17
+
+Tobit for the token ceiling
+
+censoring attenuates contrasts and cannot create them
+
+Equivalence tests for SC2 and for the advantaged direct effect
+
+no informed margin; T1-04 addresses the latter through a direct contrast
+
+De-duplication sensitivity
+
+without a participant key it would down-weight common legitimate responses; duplicate groups are tabulated by study in the anchor audit
+
+Study 6: colour-label moderation, non-managers, ceiling shares
+
+none can reverse means of 1.08 to 1.69 with n = 107, and averaging over a randomised label is the design’s purpose
+
+Jacobian-adjusted information criteria as a check
+
+bears on the justification for the log scale, not on a claim estimate; recorded under choice B7
+
+X-01 and X-09: control contrasts bundle favouritism with reward discretion
+
+limit the data cannot test, already raised by memo B’s scan: no category-neutral discretionary arm exists; unresolved threat on C1
+
+X-02: mediator-effort confounding
+
+limit the data cannot test, already raised by all three memos; unresolved threat on C3, with rho* reported in T1-06
+
+X-03 and X-10: the slope is an endpoint difference
+
+already covered by T1-05 (memo B) and, for compression by a level shift, T1-06 (memo A); their per-step contrasts are added to T1-05 as a reported table
+
+X-04: exclusion flow and post-assignment loss
+
+already covered by T1-03 (memos B and C); the Study 6 exclusions are unreleased and the sample-total differences are reproduction items
+
+X-05: incompatible sample descriptions for the mediation
+
+already covered by memo A’s note: code line 271 has no study restriction, the anchor reports n by study and the Fig. 3 label is a reproduction item
+
+X-06: Study 6 does not test the feedback loop
+
+limit the data cannot test, already raised by all three memos; unresolved threats on C4
+
+X-07: accuracy over self-selected attempts and total correct output
+
+total correct searches are already covered by T1-08 (memo A); accuracy on the compulsory first search needs search-by-search records, which are unreleased
+
+X-08: prior experiments on beneficiary effort
+
+cut: it concerns how the paper positions its contribution, no code or schema evidence bears on it, and no estimate behind a focal claim would change
+
+Note. Drawn verbatim from protocol/checks.json (considered_not_run). MA/MB/MC denote planning Memos A, B, and C; X-01–X-10 denote outcome-blind ReviScope pre-lock candidates; SC2/SC4 denote secondary claims in the registered plan.
+
+Table S19: Recorded planning disagreements and resolutions from protocol/checks.json.
+
+Disagreement
+
+Resolution
+
+Standing of T1-01: memo A argues correction with REML random effects; memos B and C argue equally defensible conditional on the original weights
+
+planned as equally defensible; REML with Hartung-Knapp inference is a reported cell
+
+Standing, estimand and inference of T1-02: memo A argues correction, the mean of the two natural indirect effects and BCa bootstrap; memo C argues equally defensible, the total natural indirect effect and the delta method
+
+planned as memo C’s; memo A’s quantities are reported cells
+
+Memo B proposed joint-bootstrap inference on the indirect effects as a second core check for C3
+
+kept as reported cells of T1-02 and T1-04
+
+SC4: memo A would test it at +/-0.20 SD; memos B and C hold that no informed margin exists
+
+left untested
+
+C4: memo B proposed a joint-prevalence check; memos A and C proposed none
+
+left untested
+
+Value of rho*: memo A treats it as a diagnostic leg; memo C holds that it adds little beyond the printed coefficient
+
+reported inside T1-06 without a rule
+
+T1-05: memo C regards mediator construction as a measurement note that cannot flip C3; memos A and B treat it as testable
+
+kept as a separate check
+
+Standing of T1-04: the shortlist lists it as a diagnostic without a standing
+
+set to correction for the inferential step only, on cited consensus; the leg is diagnostic and separate, so no claim label depends on it
+
+Label inference in T1-06: memo A specified a BCa bootstrap
+
+the delta method sets the label so that only the model changes; the bootstrap interval is reported
+
+Gate in T1-07: memo C required at least 20 rows per arm
+
+replaced by at least two rows per arm with a finite positive variance, because Study 3 has 68 rows in three arms
+
+Anchor of T1-08: memo A’s primary anchor was the pooled negative binomial model, which cannot run as written
+
+the standardised raw-attempts mixed model (code line 151) is the label anchor; the unstandardised pair and a negative binomial pair with study fixed effects are reported
+
+Study 5 condition mapping: the shortlist promotes it as a gate on every anchor
+
+planned as an anchor audit that reports conflicts and opens a Tier 2 ticket, because a cell gate would discard evidence over an auxiliary field the original analysis never used
+
+Note. All twelve disagreements arose during Stage 2 blinded plan synthesis prior to unsealing raw outcome data and were adjudicated by the synthesis model (2B) before protocol lock. 
+
+F. Environment, AI Roles, and CRediT Contributions
+
+Table S20 documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in state/pipeline.json. Downstream editorial review substages and cold clean-room replay (7) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). Table S21 lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (env/renv.lock) and rendering library lockfile (env/render/renv.lock) are archived in the repository with restoration commands in env/restore.sh and README.md. 
+
+Table S20: AI models, providers, effort settings, stage status, and CRediT contributions by pipeline role.
+
+Role
+
+Provider
+
+Model
+
+Effort
+
+Stage status
+
+CRediT contribution
+
+coordinator
+
+antigravity
+
+gemini-4-neon
+
+xhigh
+
+Active (orchestration)
+
+Project administration, Supervision
+
+1A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Completed
+
+Data curation, Software (environment)
+
+1B
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Completed
+
+Conceptualization (claims and targets)
+
+2A-design
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Methodology (design and theory threats)
+
+2A-data
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Completed
+
+Methodology (data-processing threats)
+
+2A-inference
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Completed
+
+Methodology (inference threats)
+
+reviscope-reviewer
+
+codex
+
+gpt-6.2-sol
+
+high
+
+Completed
+
+Methodology (independent paper-only review)
+
+reviscope-verifier
+
+claude
+
+claude-opus-5-5
+
+high
+
+Completed
+
+Validation (external review verification)
+
+2B
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Completed
+
+Methodology (plan synthesis and registration)
+
+2C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Validation (pre-registration audit)
+
+3A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Completed
+
+Formal analysis (original-code rerun)
+
+3B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Software, Validation (independent recode)
+
+4A
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Completed
+
+Formal analysis, Software, Visualization
+
+4B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Validation (independent analysis audit)
+
+5
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Writing – original draft
+
+6A
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Writing – review & editing (first editorial pass)
+
+6B
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Scheduled (downstream)
+
+Writing – review & editing (accuracy & spine audit)
+
+6C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Scheduled (downstream)
+
+Writing – review & editing (canonical accuracy revision)
+
+6D
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Scheduled (downstream)
+
+Writing – review & editing (informed editorial review)
+
+6E
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Scheduled (downstream)
+
+Writing – review & editing, Data curation (final polish & packaging)
+
+6F
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Scheduled (downstream)
+
+Validation (diff-scoped final gate)
+
+7
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Scheduled (downstream)
+
+Validation (cold clean-room replay)
+
+Note. Roles are ordered chronologically by pipeline stage from state/pipeline.json. Stage 6 substage completion tracks recorded editorial artefacts in review/editorial/; human sign-off responsibilities remain pending until final release. 
+
+Table S21: Primary pinned R analysis and reporting packages (complete 89-package lockfile archived in env/renv.lock).
+
+Package
+
+Version
+
+haven
+
+2.5.5
+
+readxl
+
+1.5.0
+
+metafor
+
+5.0-1
+
+lme4
+
+2.0-6
+
+glmmTMB
+
+1.1.14
+
+MASS
+
+7.3-66
+
+numDeriv
+
+2016.8-1.1
+
+jsonlite
+
+2.0.0
+
+dplyr
+
+1.2.1
+
+knitr
+
+1.52
+
+yaml
+
+2.3.12
+
+Note. Versions are read directly from env/packages.json recorded at analysis runtime under R 4.6.1. Full dependency trees live in env/renv.lock and env/render/renv.lock.
+
+References
+
+Heiserman, N., & Simpson, B. (2023). Discrimination reduces work effort of those who are disadvantaged and those who are advantaged by it. Nature Human Behaviour, 7(11), 1890–1898. https://doi.org/10.1038/s41562-023-01703-9
+
+Torka, A.-K., Wallrich, L., & Wang, J. (2026). Computational reproducibility of Heiserman & Simpson (2023) (I4R Discussion Paper Series No. 288). Institute for Replication (I4R). https://hdl.handle.net/10419/339569
