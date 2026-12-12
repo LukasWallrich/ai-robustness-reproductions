@@ -1,0 +1,110 @@
+---
+title: "Supplement: [[TO DRAFT: manuscript title]]"
+format:
+  html: default
+  typst: default
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("setup.R")
+```
+
+# A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
+
+The registered plan is `protocol/tier1_plan.md`; @tbl-s-lock identifies the registered tag and digest (plus GitHub release URL where published). [[TO DRAFT: amendments with dates (or a sentence stating there were none), and the complete registered decision-rule hierarchy including cell-level labels (`holds`, `weakened_smaller`, `weakened_uncertain`, `does_not_hold`, `indeterminate`) and how claim-level categories aggregate.]] @tbl-s-summary gives the formal claim-level scorecard, @tbl-s-claims lists the focal and secondary claims in full, @tbl-s-checks lists every registered check specification, and @tbl-s-choices gives the position taken on each contested original choice before and after the results.
+
+```{r}
+#| label: tbl-s-lock
+#| tbl-cap: "Registration record."
+show_table(tbl_lock())
+```
+
+```{r}
+#| label: tbl-s-summary
+#| tbl-cap: "Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope."
+show_table(tbl_summary())
+```
+
+```{r}
+#| label: tbl-s-claims
+#| tbl-cap: "Focal and secondary claims, source locations and combination logic."
+show_table(tbl_claims())
+```
+
+```{r}
+#| label: tbl-s-checks
+#| tbl-cap: "Full specification of locked checks, standing and estimand relation."
+show_table(tbl_checks())
+```
+
+```{r}
+#| label: tbl-s-choices
+#| tbl-cap: "Positions on contested original choices and articulated alternatives."
+show_table(tbl_choices())
+```
+
+# B. Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
+
+<!-- Define the concordance tolerances (printed rounding vs. rounding plus 3 × MCSE for stochastic values) so readers can distinguish exact printed matches from within-tolerance matches. Where original scripts were translated from an unavailable runtime (e.g., Stata to R), include the software/estimator mapping table here; where datasets were restricted/exempted, list the uncomputable targets and exemption citations. -->
+
+```{r}
+#| label: tbl-s-concordance
+#| tbl-cap: "Reported values against the original code and the recode."
+show_table(tbl_concordance())
+```
+
+# C. Full Results of the Locked Checks {.unnumbered #sec-supp-results}
+
+```{r}
+#| label: tbl-s-tier1
+#| tbl-cap: "Every comparison in every locked check. Computed labels follow from the saved estimates and the locked rule; judged labels are marked."
+show_table(tbl_tier1())
+```
+
+[[TO DRAFT: fit limitations, diagnostics and exact operational specifications needed to reproduce each check (sampling pools, interval functions, contrast anchor definitions, missing-item scoring rules, reliability/transformation formulas), bound to saved status fields]]
+
+# D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
+
+```{r}
+#| label: tbl-s-tier2
+#| tbl-cap: "Diagnostics opened after the lock (including any data-aware post-lock external candidates triaged in Step 4A). None was pre-specified."
+show_table(tbl_tier2())
+```
+
+# E. Considered, Not Run, and Dissent {.unnumbered #sec-supp-considered}
+
+[[TO DRAFT: how the external paper-only reviewer (ReviScope) was run online and audited via its recorded tool-call log, how many eligible findings were classified as outcome-blind vs. prior-informed (`X-`, pre-lock) vs. data-aware/ambiguous (`PX-`, routed post-lock), whether `intake/prior_knowledge.md` was available pre-lock or withheld (`--blind-to-prior`), and what became of each candidate; or the recorded reason ReviScope gave none]] @tbl-s-origin gives the source and blinding status of each locked check.
+
+```{r}
+#| label: tbl-s-origin
+#| tbl-cap: "Where each registered check was proposed and its blinding status, attributing blinded planning memos to their revealed models and focuses."
+show_table(tbl_origin())
+```
+
+```{r}
+#| label: tbl-s-considered
+#| tbl-cap: "Proposals not run."
+show_table(tbl_considered())
+```
+
+```{r}
+#| label: tbl-s-dissent
+#| tbl-cap: "Recorded disagreements."
+show_table(tbl_dissent())
+```
+
+# F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
+
+```{r}
+#| label: tbl-s-models
+#| tbl-cap: "AI models, providers, effort settings, and CRediT contributions by pipeline role."
+show_table(tbl_models())
+```
+
+```{r}
+#| label: tbl-s-packages
+#| tbl-cap: "Pinned analysis packages."
+show_table(tbl_packages())
+```

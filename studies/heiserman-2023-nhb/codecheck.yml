@@ -1,0 +1,21 @@
+---
+version: https://codecheck.org.uk/spec/config/1.0/
+
+# Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
+paper:
+  title: "[[TO DRAFT: manuscript title]]"
+  authors:
+    - name: "AI Robustness Reproduction Team"
+  reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
+
+manifest:
+  - file: results/concordance.json
+    comment: "Reported values against the original code and the recode"
+  - file: results/verdicts.json
+    comment: "Check and claim verdicts"
+  - file: manuscript/rendered/manuscript.html
+    comment: "Manuscript"
+  - file: manuscript/rendered/supplement.html
+    comment: "Supplement"
+  - file: manuscript/rendered/manuscript_with_supplement.pdf
+    comment: "Combined review PDF (manuscript + supplement)"

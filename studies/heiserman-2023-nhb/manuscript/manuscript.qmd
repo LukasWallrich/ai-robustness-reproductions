@@ -1,0 +1,148 @@
+---
+title: "[[TO DRAFT: concrete main finding and its scope, naming the original study once]]"
+author:
+  - name: "AI Robustness Reproduction Team"
+    affiliation: "Automated Multi-Model Robustness Reproduction Pipeline"
+keywords: [robustness reproduction, computational reproducibility, AI-authored research]
+format:
+  html: default
+  typst: default
+  docx: default
+---
+
+<!--
+Version 1.0 starter, opened against the saved outputs of Steps 1-4 (rubrics/result_contract.md).
+Follow rubrics/verdict_calibration.md and rubrics/style_and_editorial.md.
+Bind every empirical number, status and label through quarto_helpers.R (never regex-parse prose fields). Inline R:
+  fmt_est_ci(t1_val("T1-01", "cell", "alternative", "estimate"), t1_val("T1-01", "cell", "alternative", "ci"))
+  orig_val("target_id")   repro_numerical_printed()   repro_numerical_exact()   repro_diagnostic_flagged()
+Keep formal verdict categories (Robust, Qualified, Fragile, Not supported, Indeterminate, Untested)
+out of running prose (the full scorecard lives in Supplement Section A; a compact claim summary table
+may appear in Results only when genuinely helpful for multi-claim studies). Keep internal IDs
+(C1, T1-01, B1, X-01, F1) in tables and supplement cross-references, not section headings or running prose.
+Use "registered checks" (not "locked checks"), avoid pipeline jargon, and state why each check matters.
+Target ~3,500-4,800 rendered main words including main-text tables (excluding Statements and References)
+and captions <= 65 words. Follow APA 7 exhibit formatting: place short titles ABOVE both figures and
+tables (`fig-cap:`/`tbl-cap:`), and put explanatory notes in a `::: {.exhibit-note}` `*Note.* ...` block beneath.
+You may draw 1-2 crisp headline figures directly in a chunk from saved results/*.json (remove any stale
+unreferenced files from manuscript/figures/). Replace every TO DRAFT marker. Delete these comments before Step 6A.
+-->
+
+```{r}
+#| label: setup
+#| include: false
+source("setup.R")
+```
+
+# Abstract {.unnumbered #abstract}
+
+<!-- Follow rubrics/style_and_editorial.md §1.2 (Style D).
+What should readers now believe about the phenomenon, and why?
+Write the answer in everyday language before adding any numbers.
+Can a reader explain the finding and its limits after reading the rendered abstract once? -->
+
+[[TO DRAFT: abstract]]
+
+# Introduction {#sec-intro}
+
+<!-- 3-4 concise paragraphs: the theoretical question and concrete task/measures; why the study warrants a robustness
+reproduction (including any published inconsistencies or prior critiques in intake/prior_knowledge.md); what we did and
+a brief preview of what we found. -->
+
+[[TO DRAFT: introduction]]
+
+# Original Study and Registered Robustness Plan {#sec-methods}
+
+<!-- Concise plain-English summary of the original design, sample, measures, models and authors' stated caveats with
+page locators (noting edition pagination once in a brief note if accepted-manuscript pages differ from journal pages).
+Then introduce the AI-authored blinded robustness plan plainly (naming AI authorship on first mention), what the planning
+models could see before registering the plan via a timestamped GitHub release, the common decision threshold, and the
+registered checks in @tbl-checks. Offload the mechanical formal-rating scorecard, verbatim claim/choice ledgers, item
+codes, recoding formulas, six-tier decision rules and agent/ReviScope tallies to Supplement Sections A, E and F. -->
+
+[[TO DRAFT: original study design and concise overview of the registered robustness plan]]
+
+```{r}
+#| label: tbl-checks
+#| tbl-cap: "Registered robustness checks and their justification. Full specifications, standing, and formal ratings appear in Supplement Section A."
+show_table(tbl_registered_checks())
+```
+
+# Computational Reproduction {#sec-repro}
+
+<!-- Lead with reproducibility of the focal claims/main tables rather than an aggregate count ledger. Where the
+reproduction is partial (repro_scope() == "partial"), state clearly up front which datasets/claims were open and
+reproduced vs. restricted/exempted and left Untested. Where original scripts were faithfully translated from an
+unavailable runtime (anchor_mode() == "translated", e.g., Stata to R), state this explicitly and never describe the
+translated run as native execution of the original software; offload detailed package/estimator mappings to Supplement B.
+Distinguish numerical agreement (repro_numerical_printed() at printed precision and repro_numerical_exact() within rounding plus Monte Carlo tolerance) from diagnostic/convergence flags (repro_diagnostic_flagged(), stating how many flagged values still agree numerically via repro_diagnostic_flagged_matching()), and never describe MCSE-toleranced matches as "exactly as printed". Separately report:
+(a) runtime/dependency bit-rot or cross-language software-mapping nuances, (b) third-party software bugs, and
+(c) substantive author-code correctness (did the original code faithfully implement the stated exclusions, scoring and
+models?). Report the blind recode's substantive agreement (offloading full target counts, patch/translation diffs and
+tool-activity records to Supplement Section B). -->
+
+[[TO DRAFT: computational reproduction, substantive code-correctness assessment, and independent recode findings]]
+
+# Results {#sec-results}
+
+<!-- Open directly with the headline figure (drawn from saved JSON using one consistent sign convention, enlarged and
+readable) and concrete plain-language findings ordered by how much they shift belief. Never lead with a mechanical
+verdict scorecard (that lives in Supplement Section A). Explain any software-bug mechanism once clearly before citing
+bug-fixed results, and note upstream fix status from an authoritative release note or issue tracker when verifiable
+(logged in review/reference_check.json). State why each check or diagnostic matters in plain English; keep captions
+<= 65 words and avoid repeating results already shown in tables. -->
+
+[[TO DRAFT: headline figure, concise results table where helpful, and plainly titled subsections ordered by consequence]]
+
+# Discussion {#sec-discussion}
+
+<!-- What readers should now believe, ordered by consequence; substantive psychological interpretation (stated once
+where it bites, not buried at the back of a numbered list); what the original study established without patronising
+praise; limitations of both the original study AND this reproduction (e.g., decision benchmarks, sample power, what
+future work would settle open questions). -->
+
+[[TO DRAFT: discussion]]
+
+## Social Impact and Responsibility {#sec-sir}
+
+<!-- Reflect on BOTH: (1) who might act on the target study's claims and how this evidence changes that use, AND
+(2) the social impact and risks of this AI-authored reproduction article itself (e.g., risk of AI-authored
+reproductions being over-trusted or misread as debunking when evidence is merely imprecise; impact on original authors
+and scientific norms; transparency about AI authorship and verification limits). -->
+
+[[TO DRAFT: social impact and responsibility of both the target claims and this AI-authored reproduction]]
+
+# Statements {.unnumbered}
+
+## Transparency Statement {.unnumbered}
+
+This robustness reproduction of the original study follows the StaRT reporting guidance. [[TO DRAFT: sample flow with ordered exclusion counts, manipulations and measures as released, with identifiers for the original materials.]]
+
+## Protocol Registration {.unnumbered}
+
+The analysis plan was registered prior to opening the raw data on `r substr(lock_info("locked_at"), 1, 10)` under Git tag `r lock_info("tag")` (with GitHub release registration where published; see Supplement Section A for the plan digest, release URL if applicable, and any dated amendments).
+
+## AI Authorship and Author Contributions (CRediT) {.unnumbered}
+
+This article was conceived, executed, audited, and authored by an AI agent team orchestrated through T3 Code (with ReviScope supplying independent paper-only review during planning). Roles were separated across independent models for planning, original-code rerun, clean-room recode, robustness execution, code and verdict auditing, drafting, accuracy and editorial review, and cold replay. Full model-specific CRediT contributions, provider bindings, and effort settings appear in Supplement Section F; the provenance log records major decisions and disagreements. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+
+## Conflicts of Interest and Connection to Original Authors {.unnumbered}
+
+[[HUMAN SIGN-OFF: competing interests of the human sponsor/operator, any connection to the original authors, and any contact with them.]]
+
+## Funding {.unnumbered}
+
+[[HUMAN SIGN-OFF: funding sources or compute sponsorship, or none.]]
+
+## Data, Code and Reproducibility {.unnumbered}
+
+Code, the registered plan, results and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original materials are available at [[TO DRAFT: identifier]]. The study README gives the pinned runtimes and the commands that restore the environment, check the deposit and reproduce every result.
+
+## File-Drawer Statement {.unnumbered}
+
+Every registered check and every post-registration diagnostic is reported, whatever its result. Development runs are in the repository history and the provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
