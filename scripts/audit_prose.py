@@ -51,15 +51,17 @@ PIPELINE_JARGON = [
     re.compile(r"\b(?:synthetic executability|planning memos?|synthesising model|decision-bearing|verification layers?|half-estimate|clean-room|sample-flow bridge|rebuilt same-sample)\b", re.I),
     re.compile(r"\bour\s+runner\b", re.I),
 ]
-MAIN_TABLE_ID = re.compile(r"\b(?:T[12]-\d{2}(?:-(?:S?C)\d+(?:-[A-Z])?)?|CAND-\d+|P?X-\d{2}|S?C\d+(?:-[A-Z])?)\b")
+MAIN_TABLE_ID = re.compile(r"\b(?:T[12]-\d{2}(?:-(?:S?C)\d+(?:-[A-Z])?)?|CAND-\d+|P?X-\d{2}|S?C\d+(?:-[A-Z])?|[BF]\d+)\b")
 MAIN_TABLE_TAXONOMY = re.compile(
     r"(?:\b(?:outcome[- ]blind|prior[- ]informed|changed estimand|same[- ]estimand|"
-    r"delivered[- ]basis|core\s*;|sensitivity\s*\((?:changed estimand|diagnostic)\))\b"
-    r"|\b(?:left|right)\s+est\.)",
+    r"delivered[- ]basis)\b|\b(?:left|right)\s+est\.|"
+    r"\bsensitivity\s*\((?:changed estimand|diagnostic)\)|"
+    r"^(?:core(?:\s*[/;].*)?|sensitivity\s*\(.*\))$)",
     re.I,
 )
 RESULTS_HEADING = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s+)?results\b", re.I)
 ABSTRACT_HEADING = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s+)?abstract\b", re.I)
+INTRO_HEADING = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s+)?introduction\b", re.I)
 TOP_SECTION_HEADING = re.compile(
     r"^(?:(?:\d+\.?\s+)?(?:abstract|introduction|original study|methods|computational reproduction|"
     r"results|discussion|social impact|statements|references)\b|\d+\s+[A-Z])",
@@ -528,7 +530,7 @@ def audit(paths, rendered, verdicts, base=None):
                 if not 2200 <= main_words <= 4200:
                     flag(soft, "A9", path, f"{main_words} main-text words outside 3,000-3,800 target (soft band 2,200-4,200)")
                 if prose_id_count > 15:
-                    flag(soft, "A10", path, f"{prose_id_count} internal IDs in main prose; use plain names in text and keep IDs in tables/supplement")
+                    flag(soft, "A10", path, f"{prose_id_count} internal IDs in main prose; use plain names in main text/tables and keep IDs in Supplement A")
                 main_prose = "\n".join(main_body_for_checks)
                 for m in RAW_PATH.finditer(main_prose):
                     flag(soft, "A10", path, f"raw study path in main prose: {m.group()}")
@@ -577,6 +579,7 @@ def audit(paths, rendered, verdicts, base=None):
                 cur_sec = "Preamble"
                 saw_results = False
                 pre_results_ws = 0
+                methods_repro_ws = 0
                 for line in rendered_lines:
                     s = line.strip()
                     if not s:
@@ -590,6 +593,8 @@ def audit(paths, rendered, verdicts, base=None):
                     section_ws[cur_sec] += wcnt
                     if not saw_results and cur_sec != "Preamble" and not ABSTRACT_HEADING.match(cur_sec):
                         pre_results_ws += wcnt
+                        if not INTRO_HEADING.match(cur_sec):
+                            methods_repro_ws += wcnt
                 for m in PRIME_POSSESSIVE.finditer(rendered_main_text):
                     flag(soft, "A10", path, f"prime character in digit possessive: {m.group()!r}")
                 if path.suffix.lower() == ".html":
@@ -678,9 +683,10 @@ def audit(paths, rendered, verdicts, base=None):
                 if saw_results and rendered_main_ws_words > 0:
                     pre_pct = round(100.0 * pre_results_ws / rendered_main_ws_words, 1)
                     metrics_entry["pre_results_whitespace_words"] = pre_results_ws
+                    metrics_entry["methods_and_repro_whitespace_words"] = methods_repro_ws
                     metrics_entry["pre_results_share_pct"] = pre_pct
-                    if pre_results_ws > 1350 or (rendered_main_ws_words >= 1500 and pre_pct > 38.0):
-                        flag(soft, "A9", path, f"heavy pre-Results wall ({pre_results_ws} words, {pre_pct}% of main text; target <= 1,350 incl. Intro / <= 38%)")
+                    if methods_repro_ws > 1000 or (rendered_main_ws_words >= 1500 and pre_pct > 38.0):
+                        flag(soft, "A9", path, f"heavy pre-Results wall (Methods + Computational Reproduction = {methods_repro_ws} words, target <= 1,000; total before Results = {pre_results_ws} words, {pre_pct}%)")
                 if html_audit is not None:
                     metrics_entry["main_table_internal_ids"] = len(table_id_hits)
                     metrics_entry["main_table_taxonomy_hits"] = len(table_tax_hits)
