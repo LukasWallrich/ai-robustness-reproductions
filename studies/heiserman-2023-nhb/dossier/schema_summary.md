@@ -181,7 +181,7 @@ integer-valued counts/ratings. The following findings are counts over each full 
 
 ## Publisher mini-meta-analysis workbook
 
-This is a formula workbook of aggregate inputs and results. Each sheet contains three
+The file `data/raw/upstream/41562_2023_1703_MOESM4_ESM.xlsx` stores aggregate inputs and results. Each sheet contains three
 study-by-contrast blocks and pooled calculation fields for the reported study contrasts.
 It stores text headings, numeric inputs (study code, group counts, means and SDs),
 and formulas and cached values for effect sizes, weights and pooled estimates.
