@@ -1,0 +1,151 @@
+{
+  "legs": {
+    "T1-07-C3-A": {
+      "cells": {
+        "prompt_raw": "holds"
+      },
+      "rationale": "Under the locked judgement rule for T1-07, the pooled pre-registered raw-scale Prompt interaction (b6) has a positive point estimate and a two-sided 95% confidence interval lying wholly above zero."
+    },
+    "T1-07-C3-B": {
+      "cells": {
+        "tips_raw": "holds"
+      },
+      "rationale": "Under the locked judgement rule for T1-07, the pooled pre-registered raw-scale Tips interaction (b7) has a positive point estimate and a two-sided 95% confidence interval lying wholly above zero."
+    }
+  },
+  "claims": {
+    "C1-A": {
+      "takeaway": "Averaged across the 16 recruited country samples, higher self-reported preference for analytic thinking, higher CRT scores, greater rated importance of sharing accurate content, and favouring evidence over party cues all remain positively associated with COVID-19 headline truth discernment even after accounting for shared-headline dependence across countries and after adjusting for or restricting on pre-task attentiveness.",
+      "limits": [
+        "All four predictors were measured once after the 20 headline ratings; reverse influence from rating performance to self-reports cannot be separated in these data, which could alter causal or trait interpretations.",
+        "Both accuracy-motivation items pile up at the scale maximum, making linear scores near-collinear with extreme-response style and preventing separation of substantive motivation from response style.",
+        "Three of the four measures (all except CRT) were post hoc, and the samples are non-representative, over-educated convenience panels of social media users (authors' caveats, pp. 3 and 9), limiting transport to general national populations.",
+        "All models retain the linear 0-1 treatment of the six-point rating scale and normal-approximation inference over 45 headlines (15 true)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) previously reported that an R reimplementation closely resembled the main-text Fig. 3 estimates; the shared-headline cross-country covariance correction (T1-01) and pre-task attention sensitivity checks (T1-05) are new here."
+    },
+    "C1-B": {
+      "takeaway": "Although all 64 country-by-measure point estimates for analytic thinking and accuracy motivations are positive and every 95% random-effects prediction interval lies above zero, per-country 95% confidence intervals do not confirm a positive association in every individual country because intervals cross zero in Argentina (CRT and evidence over party cues) and Spain (CRT).",
+      "limits": [
+        "Per-country intervals are unpooled and rely on two-way clustered standard errors across 45 headlines (15 true); wider uncertainty leaves three country-measure cells unresolved rather than showing absence of an association.",
+        "Predictors were measured post-task in convenience samples, so individual-country estimates share the measurement-timing and sampling limits of C1-A."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) reproduced the main-text Fig. 3 patterns in R, but did not test the 'in every country' claim with formal per-country intersection-union intervals (T1-03)."
+    },
+    "C2-A": {
+      "takeaway": "Averaged across the 16 country samples, placing greater importance on living in a democracy remains positively associated with COVID-19 headline truth discernment after accounting for shared-headline dependence across countries and after restricting to or adjusting for pre-task attentiveness.",
+      "limits": [
+        "Importance of democracy is a single post-hoc item measured after the headline-rating task; task-induced response shifts cannot be ruled out and could attenuate or bias the estimated trait association.",
+        "Samples are over-educated convenience panels of social media users (authors' caveat, p. 9), and headline familiarity and translation equivalence vary across countries without direct measurement.",
+        "Reference models retain the linear treatment of six-point ratings and normal-approximation inference over 45 headlines."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) reported an R reimplementation closely resembling Fig. 3; the shared-headline covariance test (T1-01) and pre-task attention checks (T1-05) were not previously run."
+    },
+    "C2-B": {
+      "takeaway": "Averaged across the 16 country samples, endorsing individual responsibility over government support remains negatively associated with COVID-19 headline truth discernment after accounting for shared-headline dependence and pre-task attentiveness, though the printed positive z-statistic omits the negative sign.",
+      "limits": [
+        "The authors' own quadratic fit shows a U-shaped pattern for this single item; with one post-task item, a monotonic negative slope cannot be separated from midpoint versus endpoint response style, which could change substantive interpretation of the linear slope.",
+        "Post-task measurement, post-hoc selection (p. 3), and over-educated convenience samples (p. 9) leave causal direction and national transport unresolved.",
+        "Reference models retain the linear six-point rating scale and normal-approximation inference over 45 headlines."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) reproduced Fig. 3 patterns in R; the shared-headline covariance test (T1-01), pre-task attention checks (T1-05), and documentation of the unsigned printed z-statistic (T2-01) are new here."
+    },
+    "C2-C": {
+      "takeaway": "Valuing democracy shows a positive point estimate in all 16 countries and a 95% prediction interval wholly above zero, but country-by-country 95% intervals confirm a positive association in 15 of 16 countries while China's interval just crosses zero, weakening the strict all-countries reading.",
+      "limits": [
+        "China's per-country 95% interval crosses zero narrowly while still reaching the half-anchor benchmark, leaving that single country uncertain rather than reversed.",
+        "Per-country associations inherit the post-task single-item measurement, translation, and convenience-sample limits of C2-A."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) reproduced the Fig. 3 visual pattern in R, without formal per-country intersection-union testing (T1-03)."
+    },
+    "C2-D": {
+      "takeaway": "Although 14 of 16 countries have negative point estimates for individual responsibility, formal partial-conjunction testing confirms a negative association in only 5 countries (Australia, Brazil, Egypt, Nigeria, and the United States), leaving the claim that the association holds in most countries unresolved country by country.",
+      "limits": [
+        "Neither the locked Bonferroni partial-conjunction test nor the unlabelled Simes partial-conjunction test rejects at the 5% level, and the 95% random-effects prediction interval includes zero; however, none of the 11 unresolved countries excludes the negative half-anchor benchmark, so the data do not rule out negative effects there.",
+        "Individual-country estimates inherit the U-shaped response pattern, post-task single-item measurement, and convenience-sample limits of C2-B."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) reproduced Fig. 3 in R, without formal partial-conjunction or prediction-interval testing of the 'in most countries' qualifier (T1-03)."
+    },
+    "C3-A": {
+      "takeaway": "Averaged across the 16 country samples, the accuracy prompt increases hypothetical sharing discernment relative to the Sharing control under both the delta-method ratio variance and shared-headline cross-country covariance (alone and combined), as well as on the pre-registered raw scale and among complete responders.",
+      "limits": [
+        "Participants who provided zero or fewer than 20 ratings are dropped or down-weighted, and pre-rating loss is slightly higher in Prompt than Sharing; while complete-responder estimates match closely (T2-03), the data cannot identify missing potential outcomes or guarantee post-randomisation balance.",
+        "Sharing outcomes are hypothetical survey ratings (authors' caveat, p. 9), and headline presentation order was not released, so persistence across the 20 trials (the pre-registered trial-number check) and transfer to real platform sharing remain untested.",
+        "Between-country heterogeneity is substantial and the 95% prediction interval crosses zero, indicating that positive average effectiveness does not guarantee a positive effect in every country.",
+        "The experimental contrast identifies the effect of the complete Prompt screen rather than uniquely isolating attention to accuracy from scrutiny or reporting-threshold shifts, and the samples are quota-matched convenience panels."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) reproduced Fig. 5 closely in R and noted preregistration-to-publication mapping and missing trial-order gaps; the delta-method ratio correction (T1-02), combined shared-headline covariance test (T1-01), raw-scale and Prompt-minus-Tips contrast pooling (T1-07), and complete-responder sensitivity check (T2-03) are new here."
+    },
+    "C3-B": {
+      "takeaway": "Averaged across the 16 country samples, the four digital literacy tips increase hypothetical sharing discernment relative to the Sharing control under both the delta-method ratio variance and shared-headline cross-country covariance (alone and combined), on the pre-registered raw scale, and among complete responders, with an effect smaller than the accuracy prompt.",
+      "limits": [
+        "Screened-in respondents with zero or partial ratings are omitted or down-weighted; although complete-responder estimates remain positive (T2-03), unrecorded outcomes cannot be verified directly.",
+        "Sharing intentions are hypothetical (authors' caveat, p. 9), headline presentation order is unavailable to test decay over trials, and the samples are quota-matched convenience panels rather than national social media populations.",
+        "Non-significant heterogeneity for Tips was not tested as an equivalence claim because no informed smallest effect size of interest exists, so absence of cross-country variation is not established."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) reproduced Fig. 5 closely in R and noted preregistration mapping and trial-order omissions; the delta-method correction (T1-02), shared-headline covariance correction (T1-01), pre-registered raw-scale and Prompt-minus-Tips contrast tests (T1-07), and complete-responder check (T2-03) are new here."
+    },
+    "C4": {
+      "takeaway": "On this fixed bank of 45 clear-cut COVID-19 headlines, exact expected crowd AUC at 10 ratings exceeds 0.80 in all 16 countries (and exceeds 0.90 at 15 ratings in 13 countries), but adding headline-sampling uncertainty leaves India, Nigeria, and Saudi Arabia unresolved at the 0.80 threshold (and 13 of 16 countries unresolved at the 0.90 threshold for 15 ratings).",
+      "limits": [
+        "Degree holders are substantially over-represented in these convenience panels (authors' caveat, p. 9), and national education benchmarks are missing for five countries, preventing evaluation of crowds matched to national education mixes across all 16 countries.",
+        "The phrase 'almost all countries' at 15 ratings defines no country count, so that part is reported as counts rather than a formal label; moreover, Australia's lower bound at 15 ratings sits just above 0.90 under the normal interval but just below 0.90 under the stratified headline bootstrap.",
+        "Both DeLong and headline-bootstrap intervals condition on each headline's observed rater pool (slightly understating total uncertainty) and reflect only clear-cut COVID-19 headlines (authors' caveat, p. 9), not deployment prevalence or ambiguous news."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Le Foll et al. (2025, I4R DP 277) reproduced Fig. 6 closely in R; exact convolution AUC computation, headline-sampling DeLong and bootstrap intervals (T1-04), and order-statistic threshold analysis (T2-02) are new here."
+    }
+  },
+  "choices": {
+    "B1": {
+      "position": "Inferior",
+      "basis": "Every country regression clusters standard errors on headline, which models the 45 headlines as a sampled stimulus set. Because all 16 countries rated the exact same 45 headlines, stage-one headline error induces positive cross-country covariance that stage-two independent random-effects meta-analysis omits; adding that covariance strictly nests the original estimator."
+    },
+    "B2": {
+      "position": "Error",
+      "basis": "The translated anchor confirms that the printed relative Prompt and Tips effects are ratios of two jointly estimated regression coefficients from the same country model, yet the original script divides only the numerator standard error by the estimated Sharing discernment denominator, omitting both denominator variance and numerator-denominator covariance to first order."
+    },
+    "B3": {
+      "position": "Equally defensible",
+      "basis": "The manuscript states 'in every country', 'in all countries', and 'in most countries' alongside dot plots of per-country point estimates without claiming statistical significance in each individual country. Reading the qualifiers as sign consistency or via random-effects distributions is defensible alongside literal per-country conjunction testing, provided the distinction is made explicit."
+    },
+    "B4": {
+      "position": "Equally defensible",
+      "basis": "Evaluating crowd accuracy conditional on the fixed bank of 45 headlines is a coherent descriptive estimand that the authors explicitly qualify on p. 9, while treating the 45 headlines as a sample matches the broader wording on p. 8. Neither target is strictly invalid, though headline-sampling intervals are required for generalization beyond this stimulus bank."
+    },
+    "B5": {
+      "position": "Equally defensible",
+      "basis": "The pre-registration excludes only the two initial screeners and social-media non-users, not the in-survey pre-task attention check. Retaining all screened respondents preserves the pre-registered sample and avoids post-selection bias, while excluding or adjusting for pre-task inattention probes measurement noise on a different estimand."
+    },
+    "B6": {
+      "position": "Inferior",
+      "basis": "The translated anchor rerun confirms that the published Fig. 5b correlation correlates the accuracy-sharing gap (b5) with the ratio Prompt effect (b6/b1) and Fig. 5c correlates perceived accuracy with the ratio (Prompt - Sharing)/Sharing, whereas both figure captions (p. 7) and the pre-registration (Supplement p. 3) describe raw differences. Dividing by the Sharing baseline introduces an undisclosed shared denominator with a substantial mechanical correlation on top of shared Sharing-arm estimation noise, and pooling true and false headlines in Fig. 5c conflates the veracity contrast with item-level moderation.",
+      "change_reason": "Met the locked 'would_change_if' condition on method and design: the anchor rerun confirmed that the published Fig. 5b (and 5c) statistics use the ratio scaling while the captions and pre-registration describe the raw differences, establishing an undisclosed methodological departure independent of whether the correlation survives."
+    },
+    "B7": {
+      "position": "Equally defensible",
+      "basis": "Relative percentage change over baseline Sharing discernment is an interpretable and legitimate effect scale that is disclosed in the Fig. 5a and 5d captions, even though the pre-registration specifies raw interaction coefficients (b6, b7, and b6 - b7) and the main text omits an explicit scale statement for the printed b values."
+    },
+    "B8": {
+      "position": "Equally defensible",
+      "basis": "Entering the four-category belief item as a linear z-score is a compact summary of a posited continuum, and T1-08 confirms the released data follow the codebook's disbelief-to-belief direction rather than the reversed questionnaire layout. Treating the item categorically avoids assuming equal spacing for the 'unsure' and 'no stance' middle responses, making both specifications defensible."
+    }
+  }
+}
