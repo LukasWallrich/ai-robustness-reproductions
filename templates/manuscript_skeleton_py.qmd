@@ -18,15 +18,16 @@ Bind every empirical number, status and label through quarto_helpers.py (never r
   fmt_est_ci(t1_val("T1-01", "cell", "alternative", "estimate"), t1_val("T1-01", "cell", "alternative", "ci"))
   orig_val("target_id")   repro_numerical_printed()   repro_numerical_exact()   repro_diagnostic_flagged()
 Keep formal verdict categories (Robust, Qualified, Fragile, Not supported, Indeterminate, Untested)
-out of running prose (the full scorecard lives in Supplement Section A; a compact claim summary table
-may appear in Results only when genuinely helpful for multi-claim studies). Keep internal IDs
-(C1, T1-01, B1, X-01, F1) in tables and supplement cross-references, not section headings or running prose.
-Use "registered checks" (not "locked checks"), avoid pipeline jargon, and state why each check matters.
-Target ~3,500-4,800 rendered main words including main-text tables (excluding Statements and References)
-and captions <= 65 words. Follow APA 7 exhibit formatting: place short titles ABOVE both figures and
-tables (`fig-cap:`/`tbl-cap:`), and put explanatory notes in a `::: {.exhibit-note}` `*Note.* ...` block beneath.
-You may draw 1-2 crisp headline figures directly in a chunk from saved results/*.json (remove any stale
-unreferenced files from manuscript/figures/). Replace every TO DRAFT marker. Delete these comments before Step 6A.
+out of running prose (the full scorecard lives in Supplement Section A). Keep internal IDs
+(C1, T1-01, B1, X-01, F1) and scoring-engine labels (Core, changed estimand, outcome-blind, prior-informed)
+out of main-text prose, headings, AND main-text tables (keep the ID crosswalk in Supplement Section A).
+Use plain journal language ("planned reanalyses", "registered checks") and keep the main text to
+3,000-3,800 whitespace words including main tables (Methods + Computational Reproduction <= 1,000),
+with captions <= 65 words and exhibit notes <= 80 words. Follow APA 7 exhibit formatting: place short titles
+ABOVE both figures and tables (`fig-cap:`/`tbl-cap:`), and put concise explanatory notes in a
+`::: {.exhibit-note}` `*Note.* ...` block beneath. Draw 1-2 crisp headline figures directly from saved
+results/*.json (remove any stale unreferenced files from manuscript/figures/). Replace every TO DRAFT
+marker. Delete these comments before Step 6A.
 -->
 
 ```{python}
@@ -47,20 +48,20 @@ Can a reader explain the finding and its limits after reading the rendered abstr
 
 # Introduction {#sec-intro}
 
-<!-- 3-4 concise paragraphs: the theoretical question and concrete task/measures; why the study warrants a robustness
-reproduction (including any published inconsistencies or prior critiques in intake/prior_knowledge.md); what we did and
-a brief preview of what we found. -->
+<!-- 2-3 concise paragraphs (~250-350 words): the scientific question and concrete task/measures; why the study
+warrants a robustness reproduction (including relevant prior critiques); and a 1-2 sentence scope preview.
+Do NOT summarise the results here. -->
 
 [[TO DRAFT: introduction]]
 
 # Original Study and Registered Robustness Plan {#sec-methods}
 
-<!-- Concise plain-English summary of the original design, sample, measures, models and authors' stated caveats with
-page locators (noting edition pagination once in a brief note if accepted-manuscript pages differ from journal pages).
-Then introduce the AI-authored blinded robustness plan plainly (naming AI authorship on first mention), what the planning
-models could see before registering the plan via a timestamped GitHub release, the common decision threshold, and the
-registered checks in @tbl-checks. Offload the mechanical formal-rating scorecard, verbatim claim/choice ledgers, item
-codes, recoding formulas, six-tier decision rules and agent/ReviScope tallies to Supplement Sections A, E and F. -->
+<!-- Concise (~500-650 words including Table 1): plain-English summary of the original design, key sample sizes,
+measures, models, and authors' stated caveats with page locators (noting edition pagination once if needed).
+Introduce AI authorship and pre-registration in 2-3 plain sentences (disclosing any actual external-review access
+breach in one plain sentence without tool-call tallies). Present the planned reanalyses once in @tbl-checks without
+repeating them in a preceding paragraph. Offload agent choreography, unused fallbacks, zero-count categories,
+arbitrary 0.5x/1.5x mechanical thresholds, ID crosswalks, and full operational specs to Supplement Sections A-F. -->
 
 [[TO DRAFT: original study design and concise overview of the registered robustness plan]]
 
@@ -72,16 +73,11 @@ show_table(tbl_registered_checks())
 
 # Computational Reproduction {#sec-repro}
 
-<!-- Lead with reproducibility of the focal claims/main tables rather than an aggregate count ledger. Where the
-reproduction is partial (repro_scope() == "partial"), state clearly up front which datasets/claims were open and
-reproduced vs. restricted/exempted and left Untested. Where original scripts were faithfully translated from an
-unavailable runtime (anchor_mode() == "translated", e.g., Stata to Python), state this explicitly and never describe the
-translated run as native execution of the original software; offload detailed package/estimator mappings to Supplement B.
-Distinguish numerical agreement (repro_numerical_printed() at printed precision and repro_numerical_exact() within rounding plus Monte Carlo tolerance) from diagnostic/convergence flags (repro_diagnostic_flagged(), stating how many flagged values still agree numerically via repro_diagnostic_flagged_matching()), and never describe MCSE-toleranced matches as "exactly as printed". Separately report:
-(a) runtime/dependency bit-rot or cross-language software-mapping nuances, (b) third-party software bugs, and
-(c) substantive author-code correctness (did the original code faithfully implement the stated exclusions, scoring and
-models?). Report the blind recode's substantive agreement (offloading full target counts, patch/translation diffs and
-tool-activity records to Supplement Section B). -->
+<!-- Concise (~250-350 words): lead directly with focal-claim reproducibility, any software translation
+(anchor_mode() == "translated") or partial data coverage (repro_scope() == "partial"), consequential author-code
+errors, material reporting discrepancies, and convergence failures that affect substantive conclusions. Never call
+MCSE-toleranced matches "exact at printed precision". Offload target-by-target concordance arithmetic, zero-count
+categories, zero-bug declarations, target-table bookkeeping, and translation mappings to Supplement Section B. -->
 
 [[TO DRAFT: computational reproduction, substantive code-correctness assessment, and independent recode findings]]
 
@@ -98,10 +94,9 @@ bug-fixed results, and note upstream fix status from an authoritative release no
 
 # Discussion {#sec-discussion}
 
-<!-- What readers should now believe, ordered by consequence; substantive psychological interpretation (stated once
-where it bites, not buried at the back of a numbered list); what the original study established without patronising
-praise; limitations of both the original study AND this reproduction (e.g., decision benchmarks, sample power, what
-future work would settle open questions). -->
+<!-- Open directly with theoretical and substantive interpretation (~400-550 words)—what the evidence changes
+relative to prior literature and why—NOT a fourth summary list of Results. State limitations of both the original
+study and this reproduction concisely. -->
 
 [[TO DRAFT: discussion]]
 
@@ -118,7 +113,7 @@ and scientific norms; transparency about AI authorship and verification limits).
 
 ## Transparency Statement {.unnumbered}
 
-This robustness reproduction of the original study follows the StaRT reporting guidance. [[TO DRAFT: sample flow with ordered exclusion counts, manipulations and measures as released, with identifiers for the original materials.]]
+This robustness reproduction of the original study follows the StaRT reporting guidance. [[TO DRAFT: concise statement of original materials, identifiers, and pointer to Supplement Section B for full sample-flow tables.]]
 
 ## Protocol Registration {.unnumbered}
 

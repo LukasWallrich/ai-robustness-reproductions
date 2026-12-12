@@ -347,7 +347,7 @@ class GuidanceTest(unittest.TestCase):
         blocks = re.split(r"^## ", text, flags=re.M)[1:]
         roles = [re.match(r"Step (\w+) — ", b) for b in blocks[1:]]
         self.assertTrue(blocks[0].startswith("Coordinator brief\n"))
-        self.assertEqual([m.group(1) for m in roles], ["1A", "1B", "2A", "2B", "2C", "3A", "3B", "4A", "4B", "5", "6A", "6B", "6C", "6D", "6E", "6F", "7"])
+        self.assertEqual([m.group(1) for m in roles], ["1A", "1B", "2A", "2B", "2C", "3A", "3B", "4A", "4B", "5A", "5B", "5C", "6A", "6B", "6C", "6D", "6E", "7"])
         for block in blocks:
             body = [line for line in block.splitlines()[1:] if line.strip() and line != "---"]
             self.assertTrue(all(line.startswith("> ") for line in body), block[:40])
@@ -1473,6 +1473,75 @@ assert q.repro_diagnostic_flagged_matching() == 1
             # Captioned table and used_plot.png must NOT be flagged.
             self.assertNotIn("used_plot.png", soft_details)
             self.assertNotIn("Ok | 1", soft_details)
+
+    def test_audit_prose_structural_dashboard_and_table_leaks(self):
+        import audit_prose
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ms = root / "manuscript/manuscript.qmd"
+            supp = root / "manuscript/supplement.qmd"
+            ms_html = root / "manuscript/rendered/manuscript.html"
+            supp_html = root / "manuscript/rendered/supplement.html"
+            write(ms, (
+                "# Abstract {#abstract}\n\nPlain abstract text about the original study.\n\n"
+                "# Statements\n\n"
+                "Original study, social impact and responsibility, AI authorship, transparency, "
+                "protocol registration, data and code availability, file-drawer, conflicts of interest, "
+                "funding, CRediT, human responsibility [[HUMAN SIGN-OFF: sponsor]].\n"
+            ))
+            write(supp, "# Supplement\n\nAudit supplement for the original study.\n")
+            long_para = " ".join(["methodological"] * 185) + "."
+            long_note = "Note. " + " ".join(["detail"] * 85) + "."
+            long_sent = "Word " + " ".join(["word"] * 37) + "."
+            many_long_sents = " ".join([long_sent] * 16)
+            pre_results_pad = " ".join(["background"] * 1400) + "."
+            write(ms_html, (
+                "<html><body><main>"
+                "<section id='abstract'><h1>Abstract</h1><p>" + " ".join(["summary"] * 170) + ".</p></section>"
+                "<section id='methods'><h1>2 Methods</h1>"
+                f"<p>{pre_results_pad}</p>"
+                f"<p>{long_para}</p>"
+                "<div class='quarto-float-tbl'><figure><figcaption>Table 1</figcaption>"
+                "<table><tr><th>Check</th><th>Claims</th><th>Left est.</th><th>Role</th></tr>"
+                "<tr><td>T1-01</td><td>C1</td><td>-0.20</td><td>Core; outcome-blind</td></tr></table></figure></div>"
+                f"<div class='exhibit-note'><p>{long_note}</p></div>"
+                "</section>"
+                "<section id='results'><h1>4 Results</h1>"
+                f"<p>{many_long_sents}</p>"
+                "<p>Our synthetic executability check and planning memos verified decision-bearing layers.</p>"
+                "</section>"
+                "<section id='statements'><h1>Statements</h1>"
+                "<div class='quarto-float-tbl'><figure><figcaption>Table A</figcaption>"
+                "<table><tr><th>ID</th></tr><tr><td>T1-99</td></tr></table></figure></div>"
+                "</section></main></body></html>"
+            ))
+            write(supp_html, (
+                "<html><body><main>"
+                "<div class='quarto-float-tbl'><figure><figcaption>Table S1</figcaption>"
+                "<table><tr><th>Check</th></tr><tr><td>T1-01</td></tr></table></figure></div>"
+                "</main></body></html>"
+            ))
+            res = audit_prose.audit([ms, supp], [ms_html, supp_html], None, base=root)
+            self.assertTrue(res["pass"], res["hard_failures"])
+            soft_details = "\n".join(f"{f['check']}: {f['detail']}" for f in res["soft_findings"])
+            for expected_fragment in (
+                "A9: heavy pre-Results wall",
+                "A10: internal IDs in main-text tables",
+                "A10: pipeline taxonomy labels in main-text tables",
+                "A10: exhibit note too long",
+                "A10: long prose paragraph",
+                "A10: high mean sentence length",
+                "A10: too many long sentences",
+                "A5: pipeline jargon in rendered main prose",
+            ):
+                self.assertIn(expected_fragment, soft_details, f"Missing {expected_fragment!r} in:\n{soft_details}")
+            # Statements table ID T1-99 must NOT be counted as a main-text table ID.
+            self.assertNotIn("T1-99", soft_details)
+            m = res["metrics"]["manuscript/rendered/manuscript.html"]
+            self.assertGreater(m["pre_results_whitespace_words"], 1350)
+            self.assertGreaterEqual(m["main_table_internal_ids"], 2)
+            self.assertGreaterEqual(m["main_table_taxonomy_hits"], 2)
+            self.assertEqual(m["long_exhibit_notes"], 1)
 
 
 class BlindingAndPriorWorkflowTest(WorkflowTest):
