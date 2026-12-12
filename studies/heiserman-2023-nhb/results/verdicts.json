@@ -1,0 +1,620 @@
+{
+  "contract": "1.0",
+  "study": "heiserman-2023-nhb",
+  "anchor_mode": "translated",
+  "reproduction_scope": "partial",
+  "lock": {
+    "tag": "heiserman-2023-nhb-tier1-lock",
+    "commit": "a28bea595dd44ca5a7b9e31980dda0db76c55784",
+    "locked_at": "2026-12-12T12:25:30.771958+00:00",
+    "plan_sha256": "b0964a6e8b92fa82aa8c69e77de5137cf5f3e21a085b96d1cfed18e8e0132da6",
+    "checks_sha256": "e826e3dfdb78b6a59c1e9e308cd0c1223388b6c9656f15b90637e4507f0dc77a",
+    "standards_changed_since_lock": []
+  },
+  "claims": {
+    "C1": {
+      "text": "Under a manager with a stated category preference, both disadvantaged and advantaged workers put in less effort than workers whose manager has no preference.",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample; 79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records; The control screen promises the promotion to the highest contributor, while both preference screens announce a possible override of performance, add a Favored star and repeat the preference; no arm is equally discretionary but category-neutral, so the contrasts with control cannot separate category favouritism from the loss of a guaranteed performance rule. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C1"
+      ],
+      "separate_checks": [
+        "T1-03-C1",
+        "T1-07-C1",
+        "T1-08-C1"
+      ],
+      "unresolved": [
+        "Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample.",
+        "79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records.",
+        "The control screen promises the promotion to the highest contributor, while both preference screens announce a possible override of performance, add a Favored star and repeat the preference; no arm is equally discretionary but category-neutral, so the contrasts with control cannot separate category favouritism from the loss of a guaranteed performance rule."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In the analytic sample of five online experiments, both disadvantaged and advantaged workers put in less effort than control workers under a manager with a stated category preference, and both pooled contrasts remain negative under heterogeneity-adjusted small-k t inference.",
+      "limits": [
+        "Exclusion reasons are unreleased, so the composite sample flag cannot separate pre-assignment screening failures from post-assignment manipulation-check and suspicion exclusions; restoring all assigned workers with observed outcomes preserves both contrasts, but neither sample is the pure randomised sample.",
+        "Seventy-nine rows in Studies 1 and 2 repeat another row in full with no participant key to distinguish repeat participation from coincident sparse records.",
+        "The control screen guarantees the bonus to the top contributor whereas both preference screens introduce managerial discretion to override performance and add a Favored star, so contrasts against control bundle category favouritism with the loss of a guaranteed performance rule.",
+        "In the real-effort subset (Studies 3 to 5), replacing total attempts with the preregistered count of correct searches leaves the disadvantaged-versus-control contrast clearly negative while the smaller advantaged-versus-control contrast has a 95% interval overlapping zero."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of the main effort contrasts, broad stability of pooled OLS when restoring excluded workers, and weakening of the smaller contrasts under pooled negative-binomial models were previously reported by Torka, Wallrich & Wang (2026, I4R Discussion Paper No. 288). Heterogeneity-adjusted Knapp-Hartung inference, pooled probability of superiority, and the preregistered correct-search analysis are new here.",
+      "axis_a": {
+        "computable": 39,
+        "Exact": 36,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 3,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C2": {
+      "text": "The effort reduction is larger for disadvantaged than for advantaged workers.",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample; 79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C2"
+      ],
+      "separate_checks": [
+        "T1-03-C2",
+        "T1-07-C2",
+        "T1-08-C2"
+      ],
+      "unresolved": [
+        "Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample.",
+        "79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "Across the five experiments, disadvantaged workers reduced effort more than advantaged workers, and the pooled disadvantaged-minus-advantaged contrast remains negative under heterogeneity-adjusted small-k t inference.",
+      "limits": [
+        "Exclusion reasons are unreleased, so neither the analytic sample nor the all-assigned sample separates pre-assignment screens from post-assignment exclusions.",
+        "Seventy-nine full-row repeats in Studies 1 and 2 lack a participant identifier.",
+        "In the real-effort subset (Studies 3 to 5), the disadvantaged-minus-advantaged contrast on preregistered correct searches (and on raw attempts) has a 95% interval overlapping zero, partly because disadvantaged workers showed slightly higher per-attempt accuracy in Studies 4 and 5.",
+        "The main text prints a different point estimate and lower interval bound for this pooled contrast than both the released workbook and Supplementary Table 8 without an established explanation."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of this contrast (including the main-text versus Supplementary Table 8 discrepancy), stability under restored exclusions, and weaker evidence under negative-binomial models were previously reported by Torka, Wallrich & Wang (2026, I4R Discussion Paper No. 288). Heterogeneity-adjusted Knapp-Hartung inference, pooled probability of superiority, and preregistered correct-search contrasts are new here.",
+      "axis_a": {
+        "computable": 6,
+        "Exact": 2,
+        "Minor deviation": 2,
+        "Unquantified": 0,
+        "Material discrepancy": 2,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C3": {
+      "text": "The effects of the manager's preference on effort are mediated by how strongly workers believe effort affects their chance of reward.",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 1 core check: one mediator-to-effort slope imposed across conditions although control slopes sit near the ceiling. Not testable here: The effort-reward slope was measured, not randomised, and the mediation was not preregistered; no adjustment on the released fields identifies the mediator-effort path, and T1-06 reports a sensitivity value only; No measure of stress, negative affect, guilt or inequity aversion exists, so the unmediated remainder cannot be attributed to any pathway; A rating step is a change in hypothetical rank relative to fictitious co-workers (Studies 3-5) or two tokens (Study 2), and no field places a worker on that scale, so the perceived return to the next unit of effort at the margin a worker actually faced is unobserved; Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-02-C3"
+      ],
+      "separate_checks": [
+        "T1-04-C3",
+        "T1-05-C3",
+        "T1-06-C3"
+      ],
+      "unresolved": [
+        "The effort-reward slope was measured, not randomised, and the mediation was not preregistered; no adjustment on the released fields identifies the mediator-effort path, and T1-06 reports a sensitivity value only.",
+        "No measure of stress, negative affect, guilt or inequity aversion exists, so the unmediated remainder cannot be attributed to any pathway.",
+        "A rating step is a change in hypothetical rank relative to fictitious co-workers (Studies 3-5) or two tokens (Study 2), and no field places a worker on that scale, so the perceived return to the next unit of effort at the margin a worker actually faced is unobserved.",
+        "Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In the pooled Studies 2 to 5 mediation models, the perceived effort-reward slope accounts for a negative indirect association between both biased-manager conditions and standardised effort, and both total natural indirect effects remain negative when the mediator slope is allowed to vary by condition.",
+      "limits": [
+        "The effort-reward slope was measured rather than randomised and mediation was not preregistered; no released covariate identifies the mediator-effort path, and a modest unobserved residual correlation between mediator and effort suffices to eliminate both linear indirect effects.",
+        "No measure of stress, negative affect, guilt, or inequity aversion was collected, so the unmediated direct remainder cannot be attributed to a specific psychological pathway.",
+        "Each rating step represents a hypothetical change in relative rank or two tokens with no field mapping a worker onto that scale, leaving the perceived marginal return to an actual next search unobserved.",
+        "Exclusion reasons are unreleased, so the mediation sample cannot separate pre-assignment screens from post-assignment exclusions.",
+        "Although the direct disadvantaged-minus-advantaged contrast in the full model is statistically distinguishable from zero, Fieller intervals for both mediated percentage shares are wide and overlap one half, leaving the claim that advantage works mostly through decoupling uncertain."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of the KHB mediation analysis and the Figure 3 sample-size discrepancy were previously reported by Torka, Wallrich & Wang (2026, I4R Discussion Paper No. 288). Condition-by-mediator interaction, direct-contrast and Fieller-interval tests of differential mediation, interior-range slope construction, competing reward-level mediation, residual confounding sensitivity, and out-of-range slope sensitivity are new here.",
+      "axis_a": {
+        "computable": 56,
+        "Exact": 50,
+        "Minor deviation": 4,
+        "Unquantified": 0,
+        "Material discrepancy": 2,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C4": {
+      "text": "Shown that one arbitrary category works 12% more than the other, managers judge the harder-working category more competent and more deserving of workplace advancement.",
+      "label": "Untested",
+      "scope": "No eligible check tested this claim: no check passes the flip test: the testable choices in the manager file (single-sample t-tests on bounded items, two missing item responses, multiplicity, the randomised colour label) cannot plausibly reverse means of 1.08 to 1.69 with n = 107, and the threats that could change the claim (no comparison arm, unmeasured prior attitudes, 12 unreleased exclusions) cannot be tested from the released records.",
+      "availability": "partial",
+      "basis": "computed",
+      "core_checks": [],
+      "separate_checks": [],
+      "unresolved": [
+        "Study 6 has no equal-effort or explained-gap comparison arm and no baseline attitude measure, so the data cannot separate a response to a stated effort gap from stereotype formation, nor verify that managers had no a priori discriminatory attitudes.",
+        "The 12 managers excluded from the 119 recruited have no released records, so selection by the randomised colour label cannot be examined; the open-ended responses are also unreleased.",
+        "The step from managers' ratings to later discriminatory decisions and worker responses is not observed, so the feedback loop of a self-fulfilling prophecy is not tested."
+      ],
+      "margin_scope": [],
+      "takeaway": "In the released analytic sample of Study 6, managers told that one arbitrary colour group worked harder rated that group above the scale midpoint on warmth, competence, and hiring, work-with, and promotion preferences, but the headline claims of no prior discriminatory attitudes and a demonstrated self-fulfilling prophecy could not be tested from the released design and data.",
+      "limits": [
+        "Study 6 has no equal-effort or explained-gap comparison arm and no baseline attitude measure, so the data cannot separate a response to the stated effort gap from stereotype formation or verify that managers held no prior discriminatory attitudes.",
+        "The twelve excluded managers and the open-ended responses are absent from the public release, preventing any check of attrition by colour assignment.",
+        "Downstream discriminatory decisions and subsequent worker effort responses were not observed, so a self-fulfilling feedback loop was not tested.",
+        "Neither the raw mean ratio nor the geometric mean ratio of Study 4 analytic search attempts reproduces the stated stimulus percentage presented to Study 6 managers."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of Study 6 manager ratings and the Supplementary Table 25 centring discrepancy were previously reported by Torka, Wallrich & Wang (2026, I4R Discussion Paper No. 288). The Study 4 stimulus-ratio diagnostic is new here.",
+      "axis_a": {
+        "computable": 35,
+        "Exact": 33,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 2,
+        "Not reproducible": 0,
+        "unavailable_source_records": [
+          "tab1_s6_n_total",
+          "p1_n_managers",
+          "p8_s6_n_total"
+        ]
+      }
+    }
+  },
+  "checks": {
+    "T1-01-C1": {
+      "check": "T1-01",
+      "claim": "C1",
+      "result": "results/tier1/T1-01.json",
+      "threat": "between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis",
+      "change": "keep the workbook's per-study effects, weights, pooling scale and pooled estimate; replace its variance with the Knapp-Hartung variance truncated at the anchor variance and its reference with t on 4 degrees of freedom",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "dis_ctrl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.24460069660087322,
+          "margin_scope": "descriptive benchmark"
+        },
+        "adv_ctrl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.11299013116501612,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-01-C2": {
+      "check": "T1-01",
+      "claim": "C2",
+      "result": "results/tier1/T1-01.json",
+      "threat": "between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis",
+      "change": "keep the workbook's per-study effects, weights, pooling scale and pooled estimate; replace its variance with the Knapp-Hartung variance truncated at the anchor variance and its reference with t on 4 degrees of freedom",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "dis_adv": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1369557556542047,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-02-C3": {
+      "check": "T1-02",
+      "claim": "C3",
+      "result": "results/tier1/T1-02.json",
+      "threat": "one mediator-to-effort slope imposed across conditions although control slopes sit near the ceiling",
+      "change": "add the condition by mediator interaction to the outcome model on the anchor rows and take the total natural indirect effect a_t(b + theta_t), with delta-method inference and a normal reference",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "adv_tnie": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.07356273720265,
+          "margin_scope": "descriptive benchmark"
+        },
+        "dis_tnie": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.09700410555897118,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-03-C1": {
+      "check": "T1-03",
+      "claim": "C1",
+      "result": "results/tier1/T1-03.json",
+      "threat": "exclusions that follow assignment (manipulation check, suspicion) may select on the effort response",
+      "change": "drop only the sample == 1 restriction for rows with an observed condition and outcome, rebuild per-arm inputs from raw tokens and recomputed log attempts, and pass them through the same translated workbook formulas",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B3",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "dis_ctrl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.24460069660087322,
+          "margin_scope": "descriptive benchmark"
+        },
+        "adv_ctrl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.11299013116501612,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-03-C2": {
+      "check": "T1-03",
+      "claim": "C2",
+      "result": "results/tier1/T1-03.json",
+      "threat": "exclusions that follow assignment (manipulation check, suspicion) may select on the effort response",
+      "change": "drop only the sample == 1 restriction for rows with an observed condition and outcome, rebuild per-arm inputs from raw tokens and recomputed log attempts, and pass them through the same translated workbook formulas",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B3",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "dis_adv": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1369557556542047,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-04-C3": {
+      "check": "T1-04",
+      "claim": "C3",
+      "result": "results/tier1/T1-04.json",
+      "threat": "a difference in significance between two direct effects read as a difference in mechanism",
+      "change": "on the anchor full model, test the difference between the disadvantaged and advantaged direct effects directly (Wald t, classical OLS variance); nothing is re-specified",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B4",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "direct_difference": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.10505884958313941,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-05-C3": {
+      "check": "T1-05",
+      "claim": "C3",
+      "result": "results/tier1/T1-05.json",
+      "threat": "the mediator is the difference between two heavily bounded endpoint ratings and ignores the interior of the performance range",
+      "change": "on anchor rows with complete rating profiles, replace the rebuilt full-range slope with the interior slope (one scenario dropped at each end), standardised identically, with effort unchanged",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B5",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "adv_interior": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.07289801833471979,
+          "margin_scope": "descriptive benchmark"
+        },
+        "dis_interior": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.09639718473391735,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-06-C3": {
+      "check": "T1-06",
+      "claim": "C3",
+      "result": "results/tier1/T1-06.json",
+      "threat": "the manipulation also shifts the overall expected chance of reward, which flattens the endpoint slope on bounded scales and may affect effort directly",
+      "change": "add the within-study standardised reward level (s2_tokens_mean or bonus_chance) as a second mediator in the anchor's linear system and take the slope-specific product",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B6",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "adv_slope_given_level": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.07112685136080751,
+          "margin_scope": "descriptive benchmark"
+        },
+        "dis_slope_given_level": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.09452018049141453,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-C1": {
+      "check": "T1-07",
+      "claim": "C1",
+      "result": "results/tier1/T1-07.json",
+      "threat": "the log scale replaced the preregistered raw-count models after review and the smaller contrasts depend on the scale",
+      "change": "replace each per-study standardised mean difference with the probability of superiority on raw tokens or raw attempts (midranks, placement-value variance), pooled by inverse-variance equal effects with a normal reference; the cell estimate is A - 0.5",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B7",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "dis_ctrl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.06764884388472997,
+          "margin_scope": "descriptive benchmark"
+        },
+        "adv_ctrl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.03173880309821431,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-C2": {
+      "check": "T1-07",
+      "claim": "C2",
+      "result": "results/tier1/T1-07.json",
+      "threat": "the log scale replaced the preregistered raw-count models after review and the smaller contrasts depend on the scale",
+      "change": "replace each per-study standardised mean difference with the probability of superiority on raw tokens or raw attempts (midranks, placement-value variance), pooled by inverse-variance equal effects with a normal reference; the cell estimate is A - 0.5",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B7",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "dis_adv": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.03839430431885721,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-08-C1": {
+      "check": "T1-08",
+      "claim": "C1",
+      "result": "results/tier1/T1-08.json",
+      "threat": "the preregistered count of correct searches is unreported, and higher accuracy among the disadvantaged offsets part of their lower attempt count",
+      "change": "in the Studies 3-5 mixed model of within-study standardised raw attempts (code line 151), replace the outcome with within-study standardised score; model, sample, contrasts and inference unchanged",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "dis_ctrl": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1543256018377788,
+          "margin_scope": "descriptive benchmark"
+        },
+        "adv_ctrl": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.07541626271683542,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-08-C2": {
+      "check": "T1-08",
+      "claim": "C2",
+      "result": "results/tier1/T1-08.json",
+      "threat": "the preregistered count of correct searches is unreported, and higher accuracy among the disadvantaged offsets part of their lower attempt count",
+      "change": "in the Studies 3-5 mixed model of within-study standardised raw attempts (code line 151), replace the outcome with within-study standardised score; model, sample, contrasts and inference unchanged",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "dis_adv": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.07890933912094338,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    }
+  },
+  "choices": {
+    "B1": {
+      "statement": "common-effect mini meta-analysis with a normal reference over five studies that differ in outcome and population",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "The translated workbook formulas implement valid conditional common-effect inverse-variance inference for these five samples following Goh, Hall & Rosenthal (2016), with no internal variance error. Heterogeneity-adjusted Knapp-Hartung t inference is standard when synthesising a small number of heterogeneous studies, and no methodological consensus settles the choice at k = 5."
+    },
+    "B2": {
+      "statement": "KHB decomposition with one mediator-to-effort slope for all three conditions",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Allowing an exposure-by-mediator interaction with natural-effect formulas is recommended in causal mediation analysis (Valeri & VanderWeele 2013; VanderWeele 2015) and is motivated by the control-arm ceiling, whereas the no-interaction KHB model is valid and more efficient when the interaction is absent. Methodological standing does not depend on the observed interaction size."
+    },
+    "B3": {
+      "statement": "analytic sample conditions on a composite flag that includes manipulation-check and suspicion failures",
+      "claims": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "The screening rules were preregistered in Studies 4 and 5 and include pre-assignment attention and bot checks, but the composite flag also includes post-assignment manipulation-check and suspicion exclusions. Because check-level exclusion reasons are unreleased, neither the analytic sample nor the all-assigned sample is decisively preferred."
+    },
+    "B4": {
+      "statement": "different mechanisms read from a significant against a non-significant direct effect and from two percentages without intervals",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Inferring a mechanistic contrast from one significant and one non-significant direct effect and two uncalibrated percentage shares is methodologically weaker than testing the direct-effect contrast directly and quantifying share uncertainty with Fieller intervals (Gelman & Stern 2006; Nieuwenhuis, Forstmann & Wagenmakers 2011), even with hedged prose."
+    },
+    "B5": {
+      "statement": "mediator scored as the endpoint difference per step (the average of adjacent differences)",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Accounting confirms the stored slope matches the mean of available adjacent rating differences to float precision, including on incomplete profiles where one partial profile exceeds the complete-profile range. Choosing between the full-range endpoint difference and an interior-range slope reflects construct scope rather than an analytical error."
+    },
+    "B6": {
+      "statement": "single-mediator model that omits the co-manipulated overall reward level",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "A single-mediator model directly represents the stated coupling hypothesis, while adding the co-manipulated reward level probes a rival pathway. Because both belief measures were collected concurrently without separate manipulation, neither specification identifies path-specific causal effects."
+    },
+    "B7": {
+      "statement": "log-transformed attempts adopted after review in place of the preregistered raw-count models, supported by information criteria compared across response scales",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Log-transformed OLS, raw-count or negative-binomial models, and transformation-invariant rank effects each have defensible statistical rationales for skewed bounded counts, with no decisive winner on scale choice alone. However, the supplement's cross-scale AIC and BIC comparison without a Jacobian adjustment is not a valid statistical ground for choosing the log scale."
+    },
+    "B8": {
+      "statement": "attempts reported and the preregistered count of correct searches left out of every table",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Both total attempts and correct searches were preregistered in Studies 4 and 5; attempts operationalise voluntary work effort directly, whereas correct searches measure productive output benefiting the organisation. Neither operationalisation is decisively wrong, though omitting the preregistered output measure limits productivity conclusions."
+    }
+  },
+  "original_lang": "stata"
+}

@@ -1,0 +1,88 @@
+{
+  "legs": {},
+  "claims": {
+    "C1": {
+      "takeaway": "In the analytic sample of five online experiments, both disadvantaged and advantaged workers put in less effort than control workers under a manager with a stated category preference, and both pooled contrasts remain negative under heterogeneity-adjusted small-k t inference.",
+      "limits": [
+        "Exclusion reasons are unreleased, so the composite sample flag cannot separate pre-assignment screening failures from post-assignment manipulation-check and suspicion exclusions; restoring all assigned workers with observed outcomes preserves both contrasts, but neither sample is the pure randomised sample.",
+        "Seventy-nine rows in Studies 1 and 2 repeat another row in full with no participant key to distinguish repeat participation from coincident sparse records.",
+        "The control screen guarantees the bonus to the top contributor whereas both preference screens introduce managerial discretion to override performance and add a Favored star, so contrasts against control bundle category favouritism with the loss of a guaranteed performance rule.",
+        "In the real-effort subset (Studies 3 to 5), replacing total attempts with the preregistered count of correct searches leaves the disadvantaged-versus-control contrast clearly negative while the smaller advantaged-versus-control contrast has a 95% interval overlapping zero."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of the main effort contrasts, broad stability of pooled OLS when restoring excluded workers, and weakening of the smaller contrasts under pooled negative-binomial models were previously reported by Torka, Wallrich & Wang (2026, I4R Discussion Paper No. 288). Heterogeneity-adjusted Knapp-Hartung inference, pooled probability of superiority, and the preregistered correct-search analysis are new here."
+    },
+    "C2": {
+      "takeaway": "Across the five experiments, disadvantaged workers reduced effort more than advantaged workers, and the pooled disadvantaged-minus-advantaged contrast remains negative under heterogeneity-adjusted small-k t inference.",
+      "limits": [
+        "Exclusion reasons are unreleased, so neither the analytic sample nor the all-assigned sample separates pre-assignment screens from post-assignment exclusions.",
+        "Seventy-nine full-row repeats in Studies 1 and 2 lack a participant identifier.",
+        "In the real-effort subset (Studies 3 to 5), the disadvantaged-minus-advantaged contrast on preregistered correct searches (and on raw attempts) has a 95% interval overlapping zero, partly because disadvantaged workers showed slightly higher per-attempt accuracy in Studies 4 and 5.",
+        "The main text prints a different point estimate and lower interval bound for this pooled contrast than both the released workbook and Supplementary Table 8 without an established explanation."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of this contrast (including the main-text versus Supplementary Table 8 discrepancy), stability under restored exclusions, and weaker evidence under negative-binomial models were previously reported by Torka, Wallrich & Wang (2026, I4R Discussion Paper No. 288). Heterogeneity-adjusted Knapp-Hartung inference, pooled probability of superiority, and preregistered correct-search contrasts are new here."
+    },
+    "C3": {
+      "takeaway": "In the pooled Studies 2 to 5 mediation models, the perceived effort-reward slope accounts for a negative indirect association between both biased-manager conditions and standardised effort, and both total natural indirect effects remain negative when the mediator slope is allowed to vary by condition.",
+      "limits": [
+        "The effort-reward slope was measured rather than randomised and mediation was not preregistered; no released covariate identifies the mediator-effort path, and a modest unobserved residual correlation between mediator and effort suffices to eliminate both linear indirect effects.",
+        "No measure of stress, negative affect, guilt, or inequity aversion was collected, so the unmediated direct remainder cannot be attributed to a specific psychological pathway.",
+        "Each rating step represents a hypothetical change in relative rank or two tokens with no field mapping a worker onto that scale, leaving the perceived marginal return to an actual next search unobserved.",
+        "Exclusion reasons are unreleased, so the mediation sample cannot separate pre-assignment screens from post-assignment exclusions.",
+        "Although the direct disadvantaged-minus-advantaged contrast in the full model is statistically distinguishable from zero, Fieller intervals for both mediated percentage shares are wide and overlap one half, leaving the claim that advantage works mostly through decoupling uncertain."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of the KHB mediation analysis and the Figure 3 sample-size discrepancy were previously reported by Torka, Wallrich & Wang (2026, I4R Discussion Paper No. 288). Condition-by-mediator interaction, direct-contrast and Fieller-interval tests of differential mediation, interior-range slope construction, competing reward-level mediation, residual confounding sensitivity, and out-of-range slope sensitivity are new here."
+    },
+    "C4": {
+      "takeaway": "In the released analytic sample of Study 6, managers told that one arbitrary colour group worked harder rated that group above the scale midpoint on warmth, competence, and hiring, work-with, and promotion preferences, but the headline claims of no prior discriminatory attitudes and a demonstrated self-fulfilling prophecy could not be tested from the released design and data.",
+      "limits": [
+        "Study 6 has no equal-effort or explained-gap comparison arm and no baseline attitude measure, so the data cannot separate a response to the stated effort gap from stereotype formation or verify that managers held no prior discriminatory attitudes.",
+        "The twelve excluded managers and the open-ended responses are absent from the public release, preventing any check of attrition by colour assignment.",
+        "Downstream discriminatory decisions and subsequent worker effort responses were not observed, so a self-fulfilling feedback loop was not tested.",
+        "Neither the raw mean ratio nor the geometric mean ratio of Study 4 analytic search attempts reproduces the stated stimulus percentage presented to Study 6 managers."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of Study 6 manager ratings and the Supplementary Table 25 centring discrepancy were previously reported by Torka, Wallrich & Wang (2026, I4R Discussion Paper No. 288). The Study 4 stimulus-ratio diagnostic is new here."
+    }
+  },
+  "choices": {
+    "B1": {
+      "position": "Equally defensible",
+      "basis": "The translated workbook formulas implement valid conditional common-effect inverse-variance inference for these five samples following Goh, Hall & Rosenthal (2016), with no internal variance error. Heterogeneity-adjusted Knapp-Hartung t inference is standard when synthesising a small number of heterogeneous studies, and no methodological consensus settles the choice at k = 5."
+    },
+    "B2": {
+      "position": "Equally defensible",
+      "basis": "Allowing an exposure-by-mediator interaction with natural-effect formulas is recommended in causal mediation analysis (Valeri & VanderWeele 2013; VanderWeele 2015) and is motivated by the control-arm ceiling, whereas the no-interaction KHB model is valid and more efficient when the interaction is absent. Methodological standing does not depend on the observed interaction size."
+    },
+    "B3": {
+      "position": "Equally defensible",
+      "basis": "The screening rules were preregistered in Studies 4 and 5 and include pre-assignment attention and bot checks, but the composite flag also includes post-assignment manipulation-check and suspicion exclusions. Because check-level exclusion reasons are unreleased, neither the analytic sample nor the all-assigned sample is decisively preferred."
+    },
+    "B4": {
+      "position": "Inferior",
+      "basis": "Inferring a mechanistic contrast from one significant and one non-significant direct effect and two uncalibrated percentage shares is methodologically weaker than testing the direct-effect contrast directly and quantifying share uncertainty with Fieller intervals (Gelman & Stern 2006; Nieuwenhuis, Forstmann & Wagenmakers 2011), even with hedged prose."
+    },
+    "B5": {
+      "position": "Equally defensible",
+      "basis": "Accounting confirms the stored slope matches the mean of available adjacent rating differences to float precision, including on incomplete profiles where one partial profile exceeds the complete-profile range. Choosing between the full-range endpoint difference and an interior-range slope reflects construct scope rather than an analytical error."
+    },
+    "B6": {
+      "position": "Equally defensible",
+      "basis": "A single-mediator model directly represents the stated coupling hypothesis, while adding the co-manipulated reward level probes a rival pathway. Because both belief measures were collected concurrently without separate manipulation, neither specification identifies path-specific causal effects."
+    },
+    "B7": {
+      "position": "Equally defensible",
+      "basis": "Log-transformed OLS, raw-count or negative-binomial models, and transformation-invariant rank effects each have defensible statistical rationales for skewed bounded counts, with no decisive winner on scale choice alone. However, the supplement's cross-scale AIC and BIC comparison without a Jacobian adjustment is not a valid statistical ground for choosing the log scale."
+    },
+    "B8": {
+      "position": "Equally defensible",
+      "basis": "Both total attempts and correct searches were preregistered in Studies 4 and 5; attempts operationalise voluntary work effort directly, whereas correct searches measure productive output benefiting the organisation. Neither operationalisation is decisively wrong, though omitting the preregistered output measure limits productivity conclusions."
+    }
+  }
+}
