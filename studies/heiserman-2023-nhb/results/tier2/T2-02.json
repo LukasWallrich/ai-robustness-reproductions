@@ -1,0 +1,123 @@
+{
+  "id": "T2-02",
+  "status": "confirmed",
+  "trigger": "The stimulus gap differs from both reruns and the count standard errors appear inconsistent with the tests.",
+  "question": "Do mean ratios recover the stimulus gap and do the count standard errors match the opposite model?",
+  "finding": "Neither mean ratio recovers the stated gap, and the standard errors match the opposite columns while the Wald tests match their own.",
+  "n_rows": 258,
+  "row_flow": [
+    {
+      "study": 4,
+      "cond": 1,
+      "n": 91
+    },
+    {
+      "study": 4,
+      "cond": 2,
+      "n": 85
+    },
+    {
+      "study": 4,
+      "cond": 3,
+      "n": 82
+    }
+  ],
+  "gap_status": "unresolved",
+  "gap_recovered": false,
+  "arithmetic_pct": {
+    "adv_mean": 10.870588235294118,
+    "dis_mean": 9.8292682926829276,
+    "estimate": 10.594073857830978,
+    "ci": [-12.523820848612639, 39.821483872817169],
+    "ci_level": 95,
+    "log_ratio": {
+      "estimate": 0.10069631990899255,
+      "se": 0.11964504945838017,
+      "ci": [-0.13380366795794602, 0.33519630777593112],
+      "ci_level": 95,
+      "statistic": 0.84162546101851765,
+      "reference": "normal",
+      "df": null,
+      "p": 0.39999763295663165
+    }
+  },
+  "geometric_pct": {
+    "adv_mean": 8.1608584338741359,
+    "dis_mean": 6.5796639183609225,
+    "estimate": 24.031539226506716,
+    "ci": [-6.0217696552229727, 63.69559914522749],
+    "ci_level": 95,
+    "log_ratio": {
+      "estimate": 0.21536569587668455,
+      "se": 0.14047884702656202,
+      "ci": [-0.062107022616513824, 0.49283841436988296],
+      "ci_level": 95,
+      "statistic": 1.5330827411757073,
+      "reference": "t",
+      "df": 156.96924808880087,
+      "p": 0.12726848842087643
+    }
+  },
+  "poisson": {
+    "adv": {
+      "estimate": -0.18730610042969661,
+      "se": 0.043823212740120215,
+      "ci": [-0.27319801908716906, -0.10141418177222415],
+      "ci_level": 95,
+      "statistic": -4.2741298211168717,
+      "reference": "normal",
+      "df": null,
+      "p": 1.9188521456624405e-05,
+      "printed_se": 0.11,
+      "matches_own": false,
+      "matches_other": true,
+      "matches_p": true
+    },
+    "dis": {
+      "estimate": -0.28800242033859491,
+      "se": 0.045595144556621073,
+      "ci": [-0.3773672615394697, -0.19863757913772012],
+      "ci_level": 95,
+      "statistic": -6.3165151276348528,
+      "reference": "normal",
+      "df": null,
+      "p": 2.6752727211532359e-10,
+      "printed_se": 0.11,
+      "matches_own": false,
+      "matches_other": true,
+      "matches_p": true
+    }
+  },
+  "negative_binomial": {
+    "adv": {
+      "estimate": -0.18730610042969836,
+      "se": 0.10765449200217465,
+      "ci": [-0.39830502752791597, 0.023692826668519212],
+      "ci_level": 95,
+      "statistic": -1.7398818845934894,
+      "reference": "normal",
+      "df": null,
+      "p": 0.081879760226117856,
+      "printed_se": 0.040000000000000001,
+      "matches_own": false,
+      "matches_other": true,
+      "matches_p": true
+    },
+    "dis": {
+      "estimate": -0.28800242033869095,
+      "se": 0.10922836317815526,
+      "ci": [-0.50208607825813623, -0.073918762419245693],
+      "ci_level": 95,
+      "statistic": -2.6366999555687651,
+      "reference": "normal",
+      "df": null,
+      "p": 0.0083716844198509308,
+      "printed_se": 0.050000000000000003,
+      "matches_own": false,
+      "matches_other": true,
+      "matches_p": true
+    }
+  },
+  "swapped_se_compatible": true,
+  "variance": "Poisson information and joint observed negative-binomial information"
+}

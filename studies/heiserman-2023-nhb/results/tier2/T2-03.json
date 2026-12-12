@@ -1,0 +1,143 @@
+{
+  "id": "T2-03",
+  "status": "confirmed",
+  "trigger": "The shipped mediator includes an out-of-range slope on an incomplete control profile.",
+  "question": "Do the common and arm-specific indirect effects remain negative after deleting the affected record?",
+  "finding": "All indirect effects remain negative with intervals below zero after deletion.",
+  "deleted": 1041,
+  "survives": true,
+  "before": {
+    "n_rows": 939,
+    "common": {
+      "adv": {
+        "estimate": -0.14712547440529999,
+        "se": 0.032180638630656344,
+        "ci": [-0.21019836712088477, -0.084052581689715217],
+        "ci_level": 95,
+        "statistic": -4.5718631035850041,
+        "reference": "normal",
+        "df": null,
+        "p": 4.8340672976275907e-06,
+        "a": -0.91729070989611317,
+        "b": 0.16039132721834995,
+        "sign_a": -1,
+        "sign_b": 1,
+        "decoupling": true
+      },
+      "dis": {
+        "estimate": -0.19400821111794236,
+        "se": 0.040969988698194557,
+        "ci": [-0.27430791341341676, -0.11370850882246802],
+        "ci_level": 95,
+        "statistic": -4.7353738012256725,
+        "reference": "normal",
+        "df": null,
+        "p": 2.186517263516418e-06,
+        "a": -1.2095929030740411,
+        "b": 0.16039132721834995,
+        "sign_a": -1,
+        "sign_b": 1,
+        "decoupling": true
+      }
+    },
+    "interaction": {
+      "adv": {
+        "estimate": -0.1906517263228949,
+        "se": 0.054192140559109009,
+        "ci": [-0.29686637006388084, -0.084437082581908962],
+        "ci_level": 95,
+        "statistic": -3.5180696749733533,
+        "reference": "normal",
+        "df": null,
+        "p": 0.00043469821181832532,
+        "a": -0.91729070989611317,
+        "b": 0.20784220778218387,
+        "sign_a": -1,
+        "sign_b": 1,
+        "decoupling": true
+      },
+      "dis": {
+        "estimate": -0.21329234684323478,
+        "se": 0.068315346846735708,
+        "ci": [-0.34718796625419868, -0.079396727432270886],
+        "ci_level": 95,
+        "statistic": -3.1221732259041652,
+        "reference": "normal",
+        "df": null,
+        "p": 0.0017952127476329497,
+        "a": -1.2095929030740411,
+        "b": 0.17633399328086072,
+        "sign_a": -1,
+        "sign_b": 1,
+        "decoupling": true
+      }
+    }
+  },
+  "after": {
+    "n_rows": 938,
+    "common": {
+      "adv": {
+        "estimate": -0.14761660702153434,
+        "se": 0.03211886414942651,
+        "ci": [-0.21056842397874506, -0.084664790064323731],
+        "ci_level": 95,
+        "statistic": -4.5959473017096135,
+        "reference": "normal",
+        "df": null,
+        "p": 4.3078757501865397e-06,
+        "a": -0.91222628147021623,
+        "b": 0.1618201646017299,
+        "sign_a": -1,
+        "sign_b": 1,
+        "decoupling": true
+      },
+      "dis": {
+        "estimate": -0.19491699603503337,
+        "se": 0.04090850498740628,
+        "ci": [-0.27509619247172684, -0.11473779959833991],
+        "ci_level": 95,
+        "statistic": -4.7647059235002294,
+        "reference": "normal",
+        "df": null,
+        "p": 1.8912928033361228e-06,
+        "a": -1.2045284746481444,
+        "b": 0.1618201646017299,
+        "sign_a": -1,
+        "sign_b": 1,
+        "decoupling": true
+      }
+    },
+    "interaction": {
+      "adv": {
+        "estimate": -0.1895991243377016,
+        "se": 0.053932666143536853,
+        "ci": [-0.29530520756925654, -0.083893041106146662],
+        "ci_level": 95,
+        "statistic": -3.5154784269908128,
+        "reference": "normal",
+        "df": null,
+        "p": 0.00043896242145546476,
+        "a": -0.91222628147021623,
+        "b": 0.20784220778218385,
+        "sign_a": -1,
+        "sign_b": 1,
+        "decoupling": true
+      },
+      "dis": {
+        "estimate": -0.21239931595521128,
+        "se": 0.068057222347392768,
+        "ci": [-0.34578902064393557, -0.079009611266486979],
+        "ci_level": 95,
+        "statistic": -3.1208931047910768,
+        "reference": "normal",
+        "df": null,
+        "p": 0.001803034702960944,
+        "a": -1.2045284746481444,
+        "b": 0.17633399328086069,
+        "sign_a": -1,
+        "sign_b": 1,
+        "decoupling": true
+      }
+    }
+  }
+}

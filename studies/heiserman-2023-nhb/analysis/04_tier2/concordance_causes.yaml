@@ -1,0 +1,243 @@
+fig2_meta_n:
+  paper_vs_anchor: &id001
+    cause: The printed count matches all flagged rows. The fitted models exclude the unassigned Study 1 row with
+      no outcome. The caption's counting convention remains unresolved.
+    evidence: results/tier1/T1-03.json
+  paper_vs_recode: *id001
+fig2_s1_n:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+fig2_s3_adv_p:
+  anchor_vs_recode: &id002
+    cause: Replacing the shipped standardised log effort with the recode's rebuilt score on the same rows reproduces
+      the small OLS test difference.
+    evidence: results/tier2/T2-01.json
+fig2_s3_dis_p:
+  anchor_vs_recode: *id002
+fig2_s4_adv_p:
+  anchor_vs_recode: *id002
+fig2_s4_dis_p:
+  anchor_vs_recode: *id002
+fig2_s5_adv_p:
+  anchor_vs_recode: *id002
+fig3_adv_full_p:
+  paper_vs_anchor: &id003
+    cause: Unresolved. The full-model statistic misses print with both sets of standardised scores. Reduced-model
+      and helper variance choices do not affect this statistic.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: *id003
+  anchor_vs_recode: &id005
+    cause: Replacing the shipped standardised effort and slope in turn with the recode's within-arm pooled-SD scores
+      reproduces the difference on identical mediation rows.
+    evidence: results/tier2/T2-01.json
+fig3_adv_reduced_p:
+  paper_vs_recode: &id004
+    cause: The recode rebuilds standardised effort and omits the residualised mediator from the reduced equation,
+      changing its residual variance and test.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id004
+fig3_dis_full_p:
+  anchor_vs_recode: *id005
+fig3_dis_reduced_p:
+  anchor_vs_recode: *id004
+fig3_n:
+  paper_vs_anchor: &id006
+    cause: Unresolved. Both implementations include all complete mediation rows across Studies 2–5. The caption
+      matches the analytic search-study count before mediator deletion, which does not identify its source.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: *id006
+p1_n_managers:
+  paper_vs_anchor: &id007
+    cause: Unresolved. The release includes retained managers only. Recruitment totals cannot be checked.
+    evidence: intake/rights.md
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+p1_n_total_s1_5:
+  paper_vs_recode: &id008
+    cause: Counting all released rows versus requiring assignment changes the total by the unassigned Study 1 row.
+      The abstract matches the former and Table 1 the latter.
+    evidence: results/tier1/T1-03.json
+  anchor_vs_recode: *id008
+p3_s2_slope_adv_ci_hi:
+  anchor_vs_recode: &id009
+    cause: Substituting the mean of adjacent rating differences for the stored Study 2 slope reproduces the small
+      differences in the same regression.
+    evidence: results/tier2/T2-01.json
+p3_s2_slope_adv_ci_lo:
+  anchor_vs_recode: *id009
+p3_s2_slope_adv_p:
+  anchor_vs_recode: *id009
+p3_s2_slope_ctrl_mean:
+  anchor_vs_recode: *id009
+p3_s2_slope_dis_ci_hi:
+  anchor_vs_recode: *id009
+p3_s35_slope_adv_ci_hi:
+  paper_vs_recode:
+    cause: ML with normal inference matches print. The recode uses REML and residual-df t inference, moving the
+      upper limit across a rounding boundary.
+    evidence: results/tier2/T2-01.json
+p3_s35_slope_adv_se:
+  anchor_vs_recode:
+    cause: Changing ML to REML on the same rows accounts for the standard error difference.
+    evidence: results/tier2/T2-01.json
+p3_s35_slope_ctrl_mean:
+  paper_vs_anchor: &id010
+    cause: Unresolved. ML and REML yield the same control mean to printed precision. Truncation could account for
+      the printed value.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: *id010
+p4_med_adv_pct:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+p4_med_dis_pct:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+p4_med_s2_slope_beta:
+  paper_vs_anchor: &id011
+    cause: Unresolved. The bivariate fit is close but misses the printed coefficient. Adjusting for condition and
+      rebuilding the scores moves the recode further away.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: *id011
+  anchor_vs_recode: &id012
+    cause: Adding condition indicators to the bivariate regression and then rebuilding each standardised score reproduces
+      the recode on the same Study 2 rows.
+    evidence: results/tier2/T2-01.json
+p4_med_s2_slope_ci_hi:
+  paper_vs_recode: *id012
+  anchor_vs_recode: *id012
+p4_med_s2_slope_ci_lo:
+  paper_vs_recode: *id012
+  anchor_vs_recode: *id012
+p4_med_s2_slope_df:
+  paper_vs_recode: &id013
+    cause: The recode adds two condition indicators to the bivariate association on identical rows, reducing the
+      residual degrees of freedom.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id013
+p4_med_s2_slope_p:
+  paper_vs_recode: *id012
+  anchor_vs_recode: *id012
+p4_med_s35_slope_beta:
+  paper_vs_recode: &id014
+    cause: The recode adjusts the bivariate association for condition, rebuilds both scores, and uses REML and residual-df
+      t inference. Sequential substitutions reproduce the change.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id014
+p4_med_s35_slope_ci_hi:
+  paper_vs_recode: *id014
+  anchor_vs_recode: *id014
+p4_med_s35_slope_ci_lo:
+  paper_vs_recode: *id014
+  anchor_vs_recode: *id014
+p4_med_s35_slope_df:
+  paper_vs_anchor: &id015
+    cause: Unresolved. The printed residual degrees of freedom exceed the search-study sample. Neither the released
+      bivariate model nor adjustment for condition recovers them.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: *id015
+  anchor_vs_recode: *id013
+p4_meta_adv_ctrl_ci_hi:
+  anchor_vs_recode: &id016
+    cause: Holding the estimate and standard error fixed, the workbook's literal critical value and the recode's
+      normal quantile reproduce the respective interval limits.
+    evidence: results/tier2/T2-01.json
+p4_meta_adv_ctrl_ci_lo:
+  anchor_vs_recode: *id016
+p4_meta_dis_adv_ci_hi:
+  anchor_vs_recode: *id016
+p4_meta_dis_adv_ci_lo:
+  paper_vs_anchor: &id017
+    cause: Unresolved. Both the cached workbook result and rebuilt inputs yield the same rounded lower bound. Switching
+      critical values does not recover print.
+    evidence: results/tier1/T1-01.json
+  paper_vs_recode: *id017
+  anchor_vs_recode: *id016
+p4_meta_dis_adv_d:
+  paper_vs_anchor: &id018
+    cause: Unresolved. The log sheet and both row-based reruns agree at the precision of Supplementary Table 8.
+      The different main-text estimate has no established source.
+    evidence: results/tier1/T1-01.json
+  paper_vs_recode: *id018
+p4_meta_dis_ctrl_ci_hi:
+  anchor_vs_recode: *id016
+p4_meta_dis_ctrl_ci_lo:
+  anchor_vs_recode: *id016
+p5_disc_adv_d_approx:
+  paper_vs_anchor: &id019
+    cause: Unresolved. The discussion gives an approximate magnitude. Its rounding convention or choice of underlying
+      contrast is undocumented.
+    evidence: results/tier1/T1-01.json
+  paper_vs_recode: *id019
+p5_disc_dis_d_approx:
+  paper_vs_anchor: *id019
+  paper_vs_recode: *id019
+p5_s6_competence_b:
+  anchor_vs_recode: &id020
+    cause: Substituting available-item means centred after averaging for the shipped centred composites reproduces
+      the small one-sample differences.
+    evidence: results/tier2/T2-01.json
+p5_s6_competence_ci_hi:
+  anchor_vs_recode: *id020
+p5_s6_stim_pct:
+  paper_vs_anchor: &id021
+    cause: Unresolved. Neither the arithmetic nor geometric mean ratio on the Study 4 analytic sample recovers the
+      stated vignette percentage.
+    evidence: results/tier2/T2-02.json
+  paper_vs_recode: *id021
+p5_s6_warmth_b:
+  anchor_vs_recode: *id020
+p5_s6_warmth_ci_hi:
+  anchor_vs_recode: *id020
+p5_s6_warmth_ci_lo:
+  anchor_vs_recode: *id020
+p8_s6_n_total:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
+p8_s6_stim_pct:
+  paper_vs_anchor: *id021
+  paper_vs_recode: *id021
+stab15_log_adv_diff_b:
+  anchor_vs_recode: *id005
+stab15_log_adv_diff_p:
+  anchor_vs_recode: &id022
+    cause: Rebuilding the standardised fields and changing the mediator helper covariance from the translated system
+      divisor to residual degrees of freedom reproduces the difference.
+    evidence: results/tier2/T2-01.json
+stab15_log_adv_diff_se:
+  anchor_vs_recode: *id022
+stab15_log_adv_full_b:
+  anchor_vs_recode: *id005
+stab15_log_adv_full_se:
+  anchor_vs_recode: *id005
+stab15_log_adv_reduced_b:
+  anchor_vs_recode: &id023
+    cause: Replacing shipped effort with the recode's within-arm pooled-SD score changes the reduced coefficient.
+      Dropping the residualised mediator leaves the coefficient unchanged.
+    evidence: results/tier2/T2-01.json
+stab15_log_adv_reduced_se:
+  anchor_vs_recode: *id004
+stab15_log_dis_diff_b:
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id005
+stab15_log_dis_diff_p:
+  anchor_vs_recode: *id022
+stab15_log_dis_diff_se:
+  anchor_vs_recode: *id022
+stab15_log_dis_full_b:
+  anchor_vs_recode: *id005
+stab15_log_dis_full_se:
+  paper_vs_anchor: *id003
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id005
+stab15_log_dis_reduced_b:
+  anchor_vs_recode: *id023
+stab15_log_dis_reduced_se:
+  anchor_vs_recode: *id004
+tab1_s1_n_total:
+  paper_vs_anchor: *id008
+  anchor_vs_recode: *id008
+tab1_s6_n_total:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id007
