@@ -1094,6 +1094,7 @@ tbl_s_models_status <- function() {
   )
   pretty_status <- function(role) {
     if (identical(role, "coordinator")) return("Active (orchestration)")
+    if (identical(role, "7")) return(if (file.exists("../review/final_audit.md")) "Completed" else "Scheduled (downstream)")
     st_key <- unname(role_stage[role])
     if (is.na(st_key)) return("Completed")
     st <- stages[[st_key]]$status
