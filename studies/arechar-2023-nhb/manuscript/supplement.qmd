@@ -1,8 +1,21 @@
 ---
-title: "Supplement: [[TO DRAFT: manuscript title]]"
+title: "Supplement: Pooled Misinformation Associations and Sharing Interventions Hold Across 16 Countries in Arechar et al. (2023), Whereas Country-Specific and Crowd-Accuracy Threshold Claims Remain Unresolved"
+crossref:
+  custom:
+    - kind: float
+      key: stbl
+      reference-prefix: "Table S"
+      caption-location: top
+      space-before-numbering: false
+    - kind: float
+      key: sfig
+      reference-prefix: "Figure S"
+      caption-location: top
+      space-before-numbering: false
 format:
   html: default
-  typst: default
+  typst:
+    page-numbering: "S1"
 ---
 
 ```{r}
@@ -13,98 +26,297 @@ source("setup.R")
 
 # A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
 
-The registered plan is `protocol/tier1_plan.md`; @tbl-s-lock identifies the registered tag and digest (plus GitHub release URL where published). [[TO DRAFT: amendments with dates (or a sentence stating there were none), and the complete registered decision-rule hierarchy including cell-level labels (`holds`, `weakened_smaller`, `weakened_uncertain`, `does_not_hold`, `indeterminate`) and how claim-level categories aggregate.]] @tbl-s-summary gives the formal claim-level scorecard, @tbl-s-claims lists the focal and secondary claims in full, @tbl-s-checks lists every registered check specification, and @tbl-s-choices gives the position taken on each contested original choice before and after the results.
+The authoritative registered plan is stored in `protocol/tier1_plan.md` with its machine-readable contract in `protocol/checks.json`. @stbl-lock records the Git tag, commit, UTC registration timestamp, public GitHub release URL, and cryptographic digests created prior to opening `CR.csv`. No post-registration amendments were made to the registered plan, specifications, or decision rules.
 
+All executable directional checks evaluate each comparison on a common threshold (zero for regression slopes, relative effects, and correlations; 0.80 for 10-rating crowd AUC expressed as AUC minus 0.80) against a descriptive half-baseline benchmark equal to half the rerun baseline estimate in this sample ($\delta = 0.5 \times |b_0|$).<!-- allow-num: 0.80, 10, 0.5 --> Let $b$ denote the alternative estimate in the claimed direction, $[l, u]$ its interval, and $w_0$ the rerun baseline interval width. Each comparison receives one of five labels: `holds` ($l > 0$ and $b \ge \delta$), `weakened_smaller` ($l > 0$ and $b < \delta$), `weakened_uncertain` ($l \le 0 \le u$, $u \ge \delta$, and $u - l \le 1.5 w_0$), `indeterminate` ($l \le 0 \le u$, $u \ge \delta$, and $u - l > 1.5 w_0$, or infeasible), or `does_not_hold` ($u < 0$, or $l \le 0 \le u < \delta$).<!-- allow-num: 0, 1.5 --> For the raw-scale intervention check (which uses a pre-registered judgement rule because raw and relative scales share no common unit), the two-sided 95% interval lying wholly above zero earns `holds`, wholly below zero earns `does_not_hold`, and crossing zero earns `weakened_uncertain`. Within a check leg, the leg label equals the weakest required comparison under the registered combination logic (weakest of all comparisons for `all`, or ninth-best of 16 for `min: 9`).<!-- allow-num: 16, 9 --> Aggregation over core legs follows a strict six-tier priority order: (1) no core leg or every core leg infeasible yields Untested; (2) a core correction failing yields Not supported; (3) a core equally defensible leg failing yields Fragile; (4) an unresolved core correction or all core legs unresolved yields Indeterminate; (5) any remaining core leg short of `holds` or any registered unresolved design threat yields Qualified; and (6) otherwise Robust to the threats tested.<!-- allow-num: 1, 2, 3, 4, 5, 6 --> Because every focal entry carries at least one registered unresolved design threat, none can receive the highest category.
+
+@stbl-summary gives the formal claim-level scorecard, @stbl-claims lists every focal and secondary claim with published journal and PDF page locators, @stbl-checks summarises every registered check specification, and @stbl-choices records the position taken on each contested original choice before and after results.
+
+::: {#stbl-lock}
 ```{r}
-#| label: tbl-s-lock
-#| tbl-cap: "Registration record."
-show_table(tbl_lock())
+show_table(tbl_lock_supp())
 ```
 
+Registration record and cryptographic digests.
+:::
+
+::: {.exhibit-note}
+*Note.* Plan and contract files were locked and pushed to a timestamped GitHub release before `CR.csv` was opened. Standards digests (`rubrics/selection_and_standing.md`, `rubrics/verdict_calibration.md`, `rubrics/result_contract.md`, `scripts/claim_rules.py`, and `scripts/verdict_engine.py`) remained unchanged after registration.
+:::
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-summary}
 ```{r}
-#| label: tbl-s-summary
-#| tbl-cap: "Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope."
 show_table(tbl_summary())
 ```
 
+Formal claim-level scorecard: computational reproduction, registered ratings, and scope.
+:::
+
+::: {.exhibit-note}
+*Note.* All nine focal sub-claims are open-data (`availability: open`) and outcome-blind. Reproduced counts report exact matches at printed precision over computable targets in the translated original-script rerun. Every formal rating is computed deterministically by `scripts/verdict_engine.py` from saved JSON results.
+:::
+
+The detailed claim definitions, source locators, and registered specifications appear in @stbl-claims, @stbl-checks, and @stbl-choices below.
+
+::: {#stbl-claims}
 ```{r}
-#| label: tbl-s-claims
-#| tbl-cap: "Focal and secondary claims, source locations and combination logic."
-show_table(tbl_claims())
+show_table(tbl_claims_supp())
 ```
 
+Focal and secondary claims, source locations, and combination logic.
+:::
+
+::: {.exhibit-note}
+*Note.* Published journal pages (1502–1513 of *Nature Human Behaviour*, Vol. 7) equal PDF pages of `intake/paper.pdf` plus 1,501.<!-- allow-num: 1502, 1513, 7, 1,501 --> Secondary claims (`SC2`, `SC3`) receive separate diagnostic checks and carry no focal claim rating.
+:::
+
+::: {#stbl-checks}
 ```{r}
-#| label: tbl-s-checks
-#| tbl-cap: "Full specification of locked checks, standing and estimand relation."
 show_table(tbl_checks())
 ```
 
+Full specification of registered checks, standing, estimand relation, and blinding status.
+:::
+
+::: {.exhibit-note}
+*Note.* Core checks (`T1-01`–`T1-04`) determine focal claim ratings; sensitivity checks (`T1-05`–`T1-08`) evaluate changed estimands or secondary claims separately. All eight checks were outcome-blind at registration.
+:::
+
+::: {#stbl-choices}
 ```{r}
-#| label: tbl-s-choices
-#| tbl-cap: "Positions on contested original choices and articulated alternatives."
 show_table(tbl_choices())
 ```
 
-# B. Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
+Positions on contested original choices before and after empirical results.
+:::
 
-<!-- Define the concordance tolerances (printed rounding vs. rounding plus 3 × MCSE for stochastic values) so readers can distinguish exact printed matches from within-tolerance matches. Where original scripts were translated from an unavailable runtime (e.g., Stata to R), include the software/estimator mapping table here; where datasets were restricted/exempted, list the uncomputable targets and exemption citations. -->
+::: {.exhibit-note}
+*Note.* Contested-choice positions rest on method and design alone, never on whether an estimate moved. Choice `B6` moved from Equally defensible to Inferior after the translated rerun met the pre-registered criterion confirming that Figs. 5b–c correlate ratio Prompt effects despite captions and pre-registration describing raw differences.<!-- allow-num: 5 -->
+:::
 
+# B. Value-by-Value Concordance and Software Translation Mapping {.unnumbered #sec-supp-concordance}
+
+Computational reproduction evaluates every reported target in `intake/original_values.yaml` (`r repro_count("computable")` computable targets; zero unavailable or restricted records) against both the translated original-script rerun and the independent clean-room recode. Exact agreement requires a reproduced value to fall within half a printed unit of the published figure (or to satisfy a printed inequality such as *P* < 0.001); for stochastic targets with recorded Monte Carlo standard error, the tolerance adds 3 × MCSE.<!-- allow-num: 0.001, 3 --> Counts require exact integer agreement. Across all `r repro_count("computable")` targets, `r repro_numerical_printed()` matched within printed rounding intervals in the translated rerun (`r repro_exact_mcse()` additional MCSE-toleranced matches; `r repro_diagnostic_flagged()` diagnostic-flagged targets), `r repro_count("Material discrepancy")` showed a sign discrepancy (`p4_ind_resp_z`), and `r repro_count("Not reproducible")` was non-identified (`p8_crowd_auc_most`).
+
+Because Stata 15 was unavailable on the Linux host, the Stata script `230412 CR.do` was translated line by line into R 4.6.1 (`analysis/01_anchor/stata.R`), whereas the crowd-accuracy R script (`CovidCountryAUC.Rmd` and `bootstrap_fns.R`) ran in R 4.6.1 using `CR.csv` in place of the unreleased `CR.dta` (`analysis/01_anchor/crowd.R`).<!-- allow-num: 15, 230412, 4.6.1 --> @stbl-translation documents the exact software and estimator mapping, and @stbl-concordance presents all `r repro_count("computable")` targets with attributed causes for every non-exact comparison.
+
+::: {#stbl-translation}
 ```{r}
-#| label: tbl-s-concordance
-#| tbl-cap: "Reported values against the original code and the recode."
-show_table(tbl_concordance())
+show_table(tbl_translation_map())
 ```
 
-# C. Full Results of the Locked Checks {.unnumbered #sec-supp-results}
+Software and estimator translation mapping from released Stata 15 and R 3.6.1 scripts to R 4.6.1.<!-- allow-num: 15, 3.6.1, 4.6.1 -->
+:::
 
+::: {.exhibit-note}
+*Note.* Original non-focal quirks (computing risk extremity from `trust`, repeating `zcollege` in a supplementary control list, and two non-executable branches in Supplementary Fig. S11 code) were logged without silent repair and do not affect any focal target.
+:::
+
+::: {#stbl-concordance}
 ```{r}
-#| label: tbl-s-tier1
-#| tbl-cap: "Every comparison in every locked check. Computed labels follow from the saved estimates and the locked rule; judged labels are marked."
-show_table(tbl_tier1())
+show_table(tbl_concordance_supp())
 ```
 
-[[TO DRAFT: fit limitations, diagnostics and exact operational specifications needed to reproduce each check (sampling pools, interval functions, contrast anchor definitions, missing-item scoring rules, reliability/transformation formulas), bound to saved status fields]]
+Value-by-value concordance of all `r repro_count("computable")` reported targets against the translated original script and independent recode.
+:::
+
+::: {.exhibit-note}
+*Note.* Reported values keep printed precision and signs from Arechar et al. (2023) and Supplementary Table S7. Every non-exact comparison carries an attributed cause supported by retrospective diagnostics `T2-01` and `T2-02` (zero unattributed discrepancies).
+:::
+
+# C. Full Results of Registered Checks and Operational Specifications {.unnumbered #sec-supp-results}
+
+```{=typst}
+#set page(flipped: false)
+```
+
+To complement the pooled intervention results reported in the main text, @sfig-interventions displays per-country relative Prompt and Tips effects across all 16 countries with both delta-method and exact Fieller 95% confidence intervals [@fieller1954].<!-- allow-num: 16 --> Every country satisfied the strictly positive Sharing-baseline gate (minimum baseline *z* = `r fmt_num(t1_02_min_dz(), 2L)` in South Africa), and all 16 Fieller intervals were bounded while showing modest right-skewness in countries with smaller baseline sharing discernment.<!-- allow-num: 16 -->
+
+::: {#sfig-interventions}
+```{r}
+#| fig-width: 7.2
+#| fig-height: 5.4
+plot_interventions_by_country()
+```
+
+Per-country and pooled relative sharing-intervention effects across 16 countries with delta-method and Fieller 95% intervals.<!-- allow-num: 16 -->
+:::
+
+::: {.exhibit-note}
+*Note.* Per-country proportional changes in sharing discernment relative to the Sharing control (*R* = *B*/*D*) across `r orig_val("p7_fig5_n_participants")` participants (`r orig_val("p7_fig5_n_ratings")` ratings). Diamonds show pooled DerSimonian–Laird estimates with combined delta-method and shared-headline 95% intervals (`T1-01`, `T1-02`); circles show per-country estimates with solid delta-method 95% intervals and dashed Fieller 95% intervals. Open circles include zero. Source: `T1-01` and `T1-02`.
+:::
+
+Operational specifications and diagnostic verification across all eight registered checks confirmed full execution compliance (`execution_status: complete`, matching `checks_sha256`, zero failed primary diagnostics except the pre-registered sparse-cell fallback in `T1-08`). For shared-headline covariance (`T1-01`), headline-level influence vectors reproduced each country's baseline headline variance component within `r t1_01_max_score_err()` across all 10 comparisons, and all 16 × 16 covariance matrices passed the positive-semidefinite gate (minimum eigenvalue `r t1_01_min_eigen()`; fallback `F1` not triggered).<!-- allow-num: 10, 16 --> The `r fmt_int(t1_top("T1-01", "replicates"))`-draw stratified headline bootstrap (`seed = 20261211`, resampling 15 true and 30 false headlines jointly across all 16 countries) produced bootstrap-to-sandwich headline SD ratios from `r t1_01_all_boot_min()` to `r t1_01_all_boot_max()`, all inside the registered `[0.80, 1.25]` check band.<!-- allow-num: 20261211, 15, 30, 16, 0.80, 1.25 --> For delta-method ratio variance (`T1-02`), independent gradient-influence variances agreed with matrix delta-method variances within `r t1_02_max_grad_diff()` across all 16 countries, and all 2 × 2 covariance matrices passed eigenvalue gates (minimum eigenvalue `r t1_02_min_eigen()`).<!-- allow-num: 16, 2 -->
+
+For per-country conjunction tests (`T1-03`), all 96 country regressions passed full-rank and positive-variance gates, with unpooled 95% intervals evaluating intersection–union tests for the five positive predictors and 99.375% Bonferroni partial-conjunction intervals (*z* = 2.7344) evaluating at least 9 of 16 countries for individual responsibility.<!-- allow-num: 96, 99.375%, 2.7344, 9, 16 --> For exact crowd AUC (`T1-04`), all 45 headlines carried Accuracy ratings in all 16 countries, probability sums agreed with 1 within `r t1_04_max_prob_err()`, rank-based half-tie pair scoring matched `AUC::auc` within `r t1_04_max_score_err()` on every baseline draw at *k* = 10 and *k* = 15, and all 32 exact expectations fell within three Monte Carlo standard errors of the `r fmt_int(t1_top("T1-04", "iterations"))`-draw rerun (`seed = 3456`; verification simulation and fallback `F1` not triggered).<!-- allow-num: 45, 16, 1, 10, 15, 32, 3456 -->
+
+For the four sensitivity checks, pre-task attention models (`T1-05`) retained full-sample within-country z-scoring before restricting to `pass_Attention1 == 1` (minimum country sample *n* = `r fmt_int(t1_05_min_n())`, exceeding the 100-participant gate) or adding `real * pass_Attention1`.<!-- allow-num: 1, 100 --> In Prompt mechanism correlations (`T1-06`), all `r fmt_int(t1_top("T1-06", "splits"))` random Sharing-arm splits (`seed = 20261212`) contained both veracities in all 16 countries (Monte Carlo SE of back-transformed split correlation = `r fmt_num(t1_val("T1-06", "fig5b_split_control", "mcse_r"), 3L)`).<!-- allow-num: 20261212, 16 --> Pre-registered raw-scale pooling (`T1-07-C3-A`, `T1-07-C3-B`) pooled raw `b6`, `b7`, and `b6 - b7` with two-way clustered covariances via DerSimonian–Laird, with both raw comparisons earning `holds` under the registered judgement rule. For categorical belief in God (`T1-08`), code 4 was modal in Egypt, Nigeria, Saudi Arabia, and the Philippines (`coding: agrees_with_codebook`); Egypt (`r fmt_int(t1_08_omitted_n("eg"))`), Nigeria (`r fmt_int(t1_08_omitted_n("ng"))`), and Saudi Arabia (`r fmt_int(t1_08_omitted_n("sa"))`) fell below the 10-participant disbelief-endpoint gate, cleanly triggering registered fallback `F1` across the 13 passing countries.<!-- allow-num: 4, 10, 13 --> Complete check outputs appear in @stbl-tier1 through @stbl-secondary.
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-tier1}
+```{r}
+show_table(tbl_tier1_supp())
+```
+
+Complete cell-by-cell results across all `r nrow(tbl_tier1_supp())` comparisons in the eight registered checks.
+:::
+
+::: {.exhibit-note}
+*Note.* Baseline rerun gives the matching translated original-script estimate and interval on the same scale (except `T1-07`, which lists the relative-scale baseline beside the raw-scale alternative); `T1-04` cells report AUC minus 0.80.<!-- allow-num: 0.80 --> Labels in code font follow the registered decision rules in Section A.
+:::
+
+::: {#stbl-flow}
+```{r}
+show_table(tbl_flow_supp())
+```
+
+Arm-by-country sample flow of screened-in participants, missing or partial rating sets, and total ratings.
+:::
+
+::: {.exhibit-note}
+*Note.* Top four rows give pooled totals across all 16 countries (with pre-rating loss and completion percentages in parentheses from `T2-03`); remaining 64 rows give country-by-arm counts from `T1-02`.<!-- allow-num: 16, 64 --> Screened-in follows the original script's non-missing pre-task attention flag (`r fmt_int(t2_val("T2-02", "screening", "anchor", "raters") + t2_val("T2-02", "screening", "anchor", "no_rating"))` total).
+:::
+
+Country-level crowd-accuracy distributions and supplementary sensitivity diagnostics follow in @stbl-crowds and @stbl-secondary.
+
+::: {#stbl-crowds}
+```{r}
+show_table(tbl_crowds_supp())
+```
+
+Per-country exact crowd ROC AUC, strict-win and tie shares, and headline-sampling 95% intervals at 10 and 15 ratings.<!-- allow-num: 10, 15 -->
+:::
+
+::: {.exhibit-note}
+*Note.* Exact expected AUC computed by discrete convolution over Accuracy-arm ratings across 15 true and 30 false headlines (`T1-04`).<!-- allow-num: 15, 30 --> DeLong intervals use nonparametric structural components (upper bounds capped at 1.00); bootstrap intervals use 10,000 stratified headline resamples (`seed = 20261211`).<!-- allow-num: 1.00, 10,000, 20261211 --> Countries are ordered by 10-rating exact AUC.<!-- allow-num: 10 -->
+:::
+
+::: {#stbl-secondary}
+```{r}
+show_table(tbl_secondary_supp())
+```
+
+Detailed diagnostic estimates for Prompt mechanism correlations, pre-registered raw contrasts, and categorical belief coding.
+:::
+
+::: {.exhibit-note}
+*Note.* Results from `T1-06` (`SC2`), `T1-07` (`C3-A`, `C3-B`), and `T1-08` (`SC3`, Fallback `F1` across 13 countries omitting Egypt, Nigeria, and Saudi Arabia).<!-- allow-num: 13 --> None of these separate checks alters any focal claim rating.
+:::
 
 # D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
 
+Three retrospective diagnostics (`T2-01` through `T2-03`) were opened on 12 December 2026 after baseline concordance and post-lock external candidate triage.<!-- allow-num: 12 --> None was pre-specified and none alters any registered claim rating. @stbl-tier2 summarises the typed numerical results of all three tickets, and @stbl-postlock documents the disposition of all ten data-aware post-lock external candidates (`PX-01`–`PX-10`) quarantined from pre-registration planning.<!-- allow-num: 01, 10 -->
+
+::: {#stbl-tier2}
 ```{r}
-#| label: tbl-s-tier2
-#| tbl-cap: "Diagnostics opened after the lock (including any data-aware post-lock external candidates triaged in Step 4A). None was pre-specified."
-show_table(tbl_tier2())
+show_table(tbl_tier2_supp())
 ```
 
-# E. Considered, Not Run, and Dissent {.unnumbered #sec-supp-considered}
+Retrospective diagnostics opened after registration.
+:::
 
-[[TO DRAFT: how the external paper-only reviewer (ReviScope) was run online and audited via its recorded tool-call log, how many eligible findings were classified as outcome-blind vs. prior-informed (`X-`, pre-lock) vs. data-aware/ambiguous (`PX-`, routed post-lock), whether `intake/prior_knowledge.md` was available pre-lock or withheld (`--blind-to-prior`), and what became of each candidate; or the recorded reason ReviScope gave none]] @tbl-s-origin gives the source and blinding status of each locked check.
+::: {.exhibit-note}
+*Note.* All numbers are bound directly from typed JSON fields in `results/tier2/T2-01.json`, `T2-02.json`, and `T2-03.json`. Retrospective diagnostics clarify concordance discrepancies and post-lock sensitivity questions without modifying registered claim labels.
+:::
 
+::: {#stbl-postlock}
 ```{r}
-#| label: tbl-s-origin
-#| tbl-cap: "Where each registered check was proposed and its blinding status, attributing blinded planning memos to their revealed models and focuses."
+show_table(tbl_postlock_triage())
+```
+
+Post-lock triage of the ten data-aware external candidates quarantined from pre-registration planning.
+:::
+
+::: {.exhibit-note}
+*Note.* Candidates `PX-01`–`PX-10` originated from ReviScope verification stages that accessed the OSF repository during external review and were therefore excluded from pre-registration planning packets (`protocol/postlock_external_candidates.md`).<!-- allow-num: 01, 10 --> Only `PX-08` triggered a new retrospective diagnostic (`T2-03`).<!-- allow-num: 08 -->
+:::
+
+# E. External Paper-Only Review, Considered Not Run, and Dissent {.unnumbered #sec-supp-considered}
+
+Prior knowledge (`intake/prior_knowledge.md`) was open during planning (`blind_to_prior: false`) and contained two records: a competing-interests correction with no empirical revisions [@arechar2023corr] and an Institute for Replication computational reproduction comment [@lefoll2025]; neither record informed any registered check, so all eight registered checks remain outcome-blind.
+
+An automated external paper-only review engine (ReviScope v`r reviscope_counts()$engine`) was also run online against the published article and supplement prior to registration, with the study OSF URL placed on its blocklist. Independent inspection of all `r fmt_int(reviscope_counts()$tool_calls)` logged ReviScope tool calls (`provenance/reviscope.json`) revealed a split blinding outcome: the shared upstream mapping stage and all Codex generating stages had zero successful access to the OSF repository or critiques, keeping `r fmt_int(reviscope_counts()$outcome_blind)` of `r fmt_int(reviscope_counts()$total)` eligible findings strictly outcome-blind (ten selected as `X-01`–`X-10` in `protocol/external_candidates.md`), whereas five Claude verification stages (`verification-design-1`, `verification-measurement-1`, `verification-measurement-2`, `verification-blind_spots-1`, and `verification-blind_spots-1-sources`) accessed the OSF API via `WebFetch` and read released author scripts and survey files, contaminating `r fmt_int(reviscope_counts()$data_aware)` findings.<!-- allow-num: 1, 2 --> All contaminated findings were quarantined from pre-registration planning packets (ten selected as `PX-01`–`PX-10` in `protocol/postlock_external_candidates.md`) and triaged strictly post-lock (@stbl-postlock).<!-- allow-num: 01, 10 --> Among the ten outcome-blind external candidates (`X-01`–`X-10`), `X-05` and `X-09` aligned with checks already proposed by the blinded planning memos (`T1-07` and `T1-01`), while the remaining eight were documented as untestable design limits or cut with explicit reasons (@stbl-considered).
+
+@stbl-origin attributes each registered check to its blinded planning memos (mapped to their revealed models and analytical focuses) and external candidates, @stbl-considered lists every proposal considered and not run, and @stbl-dissent records planning disagreements and their resolutions.
+
+::: {#stbl-origin}
+```{r}
 show_table(tbl_origin())
 ```
 
+Origins and blinding status of the eight registered checks.
+:::
+
+::: {.exhibit-note}
+*Note.* Planning memos were anonymised during synthesis (`protocol/proposals/memo_map.json`) and revealed here: Memo A (`gpt-6.3-astra`, data), Memo B (`gemini-4-neon`, design), and Memo C (`claude-opus-5-5`, inference).<!-- allow-num: 6.3, 4, 5 --> All eight checks are outcome-blind.
+:::
+
+::: {#stbl-considered}
 ```{r}
-#| label: tbl-s-considered
-#| tbl-cap: "Proposals not run."
 show_table(tbl_considered())
 ```
 
+Analytical proposals considered during blinded planning and not run.
+:::
+
+::: {.exhibit-note}
+*Note.* Includes proposals from planning memos A–C and outcome-blind external candidates `X-01`–`X-10`. Untestable threats relevant to focal claims are carried forward as registered unresolved threats in Section A.
+:::
+
+::: {#stbl-dissent}
 ```{r}
-#| label: tbl-s-dissent
-#| tbl-cap: "Recorded disagreements."
-show_table(tbl_dissent())
+show_table(tbl_dissent_supp())
 ```
+
+Recorded methodological disagreements during blinded planning and their resolutions.
+:::
+
+::: {.exhibit-note}
+*Note.* Resolutions were finalised prior to registration and audited on synthetic data (`review/step2_audit.md`).
+:::
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
+All computational analyses executed in an isolated, pinned R 4.6.1 environment on Linux x86-64 (Ubuntu 24.04.4 LTS, 4 cores, 15.5 GiB RAM, Posit Package Manager CRAN snapshot dated 1 December 2026) restored via `bash env/restore.sh`; Quarto document rendering used a separate pinned reporting library (`env/render/renv.lock`) reading saved JSON and YAML outputs only.<!-- allow-num: 4.6.1, 86, 64, 24.04.4, 4, 15.5, 1 -->
+
+@stbl-models records every AI model, provider, effort setting, CRediT contribution, and current lifecycle status across the multi-stage pipeline, explicitly separating completed stages (intake, blinded planning and audit, translated rerun and independent recode, robustness execution, and code/verdict audit), the current manuscript drafting stage, and scheduled downstream editorial review and cold-replay stages. Human sign-off on sponsor oversight, competing interests, funding, repository DOI, and file-drawer attestations remains pending as marked in the main-text Statements. @stbl-packages summarises the core pinned analysis packages by task and directs readers to the full lockfile in the repository.
+
+::: {#stbl-models}
 ```{r}
-#| label: tbl-s-models
-#| tbl-cap: "AI models, providers, effort settings, and CRediT contributions by pipeline role."
-show_table(tbl_models())
+show_table(tbl_models_supp())
 ```
 
-```{r}
-#| label: tbl-s-packages
-#| tbl-cap: "Pinned analysis packages."
-show_table(tbl_packages())
+AI models, providers, effort settings, lifecycle status, and CRediT contributions by pipeline role.
+:::
+
+::: {.exhibit-note}
+*Note.* Lifecycle status reflects `state/pipeline.json` at manuscript drafting: Steps 1–4 are complete, Step 5 is in progress, and Steps 6 (editorial review, accuracy audit, revision, and packaging) and 7 (cold clean-room replay) are scheduled next.<!-- allow-num: 7 --> ReviScope external-review roles ran during Step 2 under tool-call audit (`provenance/reviscope.json`).
+:::
+
+```{=typst}
+#set page(flipped: false)
 ```
+
+::: {#stbl-packages}
+```{r}
+show_table(tbl_packages_core())
+```
+
+Core pinned R 4.6.1 analysis packages grouped by analytical task.<!-- allow-num: 4.6.1 -->
+:::
+
+::: {.exhibit-note}
+*Note.* Complete version specifications and cryptographic hashes for all `r n_packages_pinned()` pinned analysis packages reside in `env/renv.lock` and `env/packages.json`; report-rendering packages reside separately in `env/render/renv.lock`.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
