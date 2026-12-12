@@ -36,6 +36,7 @@ All 19 findings from `review/editorial/round2_editorial.md` (`S01`–`S19`: 6 `H
 | ID | Severity | Status | Location | Resolution Summary |
 |---|---|---|---|---|
 | M1 | HARD (blocking) | Changed | `manuscript/manuscript.qmd` line 21 — Abstract, final two sentences | Separated the two untestable claims cleanly onto their own studies and reasons (`"…and a modest hypothetical confounder could account for the association, leaving causal mediation untestable. Lacking a comparison arm or follow-up decisions, the manager vignette cannot test a self-fulfilling prophecy."`), adopting non-blocking suggestion #2 on the reopened sentence while leaving every other sentence, inline R expression, section, and exhibit untouched (210 rendered abstract words; `#1` and `#2` preserved). |
+| R1 | HARD (blocking) | Changed | `manuscript/supplement.qmd` line 338 — Section F, second sentence | Replaced the hard-coded stage list (`6E` completed, `6F`/`7` scheduled) with a state-neutral description of Table S21's status rule (`"Stages with recorded outputs are marked completed; stages that have not yet run, and human sign-off, are listed as scheduled or pending rather than completed work."`) and dropped the now-unused `<!-- allow-num: 7 -->` comment, leaving Table S21, its note, `tbl_s_models_status()`, and the main-text CRediT statement unchanged. |
 
 ## 3. Protected Distinctions Audit Table (`#1`–`#18`)
 
