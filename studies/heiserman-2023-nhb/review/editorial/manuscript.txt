@@ -1,4 +1,4 @@
-Pooled Worker-Effort Reductions Under Stated Managerial Bias Withstand Analytical Checks in Five Online Experiments, While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unverified
+Pooled Effort Drops Under Stated Managerial Bias Withstand Reanalysis in Five Online Experiments; Causal Mediation and Self-Fulfilling Prophecy Remain Untestable
 
  
 Author
@@ -44,29 +44,29 @@ robustness reproduction, computational reproducibility, workplace discrimination
 
 Abstract
 
-When a manager openly favours one group, do favoured workers slack off alongside disfavoured ones, and does that effort gap entrench bias? In five online experiments, Heiserman & Simpson (2023) told workers that a fictitious manager either rewarded top performance neutrally or preferred one arbitrary colour group, measuring effort as tokens contributed or searches attempted. Both biased arms exerted less effort than control, and disfavoured workers exerted less than favoured workers, with weaker perceived effort–reward ties mediating both drops. In a separate vignette, participants with management experience told one group worked 12% harder rated it more favourably. Translating the Stata script and workbook into R reproduced every headline direction across open worker data and 107 retained managers (twelve excluded managers were unreleased). Our pre-registered checks confirm that all three pooled effort drops, including the direct disfavoured-versus-favoured penalty under shared discretion, withstand between-study variation, restored worker exclusions, and rank comparisons (versus control, d = −0.49, 95% CI [−0.78, −0.20] disadvantaged; d = −0.23, 95% CI [−0.44, −0.01] advantaged); on correct searches, only the disadvantaged drop excluded zero. Negative indirect associations through effort–reward beliefs also survived arm-specific slopes. Yet control contrasts pair bias with discretionary pay, modest hypothetical confounding could account for a linear causal mediation link, and the vignette lacked a control arm or follow-up decisions, leaving causal mediation and a self-fulfilling prophecy unverified.
+When a manager openly favours one group, do favoured workers slack off alongside disfavoured ones, and does that entrench bias? In five online experiments, Heiserman & Simpson (2023) told workers a neutral manager awarded a bonus strictly to the top performer, whereas a biased manager favoured one colour group and could override performance. Both biased groups gave fewer tokens or attempted fewer searches than control, and disfavoured workers worked less than favoured ones. Separately, participants with management experience told one group worked 12% harder than the other rated it more favourably. Translating the Stata script and workbook into R reproduced every headline direction across open worker data and 107 retained managers (twelve excluded managers were unreleased). Preregistered reanalyses confirm all three pooled effort drops across study variation, excluded workers, and raw-scale comparisons. Because only biased instructions let managers override performance, neutral comparisons mix favouritism with losing a guaranteed bonus. Comparing disfavoured against favoured workers holds discretion constant and still shows lower effort (−0.27 SD, 95% CI [−0.49, −0.06]). Negative indirect associations through effort–reward beliefs survived, yet beliefs were observed, not manipulated, and a modest hypothetical confounder could remove a causal effect. Without a comparison arm or follow-up decisions, neither causal mediation nor a self-fulfilling prophecy is testable here.
 
 1 Introduction
 
 Workplace discrimination harms marginalised employees, yet whether overt managerial favouritism also depresses the motivation of its beneficiaries has received far less experimental study. Heiserman & Simpson (2023) argued that overt bias decouples effort from expected rewards for everyone: disfavoured workers doubt extra effort will overcome bias, whereas favoured workers expect preference to carry them without full exertion. Across five randomised online experiments with arbitrary Red and Blue worker categories, they reported lower effort under a biased than an unbiased manager for both disadvantaged and advantaged workers, with a larger drop for disadvantaged workers. They further reported that perceived effort–reward slopes mediated both reductions, and that separate managers informed of a 12% effort advantage rated the harder-working group as warmer, more competent, and more deserving of advancement, concluding that discrimination can act as a self-fulfilling prophecy.
 
-Four features of the original evidence motivate a pre-registered robustness reproduction. First, the two smaller effort contrasts (advantaged versus control and disadvantaged versus advantaged) were statistically imprecise in most single studies, so the conclusions rest on a common-effect mini meta-analysis pooling five studies that varied in populations, incentives, and tasks (Goh et al., 2016). Second, log-transformed search counts replaced preregistered raw-count models after peer review, while a preregistered productive-output measure of correct searches was deposited but omitted from every table. Third, the mediation analysis was not preregistered, relied on an observational self-reported mediator clustered near the ceiling in control, and inferred distinct mechanisms from one significant and one non-significant direct effect. Fourth, Torka et al. (2026) translated the Stata scripts into R, confirmed broad directional agreement, documented seven reporting discrepancies (including a main-text versus supplement mismatch for disadvantaged versus advantaged effort and an incorrect Figure 3 sample label), and noted weaker evidence for the smaller contrasts under pooled negative-binomial models.
+Four features of the original evidence motivate a preregistered robustness reproduction. First, the two smaller effort contrasts (advantaged versus control and disadvantaged versus advantaged) were statistically imprecise in most single studies, so the conclusions rest on a common-effect mini meta-analysis pooling five studies that varied in populations, incentives, and tasks (Goh et al., 2016). Second, log-transformed search counts replaced preregistered raw-count models after peer review, while a preregistered productive-output measure of correct searches was deposited but omitted from every table. Third, the mediation analysis was not preregistered, relied on an observational self-reported mediator clustered near the ceiling in control, and inferred distinct mechanisms from one significant and one non-significant direct effect. Fourth, Torka et al. (2026) translated the Stata scripts into R, confirmed broad directional agreement, documented seven reporting discrepancies (including a main-text versus supplement mismatch for disadvantaged versus advantaged effort and an incorrect Figure 3 sample label), and noted weaker evidence for the smaller contrasts under pooled negative-binomial models.
 
-Our reproduction extends Torka et al. (2026) by pairing a verified Stata-and-workbook translation with an independent clean-room recode written blind to author code, pre-registering eight robustness checks before opening raw outcomes, and separating statistical verification from untestable design boundaries. Pooled worker effort drops and negative indirect slope associations withstand our registered checks, whereas smaller correct-search contrasts prove imprecise, mediation shares remain wide and sensitive to modest hypothetical confounding, control contrasts bundle favouritism with discretionary rules, and Study 6 cannot verify a self-fulfilling prophecy.
+Our reproduction extends Torka et al. (2026) by pairing a verified Stata-and-workbook translation with an independent clean-room recode written blind to author code, preregistering eight robustness checks before opening raw outcomes, and separating statistical verification from untestable design boundaries.
 
 2 Original Study and Registered Robustness Plan
 
 2.1 Design, Samples, and Original Analytical Strategy
 
-Heiserman & Simpson (2023) ran five between-participants worker experiments (Studies 1–5) and one single-group manager vignette (Study 6). Journal citations follow Nature Human Behaviour pagination: pp. 1890–1898 match PDF pp. 1–9, the Reporting Summary spans PDF pp. 10–12, and Supplementary Information printed pages equal supplement PDF pages minus one. Workers received the label “Blue” alongside fictitious co-workers and were randomly assigned to instructions describing a manager awarding one bonus neutrally (control), favouring Blue (advantaged), or favouring Red (disadvantaged); these rules were announced as incentives, whereas Mechanical Turk workers actually received the full bonus regardless of performance (pp. 1896–1897). Studies 1 and 3 recruited students; Studies 2, 4, and 5 recruited CloudResearch Mechanical Turk workers. Studies 1–2 measured stated effort as tokens (0–10); Studies 3–5 measured real effort as number-search attempts (1–30), analysed primarily as within-study standardised natural-log attempts. Study 5 crossed preference with minority or majority group size and pooled over group size after finding no effort interaction (p. 1892). 
+Heiserman & Simpson (2023) ran five between-participants worker experiments, Studies 1–5, and one single-group manager vignette, Study 6. Workers received the label “Blue” alongside fictitious co-workers and were randomly assigned to one of three bonus rules: control promised the bonus strictly to the top performer, whereas advantaged favoured Blue and disadvantaged favoured Red with discretion to override performance. Those rules were announced as incentives, whereas Mechanical Turk workers actually received the full bonus regardless of performance (pp. 1896–1897). Studies 1 and 3 recruited students; Studies 2, 4, and 5 recruited CloudResearch Mechanical Turk workers. Studies 1–2 measured stated effort as tokens (0–10); Studies 3–5 measured real effort as number-search attempts (1–30), analysed primarily as within-study standardised natural-log attempts. Study 5 crossed preference with minority or majority group size and pooled over group size after finding no effort interaction (p. 1892). 
 
-Across Studies 1–5, the authors tested three focal claims (pp. 1890, 1893): both biased arms reduce effort versus control; disadvantaged workers cut effort more than advantaged workers; and perceived effort–reward slopes mediate both drops. Each slope averaged expected bonus-likelihood gains across six token levels (1–5 scale, Study 2) or five relative-performance levels (0–100% scale, Studies 3–5; p. 1896). Effort contrasts were pooled by common-effect inverse-variance mini meta-analysis of Cohen’s d in a Goh et al. (2016) Excel workbook (p. 1897). Mediation used ordinary least squares (OLS) across Studies 2–5 via Stata 14.2’s khb without study random intercepts (Breen et al., 2013; Kohler et al., 2011), alongside a random-intercept check in Supplementary Table 17. In Study 6, Mechanical Turk participants with management experience read that one arbitrary colour group worked 12% harder (harder-working colour randomised, not tied to a pre-existing favourite) and rated the groups on 1–7 scales across six items each for warmth and competence plus three single-item preferences to work with, hire, and promote or award a bonus (pp. 1894, 1897). Analysts combined the warmth and competence items and recoded all responses around zero to −3 to +3 favouring the ostensibly harder-working group, which is how the public release already aligns the items, testing each mean against zero by single-sample t test. 
+Across Studies 1–5, the authors tested three focal claims (pp. 1890, 1893): both biased arms reduce effort versus control, disadvantaged workers cut effort more than advantaged workers, and perceived effort–reward slopes mediate both drops. Each slope averaged expected bonus-likelihood gains across six token levels (1–5 scale, Study 2) or five relative-performance levels (0–100% scale, Studies 3–5; p. 1896). Effort contrasts were pooled by common-effect inverse-variance mini meta-analysis of Cohen’s d in a Goh et al. (2016) Excel workbook (p. 1897), and mediation used ordinary least squares (OLS) across Studies 2–5 via Stata 14.2’s khb without study random intercepts (Breen et al., 2013; Kohler et al., 2011), alongside a random-intercept check in Supplementary Table 17. In Study 6, Mechanical Turk participants with management experience read that one arbitrary colour group worked 12% harder (harder-working colour randomised, not tied to a pre-existing favourite) and rated both groups on 1–7 scales across six warmth items, six competence items, and three single-item preferences to work with, hire, and promote or award a bonus (pp. 1894, 1897). Analysts combined warmth and competence items and recoded all responses around zero to −3 to +3 favouring the ostensibly harder-working group, matching the alignment in the public release, and tested each mean against zero by single-sample t test. 
 
-The original authors already printed key caveats: low single-study power for advantaged contrasts (pp. 1893, 1895–1896) and sensitivity of single-study raw-count and negative-binomial models (p. 1893). They also noted the arbitrary one-shot simulated bias and simplified Study 6 vignette on p. 1895, plus preregistration departures in Studies 4–5 adopting post-review log OLS and post-hoc meta-analysis and mediation (SI pp. 29, 40). 
+The original authors already noted low single-study power for advantaged contrasts (pp. 1893, 1895–1896), sensitivity of single-study raw-count and negative-binomial models (p. 1893), arbitrary one-shot bias and a simplified Study 6 vignette (p. 1895), and preregistration departures in Studies 4–5 adopting post-review log OLS alongside post-hoc meta-analysis and mediation (SI pp. 29, 40). Citations follow published Nature Human Behaviour pages (pp. 1890–1898) and printed Supplementary Information pages; Supplement Section A maps these to PDF pages. 
 
-2.2 Sample-Flow Bridge and Reference Baselines
+2.2 Samples and Reference Baselines
 
-One unified sample-flow bridge connects all analyses across the public OSF files (Heiserman, 2022):
+Three participant counts anchor all analyses across the public OSF files (Heiserman, 2022):
 
 Worker experiments (Studies 1–5): 1,184 released rows comprise 1,183 assigned workers with observed outcomes plus one Study 1 row flagged analytic despite missing condition and effort. Flagged exclusions remove 142 workers (7 in Study 2, 48 in Study 4, 87 in Study 5), leaving 1,041 analytic workers overall and 844 in Studies 3–5 (Supplement Table S11).
 
@@ -74,15 +74,15 @@ Mediation samples (Studies 2–5): Excluding Study 1 (no expectations measure) a
 
 Manager vignette (Study 6): Only the 107 retained managers are deposited; twelve excluded managers out of 119 recruited and open-ended responses are absent, with no formal access restriction.
 
-We track four baselines consistently. Published printed values were independently transcribed and reconciled by two models; the translated original-code rerun translates the Stata 14.2 script and publisher workbook line-by-line into R 4.6.1; and an independent clean-room recode implements the published Methods, supplement, and codebooks in R blind to author code. Finally, rebuilt same-sample baselines apply within-study sample-SD standardisation symmetrically to both sides of the interior-slope, reward-level, and correct-search comparisons because neither candidate rule reproduced shipped z-fields within 10−5 (shipped-field reruns appear in Supplement Section C). 
+We track four baselines consistently. Published printed values were independently transcribed and reconciled by two models. The translated original-code rerun translates the Stata 14.2 script and publisher workbook line-by-line into R 4.6.1. An independent clean-room recode implements the published Methods, supplement, and codebooks in R blind to author code. Finally, because neither candidate standardisation formula reproduced the authors’ stored z-scores within 10−5, three checks (interior-range slopes, reward-level mediation, and correct searches) apply within-study sample-SD standardisation symmetrically to both sides of the comparison (freshly standardised comparisons; reruns on the authors’ stored scores appear in Supplement Section C). 
 
 2.3 Blinded AI-Authored Robustness Plan and Decision Criteria
 
-An automated multi-model AI team orchestrated via T3 Code planned, executed, audited, and authored this reproduction, alongside an independent external review commissioned from ReviScope under a paper-only remit; human involvement is limited to sign-off and release oversight (Supplement Section F). Before opening raw outcomes, three models drafted planning memos from the paper, supplement, static script, schema, and Torka et al. (2026) while ReviScope ran online. Auditing ReviScope’s 682 tool calls from its partial run confirmed 46 outcome-blind methodological findings, while quarantining all 11 consistency findings (10 entering post-lock triage under the ten-candidate cap, one beyond it) after one call fetched the live OSF file listing and an excluded non-methodological stage downloaded the Stata script; no call accessed raw worker outcomes (Supplement Section E). A synthesising model consolidated the memos and outcome-blind candidates into eight registered checks (Table 1), and an independent auditor verified synthetic executability before locking the protocol via GitHub release on 2026-12-12 (Supplement Section A; zero post-registration amendments).
+An automated multi-model AI team orchestrated via T3 Code planned, executed, audited, and authored this reproduction, alongside an independent external review commissioned from ReviScope under a paper-only remit; human involvement is limited to sign-off and release oversight (Supplement Section F). Before opening raw outcomes, three models drafted planning memos from the paper, supplement, static script, schema, and Torka et al. (2026) while ReviScope ran online. ReviScope completed partially, and auditing its tool calls found two breaches: one call fetched the live OSF file listing, and an excluded non-methodological stage downloaded the Stata script. Affected consistency findings were quarantined out of the preregistered plan for retrospective review only, leaving only outcome-blind methodological findings eligible before lock, and no call ever reached raw worker outcomes (Supplement Section E). A synthesising model consolidated the memos and eligible external candidates into eight registered checks (Table 1), and an independent auditor verified synthetic executability before locking the protocol via GitHub release on 2026-12-12 (Supplement Section A; zero amendments).
 
-Table 1 lists all eight registered checks. Two core checks test same-estimand alternatives: truncated Knapp–Hartung small-sample inference for the five-study meta-analysis (Hartung & Knapp, 2001; IntHout et al., 2014; Röver et al., 2015) and condition-specific mediator slopes (Valeri & VanderWeele, 2013; VanderWeele, 2015). Six sensitivity or diagnostic checks test restored exclusions, direct tests and Fieller intervals for differential mediation (Fieller, 1954; Gelman & Stern, 2006; Nieuwenhuis et al., 2011), interior-range slopes, co-manipulated reward-level mediation with confounding sensitivity (Imai et al., 2010), rank superiority (Brunner & Munzel, 2000; Vargha & Delaney, 2000), and correct searches. Checks overlapping Torka et al. (2026) were marked prior-informed and kept as sensitivity checks. No robustness check was registered or run for Study 6: during planning, testable choices in the released file were judged unable to reverse the four competence and work-preference means of 1.08 to 1.69 (or warmth at 0.43, [0.26, 0.59]) at n = 107, whereas decisive design threats (missing comparison arms, unmeasured prior attitudes, twelve absent exclusions, and unobserved follow-up decisions) are untestable from released records.
+Table 1 summarises all eight checks. Two primary checks test same-estimand alternatives: truncated Knapp–Hartung small-sample inference for the five-study meta-analysis (Hartung & Knapp, 2001; IntHout et al., 2014; Röver et al., 2015) and condition-specific mediator slopes (Valeri & VanderWeele, 2013; VanderWeele, 2015). Six sensitivity or diagnostic checks test restored exclusions, direct contrasts and Fieller intervals for differential mediation (Fieller, 1954; Gelman & Stern, 2006; Nieuwenhuis et al., 2011), and interior-range slopes. The remaining sensitivity checks test co-manipulated reward-level mediation with confounding sensitivity (Imai et al., 2010), rank superiority (Brunner & Munzel, 2000; Vargha & Delaney, 2000), and correct searches; checks overlapping Torka et al. (2026) were marked prior-informed and kept as sensitivity checks. No robustness check was registered or run for Study 6: during planning, testable choices in the released file were judged unable to reverse the four competence and work-preference means of 1.08 to 1.69, alongside warmth at 0.43, 95% CI [0.26, 0.59], at n = 107. By contrast, the decisive design threats in Study 6 (missing comparison arms, unmeasured prior attitudes, twelve absent exclusions, and unobserved follow-up decisions) cannot be tested from released records.
 
-Every registered comparison evaluates deterministic 95% confidence intervals against zero and a purely descriptive benchmark equal to half the same-sample rerun baseline estimate (Heiserman & Simpson (2023) stated no smallest effect size of interest; d = 0.40 on p. 1896 was a power target). Interval widths are compared against 1.5 times the baseline width. Primary execution criteria required workbook formula agreement within 10−6, log-attempt agreement within 10−5, mediation identities within 10−8, absolute mediator–level correlations below 0.95 overall and within every arm, full-rank finite fits, and zero random-intercept convergence warnings. Boundary-singular zero study variance on within-study standardised outcomes was accepted, with a paired glmmTMB fallback if either output model warned; failing a fit criterion marks a comparison infeasible. Secondary bootstrap summaries required ≥ 99% valid draws for interaction mediation (4,950/5,000) and differential mediation (19,800/20,000), while reward-level bootstrapping had no cutoff; bootstrap failure affects only that summary, not deterministic labels. All checks met every fit criterion without fallback with zero failed bootstrap draws, an execution check distinct from substantive support, as the two smaller output contrasts stayed uncertain; formal rating rules live in Supplement Section A.
+Every registered comparison evaluates deterministic 95% intervals against zero and against a purely descriptive benchmark of half the same-sample baseline estimate; Heiserman & Simpson (2023) stated no smallest effect size of interest (d = 0.40 on p. 1896 was a power target). Interval widths are compared against 1.5 times the baseline width. Three verification layers stay strictly separate (exact tolerances and draw cutoffs live in Supplement Section C). First, primary model-verification requirements cover reproducing baseline inputs and mediation identities, full-rank finite fits, non-collinear mediators overall and within every arm, and zero random-intercept convergence warnings (accepting expected zero study variance on within-study centred outcomes, with a paired glmmTMB replacement of both output models if either warned); primary failure marks a comparison infeasible. Second, separate bootstrap validity cutoffs govern only secondary bootstrap summaries for interaction and differential mediation (with no cutoff for diagnostic reward-level bootstrapping) and never alter primary deterministic conclusions. Third, clean execution is distinct from substantive support: all checks passed without fallback and with zero failed bootstrap draws, even where the two smaller correct-search contrasts spanned zero (Supplement Section A).
 
 Table 1: Registered robustness checks, threats tested, analytical changes, and blinding status.
 
@@ -176,389 +176,443 @@ Replace standardised raw attempts with standardised correct searches in Studies 
 
 Sensitivity (changed estimand); outcome-blind
 
-Note. Claim IDs map to lower effort in both biased arms versus control (C1), a larger disadvantaged than advantaged drop (C2), and mediation via perceived effort–reward slopes (C3). Study 6 (C4, manager ratings after a 12% effort gap) lacked any eligible check able to reverse midpoint deviations from released records. Core checks evaluate same-estimand alternatives governing Supplement Section A ratings; sensitivity checks probe changed estimands or diagnostics, with checks overlapping Torka et al. (2026) kept prior-informed and separate. 
+Note. Claim IDs: C1 = lower effort in both biased arms vs. control; C2 = larger disadvantaged than advantaged drop; C3 = mediation via perceived effort–reward slopes; C4 = Study 6 manager ratings after a 12% gap (no eligible check). Core checks govern Supplement Section A ratings; sensitivity checks probe changed estimands or diagnostics, with checks overlapping Torka et al. (2026) kept prior-informed and separate.
 
 3 Computational Reproduction
 
-Focal empirical directions reproduced cleanly across the open worker data and retained manager records, though reproduction scope is partial because twelve excluded Study 6 managers (underlying 3 recruitment-count targets) are absent from the public deposit. Because Stata 14.2 was unavailable in our sandbox, we ran a verified line-by-line translation of the Stata script and publisher Excel workbook in pinned R 4.6.1 rather than executing Stata directly (Supplement Section B). 
+Focal empirical directions reproduced cleanly across the open worker data and retained manager records. Reproduction scope is partial because twelve excluded Study 6 managers (underlying 3 published recruitment totals) are absent from the public deposit. Because Stata 14.2 was unavailable in our sandbox, we ran a verified line-by-line translation of the Stata script and publisher Excel workbook in pinned R 4.6.1 rather than executing Stata directly (Supplement Section B). 
 
-Numerical agreement and diagnostic eligibility are reported separately. Across 136 computable targets in the article and supplement, the translated original code matched 121 at printed precision, with 6 minor deviations, 9 material discrepancies, and zero uncomputable failures (Supplement Table S9). Because all computable targets used deterministic estimation, 0 matches relied on Monte Carlo tolerance and 0 triggered convergence or diagnostic flags; every match reflects printed precision directly.
+Across 136 published targets computable from the released files, the translated original code matched 121 at printed precision, with 6 minor deviations, 9 material discrepancies, and zero uncomputable failures (Supplement Table S9). Numerical agreement and diagnostic eligibility were tracked separately: every computable target used deterministic estimation and converged cleanly (0 Monte Carlo-toleranced matches and 0 convergence or diagnostic flags), so every match reflects printed precision directly.
 
-Both pooled control contrasts, both indirect mediation effects, and all five Study 6 manager means matched printed values once four printing typos on p. 1894 (“0.1.08” through “0.1.69”) were adjudicated at intake. As Torka et al. (2026) previously diagnosed in Tables 6–7, the adjacent intervals on p. 1894, Supplementary Table 24, and both reruns confirm the centred −3 to +3 means of 1.08 through 1.69, whereas Supplementary Table 25 reports 5.42 and 5.69 on the uncentred 1–7 scale for work-with and promotion/bonus, where subtracting the midpoint of 4 yields 1.42 and 1.69; this centring difference neither reverses a preference nor creates additional failed targets. 
+Both pooled control contrasts, both indirect mediation effects, and all five Study 6 manager means matched printed values once four clear printing typos on p. 1894 (“0.1.08” through “0.1.69”) were corrected before analysis. As Torka et al. (2026) previously diagnosed in Tables 6–7, the adjacent intervals on p. 1894, Supplementary Table 24, and both reruns confirm the centred −3 to +3 means of 1.08 through 1.69, whereas Supplementary Table 25 reports 5.42 and 5.69 on the uncentred 1–7 scale for work-with and promotion/bonus, where subtracting the midpoint of 4 yields 1.42 and 1.69; this centring difference neither reverses a preference nor creates additional failed targets. 
 
 Three discrepancy clusters appeared without altering any headline direction, confirming and extending Torka et al. (2026). First, for disadvantaged versus advantaged effort, the main text prints d = −0.25 with an asymmetric 95% CI [−0.43, −0.12] on p. 1893, whereas the publisher workbook, our translation, and Supplementary Table 8 agree on d = −0.27 ([−0.42, −0.12]). The Discussion’s approximate 0.30 for advantage on p. 1894 also overstates the meta-analytic estimate of 0.23. 
 
-Second, exhibit counts conflict (Supplement Table S9). Numerically, the abstract’s 1,184 matches all released worker rows, Figure 2’s 102 and 1,042 match all sample-flagged rows, and Table 1’s 101 and the fitted 1,041 align with requiring condition assignment; the Figure 2 caption convention stays unresolved, while fitted models exclude the unassigned Study 1 row. Figure 3 prints N = 844 where khb fits 939 rows, and the Studies 3–5 slope association prints df = 936 where the released command yields 841.
+Second, exhibit counts conflict (Supplement Table S9). Numerically, the abstract’s 1,184 matches all released worker rows, Figure 2’s 102 and 1,042 match all sample-flagged rows, and Table 1’s 101 and the fitted 1,041 align with requiring condition assignment; the Figure 2 caption convention stays unresolved, while fitted models exclude the unassigned Study 1 row. Figure 3 prints N = 844 where the mediation model fits 939 rows, and the Studies 3–5 slope association prints df = 936 where the released command yields 841.
 
 Third, one retrospective diagnostic opened after registration clarified two Study 4 anomalies (Supplement Section D). On Study 4’s analytic sample, neither the arithmetic percentage excess (10.59%, 95% CI [−12.52%, 39.82%]) nor the geometric percentage excess (24.03%, 95% CI [−6.02%, 63.70%]) recovers the exact 12% stimulus cited for Study 6 on pp. 1894 and 1897, though both intervals contain it. In Supplementary Table 9a for Study 4, recomputed Poisson and negative-binomial standard errors match the opposite columns while printed Wald p values match each model’s own column.
 
-Separating software, third-party packages, and author code accounts for the remaining findings. No third-party package defect was established in Stata conventions or pinned R packages (Bates et al., 2015; Viechtbauer, 2010). Within the author script, core commands faithfully implemented the runnable focal effort contrasts, mediation decomposition, and Study 6 item tests; none of the auxiliary failures prevented focal target fits. Four distinct script and preparation issues are logged: invalid random-effects syntax (|| study:) on single-level poisson and nbreg lines 232 and 241 (which also invalidated their paired pwcompare calls at lines 233 and 242), separate empty-sample normality tests at lines 303–304, omission from the do-file of the Study 6 work-outcomes composite t test reported in Supplementary Table 25 (supplied by our translation), and unavailable preparation scripts for the shipped standardised and centred scores (distinct from a demonstrated coding error). Our clean-room recode agreed on every substantive direction, matching 109 of 136 computable targets at printed precision. A retrospective audit (Supplement Section D) accounted for all 53 cross-implementation machine-tolerance differences through documented modelling, scoring, inference, and sample-definition conventions across the meta-analysis, mediation, and manager reconstructions (including differences invisible at printed precision), separate from unresolved discrepancies against print.
+Separating software, third-party packages, and author code accounts for the remaining findings. No third-party package defect was established in Stata conventions or pinned R packages (Bates et al., 2015; Viechtbauer, 2010). Core script commands faithfully implemented all runnable focal effort contrasts, mediation models, and Study 6 item tests; no auxiliary error blocked any focal fit. Four distinct script and preparation issues are logged in Supplement Section B and Table S7. Two auxiliary single-level count-model calls used invalid random-effects syntax (invalidating their paired comparisons), and two auxiliary normality tests targeted empty samples. Separately, the Study 6 work-outcomes composite t test reported in Supplementary Table 25 was omitted from the script (supplied by our translation), and data-preparation scripts for the stored standardised and centred scores are unavailable (distinct from a demonstrated coding error). Our clean-room recode agreed on every direction, matching 109 of 136 computable targets at printed precision. A retrospective audit (Supplement Section D) accounted for all 53 cross-implementation machine-tolerance differences through documented conventions across the meta-analysis, sample-count, manager, and mediation reconstructions (including sub-print composite differences), separate from unresolved print discrepancies.
 
 4 Results
 
-Figure 1: Core pooled worker-effort differences (Panel A) and perceived effort–reward mediation indirect effects (Panel B) comparing translated original baselines with registered core alternatives.
+Figure 1: Pooled worker-effort differences (Panel A) and perceived effort–reward indirect effects (Panel B) comparing baseline models with registered primary alternatives.
 
-Note. Panel A plots pooled standardised mean differences in Cohen’s d for Studies 1–5 (n = 1,041; negative = lower effort in first-named arm), comparing the translated workbook common-effect z baseline (open circles) against truncated Knapp–Hartung t(4) inference (filled squares). Panel B plots indirect effects on combined within-study standardised effort (raw tokens in Study 2, log attempts in Studies 3–5) for Studies 2–5 (n = 939), comparing the registered common-slope OLS baseline (open circles; Supplement Section C) against the condition-by-mediator interaction total natural indirect effect (filled squares). Intervals are 95% CIs from saved results across overlapping Studies 2–5 participants. 
+Note. Panel A plots pooled Cohen’s d for Studies 1–5 (n = 1,041; negative = lower effort in first-named arm), comparing the translated workbook common-effect z baseline (“Workbook interval”, open circles) against truncated Knapp–Hartung t(4) inference (filled squares). Panel B plots indirect effects on combined within-study standardised effort—raw tokens in Study 2, log attempts in Studies 3–5—for Studies 2–5 (n = 939), comparing the registered common-slope OLS baseline (“Common mediator slope”, open circles; classical residual df, distinct from the translated KHB helper in Supplement Section C) against condition-specific total natural indirect effects (filled squares). Intervals are 95% CIs across overlapping participants. 
 
 4.1 Pooled Worker Effort Reductions Withstand Heterogeneity, Exclusion, and Scale Checks
 
-Across the five online experiments, both disadvantaged and advantaged workers reduced effort relative to control, and disadvantaged workers cut effort more than advantaged workers, under every registered pooling, exclusion, and rank specification (Figure 1, Panel A; Table 2). Replacing the workbook’s common-effect normal reference with truncated Knapp–Hartung t(4) inference widened every 95% interval to reflect between-study dispersion and small-sample uncertainty: all three point estimates remained unchanged and met their half-estimate descriptive benchmarks in magnitude, and every 95% interval still excluded zero, though every lower magnitude limit fell below half the estimate (with the advantaged-versus-control upper bound reaching −0.01, close to zero; Table 2). Restricted maximum-likelihood random-effects estimation with Knapp–Hartung adjustment yielded a slightly larger disadvantaged-versus-control estimate (d = −0.56, 95% CI [−0.89, −0.23], τ² = 0.033, I² = 47.5%). Its 95% prediction interval crossed zero ([−1.16, 0.04]), showing that a single future study could observe a near-zero difference. Estimated between-study variance was zero (τ² = 0.00) for both smaller contrasts.
+Across the five online experiments, both disadvantaged and advantaged workers reduced effort relative to control, and disadvantaged workers cut effort more than advantaged workers, under every registered pooling, exclusion, and rank specification (Figure 1, Panel A; Table 2). Replacing the workbook’s common-effect normal reference with truncated Knapp–Hartung t(4) inference widened every 95% interval to reflect between-study dispersion and small-sample uncertainty. All three point estimates remained unchanged and met their half-estimate descriptive benchmarks, and every 95% interval still excluded zero. However, every interval extended below half the point estimate, so the data do not rule out effects less than half as large, and the advantaged-versus-control interval came close to zero (upper bound −0.01; Table 2). Restricted maximum-likelihood random-effects estimation with Knapp–Hartung adjustment yielded a slightly larger disadvantaged-versus-control estimate (d = −0.56, 95% CI [−0.89, −0.23], τ² = 0.033, I² = 47.5%). Its 95% prediction interval crossed zero ([−1.16, 0.04]), showing that a single future study could observe a near-zero difference. Estimated between-study variance was zero (τ² = 0.00) for both smaller contrasts.
 
 Figure 2: Study-by-study Cohen’s d across Studies 1–5 with inverse-variance weights and pooled estimates for all three worker-effort contrasts.
 
-Note. Study-level standardised mean differences in Cohen’s d and two-sided 95% Wald intervals derive from the analytic sample (n = 1,041; negative values denote lower effort in the first-named arm). Open blue circles show stated-effort token allocations in Studies 1–2 and filled slate circles show natural-log number-search attempts in Studies 3–5, sized by inverse-variance weight (Wt). Study 5 contributes roughly half of the pooled weight in every panel. Diamonds show pooled workbook common-effect z intervals (open) and truncated Knapp–Hartung t(4) intervals (filled). 
+Note. Study-level Cohen’s d and 95% Wald intervals from the analytic sample (n = 1,041; negative = lower effort in first-named arm). Open blue circles show tokens in Studies 1–2 and filled slate circles show log searches in Studies 3–5, sized by inverse-variance weight (Wt). Diamonds show pooled workbook z (open) and truncated Knapp–Hartung t(4) intervals (filled). 
 
-Examining each study individually (Figure 2) confirms consistent direction alongside task-linked variation. Confirming the strict control > advantaged > disadvantaged ordering already reported by Heiserman & Simpson (2023) (p. 1893), all fifteen study-level contrasts are negative. The gap between stated-effort token experiments and real-effort search experiments is clearest for disadvantaged versus control (Study 1 d = −0.96 and Study 2 d = −0.84, versus Studies 3–5 pooled common-effect d = −0.40; Studies 3–5 pooled d = −0.20 advantaged vs. control and −0.21 disadvantaged vs. advantaged, all 95% intervals negative), whereas for advantaged versus control Study 4 (−0.33) exceeds Study 2 (−0.30). Study 5 supplies 518 of 1,041 analytic workers and about half the pooled weight in each contrast (51.2% disadvantaged vs. control, 49.9% advantaged vs. control, and 49.9% disadvantaged vs. advantaged; exceeding half only for disadvantaged vs. control).
+Examining each study individually (Figure 2) confirms consistent direction alongside task-linked variation. Confirming the strict control > advantaged > disadvantaged ordering already reported by Heiserman & Simpson (2023) (p. 1893), all fifteen study-level contrasts are negative. Token studies yielded larger drops than search studies most clearly for disadvantaged versus control, yet all three Studies 3–5 pooled estimates stay negative (Supplement Table S15). For advantaged versus control, Study 4 (−0.33) slightly exceeds Study 2 (−0.30). Study 5 contributes 518 of 1,041 analytic workers and roughly half the pooled weight, exceeding 50% only for disadvantaged versus control (51.2% vs. 49.9% and 49.9%; Figure 2). 
 
-Neither exclusions nor the post-review log scale drives these pooled drops (Table 2). Building on Heiserman & Simpson (2023)‘s non-significant pooled exclusion test (p. 1896) and Torka et al. (2026)’s pooled stability on restored exclusions (Table 10), restoring all 142 excluded assigned workers (n = 1,183) left every pooled contrast negative and preserved strict ordering in every study. Study 1 and Study 3 had zero exclusions, while Study 5 excluded 11.0% of control, 18.1% of advantaged, and 13.9% of disadvantaged workers (Fisher exact p = 0.124; Supplement Table S11); non-significant tests cannot establish equal rates or remove bias from unknown exclusion timing. Adding new inference beyond the raw and square-root pooled checks on p. 1893, transformation-invariant probability of superiority A on raw tokens and raw counts kept all three contrasts above 0.50 under both equal-effects normal (Table 2) and truncated Knapp–Hartung t(4) inference (all p ≤ 0.036). Although Supplementary Table 20 (SI p. 32) ranks fits across response scales without documenting a common-scale Jacobian step (and released code lines 320–348 do not establish how those information criteria were computed), leaving that fit-ranking rationale unverified without dismissing the authors’ other grounds for log scaling (p. 1897), the pooled ordering does not depend on log transformation. 
+Neither exclusions nor the post-review log scale drives these pooled drops (Table 2). Building on the non-significant pooled exclusion test (Heiserman & Simpson, 2023, p. 1896) and restored-exclusion stability (Torka et al., 2026, Table 10), restoring all 142 excluded assigned workers (n = 1,183) kept every pooled contrast negative and preserved strict ordering in every study. Study 1 and Study 3 had zero exclusions; Study 5 excluded 11.0% of control, 18.1% of advantaged, and 13.9% of disadvantaged workers (Fisher exact p = .124; Supplement Table S11), though non-significant tests cannot prove equal rates or remove bias from unknown timing. Extending the raw and square-root pooled checks on p. 1893, transformation-invariant probability of superiority A on raw tokens and counts kept all three contrasts above 0.50 under both normal (Table 2) and truncated Knapp–Hartung t(4) inference (all p ≤ .036). Supplementary Table 20 (SI p. 32) ranks fits across scales without documenting a common-scale Jacobian step, and the script does not establish its computation; that fit-ranking rationale stays unverified without dismissing other log-scale grounds (p. 1897), yet pooled ordering does not depend on log scaling. 
 
-Table 2: Baseline versus registered alternative estimates across worker effort, productive output, mediation, and Study 6 manager ratings.
+Table 2: Registered comparisons across worker effort, productive output, and mediation (Studies 1–5).
 
-Domain
-
-Specification
+Check & comparison (Left vs. Right)
 
 Contrast
 
 n
 
-Baseline [95% CI], p
-
-Alternative [95% CI], p
-
 Scale
 
-Effort (S1–5)
+Left est. [95% CI]
 
-Small-k heterogeneity (T1-01, core)
+Left p
 
-Disadvantaged − control
+Right est. [95% CI]
 
-1,041
+Right p
 
-−0.49 [−0.64, −0.34], p < .001
-
-−0.49 [−0.78, −0.20], p = .010
-
-Cohen’s d
-
-Effort (S1–5)
-
-Small-k heterogeneity (T1-01, core)
-
-Advantaged − control
-
-1,041
-
-−0.23 [−0.38, −0.08], p = .003
-
-−0.23 [−0.44, −0.01], p = .041
-
-Cohen’s d
-
-Effort (S1–5)
-
-Small-k heterogeneity (T1-01, core)
-
-Disadvantaged − advantaged
-
-1,041
-
-−0.27 [−0.42, −0.12], p < .001
-
-−0.27 [−0.49, −0.06], p = .024
-
-Cohen’s d
-
-Effort (S1–5)
-
-Restore exclusions (T1-03)
+T1-01 (Effort, S1–5): Workbook z vs. KH t(4)
 
 Disadvantaged − control
 
-1,041 / 1,183
-
-−0.49 [−0.64, −0.34], p < .001
-
-−0.47 [−0.61, −0.33], p < .001
+1,041 (701)
 
 Cohen’s d
 
-Effort (S1–5)
+−0.49 [−0.64, −0.34]
 
-Restore exclusions (T1-03)
+< .001
+
+−0.49 [−0.78, −0.20]
+
+.010
+
+Advantaged − control
+
+1,041 (696)
+
+Cohen’s d
+
+−0.23 [−0.38, −0.08]
+
+.003
+
+−0.23 [−0.44, −0.01]
+
+.041
+
+Disadvantaged − advantaged
+
+1,041 (685)
+
+Cohen’s d
+
+−0.27 [−0.42, −0.12]
+
+< .001
+
+−0.27 [−0.49, −0.06]
+
+.024
+
+T1-03 (Effort, S1–5): Analytic vs. restored exclusions
+
+Disadvantaged − control
+
+1,041 / 1,183
+
+Cohen’s d
+
+−0.49 [−0.64, −0.34]
+
+< .001
+
+−0.47 [−0.61, −0.33]
+
+< .001
 
 Advantaged − control
 
 1,041 / 1,183
 
-−0.23 [−0.38, −0.08], p = .003
-
-−0.25 [−0.39, −0.11], p < .001
-
 Cohen’s d
 
-Effort (S1–5)
+−0.23 [−0.38, −0.08]
 
-Restore exclusions (T1-03)
+.003
+
+−0.25 [−0.39, −0.11]
+
+< .001
 
 Disadvantaged − advantaged
 
 1,041 / 1,183
 
-−0.27 [−0.42, −0.12], p < .001
-
-−0.23 [−0.37, −0.09], p = .001
-
 Cohen’s d
 
-Effort (S1–5)
+−0.27 [−0.42, −0.12]
 
-Rank superiority (T1-07)
+< .001
+
+−0.23 [−0.37, −0.09]
+
+.001
+
+T1-07 (Effort, S1–5): Mapped d (no p) vs. rank A
 
 Control > disadvantaged
 
-1,041
+1,041 (701)
+
+Prob. A (null .50)
 
 0.64 [0.59, 0.67]
 
-0.64 [0.60, 0.68], p < .001
+—
 
-Prob. A (null = 0.50)
+0.64 [0.60, 0.68]
 
-Effort (S1–5)
-
-Rank superiority (T1-07)
+< .001
 
 Control > advantaged
 
-1,041
+1,041 (696)
+
+Prob. A (null .50)
 
 0.56 [0.52, 0.60]
 
-0.57 [0.53, 0.61], p = .002
+—
 
-Prob. A (null = 0.50)
+0.57 [0.53, 0.61]
 
-Effort (S1–5)
-
-Rank superiority (T1-07)
+.002
 
 Advantaged > disadvantaged
 
-1,041
+1,041 (685)
+
+Prob. A (null .50)
 
 0.58 [0.53, 0.62]
 
-0.57 [0.53, 0.61], p = .001
+—
 
-Prob. A (null = 0.50)
+0.57 [0.53, 0.61]
 
-Output (S3–5)
+.001
 
-Raw attempts vs. correct (T1-08, rebuilt)
+T1-08 (Output, S3–5): Untransformed attempts vs. correct†
 
 Disadvantaged − control
 
 844
 
-−0.31 [−0.47, −0.15], p < .001
-
-−0.25 [−0.41, −0.09], p = .002
-
 Within-study SD
 
-Output (S3–5)
+−0.31 [−0.47, −0.15]
 
-Raw attempts vs. correct (T1-08, rebuilt)
+< .001
+
+−0.25 [−0.41, −0.09]
+
+.002
 
 Advantaged − control
 
 844
 
-−0.15 [−0.31, 0.01], p = .070
-
-−0.12 [−0.28, 0.05], p = .163
-
 Within-study SD
 
-Output (S3–5)
+−0.15 [−0.31, 0.01]
 
-Raw attempts vs. correct (T1-08, rebuilt)
+.070
+
+−0.12 [−0.28, 0.05]
+
+.163
 
 Disadvantaged − advantaged
 
 844
 
-−0.16 [−0.32, 0.01], p = .061
-
-−0.14 [−0.30, 0.03], p = .109
-
 Within-study SD
 
-Mediation (S2–5)
+−0.16 [−0.32, 0.01]
 
-Condition × slope (T1-02, core)
+.061
 
-Advantaged vs. control (TNIE)
+−0.14 [−0.30, 0.03]
 
-939
+.109
 
-−0.15 [−0.21, −0.08], p < .001
-
-−0.19 [−0.30, −0.08], p < .001
-
-Std. effort SD
-
-Mediation (S2–5)
-
-Condition × slope (T1-02, core)
+T1-02 (Mediation, S2–5): Common vs. arm-specific slope
 
 Disadvantaged vs. control (TNIE)
 
 939
 
-−0.19 [−0.27, −0.11], p < .001
+Std. effort SD
 
-−0.21 [−0.35, −0.08], p = .002
+−0.19 [−0.27, −0.11]
+
+< .001
+
+−0.21 [−0.35, −0.08]
+
+.002
+
+Advantaged vs. control (TNIE)
+
+939
 
 Std. effort SD
 
-Mediation (S2–5)
+−0.15 [−0.21, −0.08]
 
-Direct-effect contrast (T1-04)
+< .001
+
+−0.19 [−0.30, −0.08]
+
+< .001
+
+T1-04 (Mediation, S2–5): Same OLS, normal z vs. Wald t(935)
 
 Disadvantaged − advantaged direct
 
 939
 
-−0.21 [−0.37, −0.05], p = .009
-
-−0.21 [−0.37, −0.05], p = .009
-
 Std. effort SD
 
-Mediation (S2–5)
+−0.21 [−0.37, −0.05]
 
-Interior-range slope (T1-05, rebuilt)
+.009
 
-Advantaged vs. control indirect
+−0.21 [−0.37, −0.05]
 
-934
+.009
 
-−0.15 [−0.21, −0.08], p < .001
-
-−0.19 [−0.27, −0.10], p < .001
-
-Std. effort SD
-
-Mediation (S2–5)
-
-Interior-range slope (T1-05, rebuilt)
+T1-05 (Mediation, S2–5): Endpoint vs. interior slope†
 
 Disadvantaged vs. control indirect
 
 934
 
-−0.19 [−0.27, −0.11], p < .001
+Std. effort SD
 
-−0.22 [−0.31, −0.12], p < .001
+−0.19 [−0.27, −0.11]
+
+< .001
+
+−0.22 [−0.31, −0.12]
+
+< .001
+
+Advantaged vs. control indirect
+
+934
 
 Std. effort SD
 
-Mediation (S2–5)
+−0.15 [−0.21, −0.08]
 
-Controlling reward level (T1-06, rebuilt)
+< .001
 
-Advantaged vs. control slope indirect
+−0.19 [−0.27, −0.10]
+
+< .001
+
+T1-06 (Mediation, S2–5): Slope alone vs. + reward level†
+
+Disadvantaged vs. control indirect
 
 939
 
-−0.14 [−0.20, −0.08], p < .001
-
-−0.14 [−0.20, −0.08], p < .001
-
 Std. effort SD
 
-Mediation (S2–5)
+−0.19 [−0.27, −0.11]
 
-Controlling reward level (T1-06, rebuilt)
+< .001
 
-Disadvantaged vs. control slope indirect
+−0.19 [−0.27, −0.11]
+
+< .001
+
+Advantaged vs. control indirect
 
 939
 
-−0.19 [−0.27, −0.11], p < .001
-
-−0.19 [−0.27, −0.11], p < .001
-
 Std. effort SD
 
-Managers (S6)
+−0.14 [−0.20, −0.08]
 
-Single-sample t test (reproduced)
+< .001
 
-Warmth vs. 0
+−0.14 [−0.20, −0.08]
 
-107
+< .001
 
-0.43 [0.26, 0.59], p < .001
-
-No registered check
-
-−3 to +3 scale
-
-Managers (S6)
-
-Single-sample t test (reproduced)
-
-Competence vs. 0
-
-107
-
-1.08 [0.90, 1.25], p < .001
-
-No registered check
-
-−3 to +3 scale
-
-Managers (S6)
-
-Single-sample t test (reproduced)
-
-Work outcomes composite vs. 0
-
-107
-
-1.60 [1.40, 1.79], p < .001
-
-No registered check
-
-−3 to +3 scale
-
-Note. Sample n denotes three-arm pools (701, 696, and 685 workers enter Studies 1–5 analytic pairwise contrasts; Supplement Table S11); T1-03 shows analytic / restored n. Negative values denote lower effort or negative indirect effects versus the referent, except T1-07 where A > 0.50 favours the first-named reference arm (baseline maps workbook d via normal Φ(−d/√2) with no p test; alternative is observed rank A crediting half a tie). T1-08 compares untransformed raw attempts (baseline) against correct searches (alternative) on symmetrically rebuilt within-study SD scores, as do T1-05 and T1-06. Mediation uses combined standardised effort (tokens in Study 2, log attempts in Studies 3–5); T1-04 compares normal z baseline against Wald t(935) alternative on the same OLS model (coinciding at displayed precision). Study 6 rows show reproduced single-sample t tests against 0 on −3 to +3 scales where positive means favour the ostensibly harder-working group (n = 107, df = 106; composite averages hire = 1.67, work with = 1.42, promote/bonus = 1.69, all p < .001; no registered check). Worker outcomes share overlapping participants; Study 6 items share the same 107 managers (details in Supplement Sections A and C). 
+Note. Left and Right columns match the two specifications named in each row’s comparison label. Sample n reports three-arm pools, with Studies 1–5 analytic pairwise counts in parentheses (T1-03 gives analytic / restored pools). Negative values denote lower effort, fewer searches, or negative indirect effects versus the referent, except T1-07, where rank superiority A > 0.50 favours the first-named arm (Left maps workbook d via normal Φ(−d/√2) with no p test; Right is observed A crediting half a tie). †Both Left and Right use freshly standardised within-study sample-SD scores (T1-05, T1-06, T1-08). Mediation combines standardised raw tokens (Study 2) and log attempts (Studies 3–5). Outcomes share overlapping participants; Study 6 manager ratings appear in Table 3 (full specifications in Supplement Sections A and C). 
 
 4.2 Perceived Effort–Reward Decoupling Persists Across Model Checks, Yet Causal Identification and Share Precision Remain Weak
 
-In the pooled Studies 2–5 mediation sample (n = 939), where the outcome combines within-study standardised raw tokens (Study 2, where shipped raw and log effort z-fields are identical) with standardised log attempts (Studies 3–5), the total natural indirect association through the perceived effort–reward slope survived every registered check (Figure 1, Panel B; Table 2). Allowing condition-specific mediator slopes made both total natural indirect products (evaluated at each treated arm’s slope) slightly more negative (−0.19 advantaged, −0.21 disadvantaged; both intervals excluding zero), agreeing closely with 5,000 stratified bootstraps (zero failed draws) with the decoupling sign pattern intact. In that full n = 939 model, the omnibus interaction test was non-significant (F(2, 933) = 1.03, p = .357), whereas contrasting pure natural indirect effects evaluated at the near-ceiling control slope spanned zero for both arms ([−0.19, 0.01] advantaged, [−0.25, 0.01] disadvantaged; Supplement Table S12). Restricting to Studies 3–5 (n = 843) yielded closely similar negative total natural indirect effects.
+In the pooled Studies 2–5 mediation sample (n = 939), the outcome combines within-study standardised raw tokens in Study 2 (where stored raw and log effort scores are identical) with standardised log attempts in Studies 3–5. The decision-bearing negative indirect association through perceived effort–reward slopes persisted across every registered check (Figure 1, Panel B; Table 2). Allowing condition-specific mediator slopes separates two questions. The primary test evaluates the total natural indirect effect (TNIE) at each biased arm’s own belief–effort slope, because control beliefs cluster near the ceiling with little spread. Both treated-arm TNIEs became slightly more negative and excluded zero (Table 2; agreeing with 5,000 stratified bootstraps, zero failed draws). By contrast, the pure natural indirect effect (PNIE) translates the belief drop through the near-ceiling control slope, giving imprecise intervals spanning zero for both arms ([−0.19, 0.01] advantaged, [−0.25, 0.01] disadvantaged; Supplement Table S12). Alongside the non-significant full-sample interaction test across all n = 939 workers (F(2, 933) = 1.03, p = .357), this pair shows that the negative indirect association persists under the biased arms’ slopes, while ceiling compression leaves the control slope too uncertain to confirm the pathway alone. Restricting to Studies 3–5 (n = 843) yielded closely similar negative TNIEs.
 
-Alternative mediator construction and adjustment for co-manipulated reward level also kept the slope pathway intact (Table 2). For complete rating profiles, averaging adjacent differences algebraically telescopes to endpoints divided by step count (distinct from empirical ceiling and floor clustering). Replacing that endpoint score with an interior-range slope dropping both extremes on complete profiles (n = 934) made both indirect effects more negative. Per-step regressions in complete Studies 3–5 profiles (n = 838) explain why: decoupling concentrated in interior increments, peaking at “same” to “higher” (−28.2 and −25.8 percentage points vs. control), while the lower extreme shifted positively for advantaged workers and the upper extreme shifted positively for disadvantaged workers with the advantaged upper-extreme interval spanning zero (+0.4 pp, [−2.0, 2.9]; Supplement Table S12). Because incomplete profiles averaged available differences rather than telescoping, one incomplete Study 5 control profile reached stored slope 32.5 above the complete-profile maximum of 25; a retrospective deletion check (n = 938, Supplement Section D) shifted all four indirect estimates by at most 0.0011. Adding standardised expected reward level alongside the slope left slope indirect effects virtually unchanged, while reward-level indirect effects were near zero (+0.01 and −0.01, both p = .713).
+Alternative mediator construction and reward-level adjustment also kept the slope pathway intact (Table 2). On complete rating profiles, averaging adjacent step differences reduces algebraically to the endpoint difference divided by step count, distinct from empirical ceiling and floor clustering. Replacing that endpoint score with an interior-range slope dropping both extremes (n = 934) made both indirect effects more negative. Per-step regressions in complete Studies 3–5 profiles (n = 838) explain why: decoupling concentrated in interior steps, peaking at “same” to “higher” (−28.2 and −25.8 pp vs. control), while the lower extreme shifted positively for advantaged workers and the upper extreme shifted positively for disadvantaged workers, with the advantaged upper-extreme step spanning zero (+0.4 pp, [−2.0, 2.9]; Supplement Table S12). Incomplete profiles averaged available differences rather than reducing to endpoints, allowing one incomplete Study 5 control profile to reach stored slope 32.5 above the complete-profile maximum of 25; a retrospective deletion check (n = 938; Supplement Section D) shifted all four indirect estimates by at most 0.0011. Adding standardised expected reward level left slope indirect effects virtually unchanged, while reward-level indirect effects were near zero (+0.01 and −0.01, both p = .713).
 
-Two substantive limits qualify these mediation findings. First, because the slope was measured rather than manipulated and mediation was not preregistered, sequential ignorability cannot be verified; under the linear single-mediator sensitivity model (Imai et al., 2010), a modest hypothetical residual correlation of \(\rho^*\) = 0.16 between slope and effort (e.g., baseline motivation or scenario distrust) would nullify both causal indirect effects. Second, Heiserman & Simpson (2023) contrasted a non-significant advantaged direct effect against a significant disadvantaged direct effect (Figure 3, p. 1894) and point shares of 76.8% versus 43.2% (p. 1893) to suggest advantage works “mostly” through decoupling while over half of disadvantage’s drop may reflect stress or negative affect. Direct tests show disadvantaged workers carry both a more negative direct effect (−0.21, 95% CI [−0.37, −0.05], p = .009) and a slightly more negative indirect component (−0.05, 95% CI [−0.08, −0.02], p = .003), yet a smaller point fraction of their larger total drop. Across 20,000 joint resamples (0.42% non-negative advantaged totals, below the 2.5% unboundedness limit), the disadvantaged-minus-advantaged share-difference percentile CI is extremely wide and barely excludes zero (−33.5 pp, [−234.3, −0.2]), while both separate Fieller 95% intervals overlap 50% ([34.0%, 320.9%] advantaged; [22.7%, 75.2%] disadvantaged). Thus the data cannot establish a majority share for advantage; separately from share precision, because stress and negative affect (suggested tentatively on p. 1893) were never measured, even exact shares could not attribute the unmediated remainder to stress. 
+Two substantive limits cap causal and mechanistic conclusions. First, because the slope was measured rather than manipulated and mediation was not preregistered, unobserved confounding cannot be ruled out. Under a linear single-mediator sensitivity model (Imai et al., 2010), a modest hypothetical residual correlation of \(\rho^*\) = 0.16 between beliefs and effort, such as baseline motivation or scenario distrust, would eliminate both causal indirect effects.
 
-4.3 Preregistered Productive Output Weakens the Smaller Contrasts in Studies 3–5
+Second, Heiserman & Simpson (2023) contrasted a non-significant advantaged direct effect against a significant disadvantaged direct effect on p. 1894 (Figure 3) and point shares of 76.8% versus 43.2% on p. 1893 to suggest advantage works “mostly” through decoupling while over half of disadvantage’s drop may reflect stress or negative affect. Direct tests confirm that disadvantaged workers carry both a more negative direct effect (−0.21, Table 2) and a slightly more negative indirect component (−0.05, 95% CI [−0.08, −0.02], p = .003), yet a smaller point fraction of their larger total drop.
 
-In Studies 3–5 (n = 844), Heiserman & Simpson (2023) preregistered total correct searches alongside attempts for Study 4 and Study 5 (not Study 3; Supplementary Table 18) and discussed organisational productivity on p. 1895, while reporting r = .91 between attempts and correct searches (p. 1896), explaining their voluntary-effort focus, and explicitly acknowledging omitting correct searches in SI §4 (printed p. 21). Analysing this non-independent secondary outcome on the same participants leaves interval widths virtually unchanged (about 0.33 SD on both raw attempts and correct searches for the two smaller contrasts) rather than reducing precision (Table 2; Supplement Tables S13–S14). In the maximum-likelihood random-intercept model of symmetrically rebuilt within-study standardised outcomes (Table 2), disadvantaged workers still completed fewer correct searches than control, whereas advantaged versus control and disadvantaged versus advantaged shifted to slightly smaller point estimates spanning zero, paralleling raw-attempts intervals that already span zero in Studies 3–5 alone. Unstandardised models (−1.55 fewer correct searches for disadvantaged vs. control) and negative-binomial models with study fixed effects showed the same pattern (Supplement Table S13). Descriptively, mean per-attempt accuracy was higher among disadvantaged workers in Study 4 (72.1% vs. 67.9% control) and Study 5 (73.3% vs. 69.0% advantaged and 70.2% control), but ran opposite in Study 3 (50.6% disadvantaged vs. 65.3% advantaged, p. 1893; Supplement Table S14); because per-attempt accuracy averages individual ratios over self-selected attempts, group accuracy means alone cannot decompose total correct differences. Intervals spanning zero do not establish absence of an advantaged output loss, but show productive-output evidence beyond disadvantaged versus control is imprecise here.
+Share precision, however, is too low to establish a majority share for advantage. Across 20,000 joint resamples, the disadvantaged-minus-advantaged share-difference CI is extremely wide and barely excludes zero (−33.5 pp, [−234.3, −0.2]; 0.42% non-negative advantaged totals, inside our 2.5% boundedness rule in Supplement Section C). Both separate Fieller 95% intervals overlap 50% ([34.0%, 320.9%] advantaged; [22.7%, 75.2%] disadvantaged; Supplement Table S12). Separately, because stress and negative affect (suggested tentatively on p. 1893) were never measured, even exact shares could not attribute the unmediated remainder to stress. 
+
+4.3 On Correct Searches in Studies 3–5, Only the Disadvantaged-Versus-Control Drop Excludes Zero
+
+In Studies 3–5 (n = 844), Heiserman & Simpson (2023) preregistered total correct searches alongside attempts for Studies 4 and 5 only (Supplementary Table 18) and discussed organisational productivity on p. 1895. They also reported r = .91 between attempts and correct searches (p. 1896), explained their focus on voluntary effort, and noted omitting correct searches in SI §4 (printed p. 21). Analysing this non-independent secondary outcome on the same participants leaves interval widths virtually unchanged (about 0.33 SD on both outcomes for the two smaller contrasts) rather than reducing precision (Table 2; Supplement Tables S13–S14). In the maximum-likelihood random-intercept model of freshly standardised outcomes (Table 2), disadvantaged workers still completed fewer correct searches than control, whereas advantaged versus control and disadvantaged versus advantaged shifted to slightly smaller point estimates spanning zero, paralleling raw-attempts intervals that already span zero in Studies 3–5 alone. Unstandardised models (−1.55 fewer correct searches for disadvantaged vs. control) and negative-binomial models with study fixed effects showed the same pattern (Supplement Table S13). Descriptively, mean per-attempt accuracy was higher among disadvantaged workers in Study 4 and Study 5, but ran opposite in Study 3 (p. 1893; Supplement Table S14). Because per-attempt accuracy averages individual ratios over self-selected attempts, group accuracy means alone cannot decompose total correct differences. Intervals spanning zero do not establish absence of an advantaged output loss, but show that productive-output evidence beyond disadvantaged versus control is imprecise here.
 
 4.4 Design Boundaries Cap Experimental Scope and Leave the Self-Fulfilling Prophecy Unresolved
 
-Inspecting the stimuli and public files reveals structural limits spanning all worker and manager analyses. First, in Studies 1–5, control screens promised the bonus to whichever worker contributed the most points, whereas both preference screens stated that the manager could override performance for the preferred category, displayed a star marking that group, and repeated the preference on the next screen (SI Figures 12–14, pp. 45–47). Because no arm paired equal discretion with category neutrality, comparisons against control bundle category favouritism with loss of a guaranteed performance rule. Second, check-level exclusion reasons were omitted, so the composite sample flag mixes pre-assignment attention and bot checks with post-assignment manipulation-check and suspicion exclusions (Montgomery et al., 2018); neither the analytic sample of 1,041 nor the all-assigned sample of 1,183 isolates the pure randomised sample free of bots. Third, 79 rows repeat another row identically across all released worker columns (69 in Study 1 and 10 in Study 2; zero in Studies 3–5), and without participant keys, repeat participation cannot be separated from coincident sparse records. Study 5’s six-cell condition and majority coding had zero mapping conflicts.
+Inspecting the stimuli and public files reveals structural limits spanning all worker and manager analyses. First, in Studies 1–5, control screens guaranteed the bonus to the highest contributor, whereas both preference screens announced that the manager could override performance for the favoured category, displayed a star marking that group, and repeated the preference on the next screen (SI Figures 12–14, pp. 45–47). Second, check-level exclusion reasons were omitted, so the composite sample flag mixes pre-assignment attention and bot checks with post-assignment manipulation-check and suspicion exclusions (Montgomery et al., 2018); neither the analytic sample of 1,041 nor the all-assigned sample of 1,183 isolates the pure randomised sample free of bots. Third, 79 rows repeat another row identically across all released worker columns (69 in Study 1 and 10 in Study 2; zero in Studies 3–5), and without participant keys, repeat participation cannot be separated from coincident sparse records. Study 5’s six-cell condition and majority coding had zero mapping conflicts.
 
-In Study 6, Heiserman & Simpson (2023) recruited 119 participants with management experience, analysed 107, and collected and summarised open-ended responses (pp. 1894, 1897), whereas the public deposit releases only the 107 retained records without the twelve excluded records or open-ended text. From those released records, which are already aligned toward the harder-working group, both the translated rerun and clean-room recode reproduced all five aggregate summary means and single-sample t tests at printed precision (all p < .001 on −3 to +3 scales; Table 2; sub-print composite-averaging differences appear in Supplement Section D): managers told that one colour group worked 12% harder rated that group warmer, more competent, and preferable to work with, hire, and promote or award a bonus. Yet Study 6’s design lacked an equal-effort or explained-gap comparison arm, measured no baseline attitudes to verify the abstract’s claim that managers lacked prior discriminatory attitudes (p. 1890), and never observed subsequent hiring decisions or worker responses. The self-fulfilling prophecy claim therefore remains beyond what the released design and data can test.
+In Study 6, Heiserman & Simpson (2023) recruited 119 participants with management experience, analysed 107, and collected and summarised open-ended responses (pp. 1894, 1897). The public deposit releases only the 107 retained records, already aligned toward the ostensibly harder-working group, without the twelve excluded records or open-ended text. From those released records, both the translated rerun and clean-room recode reproduced all five published aggregate means and single-sample t tests at printed precision, together with the work-outcomes composite (Table 3; sub-print composite-averaging differences appear in Supplement Section D). Managers told that one colour group worked 12% harder rated that group warmer, more competent, and preferable to work with, hire, and promote or award a bonus. Yet Study 6’s design lacked an equal-effort or explained-gap comparison arm, measured no baseline attitudes to verify the abstract’s claim that managers lacked prior discriminatory attitudes (p. 1890), and never observed subsequent hiring decisions or worker responses. The self-fulfilling prophecy claim therefore remains beyond what the released design and data can test.
+
+Table 3: Reproduced Study 6 manager ratings favouring the ostensibly harder-working group (no registered robustness check).
+
+Outcome
+
+Scale composition
+
+Mean [95% CI]
+
+df
+
+p
+
+Warmth
+
+6-item mean (−3 to +3)
+
+0.43 [0.26, 0.59]
+
+106
+
+< .001
+
+Competence
+
+6-item mean (−3 to +3)
+
+1.08 [0.90, 1.25]
+
+106
+
+< .001
+
+Prefer to work with
+
+Single item (−3 to +3)
+
+1.42 [1.19, 1.65]
+
+106
+
+< .001
+
+Prefer to hire
+
+Single item (−3 to +3)
+
+1.67 [1.46, 1.88]
+
+106
+
+< .001
+
+Promote or award bonus
+
+Single item (−3 to +3)
+
+1.69 [1.49, 1.90]
+
+106
+
+< .001
+
+Work-outcomes composite (SI Table 25)
+
+Mean of 3 preference items (−3 to +3)
+
+1.60 [1.40, 1.79]
+
+106
+
+< .001
+
+Note. Single-sample t tests against 0 on zero-centred −3 to +3 scales (n = 107 retained managers; positive means favour the ostensibly harder-working colour group told to work 12% harder). All outcomes come from the same 107 managers; no robustness check was registered or run for Study 6. The work-outcomes composite t test (SI Table 25) was omitted from the author script and supplied by our translation (Supplement Sections B and D). 
 
 5 Discussion
 
-Readers should revise their beliefs about Heiserman & Simpson (2023) in two directions. First, the primary empirical pattern across the five worker experiments withstands rigorous analytical scrutiny: when workers are told that a manager openly favours one arbitrary group and may override a performance rule, both disadvantaged and advantaged workers put in less effort than control workers, and disadvantaged workers cut effort more than advantaged workers. Extending Torka et al. (2026), all three pooled contrasts survive small-sample heterogeneity inference, restored exclusions, and transformation-invariant rank pooling. Second, the productive-output, mechanistic, and downstream claims require sharper narrowing than the published abstract conveys. On preregistered correct searches in Studies 3–5, only disadvantaged versus control stays clearly away from zero; in Studies 2–5 mediation models, negative indirect associations through perceived effort–reward beliefs survive arm-specific slopes, interior-range scoring, and reward-level adjustment, yet hypothetical confounding sensitivity (\(\rho^*\) = 0.16) limits causal attribution, wide share intervals leave a majority share for advantage uncertain, and the absence of any stress measure prevents attributing the unmediated remainder to the stress pathway suggested tentatively on p. 1893; and Study 6’s one-group vignette establishes favourable ratings after an unexplained effort gap rather than a demonstrated self-fulfilling prophecy. 
+Our reproduction confirms the primary empirical pattern across the five worker experiments while narrowing its productive-output, mechanistic, and downstream claims. First, when workers are told that a manager openly favours one arbitrary group and may override a performance rule, both disadvantaged and advantaged workers put in less effort than control workers, and disadvantaged workers cut effort more than advantaged workers. Extending Torka et al. (2026), all three pooled contrasts survive small-sample heterogeneity inference, restored exclusions, and transformation-invariant rank pooling. Second, three secondary claims require sharper boundaries than the published abstract conveys. On correct searches across Studies 3–5 (preregistered in Studies 4–5), only disadvantaged versus control excludes zero, with slightly smaller point estimates alongside raw-attempt intervals that already span zero. In Studies 2–5 mediation models, negative indirect associations through perceived effort–reward beliefs survive arm-specific slopes, interior-range scoring, and reward-level adjustment. Yet hypothetical confounding sensitivity (\(\rho^*\) = 0.16) limits causal attribution, wide share intervals leave a majority share for advantage uncertain, and the absence of any stress measure prevents attributing the unmediated remainder to the stress pathway suggested tentatively on p. 1893. Finally, Study 6’s one-group vignette establishes favourable ratings after an unexplained 12% effort gap rather than a demonstrated self-fulfilling prophecy.
 
 Substantively, the central interpretive boundary lies in what the worker manipulation varied. Because control managers guaranteed the bonus strictly to the top performer whereas both preference screens announced discretion to override performance, the shared drop relative to control bundles category favouritism with loss of a deterministic reward rule. Without a category-neutral discretionary arm, the data cannot test whether losing a guaranteed performance return would lower effort on its own or only alongside favouritism, whereas the disadvantaged-minus-advantaged gap holds discretion constant and directly isolates the effort penalty of being disfavoured versus favoured. Similarly, our step-by-step analysis shows that effort–reward decoupling concentrated in the contested middle of the relative-performance range (“same” to “higher”) rather than at saturated extremes, yet without placing workers on that rank scale, the experiments cannot map hypothetical steps onto the marginal return to one additional search.
 
@@ -568,7 +622,7 @@ Open questions remain on both sides. Releasing check-level exclusion logs, data-
 
 Organisational leaders and policy advocates may invoke Heiserman & Simpson (2023) to argue that workplace bias automatically lowers productivity across all employees, including favoured groups, and locks in self-fulfilling stereotypes. Our reproduction supports a narrower practical implication: transparent, predictable links between performance and rewards sustain higher effort than overtly biased discretionary rules, and targeted workers cut effort substantially more than favoured peers. Treating imprecise correct-search contrasts among advantaged workers as proven organisation-wide output losses, citing stress as an established mechanism, or reading a one-group vignette as proof of a self-fulfilling loop risks diverting attention from the clearest harm shown here: discretionary bias against disadvantaged workers.
 
-This article is also an automated AI-authored robustness reproduction, carrying distinct societal risks. Readers may over-trust automated reanalyses as definitive verdicts or misread scope limits and imprecise intervals as dismissing the original research, whereas automated pipelines can miss domain nuance or introduce subtle coding errors without oversight. We address these risks by pre-registering all eight planned checks before opening raw outcome data, labelling post-access investigations as retrospective with no role in registered ratings, separating computational reproduction from sensitivity checks and design boundaries, reporting confirmations alongside qualifications, disclosing every model role and external-review access exception, and retaining explicit human sign-off gates for authorial responsibility and release.
+This article is also an automated AI-authored robustness reproduction, carrying distinct societal risks. Readers may over-trust automated reanalyses as definitive verdicts or misread scope limits and imprecise intervals as dismissing the original research, whereas automated pipelines can miss domain nuance or introduce subtle coding errors without oversight. We address these risks by preregistering all eight planned checks before opening raw outcome data, labelling post-access investigations as retrospective with no role in registered ratings, separating computational reproduction from sensitivity checks and design boundaries, reporting confirmations alongside qualifications, disclosing every model role and external-review access exception, and retaining explicit human sign-off gates for authorial responsibility and release.
 
 Statements
 

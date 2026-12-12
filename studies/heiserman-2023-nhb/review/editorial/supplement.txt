@@ -1,4 +1,4 @@
-Supplement: Pooled Worker-Effort Reductions Under Stated Managerial Bias Withstand Analytical Checks in Five Online Experiments, While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unverified
+Supplement: Pooled Effort Drops Under Stated Managerial Bias Withstand Reanalysis in Five Online Experiments; Causal Mediation and Self-Fulfilling Prophecy Remain Untestable
 
  
  
@@ -9,11 +9,13 @@ Supplement: Pooled Worker-Effort Reductions Under Stated Managerial Bias Withsta
 
 A. Registered Plan and Formal Scorecard
 
-The pre-registered analysis plan (protocol/tier1_plan.md) and machine-readable specification (protocol/checks.json) were locked prior to unsealing the raw participant files; Table S1 records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of Heiserman & Simpson (2023) (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published Nature Human Behaviour pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). 
+The preregistered analysis plan (protocol/tier1_plan.md) and machine-readable specification (protocol/checks.json) were locked prior to unsealing the raw participant files; Table S1 records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of Heiserman & Simpson (2023) (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published Nature Human Behaviour pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). 
+
+Six operational terms recur across this supplement: a leg pairs one registered check with one focal claim (e.g., T1-01-C1); a cell is an individual contrast within a leg (e.g., disadvantaged vs. control); Anchor K denotes the registered classical-OLS mediation reference fit in Section C (distinct from the translated Stata KHB helper in Section B); verification gates M1–M3 (meta-analysis workbook, log-attempt, and arm-validity checks) and K1–K2 (mediation identity and full-rank checks) govern primary model eligibility; and fallback F1 denotes the paired glmmTMB replacement triggered if either lme4 model in T1-08 raises a convergence warning.
 
 Every registered check uses a two-sided 95% directional rule oriented so that the claimed direction is positive, with rerun baseline estimate \(b_0\) (interval width \(w_0\)), alternative estimate \(b_1\) and interval \([lo, hi]\), and fixed descriptive benchmark \(\delta = 0.5 \times |b_0|\) (“half the rerun baseline estimate in this sample”, never a substantive smallest effect size of interest). Individual cells are classified deterministically by scripts/claim_rules.py as holds if \(lo > 0\) and \(b_1 \ge \delta\); weakened_smaller if \(lo > 0\) and \(b_1 < \delta\); weakened_uncertain if \(lo \le 0 \le hi\), \(hi \ge \delta\), and \((hi - lo) \le 1.5 \times w_0\); indeterminate if \(lo \le 0 \le hi\), \(hi \ge \delta\), and \((hi - lo) > 1.5 \times w_0\) (or if a cell is infeasible); and does_not_hold if \(hi < 0\) or if the interval spans zero and excludes \(\delta\). Each leg takes the weakest label among its required cells (all cells required for C1 and C3; single cell for C2). Claim-level ratings aggregate core legs sequentially by first match using the six-tier hierarchy in Table S2; sensitivity checks (T1-03 through T1-08, including prior-informed checks T1-03 and T1-07) and retrospective diagnostics (T2-01 through T2-03) never alter claim-level ratings. Table S3 lists the four focal claims and their combination logic, Table S4 presents the formal claim-level scorecard, Table S5 gives the complete specification of all eight registered checks, and Table S6 summarises the pre-result and final methodological positions on the eight contested original choices (B1–B8, none of which changed after observing results).
 
-Table S1: Registration record for the pre-registered robustness plan.
+Table S1: Registration record for the preregistered robustness plan.
 
 Field
 
@@ -169,7 +171,7 @@ Open
 
 Qualified
 
-Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample; 79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records; The control screen promises the promotion to the highest contributor, while both preference screens announce a possible override of performance, add a Favored star and repeat the preference; no arm is equally discretionary but category-neutral, so the contrasts with control cannot separate category favouritism from the loss of a guaranteed performance rule. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Shared threat [a]; Shared threat [b]; The control screen promises the promotion to the highest contributor, while both preference screens announce a possible override of performance, add a Favored star and repeat the preference; no arm is equally discretionary but category-neutral, so the contrasts with control cannot separate category favouritism from the loss of a guaranteed performance rule. Benchmark note [c].
 
 C2
 
@@ -181,7 +183,7 @@ Open
 
 Qualified
 
-Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample; 79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Shared threat [a]; Shared threat [b]. Benchmark note [c].
 
 C3
 
@@ -193,7 +195,7 @@ Open
 
 Qualified
 
-Withstood 1 of 1 core check: one mediator-to-effort slope imposed across conditions although control slopes sit near the ceiling. Not testable here: The effort-reward slope was measured, not randomised, and the mediation was not preregistered; no adjustment on the released fields identifies the mediator-effort path, and T1-06 reports a sensitivity value only; No measure of stress, negative affect, guilt or inequity aversion exists, so the unmediated remainder cannot be attributed to any pathway; A rating step is a change in hypothetical rank relative to fictitious co-workers (Studies 3-5) or two tokens (Study 2), and no field places a worker on that scale, so the perceived return to the next unit of effort at the margin a worker actually faced is unobserved; Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+Withstood 1 of 1 core check: one mediator-to-effort slope imposed across conditions although control slopes sit near the ceiling. Not testable here: The effort-reward slope was measured, not randomised, and the mediation was not preregistered; no adjustment on the released fields identifies the mediator-effort path, and T1-06 reports a sensitivity value only; No measure of stress, negative affect, guilt or inequity aversion exists, so the unmediated remainder cannot be attributed to any pathway; A rating step is a change in hypothetical rank relative to fictitious co-workers (Studies 3-5) or two tokens (Study 2), and no field places a worker on that scale, so the perceived return to the next unit of effort at the margin a worker actually faced is unobserved; Shared threat [a]. Benchmark note [c].
 
 C4
 
@@ -207,7 +209,7 @@ Untested
 
 No eligible check tested this claim: no check passes the flip test: the testable choices in the manager file (single-sample t-tests on bounded items, two missing item responses, multiplicity, the randomised colour label) cannot plausibly reverse means of 1.08 to 1.69 with n = 107, and the threats that could change the claim (no comparison arm, unmeasured prior attitudes, 12 unreleased exclusions) cannot be tested from the released records.
 
-Note. Reproduction counts cover computable printed targets per claim under the translated original-code rerun (Section B); Study 6 has 3 unavailable recruitment-count targets. Formal ratings follow Table S2 and travel with their full scope sentences from results/verdicts.json.
+Note. Reproduction counts cover computable printed targets per claim under the translated original-code rerun (Section B); Study 6 has 3 unavailable recruitment-count targets. Formal ratings follow Table S2 and carry frozen verdict text from results/verdicts.json, with repeated clauses keyed verbatim: [a] “Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample”; [b] “79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records”; [c] “Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.”
 
 Table S5: Complete specification of all eight registered checks, standing, estimand relation, role, and blinding status.
 
@@ -3167,11 +3169,11 @@ Unavailable
 
 K7
 
-Note. Printed values derive from reconciled intake (intake/original_values.yaml); translated and recode columns come from results/repro_anchor.json and results/repro_recode.json. Vs. translated and Vs. recode compare against print; Trans. vs. recode reports the cross-implementation comparison (anchor_vs_recode), explaining rows where both runs match print (Exact / Exact) yet differ below printed precision (e.g., K18, K22). Cause keys map to Table S8 (— denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked Source record unavailable.
+Note. Target IDs follow the pattern <location>_<study/arm>_<statistic>, where location prefixes map to PDF pages (p1–p8), main exhibits (tab1, fig2–fig4), or Supplementary Tables (stab8–stab25), followed by study/arm (s1–s6, adv, dis, ctrl) and statistic (n, d, b, se, ci_lo/ci_hi, p, df). Printed values derive from reconciled intake (intake/original_values.yaml); translated and recode columns come from results/repro_anchor.json and results/repro_recode.json. Vs. translated and Vs. recode compare against print; Trans. vs. recode reports the cross-implementation comparison (anchor_vs_recode), explaining rows where both runs match print (Exact / Exact) yet differ below printed precision (e.g., K18, K22). Cause keys map to Table S8 (— denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked Source record unavailable.
 
 C. Full Results and Operational Specifications of Registered Checks
 
-Table S10 reports every labelled cell across all eight registered checks (19 cells across 12 legs). All 19 cells passed their pre-registered verification gates on the primary route without triggering fallback F1 (glmmTMB in T1-08).
+Table S10 reports every labelled cell across all eight registered checks (19 cells across 12 legs). All 19 cells passed their preregistered verification gates on the primary route without triggering fallback F1 (glmmTMB in T1-08).
 
 Operational specifications supporting full reproducibility follow protocol/tier1_plan.md §b. For the mini meta-analysis checks (T1-01, T1-03, T1-07), the XML formula graph of workbook sheet tokens and ln_numbersearches reproduced all cached study and pooled cells with zero discrepancy (max_cache_error = 0.00, gate M1 tolerance 10−6), recomputed log(numbersearches) matched ln_numbersearches within 8.8e-08 (gate M2 tolerance 10−5), and every arm satisfied gate M3 (at least two rows, positive SD, valid counts). In T1-01, truncated Knapp–Hartung variance \(V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])\) matched metafor::rma.uni(method = "EE", test = "adhoc") within 2.2e-16, and Study 5’s condition/majority mapping audit found 0 conflicts alongside 79 full-row repeats (69 in Study 1, 10 in Study 2, zero in Studies 3–5). In T1-07, probability of superiority \(A = P(Y_{\mathrm{ref}} > Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})\) used midranks and placement-value variance \(S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}\) (gate: finite positive variance per study), pooled by inverse-variance equal effects, with baseline Cohen’s d mapped via \(\Phi(-d/\sqrt{2}) - 0.5\) (reversing CI endpoints for the decreasing transform). 
 
@@ -3179,7 +3181,7 @@ For the mediation checks (T1-02, T1-04, T1-05, T1-06), the registered Anchor K r
 
 Before reading Table S12, two diagnostic interpretation rules from protocol/tier1_plan.md apply (both descriptive only, never altering C3’s formal rating). In T1-04, joint bootstrap covariance of \((I, T)\) constructs the Fieller 95% set \(\{r : (I - rT)^2 \le 1.959964^2[V(I) - 2r\mathrm{Cov}(I, T) + r^2 V(T)]\}\) (keeping disconnected, empty, or unbounded sets as such); given a negative total effect excluding zero, a bounded non-empty Fieller set wholly above 50% supports “mostly”, wholly below 50% opposes it, and overlapping 50% leaves the wording uncertain. Separately, the percentile interval for the disadvantaged-minus-advantaged percentage-point share difference is declared unbounded if more than 2.5% of bootstrap draws yield a non-negative advantaged total (\(T_{\mathrm{adv}} \ge 0\)), a tail-sign criterion distinct from the 99% (19,800/20,000) valid-draw rule. In T1-06, \(\rho^*\) is the hypothetical correlation between the residuals of the rebuilt mediator regression (M ~ cond) and rebuilt effort regression (Y ~ cond) that nullifies both linear indirect effects under the single-mediator linear sensitivity model (Imai et al., 2010); it is neither the observed slope–level correlation nor a pass/fail gate. 
 
-Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced shipped z-fields within 10−5, T1-05, T1-06, and T1-08 applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (rebuilt_both = TRUE) while reporting shipped-field reruns alongside (Table S12, Table S13). In T1-08, both lme4::lmer(REML = FALSE) fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), expected for within-study mean-centred outcomes and explicitly distinct from a convergence warning; had either model raised a warning, fallback F1 (glmmTMB) would have replaced both fits jointly. Table S11 details study-by-arm exclusions, excluded means, and arm shifts (T1-03), Table S12 compiles secondary mediation diagnostics (T1-02, T1-04, T1-05, T1-06), Table S13 and Table S14 detail Studies 3–5 attempts, preregistered correct searches, and accuracy (T1-08), and Table S15 compiles secondary pooling and rank outputs (T1-01, T1-07). Granular multi-row arrays beyond these tables are archived directly in results/tier1/T1-04.json (bootstrap.statistics, all nine component parameters), results/tier1/T1-05.json (accounting and per-study steps blocks for Studies 2–5), and results/tier1/T1-07.json (cells.*.reported.by_study). 
+Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced shipped z-fields within 10−5, T1-05, T1-06, and T1-08 applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (rebuilt_both = TRUE) while reporting shipped-field reruns alongside (Table S12, Table S13). In T1-08, both lme4::lmer(REML = FALSE) fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), expected for within-study mean-centred outcomes and explicitly distinct from a convergence warning; had either model raised a warning, fallback F1 (glmmTMB) would have replaced both fits jointly. Table S11 details study-by-arm exclusions, excluded means, and arm shifts (T1-03), Table S12 compiles secondary mediation diagnostics (T1-02, T1-04, T1-05, T1-06), Table S13 and Table S14 detail Studies 3–5 attempts, correct searches (preregistered in Studies 4–5), and accuracy (T1-08), and Table S15 compiles secondary pooling and rank outputs (T1-01, T1-07). Granular multi-row arrays beyond these tables are archived directly in results/tier1/T1-04.json (bootstrap.statistics, all nine component parameters), results/tier1/T1-05.json (accounting and per-study steps blocks for Studies 2–5), and results/tier1/T1-07.json (cells.*.reported.by_study). 
 
 Table S10: Every labelled comparison across all eight registered checks, with rerun baselines, alternatives, descriptive benchmarks, routes, and computed cell and leg labels.
 
@@ -4289,7 +4291,7 @@ Rebuilt-anchor residual correlation (descriptive only)
 
 Note. Sample identifies the four subsets: pooled Studies 2–5 mediation (n = 939), Studies 3–5 real-effort subset (n = 843), Studies 2–5 complete-profile bridge (n = 934), and Studies 3–5 complete-profile search subset (n = 838). Step rows report OLS differences from control in adjacent rating increments (percentage points). Indirect effects are in combined within-study standardised effort SD units (raw tokens in Study 2, log attempts in Studies 3–5); T1-05 and T1-06 include shipped-field references alongside rebuilt fits, and T1-06 includes stratified bootstrap percentile intervals (B = 5,000, seed 20,261,214). TNIE = total natural indirect effect; PNIE = pure natural indirect effect; pp = percentage points; ACME = average causal mediation effect (results/tier1/T1-02.json, T1-04.json, T1-05.json, T1-06.json).
 
-Table S13: Studies 3–5 attempts versus preregistered correct searches across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (T1-08, n = 844).
+Table S13: Studies 3–5 attempts versus correct searches (preregistered in Studies 4–5) across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (T1-08, n = 844).
 
 Model
 
@@ -4421,7 +4423,7 @@ Study 3 (students, n = 68)
 
 50.6%
 
-Study 4 (mTurk, n = 258)
+Study 4 (Mechanical Turk, n = 258)
 
 67.9%
 
@@ -4429,7 +4431,7 @@ Study 4 (mTurk, n = 258)
 
 72.1%
 
-Study 5 (mTurk, n = 518)
+Study 5 (Mechanical Turk, n = 518)
 
 70.2%
 
@@ -4545,7 +4547,7 @@ Trigger
 
 Question
 
-Status
+Outcome
 
 Retrospective finding
 
@@ -4555,7 +4557,7 @@ Concordance flags differences between the translated estimates and the independe
 
 Which changes in scoring, specification and inference account for the rerun differences?
 
-Confirmed
+Resolved (retrospective)
 
 The recode adjusts the slope association for condition and changes standardisation and variance conventions in the decomposition.
 
@@ -4565,7 +4567,7 @@ The stimulus gap differs from both reruns and the count standard errors appear i
 
 Do mean ratios recover the stimulus gap and do the count standard errors match the opposite model?
 
-Confirmed
+Partially unresolved (retrospective)
 
 Neither mean ratio recovers the stated gap, and the standard errors match the opposite columns while the Wald tests match their own.
 
@@ -4575,7 +4577,7 @@ The shipped mediator includes an out-of-range slope on an incomplete control pro
 
 Do the common and arm-specific indirect effects remain negative after deleting the affected record?
 
-Confirmed
+No material shift (retrospective)
 
 All indirect effects remain negative with intervals below zero after deletion.
 
@@ -4873,7 +4875,7 @@ Note. All twelve disagreements arose during Stage 2 blinded plan synthesis prior
 
 F. Environment, AI Roles, and CRediT Contributions
 
-Table S21 documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in state/pipeline.json. Downstream editorial review substages and cold clean-room replay (7) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). Table S22 lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (env/renv.lock) and rendering library lockfile (env/render/renv.lock) are archived in the repository with restoration commands in env/restore.sh and README.md. 
+Table S21 documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in state/pipeline.json. Stages completed through final editorial polish (6E) are marked completed; the downstream diff-scoped final gate (6F), cold clean-room replay (7), and human sign-off are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). Table S22 lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (env/renv.lock) and rendering library lockfile (env/render/renv.lock) are archived in the repository with restoration commands in env/restore.sh and README.md. 
 
 Table S21: AI models, providers, effort settings, stage status, and CRediT contributions by pipeline role.
 
@@ -5113,7 +5115,7 @@ claude-fable-5-2
 
 high
 
-Scheduled (downstream)
+Completed
 
 Writing – review & editing (informed editorial review)
 
@@ -5125,7 +5127,7 @@ gemini-4-neon
 
 high
 
-Scheduled (downstream)
+Completed
 
 Writing – review & editing, Data curation (final polish & packaging)
 
