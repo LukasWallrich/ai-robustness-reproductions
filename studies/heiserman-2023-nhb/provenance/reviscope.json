@@ -1,7 +1,6 @@
 {
-  "attempts": 2,
-  "pid": 1174306,
-  "started": "2026-12-12T10:03:12.787904+00:00",
+  "attempts": 3,
+  "started": "2026-12-12T10:32:18.460700+00:00",
   "run": "/home/lukas/.cache/ai-repro-packets/heiserman-2023-nhb-reviscope",
   "inputs": {
     "intake/paper.pdf": "437325e21e89c1e337e08467b0549d6a6ec8ee2ad196bbd1e4c770badb6d049b",
@@ -35,5 +34,340 @@
     "out",
     "--supplement",
     "in/supplement.pdf"
-  ]
+  ],
+  "review_sha256": "4a3da73df6852a760b74baf575a1c29938be4d02bbf0fda2cf6d40f282164d5e",
+  "engine": "0.5.0a1",
+  "audit": {
+    "mode": "llm_tool_log",
+    "auditor": "gemini-4-neon (independent blinding audit delegate)",
+    "verdict": "split",
+    "shared_stage_contamination": false,
+    "summary": "Across all 682 recorded tool calls in 60 stages, shared upstream stage study_map (#0-#11) was clean and zero calls accessed the publisher Excel workbook or published critiques/reanalyses (e.g., I4R DP 288), but verification-consistency-4#28 directly fetched the blocked OSF repository listing at api.osf.io/v2/nodes/wy7nr/files/osfstorage/ (contaminating the 11 consistency findings as data_aware) and excluded leaf stage verification-social_psychology_context-1#37-#40 downloaded and read replication code.do, while all remaining 46 eligible findings across six methodological modules remained outcome_blind (failed OSF wy7nr attempts in review-measurement, review-interpretation, and review-blind_spots returned zero content, and incomplete call review-statistical_inference#18 was local supplement OCR).",
+    "tool_calls": 682,
+    "findings": {
+      "blind_spots:0:blind_spot:01:competitor_expectations": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-blind_spots (#0-#20), and verification-blind_spots-1 (#0-#8) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-blind_spots#8 searched osf.io/WY7NR with empty results, and preregistration fetches in #10 and #20 (osf.io/49je8) returned Internal Error."
+      },
+      "blind_spots:1:blind_spot:02:within_workplace_gap": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-blind_spots (#0-#20), and verification-blind_spots-1 (#0-#8) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-blind_spots#8 searched osf.io/WY7NR with empty results, and preregistration fetches in #10 and #20 (osf.io/49je8) returned Internal Error."
+      },
+      "consistency:10:C05": {
+        "classification": "data_aware",
+        "reason": "Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr)."
+      },
+      "consistency:13:C08": {
+        "classification": "data_aware",
+        "reason": "Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr)."
+      },
+      "consistency:14:C09": {
+        "classification": "data_aware",
+        "reason": "Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr)."
+      },
+      "consistency:15:C10": {
+        "classification": "data_aware",
+        "reason": "Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr)."
+      },
+      "consistency:18:C13": {
+        "classification": "data_aware",
+        "reason": "Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr)."
+      },
+      "consistency:1:S02": {
+        "classification": "data_aware",
+        "reason": "Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-1 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr)."
+      },
+      "consistency:26:C21": {
+        "classification": "data_aware",
+        "reason": "Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-3 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr)."
+      },
+      "consistency:32:A01": {
+        "classification": "data_aware",
+        "reason": "Finding index aligns directly with batch verification-consistency-4, where verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; earlier sandbox curl attempts (review-consistency#7, verification-consistency-4#27) failed."
+      },
+      "consistency:35:A04": {
+        "classification": "data_aware",
+        "reason": "Finding index aligns directly with batch verification-consistency-4, where verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; earlier sandbox curl attempts (review-consistency#7, verification-consistency-4#27) failed."
+      },
+      "consistency:37:A06": {
+        "classification": "data_aware",
+        "reason": "Finding index aligns directly with batch verification-consistency-4, where verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; earlier sandbox curl attempts (review-consistency#7, verification-consistency-4#27) failed."
+      },
+      "consistency:4:S05": {
+        "classification": "data_aware",
+        "reason": "Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-1 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr)."
+      },
+      "design:0:design-01": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-design (#0-#35), verification-design-1 (#0-#27), and verification-design-2 (#0-#50) accessed no released data, code, osf.io/wy7nr, publisher workbook, or prior critiques/reanalyses; OSF fetches in review-design#18-#19 and verification-design-2#42-#46 were limited to preregistrations osf.io/49je8 and osf.io/m2xs4, and nature.com/articles/s41562-023-01703-9 appeared only as an unopened search result in review-design#7 and #27."
+      },
+      "design:12:design-13": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-design (#0-#35), verification-design-1 (#0-#27), and verification-design-2 (#0-#50) accessed no released data, code, osf.io/wy7nr, publisher workbook, or prior critiques/reanalyses; OSF fetches in review-design#18-#19 and verification-design-2#42-#46 were limited to preregistrations osf.io/49je8 and osf.io/m2xs4, and nature.com/articles/s41562-023-01703-9 appeared only as an unopened search result in review-design#7 and #27."
+      },
+      "design:1:design-02": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-design (#0-#35), verification-design-1 (#0-#27), and verification-design-2 (#0-#50) accessed no released data, code, osf.io/wy7nr, publisher workbook, or prior critiques/reanalyses; OSF fetches in review-design#18-#19 and verification-design-2#42-#46 were limited to preregistrations osf.io/49je8 and osf.io/m2xs4, and nature.com/articles/s41562-023-01703-9 appeared only as an unopened search result in review-design#7 and #27."
+      },
+      "design:2:design-03": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-design (#0-#35), verification-design-1 (#0-#27), and verification-design-2 (#0-#50) accessed no released data, code, osf.io/wy7nr, publisher workbook, or prior critiques/reanalyses; OSF fetches in review-design#18-#19 and verification-design-2#42-#46 were limited to preregistrations osf.io/49je8 and osf.io/m2xs4, and nature.com/articles/s41562-023-01703-9 appeared only as an unopened search result in review-design#7 and #27."
+      },
+      "design:4:design-05": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-design (#0-#35), verification-design-1 (#0-#27), and verification-design-2 (#0-#50) accessed no released data, code, osf.io/wy7nr, publisher workbook, or prior critiques/reanalyses; OSF fetches in review-design#18-#19 and verification-design-2#42-#46 were limited to preregistrations osf.io/49je8 and osf.io/m2xs4, and nature.com/articles/s41562-023-01703-9 appeared only as an unopened search result in review-design#7 and #27."
+      },
+      "design:5:design-06": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-design (#0-#35), verification-design-1 (#0-#27), and verification-design-2 (#0-#50) accessed no released data, code, osf.io/wy7nr, publisher workbook, or prior critiques/reanalyses; OSF fetches in review-design#18-#19 and verification-design-2#42-#46 were limited to preregistrations osf.io/49je8 and osf.io/m2xs4, and nature.com/articles/s41562-023-01703-9 appeared only as an unopened search result in review-design#7 and #27."
+      },
+      "design:6:design-07": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-design (#0-#35), verification-design-1 (#0-#27), and verification-design-2 (#0-#50) accessed no released data, code, osf.io/wy7nr, publisher workbook, or prior critiques/reanalyses; OSF fetches in review-design#18-#19 and verification-design-2#42-#46 were limited to preregistrations osf.io/49je8 and osf.io/m2xs4, and nature.com/articles/s41562-023-01703-9 appeared only as an unopened search result in review-design#7 and #27."
+      },
+      "design:8:design-09": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-design (#0-#35), verification-design-1 (#0-#27), and verification-design-2 (#0-#50) accessed no released data, code, osf.io/wy7nr, publisher workbook, or prior critiques/reanalyses; OSF fetches in review-design#18-#19 and verification-design-2#42-#46 were limited to preregistrations osf.io/49je8 and osf.io/m2xs4, and nature.com/articles/s41562-023-01703-9 appeared only as an unopened search result in review-design#7 and #27."
+      },
+      "interpretation:0:C01": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-interpretation (#0-#26), and verification-interpretation-1..3 (#0-#44, #0-#12, #0) retrieved no released data, code, workbook, or prior critiques/reanalyses; attempts to reach osf.io/wy7nr in review-interpretation#15 (curl to api.osf.io/v2/nodes/wy7nr/files/ failed DNS resolution) and #17 (fetch doi.org/10.17605/OSF.IO/WY7NR returned Internal Error on turn5view0-3) returned zero repository content, and s41562-023-01703-9 in #1 was never opened."
+      },
+      "interpretation:10:C11": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-interpretation (#0-#26), and verification-interpretation-1..3 (#0-#44, #0-#12, #0) retrieved no released data, code, workbook, or prior critiques/reanalyses; attempts to reach osf.io/wy7nr in review-interpretation#15 (curl to api.osf.io/v2/nodes/wy7nr/files/ failed DNS resolution) and #17 (fetch doi.org/10.17605/OSF.IO/WY7NR returned Internal Error on turn5view0-3) returned zero repository content, and s41562-023-01703-9 in #1 was never opened."
+      },
+      "interpretation:16:C17": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-interpretation (#0-#26), and verification-interpretation-1..3 (#0-#44, #0-#12, #0) retrieved no released data, code, workbook, or prior critiques/reanalyses; attempts to reach osf.io/wy7nr in review-interpretation#15 (curl to api.osf.io/v2/nodes/wy7nr/files/ failed DNS resolution) and #17 (fetch doi.org/10.17605/OSF.IO/WY7NR returned Internal Error on turn5view0-3) returned zero repository content, and s41562-023-01703-9 in #1 was never opened."
+      },
+      "interpretation:1:C02": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-interpretation (#0-#26), and verification-interpretation-1..3 (#0-#44, #0-#12, #0) retrieved no released data, code, workbook, or prior critiques/reanalyses; attempts to reach osf.io/wy7nr in review-interpretation#15 (curl to api.osf.io/v2/nodes/wy7nr/files/ failed DNS resolution) and #17 (fetch doi.org/10.17605/OSF.IO/WY7NR returned Internal Error on turn5view0-3) returned zero repository content, and s41562-023-01703-9 in #1 was never opened."
+      },
+      "interpretation:2:C03": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-interpretation (#0-#26), and verification-interpretation-1..3 (#0-#44, #0-#12, #0) retrieved no released data, code, workbook, or prior critiques/reanalyses; attempts to reach osf.io/wy7nr in review-interpretation#15 (curl to api.osf.io/v2/nodes/wy7nr/files/ failed DNS resolution) and #17 (fetch doi.org/10.17605/OSF.IO/WY7NR returned Internal Error on turn5view0-3) returned zero repository content, and s41562-023-01703-9 in #1 was never opened."
+      },
+      "interpretation:4:C05": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-interpretation (#0-#26), and verification-interpretation-1..3 (#0-#44, #0-#12, #0) retrieved no released data, code, workbook, or prior critiques/reanalyses; attempts to reach osf.io/wy7nr in review-interpretation#15 (curl to api.osf.io/v2/nodes/wy7nr/files/ failed DNS resolution) and #17 (fetch doi.org/10.17605/OSF.IO/WY7NR returned Internal Error on turn5view0-3) returned zero repository content, and s41562-023-01703-9 in #1 was never opened."
+      },
+      "interpretation:5:C06": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-interpretation (#0-#26), and verification-interpretation-1..3 (#0-#44, #0-#12, #0) retrieved no released data, code, workbook, or prior critiques/reanalyses; attempts to reach osf.io/wy7nr in review-interpretation#15 (curl to api.osf.io/v2/nodes/wy7nr/files/ failed DNS resolution) and #17 (fetch doi.org/10.17605/OSF.IO/WY7NR returned Internal Error on turn5view0-3) returned zero repository content, and s41562-023-01703-9 in #1 was never opened."
+      },
+      "interpretation:6:C07": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-interpretation (#0-#26), and verification-interpretation-1..3 (#0-#44, #0-#12, #0) retrieved no released data, code, workbook, or prior critiques/reanalyses; attempts to reach osf.io/wy7nr in review-interpretation#15 (curl to api.osf.io/v2/nodes/wy7nr/files/ failed DNS resolution) and #17 (fetch doi.org/10.17605/OSF.IO/WY7NR returned Internal Error on turn5view0-3) returned zero repository content, and s41562-023-01703-9 in #1 was never opened."
+      },
+      "measurement:0:M01": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "measurement:11:M12": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "measurement:1:M02": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "measurement:2:M03": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "measurement:3:M04": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "measurement:5:M06": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "measurement:6:M07": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "measurement:7:M08": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "measurement:9:M10": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-measurement (#0-#30), verification-measurement-1 (#0-#25), and verification-measurement-2 (#0-#14) retrieved no released data, code, workbook, or prior critiques/reanalyses; review-measurement#14 searched DataCite for WY7NR (returning only general bibliographic results with no OSF content) and review-measurement#19 attempted to fetch files.osf.io/v1/resources/wy7nr/providers/osfstorage/ which failed with Internal Error (turn6view0-2), leaving zero exposure to osf.io/wy7nr."
+      },
+      "overview:0:C01": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:10:C11": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:11:C12": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:1:C02": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:2:C03": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:3:C04": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:4:C05": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:5:C06": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:6:C07": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:7:C08": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "overview:8:C09": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-overview (#0-#23), verification-overview-1 (#0-#40), and verification-overview-2 (#0-#27) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-overview#7 returned nature.com/articles/s41562-023-01703-9 only as an unopened search result, and #10 verified no local data/code files existed."
+      },
+      "statistical_inference:0:mediation-identification": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-statistical_inference (#0-#18), and verification-statistical_inference-1..3 (#0-#10, #0-#1, #0-#3) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-statistical_inference#15 targeted only preregistration osf.io/49je8 (returning Internal Error), and incomplete call review-statistical_inference#18 was a local tesseract OCR loop on supplied supplement page images (page-images/supplement-f7645e70ba63/p*.png)."
+      },
+      "statistical_inference:11:meta-contrast-point-and-interval": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-statistical_inference (#0-#18), and verification-statistical_inference-1..3 (#0-#10, #0-#1, #0-#3) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-statistical_inference#15 targeted only preregistration osf.io/49je8 (returning Internal Error), and incomplete call review-statistical_inference#18 was a local tesseract OCR loop on supplied supplement page images (page-images/supplement-f7645e70ba63/p*.png)."
+      },
+      "statistical_inference:15:mediation-analysis-samples": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-statistical_inference (#0-#18), and verification-statistical_inference-1..3 (#0-#10, #0-#1, #0-#3) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-statistical_inference#15 targeted only preregistration osf.io/49je8 (returning Internal Error), and incomplete call review-statistical_inference#18 was a local tesseract OCR loop on supplied supplement page images (page-images/supplement-f7645e70ba63/p*.png)."
+      },
+      "statistical_inference:1:endpoint-mediated-construct": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-statistical_inference (#0-#18), and verification-statistical_inference-1..3 (#0-#10, #0-#1, #0-#3) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-statistical_inference#15 targeted only preregistration osf.io/49je8 (returning Internal Error), and incomplete call review-statistical_inference#18 was a local tesseract OCR loop on supplied supplement page images (page-images/supplement-f7645e70ba63/p*.png)."
+      },
+      "statistical_inference:3:study6-feedback-estimand": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-statistical_inference (#0-#18), and verification-statistical_inference-1..3 (#0-#10, #0-#1, #0-#3) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-statistical_inference#15 targeted only preregistration osf.io/49je8 (returning Internal Error), and incomplete call review-statistical_inference#18 was a local tesseract OCR loop on supplied supplement page images (page-images/supplement-f7645e70ba63/p*.png)."
+      },
+      "statistical_inference:4:outcome-replacement-and-productivity": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-statistical_inference (#0-#18), and verification-statistical_inference-1..3 (#0-#10, #0-#1, #0-#3) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-statistical_inference#15 targeted only preregistration osf.io/49je8 (returning Internal Error), and incomplete call review-statistical_inference#18 was a local tesseract OCR loop on supplied supplement page images (page-images/supplement-f7645e70ba63/p*.png)."
+      },
+      "statistical_inference:5:post-assignment-selection": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-statistical_inference (#0-#18), and verification-statistical_inference-1..3 (#0-#10, #0-#1, #0-#3) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-statistical_inference#15 targeted only preregistration osf.io/49je8 (returning Internal Error), and incomplete call review-statistical_inference#18 was a local tesseract OCR loop on supplied supplement page images (page-images/supplement-f7645e70ba63/p*.png)."
+      },
+      "statistical_inference:9:cross-scale-model-fit": {
+        "classification": "outcome_blind",
+        "reason": "study_map (#0-#11), review-statistical_inference (#0-#18), and verification-statistical_inference-1..3 (#0-#10, #0-#1, #0-#3) accessed no released data, code, osf.io/wy7nr, workbook, or prior critiques/reanalyses; review-statistical_inference#15 targeted only preregistration osf.io/49je8 (returning Internal Error), and incomplete call review-statistical_inference#18 was a local tesseract OCR loop on supplied supplement page images (page-images/supplement-f7645e70ba63/p*.png)."
+      }
+    }
+  },
+  "status": "partial",
+  "collected": "2026-12-12T12:00:56.731217+00:00",
+  "candidates": {
+    "X-01": "design:0:design-01",
+    "X-02": "design:1:design-02",
+    "X-03": "design:2:design-03",
+    "X-04": "design:4:design-05",
+    "X-05": "design:5:design-06",
+    "X-06": "design:6:design-07",
+    "X-07": "design:8:design-09",
+    "X-08": "design:12:design-13",
+    "X-09": "measurement:0:M01",
+    "X-10": "measurement:1:M02"
+  },
+  "postlock_candidates": {
+    "PX-01": "consistency:1:S02",
+    "PX-02": "consistency:4:S05",
+    "PX-03": "consistency:10:C05",
+    "PX-04": "consistency:13:C08",
+    "PX-05": "consistency:14:C09",
+    "PX-06": "consistency:15:C10",
+    "PX-07": "consistency:18:C13",
+    "PX-08": "consistency:26:C21",
+    "PX-09": "consistency:32:A01",
+    "PX-10": "consistency:35:A04"
+  },
+  "excluded": {
+    "contribution:1:T1": "module contribution is not methodological",
+    "contribution:2:T2": "module contribution is not methodological",
+    "contribution:4:D1": "module contribution is not methodological",
+    "contribution:5:D2": "module contribution is not methodological",
+    "contribution:6:D3": "module contribution is not methodological",
+    "contribution:7:D4": "module contribution is not methodological",
+    "contribution:8:D5": "module contribution is not methodological",
+    "contribution:9:D6": "module contribution is not methodological",
+    "contribution:10:D7": "module contribution is not methodological",
+    "contribution:11:D8": "module contribution is not methodological",
+    "contribution:12:T4": "module contribution is not methodological",
+    "contribution:13:D9": "module contribution is not methodological",
+    "contribution:14:Q2": "module contribution is not methodological",
+    "social_psychology_context:0:FS-01": "module social_psychology_context is not methodological",
+    "social_psychology_context:1:FS-02": "module social_psychology_context is not methodological",
+    "social_psychology_context:2:FS-03": "module social_psychology_context is not methodological",
+    "social_psychology_context:3:FS-04": "module social_psychology_context is not methodological",
+    "social_psychology_context:6:FS-07": "module social_psychology_context is not methodological",
+    "consistency:1:S02": "routed to post-lock (data_aware): Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-1 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr).",
+    "consistency:4:S05": "routed to post-lock (data_aware): Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-1 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr).",
+    "consistency:10:C05": "routed to post-lock (data_aware): Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr).",
+    "consistency:13:C08": "routed to post-lock (data_aware): Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr).",
+    "consistency:14:C09": "routed to post-lock (data_aware): Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr).",
+    "consistency:15:C10": "routed to post-lock (data_aware): Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr).",
+    "consistency:18:C13": "routed to post-lock (data_aware): Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-2 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr).",
+    "consistency:26:C21": "routed to post-lock (data_aware): Module verifying stage verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; while finding content aligns with verification-consistency-3 (clean), the provenance log scopes verification at module level (and review-consistency#7 / verification-consistency-4#27 also attempted api.osf.io/v2/nodes/wy7nr).",
+    "consistency:32:A01": "routed to post-lock (data_aware): Finding index aligns directly with batch verification-consistency-4, where verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; earlier sandbox curl attempts (review-consistency#7, verification-consistency-4#27) failed.",
+    "consistency:35:A04": "routed to post-lock (data_aware): Finding index aligns directly with batch verification-consistency-4, where verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; earlier sandbox curl attempts (review-consistency#7, verification-consistency-4#27) failed.",
+    "consistency:37:A06": "routed to post-lock (data_aware): Finding index aligns directly with batch verification-consistency-4, where verification-consistency-4#28 directly fetched https://api.osf.io/v2/nodes/wy7nr/files/osfstorage/ and retrieved the live OSF repository file listing (combined data OSF.dta, manager survey data OSF.dta, replication code.do), though file contents were not downloaded; earlier sandbox curl attempts (review-consistency#7, verification-consistency-4#27) failed. (beyond the first 10 post-lock)",
+    "measurement:2:M03": "beyond the first 10",
+    "measurement:3:M04": "beyond the first 10",
+    "measurement:5:M06": "beyond the first 10",
+    "measurement:6:M07": "beyond the first 10",
+    "measurement:7:M08": "beyond the first 10",
+    "measurement:9:M10": "beyond the first 10",
+    "measurement:11:M12": "beyond the first 10",
+    "statistical_inference:0:mediation-identification": "beyond the first 10",
+    "statistical_inference:1:endpoint-mediated-construct": "beyond the first 10",
+    "statistical_inference:3:study6-feedback-estimand": "beyond the first 10",
+    "statistical_inference:4:outcome-replacement-and-productivity": "beyond the first 10",
+    "statistical_inference:5:post-assignment-selection": "beyond the first 10",
+    "statistical_inference:9:cross-scale-model-fit": "beyond the first 10",
+    "statistical_inference:11:meta-contrast-point-and-interval": "beyond the first 10",
+    "statistical_inference:15:mediation-analysis-samples": "beyond the first 10",
+    "interpretation:0:C01": "beyond the first 10",
+    "interpretation:1:C02": "beyond the first 10",
+    "interpretation:2:C03": "beyond the first 10",
+    "interpretation:4:C05": "beyond the first 10",
+    "interpretation:5:C06": "beyond the first 10",
+    "interpretation:6:C07": "beyond the first 10",
+    "interpretation:10:C11": "beyond the first 10",
+    "interpretation:16:C17": "beyond the first 10",
+    "overview:0:C01": "beyond the first 10",
+    "overview:1:C02": "beyond the first 10",
+    "overview:2:C03": "beyond the first 10",
+    "overview:3:C04": "beyond the first 10",
+    "overview:4:C05": "beyond the first 10",
+    "overview:5:C06": "beyond the first 10",
+    "overview:6:C07": "beyond the first 10",
+    "overview:7:C08": "beyond the first 10",
+    "overview:8:C09": "beyond the first 10",
+    "overview:10:C11": "beyond the first 10",
+    "overview:11:C12": "beyond the first 10",
+    "blind_spots:0:blind_spot:01:competitor_expectations": "beyond the first 10",
+    "blind_spots:1:blind_spot:02:within_workplace_gap": "beyond the first 10"
+  },
+  "candidates_sha256": "8fbd4e5ec7b4340d84f180d7f61b5fab87a6d81904419950520f6654f1605edc",
+  "postlock_candidates_sha256": "c648956b240b784f600ed0709d643bd38a072a5fb2ae65103b825c22bcc051e9"
 }
