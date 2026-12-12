@@ -2860,8 +2860,8 @@ Table S6: Methodological positions on the eight contested original choices befor
 </section>
 <section id="sec-supp-concordance" class="level1 unnumbered">
 <h1 class="unnumbered">B. Value-by-Value Concordance and Software Translation</h1>
-<p>Concordance compares every printed statistic against both the translated original-code run (<code>paper_vs_anchor</code>) and the independent clean-room recode (<code>paper_vs_recode</code>). A value is classified as <code>Exact</code> if it lies within the printed rounding interval (<span class="math inline">\(\pm 0.5 \times 10^{-d}\)</span> for <span class="math inline">\(d\)</span> printed decimals; integer counts require exact equality) or satisfies a printed inequality. For stochastic estimators the rubric adds <span class="math inline">\(3 \times \mathrm{MCSE}\)</span>, though all 136 computable targets in this study are deterministic (121 printed-precision matches, 0 Monte Carlo-toleranced matches, and 0 convergence or diagnostic flags). <!-- allow-num: 0.5, 10, 3, 5%, -10, -8 --> Values outside the rounding interval that preserve sign and inferential conclusion within the larger of 5% or one printed unit are classified as <code>Minor deviation</code>; larger differences or sign/inference changes are <code>Material discrepancy</code>. Cross-implementation comparisons (<code>anchor_vs_recode</code>: 83 of 136 exact) apply deterministic numerical tolerance (<span class="math inline">\(\max(10^{-10}, 10^{-8} \max(|a|, |b|))\)</span> for closed-form estimators). Three targets (<code>p1_n_managers</code>, <code>tab1_s6_n_total</code>, <code>p8_s6_n_total</code>, all equal to 119) are unavailable source records because the twelve excluded Study 6 managers were omitted from the OSF deposit (no formal data restriction applies).</p>
-<p>Because Stata 14.2 was unavailable in our reproducible environment, every executable line of <code>original/replication code.do</code> and all formula blocks of the publisher Excel workbook (<code>41562_2023_1703_MOESM4_ESM.xlsx</code>) were translated faithfully into pinned R 4.6.1 (<code>analysis/01_anchor/</code>). <!-- allow-num: 14.2, 232, 241, 303, 304, 25 --> <a href="#stbl-mapping" class="quarto-xref">Table S7</a> documents the Stata/Excel-to-R software mappings, including preserved author-code errors (invalid random-effects syntax on <code>poisson</code> and <code>nbreg</code> lines 232 and 241, and empty-sample normality tests on lines 303 and 304) and the one-sample <em>t</em> test for the Study 6 work-outcomes composite described in Supplementary Table 25 but omitted from the released script. <a href="#stbl-causes" class="quarto-xref">Table S8</a> defines the concise attribution keys referenced in the full 139-target value-by-value concordance (<a href="#stbl-concordance" class="quarto-xref">Table S9</a>; zero unattributed non-exact comparisons).</p>
+<p>Concordance compares 139 selected reported targets from the article and supplement against both the translated original-code run (<code>paper_vs_anchor</code>) and the independent clean-room recode (<code>paper_vs_recode</code>); coverage is bounded to these selected targets rather than every statistic printed in the publication. Against print, a value is classified as <code>Exact</code> if it lies within the printed rounding interval (<span class="math inline">\(\pm 0.5 \times 10^{-d}\)</span> for <span class="math inline">\(d\)</span> printed decimals; integer counts require exact equality) or satisfies a printed inequality. For stochastic estimators the rubric adds <span class="math inline">\(3 \times \mathrm{MCSE}\)</span>, though all 136 computable targets here are deterministic (121 printed-precision matches, 0 Monte Carlo-toleranced matches, and 0 convergence or diagnostic failures). <!-- allow-num: 0.5, 10, 3, 5%, -10, -8, -3, 0.01 --> Values outside the rounding interval that preserve sign and inferential conclusion within the larger of 5% or one printed unit are classified as <code>Minor deviation</code>; larger differences or sign/inference changes are <code>Material discrepancy</code>. Cross-implementation comparisons (<code>anchor_vs_recode</code>: 83 of 136 exact) apply exact equality to 25 integer counts, closed-form tolerance (<span class="math inline">\(\max(10^{-10}, 10^{-8} \max(|a|, |b|))\)</span>) across 119 closed-form targets, and iterative tolerance (<span class="math inline">\(\max(10^{-3} |a|, 0.01 \times \mathrm{SE})\)</span>) across 17 optimiser-based targets; for the 13 optimiser comparisons with no SE recorded, comparison falls back to the absolute/relative floor (9 within tolerance, 4 exceeding tolerance). Separately from computable targets and diagnostic failures, 3 targets (<code>p1_n_managers</code>, <code>tab1_s6_n_total</code>, <code>p8_s6_n_total</code>, all equal to 119) are unavailable source records because the twelve excluded Study 6 managers were omitted from the OSF deposit (no formal data restriction applies).</p>
+<p>Because Stata 14.2 was unavailable in our reproducible environment, every executable line of <code>original/replication code.do</code> and all formula blocks of the publisher Excel workbook (<code>41562_2023_1703_MOESM4_ESM.xlsx</code>) were translated faithfully into pinned R 4.6.1 (<code>analysis/01_anchor/</code>). <!-- allow-num: 14.2, 232, 241, 233, 242, 303, 304, 25 --> <a href="#stbl-mapping" class="quarto-xref">Table S7</a> documents the Stata/Excel-to-R software mappings, separating runnable focal estimates from preserved auxiliary author-code failures (invalid random-effects syntax on <code>poisson</code> and <code>nbreg</code> lines 232 and 241 that also invalidated paired <code>pwcompare</code> lines 233 and 242, plus separate empty-sample normality tests on lines 303 and 304), the Supplementary Table 25 Study 6 work-outcomes composite <em>t</em> test omitted from the do-file and supplied by our translation, and unavailable data-preparation scripts for shipped scores. <a href="#stbl-causes" class="quarto-xref">Table S8</a> defines the concise attribution keys referenced in the full 139-target value-by-value concordance (<a href="#stbl-concordance" class="quarto-xref">Table S9</a>; zero unattributed non-exact comparisons).</p>
 <div id="stbl-mapping" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-mapping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3056,7 +3056,7 @@ Table S8: Key to attributed and unresolved causes referenced in Table S9.
 </figure>
 </div>
 <div class="exhibit-note">
-<p><em>Note.</em> Cause keys (<code>K1</code>–<code>K25</code>) are generated directly from <code>results/concordance.json</code> attributions (<code>protocol/concordance_causes.yaml</code> and <code>results/tier2/T2-01.json</code> through <code>T2-02.json</code>). Every non-exact comparison in <a href="#stbl-concordance" class="quarto-xref">Table S9</a> carries at least one cause key.</p>
+<p><em>Note.</em> Cause keys (<code>K1</code>–<code>K25</code>) are generated directly from <code>results/concordance.json</code> attributions (<code>analysis/04_tier2/concordance_causes.yaml</code> and <code>results/tier2/T2-01.json</code> through <code>T2-02.json</code>). Every non-exact comparison in <a href="#stbl-concordance" class="quarto-xref">Table S9</a> carries at least one cause key.</p>
 </div>
 <div id="stbl-concordance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -3068,14 +3068,15 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 22%">
+<col style="width: 19%">
 <col style="width: 4%">
-<col style="width: 6%">
-<col style="width: 8%">
+<col style="width: 5%">
 <col style="width: 7%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 12%">
+<col style="width: 7%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3086,6 +3087,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <th style="text-align: left;">Recode</th>
 <th style="text-align: left;">Vs. translated</th>
 <th style="text-align: left;">Vs. recode</th>
+<th style="text-align: left;">Trans. vs. recode</th>
 <th style="text-align: left;">Cause key</th>
 </tr>
 </thead>
@@ -3098,6 +3100,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">96</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3106,6 +3109,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">844</td>
 <td style="text-align: left;">844</td>
 <td style="text-align: left;">844</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3118,6 +3122,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.003</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3126,6 +3131,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">2e-10</td>
 <td style="text-align: left;">2e-10</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3138,6 +3144,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1041</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K1</td>
 </tr>
 <tr class="even">
@@ -3146,6 +3153,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.079</td>
 <td style="text-align: left;">0.079</td>
 <td style="text-align: left;">0.079</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3158,6 +3166,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.67e-04</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3168,6 +3177,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">101</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K1</td>
 </tr>
 <tr class="odd">
@@ -3176,6 +3186,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.256</td>
 <td style="text-align: left;">0.256</td>
 <td style="text-align: left;">0.256</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3188,6 +3199,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.001</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3196,6 +3208,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">96</td>
 <td style="text-align: left;">96</td>
 <td style="text-align: left;">96</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3208,6 +3221,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.593</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K2</td>
 </tr>
 <tr class="odd">
@@ -3218,6 +3232,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.228</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K2</td>
 </tr>
 <tr class="even">
@@ -3226,6 +3241,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">68</td>
 <td style="text-align: left;">68</td>
 <td style="text-align: left;">68</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3238,6 +3254,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.046</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K2</td>
 </tr>
 <tr class="even">
@@ -3248,6 +3265,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">3.08e-04</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K2</td>
 </tr>
 <tr class="odd">
@@ -3256,6 +3274,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">258</td>
 <td style="text-align: left;">258</td>
 <td style="text-align: left;">258</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3268,6 +3287,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.250</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K2</td>
 </tr>
 <tr class="odd">
@@ -3276,6 +3296,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.002</td>
 <td style="text-align: left;">0.002</td>
 <td style="text-align: left;">0.002</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3288,6 +3309,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">518</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3298,6 +3320,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.614</td>
 <td style="text-align: left;">Minor deviation</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K3, K4</td>
 </tr>
 <tr class="even">
@@ -3308,6 +3331,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.016</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K5</td>
 </tr>
 <tr class="odd">
@@ -3318,6 +3342,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.004</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K4</td>
 </tr>
 <tr class="even">
@@ -3328,6 +3353,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.88e-08</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K5</td>
 </tr>
 <tr class="odd">
@@ -3338,6 +3364,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">939</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K6</td>
 </tr>
 <tr class="even">
@@ -3346,6 +3373,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">1.76e-22</td>
 <td style="text-align: left;">1.76e-22</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3358,6 +3386,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">107</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3366,6 +3395,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">1.67e-06</td>
 <td style="text-align: left;">1.67e-06</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3378,6 +3408,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">4.42e-31</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3388,6 +3419,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Source record unavailable</td>
 <td style="text-align: left;">Source record unavailable</td>
+<td style="text-align: left;">Unavailable</td>
 <td style="text-align: left;">K7</td>
 </tr>
 <tr class="odd">
@@ -3398,6 +3430,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1183</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K8</td>
 </tr>
 <tr class="even">
@@ -3406,6 +3439,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1,041</td>
 <td style="text-align: left;">1041</td>
 <td style="text-align: left;">1041</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3418,6 +3452,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.165</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3428,6 +3463,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.037</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K9</td>
 </tr>
 <tr class="odd">
@@ -3438,6 +3474,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.294</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K9</td>
 </tr>
 <tr class="even">
@@ -3446,6 +3483,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">93</td>
 <td style="text-align: left;">93</td>
 <td style="text-align: left;">93</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3458,6 +3496,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.012</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K9</td>
 </tr>
 <tr class="even">
@@ -3468,6 +3507,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.753</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K9</td>
 </tr>
 <tr class="odd">
@@ -3476,6 +3516,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.25</td>
 <td style="text-align: left;">−0.253</td>
 <td style="text-align: left;">−0.253</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3488,6 +3529,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.123</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K9</td>
 </tr>
 <tr class="odd">
@@ -3496,6 +3538,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.38</td>
 <td style="text-align: left;">−0.384</td>
 <td style="text-align: left;">−0.384</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3508,6 +3551,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">93</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3516,6 +3560,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">2.11e-04</td>
 <td style="text-align: left;">2.11e-04</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3528,6 +3573,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−6.124</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3538,6 +3584,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−5.044</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K10</td>
 </tr>
 <tr class="even">
@@ -3546,6 +3593,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−7.20</td>
 <td style="text-align: left;">−7.201</td>
 <td style="text-align: left;">−7.205</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3558,6 +3606,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">840</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3566,6 +3615,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">7.63e-29</td>
 <td style="text-align: left;">6.5e-27</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3578,6 +3628,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.551</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K11</td>
 </tr>
 <tr class="even">
@@ -3588,6 +3639,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">22.178</td>
 <td style="text-align: left;">Minor deviation</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K12</td>
 </tr>
 <tr class="odd">
@@ -3596,6 +3648,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−8.00</td>
 <td style="text-align: left;">−7.995</td>
 <td style="text-align: left;">−7.995</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3608,6 +3661,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−6.918</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3616,6 +3670,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−9.07</td>
 <td style="text-align: left;">−9.070</td>
 <td style="text-align: left;">−9.073</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3628,6 +3683,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">840</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3636,6 +3692,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">3.24e-48</td>
 <td style="text-align: left;">5.19e-43</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3648,6 +3705,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">77.841</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K4</td>
 </tr>
 <tr class="odd">
@@ -3658,6 +3716,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">43.795</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K4</td>
 </tr>
 <tr class="even">
@@ -3668,6 +3727,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.311</td>
 <td style="text-align: left;">Minor deviation</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K13, K14</td>
 </tr>
 <tr class="odd">
@@ -3678,6 +3738,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.508</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K14</td>
 </tr>
 <tr class="even">
@@ -3688,6 +3749,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.114</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K14</td>
 </tr>
 <tr class="odd">
@@ -3698,6 +3760,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">92</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K15</td>
 </tr>
 <tr class="even">
@@ -3708,6 +3771,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.002</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K14</td>
 </tr>
 <tr class="odd">
@@ -3718,6 +3782,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.147</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K16</td>
 </tr>
 <tr class="even">
@@ -3728,6 +3793,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.214</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K16</td>
 </tr>
 <tr class="odd">
@@ -3738,6 +3804,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.081</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K16</td>
 </tr>
 <tr class="even">
@@ -3748,6 +3815,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">839</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K17, K15</td>
 </tr>
 <tr class="odd">
@@ -3756,6 +3824,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">2.51e-09</td>
 <td style="text-align: left;">1.54e-05</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3768,6 +3837,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.077</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K18</td>
 </tr>
 <tr class="odd">
@@ -3778,6 +3848,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.375</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K18</td>
 </tr>
 <tr class="even">
@@ -3786,6 +3857,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.23</td>
 <td style="text-align: left;">−0.226</td>
 <td style="text-align: left;">−0.226</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3798,6 +3870,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.003</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3808,6 +3881,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.123</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K18</td>
 </tr>
 <tr class="odd">
@@ -3818,6 +3892,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.425</td>
 <td style="text-align: left;">Minor deviation</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K19, K18</td>
 </tr>
 <tr class="even">
@@ -3828,6 +3903,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.274</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K20</td>
 </tr>
 <tr class="odd">
@@ -3836,6 +3912,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">3.66e-04</td>
 <td style="text-align: left;">3.66e-04</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3848,6 +3925,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.338</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K18</td>
 </tr>
 <tr class="odd">
@@ -3858,6 +3936,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.640</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K18</td>
 </tr>
 <tr class="even">
@@ -3866,6 +3945,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.49</td>
 <td style="text-align: left;">−0.489</td>
 <td style="text-align: left;">−0.489</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3878,6 +3958,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">2e-10</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -3886,6 +3967,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1,041</td>
 <td style="text-align: left;">1041</td>
 <td style="text-align: left;">1041</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3898,6 +3980,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.226</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K21</td>
 </tr>
 <tr class="even">
@@ -3908,6 +3991,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.489</td>
 <td style="text-align: left;">Minor deviation</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K21</td>
 </tr>
 <tr class="odd">
@@ -3918,6 +4002,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.075</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K22</td>
 </tr>
 <tr class="even">
@@ -3928,6 +4013,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.246</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K22</td>
 </tr>
 <tr class="odd">
@@ -3936,6 +4022,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.90</td>
 <td style="text-align: left;">0.904</td>
 <td style="text-align: left;">0.904</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3948,6 +4035,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">106</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3956,6 +4044,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">1.76e-22</td>
 <td style="text-align: left;">1.76e-22</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3968,6 +4057,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.673</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3976,6 +4066,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.88</td>
 <td style="text-align: left;">1.883</td>
 <td style="text-align: left;">1.883</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -3988,6 +4079,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.463</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -3996,6 +4088,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">106</td>
 <td style="text-align: left;">106</td>
 <td style="text-align: left;">106</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4008,6 +4101,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.42e-29</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -4016,6 +4110,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.69</td>
 <td style="text-align: left;">1.692</td>
 <td style="text-align: left;">1.692</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4028,6 +4123,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.896</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -4036,6 +4132,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.49</td>
 <td style="text-align: left;">1.487</td>
 <td style="text-align: left;">1.487</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4048,6 +4145,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">106</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -4056,6 +4154,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">7.94e-31</td>
 <td style="text-align: left;">7.94e-31</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4068,6 +4167,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">10.594</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K23</td>
 </tr>
 <tr class="odd">
@@ -4078,6 +4178,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.427</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K22</td>
 </tr>
 <tr class="even">
@@ -4088,6 +4189,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.594</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K22</td>
 </tr>
 <tr class="odd">
@@ -4098,6 +4200,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.260</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K22</td>
 </tr>
 <tr class="even">
@@ -4106,6 +4209,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">106</td>
 <td style="text-align: left;">106</td>
 <td style="text-align: left;">106</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4118,6 +4222,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.67e-06</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4126,6 +4231,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.42</td>
 <td style="text-align: left;">1.421</td>
 <td style="text-align: left;">1.421</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4138,6 +4244,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.653</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4146,6 +4253,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.19</td>
 <td style="text-align: left;">1.188</td>
 <td style="text-align: left;">1.188</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4158,6 +4266,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">106</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4166,6 +4275,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">&lt; 0.001</td>
 <td style="text-align: left;">1.03e-21</td>
 <td style="text-align: left;">1.03e-21</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4178,6 +4288,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">107</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4188,6 +4299,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Source record unavailable</td>
 <td style="text-align: left;">Source record unavailable</td>
+<td style="text-align: left;">Unavailable</td>
 <td style="text-align: left;">K7</td>
 </tr>
 <tr class="odd">
@@ -4198,6 +4310,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">10.594</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Material discrepancy</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">K23</td>
 </tr>
 <tr class="even">
@@ -4208,6 +4321,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.148</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K4</td>
 </tr>
 <tr class="odd">
@@ -4218,6 +4332,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">3.78e-06</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K24</td>
 </tr>
 <tr class="even">
@@ -4228,6 +4343,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.032</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K24</td>
 </tr>
 <tr class="odd">
@@ -4238,6 +4354,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.042</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K4</td>
 </tr>
 <tr class="even">
@@ -4248,6 +4365,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.084</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K4</td>
 </tr>
 <tr class="odd">
@@ -4258,6 +4376,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.191</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K25</td>
 </tr>
 <tr class="even">
@@ -4268,6 +4387,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.080</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K5</td>
 </tr>
 <tr class="odd">
@@ -4278,6 +4398,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.196</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K4</td>
 </tr>
 <tr class="even">
@@ -4288,6 +4409,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.65e-06</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K24</td>
 </tr>
 <tr class="odd">
@@ -4298,6 +4420,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.041</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K24</td>
 </tr>
 <tr class="even">
@@ -4308,6 +4431,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.251</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K4</td>
 </tr>
 <tr class="odd">
@@ -4318,6 +4442,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.087</td>
 <td style="text-align: left;">Minor deviation</td>
 <td style="text-align: left;">Minor deviation</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K3, K4</td>
 </tr>
 <tr class="even">
@@ -4328,6 +4453,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">−0.447</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K25</td>
 </tr>
 <tr class="odd">
@@ -4338,6 +4464,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.079</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K5</td>
 </tr>
 <tr class="even">
@@ -4346,6 +4473,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">1.60</td>
 <td style="text-align: left;">1.595</td>
 <td style="text-align: left;">1.595</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4358,6 +4486,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">0.097</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4366,6 +4495,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">101</td>
 <td style="text-align: left;">101</td>
 <td style="text-align: left;">101</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4378,6 +4508,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">101</td>
 <td style="text-align: left;">Material discrepancy</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Material</td>
 <td style="text-align: left;">K8</td>
 </tr>
 <tr class="even">
@@ -4386,6 +4517,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">96</td>
 <td style="text-align: left;">96</td>
 <td style="text-align: left;">96</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4398,6 +4530,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">103</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4406,6 +4539,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">68</td>
 <td style="text-align: left;">68</td>
 <td style="text-align: left;">68</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4418,6 +4552,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">68</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4426,6 +4561,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">258</td>
 <td style="text-align: left;">258</td>
 <td style="text-align: left;">258</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4438,6 +4574,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">306</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4446,6 +4583,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">518</td>
 <td style="text-align: left;">518</td>
 <td style="text-align: left;">518</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4458,6 +4596,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">605</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4466,6 +4605,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">107</td>
 <td style="text-align: left;">107</td>
 <td style="text-align: left;">107</td>
+<td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">Exact</td>
 <td style="text-align: left;">—</td>
@@ -4478,6 +4618,7 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Source record unavailable</td>
 <td style="text-align: left;">Source record unavailable</td>
+<td style="text-align: left;">Unavailable</td>
 <td style="text-align: left;">K7</td>
 </tr>
 </tbody>
@@ -4488,14 +4629,16 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 </figure>
 </div>
 <div class="exhibit-note">
-<p><em>Note.</em> Printed values derive from reconciled intake (<code>intake/original_values.yaml</code>); translated and recode columns come from <code>results/repro_anchor.json</code> and <code>results/repro_recode.json</code>. Cause keys map to <a href="#stbl-causes" class="quarto-xref">Table S8</a> (<code>—</code> denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked <code>Source record unavailable</code>.</p>
+<p><em>Note.</em> Printed values derive from reconciled intake (<code>intake/original_values.yaml</code>); translated and recode columns come from <code>results/repro_anchor.json</code> and <code>results/repro_recode.json</code>. <code>Vs. translated</code> and <code>Vs. recode</code> compare against print; <code>Trans. vs. recode</code> reports the cross-implementation comparison (<code>anchor_vs_recode</code>), explaining rows where both runs match print (<code>Exact</code> / <code>Exact</code>) yet differ below printed precision (e.g., <code>K18</code>, <code>K22</code>). Cause keys map to <a href="#stbl-causes" class="quarto-xref">Table S8</a> (<code>—</code> denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked <code>Source record unavailable</code>.</p>
 </div>
 </section>
 <section id="sec-supp-results" class="level1 unnumbered">
 <h1 class="unnumbered">C. Full Results and Operational Specifications of Registered Checks</h1>
 <p><a href="#stbl-tier1" class="quarto-xref">Table S10</a> reports every labelled cell across all eight registered checks (19 cells across 12 legs). All 19 cells passed their pre-registered verification gates on the primary route without triggering fallback <code>F1</code> (<code>glmmTMB</code> in <code>T1-08</code>).</p>
-<p>Operational specifications supporting full reproducibility are as follows. For the mini meta-analysis checks (<code>T1-01</code>, <code>T1-03</code>, <code>T1-07</code>), the XML formula graph of workbook sheet <code>tokens and ln_numbersearches</code> reproduced all cached study and pooled cells with zero discrepancy (<code>max_cache_error</code> = 0.00, gate tolerance 10<sup>−6</sup>), and recomputed <code>log(numbersearches)</code> matched <code>ln_numbersearches</code> within 8.8e-08 (tolerance 10<sup>−5</sup>). In <code>T1-01</code>, truncated Knapp–Hartung variance <span class="math inline">\(V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])\)</span> matched <code>metafor::rma.uni(method = &quot;EE&quot;, test = &quot;adhoc&quot;)</code> within 2.2e-16 and Study 5’s condition/majority mapping audit found 0 conflicts alongside 79 full-row repeats (69 in Study 1, 10 in Study 2, zero in Studies 3–5). In <code>T1-07</code>, probability of superiority <span class="math inline">\(A = P(Y_{\mathrm{ref}} &gt; Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})\)</span> used midranks and placement-value variance <span class="math inline">\(S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}\)</span>, pooled by inverse-variance equal effects, with baseline Cohen’s <em>d</em> mapped via <span class="math inline">\(\Phi(-d/\sqrt{2}) - 0.5\)</span> (reversing CI endpoints for the decreasing transform). <!-- allow-num: 10, -6, −6, -5, −5, 4, 0.5, 2, 01 --></p>
-<p>For the mediation checks (<code>T1-02</code>, <code>T1-04</code>, <code>T1-05</code>, <code>T1-06</code>), all baseline and alternative OLS systems satisfied decomposition and total-effect identities within 10<sup>−8</sup>, and all three stratified bootstraps (Mersenne-Twister / Inversion / Rejection, study-by-condition strata, quantile type 7; seeds 20,261,212 with <em>B</em> = 5,000, 20,261,213 with <em>B</em> = 20,000, and 20,261,214 with <em>B</em> = 5,000) completed with zero failed draws. Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced the shipped standardised variables within 10<sup>−5</sup>, checks <code>T1-05</code>, <code>T1-06</code>, and <code>T1-08</code> applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (<code>rebuilt_both = TRUE</code>) while reporting shipped-field reruns alongside. In <code>T1-08</code>, both <code>lme4::lmer(REML = FALSE)</code> fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), as expected for within-study mean-centred outcomes. <a href="#stbl-exclusions" class="quarto-xref">Table S11</a> details the study-by-arm exclusion flows and rank-order checks (<code>T1-03</code>), <a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a> compiles secondary mediation diagnostics (<code>T1-02</code>, <code>T1-04</code>, <code>T1-05</code>, <code>T1-06</code>), and <a href="#stbl-output" class="quarto-xref">Table S13</a> and <a href="#stbl-accuracy" class="quarto-xref">Table S14</a> detail Studies 3–5 attempts versus preregistered correct searches and per-attempt accuracy (<code>T1-08</code>). <!-- allow-num: 10, -8, −8, -5, −5, 7 --></p>
+<p>Operational specifications supporting full reproducibility follow <code>protocol/tier1_plan.md</code> §b. For the mini meta-analysis checks (<code>T1-01</code>, <code>T1-03</code>, <code>T1-07</code>), the XML formula graph of workbook sheet <code>tokens and ln_numbersearches</code> reproduced all cached study and pooled cells with zero discrepancy (<code>max_cache_error</code> = 0.00, gate <code>M1</code> tolerance 10<sup>−6</sup>), recomputed <code>log(numbersearches)</code> matched <code>ln_numbersearches</code> within 8.8e-08 (gate <code>M2</code> tolerance 10<sup>−5</sup>), and every arm satisfied gate <code>M3</code> (at least two rows, positive SD, valid counts). In <code>T1-01</code>, truncated Knapp–Hartung variance <span class="math inline">\(V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])\)</span> matched <code>metafor::rma.uni(method = &quot;EE&quot;, test = &quot;adhoc&quot;)</code> within 2.2e-16, and Study 5’s condition/majority mapping audit found 0 conflicts alongside 79 full-row repeats (69 in Study 1, 10 in Study 2, zero in Studies 3–5). In <code>T1-07</code>, probability of superiority <span class="math inline">\(A = P(Y_{\mathrm{ref}} &gt; Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})\)</span> used midranks and placement-value variance <span class="math inline">\(S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}\)</span> (gate: finite positive variance per study), pooled by inverse-variance equal effects, with baseline Cohen’s <em>d</em> mapped via <span class="math inline">\(\Phi(-d/\sqrt{2}) - 0.5\)</span> (reversing CI endpoints for the decreasing transform). <!-- allow-num: 10, -6, −6, -5, −5, 4, 0.5, 2, 01 --></p>
+<p>For the mediation checks (<code>T1-02</code>, <code>T1-04</code>, <code>T1-05</code>, <code>T1-06</code>), the registered Anchor K reference differs slightly from the translated KHB helper in <a href="#stbl-mapping" class="quarto-xref">Table S7</a>: whereas the translated reproduction helper divides mediator-equation residual variance by <em>N</em> to match Stata <code>sureg</code> (e.g., advantaged indirect SE = 0.03217), Anchor K uses classical OLS residual degrees of freedom (<span class="math inline">\(n - 3\)</span> for <code>M ~ cond</code>, giving coefficients <span class="math inline">\(a_j\)</span> and residual <span class="math inline">\(r\)</span>, and <span class="math inline">\(n - 4\)</span> for both the residualised reduced equation <code>Y ~ cond + r</code> and full equation <code>Y ~ cond + M</code>, e.g., <code>T1-02</code> anchor SE = 0.03218), shared identically by both sides of <code>T1-02</code>. First-order delta-method normal variance is <span class="math inline">\(\mathrm{Var}(I_j) = b^2\mathrm{Var}(a_j) + a_j^2\mathrm{Var}(b)\)</span> for common-slope products and <span class="math inline">\(\mathrm{Var}(\mathrm{TNIE}_t) = (b+\theta_t)^2\mathrm{Var}(a_t) + a_t^2[\mathrm{Var}(b)+\mathrm{Var}(\theta_t)+2\mathrm{Cov}(b,\theta_t)]\)</span> for <code>T1-02</code> interaction products. All mediation fits satisfied decomposition and total-effect identities within 10<sup>−8</sup> (gate <code>K1</code>), full-rank three-arm presence (gate <code>K2</code>), positive per-arm mediator variance (<code>T1-02</code>), study/arm representation with positive rebuilt-score SD (<code>T1-05</code>), and the absolute collinearity gate <span class="math inline">\(|r(M, L)| &lt; 0.95\)</span> overall and within every arm (<code>T1-06</code>). Stratified bootstraps (Mersenne-Twister / Inversion / Rejection, study-by-condition strata, quantile type 7) mapped to seeds 20,261,212 (<code>T1-02</code>, <em>B</em> = 5,000, validity threshold ≥ 4,950 draws), 20,261,213 (<code>T1-04</code>, <em>B</em> = 20,000, threshold ≥ 19,800 draws), and 20,261,214 (<code>T1-06</code>, <em>B</em> = 5,000, diagnostic without cutoff); all three completed with zero failed draws, and deterministic labels do not depend on bootstrap outcomes. <!-- allow-num: 2, +2, 3, 4, 10, -8, −8, 0.95, 7, 4,950, 19,800 --></p>
+<p>Before reading <a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a>, two diagnostic interpretation rules from <code>protocol/tier1_plan.md</code> apply (both descriptive only, never altering C3’s formal rating). In <code>T1-04</code>, joint bootstrap covariance of <span class="math inline">\((I, T)\)</span> constructs the Fieller 95% set <span class="math inline">\(\{r : (I - rT)^2 \le 1.959964^2[V(I) - 2r\mathrm{Cov}(I, T) + r^2 V(T)]\}\)</span> (keeping disconnected, empty, or unbounded sets as such); given a negative total effect excluding zero, a bounded non-empty Fieller set wholly above 50% supports “mostly”, wholly below 50% opposes it, and overlapping 50% leaves the wording uncertain. Separately, the percentile interval for the disadvantaged-minus-advantaged percentage-point share difference is declared unbounded if more than 2.5% of bootstrap draws yield a non-negative advantaged total (<span class="math inline">\(T_{\mathrm{adv}} \ge 0\)</span>), a tail-sign criterion distinct from the 99% (19,800/20,000) valid-draw rule. In <code>T1-06</code>, <span class="math inline">\(\rho^*\)</span> is the hypothetical correlation between the residuals of the rebuilt mediator regression (<code>M ~ cond</code>) and rebuilt effort regression (<code>Y ~ cond</code>) that nullifies both linear indirect effects under the single-mediator linear sensitivity model <span class="citation" data-cites="imai2010">(<a href="#ref-imai2010" role="doc-biblioref">Imai et al., 2010</a>)</span>; it is neither the observed slope–level correlation nor a pass/fail gate. <!-- allow-num: 0, 2, 1.959964, 50%, 2.5%, 99%, 19,800, 20,000 --></p>
+<p>Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced shipped z-fields within 10<sup>−5</sup>, <code>T1-05</code>, <code>T1-06</code>, and <code>T1-08</code> applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (<code>rebuilt_both = TRUE</code>) while reporting shipped-field reruns alongside (<a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a>, <a href="#stbl-output" class="quarto-xref">Table S13</a>). In <code>T1-08</code>, both <code>lme4::lmer(REML = FALSE)</code> fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), expected for within-study mean-centred outcomes and explicitly distinct from a convergence warning; had either model raised a warning, fallback <code>F1</code> (<code>glmmTMB</code>) would have replaced both fits jointly. <a href="#stbl-exclusions" class="quarto-xref">Table S11</a> details study-by-arm exclusions, excluded means, and arm shifts (<code>T1-03</code>), <a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a> compiles secondary mediation diagnostics (<code>T1-02</code>, <code>T1-04</code>, <code>T1-05</code>, <code>T1-06</code>), <a href="#stbl-output" class="quarto-xref">Table S13</a> and <a href="#stbl-accuracy" class="quarto-xref">Table S14</a> detail Studies 3–5 attempts, preregistered correct searches, and accuracy (<code>T1-08</code>), and <a href="#stbl-meta-rank" class="quarto-xref">Table S15</a> compiles secondary pooling and rank outputs (<code>T1-01</code>, <code>T1-07</code>). Granular multi-row arrays beyond these tables are archived directly in <code>results/tier1/T1-04.json</code> (<code>bootstrap.statistics</code>, all nine component parameters), <code>results/tier1/T1-05.json</code> (<code>accounting</code> and per-study <code>steps</code> blocks for Studies 2–5), and <code>results/tier1/T1-07.json</code> (<code>cells.*.reported.by_study</code>). <!-- allow-num: 10, -5, −5 --></p>
 <div id="stbl-tier1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -4506,21 +4649,23 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 5%">
-<col style="width: 5%">
-<col style="width: 20%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 9%">
 <col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 22%">
 <col style="width: 12%">
-<col style="width: 12%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 7%">
+<col style="width: 3%">
+<col style="width: 10%">
+<col style="width: 10%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Leg</th>
 <th style="text-align: left;">Role</th>
 <th style="text-align: left;">Comparison</th>
+<th style="text-align: left;">Scale</th>
 <th style="text-align: left;">Rerun baseline [95% CI]</th>
 <th style="text-align: left;">Alternative [95% CI]</th>
 <th style="text-align: left;">Benchmark delta</th>
@@ -4534,6 +4679,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-01-C1</td>
 <td style="text-align: left;">Core</td>
 <td style="text-align: left;">Disadvantaged − control</td>
+<td style="text-align: left;">Cohen’s d</td>
 <td style="text-align: left;">−0.489 [−0.640, −0.338]</td>
 <td style="text-align: left;">−0.489 [−0.782, −0.196]</td>
 <td style="text-align: left;">0.245</td>
@@ -4545,6 +4691,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-01-C1</td>
 <td style="text-align: left;">Core</td>
 <td style="text-align: left;">Advantaged − control</td>
+<td style="text-align: left;">Cohen’s d</td>
 <td style="text-align: left;">−0.226 [−0.375, −0.077]</td>
 <td style="text-align: left;">−0.226 [−0.437, −0.015]</td>
 <td style="text-align: left;">0.113</td>
@@ -4556,6 +4703,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-01-C2</td>
 <td style="text-align: left;">Core</td>
 <td style="text-align: left;">Disadvantaged − advantaged</td>
+<td style="text-align: left;">Cohen’s d</td>
 <td style="text-align: left;">−0.274 [−0.425, −0.123]</td>
 <td style="text-align: left;">−0.274 [−0.487, −0.060]</td>
 <td style="text-align: left;">0.137</td>
@@ -4566,7 +4714,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="even">
 <td style="text-align: left;">T1-02-C3</td>
 <td style="text-align: left;">Core</td>
-<td style="text-align: left;">Advantaged indirect (TNIE)</td>
+<td style="text-align: left;">Advantaged vs. control (TNIE)</td>
+<td style="text-align: left;">Std. effort SD</td>
 <td style="text-align: left;">−0.147 [−0.210, −0.084]</td>
 <td style="text-align: left;">−0.191 [−0.297, −0.084]</td>
 <td style="text-align: left;">0.074</td>
@@ -4577,7 +4726,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="odd">
 <td style="text-align: left;">T1-02-C3</td>
 <td style="text-align: left;">Core</td>
-<td style="text-align: left;">Disadvantaged indirect (TNIE)</td>
+<td style="text-align: left;">Disadvantaged vs. control (TNIE)</td>
+<td style="text-align: left;">Std. effort SD</td>
 <td style="text-align: left;">−0.194 [−0.274, −0.114]</td>
 <td style="text-align: left;">−0.213 [−0.347, −0.079]</td>
 <td style="text-align: left;">0.097</td>
@@ -4589,6 +4739,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-03-C1</td>
 <td style="text-align: left;">Separate</td>
 <td style="text-align: left;">Disadvantaged − control</td>
+<td style="text-align: left;">Cohen’s d</td>
 <td style="text-align: left;">−0.489 [−0.640, −0.338]</td>
 <td style="text-align: left;">−0.471 [−0.613, −0.329]</td>
 <td style="text-align: left;">0.245</td>
@@ -4600,6 +4751,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-03-C1</td>
 <td style="text-align: left;">Separate</td>
 <td style="text-align: left;">Advantaged − control</td>
+<td style="text-align: left;">Cohen’s d</td>
 <td style="text-align: left;">−0.226 [−0.375, −0.077]</td>
 <td style="text-align: left;">−0.249 [−0.389, −0.108]</td>
 <td style="text-align: left;">0.113</td>
@@ -4611,6 +4763,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-03-C2</td>
 <td style="text-align: left;">Separate</td>
 <td style="text-align: left;">Disadvantaged − advantaged</td>
+<td style="text-align: left;">Cohen’s d</td>
 <td style="text-align: left;">−0.274 [−0.425, −0.123]</td>
 <td style="text-align: left;">−0.231 [−0.371, −0.091]</td>
 <td style="text-align: left;">0.137</td>
@@ -4621,7 +4774,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="odd">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">Separate</td>
-<td style="text-align: left;">Direct difference (dis − adv)</td>
+<td style="text-align: left;">Disadvantaged − advantaged direct</td>
+<td style="text-align: left;">Std. effort SD</td>
 <td style="text-align: left;">−0.210 [−0.367, −0.053]</td>
 <td style="text-align: left;">−0.210 [−0.367, −0.053]</td>
 <td style="text-align: left;">0.105</td>
@@ -4632,7 +4786,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="even">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">Separate</td>
-<td style="text-align: left;">Advantaged interior indirect</td>
+<td style="text-align: left;">Advantaged vs. control interior indirect</td>
+<td style="text-align: left;">Std. effort SD (rebuilt)</td>
 <td style="text-align: left;">−0.146 [−0.207, −0.084]</td>
 <td style="text-align: left;">−0.186 [−0.268, −0.104]</td>
 <td style="text-align: left;">0.073</td>
@@ -4643,7 +4798,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="odd">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">Separate</td>
-<td style="text-align: left;">Disadvantaged interior indirect</td>
+<td style="text-align: left;">Disadvantaged vs. control interior indirect</td>
+<td style="text-align: left;">Std. effort SD (rebuilt)</td>
 <td style="text-align: left;">−0.193 [−0.271, −0.115]</td>
 <td style="text-align: left;">−0.218 [−0.314, −0.123]</td>
 <td style="text-align: left;">0.096</td>
@@ -4654,7 +4810,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="even">
 <td style="text-align: left;">T1-06-C3</td>
 <td style="text-align: left;">Separate</td>
-<td style="text-align: left;">Advantaged slope | level</td>
+<td style="text-align: left;">Advantaged vs. control slope | level</td>
+<td style="text-align: left;">Std. effort SD (rebuilt)</td>
 <td style="text-align: left;">−0.142 [−0.204, −0.081]</td>
 <td style="text-align: left;">−0.143 [−0.204, −0.081]</td>
 <td style="text-align: left;">0.071</td>
@@ -4665,7 +4822,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="odd">
 <td style="text-align: left;">T1-06-C3</td>
 <td style="text-align: left;">Separate</td>
-<td style="text-align: left;">Disadvantaged slope | level</td>
+<td style="text-align: left;">Disadvantaged vs. control slope | level</td>
+<td style="text-align: left;">Std. effort SD (rebuilt)</td>
 <td style="text-align: left;">−0.189 [−0.268, −0.110]</td>
 <td style="text-align: left;">−0.190 [−0.268, −0.111]</td>
 <td style="text-align: left;">0.095</td>
@@ -4676,7 +4834,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="even">
 <td style="text-align: left;">T1-07-C1</td>
 <td style="text-align: left;">Separate</td>
-<td style="text-align: left;">Disadvantaged − control</td>
+<td style="text-align: left;">Control &gt; disadvantaged (A − 0.5)</td>
+<td style="text-align: left;">A − 0.5 (raw rank)</td>
 <td style="text-align: left;">0.135 [0.095, 0.175]</td>
 <td style="text-align: left;">0.136 [0.095, 0.177]</td>
 <td style="text-align: left;">0.068</td>
@@ -4687,7 +4846,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="odd">
 <td style="text-align: left;">T1-07-C1</td>
 <td style="text-align: left;">Separate</td>
-<td style="text-align: left;">Advantaged − control</td>
+<td style="text-align: left;">Control &gt; advantaged (A − 0.5)</td>
+<td style="text-align: left;">A − 0.5 (raw rank)</td>
 <td style="text-align: left;">0.063 [0.022, 0.105]</td>
 <td style="text-align: left;">0.068 [0.025, 0.111]</td>
 <td style="text-align: left;">0.032</td>
@@ -4698,7 +4858,8 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <tr class="even">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">Separate</td>
-<td style="text-align: left;">Disadvantaged − advantaged</td>
+<td style="text-align: left;">Advantaged &gt; disadvantaged (A − 0.5)</td>
+<td style="text-align: left;">A − 0.5 (raw rank)</td>
 <td style="text-align: left;">0.077 [0.035, 0.118]</td>
 <td style="text-align: left;">0.070 [0.027, 0.113]</td>
 <td style="text-align: left;">0.038</td>
@@ -4710,6 +4871,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-08-C1</td>
 <td style="text-align: left;">Separate</td>
 <td style="text-align: left;">Disadvantaged − control</td>
+<td style="text-align: left;">Within-study SD (rebuilt)</td>
 <td style="text-align: left;">−0.309 [−0.471, −0.146]</td>
 <td style="text-align: left;">−0.252 [−0.415, −0.089]</td>
 <td style="text-align: left;">0.154</td>
@@ -4721,6 +4883,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-08-C1</td>
 <td style="text-align: left;">Separate</td>
 <td style="text-align: left;">Advantaged − control</td>
+<td style="text-align: left;">Within-study SD (rebuilt)</td>
 <td style="text-align: left;">−0.151 [−0.314, 0.012]</td>
 <td style="text-align: left;">−0.116 [−0.280, 0.047]</td>
 <td style="text-align: left;">0.075</td>
@@ -4732,6 +4895,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 <td style="text-align: left;">T1-08-C2</td>
 <td style="text-align: left;">Separate</td>
 <td style="text-align: left;">Disadvantaged − advantaged</td>
+<td style="text-align: left;">Within-study SD (rebuilt)</td>
 <td style="text-align: left;">−0.158 [−0.323, 0.007]</td>
 <td style="text-align: left;">−0.135 [−0.301, 0.030]</td>
 <td style="text-align: left;">0.079</td>
@@ -4747,7 +4911,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 </figure>
 </div>
 <div class="exhibit-note">
-<p><em>Note.</em> In <code>T1-07</code>, cell estimates are reported as <span class="math inline">\(A - 0.5\)</span> in the positive direction (higher raw effort in the reference arm: control for the first two contrasts, advantaged for the third); all other cells are negative in the claimed direction. Benchmark <span class="math inline">\(\delta\)</span> equals half the same-sample rerun baseline estimate in each cell (descriptive only). All 19 cells passed primary verification gates without fallback (<code>results/tier1/T1-01.json</code>–<code>T1-08.json</code>, <code>results/verdicts.json</code>). <!-- allow-num: 0.5 --></p>
+<p><em>Note.</em> All cells are evaluated after orienting the claimed direction positively: <code>T1-07</code> rows are reported directly on the positive centred rank scale <span class="math inline">\(A - 0.5\)</span> favouring the first-named reference arm (control for the first two contrasts, advantaged for the third), whereas all other rows are negative in the claimed direction. Benchmark <span class="math inline">\(\delta = 0.5 \times |b_0|\)</span> is the positive half-magnitude of each cell’s same-sample rerun baseline estimate (descriptive only). Scale key: <code>T1-01</code>/<code>T1-03</code> use Cohen’s <em>d</em> (raw tokens in Studies 1–2, log attempts in Studies 3–5); <code>T1-02</code>/<code>T1-04</code>–<code>T1-06</code> use within-study SD of combined effort (raw tokens in Study 2, log attempts in Studies 3–5); <code>T1-07</code> uses raw-scale rank <span class="math inline">\(A - 0.5\)</span>; <code>T1-08</code> uses rebuilt within-study SD of raw attempts vs. correct searches (Studies 3–5). Displayed labels: <code>holds</code> = oriented <span class="math inline">\(lo &gt; 0\)</span> and <span class="math inline">\(b_1 \ge \delta\)</span>; <code>weakened_uncertain</code> = interval spans zero, <span class="math inline">\(hi \ge \delta\)</span>, and width <span class="math inline">\(\le 1.5 w_0\)</span>. All 19 cells passed primary gates without fallback (<code>results/tier1/T1-01.json</code>–<code>T1-08.json</code>, <code>results/verdicts.json</code>). <!-- allow-num: 0.5, 0, 1.5, 2, 5 --></p>
 </div>
 <div id="stbl-exclusions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -4759,16 +4923,18 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 6%">
-<col style="width: 10%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 9%">
+<col style="width: 5%">
+<col style="width: 8%">
+<col style="width: 8%">
 <col style="width: 8%">
 <col style="width: 6%">
-<col style="width: 6%">
-<col style="width: 11%">
-<col style="width: 6%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 22%">
+<col style="width: 19%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -4780,7 +4946,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <th style="text-align: left;">Exclusion rate</th>
 <th style="text-align: left;">Fisher p</th>
 <th style="text-align: left;">Retained mean</th>
+<th style="text-align: left;">Excluded mean</th>
 <th style="text-align: left;">Restored mean</th>
+<th style="text-align: left;">Arm shift</th>
 <th style="text-align: left;">Strict order (before / after)</th>
 </tr>
 </thead>
@@ -4794,7 +4962,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">0.0%</td>
 <td style="text-align: left;">1.000</td>
 <td style="text-align: left;">6.74</td>
+<td style="text-align: left;">—</td>
 <td style="text-align: left;">6.74</td>
+<td style="text-align: left;">0.000</td>
 <td style="text-align: left;">Yes / Yes</td>
 </tr>
 <tr class="even">
@@ -4806,7 +4976,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">0.0%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">5.53</td>
+<td style="text-align: left;">—</td>
 <td style="text-align: left;">5.53</td>
+<td style="text-align: left;">0.000</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -4818,7 +4990,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">0.0%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">4.14</td>
+<td style="text-align: left;">—</td>
 <td style="text-align: left;">4.14</td>
+<td style="text-align: left;">0.000</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4830,7 +5004,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">11.8%</td>
 <td style="text-align: left;">.301</td>
 <td style="text-align: left;">6.83</td>
+<td style="text-align: left;">6.75</td>
 <td style="text-align: left;">6.82</td>
+<td style="text-align: left;">−0.010</td>
 <td style="text-align: left;">Yes / Yes</td>
 </tr>
 <tr class="odd">
@@ -4842,7 +5018,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">2.9%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">6.00</td>
+<td style="text-align: left;">5.00</td>
 <td style="text-align: left;">5.97</td>
+<td style="text-align: left;">−0.029</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4854,7 +5032,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">5.9%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">4.38</td>
+<td style="text-align: left;">7.00</td>
 <td style="text-align: left;">4.53</td>
+<td style="text-align: left;">+0.154</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -4866,7 +5046,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">0.0%</td>
 <td style="text-align: left;">1.000</td>
 <td style="text-align: left;">2.57</td>
+<td style="text-align: left;">—</td>
 <td style="text-align: left;">2.57</td>
+<td style="text-align: left;">0.000</td>
 <td style="text-align: left;">Yes / Yes</td>
 </tr>
 <tr class="even">
@@ -4878,7 +5060,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">0.0%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">2.40</td>
+<td style="text-align: left;">—</td>
 <td style="text-align: left;">2.40</td>
+<td style="text-align: left;">0.000</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -4890,7 +5074,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">0.0%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">2.21</td>
+<td style="text-align: left;">—</td>
 <td style="text-align: left;">2.21</td>
+<td style="text-align: left;">0.000</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4902,7 +5088,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">11.7%</td>
 <td style="text-align: left;">.307</td>
 <td style="text-align: left;">2.36</td>
+<td style="text-align: left;">2.56</td>
 <td style="text-align: left;">2.38</td>
+<td style="text-align: left;">+0.023</td>
 <td style="text-align: left;">Yes / Yes</td>
 </tr>
 <tr class="odd">
@@ -4914,7 +5102,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">15.8%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">2.10</td>
+<td style="text-align: left;">1.75</td>
 <td style="text-align: left;">2.04</td>
+<td style="text-align: left;">−0.056</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
@@ -4926,7 +5116,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">19.6%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">1.88</td>
+<td style="text-align: left;">2.11</td>
 <td style="text-align: left;">1.93</td>
+<td style="text-align: left;">+0.044</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -4938,7 +5130,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">11.0%</td>
 <td style="text-align: left;">.124</td>
 <td style="text-align: left;">2.20</td>
+<td style="text-align: left;">2.19</td>
 <td style="text-align: left;">2.20</td>
+<td style="text-align: left;">−0.001</td>
 <td style="text-align: left;">Yes / Yes</td>
 </tr>
 <tr class="even">
@@ -4950,7 +5144,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">18.1%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">2.10</td>
+<td style="text-align: left;">2.06</td>
 <td style="text-align: left;">2.09</td>
+<td style="text-align: left;">−0.008</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
@@ -4962,7 +5158,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">13.9%</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">1.93</td>
+<td style="text-align: left;">1.87</td>
 <td style="text-align: left;">1.92</td>
+<td style="text-align: left;">−0.008</td>
 <td style="text-align: left;">—</td>
 </tr>
 </tbody>
@@ -4973,7 +5171,7 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 </figure>
 </div>
 <div class="exhibit-note">
-<p><em>Note.</em> Counts cover all 1,183 assigned workers with observed effort (omitting the single unassigned Study 1 row). Fisher <em>p</em> tests independence of exclusion status across the three arms within each study (shown once per study on the control row). Retained and restored means are raw tokens in Studies 1–2 and natural-log number-search attempts in Studies 3–5 (<code>results/tier1/T1-03.json</code>).</p>
+<p><em>Note.</em> Counts cover all 1,183 assigned workers with observed effort (omitting the single unassigned Study 1 row). Fisher <em>p</em> tests independence of exclusion status across the three arms within each study (shown once per study on the control row). Retained, excluded, and restored means are raw tokens in Studies 1–2 and natural-log number-search attempts in Studies 3–5; <code>Arm shift</code> equals the restored minus retained mean (<code>excluded share × [excluded − retained]</code>; <code>—</code> where zero rows were excluded; <code>results/tier1/T1-03.json</code>).</p>
 </div>
 <div id="stbl-mediation-diag" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -4985,182 +5183,223 @@ Table S12: Secondary mediation diagnostics from <code>T1-02</code>, <code>T1-04<
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 3%">
-<col style="width: 32%">
-<col style="width: 8%">
-<col style="width: 24%">
-<col style="width: 31%">
+<col style="width: 2%">
+<col style="width: 10%">
+<col style="width: 28%">
+<col style="width: 7%">
+<col style="width: 16%">
+<col style="width: 34%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Check</th>
+<th style="text-align: left;">Sample</th>
 <th style="text-align: left;">Diagnostic quantity</th>
 <th style="text-align: left;">Estimate</th>
 <th style="text-align: left;">95% interval</th>
-<th style="text-align: left;">Test / note</th>
+<th style="text-align: left;">Inference / note</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">T1-02</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
 <td style="text-align: left;">Interaction 2-df F test (condition × slope)</td>
 <td style="text-align: left;">1.032</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">df = 2, 933; p = .357</td>
+<td style="text-align: left;">OLS F(2, 933); p = .357</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Advantaged TNIE (stratified bootstrap, B = 5,000)</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Advantaged vs. control TNIE (bootstrap, B = 5,000)</td>
 <td style="text-align: left;">−0.191</td>
 <td style="text-align: left;">[−0.305, −0.083]</td>
-<td style="text-align: left;">0 / 5,000 failed</td>
+<td style="text-align: left;">Stratified percentile (SD units); 0 failed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Disadvantaged TNIE (stratified bootstrap, B = 5,000)</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Disadvantaged vs. control TNIE (bootstrap, B = 5,000)</td>
 <td style="text-align: left;">−0.213</td>
 <td style="text-align: left;">[−0.364, −0.071]</td>
-<td style="text-align: left;">0 / 5,000 failed</td>
+<td style="text-align: left;">Stratified percentile (SD units); 0 failed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Advantaged PNIE</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Advantaged vs. control PNIE (control-arm slope)</td>
 <td style="text-align: left;">−0.090</td>
 <td style="text-align: left;">[−0.191, 0.012]</td>
-<td style="text-align: left;">p = .083</td>
+<td style="text-align: left;">Delta normal (SD units); p = .083</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Advantaged mean natural indirect effect</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Advantaged vs. control mean natural indirect effect</td>
 <td style="text-align: left;">−0.140</td>
 <td style="text-align: left;">[−0.215, −0.065]</td>
-<td style="text-align: left;">Average of PNIE and TNIE</td>
+<td style="text-align: left;">Delta normal; average of PNIE and TNIE</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Disadvantaged PNIE</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Disadvantaged vs. control PNIE (control-arm slope)</td>
 <td style="text-align: left;">−0.118</td>
 <td style="text-align: left;">[−0.251, 0.015]</td>
-<td style="text-align: left;">p = .081</td>
+<td style="text-align: left;">Delta normal (SD units); p = .081</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Disadvantaged mean natural indirect effect</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Disadvantaged vs. control mean natural indirect effect</td>
 <td style="text-align: left;">−0.166</td>
 <td style="text-align: left;">[−0.261, −0.070]</td>
-<td style="text-align: left;">Average of PNIE and TNIE</td>
+<td style="text-align: left;">Delta normal; average of PNIE and TNIE</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Studies 3–5 subset advantaged TNIE (n = 843)</td>
+<td style="text-align: left;">S3–5 (n = 843)</td>
+<td style="text-align: left;">Real-effort subset advantaged vs. control TNIE</td>
 <td style="text-align: left;">−0.158</td>
 <td style="text-align: left;">[−0.273, −0.044]</td>
-<td style="text-align: left;">Strictly negative</td>
+<td style="text-align: left;">Delta normal (log-attempt SD); p = .007</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Studies 3–5 subset disadvantaged TNIE (n = 843)</td>
+<td style="text-align: left;">S3–5 (n = 843)</td>
+<td style="text-align: left;">Real-effort subset disadvantaged vs. control TNIE</td>
 <td style="text-align: left;">−0.218</td>
 <td style="text-align: left;">[−0.365, −0.070]</td>
-<td style="text-align: left;">Strictly negative</td>
+<td style="text-align: left;">Delta normal (log-attempt SD); p = .004</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
 <td style="text-align: left;">Indirect-effect difference (dis − adv)</td>
 <td style="text-align: left;">−0.047</td>
 <td style="text-align: left;">[−0.078, −0.015]</td>
-<td style="text-align: left;">p = .003</td>
+<td style="text-align: left;">Delta normal (SD units); p = .003</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
 <td style="text-align: left;">Advantaged mediated share (Fieller set, B = 20,000)</td>
 <td style="text-align: left;">76.8%</td>
 <td style="text-align: left;">[34.0%, 320.9%]</td>
-<td style="text-align: left;">Bounded; overlaps 50%</td>
+<td style="text-align: left;">Joint-bootstrap Fieller; bounded, overlaps 50%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
 <td style="text-align: left;">Disadvantaged mediated share (Fieller set, B = 20,000)</td>
 <td style="text-align: left;">43.2%</td>
 <td style="text-align: left;">[22.7%, 75.2%]</td>
-<td style="text-align: left;">Bounded; overlaps 50%</td>
+<td style="text-align: left;">Joint-bootstrap Fieller; bounded, overlaps 50%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
 <td style="text-align: left;">Difference in mediated shares (dis − adv, pp)</td>
 <td style="text-align: left;">−33.5</td>
 <td style="text-align: left;">[−234.3, −0.2]</td>
-<td style="text-align: left;">Non-negative adv total draws: 0.42%</td>
+<td style="text-align: left;">Percentile; non-negative adv total draws: 0.42% (&lt;= 2.5%)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05</td>
-<td style="text-align: left;">Shipped-score indirect on bridge, advantaged (n = 934)</td>
-<td style="text-align: left;">−0.151</td>
-<td style="text-align: left;">[−0.215, −0.088]</td>
-<td style="text-align: left;">Matches shipped all-rows fit</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Shipped-score indirect, all rows: adv / dis vs. control</td>
+<td style="text-align: left;">−0.147 / −0.194</td>
+<td style="text-align: left;">[−0.210, −0.084] / [−0.274, −0.114]</td>
+<td style="text-align: left;">Delta normal (SD units); Anchor K reference</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05</td>
-<td style="text-align: left;">Shipped-score indirect on bridge, disadvantaged (n = 934)</td>
-<td style="text-align: left;">−0.199</td>
-<td style="text-align: left;">[−0.279, −0.118]</td>
-<td style="text-align: left;">Matches shipped all-rows fit</td>
+<td style="text-align: left;">S2–5 complete (n = 934)</td>
+<td style="text-align: left;">Shipped-score indirect, complete bridge: adv / dis vs. control</td>
+<td style="text-align: left;">−0.151 / −0.199</td>
+<td style="text-align: left;">[−0.215, −0.088] / [−0.279, −0.118]</td>
+<td style="text-align: left;">Delta normal (SD units); close to all-rows fit</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05</td>
-<td style="text-align: left;">Studies 3–5 step 1 (much lower → lower): adv / dis</td>
+<td style="text-align: left;">S3–5 complete (n = 838)</td>
+<td style="text-align: left;">Step 1 increment vs. control (much lower → lower): adv / dis</td>
 <td style="text-align: left;">+9.59 / +3.55</td>
 <td style="text-align: left;">[7.52, 11.65] / [1.48, 5.61]</td>
-<td style="text-align: left;">Percentage points (endpoint)</td>
+<td style="text-align: left;">OLS t (pp difference vs. control; endpoint)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05</td>
-<td style="text-align: left;">Studies 3–5 step 2 (lower → same): adv / dis</td>
+<td style="text-align: left;">S3–5 complete (n = 838)</td>
+<td style="text-align: left;">Step 2 increment vs. control (lower → same): adv / dis</td>
 <td style="text-align: left;">−6.18 / −14.36</td>
 <td style="text-align: left;">[−9.24, −3.12] / [−17.42, −11.30]</td>
-<td style="text-align: left;">Percentage points (interior)</td>
+<td style="text-align: left;">OLS t (pp difference vs. control; interior)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05</td>
-<td style="text-align: left;">Studies 3–5 step 3 (same → higher): adv / dis</td>
+<td style="text-align: left;">S3–5 complete (n = 838)</td>
+<td style="text-align: left;">Step 3 increment vs. control (same → higher): adv / dis</td>
 <td style="text-align: left;">−28.17 / −25.84</td>
 <td style="text-align: left;">[−31.46, −24.87] / [−29.14, −22.54]</td>
-<td style="text-align: left;">Percentage points (interior)</td>
+<td style="text-align: left;">OLS t (pp difference vs. control; interior)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05</td>
-<td style="text-align: left;">Studies 3–5 step 4 (higher → much higher): adv / dis</td>
+<td style="text-align: left;">S3–5 complete (n = 838)</td>
+<td style="text-align: left;">Step 4 increment vs. control (higher → much higher): adv / dis</td>
 <td style="text-align: left;">+0.44 / +5.11</td>
 <td style="text-align: left;">[−2.02, 2.91] / [2.65, 7.58]</td>
-<td style="text-align: left;">Percentage points (endpoint)</td>
+<td style="text-align: left;">OLS t (pp difference vs. control; endpoint)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06</td>
-<td style="text-align: left;">Reward-level indirect effect, advantaged</td>
-<td style="text-align: left;">+0.013</td>
-<td style="text-align: left;">[−0.056, 0.081]</td>
-<td style="text-align: left;">p = .713</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Shipped-score single-mediator reference: adv / dis vs. control</td>
+<td style="text-align: left;">−0.147 / −0.194</td>
+<td style="text-align: left;">[−0.210, −0.084] / [−0.274, −0.114]</td>
+<td style="text-align: left;">Delta normal (shipped z-fields)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-06</td>
-<td style="text-align: left;">Reward-level indirect effect, disadvantaged</td>
-<td style="text-align: left;">−0.013</td>
-<td style="text-align: left;">[−0.080, 0.055]</td>
-<td style="text-align: left;">p = .713</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Reward-level indirect effect (rebuilt): adv / dis vs. control</td>
+<td style="text-align: left;">+0.013 / −0.013</td>
+<td style="text-align: left;">[−0.056, 0.081] / [−0.080, 0.055]</td>
+<td style="text-align: left;">Delta normal (SD units); p = .713 / = .713</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06</td>
-<td style="text-align: left;">Mediator correlation r(slope, level)</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Slope indirect (bootstrap, B = 5,000): adv / dis</td>
+<td style="text-align: left;">−0.143 / −0.190</td>
+<td style="text-align: left;">[−0.212, −0.078] / [−0.275, −0.107]</td>
+<td style="text-align: left;">Stratified percentile (rebuilt SD); 0 failed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T1-06</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Level indirect (bootstrap, B = 5,000): adv / dis</td>
+<td style="text-align: left;">+0.013 / −0.013</td>
+<td style="text-align: left;">[−0.055, 0.083] / [−0.081, 0.055]</td>
+<td style="text-align: left;">Stratified percentile (rebuilt SD); 0 failed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-06</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Mediator correlation r(slope, level) [rebuilt]</td>
 <td style="text-align: left;">0.040</td>
-<td style="text-align: left;">Arms: −0.13 (ctrl), −0.43 (adv), 0.38 (dis)</td>
-<td style="text-align: left;">All |r| &lt; 0.95 gate</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Within-arm r: −0.13 (ctrl), −0.43 (adv), 0.38 (dis); all |r| &lt; 0.95</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-06</td>
-<td style="text-align: left;">Confounding threshold ρ* (ACME = 0)</td>
+<td style="text-align: left;">S2–5 (n = 939)</td>
+<td style="text-align: left;">Confounding threshold ρ* (linear ACME = 0)</td>
 <td style="text-align: left;">0.160</td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;">Residual correlation eliminating linear indirect effects</td>
+<td style="text-align: left;">Rebuilt-anchor residual correlation (descriptive only)</td>
 </tr>
 </tbody>
 </table>
@@ -5170,7 +5409,7 @@ Table S12: Secondary mediation diagnostics from <code>T1-02</code>, <code>T1-04<
 </figure>
 </div>
 <div class="exhibit-note">
-<p><em>Note.</em> All diagnostics come from the pooled Studies 2–5 mediation sample (<em>n</em> = 939), except the Studies 3–5 subset (<em>n</em> = 843) and complete-profile bridge (<em>n</em> = 934). TNIE = total natural indirect effect; PNIE = pure natural indirect effect; pp = percentage points; ACME = average causal mediation effect (<code>results/tier1/T1-02.json</code>, <code>T1-04.json</code>, <code>T1-05.json</code>, <code>T1-06.json</code>).</p>
+<p><em>Note.</em> <code>Sample</code> identifies the four subsets: pooled Studies 2–5 mediation (<code>n</code> = 939), Studies 3–5 real-effort subset (<code>n</code> = 843), Studies 2–5 complete-profile bridge (<code>n</code> = 934), and Studies 3–5 complete-profile search subset (<code>n</code> = 838). Step rows report OLS differences from control in adjacent rating increments (percentage points). Indirect effects are in combined within-study standardised effort SD units (raw tokens in Study 2, log attempts in Studies 3–5); <code>T1-05</code> and <code>T1-06</code> include shipped-field references alongside rebuilt fits, and <code>T1-06</code> includes stratified bootstrap percentile intervals (<em>B</em> = 5,000, seed 20,261,214). TNIE = total natural indirect effect; PNIE = pure natural indirect effect; pp = percentage points; ACME = average causal mediation effect (<code>results/tier1/T1-02.json</code>, <code>T1-04.json</code>, <code>T1-05.json</code>, <code>T1-06.json</code>).</p>
 </div>
 <div id="stbl-output" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -5324,15 +5563,103 @@ Table S14: Mean per-attempt search accuracy (proportion correct) by study and co
 <div class="exhibit-note">
 <p><em>Note.</em> Computed across the real-effort analytic sample (<em>n</em> = 844) as mean ratio of correct searches to total attempts per participant (<code>results/tier1/T1-08.json</code>). Outcomes share participants with <a href="#stbl-output" class="quarto-xref">Table S13</a>.</p>
 </div>
+<div id="stbl-meta-rank" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-meta-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S15: Registered secondary pooling and rank-superiority outputs from <code>T1-01</code> and <code>T1-07</code> (Studies 1–5, <em>n</em> = 1,041, unless noted).
+</figcaption>
+<div aria-describedby="stbl-meta-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 2%">
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Specification</th>
+<th style="text-align: left;">Disadvantaged vs. control</th>
+<th style="text-align: left;">Advantaged vs. control</th>
+<th style="text-align: left;">Disadvantaged vs. advantaged</th>
+<th style="text-align: left;">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">T1-01</td>
+<td style="text-align: left;">Inverse-variance EE (z, metafor)</td>
+<td style="text-align: left;">−0.49 [−0.64, −0.34], p &lt; .001</td>
+<td style="text-align: left;">−0.23 [−0.38, −0.08], p = .003</td>
+<td style="text-align: left;">−0.27 [−0.42, −0.12], p &lt; .001</td>
+<td style="text-align: left;">Cohen’s d; matches workbook weighting</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-01</td>
+<td style="text-align: left;">Untruncated Knapp–Hartung (t4)</td>
+<td style="text-align: left;">−0.49 [−0.78, −0.20], p = .010</td>
+<td style="text-align: left;">−0.23 [−0.38, −0.08], p = .014</td>
+<td style="text-align: left;">−0.27 [−0.44, −0.10], p = .011</td>
+<td style="text-align: left;">Cohen’s d; Q = 7.53 / 2.02 / 2.56</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T1-01</td>
+<td style="text-align: left;">REML random effects (knha, t4)</td>
+<td style="text-align: left;">−0.56 [−0.89, −0.23]; τ²=0.033, I²=47.5%, PI [−1.16, 0.04]</td>
+<td style="text-align: left;">−0.23 [−0.38, −0.08]; τ²=0.000, I²=0.0%, PI [−0.38, −0.08]</td>
+<td style="text-align: left;">−0.27 [−0.44, −0.10]; τ²=0.000, I²=0.0%, PI [−0.44, −0.10]</td>
+<td style="text-align: left;">Cohen’s d with 95% prediction interval (PI)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-01</td>
+<td style="text-align: left;">Studies 3–5 real-effort subset (z, n = 844)</td>
+<td style="text-align: left;">−0.40 [−0.57, −0.24], p &lt; .001</td>
+<td style="text-align: left;">−0.20 [−0.36, −0.03], p = .021</td>
+<td style="text-align: left;">−0.21 [−0.38, −0.05], p = .012</td>
+<td style="text-align: left;">Cohen’s d on log searches alone</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T1-07</td>
+<td style="text-align: left;">Rank superiority A, truncated KH (t4)</td>
+<td style="text-align: left;">0.636 [0.554, 0.718], p = .010</td>
+<td style="text-align: left;">0.568 [0.507, 0.628], p = .036</td>
+<td style="text-align: left;">0.570 [0.509, 0.630], p = .033</td>
+<td style="text-align: left;">A &gt; 0.50 favours reference arm (ctrl / ctrl / adv)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-07</td>
+<td style="text-align: left;">Normal d-equivalent (√2 Φ⁻¹(A))</td>
+<td style="text-align: left;">0.491</td>
+<td style="text-align: left;">0.242</td>
+<td style="text-align: left;">0.248</td>
+<td style="text-align: left;">Reference minus focal (positive = ref higher)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Reports saved secondary cells promised in <code>protocol/tier1_plan.md</code>: <code>T1-01</code> inverse-variance equal-effects (<code>metafor::rma.uni</code>), untruncated Knapp–Hartung (<code>t4</code>), REML random effects with 95% prediction intervals (<code>PI</code>), and Studies 3–5 real-effort subset; <code>T1-07</code> truncated Knapp–Hartung rank superiority (<code>A_kh</code>) and normal-equivalent <code>d</code> (<code>results/tier1/T1-01.json</code>, <code>T1-07.json</code>).</p>
+</div>
 </section>
 <section id="sec-supp-tier2" class="level1 unnumbered">
 <h1 class="unnumbered">D. Retrospective Post-Registration Diagnostics</h1>
-<p>Three retrospective diagnostic tickets (<code>T2-01</code>, <code>T2-02</code>, <code>T2-03</code>) were opened after registration (<code>protocol/tier2_tickets.md</code>) to investigate cross-implementation concordance differences, Study 4 stimulus and count-model discrepancies raised during post-lock review, and sensitivity to the out-of-range Study 5 mediator record located by <code>T1-05</code>. None of these retrospective analyses alters any registered check or claim rating (<a href="#stbl-tier2" class="quarto-xref">Table S15</a>).</p>
-<p>Specifically, <code>T2-01</code> replaced one convention at a time on identical rows to show that all 53 machine-tolerance differences between the translated original code and clean-room recode trace cleanly to condition adjustment in the separate slope regressions, rebuilt within-arm standardisation, REML versus ML with <em>t</em> versus <em>z</em> reference, and unresidualised OLS reduced-model variance. <code>T2-02</code> verified on Study 4’s analytic sample (<em>n</em> = 258) that neither the arithmetic mean ratio (10.59%, 95% CI [−12.52%, 39.82%]) nor the geometric mean ratio (24.03%, 95% CI [−6.02%, 63.70%]) recovers the 12% stimulus cited for Study 6, and that Study 4’s recomputed Poisson SEs (0.044 and 0.046) and NB2 SEs (0.108 and 0.109) match the opposite columns in Supplementary Table 9a while each model’s printed Wald <em>p</em> values match its own column. <code>T2-03</code> confirmed that removing the incomplete Study 5 control record with stored slope 32.5 (<em>n</em> = 938) leaves both common-slope (−0.15, 95% CI [−0.21, −0.08] advantaged; −0.19, 95% CI [−0.28, −0.11] disadvantaged) and interaction (−0.19, 95% CI [−0.30, −0.08] advantaged; −0.21, 95% CI [−0.35, −0.08] disadvantaged) indirect effects virtually unchanged. <a href="#stbl-postlock" class="quarto-xref">Table S16</a> records the post-lock triage of all ten data-aware external candidates (<code>PX-01</code> through <code>PX-10</code>), none of which was promoted to a registered check. <!-- allow-num: 01, 10 --></p>
+<p>Three retrospective diagnostic tickets (<code>T2-01</code>, <code>T2-02</code>, <code>T2-03</code>) were opened after registration (<code>protocol/tier2_tickets.md</code>) to investigate cross-implementation concordance differences, Study 4 stimulus and count-model discrepancies raised during post-lock review, and sensitivity to the out-of-range Study 5 mediator record located by <code>T1-05</code>. None of these retrospective analyses alters any registered check or claim rating (<a href="#stbl-tier2" class="quarto-xref">Table S16</a>).</p>
+<p>Specifically, <code>T2-01</code> replaced one convention at a time on identical rows to account for all 53 machine-tolerance differences (<code>anchor_vs_recode</code> material discrepancies in <a href="#stbl-concordance" class="quarto-xref">Table S9</a>) across the meta-analysis, sample-count, manager, and mediation/effort blocks using the exact cause classes in <a href="#stbl-causes" class="quarto-xref">Table S8</a>: 6 workbook meta-analysis CI bounds from literal 1.96 versus the exact normal quantile (<code>K18</code>); 2 sample totals from counting all released rows versus requiring condition assignment on the unassigned Study 1 row (<code>K8</code>); 5 Study 6 manager composite summaries from available-item means centred after averaging versus shipped centred composites (<code>K22</code>, invisible at printed precision; the two manager reconstructions agree at print precision rather than to machine tolerance); and 40 mediation and effort regression targets (17 from rebuilt within-arm pooled-SD standardisation alone, <code>K2</code>/<code>K4</code>/<code>K25</code>; 4 combining rebuilt standardisation with omitting the residualised mediator from the reduced equation, <code>K5</code>; 4 combining rebuilt standardisation with residual-df helper covariance instead of Stata <code>sureg</code>’s <em>N</em> divisor, <code>K24</code>; 5 from Study 2 adjacent-difference slope reconstruction, <code>K9</code>; 9 from condition adjustment in bivariate slope models alone or combined with rebuilt standardisation and REML/<em>t</em> inference, <code>K14</code>–<code>K16</code>; and 1 from ML versus REML on the Studies 3–5 slope SE, <code>K11</code>). <!-- allow-num: 1.96 --> These cross-implementation differences are strictly separate from unresolved discrepancies against printed values (<code>K1</code>, <code>K3</code>, <code>K6</code>, <code>K12</code>, <code>K13</code>, <code>K17</code>, <code>K19</code>–<code>K21</code>, <code>K23</code>) and unavailable source records (<code>K7</code>).</p>
+<p><code>T2-02</code> examined Study 4’s analytic sample (<em>n</em> = 258) retrospectively. Neither the arithmetic percentage excess (10.59%, 95% CI [−12.52%, 39.82%]) nor the geometric percentage excess (24.03%, 95% CI [−6.02%, 63.70%]), each defined as <span class="math inline">\(100 \times (\mathrm{advantaged}/\mathrm{disadvantaged} - 1)\)</span> rather than a raw ratio, reproduces the exact 12% stimulus cited for Study 6, though both 95% intervals contain 12%: thus the exact derivation remains unresolved without demonstrating incompatibility with its magnitude. On the count models in Supplementary Table 9a, recomputed Poisson and NB2 log-count contrasts are identical (−0.187 advantaged vs. control; −0.288 disadvantaged vs. control), but variance choice determines inference for advantaged versus control: Poisson (SE = 0.044, 95% CI [−0.273, −0.101], <em>p</em> &lt; .001) excludes zero whereas NB2 (SE = 0.108, 95% CI [−0.398, 0.024], <em>p</em> = .082) spans zero, while both disadvantaged intervals exclude zero (Poisson SE = 0.046, 95% CI [−0.377, −0.199], <em>p</em> &lt; .001; NB2 SE = 0.109, 95% CI [−0.502, −0.074], <em>p</em> = .008). The opposite-column SE matches are compatible with a column swap, and while printed <em>p</em> values match our reconstructed Wald tests, Supplementary Table 9a does not document how its <em>p</em> values were computed. <!-- allow-num: 100, 1 --></p>
+<p><code>T2-03</code> confirmed retrospectively that removing the incomplete Study 5 control record with stored slope 32.5 (<em>n</em> = 938) shifts all four indirect estimates by at most 0.0011, leaving both common-slope (−0.15, 95% CI [−0.21, −0.08] advantaged; −0.19, 95% CI [−0.28, −0.11] disadvantaged) and interaction (−0.19, 95% CI [−0.30, −0.08] advantaged; −0.21, 95% CI [−0.35, −0.08] disadvantaged) indirect effects virtually unchanged. <a href="#stbl-postlock" class="quarto-xref">Table S17</a> records the post-lock triage of all ten data-aware external candidates (<code>PX-01</code> through <code>PX-10</code>), none of which was promoted to a registered check. <!-- allow-num: 01, 10 --></p>
 <div id="stbl-tier2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S15: Retrospective diagnostic tickets opened after registration (<code>results/tier2/T2-01.json</code> to <code>T2-03.json</code>).
+Table S16: Retrospective diagnostic tickets opened after registration (<code>results/tier2/T2-01.json</code> to <code>T2-03.json</code>).
 </figcaption>
 <div aria-describedby="stbl-tier2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5389,7 +5716,7 @@ Table S15: Retrospective diagnostic tickets opened after registration (<code>res
 <div id="stbl-postlock" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-postlock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S16: Post-lock triage of data-aware external review candidates (<code>protocol/postlock_external_candidates.md</code>).
+Table S17: Post-lock triage of data-aware external review candidates (<code>protocol/postlock_external_candidates.md</code>).
 </figcaption>
 <div aria-describedby="stbl-postlock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5455,7 +5782,7 @@ Table S16: Post-lock triage of data-aware external review candidates (<code>prot
 </tr>
 <tr class="even">
 <td style="text-align: left;">PX-10</td>
-<td style="text-align: left;">Cross-scale AIC/BIC ranking without Jacobian adjustment</td>
+<td style="text-align: left;">Cross-scale AIC/BIC ranking without documented common-scale adjustment</td>
 <td style="text-align: left;">Recorded under choice B7; transformation invariance tested in T1-07</td>
 </tr>
 </tbody>
@@ -5471,12 +5798,12 @@ Table S16: Post-lock triage of data-aware external review candidates (<code>prot
 </section>
 <section id="sec-supp-considered" class="level1 unnumbered">
 <h1 class="unnumbered">E. Considered, Not Run, External Review, and Dissent</h1>
-<p>During planning, prior published reproducibility findings <span class="citation" data-cites="torka2026">(<a href="#ref-torka2026" role="doc-biblioref">Torka et al., 2026</a>)</span> were available in <code>intake/prior_knowledge.md</code> (not withheld); any check overlapping those findings (<code>T1-03</code> and <code>T1-07</code>) was explicitly marked prior-informed and restricted to sensitivity status so it could not alter claim-level verdicts. Independent paper-only review was executed online using ReviScope (0.5.0a1, profile <code>social_psychology</code>, reviewer <code>gpt-6.2-sol</code>, verifier <code>claude-opus-5-5</code>) on the article and supplement PDFs; the run finished partially (all nine review modules and verification stages completed, while two final editorial/reader aggregation stages hit an upstream payload limit). An independent cross-vendor audit of all 682 recorded ReviScope tool calls (<code>provenance/reviscope.json</code>) verified that shared upstream mapping was clean and zero calls accessed the publisher workbook or <span class="citation" data-cites="torka2026">Torka et al. (<a href="#ref-torka2026" role="doc-biblioref">2026</a>)</span>, while documenting two boundary breaches: one consistency-verification call (<code>verification-consistency-4#28</code>) fetched the live OSF repository file listing, contaminating all 11 consistency findings as data-aware (routed strictly to post-lock triage as <code>PX-01</code> through <code>PX-10</code>, with one additional finding beyond the cap of ten), and one excluded non-methodological leaf stage (<code>verification-social_psychology_context-1#37–#40</code>) downloaded <code>replication code.do</code>. All 46 remaining eligible methodological findings stayed outcome-blind, supplying the 10 pre-lock external candidates (<code>X-01</code> through <code>X-10</code>). No external candidate was adopted as a standalone check because five overlapped memo proposals (<code>X-03</code>, <code>X-04</code>, <code>X-05</code>, <code>X-07</code>, <code>X-10</code>, with <code>X-03</code>/<code>X-10</code> per-step contrasts added as a reported table in <code>T1-05</code>), four named untestable design limits already logged as unresolved threats (<code>X-01</code>, <code>X-02</code>, <code>X-06</code>, <code>X-09</code>), and one (<code>X-08</code>) was cut as literature positioning outside empirical re-estimation. <!-- allow-num: 6.2, 5, 4, 28, 01, 10, 1, 37, 40 --></p>
-<p><a href="#stbl-origin" class="quarto-xref">Table S17</a> attributes every registered check to its proposing blinded memos (now revealed to model and focus), prior knowledge, and external candidates; <a href="#stbl-considered" class="quarto-xref">Table S18</a> lists every proposal considered and not run; and <a href="#stbl-dissent" class="quarto-xref">Table S19</a> records all twelve planning disagreements and their resolutions.</p>
+<p>During planning, prior published reproducibility findings <span class="citation" data-cites="torka2026">(<a href="#ref-torka2026" role="doc-biblioref">Torka et al., 2026</a>)</span> were available in <code>intake/prior_knowledge.md</code> (not withheld); any check overlapping those findings (<code>T1-03</code> and <code>T1-07</code>) was explicitly marked prior-informed and restricted to sensitivity status so it could not alter claim-level verdicts. An independent external review under a paper-only remit was executed online using ReviScope (0.5.0a1, profile <code>social_psychology</code>, reviewer <code>gpt-6.2-sol</code>, verifier <code>claude-opus-5-5</code>) on the article and supplement PDFs; the run finished partially (all nine review modules and verification stages completed, while two final editorial/reader aggregation stages hit an upstream payload limit). An independent cross-vendor audit of all 682 recorded ReviScope tool calls (<code>provenance/reviscope.json</code>) verified that shared upstream mapping was clean and zero calls accessed the publisher workbook or <span class="citation" data-cites="torka2026">Torka et al. (<a href="#ref-torka2026" role="doc-biblioref">2026</a>)</span>, while documenting two boundary breaches: one consistency-verification call (<code>verification-consistency-4#28</code>) fetched the live OSF repository file listing, contaminating all 11 consistency findings as data-aware (routed strictly to post-lock triage as <code>PX-01</code> through <code>PX-10</code>, with one additional finding beyond the cap of ten), and one excluded non-methodological leaf stage (<code>verification-social_psychology_context-1#37–#40</code>) downloaded <code>replication code.do</code>. All 46 remaining eligible methodological findings stayed outcome-blind, supplying the 10 pre-lock external candidates (<code>X-01</code> through <code>X-10</code>). No external candidate was adopted as a standalone check because five overlapped memo proposals (<code>X-03</code>, <code>X-04</code>, <code>X-05</code>, <code>X-07</code>, <code>X-10</code>, with <code>X-03</code>/<code>X-10</code> per-step contrasts added as a reported table in <code>T1-05</code>), four named untestable design limits already logged as unresolved threats (<code>X-01</code>, <code>X-02</code>, <code>X-06</code>, <code>X-09</code>), and one (<code>X-08</code>) was cut as literature positioning outside empirical re-estimation. <!-- allow-num: 6.2, 5, 4, 28, 01, 10, 1, 37, 40 --></p>
+<p><a href="#stbl-origin" class="quarto-xref">Table S18</a> attributes every registered check to its proposing blinded memos (now revealed to model and focus), prior knowledge, and external candidates; <a href="#stbl-considered" class="quarto-xref">Table S19</a> lists every proposal considered and not run; and <a href="#stbl-dissent" class="quarto-xref">Table S20</a> records all twelve planning disagreements and their resolutions.</p>
 <div id="stbl-origin" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-origin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S17: Origin and blinding status of each registered check, attributing blinded planning memos to their revealed models and focuses.
+Table S18: Origin and blinding status of each registered check, attributing blinded planning memos to their revealed models and focuses.
 </figcaption>
 <div aria-describedby="stbl-origin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5548,7 +5875,7 @@ Table S17: Origin and blinding status of each registered check, attributing blin
 <div id="stbl-considered" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-considered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S18: Proposals and external candidates considered during planning and not executed as registered checks.
+Table S19: Proposals and external candidates considered during planning and not executed as registered checks.
 </figcaption>
 <div aria-describedby="stbl-considered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5670,7 +5997,7 @@ Table S18: Proposals and external candidates considered during planning and not 
 <div id="stbl-dissent" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-dissent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S19: Recorded planning disagreements and resolutions from <code>protocol/checks.json</code>.
+Table S20: Recorded planning disagreements and resolutions from <code>protocol/checks.json</code>.
 </figcaption>
 <div aria-describedby="stbl-dissent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5748,11 +6075,11 @@ Table S19: Recorded planning disagreements and resolutions from <code>protocol/c
 </section>
 <section id="sec-supp-environment" class="level1 unnumbered">
 <h1 class="unnumbered">F. Environment, AI Roles, and CRediT Contributions</h1>
-<p><a href="#stbl-models" class="quarto-xref">Table S20</a> documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in <code>state/pipeline.json</code>. Downstream editorial review substages and cold clean-room replay (<code>7</code>) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). <a href="#stbl-packages" class="quarto-xref">Table S21</a> lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (<code>env/renv.lock</code>) and rendering library lockfile (<code>env/render/renv.lock</code>) are archived in the repository with restoration commands in <code>env/restore.sh</code> and <code>README.md</code>. <!-- allow-num: 7 --></p>
+<p><a href="#stbl-models" class="quarto-xref">Table S21</a> documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in <code>state/pipeline.json</code>. Downstream editorial review substages and cold clean-room replay (<code>7</code>) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). <a href="#stbl-packages" class="quarto-xref">Table S22</a> lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (<code>env/renv.lock</code>) and rendering library lockfile (<code>env/render/renv.lock</code>) are archived in the repository with restoration commands in <code>env/restore.sh</code> and <code>README.md</code>. <!-- allow-num: 7 --></p>
 <div id="stbl-models" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S20: AI models, providers, effort settings, stage status, and CRediT contributions by pipeline role.
+Table S21: AI models, providers, effort settings, stage status, and CRediT contributions by pipeline role.
 </figcaption>
 <div aria-describedby="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5910,7 +6237,7 @@ Table S20: AI models, providers, effort settings, stage status, and CRediT contr
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – review &amp; editing (accuracy &amp; spine audit)</td>
 </tr>
 <tr class="even">
@@ -5918,7 +6245,7 @@ Table S20: AI models, providers, effort settings, stage status, and CRediT contr
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – review &amp; editing (canonical accuracy revision)</td>
 </tr>
 <tr class="odd">
@@ -5966,7 +6293,7 @@ Table S20: AI models, providers, effort settings, stage status, and CRediT contr
 <div id="stbl-packages" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S21: Primary pinned R analysis and reporting packages (complete 89-package lockfile archived in <code>env/renv.lock</code>).
+Table S22: Primary pinned R analysis and reporting packages (complete 89-package lockfile archived in <code>env/renv.lock</code>).
 </figcaption>
 <div aria-describedby="stbl-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -6039,6 +6366,9 @@ Table S21: Primary pinned R analysis and reporting packages (complete 89-package
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-heiserman2023" class="csl-entry" role="listitem">
 Heiserman, N., &amp; Simpson, B. (2023). Discrimination reduces work effort of those who are disadvantaged and those who are advantaged by it. <em>Nature Human Behaviour</em>, <em>7</em>(11), 1890–1898. <a href="https://doi.org/10.1038/s41562-023-01703-9">https://doi.org/10.1038/s41562-023-01703-9</a>
+</div>
+<div id="ref-imai2010" class="csl-entry" role="listitem">
+Imai, K., Keele, L., &amp; Yamamoto, T. (2010). Identification, inference and sensitivity analysis for causal mediation effects. <em>Statistical Science</em>, <em>25</em>(1), 51–71. <a href="https://doi.org/10.1214/10-STS321">https://doi.org/10.1214/10-STS321</a>
 </div>
 <div id="ref-torka2026" class="csl-entry" role="listitem">
 Torka, A.-K., Wallrich, L., &amp; Wang, J. (2026). <em>Computational reproducibility of <span>Heiserman</span> &amp; <span>Simpson</span> (2023)</em> (I4R Discussion Paper Series No. 288). Institute for Replication (I4R). <a href="https://hdl.handle.net/10419/339569">https://hdl.handle.net/10419/339569</a>

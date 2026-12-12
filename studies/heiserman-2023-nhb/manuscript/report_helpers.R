@@ -28,12 +28,42 @@ rev_info <- function(...) .dig(.load_extras()$reviscope, ..., what = "reviscope 
 
 # Scalar helpers (avoid [[...]] indexing inside inline R in .qmd files)
 t1_study_d <- function(cell, study_idx) t1_val("T1-01", cell, "anchor", "by_study")[[study_idx]]$d
+t1_ci_bound <- function(check, cell, side, idx) t1_val(check, cell, side, "ci")[[idx]]
+t1_study5_weight_pct <- function(cell) {
+  bs <- t1_val("T1-01", cell, "anchor", "by_study")
+  ws <- vapply(bs, function(x) as.numeric(x$weight), numeric(1))
+  100 * ws[[5L]] / sum(ws)
+}
+t1_pair_n <- function(cell) {
+  bs <- t1_val("T1-01", cell, "anchor", "by_study")
+  as.integer(sum(vapply(bs, function(x) as.integer(x$n1) + as.integer(x$n2), integer(1))))
+}
 t1_excl_fisher_p <- function(study_idx) t1_root("T1-03", "exclusions")[[study_idx]]$fisher_p
+t1_excl_rate_pct <- function(study_idx, cond_idx) {
+  fmt_pct(t1_root("T1-03", "exclusions")[[study_idx]]$arms[[cond_idx]]$exclusion_rate, 1L)
+}
+t1_pnie_ci <- function(arm) fmt_ci(t1_root("T1-02", "interaction", "effects", arm, "PNIE", "ci"))
 t1_step_s35_est <- function(step_idx, contrast) t1_root("T1-05", "steps")[[5L]]$contrasts[[step_idx]]$effects[[contrast]]$estimate
+t1_step_s35_ci <- function(step_idx, contrast) fmt_ci(t1_root("T1-05", "steps")[[5L]]$contrasts[[step_idx]]$effects[[contrast]]$ci, 1L)
+t1_s35_complete_n <- function() as.integer(t1_root("T1-05", "steps")[[5L]]$n_rows)
 t1_out_of_range_mraw <- function() t1_root("T1-05", "out_of_range")[[1L]]$Mraw
+t2_03_max_shift <- function() {
+  t3 <- .b()$tier2[["T2-03"]]
+  diffs <- c(
+    abs(t3$after$common$adv$estimate - t3$before$common$adv$estimate),
+    abs(t3$after$common$dis$estimate - t3$before$common$dis$estimate),
+    abs(t3$after$interaction$adv$estimate - t3$before$interaction$adv$estimate),
+    abs(t3$after$interaction$dis$estimate - t3$before$interaction$dis$estimate)
+  )
+  max(diffs)
+}
 t1_fieller_ci <- function(arm) {
   b <- t1_root("T1-04", "bootstrap", "shares", arm, "fieller", "boundaries_pct")
   paste0("[", fmt_pct_val(b[[1L]], 1L), ", ", fmt_pct_val(b[[2L]], 1L), "]")
+}
+t1_t08_ci_width <- function(cell, side) {
+  ci <- unlist(t1_val("T1-08", cell, side, "ci"))
+  ci[[2L]] - ci[[1L]]
 }
 t1_accuracy_pct <- function(study_num, cond_num) {
   acc <- t1_root("T1-08", "accuracy")
@@ -43,6 +73,50 @@ t1_accuracy_pct <- function(study_num, cond_num) {
 t2_pct_ci <- function(ticket, block) {
   ci <- t2_val(ticket, block, "ci")
   paste0("[", fmt_pct_val(ci[[1L]], 2L), ", ", fmt_pct_val(ci[[2L]], 2L), "]")
+}
+concordance_method_counts <- function() {
+  vals <- .b()$concordance$values
+  m <- vapply(vals, function(v) {
+    x <- v$reproduced$method
+    if (is.null(x)) "unavailable" else as.character(x)
+  }, character(1))
+  r <- vapply(vals, function(v) {
+    x <- v$anchor_vs_recode$reason
+    if (is.null(x)) "" else as.character(x)
+  }, character(1))
+  list(
+    closed_form = sum(m == "closed_form"),
+    optimizer = sum(m == "optimizer"),
+    integer_counts = sum(r == "integer counts require exact agreement"),
+    no_se_total = sum(grepl("no SE recorded", r, fixed = TRUE)),
+    no_se_within = sum(r == "within tolerance; no SE recorded, absolute floor used"),
+    no_se_exceeds = sum(r == "exceeds rerun tolerance; no SE recorded, absolute floor used")
+  )
+}
+anchor_vs_recode_cause_counts <- function() {
+  vals <- .b()$concordance$values
+  cmap <- .concordance_cause_map()
+  keys <- character(0)
+  for (v in vals) {
+    ar <- v$anchor_vs_recode
+    if (identical(ar$label, "Material discrepancy") && !is.null(ar$attribution$cause)) {
+      keys <- c(keys, unname(cmap[ar$attribution$cause]))
+    }
+  }
+  cnt <- function(ks) sum(keys %in% ks)
+  list(
+    total = length(keys),
+    meta_crit = cnt(c("K18")),
+    sample_def = cnt(c("K8")),
+    manager_comp = cnt(c("K22")),
+    med_effort_total = cnt(c("K2", "K4", "K5", "K9", "K11", "K14", "K15", "K16", "K24", "K25")),
+    rebuilt_only = cnt(c("K2", "K4", "K25")),
+    reduced_var = cnt(c("K5")),
+    helper_cov = cnt(c("K24")),
+    s2_slope = cnt(c("K9")),
+    cond_adj_all = cnt(c("K14", "K15", "K16")),
+    reml_se = cnt(c("K11"))
+  )
 }
 n_packages_total <- function() length(.b()$packages$packages)
 n_targets_total <- function() as.integer(repro_count("computable") + repro_unavailable())
@@ -131,7 +205,7 @@ tbl_main_checks <- function() {
     `T1-05` = "Effort–reward slope telescopes to bounded endpoints and omits interior performance increments",
     `T1-06` = "Co-manipulated overall reward level may carry the slope's association with effort",
     `T1-07` = "Post-review log transformation of counts may drive smaller pooled contrasts",
-    `T1-08` = "Preregistered correct searches omitted; higher disadvantaged accuracy may offset fewer attempts"
+    `T1-08` = "Preregistered correct searches (Studies 4–5) omitted from tables; output contrasts may diverge from attempts"
   )
   short_change <- c(
     `T1-01` = paste0("Truncated Knapp–Hartung variance and t(4) reference on identical workbook study effects and weights (Studies 1–5, n = ", n_s15, ")"),
@@ -222,23 +296,23 @@ tbl_main_results <- function() {
        paste0(fmt_num(t1[["T1-07"]]$cells$dis_adv$reported$A, 2L), " ",
               fmt_ci(t1[["T1-07"]]$cells$dis_adv$reported$A_ci, 2L), ", p ",
               fmt_p(t1[["T1-07"]]$cells$dis_adv$alternative$p)), "Prob. A (null = 0.50)"),
-    mk("Output (S3–5)", "Correct searches (T1-08)", "Disadvantaged − control",
+    mk("Output (S3–5)", "Raw attempts vs. correct (T1-08, rebuilt)", "Disadvantaged − control",
        fmt_int(t1[["T1-08"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-08"]]$cells$dis_ctrl$anchor),
        .fmt_est_ci_p(t1[["T1-08"]]$cells$dis_ctrl$alternative), "Within-study SD"),
-    mk("Output (S3–5)", "Correct searches (T1-08)", "Advantaged − control",
+    mk("Output (S3–5)", "Raw attempts vs. correct (T1-08, rebuilt)", "Advantaged − control",
        fmt_int(t1[["T1-08"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-08"]]$cells$adv_ctrl$anchor),
        .fmt_est_ci_p(t1[["T1-08"]]$cells$adv_ctrl$alternative), "Within-study SD"),
-    mk("Output (S3–5)", "Correct searches (T1-08)", "Disadvantaged − advantaged",
+    mk("Output (S3–5)", "Raw attempts vs. correct (T1-08, rebuilt)", "Disadvantaged − advantaged",
        fmt_int(t1[["T1-08"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-08"]]$cells$dis_adv$anchor),
        .fmt_est_ci_p(t1[["T1-08"]]$cells$dis_adv$alternative), "Within-study SD"),
-    mk("Mediation (S2–5)", "Condition × slope (T1-02, core)", "Advantaged indirect (TNIE)",
+    mk("Mediation (S2–5)", "Condition × slope (T1-02, core)", "Advantaged vs. control (TNIE)",
        fmt_int(t1[["T1-02"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-02"]]$cells$adv_tnie$anchor),
        .fmt_est_ci_p(t1[["T1-02"]]$cells$adv_tnie$alternative), "Std. effort SD"),
-    mk("Mediation (S2–5)", "Condition × slope (T1-02, core)", "Disadvantaged indirect (TNIE)",
+    mk("Mediation (S2–5)", "Condition × slope (T1-02, core)", "Disadvantaged vs. control (TNIE)",
        fmt_int(t1[["T1-02"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-02"]]$cells$dis_tnie$anchor),
        .fmt_est_ci_p(t1[["T1-02"]]$cells$dis_tnie$alternative), "Std. effort SD"),
@@ -246,41 +320,41 @@ tbl_main_results <- function() {
        fmt_int(t1[["T1-04"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-04"]]$cells$direct_difference$anchor),
        .fmt_est_ci_p(t1[["T1-04"]]$cells$direct_difference$alternative), "Std. effort SD"),
-    mk("Mediation (S2–5)", "Interior-range slope (T1-05)", "Advantaged indirect",
+    mk("Mediation (S2–5)", "Interior-range slope (T1-05, rebuilt)", "Advantaged vs. control indirect",
        fmt_int(t1[["T1-05"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-05"]]$cells$adv_interior$anchor),
        .fmt_est_ci_p(t1[["T1-05"]]$cells$adv_interior$alternative), "Std. effort SD"),
-    mk("Mediation (S2–5)", "Interior-range slope (T1-05)", "Disadvantaged indirect",
+    mk("Mediation (S2–5)", "Interior-range slope (T1-05, rebuilt)", "Disadvantaged vs. control indirect",
        fmt_int(t1[["T1-05"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-05"]]$cells$dis_interior$anchor),
        .fmt_est_ci_p(t1[["T1-05"]]$cells$dis_interior$alternative), "Std. effort SD"),
-    mk("Mediation (S2–5)", "Controlling reward level (T1-06)", "Advantaged slope indirect",
+    mk("Mediation (S2–5)", "Controlling reward level (T1-06, rebuilt)", "Advantaged vs. control slope indirect",
        fmt_int(t1[["T1-06"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-06"]]$cells$adv_slope_given_level$anchor),
        .fmt_est_ci_p(t1[["T1-06"]]$cells$adv_slope_given_level$alternative), "Std. effort SD"),
-    mk("Mediation (S2–5)", "Controlling reward level (T1-06)", "Disadvantaged slope indirect",
+    mk("Mediation (S2–5)", "Controlling reward level (T1-06, rebuilt)", "Disadvantaged vs. control slope indirect",
        fmt_int(t1[["T1-06"]]$n_rows),
        .fmt_est_ci_p(t1[["T1-06"]]$cells$dis_slope_given_level$anchor),
        .fmt_est_ci_p(t1[["T1-06"]]$cells$dis_slope_given_level$alternative), "Std. effort SD"),
-    mk("Managers (S6)", "Single-sample t test", "Warmth vs. 0",
+    mk("Managers (S6)", "Single-sample t test (reproduced)", "Warmth vs. 0",
        fmt_int(anchor_val("tab1_s6_n_analytic")),
        paste0(fmt_num(anchor_val("p5_s6_warmth_b")), " ",
               fmt_ci(c(anchor_val("p5_s6_warmth_ci_lo"), anchor_val("p5_s6_warmth_ci_hi"))),
               ", p ", fmt_p(anchor_val("fig4_warmth_p"))),
-       "Not tested (design limits)", "−3 to +3 scale"),
-    mk("Managers (S6)", "Single-sample t test", "Competence vs. 0",
+       "No registered check", "−3 to +3 scale"),
+    mk("Managers (S6)", "Single-sample t test (reproduced)", "Competence vs. 0",
        fmt_int(anchor_val("tab1_s6_n_analytic")),
        paste0(fmt_num(anchor_val("p5_s6_competence_b")), " ",
               fmt_ci(c(anchor_val("p5_s6_competence_ci_lo"), anchor_val("p5_s6_competence_ci_hi"))),
               ", p ", fmt_p(anchor_val("fig4_competence_p"))),
-       "Not tested (design limits)", "−3 to +3 scale"),
-    mk("Managers (S6)", "Single-sample t test", "Work outcomes composite vs. 0",
+       "No registered check", "−3 to +3 scale"),
+    mk("Managers (S6)", "Single-sample t test (reproduced)", "Work outcomes composite vs. 0",
        fmt_int(anchor_val("tab1_s6_n_analytic")),
        paste0(fmt_num(anchor_val("stab25_workoutcomes_mean")), " ",
               fmt_ci(c(anchor_meta("diagnostics", "manager_composite", "ci_lo"),
                        anchor_meta("diagnostics", "manager_composite", "ci_hi"))),
               ", p ", fmt_p(anchor_val("fig4_workoutcomes_p"))),
-       "Not tested (design limits)", "−3 to +3 scale")
+       "No registered check", "−3 to +3 scale")
   )
   do.call(rbind, rows)
 }
@@ -532,6 +606,12 @@ tbl_s_concordance <- function() {
     why <- function(pair) {
       if (isTRUE(x[[pair]]$unavailable)) "Source record unavailable" else x[[pair]]$label
     }
+    short_pair <- function(pair) {
+      if (isTRUE(x[[pair]]$unavailable)) "Unavailable"
+      else if (identical(x[[pair]]$label, "Material discrepancy")) "Material"
+      else if (identical(x[[pair]]$label, "Minor deviation")) "Minor"
+      else x[[pair]]$label
+    }
     cs <- unique(unlist(lapply(c("paper_vs_anchor", "paper_vs_recode", "anchor_vs_recode"),
                                function(p) x[[p]]$attribution$cause)))
     keys <- if (length(cs)) paste(unname(cmap[cs]), collapse = ", ") else "—"
@@ -543,25 +623,48 @@ tbl_s_concordance <- function() {
       Recode = .cell_value(x$recode$value),
       `Vs. translated` = why("paper_vs_anchor"),
       `Vs. recode` = why("paper_vs_recode"),
+      `Trans. vs. recode` = short_pair("anchor_vs_recode"),
       `Cause key` = keys
     )
   }, "No values")
 }
 
-.pretty_cell_name <- function(cell) {
+.pretty_cell_name <- function(cell, check = NULL) {
+  if (identical(check, "T1-07")) {
+    m7 <- c(
+      dis_ctrl = "Control > disadvantaged (A − 0.5)",
+      adv_ctrl = "Control > advantaged (A − 0.5)",
+      dis_adv = "Advantaged > disadvantaged (A − 0.5)"
+    )
+    if (cell %in% names(m7)) return(unname(m7[cell]))
+  }
   m <- c(
     dis_ctrl = "Disadvantaged − control",
     adv_ctrl = "Advantaged − control",
     dis_adv = "Disadvantaged − advantaged",
-    adv_tnie = "Advantaged indirect (TNIE)",
-    dis_tnie = "Disadvantaged indirect (TNIE)",
-    direct_difference = "Direct difference (dis − adv)",
-    adv_interior = "Advantaged interior indirect",
-    dis_interior = "Disadvantaged interior indirect",
-    adv_slope_given_level = "Advantaged slope | level",
-    dis_slope_given_level = "Disadvantaged slope | level"
+    adv_tnie = "Advantaged vs. control (TNIE)",
+    dis_tnie = "Disadvantaged vs. control (TNIE)",
+    direct_difference = "Disadvantaged − advantaged direct",
+    adv_interior = "Advantaged vs. control interior indirect",
+    dis_interior = "Disadvantaged vs. control interior indirect",
+    adv_slope_given_level = "Advantaged vs. control slope | level",
+    dis_slope_given_level = "Disadvantaged vs. control slope | level"
   )
   if (cell %in% names(m)) unname(m[cell]) else .clean_words(cell)
+}
+
+.tier1_scale_label <- function(check) {
+  m <- c(
+    `T1-01` = "Cohen's d",
+    `T1-02` = "Std. effort SD",
+    `T1-03` = "Cohen's d",
+    `T1-04` = "Std. effort SD",
+    `T1-05` = "Std. effort SD (rebuilt)",
+    `T1-06` = "Std. effort SD (rebuilt)",
+    `T1-07` = "A − 0.5 (raw rank)",
+    `T1-08` = "Within-study SD (rebuilt)"
+  )
+  unname(m[check])
 }
 
 tbl_s_tier1 <- function() {
@@ -576,7 +679,8 @@ tbl_s_tier1 <- function() {
       data.frame(
         Leg = k,
         Role = .clean_words(leg$role),
-        Comparison = .pretty_cell_name(cell),
+        Comparison = .pretty_cell_name(cell, leg$check),
+        Scale = .tier1_scale_label(leg$check),
         `Rerun baseline [95% CI]` = paste(fmt_num(anc$estimate, 3L), fmt_ci(anc$ci, 3L)),
         `Alternative [95% CI]` = paste(fmt_num(alt$estimate, 3L), fmt_ci(alt$ci, 3L)),
         `Benchmark delta` = fmt_num(cinfo$margin, 3L),
@@ -595,6 +699,8 @@ tbl_s_exclusions <- function() {
   rows <- list()
   for (s in ex) {
     for (a in s$arms) {
+      ex_mean <- if (is.null(a$mean_excluded) || is.na(a$mean_excluded)) "—" else fmt_num(a$mean_excluded, 2L)
+      arm_chg <- if (is.null(a$change) || is.na(a$change)) "—" else fmt_signed(a$change, 3L)
       rows[[length(rows) + 1L]] <- data.frame(
         Study = paste("Study", s$study),
         Condition = arm_names[a$cond],
@@ -604,7 +710,9 @@ tbl_s_exclusions <- function() {
         `Exclusion rate` = fmt_pct(a$exclusion_rate, 1L),
         `Fisher p` = if (a$cond == 1L) sub("^= ", "", fmt_p(s$fisher_p)) else "—",
         `Retained mean` = fmt_num(a$mean_retained, 2L),
+        `Excluded mean` = ex_mean,
         `Restored mean` = fmt_num(a$mean_after, 2L),
+        `Arm shift` = arm_chg,
         `Strict order (before / after)` = if (a$cond == 1L) paste(ifelse(s$strict_before, "Yes", "No"), "/", ifelse(s$strict_after, "Yes", "No")) else "—",
         check.names = FALSE, stringsAsFactors = FALSE
       )
@@ -619,94 +727,165 @@ tbl_s_mediation_diag <- function() {
   t5 <- .b()$tier1[["T1-05"]]
   t6 <- .b()$tier1[["T1-06"]]
   s35 <- t5$steps[[5]]$contrasts
-  mk <- function(check, metric, est, ci, p_txt) {
+  n_med <- paste0("S2–5 (n = ", fmt_int(t2$n_rows), ")")
+  n_s35 <- paste0("S3–5 (n = ", fmt_int(t2$real_effort$K$n_rows), ")")
+  n_br  <- paste0("S2–5 complete (n = ", fmt_int(t5$n_rows), ")")
+  n_st  <- paste0("S3–5 complete (n = ", fmt_int(t5$steps[[5]]$n_rows), ")")
+  mk <- function(check, sample_txt, metric, est, ci, p_txt) {
     data.frame(
       Check = check,
+      Sample = sample_txt,
       `Diagnostic quantity` = metric,
       Estimate = est,
       `95% interval` = ci,
-      `Test / note` = p_txt,
+      `Inference / note` = p_txt,
       check.names = FALSE, stringsAsFactors = FALSE
     )
   }
   do.call(rbind, list(
-    mk("T1-02", "Interaction 2-df F test (condition × slope)", fmt_num(t2$interaction$test$F, 3L), "—",
-       paste0("df = ", t2$interaction$test$df, ", ", t2$interaction$test$residual_df, "; p ", fmt_p(t2$interaction$test$p))),
-    mk("T1-02", paste0("Advantaged TNIE (stratified bootstrap, B = ", fmt_int(t2$bootstrap$requested), ")"),
+    mk("T1-02", n_med, "Interaction 2-df F test (condition × slope)", fmt_num(t2$interaction$test$F, 3L), "—",
+       paste0("OLS F(", t2$interaction$test$df, ", ", t2$interaction$test$residual_df, "); p ", fmt_p(t2$interaction$test$p))),
+    mk("T1-02", n_med, paste0("Advantaged vs. control TNIE (bootstrap, B = ", fmt_int(t2$bootstrap$requested), ")"),
        fmt_num(t2$interaction$effects$adv$TNIE$estimate, 3L),
        fmt_ci(t2$bootstrap$statistics$tnie_adv$ci, 3L),
-       paste0(fmt_int(t2$bootstrap$failed), " / ", fmt_int(t2$bootstrap$requested), " failed")),
-    mk("T1-02", paste0("Disadvantaged TNIE (stratified bootstrap, B = ", fmt_int(t2$bootstrap$requested), ")"),
+       paste0("Stratified percentile (SD units); ", fmt_int(t2$bootstrap$failed), " failed")),
+    mk("T1-02", n_med, paste0("Disadvantaged vs. control TNIE (bootstrap, B = ", fmt_int(t2$bootstrap$requested), ")"),
        fmt_num(t2$interaction$effects$dis$TNIE$estimate, 3L),
        fmt_ci(t2$bootstrap$statistics$tnie_dis$ci, 3L),
-       paste0(fmt_int(t2$bootstrap$failed), " / ", fmt_int(t2$bootstrap$requested), " failed")),
-    mk("T1-02", "Advantaged PNIE", fmt_num(t2$interaction$effects$adv$PNIE$estimate, 3L),
+       paste0("Stratified percentile (SD units); ", fmt_int(t2$bootstrap$failed), " failed")),
+    mk("T1-02", n_med, "Advantaged vs. control PNIE (control-arm slope)", fmt_num(t2$interaction$effects$adv$PNIE$estimate, 3L),
        fmt_ci(t2$interaction$effects$adv$PNIE$ci, 3L),
-       paste0("p ", fmt_p(t2$interaction$effects$adv$PNIE$p))),
-    mk("T1-02", "Advantaged mean natural indirect effect", fmt_num(t2$interaction$effects$adv$mean_indirect$estimate, 3L),
-       fmt_ci(t2$interaction$effects$adv$mean_indirect$ci, 3L), "Average of PNIE and TNIE"),
-    mk("T1-02", "Disadvantaged PNIE", fmt_num(t2$interaction$effects$dis$PNIE$estimate, 3L),
+       paste0("Delta normal (SD units); p ", fmt_p(t2$interaction$effects$adv$PNIE$p))),
+    mk("T1-02", n_med, "Advantaged vs. control mean natural indirect effect", fmt_num(t2$interaction$effects$adv$mean_indirect$estimate, 3L),
+       fmt_ci(t2$interaction$effects$adv$mean_indirect$ci, 3L), "Delta normal; average of PNIE and TNIE"),
+    mk("T1-02", n_med, "Disadvantaged vs. control PNIE (control-arm slope)", fmt_num(t2$interaction$effects$dis$PNIE$estimate, 3L),
        fmt_ci(t2$interaction$effects$dis$PNIE$ci, 3L),
-       paste0("p ", fmt_p(t2$interaction$effects$dis$PNIE$p))),
-    mk("T1-02", "Disadvantaged mean natural indirect effect", fmt_num(t2$interaction$effects$dis$mean_indirect$estimate, 3L),
-       fmt_ci(t2$interaction$effects$dis$mean_indirect$ci, 3L), "Average of PNIE and TNIE"),
-    mk("T1-02", paste0("Studies 3–5 subset advantaged TNIE (n = ", fmt_int(t2$real_effort$K$n_rows), ")"),
+       paste0("Delta normal (SD units); p ", fmt_p(t2$interaction$effects$dis$PNIE$p))),
+    mk("T1-02", n_med, "Disadvantaged vs. control mean natural indirect effect", fmt_num(t2$interaction$effects$dis$mean_indirect$estimate, 3L),
+       fmt_ci(t2$interaction$effects$dis$mean_indirect$ci, 3L), "Delta normal; average of PNIE and TNIE"),
+    mk("T1-02", n_s35, "Real-effort subset advantaged vs. control TNIE",
        fmt_num(t2$real_effort$interaction$effects$adv$TNIE$estimate, 3L),
-       fmt_ci(t2$real_effort$interaction$effects$adv$TNIE$ci, 3L), "Strictly negative"),
-    mk("T1-02", paste0("Studies 3–5 subset disadvantaged TNIE (n = ", fmt_int(t2$real_effort$K$n_rows), ")"),
+       fmt_ci(t2$real_effort$interaction$effects$adv$TNIE$ci, 3L),
+       paste0("Delta normal (log-attempt SD); p ", fmt_p(t2$real_effort$interaction$effects$adv$TNIE$p))),
+    mk("T1-02", n_s35, "Real-effort subset disadvantaged vs. control TNIE",
        fmt_num(t2$real_effort$interaction$effects$dis$TNIE$estimate, 3L),
-       fmt_ci(t2$real_effort$interaction$effects$dis$TNIE$ci, 3L), "Strictly negative"),
-    mk("T1-04", "Indirect-effect difference (dis − adv)", fmt_num(t4$indirect_difference$estimate, 3L),
-       fmt_ci(t4$indirect_difference$ci, 3L), paste0("p ", fmt_p(t4$indirect_difference$p))),
-    mk("T1-04", paste0("Advantaged mediated share (Fieller set, B = ", fmt_int(t4$bootstrap$requested), ")"),
+       fmt_ci(t2$real_effort$interaction$effects$dis$TNIE$ci, 3L),
+       paste0("Delta normal (log-attempt SD); p ", fmt_p(t2$real_effort$interaction$effects$dis$TNIE$p))),
+    mk("T1-04", n_med, "Indirect-effect difference (dis − adv)", fmt_num(t4$indirect_difference$estimate, 3L),
+       fmt_ci(t4$indirect_difference$ci, 3L), paste0("Delta normal (SD units); p ", fmt_p(t4$indirect_difference$p))),
+    mk("T1-04", n_med, paste0("Advantaged mediated share (Fieller set, B = ", fmt_int(t4$bootstrap$requested), ")"),
        fmt_pct_val(t4$K$estimates$adv$percent, 1L),
        paste0("[", fmt_pct_val(t4$bootstrap$shares$adv$fieller$boundaries_pct[[1]], 1L), ", ",
               fmt_pct_val(t4$bootstrap$shares$adv$fieller$boundaries_pct[[2]], 1L), "]"),
-       "Bounded; overlaps 50%"),
-    mk("T1-04", paste0("Disadvantaged mediated share (Fieller set, B = ", fmt_int(t4$bootstrap$requested), ")"),
+       "Joint-bootstrap Fieller; bounded, overlaps 50%"),
+    mk("T1-04", n_med, paste0("Disadvantaged mediated share (Fieller set, B = ", fmt_int(t4$bootstrap$requested), ")"),
        fmt_pct_val(t4$K$estimates$dis$percent, 1L),
        paste0("[", fmt_pct_val(t4$bootstrap$shares$dis$fieller$boundaries_pct[[1]], 1L), ", ",
               fmt_pct_val(t4$bootstrap$shares$dis$fieller$boundaries_pct[[2]], 1L), "]"),
-       "Bounded; overlaps 50%"),
-    mk("T1-04", "Difference in mediated shares (dis − adv, pp)",
+       "Joint-bootstrap Fieller; bounded, overlaps 50%"),
+    mk("T1-04", n_med, "Difference in mediated shares (dis − adv, pp)",
        fmt_num(t4$bootstrap$dis_minus_adv_percentage_points$estimate, 1L),
        fmt_ci(t4$bootstrap$dis_minus_adv_percentage_points$ci, 1L),
-       paste0("Non-negative adv total draws: ", fmt_pct(t4$bootstrap$nonnegative_T_adv, 2L))),
-    mk("T1-05", paste0("Shipped-score indirect on bridge, advantaged (n = ", fmt_int(t5$n_rows), ")"),
-       fmt_num(t5$shipped_bridge$estimates$adv$I$estimate, 3L),
-       fmt_ci(t5$shipped_bridge$estimates$adv$I$ci, 3L), "Matches shipped all-rows fit"),
-    mk("T1-05", paste0("Shipped-score indirect on bridge, disadvantaged (n = ", fmt_int(t5$n_rows), ")"),
-       fmt_num(t5$shipped_bridge$estimates$dis$I$estimate, 3L),
-       fmt_ci(t5$shipped_bridge$estimates$dis$I$ci, 3L), "Matches shipped all-rows fit"),
-    mk("T1-05", "Studies 3–5 step 1 (much lower → lower): adv / dis",
+       paste0("Percentile; non-negative adv total draws: ", fmt_pct(t4$bootstrap$nonnegative_T_adv, 2L), " (<= 2.5%)")),
+    mk("T1-05", n_med, "Shipped-score indirect, all rows: adv / dis vs. control",
+       paste(fmt_num(t5$shipped_all$estimates$adv$I$estimate, 3L), "/", fmt_num(t5$shipped_all$estimates$dis$I$estimate, 3L)),
+       paste(fmt_ci(t5$shipped_all$estimates$adv$I$ci, 3L), "/", fmt_ci(t5$shipped_all$estimates$dis$I$ci, 3L)),
+       "Delta normal (SD units); Anchor K reference"),
+    mk("T1-05", n_br, "Shipped-score indirect, complete bridge: adv / dis vs. control",
+       paste(fmt_num(t5$shipped_bridge$estimates$adv$I$estimate, 3L), "/", fmt_num(t5$shipped_bridge$estimates$dis$I$estimate, 3L)),
+       paste(fmt_ci(t5$shipped_bridge$estimates$adv$I$ci, 3L), "/", fmt_ci(t5$shipped_bridge$estimates$dis$I$ci, 3L)),
+       "Delta normal (SD units); close to all-rows fit"),
+    mk("T1-05", n_st, "Step 1 increment vs. control (much lower → lower): adv / dis",
        paste(fmt_signed(s35[[1]]$effects$adv_ctrl$estimate, 2L), "/", fmt_signed(s35[[1]]$effects$dis_ctrl$estimate, 2L)),
        paste(fmt_ci(s35[[1]]$effects$adv_ctrl$ci, 2L), "/", fmt_ci(s35[[1]]$effects$dis_ctrl$ci, 2L)),
-       "Percentage points (endpoint)"),
-    mk("T1-05", "Studies 3–5 step 2 (lower → same): adv / dis",
+       "OLS t (pp difference vs. control; endpoint)"),
+    mk("T1-05", n_st, "Step 2 increment vs. control (lower → same): adv / dis",
        paste(fmt_signed(s35[[2]]$effects$adv_ctrl$estimate, 2L), "/", fmt_signed(s35[[2]]$effects$dis_ctrl$estimate, 2L)),
        paste(fmt_ci(s35[[2]]$effects$adv_ctrl$ci, 2L), "/", fmt_ci(s35[[2]]$effects$dis_ctrl$ci, 2L)),
-       "Percentage points (interior)"),
-    mk("T1-05", "Studies 3–5 step 3 (same → higher): adv / dis",
+       "OLS t (pp difference vs. control; interior)"),
+    mk("T1-05", n_st, "Step 3 increment vs. control (same → higher): adv / dis",
        paste(fmt_signed(s35[[3]]$effects$adv_ctrl$estimate, 2L), "/", fmt_signed(s35[[3]]$effects$dis_ctrl$estimate, 2L)),
        paste(fmt_ci(s35[[3]]$effects$adv_ctrl$ci, 2L), "/", fmt_ci(s35[[3]]$effects$dis_ctrl$ci, 2L)),
-       "Percentage points (interior)"),
-    mk("T1-05", "Studies 3–5 step 4 (higher → much higher): adv / dis",
+       "OLS t (pp difference vs. control; interior)"),
+    mk("T1-05", n_st, "Step 4 increment vs. control (higher → much higher): adv / dis",
        paste(fmt_signed(s35[[4]]$effects$adv_ctrl$estimate, 2L), "/", fmt_signed(s35[[4]]$effects$dis_ctrl$estimate, 2L)),
        paste(fmt_ci(s35[[4]]$effects$adv_ctrl$ci, 2L), "/", fmt_ci(s35[[4]]$effects$dis_ctrl$ci, 2L)),
-       "Percentage points (endpoint)"),
-    mk("T1-06", "Reward-level indirect effect, advantaged",
-       fmt_signed(t6$effects$adv$level$estimate, 3L),
-       fmt_ci(t6$effects$adv$level$ci, 3L),
-       paste0("p ", fmt_p(t6$effects$adv$level$p))),
-    mk("T1-06", "Reward-level indirect effect, disadvantaged",
-       fmt_signed(t6$effects$dis$level$estimate, 3L),
-       fmt_ci(t6$effects$dis$level$ci, 3L),
-       paste0("p ", fmt_p(t6$effects$dis$level$p))),
-    mk("T1-06", "Mediator correlation r(slope, level)", fmt_num(t6$correlations$overall, 3L),
-       paste0("Arms: ", fmt_num(t6$correlations$ctrl, 2L), " (ctrl), ", fmt_num(t6$correlations$adv, 2L), " (adv), ", fmt_num(t6$correlations$dis, 2L), " (dis)"),
-       "All |r| < 0.95 gate"),
-    mk("T1-06", "Confounding threshold ρ* (ACME = 0)", fmt_num(t6$rho_star, 3L), "—",
-       "Residual correlation eliminating linear indirect effects")
+       "OLS t (pp difference vs. control; endpoint)"),
+    mk("T1-06", n_med, "Shipped-score single-mediator reference: adv / dis vs. control",
+       paste(fmt_num(t6$shipped$estimates$adv$I$estimate, 3L), "/", fmt_num(t6$shipped$estimates$dis$I$estimate, 3L)),
+       paste(fmt_ci(t6$shipped$estimates$adv$I$ci, 3L), "/", fmt_ci(t6$shipped$estimates$dis$I$ci, 3L)),
+       "Delta normal (shipped z-fields)"),
+    mk("T1-06", n_med, "Reward-level indirect effect (rebuilt): adv / dis vs. control",
+       paste(fmt_signed(t6$effects$adv$level$estimate, 3L), "/", fmt_signed(t6$effects$dis$level$estimate, 3L)),
+       paste(fmt_ci(t6$effects$adv$level$ci, 3L), "/", fmt_ci(t6$effects$dis$level$ci, 3L)),
+       paste0("Delta normal (SD units); p ", fmt_p(t6$effects$adv$level$p), " / ", fmt_p(t6$effects$dis$level$p))),
+    mk("T1-06", n_med, paste0("Slope indirect (bootstrap, B = ", fmt_int(t6$bootstrap$requested), "): adv / dis"),
+       paste(fmt_num(t6$cells$adv_slope_given_level$alternative$estimate, 3L), "/", fmt_num(t6$cells$dis_slope_given_level$alternative$estimate, 3L)),
+       paste(fmt_ci(t6$bootstrap$statistics$slope_adv$ci, 3L), "/", fmt_ci(t6$bootstrap$statistics$slope_dis$ci, 3L)),
+       paste0("Stratified percentile (rebuilt SD); ", fmt_int(t6$bootstrap$failed), " failed")),
+    mk("T1-06", n_med, paste0("Level indirect (bootstrap, B = ", fmt_int(t6$bootstrap$requested), "): adv / dis"),
+       paste(fmt_signed(t6$effects$adv$level$estimate, 3L), "/", fmt_signed(t6$effects$dis$level$estimate, 3L)),
+       paste(fmt_ci(t6$bootstrap$statistics$level_adv$ci, 3L), "/", fmt_ci(t6$bootstrap$statistics$level_dis$ci, 3L)),
+       paste0("Stratified percentile (rebuilt SD); ", fmt_int(t6$bootstrap$failed), " failed")),
+    mk("T1-06", n_med, "Mediator correlation r(slope, level) [rebuilt]", fmt_num(t6$correlations$overall, 3L), "—",
+       paste0("Within-arm r: ", fmt_num(t6$correlations$ctrl, 2L), " (ctrl), ", fmt_num(t6$correlations$adv, 2L), " (adv), ", fmt_num(t6$correlations$dis, 2L), " (dis); all |r| < 0.95")),
+    mk("T1-06", n_med, "Confounding threshold ρ* (linear ACME = 0)", fmt_num(t6$rho_star, 3L), "—",
+       "Rebuilt-anchor residual correlation (descriptive only)")
+  ))
+}
+
+tbl_s_meta_rank_secondary <- function() {
+  t1 <- .b()$tier1[["T1-01"]]$cells
+  t7 <- .b()$tier1[["T1-07"]]$cells
+  mk <- function(check, spec, dis_c, adv_c, dis_a, note_txt) {
+    data.frame(
+      Check = check,
+      Specification = spec,
+      `Disadvantaged vs. control` = dis_c,
+      `Advantaged vs. control` = adv_c,
+      `Disadvantaged vs. advantaged` = dis_a,
+      Note = note_txt,
+      check.names = FALSE, stringsAsFactors = FALSE
+    )
+  }
+  fmt_reml <- function(x) {
+    paste0(fmt_num(x$estimate, 2L), " ", fmt_ci(x$ci, 2L),
+           "; τ²=", fmt_num(x$tau2, 3L), ", I²=", fmt_pct_val(x$I2, 1L),
+           ", PI ", fmt_ci(x$prediction_interval, 2L))
+  }
+  fmt_a <- function(x) paste0(fmt_num(x$estimate, 3L), " ", fmt_ci(x$ci, 3L), ", p ", fmt_p(x$p_against_half))
+  do.call(rbind, list(
+    mk("T1-01", "Inverse-variance EE (z, metafor)",
+       .fmt_est_ci_p(t1$dis_ctrl$reported$EE),
+       .fmt_est_ci_p(t1$adv_ctrl$reported$EE),
+       .fmt_est_ci_p(t1$dis_adv$reported$EE),
+       "Cohen's d; matches workbook weighting"),
+    mk("T1-01", "Untruncated Knapp–Hartung (t4)",
+       .fmt_est_ci_p(t1$dis_ctrl$reported$untruncated),
+       .fmt_est_ci_p(t1$adv_ctrl$reported$untruncated),
+       .fmt_est_ci_p(t1$dis_adv$reported$untruncated),
+       paste0("Cohen's d; Q = ", fmt_num(t1$dis_ctrl$reported$Q), " / ",
+              fmt_num(t1$adv_ctrl$reported$Q), " / ", fmt_num(t1$dis_adv$reported$Q))),
+    mk("T1-01", "REML random effects (knha, t4)",
+       fmt_reml(t1$dis_ctrl$reported$REML),
+       fmt_reml(t1$adv_ctrl$reported$REML),
+       fmt_reml(t1$dis_adv$reported$REML),
+       "Cohen's d with 95% prediction interval (PI)"),
+    mk("T1-01", paste0("Studies 3–5 real-effort subset (z, n = ", fmt_int(n_s35_analytic()), ")"),
+       .fmt_est_ci_p(t1$dis_ctrl$reported$real_effort),
+       .fmt_est_ci_p(t1$adv_ctrl$reported$real_effort),
+       .fmt_est_ci_p(t1$dis_adv$reported$real_effort),
+       "Cohen's d on log searches alone"),
+    mk("T1-07", "Rank superiority A, truncated KH (t4)",
+       fmt_a(t7$dis_ctrl$reported$A_kh),
+       fmt_a(t7$adv_ctrl$reported$A_kh),
+       fmt_a(t7$dis_adv$reported$A_kh),
+       "A > 0.50 favours reference arm (ctrl / ctrl / adv)"),
+    mk("T1-07", "Normal d-equivalent (√2 Φ⁻¹(A))",
+       fmt_num(t7$dis_ctrl$reported$d_equivalent_reference_minus_focal, 3L),
+       fmt_num(t7$adv_ctrl$reported$d_equivalent_reference_minus_focal, 3L),
+       fmt_num(t7$dis_adv$reported$d_equivalent_reference_minus_focal, 3L),
+       "Reference minus focal (positive = ref higher)")
   ))
 }
 
@@ -796,7 +975,7 @@ tbl_s_postlock <- function() {
       "Study 4 SI Table 9a Poisson vs. NB2 standard errors and p-values",
       "Incompatible descriptions of random effects and standardisation in mediation",
       "Omission of preregistered correct-search counts",
-      "Cross-scale AIC/BIC ranking without Jacobian adjustment"
+      "Cross-scale AIC/BIC ranking without documented common-scale adjustment"
     ),
     `Post-lock disposition` = c(
       "Observable worker flow covered in T1-03; pre-assignment logs and excluded managers unavailable",

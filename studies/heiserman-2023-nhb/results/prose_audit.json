@@ -2,79 +2,90 @@
   "pass": true,
   "scope": "mechanical prose, formatting, and label-consistency checks only; does not verify semantic accuracy, unit comparability, baseline provenance, or construct referents",
   "hard_failures": [],
-  "soft_findings": [],
+  "soft_findings": [
+    {
+      "check": "A10",
+      "file": "manuscript/rendered/manuscript.html",
+      "detail": "dense numeric paragraph (22 empirical numbers in 158 words): Note. Sample n denotes three-arm pools (701, 696, and 685 workers enter Studies 1–5 a..."
+    },
+    {
+      "check": "A10",
+      "file": "manuscript/rendered/manuscript.html",
+      "detail": "dense parentheticals: 19 sentences contain 3+ parentheticals (target <= 10)"
+    }
+  ],
   "metrics": {
     "manuscript/manuscript.qmd": {
       "section_words": {
-        "Abstract": 192,
-        "Introduction": 377,
-        "Original Study and Registered Robustness Plan": 967,
-        "Computational Reproduction": 448,
-        "Results": 1474,
-        "Discussion": 585,
-        "Statements": 314,
+        "Abstract": 207,
+        "Introduction": 360,
+        "Original Study and Registered Robustness Plan": 1073,
+        "Computational Reproduction": 576,
+        "Results": 1801,
+        "Discussion": 649,
+        "Statements": 327,
         "References": 0
       },
-      "words": 4357,
-      "main_words": 4043,
+      "words": 4993,
+      "main_words": 4666,
       "em_dashes_per_1000": 0.0
     },
     "manuscript/supplement.qmd": {
       "section_words": {
         "A. Registered Plan and Formal Scorecard": 554,
-        "B. Value-by-Value Concordance and Software Translation": 387,
-        "C. Full Results and Operational Specifications of Registered Checks": 598,
-        "D. Retrospective Post-Registration Diagnostics": 272,
-        "E. Considered, Not Run, External Review, and Dissent": 386,
+        "B. Value-by-Value Concordance and Software Translation": 496,
+        "C. Full Results and Operational Specifications of Registered Checks": 1171,
+        "D. Retrospective Post-Registration Diagnostics": 490,
+        "E. Considered, Not Run, External Review, and Dissent": 391,
         "F. Environment, AI Roles, and CRediT Contributions": 183,
         "References": 0
       },
-      "words": 2380,
-      "main_words": 2380,
-      "em_dashes_per_1000": 0.42
+      "words": 3285,
+      "main_words": 3285,
+      "em_dashes_per_1000": 0.609
     },
     "manuscript/rendered/manuscript.html": {
-      "rendered_main_words": 4794,
+      "rendered_main_words": 5457,
       "top_numeric_paragraphs": [
         {
+          "numbers": 22,
+          "words": 158,
+          "per_100_words": 13.9,
+          "snippet": "Note. Sample n denotes three-arm pools (701, 696, and 685 workers enter Studies 1–5 analyt"
+        },
+        {
+          "numbers": 22,
+          "words": 202,
+          "per_100_words": 10.9,
+          "snippet": "Two substantive limits qualify these mediation findings. First, because the slope was meas"
+        },
+        {
           "numbers": 14,
-          "words": 97,
-          "per_100_words": 14.4,
-          "snippet": "Note. Negative values denote lower effort or negative indirect effects in the first-named "
+          "words": 134,
+          "per_100_words": 10.4,
+          "snippet": "In the pooled Studies 2–5 mediation sample (n = 939), where the outcome combines within-st"
+        },
+        {
+          "numbers": 14,
+          "words": 173,
+          "per_100_words": 8.1,
+          "snippet": "Alternative mediator construction and adjustment for co-manipulated reward level also kept"
         },
         {
           "numbers": 13,
-          "words": 187,
-          "per_100_words": 7.0,
-          "snippet": "Two substantive limits nevertheless qualify the mediation conclusions. First, because the "
-        },
-        {
-          "numbers": 12,
-          "words": 95,
-          "per_100_words": 12.6,
-          "snippet": "Three discrepancy clusters appeared without altering any headline direction, confirming an"
-        },
-        {
-          "numbers": 10,
-          "words": 96,
-          "per_100_words": 10.4,
-          "snippet": "Numerical agreement and diagnostic eligibility are reported separately. Across 136 computa"
-        },
-        {
-          "numbers": 10,
-          "words": 148,
-          "per_100_words": 6.8,
-          "snippet": "Alternative mediator construction and adjustment for co-manipulated reward level also kept"
+          "words": 86,
+          "per_100_words": 15.1,
+          "snippet": "Both pooled control contrasts, both indirect mediation effects, and all five Study 6 manag"
         }
       ],
-      "rendered_abstract_words": 209,
-      "prose_sentences": 152,
-      "mean_sentence_words": 27.0,
-      "pct_sentences_over_35": 25.7,
-      "multi_paren_sentences": 5
+      "rendered_abstract_words": 223,
+      "prose_sentences": 159,
+      "mean_sentence_words": 29.8,
+      "pct_sentences_over_35": 33.3,
+      "multi_paren_sentences": 19
     },
     "manuscript/rendered/supplement.html": {
-      "rendered_words": 7821,
+      "rendered_words": 9220,
       "uncaptioned_tables": 0,
       "snake_case_table_tokens": 0,
       "bold_in_prose": 0
