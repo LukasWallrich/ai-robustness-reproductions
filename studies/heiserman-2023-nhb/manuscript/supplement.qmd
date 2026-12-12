@@ -1,5 +1,5 @@
 ---
-title: "Supplement: Pooled Worker-Effort Reductions Under Stated Managerial Bias Withstand Analytical Checks in Five Online Experiments, While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unverified"
+title: "Supplement: Pooled Effort Drops Under Stated Managerial Bias Withstand Reanalysis in Five Online Experiments; Causal Mediation and Self-Fulfilling Prophecy Remain Untestable"
 format:
   html: default
   typst:
@@ -18,7 +18,9 @@ source("setup.R")
 
 # A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
 
-The pre-registered analysis plan (`protocol/tier1_plan.md`) and machine-readable specification (`protocol/checks.json`) were locked prior to unsealing the raw participant files; @stbl-lock records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of @heiserman2023 (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published *Nature Human Behaviour* pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). <!-- allow-num: 256, 1, 9, 10, 12, 1890, 1898, 1889 -->
+The preregistered analysis plan (`protocol/tier1_plan.md`) and machine-readable specification (`protocol/checks.json`) were locked prior to unsealing the raw participant files; @stbl-lock records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of @heiserman2023 (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published *Nature Human Behaviour* pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). <!-- allow-num: 256, 1, 9, 10, 12, 1890, 1898, 1889 -->
+
+Six operational terms recur across this supplement: a *leg* pairs one registered check with one focal claim (e.g., `T1-01-C1`); a *cell* is an individual contrast within a leg (e.g., disadvantaged vs. control); *Anchor K* denotes the registered classical-OLS mediation reference fit in Section C (distinct from the translated Stata KHB helper in Section B); verification gates `M1`–`M3` (meta-analysis workbook, log-attempt, and arm-validity checks) and `K1`–`K2` (mediation identity and full-rank checks) govern primary model eligibility; and fallback `F1` denotes the paired `glmmTMB` replacement triggered if either `lme4` model in `T1-08` raises a convergence warning.
 
 Every registered check uses a two-sided 95% directional rule oriented so that the claimed direction is positive, with rerun baseline estimate $b_0$ (interval width $w_0$), alternative estimate $b_1$ and interval $[lo, hi]$, and fixed descriptive benchmark $\delta = 0.5 \times |b_0|$ ("half the rerun baseline estimate in this sample", never a substantive smallest effect size of interest). <!-- allow-num: 0.5 --> Individual cells are classified deterministically by `scripts/claim_rules.py` as `holds` if $lo > 0$ and $b_1 \ge \delta$; `weakened_smaller` if $lo > 0$ and $b_1 < \delta$; `weakened_uncertain` if $lo \le 0 \le hi$, $hi \ge \delta$, and $(hi - lo) \le 1.5 \times w_0$; `indeterminate` if $lo \le 0 \le hi$, $hi \ge \delta$, and $(hi - lo) > 1.5 \times w_0$ (or if a cell is infeasible); and `does_not_hold` if $hi < 0$ or if the interval spans zero and excludes $\delta$. <!-- allow-num: 0, 1.5 --> Each leg takes the weakest label among its required cells (all cells required for C1 and C3; single cell for C2). Claim-level ratings aggregate core legs sequentially by first match using the six-tier hierarchy in @stbl-hierarchy; sensitivity checks (`T1-03` through `T1-08`, including prior-informed checks `T1-03` and `T1-07`) and retrospective diagnostics (`T2-01` through `T2-03`) never alter claim-level ratings. @stbl-claims lists the four focal claims and their combination logic, @stbl-summary presents the formal claim-level scorecard, @stbl-checks gives the complete specification of all eight registered checks, and @stbl-choices summarises the pre-result and final methodological positions on the eight contested original choices (`B1`–`B8`, none of which changed after observing results).
 
@@ -26,12 +28,16 @@ Every registered check uses a two-sided 95% directional rule oriented so that th
 ```{r}
 show_table(tbl_s_lock())
 ```
-Registration record for the pre-registered robustness plan.
+Registration record for the preregistered robustness plan.
 :::
 
 ::: {.exhibit-note}
 *Note.* Values are drawn from `results/verdicts.json` and `protocol/registration_release.json`. Both SHA-256 digests verified unchanged after execution (`standards_changed_since_lock` empty). <!-- allow-num: 256 -->
 :::
+
+```{=typst}
+#block(breakable: false)[
+```
 
 ::: {#stbl-hierarchy}
 ```{r}
@@ -43,6 +49,10 @@ Six-tier aggregation hierarchy applied sequentially to core legs (first match ap
 ::: {.exhibit-note}
 *Note.* Applied mechanically by `scripts/verdict_engine.py` over core legs only. Sensitivity legs, changed-estimand checks, prior-informed equally defensible checks, and retrospective diagnostics never determine claim labels.
 :::
+
+```{=typst}
+]
+```
 
 ::: {#stbl-claims}
 ```{r}
@@ -69,7 +79,7 @@ Formal claim-level scorecard: computational reproduction within tolerance, regis
 :::
 
 ::: {.exhibit-note}
-*Note.* Reproduction counts cover computable printed targets per claim under the translated original-code rerun (Section B); Study 6 has `r fmt_int(repro_unavailable())` unavailable recruitment-count targets. Formal ratings follow @stbl-hierarchy and travel with their full scope sentences from `results/verdicts.json`.
+*Note.* Reproduction counts cover computable printed targets per claim under the translated original-code rerun (Section B); Study 6 has `r fmt_int(repro_unavailable())` unavailable recruitment-count targets. Formal ratings follow @stbl-hierarchy and carry frozen verdict text from `results/verdicts.json`, with repeated clauses keyed verbatim: [a] "`r summary_scope_key("a")`"; [b] "`r summary_scope_key("b")`"; [c] "`r summary_scope_key("c")`"
 :::
 
 ::: {#stbl-checks}
@@ -127,9 +137,10 @@ Key to attributed and unresolved causes referenced in Table S9.
 :::
 
 ```{=typst}
-#page(flipped: true, margin: (x: 1.4cm, y: 1.5cm))[
-#show table: set text(size: 7.2pt, hyphenate: false)
-#set table(inset: (x: 2.8pt, y: 2.8pt))
+#pagebreak()
+#block(above: 0.2em)[
+#show table: set text(size: 7.0pt, hyphenate: false)
+#set table(inset: (x: 2.3pt, y: 2.1pt))
 ```
 
 ::: {#stbl-concordance}
@@ -140,7 +151,7 @@ Value-by-value concordance of all `r fmt_int(n_targets_total())` reported target
 :::
 
 ::: {.exhibit-note}
-*Note.* Printed values derive from reconciled intake (`intake/original_values.yaml`); translated and recode columns come from `results/repro_anchor.json` and `results/repro_recode.json`. `Vs. translated` and `Vs. recode` compare against print; `Trans. vs. recode` reports the cross-implementation comparison (`anchor_vs_recode`), explaining rows where both runs match print (`Exact` / `Exact`) yet differ below printed precision (e.g., `K18`, `K22`). Cause keys map to @stbl-causes (`—` denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked `Source record unavailable`.
+*Note.* Target IDs follow the pattern `<location>_<study/arm>_<statistic>`, where location prefixes map to PDF pages (`p1`–`p8`), main exhibits (`tab1`, `fig2`–`fig4`), or Supplementary Tables (`stab8`–`stab25`), followed by study/arm (`s1`–`s6`, `adv`, `dis`, `ctrl`) and statistic (`n`, `d`, `b`, `se`, `ci_lo`/`ci_hi`, `p`, `df`). Printed values derive from reconciled intake (`intake/original_values.yaml`); translated and recode columns come from `results/repro_anchor.json` and `results/repro_recode.json`. `Vs. translated` and `Vs. recode` compare against print; `Trans. vs. recode` reports the cross-implementation comparison (`anchor_vs_recode`), explaining rows where both runs match print (`Exact` / `Exact`) yet differ below printed precision (e.g., `K18`, `K22`). Cause keys map to @stbl-causes (`—` denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked `Source record unavailable`.
 :::
 
 ```{=typst}
@@ -149,7 +160,7 @@ Value-by-value concordance of all `r fmt_int(n_targets_total())` reported target
 
 # C. Full Results and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
 
-@stbl-tier1 reports every labelled cell across all eight registered checks (`r fmt_int(n_tier1_cells())` cells across `r fmt_int(length(.b()$verdicts$checks))` legs). All `r fmt_int(n_tier1_cells())` cells passed their pre-registered verification gates on the primary route without triggering fallback `F1` (`glmmTMB` in `T1-08`).
+@stbl-tier1 reports every labelled cell across all eight registered checks (`r fmt_int(n_tier1_cells())` cells across `r fmt_int(length(.b()$verdicts$checks))` legs). All `r fmt_int(n_tier1_cells())` cells passed their preregistered verification gates on the primary route without triggering fallback `F1` (`glmmTMB` in `T1-08`).
 
 Operational specifications supporting full reproducibility follow `protocol/tier1_plan.md` §b. For the mini meta-analysis checks (`T1-01`, `T1-03`, `T1-07`), the XML formula graph of workbook sheet `tokens and ln_numbersearches` reproduced all cached study and pooled cells with zero discrepancy (`max_cache_error` = `r fmt_num(t1_root("T1-01", "audit", "max_cache_error"))`, gate `M1` tolerance 10^−6^), recomputed `log(numbersearches)` matched `ln_numbersearches` within `r format(t1_root("T1-01", "audit", "max_log_error"), digits = 2, scientific = TRUE)` (gate `M2` tolerance 10^−5^), and every arm satisfied gate `M3` (at least two rows, positive SD, valid counts). In `T1-01`, truncated Knapp–Hartung variance $V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])$ matched `metafor::rma.uni(method = "EE", test = "adhoc")` within `r format(t1_val("T1-01", "dis_ctrl", "reported", "adhoc_max_error"), digits = 2, scientific = TRUE)`, and Study 5's condition/majority mapping audit found `r fmt_int(t1_root("T1-01", "warnings", "study5_mapping", "condition"))` conflicts alongside `r fmt_int(duplicate_total_repeats())` full-row repeats (`r fmt_int(duplicate_study_repeats(1))` in Study 1, `r fmt_int(duplicate_study_repeats(2))` in Study 2, zero in Studies 3–5). In `T1-07`, probability of superiority $A = P(Y_{\mathrm{ref}} > Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})$ used midranks and placement-value variance $S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}$ (gate: finite positive variance per study), pooled by inverse-variance equal effects, with baseline Cohen's *d* mapped via $\Phi(-d/\sqrt{2}) - 0.5$ (reversing CI endpoints for the decreasing transform). <!-- allow-num: 10, -6, −6, -5, −5, 4, 0.5, 2, 01 -->
 
@@ -157,7 +168,7 @@ For the mediation checks (`T1-02`, `T1-04`, `T1-05`, `T1-06`), the registered An
 
 Before reading @stbl-mediation-diag, two diagnostic interpretation rules from `protocol/tier1_plan.md` apply (both descriptive only, never altering C3's formal rating). In `T1-04`, joint bootstrap covariance of $(I, T)$ constructs the Fieller 95% set $\{r : (I - rT)^2 \le 1.959964^2[V(I) - 2r\mathrm{Cov}(I, T) + r^2 V(T)]\}$ (keeping disconnected, empty, or unbounded sets as such); given a negative total effect excluding zero, a bounded non-empty Fieller set wholly above 50% supports "mostly", wholly below 50% opposes it, and overlapping 50% leaves the wording uncertain. Separately, the percentile interval for the disadvantaged-minus-advantaged percentage-point share difference is declared unbounded if more than 2.5% of bootstrap draws yield a non-negative advantaged total ($T_{\mathrm{adv}} \ge 0$), a tail-sign criterion distinct from the 99% (19,800/20,000) valid-draw rule. In `T1-06`, $\rho^*$ is the hypothetical correlation between the residuals of the rebuilt mediator regression (`M ~ cond`) and rebuilt effort regression (`Y ~ cond`) that nullifies both linear indirect effects under the single-mediator linear sensitivity model [@imai2010]; it is neither the observed slope–level correlation nor a pass/fail gate. <!-- allow-num: 0, 2, 1.959964, 50%, 2.5%, 99%, 19,800, 20,000 -->
 
-Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced shipped z-fields within 10^−5^, `T1-05`, `T1-06`, and `T1-08` applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (`rebuilt_both = TRUE`) while reporting shipped-field reruns alongside (@stbl-mediation-diag, @stbl-output). In `T1-08`, both `lme4::lmer(REML = FALSE)` fits converged with zero warnings and accepted boundary-singular zero study variance (`r format(t1_root("T1-08", "primary", "attempts", "study_variance"), digits = 2, scientific = TRUE)` and `r format(t1_root("T1-08", "primary", "correct", "study_variance"), digits = 2, scientific = TRUE)`), expected for within-study mean-centred outcomes and explicitly distinct from a convergence warning; had either model raised a warning, fallback `F1` (`glmmTMB`) would have replaced both fits jointly. @stbl-exclusions details study-by-arm exclusions, excluded means, and arm shifts (`T1-03`), @stbl-mediation-diag compiles secondary mediation diagnostics (`T1-02`, `T1-04`, `T1-05`, `T1-06`), @stbl-output and @stbl-accuracy detail Studies 3–5 attempts, preregistered correct searches, and accuracy (`T1-08`), and @stbl-meta-rank compiles secondary pooling and rank outputs (`T1-01`, `T1-07`). Granular multi-row arrays beyond these tables are archived directly in `results/tier1/T1-04.json` (`bootstrap.statistics`, all nine component parameters), `results/tier1/T1-05.json` (`accounting` and per-study `steps` blocks for Studies 2–5), and `results/tier1/T1-07.json` (`cells.*.reported.by_study`). <!-- allow-num: 10, -5, −5 -->
+Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced shipped z-fields within 10^−5^, `T1-05`, `T1-06`, and `T1-08` applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (`rebuilt_both = TRUE`) while reporting shipped-field reruns alongside (@stbl-mediation-diag, @stbl-output). In `T1-08`, both `lme4::lmer(REML = FALSE)` fits converged with zero warnings and accepted boundary-singular zero study variance (`r format(t1_root("T1-08", "primary", "attempts", "study_variance"), digits = 2, scientific = TRUE)` and `r format(t1_root("T1-08", "primary", "correct", "study_variance"), digits = 2, scientific = TRUE)`), expected for within-study mean-centred outcomes and explicitly distinct from a convergence warning; had either model raised a warning, fallback `F1` (`glmmTMB`) would have replaced both fits jointly. @stbl-exclusions details study-by-arm exclusions, excluded means, and arm shifts (`T1-03`), @stbl-mediation-diag compiles secondary mediation diagnostics (`T1-02`, `T1-04`, `T1-05`, `T1-06`), @stbl-output and @stbl-accuracy detail Studies 3–5 attempts, correct searches (preregistered in Studies 4–5), and accuracy (`T1-08`), and @stbl-meta-rank compiles secondary pooling and rank outputs (`T1-01`, `T1-07`). Granular multi-row arrays beyond these tables are archived directly in `results/tier1/T1-04.json` (`bootstrap.statistics`, all nine component parameters), `results/tier1/T1-05.json` (`accounting` and per-study `steps` blocks for Studies 2–5), and `results/tier1/T1-07.json` (`cells.*.reported.by_study`). <!-- allow-num: 10, -5, −5 -->
 
 ```{=typst}
 #page(flipped: true, margin: (x: 1.3cm, y: 1.3cm))[
@@ -206,7 +217,7 @@ Secondary mediation diagnostics from `T1-02`, `T1-04`, `T1-05`, and `T1-06` (int
 ```{r}
 show_table(tbl_s_output())
 ```
-Studies 3–5 attempts versus preregistered correct searches across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (`T1-08`, *n* = `r fmt_int(n_s35_analytic())`).
+Studies 3–5 attempts versus correct searches (preregistered in Studies 4–5) across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (`T1-08`, *n* = `r fmt_int(n_s35_analytic())`).
 :::
 
 ::: {.exhibit-note}
@@ -214,7 +225,7 @@ Studies 3–5 attempts versus preregistered correct searches across standardised
 :::
 
 ```{=typst}
-]
+#pagebreak()
 ```
 
 ::: {#stbl-accuracy}
@@ -227,12 +238,6 @@ Mean per-attempt search accuracy (proportion correct) by study and condition in 
 ::: {.exhibit-note}
 *Note.* Computed across the real-effort analytic sample (*n* = `r fmt_int(n_s35_analytic())`) as mean ratio of correct searches to total attempts per participant (`results/tier1/T1-08.json`). Outcomes share participants with @stbl-output.
 :::
-
-```{=typst}
-#page(flipped: true, margin: (x: 1.3cm, y: 1.3cm))[
-#show table: set text(size: 7.3pt, hyphenate: false)
-#set table(inset: (x: 2.8pt, y: 2.4pt))
-```
 
 ::: {#stbl-meta-rank}
 ```{r}
@@ -287,6 +292,10 @@ During planning, prior published reproducibility findings [@torka2026] were avai
 
 @stbl-origin attributes every registered check to its proposing blinded memos (now revealed to model and focus), prior knowledge, and external candidates; @stbl-considered lists every proposal considered and not run; and @stbl-dissent records all twelve planning disagreements and their resolutions.
 
+```{=typst}
+#block(breakable: false)[
+```
+
 ::: {#stbl-origin}
 ```{r}
 show_table(tbl_s_origin())
@@ -297,6 +306,10 @@ Origin and blinding status of each registered check, attributing blinded plannin
 ::: {.exhibit-note}
 *Note.* Memo authorship was blinded during Stage 2 synthesis and revealed after execution from `protocol/proposals/memo_map.json`. Prior-informed checks overlap @torka2026 and are restricted to sensitivity status. <!-- allow-num: 2 -->
 :::
+
+```{=typst}
+]
+```
 
 ::: {#stbl-considered}
 ```{r}
@@ -322,7 +335,7 @@ Recorded planning disagreements and resolutions from `protocol/checks.json`.
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
-@stbl-models documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in `state/pipeline.json`. Downstream editorial review substages and cold clean-room replay (`7`) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R `r .b()$state$host$tools$R` on `r .b()$state$host$system` (`r fmt_int(.b()$state$host$cores)` cores, `r fmt_num(.b()$state$host$ram_gib, 1L)` GiB RAM), and manuscripts rendered via Quarto `r .b()$state$host$tools$quarto` and Typst `r typst_version()`. @stbl-packages lists the primary analysis and reporting packages; the complete `r fmt_int(n_packages_total())`-package analysis lockfile (`env/renv.lock`) and rendering library lockfile (`env/render/renv.lock`) are archived in the repository with restoration commands in `env/restore.sh` and `README.md`. <!-- allow-num: 7 -->
+@stbl-models documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in `state/pipeline.json`. Stages completed through final editorial polish (`6E`) are marked completed; the downstream diff-scoped final gate (`6F`), cold clean-room replay (`7`), and human sign-off are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R `r .b()$state$host$tools$R` on `r .b()$state$host$system` (`r fmt_int(.b()$state$host$cores)` cores, `r fmt_num(.b()$state$host$ram_gib, 1L)` GiB RAM), and manuscripts rendered via Quarto `r .b()$state$host$tools$quarto` and Typst `r typst_version()`. @stbl-packages lists the primary analysis and reporting packages; the complete `r fmt_int(n_packages_total())`-package analysis lockfile (`env/renv.lock`) and rendering library lockfile (`env/render/renv.lock`) are archived in the repository with restoration commands in `env/restore.sh` and `README.md`. <!-- allow-num: 7 -->
 
 ::: {#stbl-models}
 ```{r}
@@ -335,6 +348,10 @@ AI models, providers, effort settings, stage status, and CRediT contributions by
 *Note.* Roles are ordered chronologically by pipeline stage from `state/pipeline.json`. Stage 6 substage completion tracks recorded editorial artefacts in `review/editorial/`; human sign-off responsibilities remain pending until final release. <!-- allow-num: 6 -->
 :::
 
+```{=typst}
+#block(breakable: false)[
+```
+
 ::: {#stbl-packages}
 ```{r}
 show_table(tbl_s_packages_core())
@@ -345,6 +362,10 @@ Primary pinned R analysis and reporting packages (complete `r fmt_int(n_packages
 ::: {.exhibit-note}
 *Note.* Versions are read directly from `env/packages.json` recorded at analysis runtime under R `r .b()$state$host$tools$R`. Full dependency trees live in `env/renv.lock` and `env/render/renv.lock`.
 :::
+
+```{=typst}
+]
+```
 
 # References {.unnumbered}
 

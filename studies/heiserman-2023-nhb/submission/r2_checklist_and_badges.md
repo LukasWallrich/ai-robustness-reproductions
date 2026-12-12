@@ -6,23 +6,23 @@ Taken from the [submission page](https://www.replicationresearch.org/about/submi
 |---|---|
 | Preprint on a non-commercial repository with a DOI | author |
 | Cover letter: preprint DOI, at least two reviewer suggestions, badges applied for, reporting guideline; optional results-blind review request (reproductions) | author |
-| Preregistration link, or a statement that the study was not preregistered; deviations discussed | |
-| Data, materials and code linked in the manuscript, or reasons why sharing is not feasible | |
-| Reproduction instructions linked in the manuscript | |
-| Social Impact & Responsibility subsection in the body | |
+| Preregistration link, or a statement that the study was not preregistered; deviations discussed | GitHub release tag `heiserman-2023-nhb-tier1-lock` (<https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/heiserman-2023-nhb-tier1-lock>), linked in *Protocol Registration* and Supplement Table S1 with SHA-256 digests; zero post-registration amendments; retrospective `T2-01`–`T2-03` diagnostics and external-review blinding breaches disclosed in §2.3, §3, §5.1, and Supplement Sections D–E. |
+| Data, materials and code linked in the manuscript, or reasons why sharing is not feasible | Original OSF deposit (<https://doi.org/10.17605/OSF.IO/WY7NR>) and publisher workbook (`41562_2023_1703_MOESM4_ESM.xlsx`) cited in *Data, Code and Reproducibility*; reproduction repository DOI slot (`[[HUMAN SIGN-OFF: repository DOI]]`) ready for author deposit. Twelve excluded Study 6 managers and open-ended responses were omitted by original deposit (`intake/rights.md`). |
+| Reproduction instructions linked in the manuscript | *Data, Code and Reproducibility* points to `README.md`, `env/renv.lock`, `env/render/renv.lock`, `Makefile`, and `replay.json` with literal data-retrieval and SHA-256 verification commands. |
+| Social Impact & Responsibility subsection in the body | Section 5.1 (*Social Impact and Responsibility*) addresses both practical misreadings of this headline and societal risks of AI-authored reproductions. |
 | Conflicts of interest, funding and CRediT | author |
-| Transparency statement: sample size, exclusions, manipulations, measures; connection to the original authors | |
-| AI use with model names and versions; authors reviewed all parts | |
-| File-drawer statement | |
-| Original study and claim disclosed; reproduction extends the original analyses | |
+| Transparency statement: sample size, exclusions, manipulations, measures; connection to the original authors | *Transparency Statement* (following StaRT) reports exact sample flows across Studies 1–5 (1,184 released; 1 unassigned; 142 excluded; 1,041 analytic; 939 mediation; 844 real effort) and Study 6 (107 retained of 119 recruited) plus source provenance; connection to original authors awaits author sign-off in *Conflicts of Interest and Connection to Original Authors*. |
+| AI use with model names and versions; authors reviewed all parts | Introduced in §2.3, summarised in *AI Authorship and Author Contributions (CRediT)*, and tabulated by role, provider, model, effort setting, stage status, and CRediT role in Supplement Section F (Table S21); human review/responsibility confirmation kept in `[[HUMAN SIGN-OFF: ...]]` and `SIGNOFF.md`. |
+| File-drawer statement | *File-Drawer Statement* confirms all eight registered checks and all three retrospective diagnostics are reported in full; project-wide scope attestation kept in `[[HUMAN SIGN-OFF: ...]]`. |
+| Original study and claim disclosed; reproduction extends the original analyses | Original article (Heiserman & Simpson, 2023, *Nature Human Behaviour*, 7(11), 1890–1898, DOI `10.1038/s41562-023-01703-9`) and all four focal claims disclosed in Abstract, §1, §2.1, and Supplement Table S3; extends Torka et al. (2026) with clean-room recode and eight preregistered robustness checks. |
 | No authorship overlap with the original article | author |
-| Rights to publish all figures, images and data; licences compatible with the deposit | |
-| Pre-submission checks (statcheck, non-cited replications, retracted references) | |
+| Rights to publish all figures, images and data; licences compatible with the deposit | Documented in `intake/rights.md`: all figures, code, and derived JSON summaries are original to this reproduction; raw OSF files (project-level LGPL 3.0) and Springer Nature workbook are excluded from Git and linked upstream with automated retrieval instructions. |
+| Pre-submission checks (statcheck, non-cited replications, retracted references) | All 20 bibliography entries verified via Crossref/DataCite/EconStor/publisher records in `review/reference_check.json` (zero retracted references); prior reproduction Torka et al. (2026, I4R Discussion Paper No. 288) cited and credited throughout; all numeric tokens verified automatically across HTML/DOCX/PDF via `verify_render.py` and `audit_prose.py` (0 hard failures, 0 soft findings). |
 
 | Badge | Evidence | Apply? |
 |---|---|---|
-| Open Data | | author |
-| Open Materials | | author |
-| Open Code | | author |
-| Preregistered | needs a registration; the lock tag alone is self-attested | author |
-| Code works | external check; the local cold audit supports the application | author |
+| Open Data | Public original worker and retained manager data on OSF (`10.17605/OSF.IO/WY7NR`, retrieved & SHA-256 verified against `intake/inventory.json`); twelve excluded Study 6 managers absent upstream (`intake/rights.md`). | author |
+| Open Materials | Locked protocol (`protocol/tier1_plan.md`, `protocol/checks.json`), Quarto sources (`manuscript/`), and full supplement (`Supplement Sections A–F`) deposited with repository. | author |
+| Open Code | Complete translated original code (`analysis/01_anchor/`), clean-room recode (`analysis/02_recode/`), robustness scripts (`analysis/03_tier1/`, `analysis/04_tier2/`), figure script (`analysis/05_figures/`), and pinned R 4.6.1 lockfiles (`env/renv.lock`, `env/render/renv.lock`). | author |
+| Preregistered | Timestamped GitHub release tag `heiserman-2023-nhb-tier1-lock` prior to raw-data unsealing (`protocol/lock_receipt.json`, `protocol/registration_release.json`, Supplement Table S1); note that the lock tag alone is self-attested and an external registry entry is needed if required by the journal. | author |
+| Code works | `codecheck.yml` configured over verified outputs; Step 7 cold clean-room replay (`make verify`, `make restore`, `make reproduce`, `cold_replay.py compare`) supports external CODECHECK application once completed. | author |

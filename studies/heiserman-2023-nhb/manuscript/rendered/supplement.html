@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Supplement: Pooled Worker-Effort Reductions Under Stated Managerial Bias Withstand Analytical Checks in Five Online Experiments, While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unverified</title>
+<title>Supplement: Pooled Effort Drops Under Stated Managerial Bias Withstand Reanalysis in Five Online Experiments; Causal Mediation and Self-Fulfilling Prophecy Remain Untestable</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -2352,7 +2352,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Supplement: Pooled Worker-Effort Reductions Under Stated Managerial Bias Withstand Analytical Checks in Five Online Experiments, While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unverified</h1>
+<h1 class="title">Supplement: Pooled Effort Drops Under Stated Managerial Bias Withstand Reanalysis in Five Online Experiments; Causal Mediation and Self-Fulfilling Prophecy Remain Untestable</h1>
 </div>
 
 
@@ -2371,12 +2371,13 @@ window.Quarto = {
 
 <section id="sec-supp-plan" class="level1 unnumbered">
 <h1 class="unnumbered">A. Registered Plan and Formal Scorecard</h1>
-<p>The pre-registered analysis plan (<code>protocol/tier1_plan.md</code>) and machine-readable specification (<code>protocol/checks.json</code>) were locked prior to unsealing the raw participant files; <a href="#stbl-lock" class="quarto-xref">Table S1</a> records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of <span class="citation" data-cites="heiserman2023">Heiserman &amp; Simpson (<a href="#ref-heiserman2023" role="doc-biblioref">2023</a>)</span> (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published <em>Nature Human Behaviour</em> pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). <!-- allow-num: 256, 1, 9, 10, 12, 1890, 1898, 1889 --></p>
+<p>The preregistered analysis plan (<code>protocol/tier1_plan.md</code>) and machine-readable specification (<code>protocol/checks.json</code>) were locked prior to unsealing the raw participant files; <a href="#stbl-lock" class="quarto-xref">Table S1</a> records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of <span class="citation" data-cites="heiserman2023">Heiserman &amp; Simpson (<a href="#ref-heiserman2023" role="doc-biblioref">2023</a>)</span> (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published <em>Nature Human Behaviour</em> pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). <!-- allow-num: 256, 1, 9, 10, 12, 1890, 1898, 1889 --></p>
+<p>Six operational terms recur across this supplement: a <em>leg</em> pairs one registered check with one focal claim (e.g., <code>T1-01-C1</code>); a <em>cell</em> is an individual contrast within a leg (e.g., disadvantaged vs. control); <em>Anchor K</em> denotes the registered classical-OLS mediation reference fit in Section C (distinct from the translated Stata KHB helper in Section B); verification gates <code>M1</code>–<code>M3</code> (meta-analysis workbook, log-attempt, and arm-validity checks) and <code>K1</code>–<code>K2</code> (mediation identity and full-rank checks) govern primary model eligibility; and fallback <code>F1</code> denotes the paired <code>glmmTMB</code> replacement triggered if either <code>lme4</code> model in <code>T1-08</code> raises a convergence warning.</p>
 <p>Every registered check uses a two-sided 95% directional rule oriented so that the claimed direction is positive, with rerun baseline estimate <span class="math inline">\(b_0\)</span> (interval width <span class="math inline">\(w_0\)</span>), alternative estimate <span class="math inline">\(b_1\)</span> and interval <span class="math inline">\([lo, hi]\)</span>, and fixed descriptive benchmark <span class="math inline">\(\delta = 0.5 \times |b_0|\)</span> (“half the rerun baseline estimate in this sample”, never a substantive smallest effect size of interest). <!-- allow-num: 0.5 --> Individual cells are classified deterministically by <code>scripts/claim_rules.py</code> as <code>holds</code> if <span class="math inline">\(lo &gt; 0\)</span> and <span class="math inline">\(b_1 \ge \delta\)</span>; <code>weakened_smaller</code> if <span class="math inline">\(lo &gt; 0\)</span> and <span class="math inline">\(b_1 &lt; \delta\)</span>; <code>weakened_uncertain</code> if <span class="math inline">\(lo \le 0 \le hi\)</span>, <span class="math inline">\(hi \ge \delta\)</span>, and <span class="math inline">\((hi - lo) \le 1.5 \times w_0\)</span>; <code>indeterminate</code> if <span class="math inline">\(lo \le 0 \le hi\)</span>, <span class="math inline">\(hi \ge \delta\)</span>, and <span class="math inline">\((hi - lo) &gt; 1.5 \times w_0\)</span> (or if a cell is infeasible); and <code>does_not_hold</code> if <span class="math inline">\(hi &lt; 0\)</span> or if the interval spans zero and excludes <span class="math inline">\(\delta\)</span>. <!-- allow-num: 0, 1.5 --> Each leg takes the weakest label among its required cells (all cells required for C1 and C3; single cell for C2). Claim-level ratings aggregate core legs sequentially by first match using the six-tier hierarchy in <a href="#stbl-hierarchy" class="quarto-xref">Table S2</a>; sensitivity checks (<code>T1-03</code> through <code>T1-08</code>, including prior-informed checks <code>T1-03</code> and <code>T1-07</code>) and retrospective diagnostics (<code>T2-01</code> through <code>T2-03</code>) never alter claim-level ratings. <a href="#stbl-claims" class="quarto-xref">Table S3</a> lists the four focal claims and their combination logic, <a href="#stbl-summary" class="quarto-xref">Table S4</a> presents the formal claim-level scorecard, <a href="#stbl-checks" class="quarto-xref">Table S5</a> gives the complete specification of all eight registered checks, and <a href="#stbl-choices" class="quarto-xref">Table S6</a> summarises the pre-result and final methodological positions on the eight contested original choices (<code>B1</code>–<code>B8</code>, none of which changed after observing results).</p>
 <div id="stbl-lock" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-lock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S1: Registration record for the pre-registered robustness plan.
+Table S1: Registration record for the preregistered robustness plan.
 </figcaption>
 <div aria-describedby="stbl-lock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -2564,11 +2565,11 @@ Table S4: Formal claim-level scorecard: computational reproduction within tolera
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 0%">
-<col style="width: 12%">
-<col style="width: 0%">
-<col style="width: 3%">
+<col style="width: 15%">
 <col style="width: 1%">
-<col style="width: 82%">
+<col style="width: 4%">
+<col style="width: 1%">
+<col style="width: 76%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2587,7 +2588,7 @@ Table S4: Formal claim-level scorecard: computational reproduction within tolera
 <td style="text-align: left;">Open</td>
 <td style="text-align: left;">36 / 39 exact, 3 material</td>
 <td style="text-align: left;">Qualified</td>
-<td style="text-align: left;">Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample; 79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records; The control screen promises the promotion to the highest contributor, while both preference screens announce a possible override of performance, add a Favored star and repeat the preference; no arm is equally discretionary but category-neutral, so the contrasts with control cannot separate category favouritism from the loss of a guaranteed performance rule. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.</td>
+<td style="text-align: left;">Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Shared threat [a]; Shared threat [b]; The control screen promises the promotion to the highest contributor, while both preference screens announce a possible override of performance, add a Favored star and repeat the preference; no arm is equally discretionary but category-neutral, so the contrasts with control cannot separate category favouritism from the loss of a guaranteed performance rule. Benchmark note [c].</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C2</td>
@@ -2595,7 +2596,7 @@ Table S4: Formal claim-level scorecard: computational reproduction within tolera
 <td style="text-align: left;">Open</td>
 <td style="text-align: left;">2 / 6 exact, 2 minor, 2 material</td>
 <td style="text-align: left;">Qualified</td>
-<td style="text-align: left;">Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample; 79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.</td>
+<td style="text-align: left;">Withstood 1 of 1 core check: between-study variation and small-k uncertainty ignored by the common-effect mini meta-analysis. Not testable here: Shared threat [a]; Shared threat [b]. Benchmark note [c].</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C3</td>
@@ -2603,7 +2604,7 @@ Table S4: Formal claim-level scorecard: computational reproduction within tolera
 <td style="text-align: left;">Open</td>
 <td style="text-align: left;">50 / 56 exact, 4 minor, 2 material</td>
 <td style="text-align: left;">Qualified</td>
-<td style="text-align: left;">Withstood 1 of 1 core check: one mediator-to-effort slope imposed across conditions although control slopes sit near the ceiling. Not testable here: The effort-reward slope was measured, not randomised, and the mediation was not preregistered; no adjustment on the released fields identifies the mediator-effort path, and T1-06 reports a sensitivity value only; No measure of stress, negative affect, guilt or inequity aversion exists, so the unmediated remainder cannot be attributed to any pathway; A rating step is a change in hypothetical rank relative to fictitious co-workers (Studies 3-5) or two tokens (Study 2), and no field places a worker on that scale, so the perceived return to the next unit of effort at the margin a worker actually faced is unobserved; Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.</td>
+<td style="text-align: left;">Withstood 1 of 1 core check: one mediator-to-effort slope imposed across conditions although control slopes sit near the ceiling. Not testable here: The effort-reward slope was measured, not randomised, and the mediation was not preregistered; no adjustment on the released fields identifies the mediator-effort path, and T1-06 reports a sensitivity value only; No measure of stress, negative affect, guilt or inequity aversion exists, so the unmediated remainder cannot be attributed to any pathway; A rating step is a change in hypothetical rank relative to fictitious co-workers (Studies 3-5) or two tokens (Study 2), and no field places a worker on that scale, so the perceived return to the next unit of effort at the margin a worker actually faced is unobserved; Shared threat [a]. Benchmark note [c].</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C4</td>
@@ -2621,7 +2622,7 @@ Table S4: Formal claim-level scorecard: computational reproduction within tolera
 </figure>
 </div>
 <div class="exhibit-note">
-<p><em>Note.</em> Reproduction counts cover computable printed targets per claim under the translated original-code rerun (Section B); Study 6 has 3 unavailable recruitment-count targets. Formal ratings follow <a href="#stbl-hierarchy" class="quarto-xref">Table S2</a> and travel with their full scope sentences from <code>results/verdicts.json</code>.</p>
+<p><em>Note.</em> Reproduction counts cover computable printed targets per claim under the translated original-code rerun (Section B); Study 6 has 3 unavailable recruitment-count targets. Formal ratings follow <a href="#stbl-hierarchy" class="quarto-xref">Table S2</a> and carry frozen verdict text from <code>results/verdicts.json</code>, with repeated clauses keyed verbatim: [a] “Exclusion reasons are unreleased: the single sample flag cannot separate screening failures that precede assignment from manipulation-check and suspicion failures that follow it, so neither the analytic sample nor the all-rows sample is the randomised sample”; [b] “79 rows repeat another row in full and no participant key is released, so repeat participation cannot be told apart from coincident sparse records”; [c] “Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.”</p>
 </div>
 <div id="stbl-checks" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -4629,16 +4630,16 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 </figure>
 </div>
 <div class="exhibit-note">
-<p><em>Note.</em> Printed values derive from reconciled intake (<code>intake/original_values.yaml</code>); translated and recode columns come from <code>results/repro_anchor.json</code> and <code>results/repro_recode.json</code>. <code>Vs. translated</code> and <code>Vs. recode</code> compare against print; <code>Trans. vs. recode</code> reports the cross-implementation comparison (<code>anchor_vs_recode</code>), explaining rows where both runs match print (<code>Exact</code> / <code>Exact</code>) yet differ below printed precision (e.g., <code>K18</code>, <code>K22</code>). Cause keys map to <a href="#stbl-causes" class="quarto-xref">Table S8</a> (<code>—</code> denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked <code>Source record unavailable</code>.</p>
+<p><em>Note.</em> Target IDs follow the pattern <code>&lt;location&gt;_&lt;study/arm&gt;_&lt;statistic&gt;</code>, where location prefixes map to PDF pages (<code>p1</code>–<code>p8</code>), main exhibits (<code>tab1</code>, <code>fig2</code>–<code>fig4</code>), or Supplementary Tables (<code>stab8</code>–<code>stab25</code>), followed by study/arm (<code>s1</code>–<code>s6</code>, <code>adv</code>, <code>dis</code>, <code>ctrl</code>) and statistic (<code>n</code>, <code>d</code>, <code>b</code>, <code>se</code>, <code>ci_lo</code>/<code>ci_hi</code>, <code>p</code>, <code>df</code>). Printed values derive from reconciled intake (<code>intake/original_values.yaml</code>); translated and recode columns come from <code>results/repro_anchor.json</code> and <code>results/repro_recode.json</code>. <code>Vs. translated</code> and <code>Vs. recode</code> compare against print; <code>Trans. vs. recode</code> reports the cross-implementation comparison (<code>anchor_vs_recode</code>), explaining rows where both runs match print (<code>Exact</code> / <code>Exact</code>) yet differ below printed precision (e.g., <code>K18</code>, <code>K22</code>). Cause keys map to <a href="#stbl-causes" class="quarto-xref">Table S8</a> (<code>—</code> denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked <code>Source record unavailable</code>.</p>
 </div>
 </section>
 <section id="sec-supp-results" class="level1 unnumbered">
 <h1 class="unnumbered">C. Full Results and Operational Specifications of Registered Checks</h1>
-<p><a href="#stbl-tier1" class="quarto-xref">Table S10</a> reports every labelled cell across all eight registered checks (19 cells across 12 legs). All 19 cells passed their pre-registered verification gates on the primary route without triggering fallback <code>F1</code> (<code>glmmTMB</code> in <code>T1-08</code>).</p>
+<p><a href="#stbl-tier1" class="quarto-xref">Table S10</a> reports every labelled cell across all eight registered checks (19 cells across 12 legs). All 19 cells passed their preregistered verification gates on the primary route without triggering fallback <code>F1</code> (<code>glmmTMB</code> in <code>T1-08</code>).</p>
 <p>Operational specifications supporting full reproducibility follow <code>protocol/tier1_plan.md</code> §b. For the mini meta-analysis checks (<code>T1-01</code>, <code>T1-03</code>, <code>T1-07</code>), the XML formula graph of workbook sheet <code>tokens and ln_numbersearches</code> reproduced all cached study and pooled cells with zero discrepancy (<code>max_cache_error</code> = 0.00, gate <code>M1</code> tolerance 10<sup>−6</sup>), recomputed <code>log(numbersearches)</code> matched <code>ln_numbersearches</code> within 8.8e-08 (gate <code>M2</code> tolerance 10<sup>−5</sup>), and every arm satisfied gate <code>M3</code> (at least two rows, positive SD, valid counts). In <code>T1-01</code>, truncated Knapp–Hartung variance <span class="math inline">\(V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])\)</span> matched <code>metafor::rma.uni(method = &quot;EE&quot;, test = &quot;adhoc&quot;)</code> within 2.2e-16, and Study 5’s condition/majority mapping audit found 0 conflicts alongside 79 full-row repeats (69 in Study 1, 10 in Study 2, zero in Studies 3–5). In <code>T1-07</code>, probability of superiority <span class="math inline">\(A = P(Y_{\mathrm{ref}} &gt; Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})\)</span> used midranks and placement-value variance <span class="math inline">\(S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}\)</span> (gate: finite positive variance per study), pooled by inverse-variance equal effects, with baseline Cohen’s <em>d</em> mapped via <span class="math inline">\(\Phi(-d/\sqrt{2}) - 0.5\)</span> (reversing CI endpoints for the decreasing transform). <!-- allow-num: 10, -6, −6, -5, −5, 4, 0.5, 2, 01 --></p>
 <p>For the mediation checks (<code>T1-02</code>, <code>T1-04</code>, <code>T1-05</code>, <code>T1-06</code>), the registered Anchor K reference differs slightly from the translated KHB helper in <a href="#stbl-mapping" class="quarto-xref">Table S7</a>: whereas the translated reproduction helper divides mediator-equation residual variance by <em>N</em> to match Stata <code>sureg</code> (e.g., advantaged indirect SE = 0.03217), Anchor K uses classical OLS residual degrees of freedom (<span class="math inline">\(n - 3\)</span> for <code>M ~ cond</code>, giving coefficients <span class="math inline">\(a_j\)</span> and residual <span class="math inline">\(r\)</span>, and <span class="math inline">\(n - 4\)</span> for both the residualised reduced equation <code>Y ~ cond + r</code> and full equation <code>Y ~ cond + M</code>, e.g., <code>T1-02</code> anchor SE = 0.03218), shared identically by both sides of <code>T1-02</code>. First-order delta-method normal variance is <span class="math inline">\(\mathrm{Var}(I_j) = b^2\mathrm{Var}(a_j) + a_j^2\mathrm{Var}(b)\)</span> for common-slope products and <span class="math inline">\(\mathrm{Var}(\mathrm{TNIE}_t) = (b+\theta_t)^2\mathrm{Var}(a_t) + a_t^2[\mathrm{Var}(b)+\mathrm{Var}(\theta_t)+2\mathrm{Cov}(b,\theta_t)]\)</span> for <code>T1-02</code> interaction products. All mediation fits satisfied decomposition and total-effect identities within 10<sup>−8</sup> (gate <code>K1</code>), full-rank three-arm presence (gate <code>K2</code>), positive per-arm mediator variance (<code>T1-02</code>), study/arm representation with positive rebuilt-score SD (<code>T1-05</code>), and the absolute collinearity gate <span class="math inline">\(|r(M, L)| &lt; 0.95\)</span> overall and within every arm (<code>T1-06</code>). Stratified bootstraps (Mersenne-Twister / Inversion / Rejection, study-by-condition strata, quantile type 7) mapped to seeds 20,261,212 (<code>T1-02</code>, <em>B</em> = 5,000, validity threshold ≥ 4,950 draws), 20,261,213 (<code>T1-04</code>, <em>B</em> = 20,000, threshold ≥ 19,800 draws), and 20,261,214 (<code>T1-06</code>, <em>B</em> = 5,000, diagnostic without cutoff); all three completed with zero failed draws, and deterministic labels do not depend on bootstrap outcomes. <!-- allow-num: 2, +2, 3, 4, 10, -8, −8, 0.95, 7, 4,950, 19,800 --></p>
 <p>Before reading <a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a>, two diagnostic interpretation rules from <code>protocol/tier1_plan.md</code> apply (both descriptive only, never altering C3’s formal rating). In <code>T1-04</code>, joint bootstrap covariance of <span class="math inline">\((I, T)\)</span> constructs the Fieller 95% set <span class="math inline">\(\{r : (I - rT)^2 \le 1.959964^2[V(I) - 2r\mathrm{Cov}(I, T) + r^2 V(T)]\}\)</span> (keeping disconnected, empty, or unbounded sets as such); given a negative total effect excluding zero, a bounded non-empty Fieller set wholly above 50% supports “mostly”, wholly below 50% opposes it, and overlapping 50% leaves the wording uncertain. Separately, the percentile interval for the disadvantaged-minus-advantaged percentage-point share difference is declared unbounded if more than 2.5% of bootstrap draws yield a non-negative advantaged total (<span class="math inline">\(T_{\mathrm{adv}} \ge 0\)</span>), a tail-sign criterion distinct from the 99% (19,800/20,000) valid-draw rule. In <code>T1-06</code>, <span class="math inline">\(\rho^*\)</span> is the hypothetical correlation between the residuals of the rebuilt mediator regression (<code>M ~ cond</code>) and rebuilt effort regression (<code>Y ~ cond</code>) that nullifies both linear indirect effects under the single-mediator linear sensitivity model <span class="citation" data-cites="imai2010">(<a href="#ref-imai2010" role="doc-biblioref">Imai et al., 2010</a>)</span>; it is neither the observed slope–level correlation nor a pass/fail gate. <!-- allow-num: 0, 2, 1.959964, 50%, 2.5%, 99%, 19,800, 20,000 --></p>
-<p>Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced shipped z-fields within 10<sup>−5</sup>, <code>T1-05</code>, <code>T1-06</code>, and <code>T1-08</code> applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (<code>rebuilt_both = TRUE</code>) while reporting shipped-field reruns alongside (<a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a>, <a href="#stbl-output" class="quarto-xref">Table S13</a>). In <code>T1-08</code>, both <code>lme4::lmer(REML = FALSE)</code> fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), expected for within-study mean-centred outcomes and explicitly distinct from a convergence warning; had either model raised a warning, fallback <code>F1</code> (<code>glmmTMB</code>) would have replaced both fits jointly. <a href="#stbl-exclusions" class="quarto-xref">Table S11</a> details study-by-arm exclusions, excluded means, and arm shifts (<code>T1-03</code>), <a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a> compiles secondary mediation diagnostics (<code>T1-02</code>, <code>T1-04</code>, <code>T1-05</code>, <code>T1-06</code>), <a href="#stbl-output" class="quarto-xref">Table S13</a> and <a href="#stbl-accuracy" class="quarto-xref">Table S14</a> detail Studies 3–5 attempts, preregistered correct searches, and accuracy (<code>T1-08</code>), and <a href="#stbl-meta-rank" class="quarto-xref">Table S15</a> compiles secondary pooling and rank outputs (<code>T1-01</code>, <code>T1-07</code>). Granular multi-row arrays beyond these tables are archived directly in <code>results/tier1/T1-04.json</code> (<code>bootstrap.statistics</code>, all nine component parameters), <code>results/tier1/T1-05.json</code> (<code>accounting</code> and per-study <code>steps</code> blocks for Studies 2–5), and <code>results/tier1/T1-07.json</code> (<code>cells.*.reported.by_study</code>). <!-- allow-num: 10, -5, −5 --></p>
+<p>Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced shipped z-fields within 10<sup>−5</sup>, <code>T1-05</code>, <code>T1-06</code>, and <code>T1-08</code> applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (<code>rebuilt_both = TRUE</code>) while reporting shipped-field reruns alongside (<a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a>, <a href="#stbl-output" class="quarto-xref">Table S13</a>). In <code>T1-08</code>, both <code>lme4::lmer(REML = FALSE)</code> fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), expected for within-study mean-centred outcomes and explicitly distinct from a convergence warning; had either model raised a warning, fallback <code>F1</code> (<code>glmmTMB</code>) would have replaced both fits jointly. <a href="#stbl-exclusions" class="quarto-xref">Table S11</a> details study-by-arm exclusions, excluded means, and arm shifts (<code>T1-03</code>), <a href="#stbl-mediation-diag" class="quarto-xref">Table S12</a> compiles secondary mediation diagnostics (<code>T1-02</code>, <code>T1-04</code>, <code>T1-05</code>, <code>T1-06</code>), <a href="#stbl-output" class="quarto-xref">Table S13</a> and <a href="#stbl-accuracy" class="quarto-xref">Table S14</a> detail Studies 3–5 attempts, correct searches (preregistered in Studies 4–5), and accuracy (<code>T1-08</code>), and <a href="#stbl-meta-rank" class="quarto-xref">Table S15</a> compiles secondary pooling and rank outputs (<code>T1-01</code>, <code>T1-07</code>). Granular multi-row arrays beyond these tables are archived directly in <code>results/tier1/T1-04.json</code> (<code>bootstrap.statistics</code>, all nine component parameters), <code>results/tier1/T1-05.json</code> (<code>accounting</code> and per-study <code>steps</code> blocks for Studies 2–5), and <code>results/tier1/T1-07.json</code> (<code>cells.*.reported.by_study</code>). <!-- allow-num: 10, -5, −5 --></p>
 <div id="stbl-tier1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5414,7 +5415,7 @@ Table S12: Secondary mediation diagnostics from <code>T1-02</code>, <code>T1-04<
 <div id="stbl-output" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S13: Studies 3–5 attempts versus preregistered correct searches across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (<code>T1-08</code>, <em>n</em> = 844).
+Table S13: Studies 3–5 attempts versus correct searches (preregistered in Studies 4–5) across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (<code>T1-08</code>, <em>n</em> = 844).
 </figcaption>
 <div aria-describedby="stbl-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5526,6 +5527,12 @@ Table S14: Mean per-attempt search accuracy (proportion correct) by study and co
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 11%">
+<col style="width: 16%">
+<col style="width: 20%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Study</th>
@@ -5542,13 +5549,13 @@ Table S14: Mean per-attempt search accuracy (proportion correct) by study and co
 <td style="text-align: left;">50.6%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Study 4 (mTurk, n = 258)</td>
+<td style="text-align: left;">Study 4 (Mechanical Turk, n = 258)</td>
 <td style="text-align: left;">67.9%</td>
 <td style="text-align: left;">72.1%</td>
 <td style="text-align: left;">72.1%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Study 5 (mTurk, n = 518)</td>
+<td style="text-align: left;">Study 5 (Mechanical Turk, n = 518)</td>
 <td style="text-align: left;">70.2%</td>
 <td style="text-align: left;">69.0%</td>
 <td style="text-align: left;">73.3%</td>
@@ -5667,17 +5674,17 @@ Table S16: Retrospective diagnostic tickets opened after registration (<code>res
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 1%">
-<col style="width: 30%">
-<col style="width: 27%">
-<col style="width: 2%">
-<col style="width: 37%">
+<col style="width: 28%">
+<col style="width: 25%">
+<col style="width: 9%">
+<col style="width: 34%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Ticket</th>
 <th style="text-align: left;">Trigger</th>
 <th style="text-align: left;">Question</th>
-<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Outcome</th>
 <th style="text-align: left;">Retrospective finding</th>
 </tr>
 </thead>
@@ -5686,21 +5693,21 @@ Table S16: Retrospective diagnostic tickets opened after registration (<code>res
 <td style="text-align: left;">T2-01</td>
 <td style="text-align: left;">Concordance flags differences between the translated estimates and the independent recode.</td>
 <td style="text-align: left;">Which changes in scoring, specification and inference account for the rerun differences?</td>
-<td style="text-align: left;">Confirmed</td>
+<td style="text-align: left;">Resolved (retrospective)</td>
 <td style="text-align: left;">The recode adjusts the slope association for condition and changes standardisation and variance conventions in the decomposition.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T2-02</td>
 <td style="text-align: left;">The stimulus gap differs from both reruns and the count standard errors appear inconsistent with the tests.</td>
 <td style="text-align: left;">Do mean ratios recover the stimulus gap and do the count standard errors match the opposite model?</td>
-<td style="text-align: left;">Confirmed</td>
+<td style="text-align: left;">Partially unresolved (retrospective)</td>
 <td style="text-align: left;">Neither mean ratio recovers the stated gap, and the standard errors match the opposite columns while the Wald tests match their own.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T2-03</td>
 <td style="text-align: left;">The shipped mediator includes an out-of-range slope on an incomplete control profile.</td>
 <td style="text-align: left;">Do the common and arm-specific indirect effects remain negative after deleting the affected record?</td>
-<td style="text-align: left;">Confirmed</td>
+<td style="text-align: left;">No material shift (retrospective)</td>
 <td style="text-align: left;">All indirect effects remain negative with intervals below zero after deletion.</td>
 </tr>
 </tbody>
@@ -6075,7 +6082,7 @@ Table S20: Recorded planning disagreements and resolutions from <code>protocol/c
 </section>
 <section id="sec-supp-environment" class="level1 unnumbered">
 <h1 class="unnumbered">F. Environment, AI Roles, and CRediT Contributions</h1>
-<p><a href="#stbl-models" class="quarto-xref">Table S21</a> documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in <code>state/pipeline.json</code>. Downstream editorial review substages and cold clean-room replay (<code>7</code>) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). <a href="#stbl-packages" class="quarto-xref">Table S22</a> lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (<code>env/renv.lock</code>) and rendering library lockfile (<code>env/render/renv.lock</code>) are archived in the repository with restoration commands in <code>env/restore.sh</code> and <code>README.md</code>. <!-- allow-num: 7 --></p>
+<p><a href="#stbl-models" class="quarto-xref">Table S21</a> documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in <code>state/pipeline.json</code>. Stages completed through final editorial polish (<code>6E</code>) are marked completed; the downstream diff-scoped final gate (<code>6F</code>), cold clean-room replay (<code>7</code>), and human sign-off are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). <a href="#stbl-packages" class="quarto-xref">Table S22</a> lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (<code>env/renv.lock</code>) and rendering library lockfile (<code>env/render/renv.lock</code>) are archived in the repository with restoration commands in <code>env/restore.sh</code> and <code>README.md</code>. <!-- allow-num: 7 --></p>
 <div id="stbl-models" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -6253,7 +6260,7 @@ Table S21: AI models, providers, effort settings, stage status, and CRediT contr
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-fable-5-2</td>
 <td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – review &amp; editing (informed editorial review)</td>
 </tr>
 <tr class="even">
@@ -6261,7 +6268,7 @@ Table S21: AI models, providers, effort settings, stage status, and CRediT contr
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – review &amp; editing, Data curation (final polish &amp; packaging)</td>
 </tr>
 <tr class="odd">
