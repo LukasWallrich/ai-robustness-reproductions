@@ -1,9 +1,17 @@
 ---
-title: "Supplement: [[TO DRAFT: manuscript title]]"
+title: "Supplement: Stated Managerial Bias Consistently Reduces Worker Effort Across Analytical Checks in Heiserman and Simpson (2023), While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unresolved"
 format:
   html: default
-  typst: default
+  typst:
+    margin:
+      x: 1.8cm
+      y: 2.1cm
+    fontsize: 9.8pt
 ---
+
+```{=typst}
+#set page(numbering: "S1", number-align: center)
+```
 
 ```{r}
 #| label: setup
@@ -13,98 +21,222 @@ source("setup.R")
 
 # A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
 
-The registered plan is `protocol/tier1_plan.md`; @tbl-s-lock identifies the registered tag and digest (plus GitHub release URL where published). [[TO DRAFT: amendments with dates (or a sentence stating there were none), and the complete registered decision-rule hierarchy including cell-level labels (`holds`, `weakened_smaller`, `weakened_uncertain`, `does_not_hold`, `indeterminate`) and how claim-level categories aggregate.]] @tbl-s-summary gives the formal claim-level scorecard, @tbl-s-claims lists the focal and secondary claims in full, @tbl-s-checks lists every registered check specification, and @tbl-s-choices gives the position taken on each contested original choice before and after the results.
+The pre-registered analysis plan (`protocol/tier1_plan.md`) and machine-readable specification (`protocol/checks.json`) were locked prior to unsealing the raw participant files; @stbl-lock records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of @heiserman2023 (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published *Nature Human Behaviour* pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). <!-- allow-num: 256, 1, 9, 10, 12, 1890, 1898, 1889 -->
 
+Every registered check uses a two-sided 95% directional rule oriented so that the claimed direction is positive, with rerun baseline estimate $b_0$ (interval width $w_0$), alternative estimate $b_1$ and interval $[lo, hi]$, and fixed descriptive benchmark $\delta = 0.5 \times |b_0|$ ("half the rerun baseline estimate in this sample", never a substantive smallest effect size of interest). <!-- allow-num: 0.5 --> Individual cells are classified deterministically by `scripts/claim_rules.py` as `holds` if $lo > 0$ and $b_1 \ge \delta$; `weakened_smaller` if $lo > 0$ and $b_1 < \delta$; `weakened_uncertain` if $lo \le 0 \le hi$, $hi \ge \delta$, and $(hi - lo) \le 1.5 \times w_0$; `indeterminate` if $lo \le 0 \le hi$, $hi \ge \delta$, and $(hi - lo) > 1.5 \times w_0$ (or if a cell is infeasible); and `does_not_hold` if $hi < 0$ or if the interval spans zero and excludes $\delta$. <!-- allow-num: 0, 1.5 --> Each leg takes the weakest label among its required cells (all cells required for C1 and C3; single cell for C2). Claim-level ratings aggregate core legs sequentially by first match using the six-tier hierarchy in @stbl-hierarchy; sensitivity checks (`T1-03` through `T1-08`, including prior-informed checks `T1-03` and `T1-07`) and retrospective diagnostics (`T2-01` through `T2-03`) never alter claim-level ratings. @stbl-summary presents the formal claim-level scorecard, @stbl-claims lists the four focal claims and their combination logic, @stbl-checks gives the complete specification of all eight registered checks, and @stbl-choices summarises the pre-result and final methodological positions on the eight contested original choices (`B1`–`B8`, none of which changed after observing results).
+
+::: {#stbl-lock}
 ```{r}
-#| label: tbl-s-lock
-#| tbl-cap: "Registration record."
-show_table(tbl_lock())
+show_table(tbl_s_lock())
+```
+Registration record for the pre-registered robustness plan.
+:::
+
+::: {#stbl-hierarchy}
+```{r}
+show_table(tbl_s_hierarchy())
+```
+Six-tier aggregation hierarchy applied sequentially to core legs (first match applies).
+:::
+
+::: {#stbl-claims}
+```{r}
+show_table(tbl_s_claims())
+```
+Focal claims, published journal and PDF page locations, data availability, and combination logic.
+:::
+
+```{=typst}
+#page(flipped: true, margin: (x: 1.5cm, y: 1.6cm))[
+#show table: set text(size: 7.8pt, hyphenate: false)
+#set table(inset: (x: 3.5pt, y: 3.5pt))
 ```
 
+::: {#stbl-summary}
 ```{r}
-#| label: tbl-s-summary
-#| tbl-cap: "Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope."
-show_table(tbl_summary())
+show_table(tbl_s_summary())
+```
+Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
+:::
+
+::: {#stbl-checks}
+```{r}
+show_table(tbl_s_checks())
+```
+Complete specification of all eight registered checks, standing, estimand relation, role, and blinding status.
+:::
+
+::: {#stbl-choices}
+```{r}
+show_table(tbl_s_choices())
+```
+Methodological positions on the eight contested original choices before and after viewing results.
+:::
+
+```{=typst}
+]
 ```
 
+# B. Value-by-Value Concordance and Software Translation {.unnumbered #sec-supp-concordance}
+
+Concordance compares every printed statistic against both the translated original-code run (`paper_vs_anchor`) and the independent clean-room recode (`paper_vs_recode`). A value is classified as `Exact` if it lies within the printed rounding interval ($\pm 0.5 \times 10^{-d}$ for $d$ printed decimals; integer counts require exact equality) or satisfies a printed inequality. For stochastic estimators the rubric adds $3 \times \mathrm{MCSE}$, though all `r fmt_int(repro_count("computable"))` computable targets in this study are deterministic (`r fmt_int(repro_numerical_printed())` printed-precision matches, `r fmt_int(repro_exact_mcse())` Monte Carlo-toleranced matches, and `r fmt_int(repro_diagnostic_flagged())` convergence or diagnostic flags). <!-- allow-num: 0.5, 10, 3, 5%, -10, -8 --> Values outside the rounding interval that preserve sign and inferential conclusion within the larger of 5% or one printed unit are classified as `Minor deviation`; larger differences or sign/inference changes are `Material discrepancy`. Cross-implementation comparisons (`anchor_vs_recode`: `r fmt_int(repro_count("Exact", "anchor_vs_recode"))` of `r fmt_int(repro_count("computable", "anchor_vs_recode"))` exact) apply deterministic numerical tolerance ($\max(10^{-10}, 10^{-8} \max(|a|, |b|))$ for closed-form estimators). Three targets (`p1_n_managers`, `tab1_s6_n_total`, `p8_s6_n_total`, all equal to `r orig_val("p1_n_managers")`) are unavailable source records because the twelve excluded Study 6 managers were omitted from the OSF deposit (no formal data restriction applies).
+
+Because Stata 14.2 was unavailable in our reproducible environment, every executable line of `original/replication code.do` and all formula blocks of the publisher Excel workbook (`41562_2023_1703_MOESM4_ESM.xlsx`) were translated faithfully into pinned R `r .b()$state$host$tools$R` (`analysis/01_anchor/`). <!-- allow-num: 14.2, 232, 241, 303, 304, 25 --> @stbl-mapping documents the Stata/Excel-to-R software mappings, including preserved author-code errors (invalid random-effects syntax on `poisson` and `nbreg` lines 232 and 241, and empty-sample normality tests on lines 303 and 304) and the one-sample *t* test for the Study 6 work-outcomes composite described in Supplementary Table 25 but omitted from the released script. @stbl-causes defines the concise attribution keys referenced in the full `r fmt_int(n_targets_total())`-target value-by-value concordance (@stbl-concordance; zero unattributed non-exact comparisons).
+
+::: {#stbl-mapping}
 ```{r}
-#| label: tbl-s-claims
-#| tbl-cap: "Focal and secondary claims, source locations and combination logic."
-show_table(tbl_claims())
+show_table(tbl_s_mapping())
+```
+Stata 14.2 and Excel workbook to R `r .b()$state$host$tools$R` software and estimator mapping (verified in `analysis/01_anchor/PATCHES.md`). <!-- allow-num: 14.2 -->
+:::
+
+::: {#stbl-causes}
+```{r}
+show_table(tbl_s_causes())
+```
+Key to attributed and unresolved causes referenced in Table S9.
+:::
+
+```{=typst}
+#page(flipped: true, margin: (x: 1.4cm, y: 1.5cm))[
+#show table: set text(size: 7.2pt, hyphenate: false)
+#set table(inset: (x: 2.8pt, y: 2.8pt))
 ```
 
+::: {#stbl-concordance}
 ```{r}
-#| label: tbl-s-checks
-#| tbl-cap: "Full specification of locked checks, standing and estimand relation."
-show_table(tbl_checks())
+show_table(tbl_s_concordance())
+```
+Value-by-value concordance of all `r fmt_int(n_targets_total())` reported targets against the translated original code and the independent clean-room recode (cause keys defined in Table S8).
+:::
+
+```{=typst}
+]
 ```
 
-```{r}
-#| label: tbl-s-choices
-#| tbl-cap: "Positions on contested original choices and articulated alternatives."
-show_table(tbl_choices())
+# C. Full Results and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
+
+@stbl-tier1 reports every labelled cell across all eight registered checks (`r fmt_int(n_tier1_cells())` cells across `r fmt_int(length(.b()$verdicts$checks))` legs). All `r fmt_int(n_tier1_cells())` cells passed their pre-registered verification gates on the primary route without triggering fallback `F1` (`glmmTMB` in `T1-08`).
+
+Operational specifications supporting full reproducibility are as follows. For the mini meta-analysis checks (`T1-01`, `T1-03`, `T1-07`), the XML formula graph of workbook sheet `tokens and ln_numbersearches` reproduced all cached study and pooled cells with zero discrepancy (`max_cache_error` = `r fmt_num(t1_root("T1-01", "audit", "max_cache_error"))`, gate tolerance 10^−6^), and recomputed `log(numbersearches)` matched `ln_numbersearches` within `r format(t1_root("T1-01", "audit", "max_log_error"), digits = 2, scientific = TRUE)` (tolerance 10^−5^). In `T1-01`, truncated Knapp–Hartung variance $V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])$ matched `metafor::rma.uni(method = "EE", test = "adhoc")` within `r format(t1_val("T1-01", "dis_ctrl", "reported", "adhoc_max_error"), digits = 2, scientific = TRUE)` and Study 5's condition/majority mapping audit found `r fmt_int(t1_root("T1-01", "warnings", "study5_mapping", "condition"))` conflicts alongside `r fmt_int(duplicate_total_repeats())` full-row repeats (`r fmt_int(duplicate_study_repeats(1))` in Study 1, `r fmt_int(duplicate_study_repeats(2))` in Study 2, zero in Studies 3–5). In `T1-07`, probability of superiority $A = P(Y_{\mathrm{ref}} > Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})$ used midranks and placement-value variance $S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}$, pooled by inverse-variance equal effects, with baseline Cohen's *d* mapped via $\Phi(-d/\sqrt{2}) - 0.5$ (reversing CI endpoints for the decreasing transform). <!-- allow-num: 10, -6, −6, -5, −5, 4, 0.5, 2, 01 -->
+
+For the mediation checks (`T1-02`, `T1-04`, `T1-05`, `T1-06`), all baseline and alternative OLS systems satisfied decomposition and total-effect identities within 10^−8^, and all three stratified bootstraps (Mersenne-Twister / Inversion / Rejection, study-by-condition strata, quantile type 7; seeds `r fmt_int(t1_root("T1-02", "seed"))` with *B* = `r fmt_int(t1_root("T1-02", "bootstrap", "requested"))`, `r fmt_int(t1_root("T1-04", "seed"))` with *B* = `r fmt_int(t1_root("T1-04", "bootstrap", "requested"))`, and `r fmt_int(t1_root("T1-06", "seed"))` with *B* = `r fmt_int(t1_root("T1-06", "bootstrap", "requested"))`) completed with zero failed draws. Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced the shipped standardised variables within 10^−5^, checks `T1-05`, `T1-06`, and `T1-08` applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (`rebuilt_both = TRUE`) while reporting shipped-field reruns alongside. In `T1-08`, both `lme4::lmer(REML = FALSE)` fits converged with zero warnings and accepted boundary-singular zero study variance (`r format(t1_root("T1-08", "primary", "attempts", "study_variance"), digits = 2, scientific = TRUE)` and `r format(t1_root("T1-08", "primary", "correct", "study_variance"), digits = 2, scientific = TRUE)`), as expected for within-study mean-centred outcomes. @stbl-exclusions details the study-by-arm exclusion flows and rank-order checks (`T1-03`), @stbl-mediation-diag compiles secondary mediation diagnostics (`T1-02`, `T1-04`, `T1-05`, `T1-06`), and @stbl-output and @stbl-accuracy detail Studies 3–5 attempts versus preregistered correct searches and per-attempt accuracy (`T1-08`). <!-- allow-num: 10, -8, −8, -5, −5, 7 -->
+
+```{=typst}
+#page(flipped: true, margin: (x: 1.4cm, y: 1.5cm))[
+#show table: set text(size: 7.4pt, hyphenate: false)
+#set table(inset: (x: 3pt, y: 3pt))
 ```
 
-# B. Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
-
-<!-- Define the concordance tolerances (printed rounding vs. rounding plus 3 × MCSE for stochastic values) so readers can distinguish exact printed matches from within-tolerance matches. Where original scripts were translated from an unavailable runtime (e.g., Stata to R), include the software/estimator mapping table here; where datasets were restricted/exempted, list the uncomputable targets and exemption citations. -->
-
+::: {#stbl-tier1}
 ```{r}
-#| label: tbl-s-concordance
-#| tbl-cap: "Reported values against the original code and the recode."
-show_table(tbl_concordance())
+show_table(tbl_s_tier1())
+```
+Every labelled comparison across all eight registered checks, with rerun baselines, alternatives, descriptive benchmarks, routes, and computed cell and leg labels.
+:::
+
+::: {.exhibit-note}
+*Note.* In `T1-07`, cell estimates are reported as $A - 0.5$ in the positive direction (higher raw effort in the reference arm); all other cells are negative in the claimed direction. Benchmark $\delta$ equals half the same-sample rerun baseline estimate in each cell. All `r fmt_int(n_tier1_cells())` cells passed primary verification gates. <!-- allow-num: 0.5 -->
+:::
+
+::: {#stbl-exclusions}
+```{r}
+show_table(tbl_s_exclusions())
+```
+Study-by-arm exclusion rates, Fisher exact tests, retained versus restored effort means, and strict control > advantaged > disadvantaged ordering (`T1-03`).
+:::
+
+::: {#stbl-mediation-diag}
+```{r}
+show_table(tbl_s_mediation_diag())
+```
+Secondary mediation diagnostics from `T1-02`, `T1-04`, `T1-05`, and `T1-06` (interaction tests, bootstraps, Fieller intervals, per-step rating contrasts, reward-level indirect effects, and confounding threshold).
+:::
+
+::: {#stbl-output}
+```{r}
+show_table(tbl_s_output())
+```
+Studies 3–5 attempts versus preregistered correct searches across standardised ML mixed models, raw ML mixed models, negative-binomial models, and per-study OLS (`T1-08`, *n* = `r fmt_int(n_s35_analytic())`).
+:::
+
+```{=typst}
+]
 ```
 
-# C. Full Results of the Locked Checks {.unnumbered #sec-supp-results}
-
+::: {#stbl-accuracy}
 ```{r}
-#| label: tbl-s-tier1
-#| tbl-cap: "Every comparison in every locked check. Computed labels follow from the saved estimates and the locked rule; judged labels are marked."
-show_table(tbl_tier1())
+show_table(tbl_s_accuracy())
 ```
+Mean per-attempt search accuracy (proportion correct) by study and condition in Studies 3–5 (`T1-08`).
+:::
 
-[[TO DRAFT: fit limitations, diagnostics and exact operational specifications needed to reproduce each check (sampling pools, interval functions, contrast anchor definitions, missing-item scoring rules, reliability/transformation formulas), bound to saved status fields]]
+# D. Retrospective Post-Registration Diagnostics {.unnumbered #sec-supp-tier2}
 
-# D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
+Three retrospective diagnostic tickets (`T2-01`, `T2-02`, `T2-03`) were opened after registration (`protocol/tier2_tickets.md`) to investigate cross-implementation concordance differences, Study 4 stimulus and count-model discrepancies raised during post-lock review, and sensitivity to the out-of-range Study 5 mediator record located by `T1-05`. None of these retrospective analyses alters any registered check or claim rating (@stbl-tier2).
 
+Specifically, `T2-01` replaced one convention at a time on identical rows to show that all `r fmt_int(repro_count("Material discrepancy", "anchor_vs_recode"))` machine-tolerance differences between the translated original code and clean-room recode trace cleanly to condition adjustment in the separate slope regressions, rebuilt within-arm standardisation, REML versus ML with *t* versus *z* reference, and unresidualised OLS reduced-model variance. `T2-02` verified on Study 4's analytic sample (*n* = `r fmt_int(t2_val("T2-02", "n_rows"))`) that neither the arithmetic mean ratio (`r fmt_pct_val(t2_val("T2-02", "arithmetic_pct", "estimate"), 2L)`, 95% CI `r t2_pct_ci("T2-02", "arithmetic_pct")`) nor the geometric mean ratio (`r fmt_pct_val(t2_val("T2-02", "geometric_pct", "estimate"), 2L)`, 95% CI `r t2_pct_ci("T2-02", "geometric_pct")`) recovers the `r orig_val("p5_s6_stim_pct")` stimulus cited for Study 6, and that Study 4's recomputed Poisson SEs (`r fmt_num(t2_val("T2-02", "poisson", "adv", "se"), 3L)` and `r fmt_num(t2_val("T2-02", "poisson", "dis", "se"), 3L)`) and NB2 SEs (`r fmt_num(t2_val("T2-02", "negative_binomial", "adv", "se"), 3L)` and `r fmt_num(t2_val("T2-02", "negative_binomial", "dis", "se"), 3L)`) match the opposite columns in Supplementary Table 9a while each model's printed Wald *p* values match its own column. `T2-03` confirmed that removing the incomplete Study 5 control record with stored slope `r fmt_num(t1_out_of_range_mraw(), 1L)` (*n* = `r fmt_int(t2_val("T2-03", "after", "n_rows"))`) leaves both common-slope (`r fmt_est_ci(t2_val("T2-03", "after", "common", "adv", "estimate"), t2_val("T2-03", "after", "common", "adv", "ci"))` advantaged; `r fmt_est_ci(t2_val("T2-03", "after", "common", "dis", "estimate"), t2_val("T2-03", "after", "common", "dis", "ci"))` disadvantaged) and interaction (`r fmt_est_ci(t2_val("T2-03", "after", "interaction", "adv", "estimate"), t2_val("T2-03", "after", "interaction", "adv", "ci"))` advantaged; `r fmt_est_ci(t2_val("T2-03", "after", "interaction", "dis", "estimate"), t2_val("T2-03", "after", "interaction", "dis", "ci"))` disadvantaged) indirect effects virtually unchanged. @stbl-postlock records the post-lock triage of all ten data-aware external candidates (`PX-01` through `PX-10`), none of which was promoted to a registered check. <!-- allow-num: 01, 10 -->
+
+::: {#stbl-tier2}
 ```{r}
-#| label: tbl-s-tier2
-#| tbl-cap: "Diagnostics opened after the lock (including any data-aware post-lock external candidates triaged in Step 4A). None was pre-specified."
-show_table(tbl_tier2())
+show_table(tbl_s_tier2())
 ```
+Retrospective diagnostic tickets opened after registration (`results/tier2/T2-01.json` to `T2-03.json`).
+:::
 
-# E. Considered, Not Run, and Dissent {.unnumbered #sec-supp-considered}
-
-[[TO DRAFT: how the external paper-only reviewer (ReviScope) was run online and audited via its recorded tool-call log, how many eligible findings were classified as outcome-blind vs. prior-informed (`X-`, pre-lock) vs. data-aware/ambiguous (`PX-`, routed post-lock), whether `intake/prior_knowledge.md` was available pre-lock or withheld (`--blind-to-prior`), and what became of each candidate; or the recorded reason ReviScope gave none]] @tbl-s-origin gives the source and blinding status of each locked check.
-
+::: {#stbl-postlock}
 ```{r}
-#| label: tbl-s-origin
-#| tbl-cap: "Where each registered check was proposed and its blinding status, attributing blinded planning memos to their revealed models and focuses."
-show_table(tbl_origin())
+show_table(tbl_s_postlock())
 ```
+Post-lock triage of data-aware external review candidates (`protocol/postlock_external_candidates.md`).
+:::
 
-```{r}
-#| label: tbl-s-considered
-#| tbl-cap: "Proposals not run."
-show_table(tbl_considered())
-```
+# E. Considered, Not Run, External Review, and Dissent {.unnumbered #sec-supp-considered}
 
+During planning, prior published reproducibility findings [@torka2026] were available in `intake/prior_knowledge.md` (not withheld); any check overlapping those findings (`T1-03` and `T1-07`) was explicitly marked prior-informed and restricted to sensitivity status so it could not alter claim-level verdicts. Independent paper-only review was executed online using ReviScope (`r rev_info("engine")`, profile `social_psychology`, reviewer `gpt-6.2-sol`, verifier `claude-opus-5-5`) on the article and supplement PDFs; the run finished partially (all nine review modules and verification stages completed, while two final editorial/reader aggregation stages hit an upstream payload limit). An independent cross-vendor audit of all `r fmt_int(reviscope_counts()$tool_calls)` recorded ReviScope tool calls (`provenance/reviscope.json`) verified that shared upstream mapping was clean and zero calls accessed the publisher workbook or @torka2026, while documenting two boundary breaches: one consistency-verification call (`verification-consistency-4#28`) fetched the live OSF repository file listing, contaminating all `r fmt_int(reviscope_counts()$data_aware)` consistency findings as data-aware (routed strictly to post-lock triage as `PX-01` through `PX-10`, with one additional finding beyond the cap of ten), and one excluded non-methodological leaf stage (`verification-social_psychology_context-1#37–#40`) downloaded `replication code.do`. All `r fmt_int(reviscope_counts()$outcome_blind)` remaining eligible methodological findings stayed outcome-blind, supplying the `r fmt_int(reviscope_counts()$prelock_adopted_pool)` pre-lock external candidates (`X-01` through `X-10`). No external candidate was adopted as a standalone check because five overlapped memo proposals (`X-03`, `X-04`, `X-05`, `X-07`, `X-10`, with `X-03`/`X-10` per-step contrasts added as a reported table in `T1-05`), four named untestable design limits already logged as unresolved threats (`X-01`, `X-02`, `X-06`, `X-09`), and one (`X-08`) was cut as literature positioning outside empirical re-estimation. <!-- allow-num: 6.2, 5, 4, 28, 01, 10, 1, 37, 40 -->
+
+@stbl-origin attributes every registered check to its proposing blinded memos (now revealed to model and focus), prior knowledge, and external candidates; @stbl-considered lists every proposal considered and not run; and @stbl-dissent records all twelve planning disagreements and their resolutions.
+
+::: {#stbl-origin}
 ```{r}
-#| label: tbl-s-dissent
-#| tbl-cap: "Recorded disagreements."
-show_table(tbl_dissent())
+show_table(tbl_s_origin())
 ```
+Origin and blinding status of each registered check, attributing blinded planning memos to their revealed models and focuses.
+:::
+
+::: {#stbl-considered}
+```{r}
+show_table(tbl_s_considered_clean())
+```
+Proposals and external candidates considered during planning and not executed as registered checks.
+:::
+
+::: {#stbl-dissent}
+```{r}
+show_table(tbl_s_dissent_clean())
+```
+Recorded planning disagreements and resolutions from `protocol/checks.json`.
+:::
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
-```{r}
-#| label: tbl-s-models
-#| tbl-cap: "AI models, providers, effort settings, and CRediT contributions by pipeline role."
-show_table(tbl_models())
-```
+@stbl-models documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in `state/pipeline.json`. Downstream editorial review (`6A`–`6F`) and cold clean-room replay (`7`) are listed transparently as scheduled downstream stages rather than completed work. All statistical analyses ran in pinned R `r .b()$state$host$tools$R` on `r .b()$state$host$system` (`r fmt_int(.b()$state$host$cores)` cores, `r fmt_num(.b()$state$host$ram_gib, 1L)` GiB RAM), and manuscripts rendered via Quarto `r .b()$state$host$tools$quarto` and Typst `r .b()$state$host$tools$typst`. @stbl-packages lists the primary analysis and reporting packages; the complete `r fmt_int(n_packages_total())`-package analysis lockfile (`env/renv.lock`) and rendering library lockfile (`env/render/renv.lock`) are archived in the repository with restoration commands in `env/restore.sh` and `README.md`. <!-- allow-num: 7 -->
 
+::: {#stbl-models}
 ```{r}
-#| label: tbl-s-packages
-#| tbl-cap: "Pinned analysis packages."
-show_table(tbl_packages())
+show_table(tbl_s_models_status())
 ```
+AI models, providers, effort settings, stage status, and CRediT contributions by pipeline role.
+:::
+
+::: {#stbl-packages}
+```{r}
+show_table(tbl_s_packages_core())
+```
+Primary pinned R analysis and reporting packages (complete `r fmt_int(n_packages_total())`-package lockfile archived in `env/renv.lock`).
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

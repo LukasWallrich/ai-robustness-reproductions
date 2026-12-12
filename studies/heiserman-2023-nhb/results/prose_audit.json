@@ -1,0 +1,109 @@
+{
+  "pass": true,
+  "scope": "mechanical prose, formatting, and label-consistency checks only; does not verify semantic accuracy, unit comparability, baseline provenance, or construct referents",
+  "hard_failures": [],
+  "soft_findings": [
+    {
+      "check": "A5",
+      "file": "manuscript/manuscript.qmd",
+      "detail": "advisory evaluative term: mixed"
+    },
+    {
+      "check": "A5",
+      "file": "manuscript/supplement.qmd",
+      "detail": "advisory evaluative term: mixed"
+    },
+    {
+      "check": "A5",
+      "file": "manuscript/supplement.qmd",
+      "detail": "advisory evaluative term: mixed"
+    },
+    {
+      "check": "A10",
+      "file": "manuscript/rendered/manuscript.html",
+      "detail": "dense numeric paragraph (15 empirical numbers in 106 words): Second, sample and degrees-of-freedom labels conflict across exhibits: the abstract (..."
+    },
+    {
+      "check": "A10",
+      "file": "manuscript/rendered/manuscript.html",
+      "detail": "dense parentheticals: 19 sentences contain 3+ parentheticals (target <= 10)"
+    }
+  ],
+  "metrics": {
+    "manuscript/manuscript.qmd": {
+      "section_words": {
+        "Abstract": 193,
+        "Introduction": 500,
+        "Original Study and Registered Robustness Plan": 1058,
+        "Computational Reproduction": 449,
+        "Results": 1515,
+        "Discussion": 707,
+        "Statements": 314,
+        "References": 0
+      },
+      "words": 4736,
+      "main_words": 4422,
+      "em_dashes_per_1000": 0.0
+    },
+    "manuscript/supplement.qmd": {
+      "section_words": {
+        "A. Registered Plan and Formal Scorecard": 367,
+        "B. Value-by-Value Concordance and Software Translation": 289,
+        "C. Full Results and Operational Specifications of Registered Checks": 413,
+        "D. Retrospective Post-Registration Diagnostics": 217,
+        "E. Considered, Not Run, External Review, and Dissent": 304,
+        "F. Environment, AI Roles, and CRediT Contributions": 121,
+        "References": 0
+      },
+      "words": 1711,
+      "main_words": 1711,
+      "em_dashes_per_1000": 0.0
+    },
+    "manuscript/rendered/manuscript.html": {
+      "rendered_main_words": 5183,
+      "top_numeric_paragraphs": [
+        {
+          "numbers": 15,
+          "words": 106,
+          "per_100_words": 14.2,
+          "snippet": "Second, sample and degrees-of-freedom labels conflict across exhibits: the abstract (1,184"
+        },
+        {
+          "numbers": 15,
+          "words": 178,
+          "per_100_words": 8.4,
+          "snippet": "In the real-effort studies (Studies 3–5, n = 844), Heiserman & Simpson (2023) preregistere"
+        },
+        {
+          "numbers": 13,
+          "words": 124,
+          "per_100_words": 10.5,
+          "snippet": "One unified sample-flow bridge connects all analyses. The public worker file (Heiserman, 2"
+        },
+        {
+          "numbers": 13,
+          "words": 194,
+          "per_100_words": 6.7,
+          "snippet": "Two substantive limits nevertheless qualify the mediation conclusions. First, because the "
+        },
+        {
+          "numbers": 12,
+          "words": 98,
+          "per_100_words": 12.2,
+          "snippet": "Note. Negative estimates denote lower effort or negative indirect effects in the first-nam"
+        }
+      ],
+      "rendered_abstract_words": 213,
+      "prose_sentences": 144,
+      "mean_sentence_words": 31.2,
+      "pct_sentences_over_35": 38.2,
+      "multi_paren_sentences": 19
+    },
+    "manuscript/rendered/supplement.html": {
+      "rendered_words": 7113,
+      "uncaptioned_tables": 0,
+      "snake_case_table_tokens": 0,
+      "bold_in_prose": 0
+    }
+  }
+}

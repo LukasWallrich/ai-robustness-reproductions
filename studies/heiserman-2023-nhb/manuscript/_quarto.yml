@@ -31,6 +31,21 @@ crossref:
   fig-prefix: Figure
   tbl-prefix: Table
   sec-prefix: Section
+  custom:
+    - kind: float
+      key: stbl
+      reference-prefix: "Table S"
+      space-before-numbering: false
+      caption-location: top
+      latex-env: stable
+      latex-list-of-description: "Supplement Tables"
+    - kind: float
+      key: sfig
+      reference-prefix: "Figure S"
+      space-before-numbering: false
+      caption-location: top
+      latex-env: sfigure
+      latex-list-of-description: "Supplement Figures"
 
 # Deterministic execution: the manuscript reads saved results only and never fits models.
 execute:
