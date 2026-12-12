@@ -1,0 +1,85 @@
+{
+  "id": "T2-02",
+  "status": "confirmed",
+  "trigger": "Different screening counts and crowd size for almost all.",
+  "question": "Do screening rules change the raters and does the recode rule recover its size on the anchor grid?",
+  "finding": "The rules retain identical raters and the recode country requirement recovers its selected size on the anchor grid.",
+  "screening": {
+    "anchor": {
+      "screened_out": 20216,
+      "no_rating": 255,
+      "raters": 34286,
+      "ratings": 676605
+    },
+    "recode": {
+      "screened_out": 20138,
+      "no_rating": 333,
+      "raters": 34286,
+      "ratings": 676605
+    },
+    "same_raters": true,
+    "literal_only": 78,
+    "flag_only": 0
+  },
+  "threshold": 0.9,
+  "thresholds": [
+    {
+      "required": 13,
+      "first": {
+        "k": 13,
+        "country": "cn",
+        "estimate": 0.903907777777778,
+        "mcse": 0.00121399426162253,
+        "conditional_mc_ci": [0.901528392728791, 0.906287162826764],
+        "meeting": 13
+      },
+      "published_grid": {
+        "k": 15,
+        "country": "cn",
+        "estimate": 0.910421111111111,
+        "mcse": 0.00113002113313937,
+        "conditional_mc_ci": [0.908206310370919, 0.912635911851304],
+        "meeting": 13
+      }
+    },
+    {
+      "required": 14,
+      "first": {
+        "k": 19,
+        "country": "sa",
+        "estimate": 0.90052,
+        "mcse": 0.00117074693958374,
+        "conditional_mc_ci": [0.898225378145306, 0.902814621854694],
+        "meeting": 14
+      },
+      "published_grid": {
+        "k": 15,
+        "country": "sa",
+        "estimate": 0.888427777777778,
+        "mcse": 0.00125740347612585,
+        "conditional_mc_ci": [0.885963312231096, 0.890892243324459],
+        "meeting": 13
+      }
+    },
+    {
+      "required": 15,
+      "first": {
+        "k": 35,
+        "country": "ng",
+        "estimate": 0.900686666666667,
+        "mcse": 0.000729123174312385,
+        "conditional_mc_ci": [0.899257611493449, 0.902115721839885],
+        "meeting": 15
+      },
+      "published_grid": {
+        "k": 15,
+        "country": "ng",
+        "estimate": 0.873034444444444,
+        "mcse": 0.00113036080145562,
+        "conditional_mc_ci": [0.87081897796658, 0.875249910922309],
+        "meeting": 13
+      }
+    }
+  ],
+  "recode_k": 19
+}

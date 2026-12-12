@@ -1,0 +1,220 @@
+p10_no_ratings:
+  paper_vs_recode: &id001
+    cause: Replacing the observed attention flag with the literal screener and social-media flags moves
+      starts without ratings into the screened group. The set contributing ratings is identical.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode: *id001
+p3_crt_b:
+  anchor_vs_recode: &id002
+    cause: The engine rejects the closed-form DL versus iterative REML method labels before numerical
+      comparison. Changing only DL to REML on anchor country estimates recovers the recode at printed
+      precision. The residual numerical differences remain unresolved.
+    evidence: results/tier2/T2-01.json
+p3_crt_ci_hi:
+  anchor_vs_recode: *id002
+p3_crt_ci_lo:
+  anchor_vs_recode: *id002
+p3_crt_p:
+  anchor_vs_recode: *id002
+p3_crt_z:
+  paper_vs_recode: &id003
+    cause: Changing only DL to REML on anchor country estimates recovers the recode at printed precision.
+      The residual numerical differences remain unresolved.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id002
+p3_pref_thinking_b:
+  anchor_vs_recode: *id002
+p3_pref_thinking_ci_hi:
+  anchor_vs_recode: *id002
+p3_pref_thinking_ci_lo:
+  anchor_vs_recode: *id002
+p3_pref_thinking_p:
+  anchor_vs_recode: *id002
+p3_pref_thinking_z:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id002
+p4_democracy_b:
+  anchor_vs_recode: *id002
+p4_democracy_ci_hi:
+  anchor_vs_recode: *id002
+p4_democracy_ci_lo:
+  anchor_vs_recode: *id002
+p4_democracy_p:
+  anchor_vs_recode: *id002
+p4_democracy_z:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id002
+p4_evidence_cues_b:
+  anchor_vs_recode: *id002
+p4_evidence_cues_ci_hi:
+  anchor_vs_recode: *id002
+p4_evidence_cues_ci_lo:
+  anchor_vs_recode: *id002
+p4_evidence_cues_p:
+  anchor_vs_recode: *id002
+p4_evidence_cues_z:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id002
+p4_imp_accuracy_b:
+  anchor_vs_recode: *id002
+p4_imp_accuracy_ci_hi:
+  anchor_vs_recode: *id002
+p4_imp_accuracy_ci_lo:
+  anchor_vs_recode: *id002
+p4_imp_accuracy_p:
+  anchor_vs_recode: *id002
+p4_imp_accuracy_z:
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id002
+p4_ind_resp_b:
+  anchor_vs_recode: *id002
+p4_ind_resp_ci_hi:
+  anchor_vs_recode: *id002
+p4_ind_resp_ci_lo:
+  anchor_vs_recode: *id002
+p4_ind_resp_p:
+  anchor_vs_recode: *id002
+p4_ind_resp_z:
+  paper_vs_anchor:
+    cause: Taking the absolute value of the signed anchor test alone recovers the printed statistic. The
+      reason for publishing that sign remains unresolved.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode:
+    cause: Taking the absolute value of the signed anchor test alone recovers the printed statistic. The
+      reason for publishing that sign remains unresolved. Changing only DL to REML on anchor country estimates
+      recovers the recode at printed precision. The residual numerical differences remain unresolved.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id002
+p5_prompt_b:
+  paper_vs_recode: &id004
+    cause: Delta variances and REML each change the pooled fit. Together they recover the recode at printed
+      precision. Residual numerical differences are unresolved.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: &id005
+    cause: The engine rejects the closed-form DL versus iterative REML method labels before numerical
+      comparison. Delta variances and REML each change the pooled fit. Together they recover the recode
+      at printed precision. Residual numerical differences are unresolved.
+    evidence: results/tier2/T2-01.json
+p5_prompt_ci_hi:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id005
+p5_prompt_ci_lo:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id005
+p5_prompt_het_chi2:
+  paper_vs_recode: &id006
+    cause: Changing only the country ratio variances to the delta method accounts for the change in Cochran's
+      Q and its probability at printed precision. The pooling estimator leaves Q unchanged. Residual numerical
+      differences are unresolved.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: *id006
+p5_prompt_het_p:
+  anchor_vs_recode: *id006
+p5_prompt_i2:
+  paper_vs_recode:
+    cause: Both the delta variance and REML change the heterogeneity estimate. Their combination recovers
+      the recode at printed precision. Residual numerical differences are unresolved.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode:
+    cause: The engine rejects the closed-form DL versus iterative REML method labels before numerical
+      comparison. Both the delta variance and REML change the heterogeneity estimate. Their combination
+      recovers the recode at printed precision. Residual numerical differences are unresolved.
+    evidence: results/tier2/T2-01.json
+p5_prompt_i2_ci_hi:
+  paper_vs_recode: &id007
+    cause: Switching from gamma to Q-profile limits and switching to delta variances each changes the
+      interval. Together they recover the recode at printed precision. Residual numerical differences
+      are unresolved.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: &id008
+    cause: The engine rejects the closed-form DL versus iterative REML method labels before numerical
+      comparison. Switching from gamma to Q-profile limits and switching to delta variances each changes
+      the interval. Together they recover the recode at printed precision. Residual numerical differences
+      are unresolved.
+    evidence: results/tier2/T2-01.json
+p5_prompt_i2_ci_lo:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id008
+p5_prompt_p:
+  anchor_vs_recode: *id005
+p5_prompt_z:
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id005
+p5_tips_b:
+  paper_vs_recode: &id009
+    cause: Delta variances alone recover the recode at printed precision. DL and REML both estimate zero
+      between-country variance with these inputs. Residual numerical differences are unresolved.
+    evidence: results/tier2/T2-01.json
+  anchor_vs_recode: &id010
+    cause: The engine rejects the closed-form DL versus iterative REML method labels before numerical
+      comparison. Delta variances alone recover the recode at printed precision. DL and REML both estimate
+      zero between-country variance with these inputs. Residual numerical differences are unresolved.
+    evidence: results/tier2/T2-01.json
+p5_tips_ci_hi:
+  paper_vs_recode: *id009
+  anchor_vs_recode: *id010
+p5_tips_ci_lo:
+  paper_vs_recode: *id009
+  anchor_vs_recode: *id010
+p5_tips_het_chi2:
+  paper_vs_recode: *id006
+  anchor_vs_recode: *id006
+p5_tips_het_p:
+  paper_vs_recode: *id006
+  anchor_vs_recode: *id006
+p5_tips_i2:
+  anchor_vs_recode: &id011
+    cause: The engine rejects the closed-form DL versus iterative REML method labels before numerical
+      comparison. Both stored values agree exactly despite the method flag.
+    evidence: results/tier2/T2-01.json
+p5_tips_i2_ci_hi:
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id008
+p5_tips_i2_ci_lo:
+  anchor_vs_recode: *id011
+p5_tips_p:
+  anchor_vs_recode: *id010
+p5_tips_z:
+  paper_vs_recode: *id009
+  anchor_vs_recode: *id010
+p8_crowd_auc_most:
+  paper_vs_anchor: &id012
+    cause: The anchor marks the order statistic as nonidentified because the paper gives no count for
+      almost all. The recode supplies its own country requirement and searches the grid. The intended
+      count remains unresolved.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode: *id012
+p8_crowd_k_most:
+  paper_vs_recode: &id013
+    cause: The anchor evaluates the published crowd size. Applying the recode's minimum-size search and
+      country requirement to the same anchor draws recovers the recode's selected size. The authors' intended
+      count remains unresolved.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode: *id013
+p9_screened_out:
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id001
+s7_democracy_b:
+  anchor_vs_recode: *id002
+s7_democracy_p:
+  anchor_vs_recode: *id002
+s7_evidence_cues_b:
+  anchor_vs_recode: *id002
+s7_evidence_cues_p:
+  anchor_vs_recode: *id002
+s7_imp_accuracy_b:
+  anchor_vs_recode: *id002
+s7_imp_accuracy_p:
+  anchor_vs_recode: *id002
+s7_ind_resp_b:
+  anchor_vs_recode: *id002
+s7_ind_resp_p:
+  anchor_vs_recode: *id002
+s7_pref_thinking_b:
+  anchor_vs_recode: *id002
+s7_pref_thinking_p:
+  anchor_vs_recode: *id002
+s7_thinking_perf_b:
+  anchor_vs_recode: *id002
+s7_thinking_perf_p:
+  anchor_vs_recode: *id002
