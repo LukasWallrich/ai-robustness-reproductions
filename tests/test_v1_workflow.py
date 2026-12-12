@@ -1489,7 +1489,7 @@ assert q.repro_diagnostic_flagged_matching() == 1
                 "protocol registration, data and code availability, file-drawer, conflicts of interest, "
                 "funding, CRediT, human responsibility [[HUMAN SIGN-OFF: sponsor]].\n"
             ))
-            write(supp, "# Supplement\n\nAudit supplement for the original study.\n")
+            write(supp, "# Supplement\n\nAudit supplement translating Stata's `mixed ... || study:` command.\n")
             long_para = " ".join(["methodological"] * 185) + "."
             long_note = "Note. " + " ".join(["detail"] * 85) + "."
             long_sent = "Word " + " ".join(["word"] * 37) + "."
@@ -1497,7 +1497,7 @@ assert q.repro_diagnostic_flagged_matching() == 1
             pre_results_pad = " ".join(["background"] * 1400) + "."
             write(ms_html, (
                 "<html><body><main>"
-                "<section id='abstract'><h1>Abstract</h1><p>" + " ".join(["summary"] * 170) + ".</p></section>"
+                "<section id='abstract'>\n<h1>Abstract</h1>\n<p>" + " ".join(["summary"] * 195) + ".</p>\n</section>"
                 "<section id='methods'><h1>2 Methods</h1>"
                 f"<p>{pre_results_pad}</p>"
                 f"<p>{long_para}</p>"
@@ -1535,8 +1535,12 @@ assert q.repro_diagnostic_flagged_matching() == 1
                 "A5: pipeline jargon in rendered main prose",
             ):
                 self.assertIn(expected_fragment, soft_details, f"Missing {expected_fragment!r} in:\n{soft_details}")
-            # Statements table ID T1-99 must NOT be counted as a main-text table ID.
+            # Statements table ID T1-99 must NOT be counted as a main-text table ID;
+            # 195-word abstract and backticked Stata `mixed` must NOT false-positive.
             self.assertNotIn("T1-99", soft_details)
+            self.assertNotIn("advisory evaluative term: mixed", soft_details)
+            self.assertNotIn("summary summary", soft_details)
+            self.assertEqual(res["metrics"]["manuscript/rendered/manuscript.html"]["paragraphs_over_175"], 3)
             m = res["metrics"]["manuscript/rendered/manuscript.html"]
             self.assertGreater(m["pre_results_whitespace_words"], 1350)
             self.assertGreaterEqual(m["main_table_internal_ids"], 2)

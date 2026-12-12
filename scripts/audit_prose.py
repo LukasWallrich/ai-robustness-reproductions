@@ -440,7 +440,9 @@ def audit(paths, rendered, verdicts, base=None):
             local_id = heading_id
             for line_text in plain.splitlines():
                 is_table_line = line_text.lstrip().startswith("|")
-                for sentence in re.split(r"(?<=[.!?])\s+", line_text):
+                protected_line = CODE_SPAN.sub(lambda m: m.group(0).replace(".", "\u0000"), line_text)
+                for raw_sentence in re.split(r"(?<=[.!?])\s+", protected_line):
+                    sentence = raw_sentence.replace("\u0000", ".")
                     if not sentence.strip():
                         continue
                     hits = list(id_regex.finditer(sentence))
@@ -485,11 +487,12 @@ def audit(paths, rendered, verdicts, base=None):
                     if not is_source:
                         continue
                     # Editorial word/phrase advisories for Step 6A/6E editing passes (always soft).
+                    unquoted = CODE_SPAN.sub("", sentence)
                     for pat in PATTERNS:
-                        for m in pat.finditer(sentence):
-                            if not literal_use(m, sentence):
+                        for m in pat.finditer(unquoted):
+                            if not literal_use(m, unquoted):
                                 flag(soft, "A5", path, f"advisory word/phrase: {m.group().strip()}")
-                    for m in re.finditer(r"\b(?:inconclusive|mixed|failed to (?:replicate|reproduce)|casts? doubt|undermines?)\b", sentence, re.I):
+                    for m in re.finditer(r"\b(?:inconclusive|mixed|failed to (?:replicate|reproduce)|casts? doubt|undermines?)\b", unquoted, re.I):
                         term = m.group().lower()
                         actual = expected.get(associated(m.start()), (None, None))[1]
                         ok = ((term == "inconclusive" and actual == "Indeterminate")
@@ -509,7 +512,6 @@ def audit(paths, rendered, verdicts, base=None):
                         if m.group() != "Robust" or not label_use:
                             flag(soft, "A5", path, f"advisory category-like word: {m.group()}")
                     if not is_table_line:
-                        unquoted = CODE_SPAN.sub("", sentence)
                         for m in re.finditer(r"\b(?:indeterminate|fragile)\b", unquoted):
                             if not (m.group() == "indeterminate" and hits):
                                 flag(soft, "A5", path, f"category word used in prose: {m.group()}")
@@ -650,7 +652,8 @@ def audit(paths, rendered, verdicts, base=None):
                 max_para_ws = 0
                 abs_norm = ""
                 if html_audit is not None:
-                    abs_norm = re.sub(r"\s+", " ", re.sub(r"^Abstract\b\s*", "", "".join(html_audit.abstract_parts), flags=re.I)).strip()
+                    abs_raw = re.sub(r"\s+", " ", "".join(html_audit.abstract_parts)).strip()
+                    abs_norm = re.sub(r"^Abstract\b\s*", "", abs_raw, flags=re.I).strip()
                 for pblock in re.split(r"\n\s*\n", prose_main_text):
                     pline = re.sub(r"\s+", " ", pblock).strip()
                     pwords = len(WORD.findall(pline))

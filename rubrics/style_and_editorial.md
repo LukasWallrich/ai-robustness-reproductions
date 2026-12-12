@@ -8,6 +8,7 @@ Four parts: (1) reader outcomes for title, abstract, and prose; (2) the main-tex
 
 ### 1.1 Title
 Write one declarative, finding-first title (aim for ≤ 18 words) stating what **this reproduction establishes**.
+- Favour one naturally phrased central finding; avoid stacked nouns or trying to squeeze every qualification and citation into the title.
 - Do not present a direction or caveat the original authors already printed as though this reproduction discovered it; when the update lies in the decision rule, estimation, or causal scope rather than the raw sign, say so.
 - Name the target population and design scope whenever omitting them would overgeneralise the finding.
 - Avoid stance titles (*"Challenging..."*, *"Revisiting..."*), redundant subtitles, and absence overclaims when intervals straddle zero.
