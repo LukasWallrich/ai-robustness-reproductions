@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Supplement: Stated Managerial Bias Consistently Reduces Worker Effort Across Analytical Checks in Heiserman and Simpson (2023), While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unresolved</title>
+<title>Supplement: Pooled Worker-Effort Reductions Under Stated Managerial Bias Withstand Analytical Checks in Five Online Experiments, While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unverified</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -2352,7 +2352,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Supplement: Stated Managerial Bias Consistently Reduces Worker Effort Across Analytical Checks in Heiserman and Simpson (2023), While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unresolved</h1>
+<h1 class="title">Supplement: Pooled Worker-Effort Reductions Under Stated Managerial Bias Withstand Analytical Checks in Five Online Experiments, While Causal Mediation and Self-Fulfilling Prophecy Claims Remain Unverified</h1>
 </div>
 
 
@@ -2372,7 +2372,7 @@ window.Quarto = {
 <section id="sec-supp-plan" class="level1 unnumbered">
 <h1 class="unnumbered">A. Registered Plan and Formal Scorecard</h1>
 <p>The pre-registered analysis plan (<code>protocol/tier1_plan.md</code>) and machine-readable specification (<code>protocol/checks.json</code>) were locked prior to unsealing the raw participant files; <a href="#stbl-lock" class="quarto-xref">Table S1</a> records the Git tag, commit hash, UTC timestamp, public GitHub release URL, and SHA-256 digests. Zero post-registration amendments were made, and zero third-party software-bug workarounds were required. Internal target IDs and plan tables reference PDF pages 1 to 9 of <span class="citation" data-cites="heiserman2023">Heiserman &amp; Simpson (<a href="#ref-heiserman2023" role="doc-biblioref">2023</a>)</span> (and PDF pages 10 to 12 for the Reporting Summary), whereas the main manuscript cites published <em>Nature Human Behaviour</em> pages 1890 to 1898 (journal page equals PDF page plus 1889; Supplementary Information printed pages equal supplement PDF pages minus one). <!-- allow-num: 256, 1, 9, 10, 12, 1890, 1898, 1889 --></p>
-<p>Every registered check uses a two-sided 95% directional rule oriented so that the claimed direction is positive, with rerun baseline estimate <span class="math inline">\(b_0\)</span> (interval width <span class="math inline">\(w_0\)</span>), alternative estimate <span class="math inline">\(b_1\)</span> and interval <span class="math inline">\([lo, hi]\)</span>, and fixed descriptive benchmark <span class="math inline">\(\delta = 0.5 \times |b_0|\)</span> (“half the rerun baseline estimate in this sample”, never a substantive smallest effect size of interest). <!-- allow-num: 0.5 --> Individual cells are classified deterministically by <code>scripts/claim_rules.py</code> as <code>holds</code> if <span class="math inline">\(lo &gt; 0\)</span> and <span class="math inline">\(b_1 \ge \delta\)</span>; <code>weakened_smaller</code> if <span class="math inline">\(lo &gt; 0\)</span> and <span class="math inline">\(b_1 &lt; \delta\)</span>; <code>weakened_uncertain</code> if <span class="math inline">\(lo \le 0 \le hi\)</span>, <span class="math inline">\(hi \ge \delta\)</span>, and <span class="math inline">\((hi - lo) \le 1.5 \times w_0\)</span>; <code>indeterminate</code> if <span class="math inline">\(lo \le 0 \le hi\)</span>, <span class="math inline">\(hi \ge \delta\)</span>, and <span class="math inline">\((hi - lo) &gt; 1.5 \times w_0\)</span> (or if a cell is infeasible); and <code>does_not_hold</code> if <span class="math inline">\(hi &lt; 0\)</span> or if the interval spans zero and excludes <span class="math inline">\(\delta\)</span>. <!-- allow-num: 0, 1.5 --> Each leg takes the weakest label among its required cells (all cells required for C1 and C3; single cell for C2). Claim-level ratings aggregate core legs sequentially by first match using the six-tier hierarchy in <a href="#stbl-hierarchy" class="quarto-xref">Table S2</a>; sensitivity checks (<code>T1-03</code> through <code>T1-08</code>, including prior-informed checks <code>T1-03</code> and <code>T1-07</code>) and retrospective diagnostics (<code>T2-01</code> through <code>T2-03</code>) never alter claim-level ratings. <a href="#stbl-summary" class="quarto-xref">Table S4</a> presents the formal claim-level scorecard, <a href="#stbl-claims" class="quarto-xref">Table S3</a> lists the four focal claims and their combination logic, <a href="#stbl-checks" class="quarto-xref">Table S5</a> gives the complete specification of all eight registered checks, and <a href="#stbl-choices" class="quarto-xref">Table S6</a> summarises the pre-result and final methodological positions on the eight contested original choices (<code>B1</code>–<code>B8</code>, none of which changed after observing results).</p>
+<p>Every registered check uses a two-sided 95% directional rule oriented so that the claimed direction is positive, with rerun baseline estimate <span class="math inline">\(b_0\)</span> (interval width <span class="math inline">\(w_0\)</span>), alternative estimate <span class="math inline">\(b_1\)</span> and interval <span class="math inline">\([lo, hi]\)</span>, and fixed descriptive benchmark <span class="math inline">\(\delta = 0.5 \times |b_0|\)</span> (“half the rerun baseline estimate in this sample”, never a substantive smallest effect size of interest). <!-- allow-num: 0.5 --> Individual cells are classified deterministically by <code>scripts/claim_rules.py</code> as <code>holds</code> if <span class="math inline">\(lo &gt; 0\)</span> and <span class="math inline">\(b_1 \ge \delta\)</span>; <code>weakened_smaller</code> if <span class="math inline">\(lo &gt; 0\)</span> and <span class="math inline">\(b_1 &lt; \delta\)</span>; <code>weakened_uncertain</code> if <span class="math inline">\(lo \le 0 \le hi\)</span>, <span class="math inline">\(hi \ge \delta\)</span>, and <span class="math inline">\((hi - lo) \le 1.5 \times w_0\)</span>; <code>indeterminate</code> if <span class="math inline">\(lo \le 0 \le hi\)</span>, <span class="math inline">\(hi \ge \delta\)</span>, and <span class="math inline">\((hi - lo) &gt; 1.5 \times w_0\)</span> (or if a cell is infeasible); and <code>does_not_hold</code> if <span class="math inline">\(hi &lt; 0\)</span> or if the interval spans zero and excludes <span class="math inline">\(\delta\)</span>. <!-- allow-num: 0, 1.5 --> Each leg takes the weakest label among its required cells (all cells required for C1 and C3; single cell for C2). Claim-level ratings aggregate core legs sequentially by first match using the six-tier hierarchy in <a href="#stbl-hierarchy" class="quarto-xref">Table S2</a>; sensitivity checks (<code>T1-03</code> through <code>T1-08</code>, including prior-informed checks <code>T1-03</code> and <code>T1-07</code>) and retrospective diagnostics (<code>T2-01</code> through <code>T2-03</code>) never alter claim-level ratings. <a href="#stbl-claims" class="quarto-xref">Table S3</a> lists the four focal claims and their combination logic, <a href="#stbl-summary" class="quarto-xref">Table S4</a> presents the formal claim-level scorecard, <a href="#stbl-checks" class="quarto-xref">Table S5</a> gives the complete specification of all eight registered checks, and <a href="#stbl-choices" class="quarto-xref">Table S6</a> summarises the pre-result and final methodological positions on the eight contested original choices (<code>B1</code>–<code>B8</code>, none of which changed after observing results).</p>
 <div id="stbl-lock" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-lock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2423,6 +2423,9 @@ Table S1: Registration record for the pre-registered robustness plan.
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Values are drawn from <code>results/verdicts.json</code> and <code>protocol/registration_release.json</code>. Both SHA-256 digests verified unchanged after execution (<code>standards_changed_since_lock</code> empty). <!-- allow-num: 256 --></p>
 </div>
 <div id="stbl-hierarchy" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -2482,6 +2485,9 @@ Table S2: Six-tier aggregation hierarchy applied sequentially to core legs (firs
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Applied mechanically by <code>scripts/verdict_engine.py</code> over core legs only. Sensitivity legs, changed-estimand checks, prior-informed equally defensible checks, and retrospective diagnostics never determine claim labels.</p>
 </div>
 <div id="stbl-claims" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -2543,6 +2549,9 @@ Table S3: Focal claims, published journal and PDF page locations, data availabil
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Claim wording and combination logic are frozen from <code>protocol/checks.json</code>. Published locations cite <em>Nature Human Behaviour</em> journal pages alongside PDF pages of <code>intake/paper.pdf</code>. Partial availability on C4 reflects twelve unreleased excluded managers in Study 6.</p>
 </div>
 <div id="stbl-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -2610,6 +2619,9 @@ Table S4: Formal claim-level scorecard: computational reproduction within tolera
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Reproduction counts cover computable printed targets per claim under the translated original-code rerun (Section B); Study 6 has 3 unavailable recruitment-count targets. Formal ratings follow <a href="#stbl-hierarchy" class="quarto-xref">Table S2</a> and travel with their full scope sentences from <code>results/verdicts.json</code>.</p>
 </div>
 <div id="stbl-checks" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -2730,6 +2742,9 @@ Table S5: Complete specification of all eight registered checks, standing, estim
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> Exact registered descriptions from <code>protocol/checks.json</code>. Core checks govern claim ratings in <a href="#stbl-summary" class="quarto-xref">Table S4</a>; separate checks are sensitivity or diagnostic analyses reported alongside focal claims. Checks overlapping <span class="citation" data-cites="torka2026">Torka et al. (<a href="#ref-torka2026" role="doc-biblioref">2026</a>)</span> are marked prior-informed and restricted to separate status.</p>
+</div>
 <div id="stbl-choices" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-choices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2839,6 +2854,9 @@ Table S6: Methodological positions on the eight contested original choices befor
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> Each contested choice (<code>B1</code>–<code>B8</code>) is counted once regardless of how many focal claims it touches. Positions rest on method and design alone (<code>results/verdicts.json</code> and <code>review/judgements.json</code>); zero positions changed after viewing empirical outcomes.</p>
+</div>
 </section>
 <section id="sec-supp-concordance" class="level1 unnumbered">
 <h1 class="unnumbered">B. Value-by-Value Concordance and Software Translation</h1>
@@ -2854,8 +2872,8 @@ Table S7: Stata 14.2 and Excel workbook to R 4.6.1 software and estimator mappin
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 26%">
-<col style="width: 73%">
+<col style="width: 23%">
+<col style="width: 76%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2873,7 +2891,7 @@ Table S7: Stata 14.2 and Excel workbook to R 4.6.1 software and estimator mappin
 <td style="text-align: left;"><code>stats::lm()</code> unweighted OLS with classical covariance and residual-df t inference</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>mixed y i.cond &amp;#124;&amp;#124; study:</code> and <code>estat df, method(residual)</code></td>
+<td style="text-align: left;"><code>mixed y i.cond ‖ study:</code> and <code>estat df, method(residual)</code></td>
 <td style="text-align: left;"><code>lme4::lmer(REML = FALSE)</code> Gaussian ML; joint observed Hessian via <code>numDeriv::hessian</code> (conditional boundary covariance when study variance = 0); normal z reference; residual df = N − rank</td>
 </tr>
 <tr class="even">
@@ -2881,7 +2899,7 @@ Table S7: Stata 14.2 and Excel workbook to R 4.6.1 software and estimator mappin
 <td style="text-align: left;"><code>stats::glm(poisson)</code> and <code>MASS::glm.nb()</code> with observed Hessian; base R 7-point adaptive Gauss–Hermite quadrature (<code>lme4::GHrule</code> + <code>nlminb</code> / L-BFGS-B retry) for mixed count models</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>khb reg z_ln_effort i.cond &amp;#124;&amp;#124; z_slope, disentangle</code></td>
+<td style="text-align: left;"><code>khb reg z_ln_effort i.cond ‖ z_slope, disentangle</code></td>
 <td style="text-align: left;">Three complete-case equations; helper residual variance divided by N (matching Stata <code>sureg</code> default); first-order product variance; normal z reference (verified against public <code>khb</code> source)</td>
 </tr>
 <tr class="even">
@@ -2898,7 +2916,7 @@ Table S7: Stata 14.2 and Excel workbook to R 4.6.1 software and estimator mappin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Preserved author-code errors and omissions</td>
-<td style="text-align: left;">Retained failing lines 232 &amp; 241 (invalid <code>&amp;#124;&amp;#124; study:</code> on <code>poisson</code>/<code>nbreg</code>), empty-sample <code>sktest</code> lines 303–304; added SI Table 25 work-outcomes composite t test omitted from do-file</td>
+<td style="text-align: left;">Retained failing lines 232 &amp; 241 (invalid <code>‖ study:</code> on <code>poisson</code>/<code>nbreg</code>), empty-sample <code>sktest</code> lines 303–304; added SI Table 25 work-outcomes composite t test omitted from do-file</td>
 </tr>
 </tbody>
 </table>
@@ -2906,6 +2924,9 @@ Table S7: Stata 14.2 and Excel workbook to R 4.6.1 software and estimator mappin
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Double vertical bars (<code>‖</code>) denote Stata’s <code>||</code> random-effects and <code>khb</code> separator syntax. Translation fidelity was audited against published tables, cached workbook cells, and public <code>khb</code> source formulas (<code>analysis/01_anchor/PATCHES.md</code>).</p>
 </div>
 <div id="stbl-causes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -3033,6 +3054,9 @@ Table S8: Key to attributed and unresolved causes referenced in Table S9.
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Cause keys (<code>K1</code>–<code>K25</code>) are generated directly from <code>results/concordance.json</code> attributions (<code>protocol/concordance_causes.yaml</code> and <code>results/tier2/T2-01.json</code> through <code>T2-02.json</code>). Every non-exact comparison in <a href="#stbl-concordance" class="quarto-xref">Table S9</a> carries at least one cause key.</p>
 </div>
 <div id="stbl-concordance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -4463,6 +4487,9 @@ Table S9: Value-by-value concordance of all 139 reported targets against the tra
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> Printed values derive from reconciled intake (<code>intake/original_values.yaml</code>); translated and recode columns come from <code>results/repro_anchor.json</code> and <code>results/repro_recode.json</code>. Cause keys map to <a href="#stbl-causes" class="quarto-xref">Table S8</a> (<code>—</code> denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked <code>Source record unavailable</code>.</p>
+</div>
 </section>
 <section id="sec-supp-results" class="level1 unnumbered">
 <h1 class="unnumbered">C. Full Results and Operational Specifications of Registered Checks</h1>
@@ -4720,7 +4747,7 @@ Table S10: Every labelled comparison across all eight registered checks, with re
 </figure>
 </div>
 <div class="exhibit-note">
-<p><em>Note.</em> In <code>T1-07</code>, cell estimates are reported as <span class="math inline">\(A - 0.5\)</span> in the positive direction (higher raw effort in the reference arm); all other cells are negative in the claimed direction. Benchmark <span class="math inline">\(\delta\)</span> equals half the same-sample rerun baseline estimate in each cell. All 19 cells passed primary verification gates. <!-- allow-num: 0.5 --></p>
+<p><em>Note.</em> In <code>T1-07</code>, cell estimates are reported as <span class="math inline">\(A - 0.5\)</span> in the positive direction (higher raw effort in the reference arm: control for the first two contrasts, advantaged for the third); all other cells are negative in the claimed direction. Benchmark <span class="math inline">\(\delta\)</span> equals half the same-sample rerun baseline estimate in each cell (descriptive only). All 19 cells passed primary verification gates without fallback (<code>results/tier1/T1-01.json</code>–<code>T1-08.json</code>, <code>results/verdicts.json</code>). <!-- allow-num: 0.5 --></p>
 </div>
 <div id="stbl-exclusions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -4765,7 +4792,7 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">34</td>
 <td style="text-align: left;">0</td>
 <td style="text-align: left;">0.0%</td>
-<td style="text-align: left;">= 1.000</td>
+<td style="text-align: left;">1.000</td>
 <td style="text-align: left;">6.74</td>
 <td style="text-align: left;">6.74</td>
 <td style="text-align: left;">Yes / Yes</td>
@@ -4801,7 +4828,7 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">30</td>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;">11.8%</td>
-<td style="text-align: left;">= .301</td>
+<td style="text-align: left;">.301</td>
 <td style="text-align: left;">6.83</td>
 <td style="text-align: left;">6.82</td>
 <td style="text-align: left;">Yes / Yes</td>
@@ -4837,7 +4864,7 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">23</td>
 <td style="text-align: left;">0</td>
 <td style="text-align: left;">0.0%</td>
-<td style="text-align: left;">= 1.000</td>
+<td style="text-align: left;">1.000</td>
 <td style="text-align: left;">2.57</td>
 <td style="text-align: left;">2.57</td>
 <td style="text-align: left;">Yes / Yes</td>
@@ -4873,7 +4900,7 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">91</td>
 <td style="text-align: left;">12</td>
 <td style="text-align: left;">11.7%</td>
-<td style="text-align: left;">= .307</td>
+<td style="text-align: left;">.307</td>
 <td style="text-align: left;">2.36</td>
 <td style="text-align: left;">2.38</td>
 <td style="text-align: left;">Yes / Yes</td>
@@ -4909,7 +4936,7 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 <td style="text-align: left;">178</td>
 <td style="text-align: left;">22</td>
 <td style="text-align: left;">11.0%</td>
-<td style="text-align: left;">= .124</td>
+<td style="text-align: left;">.124</td>
 <td style="text-align: left;">2.20</td>
 <td style="text-align: left;">2.20</td>
 <td style="text-align: left;">Yes / Yes</td>
@@ -4945,6 +4972,9 @@ Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus res
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> Counts cover all 1,183 assigned workers with observed effort (omitting the single unassigned Study 1 row). Fisher <em>p</em> tests independence of exclusion status across the three arms within each study (shown once per study on the control row). Retained and restored means are raw tokens in Studies 1–2 and natural-log number-search attempts in Studies 3–5 (<code>results/tier1/T1-03.json</code>).</p>
+</div>
 <div id="stbl-mediation-diag" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-mediation-diag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -4956,10 +4986,10 @@ Table S12: Secondary mediation diagnostics from <code>T1-02</code>, <code>T1-04<
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 3%">
-<col style="width: 30%">
+<col style="width: 32%">
 <col style="width: 8%">
 <col style="width: 24%">
-<col style="width: 32%">
+<col style="width: 31%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -4994,58 +5024,86 @@ Table S12: Secondary mediation diagnostics from <code>T1-02</code>, <code>T1-04<
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Advantaged PNIE / mean indirect</td>
-<td style="text-align: left;">−0.090 / −0.140</td>
-<td style="text-align: left;">[−0.191, 0.012] / [−0.215, −0.065]</td>
-<td style="text-align: left;">PNIE p = .083</td>
+<td style="text-align: left;">Advantaged PNIE</td>
+<td style="text-align: left;">−0.090</td>
+<td style="text-align: left;">[−0.191, 0.012]</td>
+<td style="text-align: left;">p = .083</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Disadvantaged PNIE / mean indirect</td>
-<td style="text-align: left;">−0.118 / −0.166</td>
-<td style="text-align: left;">[−0.251, 0.015] / [−0.261, −0.070]</td>
-<td style="text-align: left;">PNIE p = .081</td>
+<td style="text-align: left;">Advantaged mean natural indirect effect</td>
+<td style="text-align: left;">−0.140</td>
+<td style="text-align: left;">[−0.215, −0.065]</td>
+<td style="text-align: left;">Average of PNIE and TNIE</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02</td>
-<td style="text-align: left;">Studies 3–5 subset TNIE (n = 843): adv / dis</td>
-<td style="text-align: left;">−0.158 / −0.218</td>
-<td style="text-align: left;">[−0.273, −0.044] / [−0.365, −0.070]</td>
-<td style="text-align: left;">Both strictly negative</td>
+<td style="text-align: left;">Disadvantaged PNIE</td>
+<td style="text-align: left;">−0.118</td>
+<td style="text-align: left;">[−0.251, 0.015]</td>
+<td style="text-align: left;">p = .081</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">T1-02</td>
+<td style="text-align: left;">Disadvantaged mean natural indirect effect</td>
+<td style="text-align: left;">−0.166</td>
+<td style="text-align: left;">[−0.261, −0.070]</td>
+<td style="text-align: left;">Average of PNIE and TNIE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-02</td>
+<td style="text-align: left;">Studies 3–5 subset advantaged TNIE (n = 843)</td>
+<td style="text-align: left;">−0.158</td>
+<td style="text-align: left;">[−0.273, −0.044]</td>
+<td style="text-align: left;">Strictly negative</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T1-02</td>
+<td style="text-align: left;">Studies 3–5 subset disadvantaged TNIE (n = 843)</td>
+<td style="text-align: left;">−0.218</td>
+<td style="text-align: left;">[−0.365, −0.070]</td>
+<td style="text-align: left;">Strictly negative</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">T1-04</td>
 <td style="text-align: left;">Indirect-effect difference (dis − adv)</td>
 <td style="text-align: left;">−0.047</td>
 <td style="text-align: left;">[−0.078, −0.015]</td>
 <td style="text-align: left;">p = .003</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">T1-04</td>
 <td style="text-align: left;">Advantaged mediated share (Fieller set, B = 20,000)</td>
 <td style="text-align: left;">76.8%</td>
 <td style="text-align: left;">[34.0%, 320.9%]</td>
 <td style="text-align: left;">Bounded; overlaps 50%</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">T1-04</td>
 <td style="text-align: left;">Disadvantaged mediated share (Fieller set, B = 20,000)</td>
 <td style="text-align: left;">43.2%</td>
 <td style="text-align: left;">[22.7%, 75.2%]</td>
 <td style="text-align: left;">Bounded; overlaps 50%</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">T1-04</td>
 <td style="text-align: left;">Difference in mediated shares (dis − adv, pp)</td>
 <td style="text-align: left;">−33.5</td>
 <td style="text-align: left;">[−234.3, −0.2]</td>
 <td style="text-align: left;">Non-negative adv total draws: 0.42%</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">T1-05</td>
+<td style="text-align: left;">Shipped-score indirect on bridge, advantaged (n = 934)</td>
+<td style="text-align: left;">−0.151</td>
+<td style="text-align: left;">[−0.215, −0.088]</td>
+<td style="text-align: left;">Matches shipped all-rows fit</td>
+</tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05</td>
-<td style="text-align: left;">Shipped-score indirect on bridge (n = 934): adv / dis</td>
-<td style="text-align: left;">−0.151 / −0.199</td>
-<td style="text-align: left;">[−0.215, −0.088] / [−0.279, −0.118]</td>
+<td style="text-align: left;">Shipped-score indirect on bridge, disadvantaged (n = 934)</td>
+<td style="text-align: left;">−0.199</td>
+<td style="text-align: left;">[−0.279, −0.118]</td>
 <td style="text-align: left;">Matches shipped all-rows fit</td>
 </tr>
 <tr class="even">
@@ -5078,21 +5136,28 @@ Table S12: Secondary mediation diagnostics from <code>T1-02</code>, <code>T1-04<
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06</td>
-<td style="text-align: left;">Reward-level indirect effect: adv / dis</td>
-<td style="text-align: left;">+0.013 / −0.013</td>
-<td style="text-align: left;">[−0.056, 0.081] / [−0.080, 0.055]</td>
-<td style="text-align: left;">Both p = .713</td>
+<td style="text-align: left;">Reward-level indirect effect, advantaged</td>
+<td style="text-align: left;">+0.013</td>
+<td style="text-align: left;">[−0.056, 0.081]</td>
+<td style="text-align: left;">p = .713</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">T1-06</td>
+<td style="text-align: left;">Reward-level indirect effect, disadvantaged</td>
+<td style="text-align: left;">−0.013</td>
+<td style="text-align: left;">[−0.080, 0.055]</td>
+<td style="text-align: left;">p = .713</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">T1-06</td>
 <td style="text-align: left;">Mediator correlation r(slope, level)</td>
 <td style="text-align: left;">0.040</td>
 <td style="text-align: left;">Arms: −0.13 (ctrl), −0.43 (adv), 0.38 (dis)</td>
 <td style="text-align: left;">All |r| &lt; 0.95 gate</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">T1-06</td>
-<td style="text-align: left;">Confounding threshold rho* (ACME = 0)</td>
+<td style="text-align: left;">Confounding threshold ρ* (ACME = 0)</td>
 <td style="text-align: left;">0.160</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">Residual correlation eliminating linear indirect effects</td>
@@ -5104,10 +5169,13 @@ Table S12: Secondary mediation diagnostics from <code>T1-02</code>, <code>T1-04<
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> All diagnostics come from the pooled Studies 2–5 mediation sample (<em>n</em> = 939), except the Studies 3–5 subset (<em>n</em> = 843) and complete-profile bridge (<em>n</em> = 934). TNIE = total natural indirect effect; PNIE = pure natural indirect effect; pp = percentage points; ACME = average causal mediation effect (<code>results/tier1/T1-02.json</code>, <code>T1-04.json</code>, <code>T1-05.json</code>, <code>T1-06.json</code>).</p>
+</div>
 <div id="stbl-output" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S13: Studies 3–5 attempts versus preregistered correct searches across standardised ML mixed models, raw ML mixed models, negative-binomial models, and per-study OLS (<code>T1-08</code>, <em>n</em> = 844).
+Table S13: Studies 3–5 attempts versus preregistered correct searches across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (<code>T1-08</code>, <em>n</em> = 844).
 </figcaption>
 <div aria-describedby="stbl-output-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5207,6 +5275,9 @@ Table S13: Studies 3–5 attempts versus preregistered correct searches across s
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> Negative values denote lower attempts or fewer correct searches in the first-named arm. Standardised models use within-study SD units; unstandardised models are raw search counts; negative-binomial models report log-rate differences with study fixed effects (<code>FE</code>). Intervals are two-sided 95% confidence intervals (<code>results/tier1/T1-08.json</code>).</p>
+</div>
 <div id="stbl-accuracy" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5249,6 +5320,9 @@ Table S14: Mean per-attempt search accuracy (proportion correct) by study and co
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Computed across the real-effort analytic sample (<em>n</em> = 844) as mean ratio of correct searches to total attempts per participant (<code>results/tier1/T1-08.json</code>). Outcomes share participants with <a href="#stbl-output" class="quarto-xref">Table S13</a>.</p>
 </div>
 </section>
 <section id="sec-supp-tier2" class="level1 unnumbered">
@@ -5309,6 +5383,9 @@ Table S15: Retrospective diagnostic tickets opened after registration (<code>res
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> All three tickets are retrospective post-registration diagnostics executed after unsealing raw data; none alters any registered check or formal claim rating in <a href="#stbl-summary" class="quarto-xref">Table S4</a>.</p>
+</div>
 <div id="stbl-postlock" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-postlock-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5359,7 +5436,7 @@ Table S16: Post-lock triage of data-aware external review candidates (<code>prot
 <tr class="even">
 <td style="text-align: left;">PX-06</td>
 <td style="text-align: left;">Observational mediation causal attribution and unmeasured stress</td>
-<td style="text-align: left;">Untestable from released data; residual sensitivity rho* reported in T1-06</td>
+<td style="text-align: left;">Untestable from released data; residual sensitivity ρ* reported in T1-06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">PX-07</td>
@@ -5387,6 +5464,9 @@ Table S16: Post-lock triage of data-aware external review candidates (<code>prot
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Candidates <code>PX-01</code> through <code>PX-10</code> originated from ReviScope consistency findings classified as data-aware after one verification call fetched the live OSF file listing (Section E). None was promoted to a registered check. <!-- allow-num: 01, 10 --></p>
 </div>
 </section>
 <section id="sec-supp-considered" class="level1 unnumbered">
@@ -5461,6 +5541,9 @@ Table S17: Origin and blinding status of each registered check, attributing blin
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Memo authorship was blinded during Stage 2 synthesis and revealed after execution from <code>protocol/proposals/memo_map.json</code>. Prior-informed checks overlap <span class="citation" data-cites="torka2026">Torka et al. (<a href="#ref-torka2026" role="doc-biblioref">2026</a>)</span> and are restricted to sensitivity status. <!-- allow-num: 2 --></p>
 </div>
 <div id="stbl-considered" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -5581,6 +5664,9 @@ Table S18: Proposals and external candidates considered during planning and not 
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> Drawn verbatim from <code>protocol/checks.json</code> (<code>considered_not_run</code>). <code>MA</code>/<code>MB</code>/<code>MC</code> denote planning Memos A, B, and C; <code>X-01</code>–<code>X-10</code> denote outcome-blind ReviScope pre-lock candidates; <code>SC2</code>/<code>SC4</code> denote secondary claims in the registered plan.</p>
+</div>
 <div id="stbl-dissent" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-dissent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5656,10 +5742,13 @@ Table S19: Recorded planning disagreements and resolutions from <code>protocol/c
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> All twelve disagreements arose during Stage 2 blinded plan synthesis prior to unsealing raw outcome data and were adjudicated by the synthesis model (<code>2B</code>) before protocol lock. <!-- allow-num: 2 --></p>
+</div>
 </section>
 <section id="sec-supp-environment" class="level1 unnumbered">
 <h1 class="unnumbered">F. Environment, AI Roles, and CRediT Contributions</h1>
-<p><a href="#stbl-models" class="quarto-xref">Table S20</a> documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in <code>state/pipeline.json</code>. Downstream editorial review (<code>6A</code>–<code>6F</code>) and cold clean-room replay (<code>7</code>) are listed transparently as scheduled downstream stages rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst typst 0.15.1 (9dfd3a08). <a href="#stbl-packages" class="quarto-xref">Table S21</a> lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (<code>env/renv.lock</code>) and rendering library lockfile (<code>env/render/renv.lock</code>) are archived in the repository with restoration commands in <code>env/restore.sh</code> and <code>README.md</code>. <!-- allow-num: 7 --></p>
+<p><a href="#stbl-models" class="quarto-xref">Table S20</a> documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in <code>state/pipeline.json</code>. Downstream editorial review substages and cold clean-room replay (<code>7</code>) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). <a href="#stbl-packages" class="quarto-xref">Table S21</a> lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (<code>env/renv.lock</code>) and rendering library lockfile (<code>env/render/renv.lock</code>) are archived in the repository with restoration commands in <code>env/restore.sh</code> and <code>README.md</code>. <!-- allow-num: 7 --></p>
 <div id="stbl-models" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5697,70 +5786,6 @@ Table S20: AI models, providers, effort settings, stage status, and CRediT contr
 <td style="text-align: left;">Project administration, Supervision</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">2A-design</td>
-<td style="text-align: left;">antigravity</td>
-<td style="text-align: left;">gemini-4-neon</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Completed</td>
-<td style="text-align: left;">Methodology (design and theory threats)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2C</td>
-<td style="text-align: left;">antigravity</td>
-<td style="text-align: left;">gemini-4-neon</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Completed</td>
-<td style="text-align: left;">Validation (pre-registration audit)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">3B</td>
-<td style="text-align: left;">antigravity</td>
-<td style="text-align: left;">gemini-4-neon</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Completed</td>
-<td style="text-align: left;">Software, Validation (independent recode)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">4B</td>
-<td style="text-align: left;">antigravity</td>
-<td style="text-align: left;">gemini-4-neon</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Completed</td>
-<td style="text-align: left;">Validation (independent analysis audit)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">antigravity</td>
-<td style="text-align: left;">gemini-4-neon</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Active (current stage)</td>
-<td style="text-align: left;">Writing – original draft</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">6A</td>
-<td style="text-align: left;">antigravity</td>
-<td style="text-align: left;">gemini-4-neon</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
-<td style="text-align: left;">Writing – review &amp; editing (first editorial pass)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">6C</td>
-<td style="text-align: left;">antigravity</td>
-<td style="text-align: left;">gemini-4-neon</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
-<td style="text-align: left;">Writing – review &amp; editing (canonical accuracy revision)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">6E</td>
-<td style="text-align: left;">antigravity</td>
-<td style="text-align: left;">gemini-4-neon</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
-<td style="text-align: left;">Writing – review &amp; editing, Data curation (final polish &amp; packaging)</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">1A</td>
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.2-sol</td>
@@ -5769,20 +5794,20 @@ Table S20: AI models, providers, effort settings, stage status, and CRediT contr
 <td style="text-align: left;">Data curation, Software (environment)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">3A</td>
-<td style="text-align: left;">codex</td>
-<td style="text-align: left;">gpt-6.2-sol</td>
-<td style="text-align: left;">medium</td>
+<td style="text-align: left;">1B</td>
+<td style="text-align: left;">claudeAgent</td>
+<td style="text-align: left;">claude-opus-5-5</td>
+<td style="text-align: left;">high</td>
 <td style="text-align: left;">Completed</td>
-<td style="text-align: left;">Formal analysis (original-code rerun)</td>
+<td style="text-align: left;">Conceptualization (claims and targets)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">7</td>
-<td style="text-align: left;">codex</td>
-<td style="text-align: left;">gpt-6.2-sol</td>
-<td style="text-align: left;">medium</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
-<td style="text-align: left;">Validation (cold clean-room replay)</td>
+<td style="text-align: left;">2A-design</td>
+<td style="text-align: left;">antigravity</td>
+<td style="text-align: left;">gemini-4-neon</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Methodology (design and theory threats)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2A-data</td>
@@ -5793,60 +5818,12 @@ Table S20: AI models, providers, effort settings, stage status, and CRediT contr
 <td style="text-align: left;">Methodology (data-processing threats)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">4A</td>
-<td style="text-align: left;">codex</td>
-<td style="text-align: left;">gpt-6.3-astra</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Completed</td>
-<td style="text-align: left;">Formal analysis, Software, Visualization</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">6B</td>
-<td style="text-align: left;">codex</td>
-<td style="text-align: left;">gpt-6.3-astra</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
-<td style="text-align: left;">Writing – review &amp; editing (accuracy &amp; spine audit)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">1B</td>
-<td style="text-align: left;">claudeAgent</td>
-<td style="text-align: left;">claude-opus-5-5</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Completed</td>
-<td style="text-align: left;">Conceptualization (claims and targets)</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">2A-inference</td>
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-opus-5-5</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Methodology (inference threats)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2B</td>
-<td style="text-align: left;">claudeAgent</td>
-<td style="text-align: left;">claude-fable-5-2</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Completed</td>
-<td style="text-align: left;">Methodology (plan synthesis and registration)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">6D</td>
-<td style="text-align: left;">claudeAgent</td>
-<td style="text-align: left;">claude-fable-5-2</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
-<td style="text-align: left;">Writing – review &amp; editing (informed editorial review)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">6F</td>
-<td style="text-align: left;">claudeAgent</td>
-<td style="text-align: left;">claude-fable-5-2</td>
-<td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled (downstream)</td>
-<td style="text-align: left;">Validation (diff-scoped final gate)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">reviscope-reviewer</td>
@@ -5864,12 +5841,127 @@ Table S20: AI models, providers, effort settings, stage status, and CRediT contr
 <td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Validation (external review verification)</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">2B</td>
+<td style="text-align: left;">claudeAgent</td>
+<td style="text-align: left;">claude-fable-5-2</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Methodology (plan synthesis and registration)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2C</td>
+<td style="text-align: left;">antigravity</td>
+<td style="text-align: left;">gemini-4-neon</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Validation (pre-registration audit)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3A</td>
+<td style="text-align: left;">codex</td>
+<td style="text-align: left;">gpt-6.2-sol</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Formal analysis (original-code rerun)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3B</td>
+<td style="text-align: left;">antigravity</td>
+<td style="text-align: left;">gemini-4-neon</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Software, Validation (independent recode)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4A</td>
+<td style="text-align: left;">codex</td>
+<td style="text-align: left;">gpt-6.3-astra</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Formal analysis, Software, Visualization</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4B</td>
+<td style="text-align: left;">antigravity</td>
+<td style="text-align: left;">gemini-4-neon</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Validation (independent analysis audit)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">antigravity</td>
+<td style="text-align: left;">gemini-4-neon</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Writing – original draft</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6A</td>
+<td style="text-align: left;">antigravity</td>
+<td style="text-align: left;">gemini-4-neon</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
+<td style="text-align: left;">Writing – review &amp; editing (first editorial pass)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6B</td>
+<td style="text-align: left;">codex</td>
+<td style="text-align: left;">gpt-6.3-astra</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Writing – review &amp; editing (accuracy &amp; spine audit)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6C</td>
+<td style="text-align: left;">antigravity</td>
+<td style="text-align: left;">gemini-4-neon</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Writing – review &amp; editing (canonical accuracy revision)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6D</td>
+<td style="text-align: left;">claudeAgent</td>
+<td style="text-align: left;">claude-fable-5-2</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Writing – review &amp; editing (informed editorial review)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6E</td>
+<td style="text-align: left;">antigravity</td>
+<td style="text-align: left;">gemini-4-neon</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Writing – review &amp; editing, Data curation (final polish &amp; packaging)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6F</td>
+<td style="text-align: left;">claudeAgent</td>
+<td style="text-align: left;">claude-fable-5-2</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Validation (diff-scoped final gate)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">codex</td>
+<td style="text-align: left;">gpt-6.2-sol</td>
+<td style="text-align: left;">medium</td>
+<td style="text-align: left;">Scheduled (downstream)</td>
+<td style="text-align: left;">Validation (cold clean-room replay)</td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Roles are ordered chronologically by pipeline stage from <code>state/pipeline.json</code>. Stage 6 substage completion tracks recorded editorial artefacts in <code>review/editorial/</code>; human sign-off responsibilities remain pending until final release. <!-- allow-num: 6 --></p>
 </div>
 <div id="stbl-packages" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -5937,6 +6029,9 @@ Table S21: Primary pinned R analysis and reporting packages (complete 89-package
 </div>
 </div>
 </figure>
+</div>
+<div class="exhibit-note">
+<p><em>Note.</em> Versions are read directly from <code>env/packages.json</code> recorded at analysis runtime under R 4.6.1. Full dependency trees live in <code>env/renv.lock</code> and <code>env/render/renv.lock</code>.</p>
 </div>
 </section>
 <section id="references" class="level1 unnumbered">
