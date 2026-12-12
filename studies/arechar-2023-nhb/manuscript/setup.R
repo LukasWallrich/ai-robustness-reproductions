@@ -63,8 +63,86 @@ measure_name <- function(key) {
 }
 
 # Format estimate and CI concisely for tables (3 decimals default for regression slopes/ratios/AUCs)
-fmt_est_ci_short <- function(est, ci, digits = 3L) {
-  paste0(fmt_num(est, digits), " ", fmt_ci(ci, digits))
+fmt_est_ci_short <- function(est, ci, digits = 3L, preserve_tiny = FALSE) {
+  est_num <- .repro_number(est)
+  est_digits <- if (isTRUE(preserve_tiny) && est_num != 0 && abs(est_num) < 0.5 * 10^(-digits)) 5L else digits
+  paste0(fmt_num(est_num, est_digits), " ", fmt_ci(ci, digits))
+}
+
+# Format proportion and CI as percentages (for plain-English Abstract / summaries)
+fmt_pct_ci <- function(estimate, ci, digits = 1L, level = 95) {
+  ci <- unlist(ci)
+  paste0(fmt_pct(estimate, digits), ", ", level, "% CI [",
+         fmt_pct(ci[[1L]], digits), ", ", fmt_pct(ci[[2L]], digits), "]")
+}
+
+# Exact analytic participant and rating sums per T1-01 cell
+t1_01_n_participants <- function(cell) {
+  sum(vapply(t1_val("T1-01", cell, "countries"), function(r) as.numeric(r$participants), numeric(1)))
+}
+t1_01_n_ratings <- function(cell) {
+  sum(vapply(t1_val("T1-01", cell, "countries"), function(r) as.numeric(r$ratings), numeric(1)))
+}
+t1_01_id_n_range <- function() {
+  keys <- c("pref_thinking", "crt", "imp_accuracy", "evidence_cues", "democracy", "ind_resp")
+  vals <- vapply(keys, t1_01_n_participants, numeric(1))
+  c(min = min(vals), max = max(vals))
+}
+t1_01_id_ratings_range <- function() {
+  keys <- c("pref_thinking", "crt", "imp_accuracy", "evidence_cues", "democracy", "ind_resp")
+  vals <- vapply(keys, t1_01_n_ratings, numeric(1))
+  c(min = min(vals), max = max(vals))
+}
+t1_05_att_n_range <- function() {
+  keys <- c("pref_thinking", "crt", "imp_accuracy", "evidence_cues", "democracy", "ind_resp")
+  vals <- vapply(keys, function(k) {
+    sum(vapply(t1_val("T1-05", paste0(k, "_attentive_only"), "countries"),
+               function(r) as.numeric(r$participants), numeric(1)))
+  }, numeric(1))
+  c(min = min(vals), max = max(vals))
+}
+
+# Incremental SE inflation from adding shared-headline covariance on top of delta-method SEs
+t1_01_shared_over_delta_ratio <- function(treat = c("prompt", "tips")) {
+  treat <- match.arg(treat)
+  se_comb <- as.numeric(t1_val("T1-01", paste0(treat, "_delta_denominator"), "alternative", "se"))
+  se_delta <- as.numeric(t1_val("T1-02", paste0(treat, "_delta"), "alternative", "se"))
+  se_comb / se_delta
+}
+
+# Count T1-02 country intervals excluding zero (delta vs Fieller)
+t1_02_excl_zero_count <- function(cell, method = c("delta", "fieller")) {
+  method <- match.arg(method)
+  cs <- t1_val("T1-02", cell, "countries")
+  sum(vapply(cs, function(r) {
+    if (method == "delta") {
+      (as.numeric(r$R) - 1.959964 * as.numeric(r$delta_se)) > 0
+    } else {
+      as.numeric(r$fieller_lo) > 0
+    }
+  }, logical(1)))
+}
+
+t1_02_country_lo <- function(cell, cc, method = c("delta", "fieller")) {
+  method <- match.arg(method)
+  cs <- t1_val("T1-02", cell, "countries")
+  hit <- Filter(function(r) identical(r$country, cc), cs)
+  if (length(hit) != 1L) stop("Unknown T1-02 country: ", cc, call. = FALSE)
+  r <- hit[[1L]]
+  if (method == "delta") as.numeric(r$R) - 1.959964 * as.numeric(r$delta_se) else as.numeric(r$fieller_lo)
+}
+
+# Concordance anchor_vs_recode breakdown
+anchor_vs_recode_counts <- function() {
+  vals <- .b()$concordance$values
+  labels <- vapply(vals, function(x) as.character(x$anchor_vs_recode$label), character(1))
+  reasons <- vapply(vals, function(x) if (is.null(x$anchor_vs_recode$reason)) "" else as.character(x$anchor_vs_recode$reason), character(1))
+  list(
+    exact = sum(labels == "Exact"),
+    material = sum(labels == "Material discrepancy"),
+    method_incompat = sum(labels == "Not reproducible" & grepl("inconsistent estimation methods", reasons, fixed = TRUE)),
+    unavailable = sum(labels == "Not reproducible" & !grepl("inconsistent estimation methods", reasons, fixed = TRUE))
+  )
 }
 
 # Lookup flow arm row from T2-03
@@ -215,46 +293,53 @@ n_packages_pinned <- function() fmt_int(length(.b()$packages$packages))
 tbl_checks_main <- function() {
   plain <- list(
     `T1-01` = list(
-      threat = "All 16 countries rated the same 45 headlines, yet country estimates were pooled as independent.",
-      change = "Add shared-headline cross-country covariance to the pooled variance (alone and combined with delta-method ratio SEs)."
+      targets = "6 pooled associations & 2 interventions (C1-A, C2-A/B, C3-A/B)",
+      threat = "16 countries rated the same 45 headlines but were pooled as independent.",
+      change = "Add shared-headline cross-country covariance (alone and on top of delta SEs)."
     ),
     `T1-02` = list(
-      threat = "Relative intervention standard errors treat the estimated Sharing baseline as a known constant.",
-      change = "Replace fixed-denominator SEs with first-order delta-method ratio variances from the two-way clustered covariance matrix."
+      targets = "Prompt & Tips interventions (C3-A, C3-B)",
+      threat = "Ratio SEs treat the estimated Sharing baseline as fixed.",
+      change = "Use first-order delta-method ratio variances from two-way clustered covariances."
     ),
     `T1-03` = list(
-      threat = "Country qualifiers ('every', 'all', 'most') rest on point-estimate signs without per-country inference.",
-      change = "Evaluate per-country 95% intervals for 'every'/'all' (intersection–union) and 99.375% Bonferroni partial-conjunction intervals for 'most'."
+      targets = "Country qualifiers: 5 positive predictors & responsibility (C1-B, C2-C, C2-D)",
+      threat = "Country qualifiers rest on point-estimate signs without per-country inference.",
+      change = "Evaluate unpooled 95% intervals ('every'/'all') and 99.375% Bonferroni partial-conjunction intervals ('most')."
     ),
     `T1-04` = list(
-      threat = "Crowd-accuracy intervals reflect resampling crowds on one fixed 45-headline bank, not headline sampling.",
-      change = "Compute exact expected AUC by discrete convolution and add DeLong headline-sampling 95% intervals."
+      targets = "Crowd accuracy at 10 ratings (C4)",
+      threat = "Intervals resample crowds on one fixed 45-headline bank, not headlines.",
+      change = "Compute exact expected AUC by convolution with DeLong headline-sampling 95% CIs."
     ),
     `T1-05` = list(
-      threat = "Participants who failed the pre-task attention check were retained without adjustment.",
-      change = "Restrict to attentive participants or adjust for pre-task attentiveness and its interaction with veracity."
+      targets = "6 pooled associations (C1-A, C2-A/B)",
+      threat = "Pre-task attention failures were retained without adjustment.",
+      change = "Restrict to attentive raters or adjust for pre-task attentiveness (independent pooling)."
     ),
     `T1-06` = list(
-      threat = "Prompt mechanism correlations use ratio effects sharing the Sharing baseline and pool true with false headlines.",
-      change = "Correlate using raw Prompt effects, split Sharing-control halves, and partial correlations within headline veracity."
+      targets = "Prompt mechanism correlations (SC2)",
+      threat = "Fig. 5b uses ratios sharing the Sharing baseline; Fig. 5c pools veracities.",
+      change = "Use raw Prompt effects, split Sharing halves, and partial correlations within veracity."
     ),
     `T1-07` = list(
-      threat = "Intervention effects were printed as relative changes rather than pre-registered raw interactions and their difference.",
-      change = "Pool pre-registered raw 0–1 interactions and the direct Prompt-minus-Tips contrast on raw and relative scales."
+      targets = "Prompt, Tips & Prompt−Tips contrast (C3-A, C3-B)",
+      threat = "Relative effects replaced pre-registered raw interactions and their contrast.",
+      change = "Pool raw 0–1 interactions and paired Prompt−Tips contrasts on raw and relative scales (independent)."
     ),
     `T1-08` = list(
-      threat = "Four-category belief in God ('disbelief', 'unsure', 'no stance', 'belief') was entered linearly as a z-score.",
-      change = "Replace the linear term with category indicators interacted with veracity and compare the belief-versus-disbelief contrast."
+      targets = "Belief in God coding (SC3)",
+      threat = "Four-category belief item was entered linearly as a z-score.",
+      change = "Use category indicators interacted with veracity and compare belief vs. disbelief."
     )
   )
   .rows(.b()$plan$checks, function(x, n) {
     roles <- unique(vapply(x$legs, function(l) if (identical(l$role, "core")) "Core" else "Sensitivity", ""))
-    claims <- paste(vapply(x$legs, function(l) l$claim, ""), collapse = ", ")
     p <- plain[[x$id]]
     list(
       Check = x$id,
-      `Target claims` = claims,
-      `Assumption or threat tested` = p$threat,
+      `Target claims` = p$targets,
+      `Threat tested` = p$threat,
       `Analytical change` = p$change,
       Role = paste(roles, collapse = " / ")
     )
@@ -271,19 +356,19 @@ tbl_pooled_main <- function() {
     att <- t1_val("T1-05", paste0(k, "_attentive_only"), "alternative")
     adj <- t1_val("T1-05", paste0(k, "_attention_adjusted"), "alternative")
     data.frame(
-      `Estimand (unit)` = paste0(measure_name(k), " (0–1 / SD)"),
-      `Original rerun` = fmt_est_ci_short(anc$estimate, anc$ci, 3L),
-      `Primary correction` = fmt_est_ci_short(sh$estimate, sh$ci, 3L),
-      `GLS REML` = fmt_est_ci_short(gls$estimate, gls$ci, 3L),
-      `Sample restriction` = fmt_est_ci_short(att$estimate, att$ci, 3L),
-      `Alt. specification` = fmt_est_ci_short(adj$estimate, adj$ci, 3L),
+      `Estimand` = paste0(measure_name(k), " (0–1 / SD)"),
+      `Original rerun (indep.)` = fmt_est_ci_short(anc$estimate, anc$ci, 3L),
+      `Primary correction (shared HL)` = fmt_est_ci_short(sh$estimate, sh$ci, 3L),
+      `GLS REML (shared HL)` = fmt_est_ci_short(gls$estimate, gls$ci, 3L),
+      `Sample restriction (indep.)` = fmt_est_ci_short(att$estimate, att$ci, 3L),
+      `Alt. specification (indep.)` = fmt_est_ci_short(adj$estimate, adj$ci, 3L),
       check.names = FALSE, stringsAsFactors = FALSE
     )
   })
   int_specs <- list(
-    list(name = "Accuracy prompt (prop. of baseline)", t2_cell = "prompt_delta", t1_cell = "prompt_delta_denominator",
+    list(name = "Accuracy prompt*", t2_cell = "prompt_delta", t1_cell = "prompt_delta_denominator",
          raw_cell = "prompt_raw", t23 = "prompt"),
-    list(name = "Digital literacy tips (prop. of baseline)", t2_cell = "tips_delta", t1_cell = "tips_delta_denominator",
+    list(name = "Digital literacy tips*", t2_cell = "tips_delta", t1_cell = "tips_delta_denominator",
          raw_cell = "tips_raw", t23 = "tips")
   )
   int_rows <- lapply(int_specs, function(sp) {
@@ -291,14 +376,18 @@ tbl_pooled_main <- function() {
     comb <- t1_val("T1-01", sp$t1_cell, "alternative")
     gls <- t1_val("T1-01", sp$t1_cell, "gls_reml")
     raw <- t1_val("T1-07", sp$raw_cell, "alternative")
+    full_d <- t2_val("T2-03", "effects", sp$t23, "all", "delta")
     comp <- t2_val("T2-03", "effects", sp$t23, "complete", "delta")
     data.frame(
-      `Estimand (unit)` = sp$name,
-      `Original rerun` = fmt_est_ci_short(anc$estimate, anc$ci, 3L),
-      `Primary correction` = fmt_est_ci_short(comb$estimate, comb$ci, 3L),
-      `GLS REML` = fmt_est_ci_short(gls$estimate, gls$ci, 3L),
-      `Sample restriction` = paste0(fmt_est_ci_short(comp$estimate, comp$ci, 3L), "†"),
-      `Alt. specification` = paste0(fmt_est_ci_short(raw$estimate, raw$ci, 3L), "‡"),
+      `Estimand` = sp$name,
+      `Original rerun (indep.)` = fmt_est_ci_short(anc$estimate, anc$ci, 3L),
+      `Primary correction (shared HL)` = fmt_est_ci_short(comb$estimate, comb$ci, 3L),
+      `GLS REML (shared HL)` = fmt_est_ci_short(gls$estimate, gls$ci, 3L),
+      `Sample restriction (indep.)` = paste0(
+        fmt_est_ci_short(comp$estimate, comp$ci, 3L), "† (full: ",
+        fmt_est_ci_short(full_d$estimate, full_d$ci, 3L), ")"
+      ),
+      `Alt. specification (indep.)` = paste0(fmt_est_ci_short(raw$estimate, raw$ci, 3L), " (raw)‡"),
       check.names = FALSE, stringsAsFactors = FALSE
     )
   })
@@ -309,86 +398,85 @@ tbl_pooled_main <- function() {
 tbl_claims_summary_main <- function() {
   summaries <- list(
     `C1-A` = list(
-      short = "Pooled analytic style and accuracy motivations predict higher discernment",
-      orig = paste0("Four pooled slopes ", fmt_num(t1_val("T1-01", "crt", "anchor", "estimate"), 3L), " to ",
-                    fmt_num(t1_val("T1-01", "imp_accuracy", "anchor", "estimate"), 3L), " (all p < .001)"),
-      rev = paste0("All four remain positive under shared-headline SEs (×",
+      short = "Pooled analytic style & accuracy motivations (+)",
+      orig = paste0("4 slopes ", orig_val("p3_crt_b"), "–", orig_val("p4_imp_accuracy_b"), " (p < .001) [P/R]"),
+      rev = paste0("All 4 hold under shared-headline SEs (×",
                    fmt_num(t1_01_stat_range(c("pref_thinking", "crt", "imp_accuracy", "evidence_cues"), "se_ratio")[["min"]], 2L),
                    "–", fmt_num(t1_01_stat_range(c("pref_thinking", "crt", "imp_accuracy", "evidence_cues"), "se_ratio")[["max"]], 2L),
-                   ") and attention checks; post-task and ceiling limits remain")
+                   ") & attention checks; post-task/ceiling limits")
     ),
     `C1-B` = list(
-      short = "Analytic style and accuracy motivations hold in every country",
-      orig = "64/64 positive country point estimates",
-      rev = paste0(t1_03_label_count("T1-03-C1-B", "holds"), "/64 country 95% CIs exclude zero; ",
-                   t1_03_label_count("T1-03-C1-B", "indeterminate"), " cross zero (Argentina CRT & cues, Spain CRT)")
+      short = "Analytic style & motivations in every country",
+      orig = "64/64 positive signs [R]",
+      rev = paste0("2/4 complete (16/16); ", t1_03_label_count("T1-03-C1-B", "holds"), "/64 CIs > 0; ",
+                   t1_03_label_count("T1-03-C1-B", "indeterminate"), " wide CIs (>1.5× pooled) cross 0 (AR CRT/cues, ES CRT)")
     ),
     `C2-A` = list(
-      short = "Pooled valuing democracy predicts higher discernment",
-      orig = fmt_est_ci_short(t1_val("T1-01", "democracy", "anchor", "estimate"),
-                              t1_val("T1-01", "democracy", "anchor", "ci"), 3L),
-      rev = paste0("Shared-headline: ",
+      short = "Pooled importance of democracy (+)",
+      orig = paste0(fmt_est_ci_short(t1_val("T1-01", "democracy", "anchor", "estimate"),
+                                     t1_val("T1-01", "democracy", "anchor", "ci"), 3L), " [P/R]"),
+      rev = paste0("Shared-HL: ",
                    fmt_est_ci_short(t1_val("T1-01", "democracy", "alternative", "estimate"),
                                     t1_val("T1-01", "democracy", "alternative", "ci"), 3L),
-                   "; single post-task item limit remains")
+                   "; single post-task item limit")
     ),
     `C2-B` = list(
-      short = "Pooled individual responsibility predicts worse discernment",
+      short = "Pooled individual responsibility (−)",
       orig = paste0(fmt_est_ci_short(t1_val("T1-01", "ind_resp", "anchor", "estimate"),
-                                     t1_val("T1-01", "ind_resp", "anchor", "ci"), 3L),
-                    " (unsigned z printed)"),
-      rev = paste0("Shared-headline: ",
+                                     t1_val("T1-01", "ind_resp", "anchor", "ci"), 3L), " [P/R]"),
+      rev = paste0("Shared-HL: ",
                    fmt_est_ci_short(t1_val("T1-01", "ind_resp", "alternative", "estimate"),
                                     t1_val("T1-01", "ind_resp", "alternative", "ci"), 3L),
-                   "; post-task and U-shape limits remain")
+                   "; post-task & original U-shape limits")
     ),
     `C2-C` = list(
-      short = "Valuing democracy predicts higher discernment in all countries",
-      orig = paste0(t1_top("T1-03", "measures", "democracy", "sign_count"), "/16 positive point estimates"),
-      rev = paste0(t1_03_label_count("T1-03-C2-C", "holds"), "/16 country 95% CIs exclude zero; China crosses zero narrowly (",
+      short = "Importance of democracy in all countries",
+      orig = paste0(t1_top("T1-03", "measures", "democracy", "sign_count"), "/16 positive signs [R]"),
+      rev = paste0(t1_03_label_count("T1-03-C2-C", "holds"), "/16 CIs > 0; China crosses 0 narrowly (",
                    fmt_est_ci_short(t1_val("T1-03", "democracy_cn", "alternative", "estimate"),
-                                    t1_val("T1-03", "democracy_cn", "alternative", "ci"), 3L), ")")
+                                    t1_val("T1-03", "democracy_cn", "alternative", "ci"), 3L), ", ≤1.5× pooled)")
     ),
     `C2-D` = list(
-      short = "Individual responsibility predicts worse discernment in most countries",
-      orig = paste0(t1_top("T1-03", "measures", "ind_resp", "sign_count"), "/16 negative point estimates"),
-      rev = paste0(t1_03_label_count("T1-03-C2-D", "holds"), "/16 pass partial-conjunction test (Bonferroni p ",
+      short = "Individual responsibility in most countries",
+      orig = paste0(t1_top("T1-03", "measures", "ind_resp", "sign_count"), "/16 negative signs [R]"),
+      rev = paste0("Group partial-conjunction fails ≥9/16 (Bonf. p ",
                    fmt_p(t1_top("T1-03", "measures", "ind_resp", "bonferroni")),
-                   "; 95% PI crosses zero)")
+                   "; ", t1_03_label_count("T1-03-C2-D", "holds"), "/16 99.375% CIs < 0; orig. 95% PI crosses 0)")
     ),
     `C3-A` = list(
-      short = "Accuracy prompt improves sharing discernment (pooled)",
-      orig = fmt_est_ci_short(t1_val("T1-02", "prompt_delta", "anchor", "estimate"),
-                              t1_val("T1-02", "prompt_delta", "anchor", "ci"), 3L),
-      rev = paste0("Combined delta + shared-headline: ",
+      short = "Accuracy prompt raises sharing discernment",
+      orig = paste0(fmt_est_ci_short(t1_val("T1-02", "prompt_delta", "anchor", "estimate"),
+                                     t1_val("T1-02", "prompt_delta", "anchor", "ci"), 3L), " [P/R]"),
+      rev = paste0("Combined: ",
                    fmt_est_ci_short(t1_val("T1-01", "prompt_delta_denominator", "alternative", "estimate"),
                                     t1_val("T1-01", "prompt_delta_denominator", "alternative", "ci"), 3L),
-                   "; 95% PI crosses zero; unrecorded attrition limit")
+                   "; orig. 95% PI crosses 0; attrition limit")
     ),
     `C3-B` = list(
-      short = "Digital literacy tips improve sharing discernment (pooled)",
-      orig = fmt_est_ci_short(t1_val("T1-02", "tips_delta", "anchor", "estimate"),
-                              t1_val("T1-02", "tips_delta", "anchor", "ci"), 3L),
-      rev = paste0("Combined delta + shared-headline: ",
+      short = "Digital literacy tips raise sharing discernment",
+      orig = paste0(fmt_est_ci_short(t1_val("T1-02", "tips_delta", "anchor", "estimate"),
+                                     t1_val("T1-02", "tips_delta", "anchor", "ci"), 3L), " [P/R]"),
+      rev = paste0("Combined: ",
                    fmt_est_ci_short(t1_val("T1-01", "tips_delta_denominator", "alternative", "estimate"),
                                     t1_val("T1-01", "tips_delta_denominator", "alternative", "ci"), 3L),
-                   "; unrecorded attrition limit")
+                   "; orig. 95% PI ", fmt_ci(t1_top("T1-03", "measures", "tips", "prediction"), 3L), "; attrition limit")
     ),
     `C4` = list(
-      short = "Small crowds separate true from false headlines in all countries (AUC > 0.80 at k = 10)",
-      orig = "16/16 fixed-bank means > 0.80 at k = 10; 13/16 > 0.90 at k = 15",
-      rev = paste0(t1_03_label_count("T1-04-C4", "holds"), "/16 DeLong 95% CIs above 0.80 at k = 10 (India, Nigeria, Saudi Arabia cross 0.80); ",
-                   t1_top("T1-04", "k15_counts", "lower_above"), "/16 above 0.90 at k = 15")
+      short = "Small crowds separate headlines (AUC > 0.80, k = 10)",
+      orig = "16/16 means > 0.80 at k = 10 [P/R]; 13/16 > 0.90 at k = 15 [R, descr.]",
+      rev = paste0(t1_03_label_count("T1-04-C4", "holds"), "/16 DeLong CIs > 0.80 (IN, NG, SA cross 0.80); descr. k = 15: ",
+                   t1_top("T1-04", "k15_counts", "lower_above"), "/16 DeLong (",
+                   t1_04_k15_boot_above(0.90), "/16 boot.) > 0.90")
     )
   )
   do.call(rbind, lapply(claim_ids(), function(id) {
     s <- summaries[[id]]
     data.frame(
       Claim = id,
-      `Plain-English focal claim` = s$short,
+      `Focal claim` = s$short,
       `Original baseline` = s$orig,
       `Revised finding and open scope` = s$rev,
-      `Formal rating` = claim_field(id, "label"),
+      `Rating` = claim_field(id, "label"),
       check.names = FALSE, stringsAsFactors = FALSE
     )
   }))
@@ -421,18 +509,38 @@ tbl_lock_supp <- function() {
   )
 }
 
+tbl_summary_supp <- function() {
+  df <- tbl_summary()
+  names(df)[names(df) == "Reproduced"] <- "Printed targets reproduced"
+  qual_ids <- c("C1-B", "C2-C", "C2-D")
+  int_ids <- c("C3-A", "C3-B")
+  df$`Printed targets reproduced` <- ifelse(
+    df$Claim %in% qual_ids, paste0(df$`Printed targets reproduced`, "†"),
+    ifelse(df$Claim %in% int_ids, paste0(df$`Printed targets reproduced`, "‡"),
+           df$`Printed targets reproduced`)
+  )
+  df
+}
+
 tbl_claims_supp <- function() {
-  fmt_pages <- function(p) {
-    p_num <- as.integer(unlist(p))
-    j_prefix <- if (length(p_num) == 1L) "p. " else "pp. "
-    pdf_prefix <- if (length(p_num) == 1L) "PDF p. " else "PDF pp. "
-    paste0(j_prefix, paste(p_num + 1501L, collapse = ", "), " (", pdf_prefix, paste(p_num, collapse = ", "), ")")
-  }
+  loc_map <- c(
+    `C1-A` = "p. 1509 (PDF p. 8; statistics pp. 1504–1505, PDF pp. 3–4)",
+    `C1-B` = "pp. 1502, 1504 (PDF pp. 1, 3; Fig. 3 dots p. 1505)",
+    `C2-A` = "p. 1502 (PDF p. 1; statistics p. 1505, PDF p. 4)",
+    `C2-B` = "p. 1502 (PDF p. 1; statistics p. 1505, PDF p. 4)",
+    `C2-C` = "p. 1505 (PDF p. 4; explicit 'all countries'; Fig. 3 dots)",
+    `C2-D` = "pp. 1502, 1505 (PDF pp. 1, 4; Fig. 3 dots)",
+    `C3-A` = "pp. 1502, 1506 (PDF pp. 1, 5; Fig. 5a p. 1508)",
+    `C3-B` = "pp. 1502, 1506 (PDF pp. 1, 5; Fig. 5d p. 1508)",
+    `C4`   = "p. 1502 (PDF p. 1, broad claim); p. 1509 (PDF p. 8, Fig. 6 & thresholds 10/80%, 15/90% 'almost all')",
+    `SC2`  = "p. 1506 (PDF p. 5; Figs. 5b–c p. 1508)",
+    `SC3`  = "p. 1505 (PDF p. 4; repeated p. 1509, PDF p. 8)"
+  )
   sec <- lapply(.b()$plan$secondary_claims, function(x)
     list(id = x$id, text = x$text, page = x$page, logic = "Secondary claim; diagnostic only, no formal claim rating"))
   .rows(c(.b()$plan$claims, sec), function(x, n)
-    list(Claim = x$id, `Claim summary` = x$text, `Journal (PDF) location` = fmt_pages(x$page),
-         `Combination logic` = x$logic), "No claims")
+    list(Claim = x$id, `Claim summary` = x$text, `Original journal (PDF) location` = unname(loc_map[x$id]),
+         `Reproduction formal decision rule` = x$logic), "No claims")
 }
 
 tbl_translation_map <- function() {
@@ -459,7 +567,7 @@ tbl_translation_map <- function() {
       "DerSimonian–Laird random-effects pooling, normal Wald tests, Cochran Q (15 df), and `Heterogi` gamma 95% CI for I².",
       "Reproduces fixed-denominator ratio construction on fractional scale matching printed values.",
       "Reproduces all 12 Table S7 column 3 targets exactly; quadratic calls translated separately.",
-      "Replaces unreleased `CR.dta` with identical `CR.csv` fields; seed 3456 with R 3.6.1 RNG kinds; verified zero RNG-stream diff and < 1e-14 AUC diff against `AUC::auc`."
+      "Replaces unreleased `CR.dta` with corresponding `CR.csv` fields (unreleased `CR.dta` contents/row order unverifiable); seed 3456 with R 3.6.1 RNG kinds; verified zero RNG-stream diff and < 1e-14 AUC diff against `AUC::auc` on available CSV inputs."
     ),
     check.names = FALSE, stringsAsFactors = FALSE
   )
@@ -576,7 +684,7 @@ tbl_tier1_supp <- function() {
         Leg = k,
         Comparison = .pretty_cell_name(leg$check, cell),
         `Baseline rerun` = fmt_est_ci_short(anc$estimate, anc$ci, 3L),
-        `Registered alternative` = fmt_est_ci_short(alt$estimate, alt$ci, 3L),
+        `Registered alternative` = fmt_est_ci_short(alt$estimate, alt$ci, 3L, preserve_tiny = TRUE),
         Route = if (identical(leg$cells[[cell]]$evidence_status, "infeasible")) leg$cells[[cell]]$reason else leg$cells[[cell]]$route,
         Label = .clean_label(leg$cells[[cell]]$label),
         Basis = leg$basis,
@@ -634,21 +742,52 @@ tbl_crowds_supp <- function() {
       `k = 10 DeLong 95% CI` = fmt_ci(c10$ci, 3L),
       `k = 10 bootstrap 95% CI` = fmt_ci(c10$bootstrap_ci, 3L),
       `k = 15 exact AUC` = fmt_num(c15$estimate, 3L),
-      `k = 15 DeLong 95% CI` = fmt_ci(c15$ci, 3L),
-      `k = 15 bootstrap 95% CI` = fmt_ci(c15$bootstrap_ci, 3L),
+      `k = 15 strict / tie` = paste0(fmt_num(c15$strict, 3L), " / ", fmt_num(c15$ties, 3L)),
+      `k = 15 DeLong 95% CI` = fmt_ci(c15$ci, 4L),
+      `k = 15 bootstrap 95% CI` = fmt_ci(c15$bootstrap_ci, 4L),
       check.names = FALSE, stringsAsFactors = FALSE
     )
   }))
 }
 
 tbl_secondary_supp <- function() {
+  t1 <- .b()$tier1[["T1-01"]]
+  t2 <- .b()$tier1[["T1-02"]]
+  t3 <- .b()$tier1[["T1-03"]]
   t6 <- .b()$tier1[["T1-06"]]
   t7 <- .b()$tier1[["T1-07"]]
   t8 <- .b()$tier1[["T1-08"]]
+  id_n <- t1_01_id_n_range()
+  id_r <- t1_01_id_ratings_range()
+  att_n <- t1_05_att_n_range()
   rows <- list(
+    c("T1-01 (C1/C2)", "Complete-case Accuracy-arm analytic denominators across 6 predictor models",
+      paste0(fmt_int(id_n["min"]), "–", fmt_int(id_n["max"]), " participants (", fmt_int(id_r["min"]), "–", fmt_int(id_r["max"]), " ratings; full arm: ",
+             orig_val("p4_fig3_n_participants"), " / ", orig_val("p4_fig3_n_ratings"), ")")),
+    c("T1-01 (C3)", "Fixed-denominator GLS REML (shared headlines): Prompt / Tips",
+      paste0(fmt_est_ci_short(t1$cells$prompt_fixed_denominator$gls_reml$estimate, t1$cells$prompt_fixed_denominator$gls_reml$ci, 3L),
+             " / ", fmt_est_ci_short(t1$cells$tips_fixed_denominator$gls_reml$estimate, t1$cells$tips_fixed_denominator$gls_reml$ci, 3L))),
+    c("T1-02 (C3-A)", "REML with Hartung–Knapp 95% CI (independent): Prompt original / delta",
+      paste0(fmt_est_ci_short(t2$cells$prompt_delta$reml_knha$original$estimate, t2$cells$prompt_delta$reml_knha$original$ci, 3L),
+             " / ", fmt_est_ci_short(t2$cells$prompt_delta$reml_knha$delta$estimate, t2$cells$prompt_delta$reml_knha$delta$ci, 3L))),
+    c("T1-02 (C3-B)", "REML with Hartung–Knapp 95% CI (independent): Tips original / delta",
+      paste0(fmt_est_ci_short(t2$cells$tips_delta$reml_knha$original$estimate, t2$cells$tips_delta$reml_knha$original$ci, 3L),
+             " / ", fmt_est_ci_short(t2$cells$tips_delta$reml_knha$delta$estimate, t2$cells$tips_delta$reml_knha$delta$ci, 3L))),
+    c("T1-03 (C1/C2)", "Supplementary 95% prediction intervals (original independent DL): 5 positive predictors",
+      paste0("Thinking ", fmt_ci(t3$measures$pref_thinking$prediction, 3L),
+             "; CRT ", fmt_ci(t3$measures$crt$prediction, 3L),
+             "; Accuracy ", fmt_ci(t3$measures$imp_accuracy$prediction, 3L),
+             "; Cues ", fmt_ci(t3$measures$evidence_cues$prediction, 3L),
+             "; Democracy ", fmt_ci(t3$measures$democracy$prediction, 3L))),
+    c("T1-03 (C2/C3)", "Supplementary 95% prediction intervals (original independent DL): Responsibility / Prompt / Tips",
+      paste0("Resp. ", fmt_ci(t3$measures$ind_resp$prediction, 3L),
+             "; Prompt ", fmt_ci(t3$measures$prompt$prediction, 3L),
+             "; Tips ", fmt_ci(t3$measures$tips$prediction, 3L))),
+    c("T1-05 (C1/C2)", "Attentive-only analytic participant totals across 6 predictor models (min per country)",
+      paste0(fmt_int(att_n["min"]), "–", fmt_int(att_n["max"]), " participants (min country n = ", fmt_int(t1_05_min_n()), ")")),
     c("T1-06 (SC2)", "Fig. 5b: published ratio correlation (r, 16 countries)",
       fmt_est_ci_short(t6$cells$fig5b_raw_effect$anchor$estimate, t6$cells$fig5b_raw_effect$anchor$ci, 3L)),
-    c("T1-06 (SC2)", "Fig. 5b: mechanical baseline benchmark under constant absolute Prompt effect",
+    c("T1-06 (SC2)", "Fig. 5b: mechanical counterfactual correlation r(b5, κ/b1) under constant raw Prompt effect",
       fmt_est_ci_short(t6$mechanical$estimate, t6$mechanical$ci, 3L)),
     c("T1-06 (SC2)", "Fig. 5b: raw Prompt interaction (b6) vs. accuracy–sharing gap (b5)",
       fmt_est_ci_short(t6$cells$fig5b_raw_effect$alternative$estimate, t6$cells$fig5b_raw_effect$alternative$ci, 3L)),
@@ -657,8 +796,9 @@ tbl_secondary_supp <- function() {
     c("T1-06 (SC2)", "Fig. 5b: pre-registered OLS slope on gap (b6 ~ b1 + b5, 13 df)",
       paste0(fmt_est_ci_short(t1_06_reg("gap", "estimate"), c(t1_06_reg("gap", "lo"), t1_06_reg("gap", "hi")), 3L),
              ", p ", fmt_p(t1_06_reg("gap", "p")))),
-    c("T1-06 (SC2)", "Fig. 5c: published pooled headline correlation (45 headlines)",
-      fmt_est_ci_short(t6$cells$fig5c_within_veracity$anchor$estimate, t6$cells$fig5c_within_veracity$anchor$ci, 3L)),
+    c("T1-06 (SC2)", "Fig. 5c: pooled headline correlation (45 headlines; published relative / raw difference)",
+      paste0(fmt_est_ci_short(t6$cells$fig5c_within_veracity$anchor$estimate, t6$cells$fig5c_within_veracity$anchor$ci, 3L),
+             " / ", fmt_est_ci_short(t6$raw_pooled$estimate, t6$raw_pooled$ci, 3L))),
     c("T1-06 (SC2)", "Fig. 5c: partial correlation within headline veracity (relative / raw)",
       paste0(fmt_est_ci_short(t6$cells$fig5c_within_veracity$alternative$estimate, t6$cells$fig5c_within_veracity$alternative$ci, 3L),
              " / ", fmt_est_ci_short(t6$raw_partial$estimate, t6$raw_partial$ci, 3L))),
@@ -668,17 +808,19 @@ tbl_secondary_supp <- function() {
     c("T1-06 (SC2)", "Fig. 5c: true headlines only (15 items; relative / raw)",
       paste0(fmt_est_ci_short(t6$within$true$relative$estimate, t6$within$true$relative$ci, 3L),
              " / ", fmt_est_ci_short(t6$within$true$raw$estimate, t6$within$true$raw$ci, 3L))),
-    c("T1-07 (C3)", "Pre-registered raw-scale Prompt interaction (b6, 0–1 scale)",
+    c("T1-07 (C3)", "Pre-registered raw-scale Prompt interaction (b6, 0–1 scale, independent DL)",
       paste0(fmt_est_ci_short(t7$cells$prompt_raw$alternative$estimate, t7$cells$prompt_raw$alternative$ci, 3L),
              ", z = ", fmt_num(t7$cells$prompt_raw$alternative$statistic, 2L), ", p ", fmt_p(t7$cells$prompt_raw$alternative$p))),
-    c("T1-07 (C3)", "Pre-registered raw-scale Tips interaction (b7, 0–1 scale)",
+    c("T1-07 (C3)", "Pre-registered raw-scale Tips interaction (b7, 0–1 scale, independent DL)",
       paste0(fmt_est_ci_short(t7$cells$tips_raw$alternative$estimate, t7$cells$tips_raw$alternative$ci, 3L),
              ", z = ", fmt_num(t7$cells$tips_raw$alternative$statistic, 2L), ", p ", fmt_p(t7$cells$tips_raw$alternative$p))),
-    c("T1-07 (C3)", "Pre-registered Prompt minus Tips contrast (raw b6 − b7 / relative R6 − R7)",
+    c("T1-07 (C3)", "Prompt minus Tips paired contrast (raw b6 − b7 / relative R6 − R7; independent DL)",
       paste0(fmt_est_ci_short(t7$prompt_minus_tips$raw$pooled$estimate, t7$prompt_minus_tips$raw$pooled$ci, 3L),
-             " (p ", fmt_p(t7$prompt_minus_tips$raw$pooled$p), ") / ",
+             " (p ", fmt_p(t7$prompt_minus_tips$raw$pooled$p), ", Q = ", fmt_num(t7$prompt_minus_tips$raw$pooled$Q, 2L),
+             ", I² = ", fmt_pct(t7$prompt_minus_tips$raw$pooled$I2, 1L), ") / ",
              fmt_est_ci_short(t7$prompt_minus_tips$relative$pooled$estimate, t7$prompt_minus_tips$relative$pooled$ci, 3L),
-             " (p ", fmt_p(t7$prompt_minus_tips$relative$pooled$p), ")")),
+             " (p ", fmt_p(t7$prompt_minus_tips$relative$pooled$p), ", Q = ", fmt_num(t7$prompt_minus_tips$relative$pooled$Q, 2L),
+             ", I² = ", fmt_pct(t7$prompt_minus_tips$relative$pooled$I2, 1L), ")")),
     c("T1-08 (SC3)", "Belief in God: linear per-SD slope (all 16 countries)",
       fmt_est_ci_short(t8$original_per_sd$estimate, t8$original_per_sd$ci, 3L)),
     c("T1-08 (SC3)", "Belief vs. disbelief endpoint contrast (13 passing countries; Fallback F1)",
@@ -701,34 +843,60 @@ tbl_tier2_supp <- function() {
   t1 <- .b()$tier2[["T2-01"]]
   t2 <- .b()$tier2[["T2-02"]]
   t3 <- .b()$tier2[["T2-03"]]
+  p_od <- t1$interventions$prompt$original_se$DL
+  p_or <- t1$interventions$prompt$original_se$REML
+  p_dd <- t1$interventions$prompt$delta_se$DL
+  p_dr <- t1$interventions$prompt$delta_se$REML
+  t_od <- t1$interventions$tips$original_se$DL
+  t_or <- t1$interventions$tips$original_se$REML
+  t_dd <- t1$interventions$tips$delta_se$DL
+  t_dr <- t1$interventions$tips$delta_se$REML
+  r13 <- crowd_thresh_row(13, "first")
+  r14 <- crowd_thresh_row(14, "first")
+  r15 <- crowd_thresh_row(15, "first")
+  g14 <- crowd_thresh_row(14, "published_grid")
+  g15 <- crowd_thresh_row(15, "published_grid")
   data.frame(
     Ticket = c("T2-01", "T2-02", "T2-03"),
     Status = c(t1$status, t2$status, t3$status),
     Trigger = c(t1$trigger, t2$trigger, t3$trigger),
-    `Key typed results` = c(
-      paste0("Signed individual-responsibility z = ", fmt_num(t1$responsibility$signed, 3L),
-             " vs. unsigned print ", fmt_num(t1$responsibility$printed, 3L),
-             ". Crossing delta SE + REML on anchor inputs reproduces recode Prompt (",
-             fmt_est_ci_short(t1$interventions$prompt$delta_se$REML$estimate, t1$interventions$prompt$delta_se$REML$ci, 3L),
-             ", Q = ", fmt_num(t1$interventions$prompt$delta_se$REML$Q, 2L),
-             ", I² = ", fmt_num(t1$interventions$prompt$delta_se$REML$I2, 3L),
-             ") and Tips (",
-             fmt_est_ci_short(t1$interventions$tips$delta_se$REML$estimate, t1$interventions$tips$delta_se$REML$ci, 3L),
-             ", Q = ", fmt_num(t1$interventions$tips$delta_se$REML$Q, 2L), ")."),
-      paste0("Literal screener flags move ", fmt_int(t2$screening$literal_only),
-             " zero-rating rows from screened-out (", fmt_int(t2$screening$anchor$screened_out), " vs. ",
-             fmt_int(t2$screening$recode$screened_out), ") to no-ratings (", fmt_int(t2$screening$anchor$no_rating),
+    `Key typed results (summary of full saved JSON tables)` = c(
+      paste0("Original-vs-recode diagnostic (distinct from Tier 1): |z| of translated individual-responsibility z = ",
+             fmt_num(t1$responsibility$signed, 3L), " matches printed ", fmt_num(t1$responsibility$printed, 3L),
+             " at printed precision (recode z = ", fmt_num(recode_val("p4_ind_resp_z"), 3L), "). ",
+             "Crossed Prompt (DL/REML): fixed SE ", fmt_est_ci_short(p_od$estimate, p_od$ci, 3L), " / ",
+             fmt_est_ci_short(p_or$estimate, p_or$ci, 3L), " (I² gamma ", fmt_ci(p_od$gamma, 3L),
+             " vs. Q-profile ", fmt_ci(p_od$q_profile, 3L), "); delta SE ",
+             fmt_est_ci_short(p_dd$estimate, p_dd$ci, 3L), " / ", fmt_est_ci_short(p_dr$estimate, p_dr$ci, 3L),
+             " (I² = ", fmt_num(p_dr$I2, 3L), ", gamma ", fmt_ci(p_dr$gamma, 3L),
+             " vs. Q-profile ", fmt_ci(p_dr$q_profile, 3L), ", matching recode). ",
+             "Crossed Tips (DL/REML): fixed SE ", fmt_est_ci_short(t_od$estimate, t_od$ci, 3L), " / ",
+             fmt_est_ci_short(t_or$estimate, t_or$ci, 3L), "; delta SE ",
+             fmt_est_ci_short(t_dd$estimate, t_dd$ci, 3L), " / ", fmt_est_ci_short(t_dr$estimate, t_dr$ci, 3L),
+             " (I² = 0, gamma ", fmt_ci(t_dr$gamma, 3L), " vs. Q-profile ", fmt_ci(t_dr$q_profile, 3L), "). ",
+             "All six individual-difference REML refits on translated country inputs match recode at printed precision."),
+      paste0("Screening bridge: literal codebook flags shift ", fmt_int(t2$screening$literal_only),
+             " zero-rating rows (0 reverse shifts) from screened-out (", fmt_int(t2$screening$anchor$screened_out),
+             " vs. ", fmt_int(t2$screening$recode$screened_out), ") to no-ratings (", fmt_int(t2$screening$anchor$no_rating),
              " vs. ", fmt_int(t2$screening$recode$no_rating), ") with identical ", fmt_int(t2$screening$anchor$raters),
-             " raters. On the anchor crowd grid, reaching AUC > 0.90 requires k = ",
-             fmt_int(crowd_thresh_row(13, "first", "k")), " for 13/16 countries, k = ",
-             fmt_int(crowd_thresh_row(14, "first", "k")), " for 14/16, and k = ",
-             fmt_int(crowd_thresh_row(15, "first", "k")), " for 15/16."),
-      paste0("Pre-rating loss is ", fmt_pct(flow_arm("Prompt", "loss_before_first"), 2L), " in Prompt, ",
-             fmt_pct(flow_arm("Tips", "loss_before_first"), 2L), " in Tips, ",
-             fmt_pct(flow_arm("Accuracy", "loss_before_first"), 2L), " in Accuracy, and ",
-             fmt_pct(flow_arm("Sharing", "loss_before_first"), 2L), " in Sharing. Restricting to complete 20-rating responders gives delta-method Prompt ",
-             fmt_est_ci_short(t3$effects$prompt$complete$delta$estimate, t3$effects$prompt$complete$delta$ci, 3L),
-             " and Tips ", fmt_est_ci_short(t3$effects$tips$complete$delta$estimate, t3$effects$tips$complete$delta$ci, 3L), ".")
+             " raters. First observed crossings > 0.90 on translated 1,000-draw grid (conditional MC 95% CIs): 13/16 at k = ",
+             fmt_int(r13$k), " (", country_name(r13$country), " ", fmt_num(r13$estimate, 4L), " ", fmt_ci(r13$conditional_mc_ci, 4L),
+             "); 14/16 at k = ", fmt_int(r14$k), " (", country_name(r14$country), " ", fmt_num(r14$estimate, 4L), " ",
+             fmt_ci(r14$conditional_mc_ci, 4L), "; at k = 15: ", fmt_num(g14$estimate, 4L), " ", fmt_ci(g14$conditional_mc_ci, 4L),
+             "); 15/16 at k = ", fmt_int(r15$k), " (", country_name(r15$country), " ", fmt_num(r15$estimate, 4L), " ",
+             fmt_ci(r15$conditional_mc_ci, 4L), "; at k = 15: ", fmt_num(g15$estimate, 4L), " ", fmt_ci(g15$conditional_mc_ci, 4L), ")."),
+      paste0("Pre-rating loss: Prompt ", fmt_pct(flow_arm("Prompt", "loss_before_first"), 2L), ", Tips ",
+             fmt_pct(flow_arm("Tips", "loss_before_first"), 2L), ", Accuracy ",
+             fmt_pct(flow_arm("Accuracy", "loss_before_first"), 2L), ", Sharing ",
+             fmt_pct(flow_arm("Sharing", "loss_before_first"), 2L), ". Independent DL full-sample vs. complete 20-rating pairs — ",
+             "Prompt fixed SE: ", fmt_est_ci_short(t3$effects$prompt$all$fixed$estimate, t3$effects$prompt$all$fixed$ci, 3L),
+             " vs. ", fmt_est_ci_short(t3$effects$prompt$complete$fixed$estimate, t3$effects$prompt$complete$fixed$ci, 3L),
+             "; Prompt delta SE: ", fmt_est_ci_short(t3$effects$prompt$all$delta$estimate, t3$effects$prompt$all$delta$ci, 3L),
+             " vs. ", fmt_est_ci_short(t3$effects$prompt$complete$delta$estimate, t3$effects$prompt$complete$delta$ci, 3L),
+             "; Tips fixed SE: ", fmt_est_ci_short(t3$effects$tips$all$fixed$estimate, t3$effects$tips$all$fixed$ci, 3L),
+             " vs. ", fmt_est_ci_short(t3$effects$tips$complete$fixed$estimate, t3$effects$tips$complete$fixed$ci, 3L),
+             "; Tips delta SE: ", fmt_est_ci_short(t3$effects$tips$all$delta$estimate, t3$effects$tips$all$delta$ci, 3L),
+             " vs. ", fmt_est_ci_short(t3$effects$tips$complete$delta$estimate, t3$effects$tips$complete$delta$ci, 3L), ".")
     ),
     check.names = FALSE, stringsAsFactors = FALSE
   )
@@ -765,6 +933,24 @@ tbl_postlock_triage <- function() {
   )
 }
 
+tbl_considered_supp <- function() {
+  base_df <- tbl_considered()
+  extra <- data.frame(
+    Proposal = c(
+      "X-02: deployment operating accuracy, prevalence, and threshold error rates for crowds (registered plan §e)",
+      "X-03: intervention persistence, trial-number decay, and transfer to actual sharing (registered plan §e)",
+      "X-06: separating attention from deliberation or response norms in Prompt (registered plan §e)"
+    ),
+    `Reason not run` = c(
+      "Partly covered by T1-04 (headline-sampling uncertainty for comparable headlines); new deployment streams, prevalence, and threshold false-flagging rates cannot be tested in these data and are carried as limits.",
+      "Untestable design limit: headline presentation order is absent from the public release and sharing outcomes are immediate hypothetical survey ratings.",
+      "Untestable design limit: no process measure separates attention from deliberation or demand; T1-06 addresses only the correlational mechanism diagnostics."
+    ),
+    check.names = FALSE, stringsAsFactors = FALSE
+  )
+  rbind(base_df, extra)
+}
+
 tbl_dissent_supp <- function() {
   df <- tbl_dissent()
   df[] <- lapply(df, function(col) {
@@ -786,12 +972,15 @@ tbl_models_supp <- function() {
     `7` = "S7"
   )
   status_label <- function(r) {
+    if (identical(r, "reviscope-reviewer")) return("Partial review (some stages incomplete; Section E)")
+    if (identical(r, "reviscope-verifier")) return("Partial review (5 stages breached OSF blocklist; Section E)")
     st_key <- unname(role_stage[r])
     if (is.na(st_key) || is.null(stages[[st_key]])) return("Scheduled")
     st <- stages[[st_key]]$status
     if (identical(st, "completed")) return("Completed")
     if (identical(st_key, "S6") && identical(st, "in_progress")) {
-      if (r %in% c("coordinator", "6A")) return("In progress (Stage 6A)")
+      if (r %in% c("6A", "6B")) return("Completed")
+      if (r %in% c("coordinator", "6C")) return("In progress (Stage 6C)")
       return("Scheduled (Step 6)")
     }
     if (identical(st, "in_progress")) return("In progress")
@@ -921,6 +1110,6 @@ plot_interventions_by_country <- function() {
     if (i == 1) abline(v = 1, col = "white", lwd = 4)
   }
   mtext("Relative change in sharing discernment (proportion of Sharing baseline)", side = 1, line = 1.7, cex = 0.92)
-  mtext("Solid: delta-method 95% CIs; dashed: Fieller 95% CIs. Open circles include zero.",
+  mtext("Solid: delta-method 95% CIs; dashed: Fieller 95% CIs. Open circles: delta-method CI includes zero.",
         side = 1, line = 2.95, cex = 0.78, col = grey)
 }

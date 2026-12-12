@@ -1,4 +1,4 @@
-Pooled COVID-19 Misinformation Findings Hold Across 16 Convenience Panels After Statistical Corrections in Arechar et al. (2023), Whereas Country-Specific and Crowd-Accuracy Thresholds Remain Unresolved
+Pooled Truth-Discernment Associations and Sharing-Intention Effects Hold Across 16 Convenience Panels in Arechar et al. (2023), Whereas Universal, Majority-Country, and Fresh-Headline Crowd Guarantees Remain Unresolved
 
  
 Author
@@ -44,15 +44,15 @@ robustness reproduction, computational reproducibility, misinformation, cross-cu
 
 Abstract
 
-Arechar et al. (2023b) conducted a 16-country survey experiment among 34,286 social media users rating 45 COVID-19 headlines, concluding in their abstract that analytic style, accuracy motivations, democratic values, two sharing interventions, and layperson crowds succeed broadly whereas endorsing individual responsibility predicts worse discernment in most countries. Translating the released Stata script into R and rerunning the crowd analysis reproduced 79 of 81 computable printed values with zero diagnostic or convergence failures, and an independent recode supported the same pooled conclusions; fixing a script error that omitted baseline uncertainty from intervention ratio standard errors modestly lowered pooled estimates without reversing their direction. Jointly correcting ratio variance and shared-headline cross-country dependence kept the accuracy prompt (0.155, 95% CI [0.078, 0.233]), digital literacy tips (0.071, 95% CI [0.030, 0.112]), and all six pooled predictor associations clearly intact. By contrast, although fixed-bank point estimates held, adding headline-sampling uncertainty left crowd accuracy unresolved against 0.80 in three countries, and per-country testing confirmed individual responsibility in only 5 of 16 countries alongside four narrowly unresolved positive-predictor comparisons. Together, the evidence upholds average patterns in these convenience panels while leaving country-level and crowd-deployment thresholds unestablished.
+Arechar et al. (2023b) surveyed 34,286 social media users across 16 convenience panels, each rating up to 20 of 45 COVID-19 headlines, concluding that analytic style, accuracy motivations, and valuing democracy predict better accuracy discernment, favouring individual responsibility over government support predicts worse discernment in most countries, two interventions raise hypothetical sharing discernment over a Sharing control, and small crowds separate true from false headlines everywhere. Rerunning translated scripts reproduced 79 of 81 computable printed values with zero diagnostic or convergence failures, and an independent recode supported the same pooled conclusions; fixing a ratio-variance error reweighted countries and slightly lowered pooled intervention estimates without reversing direction. Under pre-registered checks, all six pooled associations survived shared-headline dependence, and jointly correcting ratio variance and shared-headline dependence kept the accuracy prompt (15.5%, 95% CI [7.8%, 23.3%] of Sharing baseline) and digital literacy tips (7.1%, 95% CI [3.0%, 11.2%]) positive. Fixed-bank expected AUC at 10 ratings exceeded 0.80 in all 16 panels, yet headline-sampling uncertainty left three countries open; per-country testing left individual responsibility unresolved as a majority claim (14 negative estimates, 5 intervals excluding zero) alongside four unresolved positive-predictor comparisons. Together, the evidence supports average patterns in these panels while leaving universal or majority country claims and fresh-headline crowd thresholds open.
 
 1 Introduction
 
-Most experimental research on why people believe or share online misinformation comes from the United States and Western Europe. Arechar et al. (2023b) addressed that geographic imbalance with a survey experiment across 16 countries on 6 continents (34,286 participants; 676,605 ratings) using COVID-19 news headlines. In their abstract and conclusions, the authors reported four headline findings: analytic cognitive style and accuracy motivations predicted better truth discernment in every country; valuing democracy predicted better discernment in all countries while endorsing individual responsibility predicted worse discernment in most countries; a subtle accuracy prompt and four digital literacy tips both improved sharing discernment across countries; and small crowds of laypeople distinguished true from false headlines with high accuracy in all countries.
+Most experimental research on online misinformation comes from the United States and Western Europe. Arechar et al. (2023b) addressed that imbalance with a survey experiment across 16 countries on 6 continents (34,286 participants; 676,605 ratings) using COVID-19 headlines. In their abstract and conclusions, the authors reported four headline findings: analytic cognitive style and accuracy motivations predicted better truth discernment in every country; valuing democracy predicted better discernment in all countries while endorsing individual responsibility over government support predicted worse discernment in most countries; a subtle accuracy prompt and four digital literacy tips improved sharing discernment across countries; and small layperson crowds distinguished true from false headlines with high accuracy everywhere.
 
-Three statistical features of the original analysis motivate an independent robustness reproduction. First, every country rated the same 45 headlines (15 true, 30 false), and each country regression clustered standard errors on headline to treat stimuli as sampled; yet the second-stage meta-analysis pooled the 16 country estimates as statistically independent, omitting cross-country covariance from shared stimuli (Gleser & Olkin, 2009; Hedges et al., 2010; Judd et al., 2012). Second, the printed intervention effects are ratios dividing each country’s treatment interaction by estimated baseline sharing discernment, yet the released script divided only the numerator standard error by that baseline, ignoring denominator variance and numerator–denominator covariance (Fieller, 1954). Third, country-level qualifiers (“in every”, “in all”, and “in most countries”) rested solely on point-estimate signs without per-country inference, and crowd-accuracy intervals reflected random crowd resampling on the fixed 45-headline bank without headline-sampling uncertainty. Prior follow-up work comprised a competing-interests correction with no empirical changes (Arechar et al., 2023a) and an Institute for Replication comment (Le Foll et al., 2025) that reimplemented main figures in R, noted Stata 18 compatibility issues requiring participant-only clustering in their Stata run, and flagged documentation and pre-registration gaps including missing trial order.
+Three statistical features motivate an independent robustness reproduction. First, every country rated the same 45 headlines and clustered standard errors on headline to treat stimuli as sampled, yet second-stage meta-analysis pooled the 16 countries as independent, omitting cross-country covariance from shared stimuli (Gleser & Olkin, 2009; Hedges et al., 2010; Judd et al., 2012). Second, printed intervention effects divide each country’s treatment interaction by estimated baseline sharing discernment, yet the released script divided only the numerator standard error by that baseline, omitting denominator variance and numerator–denominator covariance (Fieller, 1954). Third, country qualifiers (“every”, “all”, “most”) rested on point-estimate signs without per-country inference, and crowd-accuracy intervals reflected crowd resampling on the fixed headline bank without headline-sampling uncertainty. Prior follow-up comprised a competing-interests correction (Arechar et al., 2023a) and an Institute for Replication comment (Le Foll et al., 2025) reimplementing figures in R, noting Stata 18 compatibility workarounds, and flagging missing trial order and pre-registration gaps.
 
-We therefore performed a computational reproduction (translating the released Stata script into R and rerunning the crowd script on the public dataset), an independent blind recode, and eight pre-registered robustness checks. Reproducibility proved high across computable targets, and correcting both statistical defects left every pooled predictor association and both pooled sharing interventions clearly intact. Formal uncertainty quantification nevertheless narrowed the study’s geographic and crowd-deployment guarantees, leaving several individual country claims and fixed-bank crowd thresholds unresolved.
+We therefore performed a computational reproduction, an independent blind recode, and eight pre-registered robustness checks. Reproducibility proved high across computable targets, and correcting both statistical defects left every pooled association and both sharing interventions intact, while formal uncertainty quantification left universal and majority country claims and fresh-headline crowd thresholds unresolved.
 
 2 Original Study and Registered Robustness Plan
 
@@ -62,33 +62,25 @@ Arechar et al. (2023b) fielded their online survey between 22 February and 25 Ap
 
 The public dataset (CR.csv) establishes one shared sample flow bridging both our translated rerun and independent recode (pp. 1510–1511):
 
-Starts and screening: Of 54,757 survey starts, the authors’ script classified 20,216 rows lacking a pre-task attention flag as screened out and 255 further rows as non-raters. Literal codebook screening flags shift 78 zero-rating dropouts between those two categories (20,138 screened out; 333 non-raters) without altering the analysed sample.
+Starts and screening: Of 54,757 survey starts, the released script proxied screening with a missing pre-task attention flag (20,216 screened out; 255 non-raters), whereas our recode applied literal codebook screener and social-media flags (20,138 screened out; 333 non-raters). Both differ from unlogged pre-export screening events and from passing the in-survey pre-task attention check itself. A retrospective reconciliation confirmed that 78 zero-rating dropouts shift between those categories while leaving analysed raters identical (Table S12).
 
-Analysed sample: Both rules yield the identical 34,286 analysed participants and 676,605 ratings, comprising 33,480 complete 20-rating responders (minimum 1,928 per country) and 806 partial responders.
+Analysed sample: Both rules yield the same 34,286 analysed participants and 676,605 ratings, including 33,480 complete 20-rating responders (minimum 1,928 per country) and 806 partial responders.
 
-Shared arm denominators: All six focal individual-difference models, the secondary belief-in-God analysis, and crowd-accuracy analyses draw on the exact same Accuracy arm (8,527 participants; 167,725 ratings; p. 1505) and the same 45 headlines. Likewise, Prompt and Tips share the same Sharing control arm (8,631 raters; 170,511 ratings) and headline bank.
+Overlapping source pools and analytic denominators: Original Fig. 3 totals (8,527 participants; 167,725 ratings; p. 1505) are Accuracy-arm totals used in full by crowd accuracy. Listwise deletion produces complete-case analytic denominators of 8,041 participants (160,820 ratings) each for thinking preference, CRT, and importance of accuracy, 7,898 (157,960) for cues, 7,992 (159,840) for democracy, and 8,006 (160,120) for responsibility; categorical belief contrasts further restrict to passing countries (Section 4.5). Predictors are standardised within country across screened respondents with observed pre-task attention flags before any restriction (preserved in the attentive-only check). Because all six focal associations, belief in God, and crowd accuracy reuse the same Accuracy-arm ratings and 45 headlines, and Prompt and Tips share Sharing control participants (8,631 raters; 170,511 ratings), agreements across models reuse one study without independent sample corroboration or supplied inter-outcome correlations.
 
-Ratings were rescaled linearly to a 0–1 scale, defining truth discernment as the true-minus-false mean difference (pp. 1504–1506). Per-country linear regressions in the Accuracy arm predicted perceived accuracy from veracity interacted with each within-country z-scored predictor, adjusting for age, sex, college degree, socio-economic status, their veracity interactions, and quadratic age and socio-economic terms, with two-way cluster-robust standard errors on participant and headline (Cameron et al., 2011; Petersen, 2009), pooled by DerSimonian–Laird random-effects meta-analysis (DerSimonian & Laird, 1986). Throughout this report, predictor slopes express change in discernment on the 0–1 scale per within-country SD, retaining negative signs for individual responsibility and belief in God. Four-arm intervention regressions without controls estimated baseline Sharing discernment, \(D\), and veracity-by-treatment interactions, \(B\), pooling the proportional change \(R = B / D\) (printed as proportions in text, such as 0.171 for 17.1%, and plotted as percentages in Fig. 5). Crowd accuracy averaged ROC AUC across 1,000 resampled crowds per headline per country (Supplementary Section 1.4, p. 11) and is reported on the 0–1 scale, where 0.80 equals 80% and 0.90 equals 90%.
+Ratings were rescaled linearly to 0–1, defining truth discernment as the true-minus-false mean difference (pp. 1504–1506). Per-country OLS models in the Accuracy arm predicted accuracy from veracity interacted with each within-country z-scored predictor, adjusting for age, sex, college degree, socio-economic status, their veracity interactions, and quadratic age and socio-economic terms, with two-way cluster-robust standard errors on participant and headline (Cameron et al., 2011; Petersen, 2009), pooled by DerSimonian–Laird random-effects meta-analysis (DerSimonian & Laird, 1986). Predictor slopes express 0–1 discernment change per within-country SD, retaining negative signs for individual responsibility and belief in God. Four-arm intervention models without controls estimated baseline Sharing discernment, \(D\), and treatment interactions, \(B\), pooling \(R = B / D\); text reports proportions such as 0.171 for 17.1%, whereas Fig. 5 plots percentages. Crowd accuracy averaged ROC AUC across 1,000 resampled crowds per headline per country (Supplementary Section 1.4, p. 11) on the 0–1 scale, where 0.80 equals 80% and 0.90 equals 90%.
 
-The original authors acknowledged several design boundaries across journal pp. 1503–1511: over-educated convenience samples, a single pool of 45 clear-cut COVID-19 headlines with unmeasured familiarity differences, hypothetical sharing, minimal literacy tips, country-specific omissions of non-essential items, and post-hoc selection of the crowd analysis and 19 of 20 predictors (only the three-item Cognitive Reflection Test, CRT, was pre-registered; p. 1504). All focal data are open on OSF (https://osf.io/g65qu/); no controlled-access dataset underlies any focal target (the MIT exemption on p. 1512 concerns human-subjects review). Headline presentation order, raw pre-export screening logs, item-level CRT answers, external national benchmarks, and R scripts for Supplementary Tables S6B–C were not released.
+Arechar et al. (2023b) acknowledged several design boundaries (pp. 1503–1511): over-educated convenience panels, 45 clear-cut COVID-19 headlines with unmeasured familiarity differences, hypothetical sharing, minimal tips, country-specific item omissions, and post-hoc selection of the crowd analysis and 19 of 20 predictors (only the three-item CRT was pre-registered; p. 1504). All focal data are open on OSF (https://osf.io/g65qu/); no controlled-access dataset underlies any focal target (the MIT exemption under Ethics on p. 1511, beside Data and Code availability, concerns human-subjects review rather than data access). Presentation order, raw pre-export screening logs, item-level CRT answers, national benchmarks, and R scripts for Supplementary Tables S6B–C were not released.
 
 2.2 Blinded Planning, Reference Bases, and Decision Rules
 
-An AI agent team orchestrated through T3 Code planned, executed, audited, and authored this reproduction using separated models across workflow stages (Supplement Section F). Before opening CR.csv, three independent planning models reviewed the article, supplement, schema summary, static code, and prior-knowledge record (Arechar et al., 2023a; Le Foll et al., 2025), alongside an external paper-only review engine (ReviScope v0.5.0a1). Auditing all 1,078 logged ReviScope tool calls showed 67 of 92 eligible findings stayed outcome-blind, whereas five verification stages fetched OSF files and contaminated 25 findings; those contaminated candidates were quarantined from planning and routed exclusively to post-registration diagnostic triage (Supplement Section E). A synthesis model assembled the eight-check plan, which passed an independent synthetic-data audit and was registered via Git tag and GitHub release on 2026-12-12 before data were opened, with zero amendments (Supplement Section A).
+An AI agent team orchestrated through T3 Code planned, executed, audited, and authored this reproduction using role-separated agents with restricted information access across workflow stages, though some model families recurred across stages (Supplement Section F). Before opening CR.csv, three planning models reviewed the article, supplement, schema summary, static code, and prior-knowledge record (Arechar et al., 2023a; Le Foll et al., 2025), alongside an external paper-intended review engine (ReviScope v0.5.0a1). Auditing all 1,078 ReviScope tool calls showed 67 of 92 findings stayed outcome-blind, whereas five verification stages fetched OSF files and contaminated 25 findings; those contaminated candidates were quarantined to post-registration triage (Supplement Section E). A synthesis model assembled the eight-check plan, which passed synthetic-data audit and was registered via Git tag and GitHub release on 2026-12-12 before data were opened, with zero amendments (Supplement Section A).
 
-To keep comparisons unambiguous, we distinguish four reference bases throughout:
+We distinguish four reference bases throughout. Published values are printed in Arechar et al. (2023b) and Supplementary Table S7. The translated original-script rerun translates Stata commands line by line into R and runs the crowd script on CR.csv. The independent recode is a blind R implementation from article, supplement, and codebook. Registered-check alternatives compare single-change alternatives, plus the combined intervention refit, against matching rerun baselines on identical data, except per-country conjunction checks that evaluate existing rerun models without refitting and sample-restricted sensitivity checks on attentive raters or passing countries.
 
-Published values: numbers printed in Arechar et al. (2023b) and Supplementary Table S7.
+The plan split the four headline areas into nine focal sub-claims plus two secondary diagnostics (Table S3). Directional checks used two-sided 95% intervals for pooled effects, intersection–union per-country tests (Berger, 1982), and crowd AUC. Testing “most countries” for individual responsibility applied a Bonferroni partial-conjunction one-sided component cutoff of .025/8 for at least 9 of 16 countries (Benjamini & Heller, 2008), yielding two-sided 99.375% intervals with \(z = 2.734\); the Simes \(p\) value and 95% prediction intervals (Higgins et al., 2009) are supplementary descriptive outputs that do not govern formal ratings. Because Arechar et al. (2023b) stated no smallest effect size of interest, executable directional checks paired their null boundary, zero or 0.80 for crowd AUC, with a descriptive half-baseline benchmark equal to half the rerun pooled estimate for association checks or half the rerun excess above 0.80 for 10-rating crowd AUC; raw-scale intervention checks use a separate sign-only judgement rule because raw and relative units differ. A comparison holds when its interval excludes the null and its estimate meets or exceeds the benchmark; an interval spanning the null while reaching the benchmark is weakened if at most 1.5 times the baseline width, or unresolved if wider, never establishing absence.
 
-Translated original-script rerun: line-by-line R translation of Stata commands plus R crowd execution on CR.csv.
-
-Independent recode: blind R implementation built solely from the article, supplement, and codebook.
-
-Registered-check refits: single-change alternatives, plus the combined ratio-variance and shared-headline refit for interventions, compared against the matching rerun baseline on identical data.
-
-The registered plan split the four headline areas into nine focal sub-claims separating pooled effects from country qualifiers, Prompt from Tips, and the 10-rating crowd threshold, plus two secondary diagnostics (Supplement Section A, Table S3). Directional checks used two-sided 95% intervals for pooled effects, intersection–union per-country tests (Berger, 1982), and crowd AUC. Testing “most countries” for individual responsibility applied a Bonferroni partial-conjunction threshold for at least 9 of 16 countries (Benjamini & Heller, 2008), using two-sided 99.375% intervals (\(z = 2.734\)) alongside the unlabelled Simes \(p\) value and 95% prediction interval (Higgins et al., 2009). Because Arechar et al. (2023b) specified no smallest effect size of interest, every directional check paired its null boundary (zero, or 0.80 for crowd AUC) with a descriptive half-baseline benchmark equal to half the rerun baseline estimate (or half the excess above 0.80). This yardstick describes attenuation relative to this sample’s estimate and never defines practical negligibility: an interval spanning zero or 0.80 while encompassing this benchmark leaves the claim unresolved rather than showing absence.
-
-Pre-registered eligibility and convergence rules verified full-rank designs, positive variances, exact score-sum and gradient-influence agreement, positive-semidefinite covariance matrices, strictly positive Sharing baselines (\(D_{\text{lo}} > 0\)), exact rank-AUC and simulation agreement within three Monte Carlo standard errors, and at least 10 Accuracy-arm respondents per belief-in-God endpoint category (triggering a 13-country subset fallback if at least 12 countries passed). Table 1 summarises all eight registered checks.
+Pre-registered eligibility gates verified full-rank designs, positive variances, exact score-sum and gradient-influence agreement, positive-semidefinite covariance matrices, strictly positive Sharing baselines (\(D_{\text{lo}} > 0\)), rank-AUC and simulation agreement within three Monte Carlo SEs, and at least 10 Accuracy-arm respondents in both belief and disbelief endpoints per country for categorical belief in God, triggering a matched-subset fallback across passing countries if any country fell short and at least 12 passed. Table 1 summarises all eight checks.
 
 Table 1: Registered robustness checks, targeted claims, and plain-English analytical changes.
 
@@ -96,7 +88,7 @@ Check
 
 Target claims
 
-Assumption or threat tested
+Threat tested
 
 Analytical change
 
@@ -104,81 +96,81 @@ Role
 
 T1-01
 
-C1-A, C2-A, C2-B, C3-A, C3-B
+6 pooled associations & 2 interventions (C1-A, C2-A/B, C3-A/B)
 
-All 16 countries rated the same 45 headlines, yet country estimates were pooled as independent.
+16 countries rated the same 45 headlines but were pooled as independent.
 
-Add shared-headline cross-country covariance to the pooled variance (alone and combined with delta-method ratio SEs).
+Add shared-headline cross-country covariance (alone and on top of delta SEs).
 
 Core
 
 T1-02
 
-C3-A, C3-B
+Prompt & Tips interventions (C3-A, C3-B)
 
-Relative intervention standard errors treat the estimated Sharing baseline as a known constant.
+Ratio SEs treat the estimated Sharing baseline as fixed.
 
-Replace fixed-denominator SEs with first-order delta-method ratio variances from the two-way clustered covariance matrix.
+Use first-order delta-method ratio variances from two-way clustered covariances.
 
 Core
 
 T1-03
 
-C1-B, C2-C, C2-D
+Country qualifiers: 5 positive predictors & responsibility (C1-B, C2-C, C2-D)
 
-Country qualifiers (‘every’, ‘all’, ‘most’) rest on point-estimate signs without per-country inference.
+Country qualifiers rest on point-estimate signs without per-country inference.
 
-Evaluate per-country 95% intervals for ‘every’/‘all’ (intersection–union) and 99.375% Bonferroni partial-conjunction intervals for ‘most’.
+Evaluate unpooled 95% intervals (‘every’/‘all’) and 99.375% Bonferroni partial-conjunction intervals (‘most’).
 
 Core
 
 T1-04
 
-C4
+Crowd accuracy at 10 ratings (C4)
 
-Crowd-accuracy intervals reflect resampling crowds on one fixed 45-headline bank, not headline sampling.
+Intervals resample crowds on one fixed 45-headline bank, not headlines.
 
-Compute exact expected AUC by discrete convolution and add DeLong headline-sampling 95% intervals.
+Compute exact expected AUC by convolution with DeLong headline-sampling 95% CIs.
 
 Core
 
 T1-05
 
-C1-A, C2-A, C2-B
+6 pooled associations (C1-A, C2-A/B)
 
-Participants who failed the pre-task attention check were retained without adjustment.
+Pre-task attention failures were retained without adjustment.
 
-Restrict to attentive participants or adjust for pre-task attentiveness and its interaction with veracity.
+Restrict to attentive raters or adjust for pre-task attentiveness (independent pooling).
 
 Sensitivity
 
 T1-06
 
-SC2
+Prompt mechanism correlations (SC2)
 
-Prompt mechanism correlations use ratio effects sharing the Sharing baseline and pool true with false headlines.
+Fig. 5b uses ratios sharing the Sharing baseline; Fig. 5c pools veracities.
 
-Correlate using raw Prompt effects, split Sharing-control halves, and partial correlations within headline veracity.
+Use raw Prompt effects, split Sharing halves, and partial correlations within veracity.
 
 Sensitivity
 
 T1-07
 
-C3-A, C3-B
+Prompt, Tips & Prompt−Tips contrast (C3-A, C3-B)
 
-Intervention effects were printed as relative changes rather than pre-registered raw interactions and their difference.
+Relative effects replaced pre-registered raw interactions and their contrast.
 
-Pool pre-registered raw 0–1 interactions and the direct Prompt-minus-Tips contrast on raw and relative scales.
+Pool raw 0–1 interactions and paired Prompt−Tips contrasts on raw and relative scales (independent).
 
 Sensitivity
 
 T1-08
 
-SC3
+Belief in God coding (SC3)
 
-Four-category belief in God (‘disbelief’, ‘unsure’, ‘no stance’, ‘belief’) was entered linearly as a z-score.
+Four-category belief item was entered linearly as a z-score.
 
-Replace the linear term with category indicators interacted with veracity and compare the belief-versus-disbelief contrast.
+Use category indicators interacted with veracity and compare belief vs. disbelief.
 
 Sensitivity
 
@@ -186,13 +178,13 @@ Note. All eight checks were outcome-blind and pre-registered prior to opening CR
 
 3 Computational Reproduction
 
-Focal claims in Arechar et al. (2023b) reproduced with high numerical fidelity under our R 4.6.1 translation of the released Stata script (230412 CR.do) and R 4.6.1 rerun of the crowd script (CovidCountryAUC.Rmd and bootstrap_fns.R) on CR.csv. Because Stata 15 was unavailable on this Linux host, the regression and meta-analysis rerun is a faithful R translation rather than direct Stata execution, preserving Stata’s variable matching, IEEE binary32 float storage, Petersen two-way finite-sample factors, DerSimonian–Laird pooling, and gamma heterogeneity intervals (Supplement Section B, Table S6). Separating numerical agreement from diagnostic eligibility clarifies the full reproduction status: all 81 targets were computable from CR.csv with zero unavailable or restricted records, 79 matched within printed rounding intervals (0 additional Monte Carlo-toleranced matches; Table S7), and zero targets triggered diagnostic or convergence flags (0 flagged across all full-rank, positive-variance, and crowd-consistency checks).
+Focal claims in Arechar et al. (2023b) reproduced with high numerical fidelity under our R 4.6.1 translation of 230412 CR.do and R 4.6.1 rerun of CovidCountryAUC.Rmd and bootstrap_fns.R on CR.csv. Because Stata 15 was unavailable on this Linux host, regression and meta-analysis reruns are faithful R translations preserving Stata variable matching, IEEE binary32 float storage, Petersen finite-sample factors, DerSimonian–Laird pooling, and gamma heterogeneity intervals (Table S6). Separating numerical agreement from diagnostic eligibility clarifies reproduction status: all 81 targets were computable with zero unavailable or restricted records, 79 matched within printed rounding intervals (0 additional MCSE-toleranced matches; Table S7), and zero targets triggered diagnostic or convergence flags (0 flagged).
 
-Every printed target matched at printed precision for analytic cognitive style, accuracy motivations, valuing democracy, both sharing interventions, sample flow, and 10-rating crowd accuracy. Only two targets did not reproduce at printed precision. First, for individual responsibility, the translated script produced a negative Wald statistic (z = −4.630) matching the negative slope (b = −0.015, 95% CI [−0.022, −0.009]), whereas journal p. 1505 printed an unsigned z = 4.630; a retrospective check confirmed that taking the absolute value recovers the printed figure identically. Second, for crowd accuracy at 15 ratings, the statement that AUC exceeded 0.90 in “almost all countries” (printed as > 90%, p. 1509) defines no unique country count and is therefore non-identified; 13 of 16 countries exceeded 0.90 in the rerun.
+Every printed target matched at printed precision for analytic style, accuracy motivations, democracy, both interventions, sample flow, and 10-rating crowd accuracy. Only two targets did not match at printed precision. For individual responsibility, the translated script produced a negative Wald statistic (z = −4.630) matching the negative slope (b = −0.015, 95% CI [−0.022, −0.009]), whereas p. 1505 printed unsigned z = 4.630; a retrospective check confirmed that taking the absolute value recovers print at printed precision. At 15 ratings, claiming AUC > 0.90 in “almost all countries” (> 90%, p. 1509) defines no unique count and is non-identified; 13 of 16 countries exceeded 0.90 in the rerun.
 
-Distinguishing runtime compatibility, third-party software, and author code isolates where issues lay. For runtime compatibility, CovidCountryAUC.Rmd referenced local paths and an unreleased CR.dta file, replaced here by the identical CR.csv fields under R 3.6.1 random-number generation (set.seed(3456)). No third-party numerical bug affected focal estimates; the Stata 18 cluster2 issue noted by Le Foll et al. (2025) reflected Stata 18 compatibility rather than a defect in the Petersen covariance estimator. In the authors’ code itself, focal exclusions, controls, and country regressions matched the published article alongside minor non-focal bugs outside the focal chain (computing risk extremity from trust, repeating zcollege, and two non-executable branches in Supplementary Fig. S11 code). However, the script contained one focal analytical error (treating baseline \(D\) as fixed in intervention ratio standard errors) and an undisclosed departure in secondary Figs. 5b–c, where the script correlated ratio Prompt effects despite captions and pre-registration specifying raw differences.
+Distinguishing runtime compatibility, third-party software, and author code isolates where issues lay. CovidCountryAUC.Rmd referenced local paths and an unreleased CR.dta file, replaced here by corresponding CR.csv fields, though unreleased CR.dta contents and row order cannot be independently verified; batched sampling and rank scoring were verified equivalent to the active R chain on available CSV inputs under R 3.6.1 RNG (set.seed(3456)). The Stata translation covers the focal chain, with third-party ado versions absent from the deposit and two non-executing Supplementary Fig. S11 branches logged without affecting targets. No third-party numerical bug was verified in focal estimates, without proving none occurred in unarchived dependencies; the Stata 18 cluster2 workaround noted by Le Foll et al. (2025) reflects Stata 18 runtime behaviour without establishing a Petersen defect or necessity of participant-only clustering. Author code matched published exclusions and regressions alongside minor non-focal bugs (trust in risk extremity, repeated zcollege, non-executable Fig. S11 branches), one focal error (fixed-denominator ratio SEs), and an undisclosed ratio departure in secondary Figs. 5b–c.
 
-The independent blind recode matched 57 of 81 printed values at printed precision, alongside 9 minor deviations and 15 larger discrepancies, while supporting the same pooled substantive conclusions. Retrospective diagnostics in Supplement Section D (Table S12) traced every divergence to four specification choices: REML pooling and Q-profile heterogeneity intervals rather than DerSimonian–Laird and gamma intervals (Viechtbauer, 2010); delta-method rather than fixed-denominator ratio standard errors; the literal codebook screener flags bridged in Section 2.1; and defining “almost all” as 14 of 16 countries, which yielded 19 ratings rather than 15.
+The blind recode matched 57 of 81 printed values (9 minor; 15 material) while supporting the same pooled conclusions, and likewise yielded signed z = −4.595 for individual responsibility. Retrospective diagnostics in Table S12 traced remaining printed-precision divergences to four specification choices: REML pooling and Q-profile heterogeneity intervals versus DerSimonian–Laird and gamma intervals (Viechtbauer, 2010); delta-method ratio SEs; literal codebook screener flags from Section 2.1; and defining “almost all” as 14 of 16 countries, giving 19 ratings rather than 15. All eight REML models converged cleanly with zero eligibility flags, though fixest emitted one automatic non-PD covariance eigenvalue repair warning for importance of accuracy in India; smaller sub-precision residuals remain unattributed, with no evidence linking them to that repair.
 
 4 Results
 
@@ -200,17 +192,17 @@ Results are ordered by consequence for readers’ beliefs: crowd-accuracy and co
 
 4.1 Crowd-Accuracy Thresholds Remain Unresolved Beyond the Fixed Headline Bank
 
-Figure 1 presents the reproduction’s largest practical update: accounting for headline sampling leaves the original crowd-accuracy thresholds unresolved in several countries. Exact discrete convolution removed Monte Carlo error and agreed with the 1,000-draw rerun within three Monte Carlo standard errors across every country (Supplement Section C, Table S10). On this fixed 45-headline bank, exact expected AUC at 10 ratings exceeded 0.80 in all 16 countries, ranging from 0.807 in India to 0.974 in the United Kingdom.
+Figure 1 presents the largest practical update: headline-sampling uncertainty leaves the original crowd-accuracy thresholds unresolved in several countries. ROC AUC measures pairwise ranking, namely the probability that a true headline’s crowd mean exceeds a false headline’s crowd mean plus half the tie probability; whereas original Fig. 6 (p. 1509) describes strictly higher scores, our registered quantity preserves conventional half-tie AUC matching the released code. Exact convolution removed Monte Carlo error and agreed with the 1,000-draw rerun within three Monte Carlo SEs everywhere (Table S10). On this fixed 45-headline bank, conventional AUC at 10 ratings exceeded the authors’ 0.80 threshold (p. 1509) in all 16 countries (0.807 in India to 0.974 in the United Kingdom), yet half-tie credit is decisive for India (0.793 strict wins plus half of 0.029 ties), which clears 0.80 even on the fixed bank only with half credit for ties.
 
 Figure 1: Expected layperson crowd accuracy across 16 countries at 10 and 15 ratings per headline with 95% headline-sampling intervals.
 
-Note. Exact expected ROC AUC on the 0–1 scale (ties credited at half) from Accuracy-arm ratings of the shared 45 COVID-19 headlines across 16 convenience panels (8,527 participants), ordered by 10-rating AUC. Horizontal bars show two-sided 95% DeLong headline-sampling intervals capped at unity; dashed lines mark the 0.80 and 0.90 benchmarks. Open circles cross the benchmark: India, Nigeria, and Saudi Arabia at ten ratings, and every country except the United Kingdom, United States, and Australia at fifteen ratings (Australia’s stratified headline bootstrap lower bound is 0.894). Source: T1-04.
+Note. Exact expected ROC AUC on the 0–1 scale (ties credited at half) from full Accuracy-arm ratings of the shared 45 COVID-19 headlines across 16 panels (8,527 participants; 167,725 ratings), ordered by 10-rating AUC. Horizontal bars show 95% DeLong headline-sampling intervals capped at unity; dashed lines mark the authors’ 0.80 and 0.90 benchmarks (p. 1509). Open circles cross the benchmark: India, Nigeria, and Saudi Arabia at 10 ratings, and all panels except the United Kingdom, United States, and Australia at 15 ratings (descriptive only; Australia’s bootstrap lower bound is 0.894). Source: T1-04.
 
-Adding DeLong headline-sampling intervals (DeLong et al., 1988) at 10 ratings left three countries unresolved against the 0.80 benchmark: India (0.807, 95% CI [0.725, 0.890]), alongside Nigeria and Saudi Arabia, whose lower bounds fell to 0.762 and 0.785 (Figure 1; complete country intervals appear in Table S10). The remaining 13 countries lay wholly above 0.80, and a 10,000-draw stratified headline bootstrap flagged the exact same three countries. Because every unresolved interval still encompasses the half-baseline benchmark above 0.80, fresh-headline generalisation remains unsettled in those countries rather than showing poor crowd accuracy.
+Adding DeLong headline-sampling intervals (DeLong et al., 1988) at 10 ratings to assess comparable headlines beyond the specific bank noted on p. 1510 left three countries unresolved against 0.80: India (0.807, 95% CI [0.725, 0.890]), alongside Nigeria at lower bound 0.762 and Saudi Arabia at 0.785 (Table S10). The other 13 countries stayed wholly above 0.80, and a 10,000-draw stratified headline bootstrap flagged the same three countries. Because all three intervals encompass the half-baseline benchmark above 0.80, fresh-headline generalisation remains open rather than showing poor accuracy.
 
-The gap between fixed-bank means and headline-level generalisation widened further at 15 ratings against the 0.90 threshold. On the fixed bank, 13 of 16 country means exceeded 0.90, falling short in India, Nigeria, and Saudi Arabia (Table S10). Once headline-sampling intervals were included, only 3 of 16 DeLong lower bounds stayed above 0.90: the United Kingdom, the United States, and marginally Australia. Under the stratified headline bootstrap, left-skewness near unity shifted Australia’s lower limit to 0.894, leaving only 2 countries wholly above 0.90.
+At 15 ratings against 0.90 (evaluated descriptively without a formal country-count rule), 13 of 16 fixed-bank means exceeded 0.90, falling short in India, Nigeria, and Saudi Arabia (Table S10). With headline-sampling intervals, only 3 DeLong lower bounds exceeded 0.90: the United Kingdom, United States, and marginally Australia (0.9002). Stratified headline bootstrapping shifted Australia’s lower limit to 0.8945, leaving 2 countries wholly above 0.90.
 
-Two additional caveats qualify crowd-accuracy generalisation. Every interval still conditions on fixed rater pools from over-educated convenience panels, slightly understating total uncertainty, and a retrospective order-statistic check on the baseline simulation grid confirmed that even fixed-bank means require 19 ratings to surpass 0.90 in 14 countries and 35 ratings for 15 countries (Table S12).
+Two caveats remain. Every interval conditions on fixed rater pools from over-educated convenience panels, slightly understating total uncertainty. Moreover, exact convolution was evaluated only at 10 and 15 ratings; a retrospective check on the translated simulation grid found that first observed crossings above 0.90 under illustrative counts of 14 and 15 countries occurred at k = 19 and k = 35, yet their conditional Monte Carlo 95% intervals straddle 0.90 ([0.898, 0.903] and [0.899, 0.902]), so neither establishes a required minimum crowd size (Table S12).
 
 4.2 Country-by-Country Qualifiers Outrun Single-Country Precision
 
@@ -218,31 +210,33 @@ Evaluating country qualifiers with per-country inference rather than point-estim
 
 Figure 2: Pooled and per-country truth-discernment associations for all six individual-difference predictors across 16 countries.
 
-Note. Change in truth discernment on the 0–1 accuracy scale per within-country SD in the Accuracy arm (8,527 participants; 167,725 ratings; regressions with demographic controls and two-way clustered SEs). Diamonds show original DerSimonian–Laird pooled 95% intervals (see Table 2 for shared-headline-corrected pooled intervals); circles show per-country 95% intervals for the first five predictors and 99.375% Bonferroni partial-conjunction intervals for individual responsibility testing at least 9 of 16 countries. Open circles cross zero in Argentina for CRT and evidence over party cues, in Spain for CRT, in China for valuing democracy, and in 11 of 16 countries for individual responsibility. Source: T1-03.
+Note. Change in truth discernment on the 0–1 accuracy scale per within-country SD in the Accuracy-arm source pool (8,527 raters; model-specific complete-case analytic n = 7,898–8,041 participants and 157,960–160,820 ratings; regressions with demographic controls and two-way clustered SEs). Diamonds show original DerSimonian–Laird pooled 95% intervals (see Table 2 for shared-headline-corrected pooled intervals); circles show unpooled per-country 95% intervals for the first five predictors and 99.375% Bonferroni partial-conjunction intervals for individual responsibility testing at least 9 of 16 countries. Open circles cross zero in Argentina for CRT and evidence over party cues, in Spain for CRT, in China for valuing democracy, and in 11 of 16 countries for individual responsibility. Source: T1-03.
 
-For individual responsibility, formal partial-conjunction testing did not establish a negative association in most countries. Only 5 of 16 countries excluded zero at the 99.375% Bonferroni threshold (Australia, Brazil, Egypt, Nigeria, and the United States; Bonferroni p = .668; Simes p = .331). The remaining 11 intervals spanned zero while reaching the negative half-baseline benchmark, and the 95% random-effects prediction interval crossed zero ([−0.037, 0.007]).
+For individual responsibility, the formal partial-conjunction test did not establish a negative association in at least 9 of 16 countries (Bonferroni p = .668; supplementary Simes p = .331). Only 5 of 16 individual country intervals excluded zero at the 99.375% component cutoff (Australia, Brazil, Egypt, Nigeria, and the United States), while the remaining 11 spanned zero while reaching the negative half-baseline benchmark, and the supplementary original-fit 95% prediction interval crossed zero ([−0.037, 0.007]).
 
-For the five positive predictors, every 95% prediction interval lay wholly above zero, and 76 of 80 per-country 95% intervals excluded zero. Only four individual comparisons crossed zero narrowly without reversing sign: CRT in Argentina (0.010, 95% CI [−0.007, 0.027]) and Spain (0.014, 95% CI [−0.008, 0.036]), alongside evidence over party cues in Argentina (0.011, 95% CI [−0.008, 0.030]) and valuing democracy in China (0.012, 95% CI [−0.001, 0.025]). Because every point estimate stayed positive, these four exceptions reflect unpooled single-country uncertainty rather than sign reversals (Table S8).
+For the five positive predictors, every supplementary original-fit 95% prediction interval lay wholly above zero (Table S11), and 76 of 80 per-country 95% intervals excluded zero, including all 16 countries each for preference for analytic thinking and importance of accuracy.
+
+The remaining four comparisons retained positive point estimates but carried distinct registered implications (Table S8). Three analytic-style and accuracy-motivation intervals crossed zero with widths exceeding 1.5 times the pooled interval width: CRT in Argentina (0.010) and Spain (0.014), plus evidence over party cues in Argentina (0.011), leaving the 64-comparison universal conjunction unresolved. By contrast, valuing democracy in China crossed zero narrowly (0.012, 95% CI [−0.001, 0.025]) within 1.5 times the pooled width, reflecting narrower single-country uncertainty rather than an unresolved conjunction.
 
 4.3 Both Sharing Interventions Survive Joint Ratio-Variance and Shared-Headline Corrections
 
-Fixing both verified statistical defects modestly lowered the pooled relative intervention estimates and widened intervals, yet both Prompt and Tips stayed clearly positive (Table 2; per-country estimates with Fieller intervals appear in Supplement Section C, Figure S1). Replacing fixed-denominator standard errors with first-order delta-method variances shifted the pooled DerSimonian–Laird Prompt estimate from 0.171 to 0.155, 95% CI [0.085, 0.226], reducing I² from 74.4% to 67.4%. The corresponding Tips estimate moved from 0.076 to 0.071, 95% CI [0.035, 0.107] (I² = 0.0%). Every country passed the positive baseline gate (minimum baseline z = 4.07), all 16 Fieller intervals were bounded, and REML with Hartung–Knapp intervals agreed closely (Table S8).
+Fixing both statistical defects lowered pooled relative intervention estimates modestly and widened intervals, yet both Prompt and Tips stayed clearly positive (Table 2; per-country Fieller intervals in Figure S1). Replacing fixed-denominator variances with delta-method variances altered country weights and heterogeneity, shifting DerSimonian–Laird Prompt from 0.171 to 0.155, 95% CI [0.085, 0.226] (I² from 74.4% to 67.4%) and Tips from 0.076 to 0.071, 95% CI [0.035, 0.107] (I² = 0.0%). Every country passed the positive baseline gate (minimum z = 4.07), all 16 Fieller intervals per treatment were bounded, and REML Hartung–Knapp intervals agreed closely (Table S11).
 
-Adding shared-headline cross-country covariance on top of the delta-method variance yielded our preferred combined estimates in Table 2, inflating standard errors by ×1.06 for Prompt and ×1.20 for Tips. Generalised least squares REML refits lowered point estimates slightly further while keeping both intervals well above zero (Table 2), and the 2,000-draw headline bootstrap matched the sandwich headline standard deviations within pre-registered tolerances (ratios 1.16 and 1.08).
+Adding shared-headline covariance on top of delta-method variance kept those delta-only point estimates and weights fixed while inflating standard errors over the delta-only fit by ×1.10 for Prompt and ×1.15 for Tips (Table 2). By contrast, GLS REML re-estimates weights and heterogeneity under the full covariance matrix, moving Prompt substantially downward to 0.110, 95% CI [0.051, 0.169] (a consequential magnitude sensitivity despite staying positive), while Tips moved modestly (Table 2). The 2,000-draw headline bootstrap matched sandwich headline SDs within tolerances (ratios 1.16 and 1.08).
 
 Table 2: Pooled truth-discernment associations and sharing-intervention effects across original, corrected, and sensitivity specifications.
 
-Estimand (unit)
+Estimand
 
-Original rerun
+Original rerun (indep.)
 
-Primary correction
+Primary correction (shared HL)
 
-GLS REML
+GLS REML (shared HL)
 
-Sample restriction
+Sample restriction (indep.)
 
-Alt. specification
+Alt. specification (indep.)
 
 Preference for analytic thinking (0–1 / SD)
 
@@ -316,7 +310,7 @@ Individual responsibility (0–1 / SD)
 
 −0.014 [−0.020, −0.008]
 
-Accuracy prompt (prop. of baseline)
+Accuracy prompt*
 
 0.171 [0.098, 0.244]
 
@@ -324,11 +318,11 @@ Accuracy prompt (prop. of baseline)
 
 0.110 [0.051, 0.169]
 
-0.156 [0.085, 0.226]†
+0.156 [0.085, 0.226]† (full: 0.155 [0.085, 0.226])
 
-0.023 [0.015, 0.032]‡
+0.023 [0.015, 0.032] (raw)‡
 
-Digital literacy tips (prop. of baseline)
+Digital literacy tips*
 
 0.076 [0.041, 0.110]
 
@@ -336,159 +330,159 @@ Digital literacy tips (prop. of baseline)
 
 0.065 [0.026, 0.104]
 
-0.070 [0.034, 0.106]†
+0.070 [0.034, 0.106]† (full: 0.071 [0.035, 0.107])
 
-0.013 [0.008, 0.018]‡
+0.013 [0.008, 0.018] (raw)‡
 
-Note. Pooled estimates and two-sided 95% intervals across 16 countries. Top six rows report truth-discernment slopes on the 0–1 accuracy scale per within-country SD in the Accuracy arm (8,527 participants): Primary correction adds shared-headline covariance (T1-01), Sample restriction retains pre-task attentive respondents, and Alt. specification adjusts for pre-task attentiveness (T1-05). Bottom two rows report sharing-discernment changes as proportions of Sharing baseline from four-arm regressions (34,286 participants): Primary correction combines delta-method ratio variance (T1-02) with shared-headline covariance (T1-01), †Sample restriction reports the retrospective complete-responder delta-method refit (T2-03), and ‡Alt. specification reports the pre-registered raw 0–1 scale interaction (T1-07, not a proportion). GLS REML fits the full shared-headline covariance matrix.
+Note. Pooled estimates and 95% CIs across 16 panels, separating independent pooling (indep.) from shared-headline covariance (shared HL). Top six rows report 0–1 discernment slopes per SD in Accuracy-arm complete-case pools (Section 2.1; Table S11): Primary correction adds shared-headline covariance (T1-01), whereas Sample restriction and Alt. specification (T1-05) retain independent pooling and compare with Original rerun. *Bottom two rows report proportions of Sharing baseline in columns 2–5 from four-arm shared-control regressions: Primary correction combines delta-method and shared-headline variance (T1-01, T1-02); †Sample restriction shows the retrospective complete-responder delta fit (T2-03, independent) beside its matched full-sample delta comparator; ‡Alt. specification is the pre-registered raw 0–1 interaction (T1-07, independent, not a proportion). GLS REML re-estimates weights and heterogeneity under full covariance.
 
-Pre-registered scale checks confirmed both the direction and relative ranking of the two interventions. On the pre-registered raw 0–1 scale, both Prompt and Tips stayed clearly positive (Table 2; both p < .001). Computing the previously unreported pre-registered head-to-head contrast confirmed that Prompt outperformed Tips on both the raw scale (0.011, 95% CI [0.004, 0.018], p = .003) and the relative scale (0.069, 95% CI [0.016, 0.123], p = .012; Table S11).
+Arechar et al. (2023b) already noted Prompt’s larger average gain on pp. 1506 and 1510 and disclosed relative ratios in Fig. 5a,d captions. On the pre-registered raw 0–1 scale under independent DL pooling, both Prompt and Tips stayed positive (Table 2; p < .001). Adding the missing pre-registered raw head-to-head contrast (b6 - b7, original Supplement PDF p. 3) alongside a relative-scale diagnostic confirmed that Prompt outperformed Tips on raw (0.011, 95% CI [0.004, 0.018], p = .003) and relative scales (0.069, 95% CI [0.016, 0.123], p = .012; Table S11). Both pool paired within-country differences with shared-control covariance under cross-country independence, neither subtracting Table 2 pooled estimates nor testing superiority under the combined shared-headline correction.
 
-Attrition diagnostics and heterogeneity patterns nevertheless define clear boundaries on experimental generalisation. Arm-wise flow tabulations showed slightly higher pre-rating loss in Prompt at 1.13% and Tips at 0.74% than in Sharing at 0.47% (Table S9). A retrospective complete-responder refit left both estimates virtually unchanged (Table 2), although conditioning on completion cannot identify missing potential outcomes. Cross-country variation for Prompt also remained substantial: while 14 of 16 country estimates were positive, Egypt and Mexico were negative and the 95% prediction interval crossed zero ([−0.106, 0.448]).
+Attrition and heterogeneity define clear boundaries. A retrospective attrition diagnostic summarising pre-registered arm-by-country flow counts in Table S9 showed higher pre-rating loss in Prompt at 1.13% and Tips at 0.74% than in Sharing at 0.47%. Restricting retrospectively to complete 20-rating responders under independent delta-method pooling matched the full-sample delta-only comparators closely (Table 2; Table S12), though conditioning on completion can induce selection and cannot identify missing outcomes. Across countries, 14 of 16 point estimates were positive for both Prompt and Tips, with Egypt and Mexico negative for both; under original independent DL fits, supplementary 95% prediction intervals crossed zero for Prompt ([−0.106, 0.448]) while staying wholly positive for Tips ([0.038, 0.113]), retaining the p. 1506 heterogeneity contrast without establishing zero Tips heterogeneity.
 
 4.4 Pooled Individual-Difference Associations Survive Shared-Headline and Attention Checks
 
-Adding shared-headline cross-country covariance widened pooled standard errors by 5% to 75% across the six predictors (largest for importance of accuracy at ×1.75, mean cross-country correlation 0.20), yet every pooled 95% interval stayed well away from zero (Table 2). Generalised least squares REML refits tracked the fixed-weight estimates closely, and the 2,000-draw headline bootstrap matched sandwich headline standard deviations across every predictor (ratios 0.96 to 1.01).
+Adding shared-headline cross-country covariance widened pooled standard errors by 5% to 75% across the six predictors (largest for importance of accuracy at ×1.75, mean cross-country correlation 0.20), yet every pooled 95% interval stayed well away from zero (Table 2). GLS REML tracked fixed-weight estimates closely, and the 2,000-draw headline bootstrap matched sandwich headline SDs everywhere (ratios 0.96 to 1.01).
 
-Pre-task inattention did not explain any of the six pooled associations. Excluding respondents who failed the pre-task attention check left at least 304 Accuracy-arm participants in every country and retained 89% to 101% of the original slopes; adjusting for pre-task attentiveness across the full sample produced equally stable intervals (Table 2; Table S8). Three design limits remain unresolved in the released data: every predictor was measured once after the 20 headline ratings; both accuracy-motivation items piled up at the scale maximum (47.5% and 44.5%), preventing separation of substantive motivation from extreme-response style; and the authors’ own quadratic fit revealed a U-shaped curve for individual responsibility (Table S7), confounding a monotonic slope with midpoint versus endpoint responding.
+Pre-task attention failures did not explain any of the six pooled associations. Excluding pre-task failures under independent pooling while keeping full-sample within-country SDs left at least 304 Accuracy-arm raters per country and retained 89% to 101% of original slopes; adjusting for pre-task attentiveness yielded equally stable intervals (Table 2; Table S8). Three design limits remain unresolved: every predictor was measured once after the 20 ratings; both accuracy-motivation items piled up heavily at the scale maximum, making linear scores nearly collinear with distance from the midpoint without separating motivation from extreme-response style (and without proving a response-style account); and the original authors’ post hoc nonlinear analyses (p. 1504 and original Supplementary Section 3; our Table S7 lists linear targets only) reported a U-shaped curve for individual responsibility, confounding a monotonic slope with midpoint versus endpoint responding.
 
 4.5 Secondary Diagnostics: Prompt Mechanism Correlations and Belief in God
 
-Both secondary diagnostics confirmed the original directional patterns while clarifying methodological vulnerabilities (full estimates in Supplement Section C, Table S11). For the attention-mechanism correlations in original Figs. 5b–c, the translated script verified an undisclosed departure from the published captions on p. 1508 and pre-registration on Supplement p. 3: using ratio Prompt effects introduced a shared baseline that alone induces a mechanical cross-country correlation of r = 0.543, 95% CI [0.065, 0.818] under a constant absolute effect (Kronmal, 1993). Because this discrepancy was verified directly, our methodological evaluation of that choice shifted from equally defensible to inferior (Table S5).
+Both secondary diagnostics confirmed original directions while clarifying methodological limits (Table S11). In original Fig. 5b, the translated script correlated each country’s Accuracy-minus-Sharing discernment gap \(b_5\), estimated from separate randomised arms and thus precluding within-person inference, with the relative Prompt effect \(b_6 / b_1\), verifying an undisclosed departure from the p. 1508 caption and Supplement p. 3 pre-registration specifying raw \(b_6\). Under a counterfactual constant raw Prompt effect \(\kappa\), correlating observed gaps \(b_5\) with \(\kappa / b_1\) yields r = 0.543, 95% CI [0.065, 0.818] from the shared Sharing denominator (Kronmal, 1993); this is a counterfactual benchmark rather than a component partitioned from observed r. Verifying this departure shifted our evaluation of that choice from equally defensible to inferior (Table S5).
 
-Nevertheless, positive mechanism correlations survived every diagnostic correction. Replacing ratios with raw Prompt effects across countries yielded r = 0.708, 95% CI [0.327, 0.891], and splitting the Sharing arm into independent halves across 200 repetitions still yielded r = 0.610, 95% CI [0.164, 0.849]. Across the 45 headlines, conditioning on headline veracity preserved a strong partial correlation of r = 0.738, 95% CI [0.565, 0.849] (Table S11). Because these correlations reuse the same experiment’s estimates without a direct attention measure, they remain internal diagnostics consistent with, rather than uniquely proving, an attention mechanism.
+Positive mechanism correlations nonetheless survived every check. Using raw Prompt effects across countries yielded r = 0.708, 95% CI [0.327, 0.891], and splitting the Sharing arm into independent halves across 200 repetitions removed shared control error, at the cost of noisier half-sample axes, while still yielding r = 0.610, 95% CI [0.164, 0.849]. Across the 45 headlines, original Fig. 5c correlated Accuracy-arm perceived accuracy with relative sharing-intention change, Prompt minus Sharing over Sharing, pooling true and false items; conditioning on veracity preserved partial r = 0.738, 95% CI [0.565, 0.849], and raw partial r = 0.604, 95% CI [0.374, 0.764] (Table S11). Because Fisher intervals treat country and headline points as error-free and no direct attention process measure exists, these internal correlations remain consistent with, rather than uniquely proving, an attention mechanism.
 
-Second, for belief in God, response distributions confirmed that the released dataset matches the codebook’s disbelief-to-belief order (code 4 was modal in Egypt, Nigeria, Saudi Arabia, and the Philippines). Because fewer than 10 Accuracy-arm respondents chose disbelief in Egypt (3), Nigeria (2), and Saudi Arabia (2), the registered fallback pooled the remaining 13 countries. In those 13 countries, the categorical belief-versus-disbelief contrast was −0.062, 95% CI [−0.083, −0.041] (negative in all 13 countries), closely matching the linear fit’s implied endpoint gap of −0.063, 95% CI [−0.086, −0.040] while revealing non-uniform spacing across intermediate categories (Table S11).
+Second, for belief in God, the dataset passed our operational coding check with code 4 modal in Egypt, Nigeria, Saudi Arabia, and the Philippines, supplying indirect evidence consistent with the codebook’s disbelief-to-belief order rather than the questionnaire’s reverse listing, though not direct validation of raw survey coding. Because fewer than 10 Accuracy-arm raters chose disbelief in Egypt, Nigeria, and Saudi Arabia (3, 2, and 2), the registered fallback pooled the remaining 13 countries. Across those 13 countries, the categorical belief-versus-disbelief contrast was −0.062, 95% CI [−0.083, −0.041], negative in all 13 countries and closely matching the linear implied endpoint gap of −0.063, 95% CI [−0.086, −0.040], while intermediate contrasts suggested uneven spacing without a formal test of equal increments (Table S11).
 
 4.6 Integrated Claim Summary
 
-Because Arechar et al. (2023b) advances nine focal sub-claims with heterogeneous outcomes across pooled models, per-country conjunctions, and crowd thresholds, Table 3 pairs each claim with its baseline, revised finding, and formal rating (full scorecard in Supplement Section A, Table S2).
+Because Arechar et al. (2023b) advances nine focal sub-claims with heterogeneous outcomes across pooled models, per-country conjunctions, and crowd thresholds, Table 3 pairs each claim with its baseline, revised finding, and formal rating (full scorecard in Table S2).
 
 Table 3: Summary of the nine focal sub-claims, original baselines, revised findings, and formal registered ratings.
 
 Claim
 
-Plain-English focal claim
+Focal claim
 
 Original baseline
 
 Revised finding and open scope
 
-Formal rating
+Rating
 
 C1-A
 
-Pooled analytic style and accuracy motivations predict higher discernment
+Pooled analytic style & accuracy motivations (+)
 
-Four pooled slopes 0.034 to 0.049 (all p < .001)
+4 slopes 0.034–0.049 (p < .001) [P/R]
 
-All four remain positive under shared-headline SEs (×1.24–1.75) and attention checks; post-task and ceiling limits remain
+All 4 hold under shared-headline SEs (×1.24–1.75) & attention checks; post-task/ceiling limits
 
 Qualified
 
 C1-B
 
-Analytic style and accuracy motivations hold in every country
+Analytic style & motivations in every country
 
-64/64 positive country point estimates
+64/64 positive signs [R]
 
-61/64 country 95% CIs exclude zero; 3 cross zero (Argentina CRT & cues, Spain CRT)
+2/4 complete (16/16); 61/64 CIs > 0; 3 wide CIs (>1.5× pooled) cross 0 (AR CRT/cues, ES CRT)
 
 Indeterminate
 
 C2-A
 
-Pooled valuing democracy predicts higher discernment
+Pooled importance of democracy (+)
 
-0.045 [0.035, 0.055]
+0.045 [0.035, 0.055] [P/R]
 
-Shared-headline: 0.045 [0.034, 0.057]; single post-task item limit remains
+Shared-HL: 0.045 [0.034, 0.057]; single post-task item limit
 
 Qualified
 
 C2-B
 
-Pooled individual responsibility predicts worse discernment
+Pooled individual responsibility (−)
 
-−0.015 [−0.022, −0.009] (unsigned z printed)
+−0.015 [−0.022, −0.009] [P/R]
 
-Shared-headline: −0.015 [−0.022, −0.008]; post-task and U-shape limits remain
+Shared-HL: −0.015 [−0.022, −0.008]; post-task & original U-shape limits
 
 Qualified
 
 C2-C
 
-Valuing democracy predicts higher discernment in all countries
+Importance of democracy in all countries
 
-16/16 positive point estimates
+16/16 positive signs [R]
 
-15/16 country 95% CIs exclude zero; China crosses zero narrowly (0.012 [−0.001, 0.025])
+15/16 CIs > 0; China crosses 0 narrowly (0.012 [−0.001, 0.025], ≤1.5× pooled)
 
 Qualified
 
 C2-D
 
-Individual responsibility predicts worse discernment in most countries
+Individual responsibility in most countries
 
-14/16 negative point estimates
+14/16 negative signs [R]
 
-5/16 pass partial-conjunction test (Bonferroni p = .668; 95% PI crosses zero)
+Group partial-conjunction fails ≥9/16 (Bonf. p = .668; 5/16 99.375% CIs < 0; orig. 95% PI crosses 0)
 
 Indeterminate
 
 C3-A
 
-Accuracy prompt improves sharing discernment (pooled)
+Accuracy prompt raises sharing discernment
 
-0.171 [0.098, 0.244]
+0.171 [0.098, 0.244] [P/R]
 
-Combined delta + shared-headline: 0.155 [0.078, 0.233]; 95% PI crosses zero; unrecorded attrition limit
+Combined: 0.155 [0.078, 0.233]; orig. 95% PI crosses 0; attrition limit
 
 Qualified
 
 C3-B
 
-Digital literacy tips improve sharing discernment (pooled)
+Digital literacy tips raise sharing discernment
 
-0.076 [0.041, 0.110]
+0.076 [0.041, 0.110] [P/R]
 
-Combined delta + shared-headline: 0.071 [0.030, 0.112]; unrecorded attrition limit
+Combined: 0.071 [0.030, 0.112]; orig. 95% PI [0.038, 0.113]; attrition limit
 
 Qualified
 
 C4
 
-Small crowds separate true from false headlines in all countries (AUC > 0.80 at k = 10)
+Small crowds separate headlines (AUC > 0.80, k = 10)
 
-16/16 fixed-bank means > 0.80 at k = 10; 13/16 > 0.90 at k = 15
+16/16 means > 0.80 at k = 10 [P/R]; 13/16 > 0.90 at k = 15 [R, descr.]
 
-13/16 DeLong 95% CIs above 0.80 at k = 10 (India, Nigeria, Saudi Arabia cross 0.80); 3/16 above 0.90 at k = 15
+13/16 DeLong CIs > 0.80 (IN, NG, SA cross 0.80); descr. k = 15: 3/16 DeLong (2/16 boot.) > 0.90
 
 Indeterminate
 
-Note. Units match Table 2 and Figure 1: 0–1 accuracy discernment per within-country SD for individual-difference claims, proportion of Sharing baseline for intervention claims, and ROC AUC for crowd accuracy. Formal ratings follow Supplement Section A: Qualified means core checks held or weakened narrowly on one country while registered unresolved design threats preclude the highest category; Indeterminate means the sole core check left one or more required country comparisons unresolved against zero or 0.80 while encompassing the descriptive half-baseline benchmark. All nine claims are open-data and outcome-blind.
+Note. Units match Table 2 and Figure 1 (0–1 accuracy discernment per SD; proportion of Sharing baseline; ROC AUC). Source keys: [P/R] published printed value reproduced by rerun; [R] count derived from rerun (plotted only as dots in original article). All 95% prediction intervals (PI) use original independent DL fits; 15-rating crowd counts are descriptive only. Formal ratings follow Supplement Section A: Qualified means core checks held or weakened narrowly (≤ 1.5× pooled width) while registered design threats preclude the highest category; Indeterminate means a core check left required country comparisons unresolved against zero or 0.80 while encompassing the half-baseline benchmark. All nine claims are open-data and outcome-blind.
 
 5 Discussion
 
-Readers should revise their conclusions about Arechar et al. (2023b) in two complementary ways: stronger confidence in the study’s pooled averages, and sharper restraint regarding its country-by-country and crowd-deployment guarantees. Correcting both the ratio-variance error and shared-headline covariance leaves all six pooled associations and both pooled sharing interventions intact, corroborated on the raw scale (where Prompt outperforms Tips), among complete responders, and under pre-task attention checks. These findings confirm replicable average patterns across 16 diverse convenience panels rather than pooling artefacts or inattentive responding.
+Readers should revise conclusions about Arechar et al. (2023b) in two complementary ways: stronger confidence in pooled averages, and sharper restraint regarding universal country and fresh-headline crowd guarantees. Correcting shared-headline dependence leaves all six pooled associations intact, and jointly correcting ratio variance and shared-headline covariance keeps both sharing interventions positive. Separately, under independent pooling reusing the same study, pre-task attention screening and adjustment preserve all six associations for that specific pre-task screen rather than inattentive responding broadly, while raw-scale pooling with the formal Prompt-minus-Tips contrast and the retrospective complete-responder refit preserve both interventions. Together, these checks confirm that average patterns across these 16 panels are not artefacts of omitted ratio variance, shared-headline pooling, pre-task attention failures, or partial rating sets, while reusing one experiment rather than providing independent replication.
 
-Conversely, the article’s strongest geographic and operational claims outrun single-country and stimulus-level precision. Although Arechar et al. (2023b) noted that they tested 45 clear-cut COVID-19 headlines (p. 1510), their text claimed over 80% crowd accuracy at 10 ratings in all countries and 90% at 15 ratings in almost all (p. 1509). Adding headline-sampling intervals leaves India, Nigeria, and Saudi Arabia unresolved at 0.80, and almost all countries unresolved at 0.90, showing that fixed crowd sizes calibrated on one headline bank carry substantial uncertainty on fresh streams. Likewise, reading “in most countries” for individual responsibility from point-estimate signs overstated inferential certainty, whereas the five positive predictors showed wholly positive prediction intervals with only four individual country cells narrowly crossing zero.
+Conversely, formal uncertainty quantification narrows geographic and stimulus-generalisation scope. Arechar et al. (2023b) reported point-estimate signs, pooled tests, and descriptive fixed-bank thresholds alongside explicit scope limits on p. 1510 rather than tested universal guarantees; our equally defensible checks ask a stronger inferential question, using unpooled per-country intervals without refitting any country model and headline-sampling intervals for comparable headlines, rather than diagnosing an author error. Adding headline-sampling uncertainty leaves India, Nigeria, and Saudi Arabia open against 0.80 at 10 ratings, and most countries open against 0.90 at 15 ratings. For individual-difference qualifiers, all five positive predictors retain wholly positive original-fit prediction intervals and two hold in all 16 countries, yet three wide analytic/motivation intervals exceeding 1.5 times the pooled width leave the 64-comparison universal conjunction open while China’s narrower democracy interval reflects mild single-country uncertainty; for individual responsibility, formal partial-conjunction testing leaves a majority-country negative association unestablished.
 
-Substantively, the surviving evidence supports a calibrated cross-cultural interpretation rather than global uniformity. Higher analytic engagement, accuracy motivation, and democratic values reliably predict discernment of clear-cut COVID-19 headlines across these panels, and accuracy prompts raise immediate hypothetical sharing discernment more than brief literacy tips on average, yet wide Prompt heterogeneity means average effectiveness does not guarantee positive gains everywhere. Design limits also remain outside statistical repair: post-task predictor measurement, ceiling pile-up and U-shaped response curvature, hypothetical sharing without released presentation order, which leaves trial decay and field transfer beyond prior U.S. Twitter evidence untested (Pennycook et al., 2021), and over-educated convenience panels lacking national benchmarks in five countries.
+Substantively, the evidence supports calibrated cross-cultural generality rather than global uniformity. Analytic engagement, accuracy motivation, and democratic values predict discernment of clear-cut COVID-19 headlines across these panels, and accuracy prompts raise immediate hypothetical sharing discernment more than brief literacy tips on average, yet Prompt’s wide heterogeneity and GLS REML magnitude sensitivity mean average gains do not guarantee positive effects everywhere. Design limits remain outside statistical repair: post-task measurement, ceiling pile-up and U-shaped curvature, hypothetical sharing without released presentation order leaving trial decay and field transfer beyond U.S. Twitter evidence untested (Pennycook et al., 2021), and convenience panels lacking national benchmarks in five countries.
 
-This reproduction has its own boundaries. Regression models translated Stata 15 into R 4.6.1 rather than executing Stata directly, though reproducing 79 of 81 targets at printed precision verifies translation fidelity. Registered checks retained the linear 0–1 rating scale, two-way clustered standard errors with normal critical values across 45 headlines, and DerSimonian–Laird between-country variances (cross-checked via GLS REML, Fieller intervals, and bootstraps). Finally, because the original article specified no smallest effect size of interest, our half-baseline benchmark is sample-descriptive and absence claims, such as zero Tips heterogeneity, remain untested. Settling these open questions requires pre-task multi-item measures with response-style controls, independently sampled ambiguous news streams with logged presentation order, nationally representative samples, and multi-country field trials of actual sharing behaviour.
+This reproduction retains translated Stata-to-R regressions, linear 0–1 scales, two-way clustered normal intervals across 45 headlines, and DerSimonian–Laird variances cross-checked via GLS REML, Fieller intervals, and bootstraps. Because Arechar et al. (2023b) stated no smallest effect size of interest, our half-baseline benchmark is sample-descriptive and absence claims such as zero Tips heterogeneity remain untested. Settling these open questions requires pre-task multi-item measures with response-style controls, independently sampled ambiguous news streams with logged trial order, representative samples, and multi-country field trials of actual sharing behaviour.
 
 5.1 Social Impact and Responsibility
 
-Decision-makers acting on Arechar et al. (2023b) should draw two calibrated lessons. First, public-health communicators and platforms have solid average evidence that lightweight accuracy prompts and brief literacy tips modestly improve immediate sharing discernment across diverse settings, yet the accuracy prompt’s wide prediction interval makes local piloting essential rather than assuming uniform impact. Second, content-moderation teams must not treat the original crowd-size rules (10 ratings for 80% accuracy or 15 ratings for 90%) as turnkey global guarantees. Outside Western Anglophone panels such as the United Kingdom, United States, and Australia, small crowds carry wide headline-level uncertainty and high false-flagging risk on ambiguous or low-prevalence streams unless calibrated locally on fresh content.
+Decision-makers acting on Arechar et al. (2023b) should draw two calibrated lessons. First, communicators and platforms have solid average evidence that lightweight accuracy prompts and brief literacy tips modestly improve immediate hypothetical sharing discernment across diverse settings, yet Prompt’s wide prediction interval makes local piloting essential. Second, moderation teams must not mistake fixed-bank ranking metrics, such as 10 ratings for 0.80 AUC or 15 for 0.90, for turnkey deployment guarantees. Even for comparable headlines with fixed rater pools, headline-sampling intervals leave 0.80 unresolved in three panels and 0.90 unresolved in most; moreover, ROC AUC measures pairwise ranking rather than threshold-specific false-flagging rates, which depend on real-world prevalence, item ambiguity, and local rater pools unmeasured here.
 
-An AI-authored robustness reproduction also creates distinct epistemic risks. Multi-model pipelines enforce pre-registration and catch subtle errors such as fixed-denominator ratio variances, yet readers may either over-trust automated audits as definitive refutations or misread unresolved intervals as proving original claims false. In public-health misinformation policy, prematurely discarding verified average intervention gains is as damaging as overgeneralising fixed-bank crowd thresholds. Equally, as our tool-call audit documented, web-enabled automated review tools can breach blinding if verification stages access public repositories, making transparent quarantine, open provenance logs, and explicit human oversight indispensable safeguards for AI-authored evaluations.
+An AI-authored robustness reproduction also creates distinct epistemic risks. Multi-model pipelines enforce pre-registration and catch subtle errors such as fixed-denominator ratio variances, yet readers may over-trust automated audits as refutations or misread unresolved intervals as proving original claims false. In misinformation policy, prematurely discarding verified average gains is as damaging as overgeneralising fixed-bank crowd thresholds. Equally, as our tool-call audit documented, web-enabled review tools can breach blinding when verification stages access public repositories, making transparent quarantine, open provenance logs, and human oversight indispensable safeguards.
 
 Statements
 
 Transparency Statement
 
-This robustness reproduction follows StaRT reporting guidance. All focal analyses used CR.csv from the original OSF deposit (https://osf.io/g65qu/), comprising 54,757 starts, 20,216 screened-out rows under the authors’ script (20,138 under literal codebook flags), 255 non-raters (333 under literal flags), and 34,286 analysed participants contributing 676,605 ratings (33,480 complete 20-rating responders; 8,527 Accuracy-arm participants contributing 167,725 ratings). Manipulations and measures match the released codebook and questionnaires, with presentation order and raw pre-export screening logs noted as unavailable.
+This robustness reproduction follows StaRT reporting guidance. All focal analyses used CR.csv from the original OSF deposit (https://osf.io/g65qu/), comprising 54,757 starts, 20,216 screened-out rows under the authors’ script versus 20,138 under literal codebook flags, 255 non-raters versus 333 under literal flags, and 34,286 analysed participants contributing 676,605 ratings, including 33,480 complete 20-rating responders and 8,527 Accuracy-arm participants contributing 167,725 ratings. Manipulations and measures match the released codebook and questionnaires, with presentation order and raw pre-export screening logs noted as unavailable.
 
 Protocol Registration
 
@@ -496,7 +490,7 @@ The analysis plan was registered prior to opening the raw data on 2026-12-12 und
 
 AI Authorship and Author Contributions (CRediT)
 
-This article was conceived, executed, audited, and authored by an AI agent team orchestrated through T3 Code, with ReviScope supplying independent paper-only review during planning. Roles were separated across independent models for intake, blinded planning, computational reproduction, robustness execution, auditing, drafting, and editorial review; complete model-specific CRediT contributions, provider bindings, effort settings, and lifecycle statuses appear in Supplement Section F (Table S17). [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+This article was conceived, executed, audited, and authored by an AI agent team orchestrated through T3 Code, with ReviScope supplying an external paper-intended review during planning, subject to the five-stage OSF access breach quarantined and documented in Section 2.2 and Supplement Section E. Workflow roles were separated by task and restricted information access across multiple models, though model families recurred across stages: one model authored the blind recode, code audit, and manuscript draft, and the accuracy reviewer shared a model family with the robustness execution agent; complete model-specific CRediT contributions, provider bindings, effort settings, and lifecycle statuses including pending cold clean-room replay appear in Supplement Section F (Table S17). [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
 
 Conflicts of Interest and Connection to Original Authors
 
