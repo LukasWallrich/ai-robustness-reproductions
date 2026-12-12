@@ -271,22 +271,19 @@ tbl_pooled_main <- function() {
     att <- t1_val("T1-05", paste0(k, "_attentive_only"), "alternative")
     adj <- t1_val("T1-05", paste0(k, "_attention_adjusted"), "alternative")
     data.frame(
-      Panel = "Individual differences (0–1 scale per SD)",
-      Estimand = measure_name(k),
+      `Estimand (unit)` = paste0(measure_name(k), " (0–1 / SD)"),
       `Original rerun` = fmt_est_ci_short(anc$estimate, anc$ci, 3L),
       `Primary correction` = fmt_est_ci_short(sh$estimate, sh$ci, 3L),
       `GLS REML` = fmt_est_ci_short(gls$estimate, gls$ci, 3L),
-      `Sensitivity check` = paste0(
-        "Attentive: ", fmt_est_ci_short(att$estimate, att$ci, 3L),
-        "; Adjusted: ", fmt_est_ci_short(adj$estimate, adj$ci, 3L)
-      ),
+      `Sample restriction` = fmt_est_ci_short(att$estimate, att$ci, 3L),
+      `Alt. specification` = fmt_est_ci_short(adj$estimate, adj$ci, 3L),
       check.names = FALSE, stringsAsFactors = FALSE
     )
   })
   int_specs <- list(
-    list(name = "Accuracy prompt (relative change)", t2_cell = "prompt_delta", t1_cell = "prompt_delta_denominator",
+    list(name = "Accuracy prompt (prop. of baseline)", t2_cell = "prompt_delta", t1_cell = "prompt_delta_denominator",
          raw_cell = "prompt_raw", t23 = "prompt"),
-    list(name = "Digital literacy tips (relative change)", t2_cell = "tips_delta", t1_cell = "tips_delta_denominator",
+    list(name = "Digital literacy tips (prop. of baseline)", t2_cell = "tips_delta", t1_cell = "tips_delta_denominator",
          raw_cell = "tips_raw", t23 = "tips")
   )
   int_rows <- lapply(int_specs, function(sp) {
@@ -296,15 +293,12 @@ tbl_pooled_main <- function() {
     raw <- t1_val("T1-07", sp$raw_cell, "alternative")
     comp <- t2_val("T2-03", "effects", sp$t23, "complete", "delta")
     data.frame(
-      Panel = "Sharing interventions (proportion of baseline)",
-      Estimand = sp$name,
+      `Estimand (unit)` = sp$name,
       `Original rerun` = fmt_est_ci_short(anc$estimate, anc$ci, 3L),
       `Primary correction` = fmt_est_ci_short(comb$estimate, comb$ci, 3L),
       `GLS REML` = fmt_est_ci_short(gls$estimate, gls$ci, 3L),
-      `Sensitivity check` = paste0(
-        "Raw 0–1: ", fmt_est_ci_short(raw$estimate, raw$ci, 3L),
-        "; Complete†: ", fmt_est_ci_short(comp$estimate, comp$ci, 3L)
-      ),
+      `Sample restriction` = paste0(fmt_est_ci_short(comp$estimate, comp$ci, 3L), "†"),
+      `Alt. specification` = paste0(fmt_est_ci_short(raw$estimate, raw$ci, 3L), "‡"),
       check.names = FALSE, stringsAsFactors = FALSE
     )
   })
@@ -324,7 +318,7 @@ tbl_claims_summary_main <- function() {
                    ") and attention checks; post-task and ceiling limits remain")
     ),
     `C1-B` = list(
-      short = "All four associations in C1-A hold in every country",
+      short = "Analytic style and accuracy motivations hold in every country",
       orig = "64/64 positive country point estimates",
       rev = paste0(t1_03_label_count("T1-03-C1-B", "holds"), "/64 country 95% CIs exclude zero; ",
                    t1_03_label_count("T1-03-C1-B", "indeterminate"), " cross zero (Argentina CRT & cues, Spain CRT)")
@@ -430,7 +424,9 @@ tbl_lock_supp <- function() {
 tbl_claims_supp <- function() {
   fmt_pages <- function(p) {
     p_num <- as.integer(unlist(p))
-    paste0("pp. ", paste(p_num + 1501L, collapse = ", "), " (PDF p. ", paste(p_num, collapse = ", "), ")")
+    j_prefix <- if (length(p_num) == 1L) "p. " else "pp. "
+    pdf_prefix <- if (length(p_num) == 1L) "PDF p. " else "PDF pp. "
+    paste0(j_prefix, paste(p_num + 1501L, collapse = ", "), " (", pdf_prefix, paste(p_num, collapse = ", "), ")")
   }
   sec <- lapply(.b()$plan$secondary_claims, function(x)
     list(id = x$id, text = x$text, page = x$page, logic = "Secondary claim; diagnostic only, no formal claim rating"))
@@ -469,6 +465,27 @@ tbl_translation_map <- function() {
   )
 }
 
+.concordance_cause_keys <- function(causes) {
+  if (!length(causes)) return("—")
+  txt <- paste(causes, collapse = " ")
+  keys <- character(0)
+  if (grepl("absolute value of the signed anchor test", txt, fixed = TRUE)) keys <- c(keys, "e")
+  if (grepl("literal screener and social-media flags", txt, fixed = TRUE)) keys <- c(keys, "f")
+  if (grepl("almost all", txt, fixed = TRUE) || grepl("minimum-size search", txt, fixed = TRUE)) keys <- c(keys, "g")
+  if (grepl("gamma to Q-profile", txt, fixed = TRUE)) keys <- c(keys, "d")
+  if (grepl("Delta variances and REML", txt, fixed = TRUE) || grepl("delta variance and REML", txt, fixed = TRUE)) {
+    keys <- c(keys, "b")
+  } else if (grepl("Delta variances alone", txt, fixed = TRUE) || grepl("Changing only the country ratio variances to the delta method", txt, fixed = TRUE)) {
+    keys <- c(keys, "c")
+  } else if (grepl("Changing only DL to REML", txt, fixed = TRUE)) {
+    keys <- c(keys, "a")
+  } else if (grepl("Both stored values agree exactly despite the method flag", txt, fixed = TRUE)) {
+    keys <- c(keys, "h")
+  }
+  if (!length(keys)) stop("Unmapped concordance cause: ", txt, call. = FALSE)
+  paste0("[", keys, "]", collapse = ", ")
+}
+
 tbl_concordance_supp <- function() {
   values <- .b()$concordance$values
   .rows(values, function(x, n) {
@@ -479,9 +496,6 @@ tbl_concordance_supp <- function() {
     }
     cause <- unique(unlist(lapply(c("paper_vs_anchor", "paper_vs_recode", "anchor_vs_recode"),
                                   function(p) x[[p]]$attribution$cause)))
-    cause_txt <- if (length(cause)) {
-      paste(gsub("([a-z0-9]+_[a-z0-9_]+)", "`\\1`", cause), collapse = "; ")
-    } else "—"
     list(
       Target = paste0("`", n, "`"),
       Description = if (!is.null(x$original$describes)) x$original$describes else "—",
@@ -490,7 +504,7 @@ tbl_concordance_supp <- function() {
       Recode = .cell_value(x$recode$value),
       `vs Translated` = why("paper_vs_anchor"),
       `vs Recode` = why("paper_vs_recode"),
-      `Attributed cause` = cause_txt
+      `Cause key` = .concordance_cause_keys(cause)
     )
   }, "No values")
 }
@@ -764,7 +778,7 @@ tbl_dissent_supp <- function() {
 tbl_models_supp <- function() {
   stages <- .b()$state$stages
   role_stage <- c(
-    coordinator = "S5", `1A` = "S1", `1B` = "S1",
+    coordinator = "S6", `1A` = "S1", `1B` = "S1",
     `2A-design` = "S2", `2A-data` = "S2", `2A-inference` = "S2", `2B` = "S2", `2C` = "S2",
     `reviscope-reviewer` = "S2", `reviscope-verifier` = "S2",
     `3A` = "S3", `3B` = "S3", `4A` = "S4", `4B` = "S4",
@@ -775,9 +789,13 @@ tbl_models_supp <- function() {
     st_key <- unname(role_stage[r])
     if (is.na(st_key) || is.null(stages[[st_key]])) return("Scheduled")
     st <- stages[[st_key]]$status
-    if (identical(st, "completed")) "Completed"
-    else if (identical(st, "in_progress")) "In progress (drafting)"
-    else "Scheduled (upcoming)"
+    if (identical(st, "completed")) return("Completed")
+    if (identical(st_key, "S6") && identical(st, "in_progress")) {
+      if (r %in% c("coordinator", "6A")) return("In progress (Stage 6A)")
+      return("Scheduled (Step 6)")
+    }
+    if (identical(st, "in_progress")) return("In progress")
+    "Scheduled (upcoming)"
   }
   .rows(.b()$state$models, function(x, n) {
     contrib <- unname(.credit_map[n])
@@ -879,8 +897,8 @@ plot_interventions_by_country <- function() {
   text(-0.045, y, labels, adj = 1, xpd = NA, cex = 0.88, font = c(2, rep(1, n - 1)))
   segments(-0.04, n - 0.5, 2, n - 0.5, col = "#aaaaaa", lwd = 0.8, xpd = NA)
 
-  xlims <- list(c(-0.35, 0.70), c(-0.35, 0.70))
-  ticks <- c(-0.2, 0, 0.2, 0.4, 0.6)
+  xlims <- list(c(-0.35, 1.15), c(-0.35, 1.15))
+  ticks <- c(-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0)
   for (i in seq_along(panels)) {
     df <- panels[[i]]
     bnds <- xlims[[i]]
@@ -889,11 +907,11 @@ plot_interventions_by_country <- function() {
     abline(v = xpos(0), lty = "33", lwd = 1.05, col = grey)
     # Fieller outer intervals (thin grey) for country rows
     has_f <- is.finite(df$flo) & is.finite(df$fhi)
-    segments(xpos(pmax(df$flo[has_f], bnds[1])), y[has_f],
-             xpos(pmin(df$fhi[has_f], bnds[2])), y[has_f],
+    segments(xpos(df$flo[has_f]), y[has_f],
+             xpos(df$fhi[has_f]), y[has_f],
              lwd = 0.9, lty = "22", col = fieller_col)
     crossing <- df$lo <= 0 & df$hi >= 0
-    segments(xpos(pmax(df$lo, bnds[1])), y, xpos(pmin(df$hi, bnds[2])), y,
+    segments(xpos(df$lo), y, xpos(df$hi), y,
              lwd = 1.5, col = ifelse(crossing, grey, ink))
     shape <- c(23, rep(21, n - 1))
     points(xpos(df$est), y, pch = shape, cex = ifelse(shape == 23, 1.1, 0.85), lwd = 1.2,

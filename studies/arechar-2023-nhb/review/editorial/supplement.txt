@@ -1,0 +1,5896 @@
+Supplement: Pooled COVID-19 Misinformation Findings Hold Across 16 Convenience Panels After Statistical Corrections in Arechar et al. (2023), Whereas Country-Specific and Crowd-Accuracy Thresholds Remain Unresolved
+
+ 
+ 
+ 
+ 
+
+ 
+
+A. Registered Plan and Formal Scorecard
+
+The authoritative registered plan is stored in protocol/tier1_plan.md with its machine-readable contract in protocol/checks.json. Table S1 records the Git tag, commit, UTC registration timestamp, public GitHub release URL, and cryptographic digests created prior to opening CR.csv. No post-registration amendments were made to the registered plan, specifications, or decision rules.
+
+All executable directional checks evaluate each comparison on a common threshold (zero for regression slopes, relative effects, and correlations; 0.80 for 10-rating crowd AUC expressed as AUC minus 0.80) against a descriptive half-baseline benchmark equal to half the rerun baseline estimate in this sample (\(\delta = 0.5 \times |b_0|\)). Let \(b\) denote the alternative estimate in the claimed direction, \([l, u]\) its interval, and \(w_0\) the rerun baseline interval width. Each comparison receives one of five labels: holds (\(l > 0\) and \(b \ge \delta\)), weakened_smaller (\(l > 0\) and \(b < \delta\)), weakened_uncertain (\(l \le 0 \le u\), \(u \ge \delta\), and \(u - l \le 1.5 w_0\)), indeterminate (\(l \le 0 \le u\), \(u \ge \delta\), and \(u - l > 1.5 w_0\), or infeasible), or does_not_hold (\(u < 0\), or \(l \le 0 \le u < \delta\)). For the raw-scale intervention check (which uses a pre-registered judgement rule because raw and relative scales share no common unit), the two-sided 95% interval lying wholly above zero earns holds, wholly below zero earns does_not_hold, and crossing zero earns weakened_uncertain. Within a check leg, the leg label equals the weakest required comparison under the registered combination logic (weakest of all comparisons for all, or ninth-best of 16 for min: 9). Aggregation over core legs follows a strict six-tier priority order: (1) no core leg or every core leg infeasible yields Untested; (2) a core correction failing yields Not supported; (3) a core equally defensible leg failing yields Fragile; (4) an unresolved core correction or all core legs unresolved yields Indeterminate; (5) any remaining core leg short of holds or any registered unresolved design threat yields Qualified; and (6) otherwise Robust to the threats tested. Because every focal entry carries at least one registered unresolved design threat, none can receive the highest category.
+
+Table S2 gives the formal claim-level scorecard, Table S3 lists every focal and secondary claim with published journal and PDF page locators, Table S4 summarises every registered check specification, and Table S5 records the position taken on each contested original choice before and after results.
+
+Table S1: Registration record and cryptographic digests.
+
+Field
+
+Value
+
+Git tag
+
+arechar-2023-nhb-tier1-lock
+
+Git commit
+
+cfe26326098192621eabc15a0d88a6689e4aee0a
+
+Locked timestamp (UTC)
+
+2026-12-12T01:11:38.944547+00:00
+
+GitHub release URL
+
+https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/arechar-2023-nhb-tier1-lock
+
+Plan SHA-256
+
+b597cc46393f9980b4c50db408da699a55795252c2437d088988dbee8028752d
+
+Checks JSON SHA-256
+
+9ab829e4d097484285f6202bc4d5cf24fcbb1b01b8bedd66aa0f2ecc6f11d210
+
+Note. Plan and contract files were locked and pushed to a timestamped GitHub release before CR.csv was opened. Standards digests (rubrics/selection_and_standing.md, rubrics/verdict_calibration.md, rubrics/result_contract.md, scripts/claim_rules.py, and scripts/verdict_engine.py) remained unchanged after registration.
+
+Table S2: Formal claim-level scorecard: computational reproduction, registered ratings, and scope.
+
+Claim
+
+Original claim
+
+Reproduced
+
+Verdict
+
+What was tested
+
+C1-A
+
+Averaged over the 16 countries, people with a more analytic cognitive style (self-reported preference for analytic thinking; CRT score) and stronger accuracy motivations (importance of sharing accurate content; evidence over party cues) are better at telling true from false COVID-19 headlines.
+
+30 / 30
+
+Qualified
+
+Withstood 1 of 1 core check: the 16 countries rated the same 45 headlines, but their estimates were pooled as independent. Not testable here: Every predictor was measured once, after the 20 ratings; the release has no pre-task or repeated measure, so whether the rating task shifted who scores high on a measure cannot be tested; For the two accuracy-motivation items (47.5% and 44.5% of answers at the scale maximum), a linear score and distance from the scale midpoint are close to collinear, so a response-style account of the slope cannot be separated from the named construct with the released items. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C1-B
+
+The four associations in C1-A hold in each of the 16 countries.
+
+4 / 4
+
+Indeterminate
+
+Withstood 0 of 1 core check. Others: statements about every, all or most countries rest on the signs of per-country point estimates (unresolved). Not testable here: Every predictor was measured once, after the 20 ratings; the release has no pre-task or repeated measure, so whether the rating task shifted who scores high on a measure cannot be tested. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2-A
+
+Averaged over the 16 countries, people who place more importance on living in a democracy are better at telling true from false headlines.
+
+7 / 7
+
+Qualified
+
+Withstood 1 of 1 core check: the 16 countries rated the same 45 headlines, but their estimates were pooled as independent. Not testable here: Every predictor was measured once, after the 20 ratings; the release has no pre-task or repeated measure, so whether the rating task shifted who scores high on a measure cannot be tested. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2-B
+
+Averaged over the 16 countries, people who favour individual responsibility over government support are worse at telling true from false headlines.
+
+6 / 7
+
+Qualified
+
+Withstood 1 of 1 core check: the 16 countries rated the same 45 headlines, but their estimates were pooled as independent. Not testable here: Every predictor was measured once, after the 20 ratings; the release has no pre-task or repeated measure, so whether the rating task shifted who scores high on a measure cannot be tested; The paper’s own quadratic model shows a U-shaped relation for this item; with one item, a monotonic decline cannot be separated from midpoint and endpoint response patterns using the released data. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2-C
+
+The association between valuing democracy and truth discernment holds in each of the 16 countries.
+
+1 / 1
+
+Qualified
+
+Withstood 0 of 1 core check. Others: statements about every, all or most countries rest on the signs of per-country point estimates (less certain estimate). Not testable here: Every predictor was measured once, after the 20 ratings; the release has no pre-task or repeated measure, so whether the rating task shifted who scores high on a measure cannot be tested. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2-D
+
+The negative association between favouring individual responsibility and truth discernment holds in most of the 16 countries.
+
+1 / 1
+
+Indeterminate
+
+Withstood 0 of 1 core check. Others: statements about every, all or most countries rest on the signs of per-country point estimates (unresolved). Not testable here: Every predictor was measured once, after the 20 ratings; the release has no pre-task or repeated measure, so whether the rating task shifted who scores high on a measure cannot be tested. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C3-A
+
+Averaged over the 16 countries, rating the accuracy of one unrelated headline before the sharing task (Prompt) raises sharing discernment relative to the Sharing condition.
+
+23 / 23
+
+Qualified
+
+Withstood 2 of 2 core checks: the 16 countries rated the same 45 headlines, but their estimates were pooled as independent; the standard error of the relative effect treats the estimated Sharing baseline as a known constant. Not testable here: Screened-in participants who gave no or fewer than 20 ratings are dropped or down-weighted; the release cannot show whether the unrecorded ratings differed by arm (the arm-wise flow table is reported with T1-02). Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C3-B
+
+Averaged over the 16 countries, reading four digital literacy tips before the sharing task (Tips) raises sharing discernment relative to the Sharing condition.
+
+23 / 23
+
+Qualified
+
+Withstood 2 of 2 core checks: the 16 countries rated the same 45 headlines, but their estimates were pooled as independent; the standard error of the relative effect treats the estimated Sharing baseline as a known constant. Not testable here: Screened-in participants who gave no or fewer than 20 ratings are dropped or down-weighted; the release cannot show whether the unrecorded ratings differed by arm (the arm-wise flow table is reported with T1-02). Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C4
+
+The mean accuracy rating of a small crowd of ordinary participants separates true from false headlines with high accuracy in every country: AUC above 0.80 with 10 ratings per headline in all 16 countries, and above 0.90 with 15 ratings in almost all.
+
+3 / 4
+
+Indeterminate
+
+Withstood 0 of 1 core check. Others: crowd AUC thresholds are asserted per country with no allowance for which 45 headlines were used (unresolved). Not testable here: Degree holders are over-represented and national education benchmarks are missing for five countries, so whether the thresholds hold for crowds with each country’s education mix cannot be evaluated for all 16; The paper gives no count for ‘almost all countries’ at 15 ratings, so no locked rule tests that part; counts are reported. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+Note. All nine focal sub-claims are open-data (availability: open) and outcome-blind. Reproduced counts report exact matches at printed precision over computable targets in the translated original-script rerun. Every formal rating is computed deterministically by scripts/verdict_engine.py from saved JSON results.
+
+The detailed claim definitions, source locators, and registered specifications appear in Table S3, Table S4, and Table S5 below.
+
+Table S3: Focal and secondary claims, source locations, and combination logic.
+
+Claim
+
+Claim summary
+
+Journal (PDF) location
+
+Combination logic
+
+C1-A
+
+Averaged over the 16 countries, people with a more analytic cognitive style (self-reported preference for analytic thinking; CRT score) and stronger accuracy motivations (importance of sharing accurate content; evidence over party cues) are better at telling true from false COVID-19 headlines.
+
+p. 1509 (PDF p. 8)
+
+holds if each of the four pooled veracity x measure interactions (preference for analytic thinking, CRT, importance of accuracy, evidence over party cues) is positive with a two-sided 95% interval above zero
+
+C1-B
+
+The four associations in C1-A hold in each of the 16 countries.
+
+p. 1502 (PDF p. 1)
+
+holds if the veracity x measure interaction is positive in every one of the 16 countries for all four measures; the paper reads this from per-country point estimates shown only as dots (Fig. 3, Supplementary Fig. S5a)
+
+C2-A
+
+Averaged over the 16 countries, people who place more importance on living in a democracy are better at telling true from false headlines.
+
+p. 1502 (PDF p. 1)
+
+holds if the pooled veracity x importance-of-democracy interaction is positive with a two-sided 95% interval above zero
+
+C2-B
+
+Averaged over the 16 countries, people who favour individual responsibility over government support are worse at telling true from false headlines.
+
+p. 1502 (PDF p. 1)
+
+holds if the pooled veracity x individual-responsibility interaction is negative with a two-sided 95% interval below zero
+
+C2-C
+
+The association between valuing democracy and truth discernment holds in each of the 16 countries.
+
+p. 1505 (PDF p. 4)
+
+holds if the veracity x importance-of-democracy interaction is positive in every one of the 16 countries; read by the paper from per-country point estimates (Fig. 3, Supplementary Fig. S5a)
+
+C2-D
+
+The negative association between favouring individual responsibility and truth discernment holds in most of the 16 countries.
+
+p. 1502 (PDF p. 1)
+
+holds if the veracity x individual-responsibility interaction is negative in more than half of the 16 countries (at least 9); read by the paper from per-country point estimates
+
+C3-A
+
+Averaged over the 16 countries, rating the accuracy of one unrelated headline before the sharing task (Prompt) raises sharing discernment relative to the Sharing condition.
+
+p. 1502 (PDF p. 1)
+
+holds if the pooled Prompt effect on sharing discernment, expressed as in the paper relative to Sharing-condition discernment, is positive with a two-sided 95% interval above zero
+
+C3-B
+
+Averaged over the 16 countries, reading four digital literacy tips before the sharing task (Tips) raises sharing discernment relative to the Sharing condition.
+
+p. 1502 (PDF p. 1)
+
+holds if the pooled Tips effect on sharing discernment, expressed as in the paper relative to Sharing-condition discernment, is positive with a two-sided 95% interval above zero
+
+C4
+
+The mean accuracy rating of a small crowd of ordinary participants separates true from false headlines with high accuracy in every country: AUC above 0.80 with 10 ratings per headline in all 16 countries, and above 0.90 with 15 ratings in almost all.
+
+p. 1502 (PDF p. 1)
+
+holds if, with 10 ratings per headline, the expected AUC exceeds 0.80 in all 16 countries; the statement for 15 ratings and 0.90 in ‘almost all’ countries has no stated count and is reported as counts without a label
+
+SC2
+
+The Prompt works by shifting attention to accuracy: its effect is larger in countries with a larger gap between accuracy and sharing discernment, and for headlines perceived as less accurate.
+
+p. 1506 (PDF p. 5)
+
+Secondary claim; diagnostic only, no formal claim rating
+
+SC3
+
+Belief in God is associated with worse truth discernment in most countries.
+
+p. 1505 (PDF p. 4)
+
+Secondary claim; diagnostic only, no formal claim rating
+
+Note. Published journal pages (1502–1513 of Nature Human Behaviour, Vol. 7) equal PDF pages of intake/paper.pdf plus 1,501. Secondary claims (SC2, SC3) receive separate diagnostic checks and carry no focal claim rating.
+
+Table S4: Full specification of registered checks, standing, estimand relation, and blinding status.
+
+Check
+
+Claims
+
+Threat
+
+Change
+
+Standing
+
+Estimand
+
+Blinding
+
+T1-01
+
+C1-A, C2-A, C2-B, C3-A, C3-B
+
+the 16 countries rated the same 45 headlines, but their estimates were pooled as independent
+
+add the cross-country covariance induced by shared headline clusters to the variance of the pooled mean; point estimate, weights and tau-squared stay as in the comparison fit
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-02
+
+C3-A, C3-B
+
+the standard error of the relative effect treats the estimated Sharing baseline as a known constant
+
+replace each country’s variance V(B)/D^2 by the first-order delta variance [V(B) + R^2 V(D) - 2 R Cov(B,D)]/D^2 from the same two-way clustered covariance, then pool as in the anchor
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-03
+
+C1-B, C2-C, C2-D
+
+statements about every, all or most countries rest on the signs of per-country point estimates
+
+use each country’s rerun estimate with its interval: every country must exclude zero for ‘every’ and ‘all’ (intersection-union test); at least 9 of 16 must exclude zero at the Bonferroni partial-conjunction level for ‘most’
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-04
+
+C4
+
+crowd AUC thresholds are asserted per country with no allowance for which 45 headlines were used
+
+compute each country’s expected AUC exactly from the per-headline rating distributions and add a headline-level 95% interval from the DeLong structural components
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-05
+
+C1-A, C2-A, C2-B
+
+participants who failed the pre-task attention check are retained
+
+two variants against the same anchor: restrict to participants who passed the pre-task attention check; or keep the sample and add the pre-task check and its veracity interaction
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+T1-06
+
+SC2
+
+the mechanism correlations share a term between their two axes and pool true with false headlines
+
+Fig. 5b: correlate the gap with the raw Prompt effect, and again with the Sharing arm split so the axes share no control participants; Fig. 5c: correlate within veracity
+
+equally defensible
+
+diagnostic
+
+outcome blind
+
+T1-07
+
+C3-A, C3-B
+
+effects are printed on a relative scale in place of the pre-registered raw interactions
+
+pool the raw interactions b6 (Prompt) and b7 (Tips) with their two-way clustered standard errors, using the anchor’s pooling method; also report the pre-registered contrast b6 - b7
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+T1-08
+
+SC3
+
+a four-category stance on God is scored as an equal-step linear predictor
+
+replace the z-scored item and its veracity interaction by indicators for codes 2, 3 and 4 with veracity interactions, and compare the code-4-versus-code-1 contrast with the linear fit’s implied contrast
+
+equally defensible
+
+diagnostic
+
+outcome blind
+
+Note. Core checks (T1-01–T1-04) determine focal claim ratings; sensitivity checks (T1-05–T1-08) evaluate changed estimands or secondary claims separately. All eight checks were outcome-blind at registration.
+
+Table S5: Positions on contested original choices before and after empirical results.
+
+Choice
+
+Original choice
+
+Alternative
+
+Claims
+
+Position before results
+
+Final position
+
+Basis
+
+B1
+
+The 16 country estimates are pooled as independent although every country rated the same 45 headlines and each country model clusters on headline.
+
+add the cross-country covariance induced by shared headline clusters to the variance of the pooled mean; point estimate, weights and tau-squared stay as in the comparison fit
+
+C1-A, C2-A, C2-B, C3-A, C3-B
+
+Inferior
+
+Inferior
+
+Every country regression clusters standard errors on headline, which models the 45 headlines as a sampled stimulus set. Because all 16 countries rated the exact same 45 headlines, stage-one headline error induces positive cross-country covariance that stage-two independent random-effects meta-analysis omits; adding that covariance strictly nests the original estimator.
+
+B2
+
+The standard error of each country’s relative effect is the interaction’s standard error divided by the estimated Sharing-condition discernment, as if that denominator were known.
+
+replace each country’s variance V(B)/D^2 by the first-order delta variance [V(B) + R^2 V(D) - 2 R Cov(B,D)]/D^2 from the same two-way clustered covariance, then pool as in the anchor
+
+C3-A, C3-B
+
+Error
+
+Error
+
+The translated anchor confirms that the printed relative Prompt and Tips effects are ratios of two jointly estimated regression coefficients from the same country model, yet the original script divides only the numerator standard error by the estimated Sharing discernment denominator, omitting both denominator variance and numerator-denominator covariance to first order.
+
+B3
+
+‘In every country’, ‘in all countries’ and ‘in most countries’ are read from the signs of per-country point estimates, with no per-country inference.
+
+use each country’s rerun estimate with its interval: every country must exclude zero for ‘every’ and ‘all’ (intersection-union test); at least 9 of 16 must exclude zero at the Bonferroni partial-conjunction level for ‘most’
+
+C1-B, C2-C, C2-D
+
+Equally defensible
+
+Equally defensible
+
+The manuscript states ‘in every country’, ‘in all countries’, and ‘in most countries’ alongside dot plots of per-country point estimates without claiming statistical significance in each individual country. Reading the qualifiers as sign consistency or via random-effects distributions is defensible alongside literal per-country conjunction testing, provided the distinction is made explicit.
+
+B4
+
+Crowd AUCs are computed on one fixed set of 15 true and 30 false headlines; the only intervals describe variation across random crowds.
+
+compute each country’s expected AUC exactly from the per-headline rating distributions and add a headline-level 95% interval from the DeLong structural components
+
+C4
+
+Equally defensible
+
+Equally defensible
+
+Evaluating crowd accuracy conditional on the fixed bank of 45 headlines is a coherent descriptive estimand that the authors explicitly qualify on p. 9, while treating the 45 headlines as a sample matches the broader wording on p. 8. Neither target is strictly invalid, though headline-sampling intervals are required for generalization beyond this stimulus bank.
+
+B5
+
+Participants who failed the attention check placed before the rating task are kept and attentiveness is not adjusted for.
+
+two variants against the same anchor: restrict to participants who passed the pre-task attention check; or keep the sample and add the pre-task check and its veracity interaction
+
+C1-A, C2-A, C2-B
+
+Equally defensible
+
+Equally defensible
+
+The pre-registration excludes only the two initial screeners and social-media non-users, not the in-survey pre-task attention check. Retaining all screened respondents preserves the pre-registered sample and avoids post-selection bias, while excluding or adjusting for pre-task inattention probes measurement noise on a different estimand.
+
+B6
+
+The mechanism correlations relate a Prompt effect divided by Sharing-condition discernment to a gap that subtracts the same Sharing estimate (Fig. 5b), and pool true and false headlines (Fig. 5c).
+
+Fig. 5b: correlate the gap with the raw Prompt effect, and again with the Sharing arm split so the axes share no control participants; Fig. 5c: correlate within veracity
+
+SC2
+
+Equally defensible
+
+Inferior
+
+The translated anchor rerun confirms that the published Fig. 5b correlation correlates the accuracy-sharing gap (b5) with the ratio Prompt effect (b6/b1) and Fig. 5c correlates perceived accuracy with the ratio (Prompt - Sharing)/Sharing, whereas both figure captions (p. 7) and the pre-registration (Supplement p. 3) describe raw differences. Dividing by the Sharing baseline introduces an undisclosed shared denominator with a substantial mechanical correlation on top of shared Sharing-arm estimation noise, and pooling true and false headlines in Fig. 5c conflates the veracity contrast with item-level moderation.
+
+B7
+
+Intervention effects are reported as change relative to Sharing-condition discernment, not as the pre-registered raw interactions b6 and b7, and the pre-registered contrast b6 - b7 is not reported.
+
+pool the raw interactions b6 (Prompt) and b7 (Tips) with their two-way clustered standard errors, using the anchor’s pooling method; also report the pre-registered contrast b6 - b7
+
+C3-A, C3-B
+
+Equally defensible
+
+Equally defensible
+
+Relative percentage change over baseline Sharing discernment is an interpretable and legitimate effect scale that is disclosed in the Fig. 5a and 5d captions, even though the pre-registration specifies raw interaction coefficients (b6, b7, and b6 - b7) and the main text omits an explicit scale statement for the printed b values.
+
+B8
+
+A four-category stance on God (disbelief, unsure, no stance, belief) is z-scored and entered as a linear predictor.
+
+replace the z-scored item and its veracity interaction by indicators for codes 2, 3 and 4 with veracity interactions, and compare the code-4-versus-code-1 contrast with the linear fit’s implied contrast
+
+SC3
+
+Equally defensible
+
+Equally defensible
+
+Entering the four-category belief item as a linear z-score is a compact summary of a posited continuum, and T1-08 confirms the released data follow the codebook’s disbelief-to-belief direction rather than the reversed questionnaire layout. Treating the item categorically avoids assuming equal spacing for the ‘unsure’ and ‘no stance’ middle responses, making both specifications defensible.
+
+Note. Contested-choice positions rest on method and design alone, never on whether an estimate moved. Choice B6 moved from Equally defensible to Inferior after the translated rerun met the pre-registered criterion confirming that Figs. 5b–c correlate ratio Prompt effects despite captions and pre-registration describing raw differences.
+
+B. Value-by-Value Concordance and Software Translation Mapping
+
+Computational reproduction evaluates every reported target in intake/original_values.yaml (81 computable targets; zero unavailable or restricted records) against both the translated original-script rerun and the independent clean-room recode. Exact agreement requires a reproduced value to fall within half a printed unit of the published figure (or to satisfy a printed inequality such as P < 0.001); for stochastic targets with recorded Monte Carlo standard error, the tolerance adds 3 × MCSE. Counts require exact integer agreement. Across all 81 targets, 79 matched within printed rounding intervals in the translated rerun (0 additional MCSE-toleranced matches; 0 diagnostic-flagged targets), 1 showed a sign discrepancy (p4_ind_resp_z), and 1 was non-identified (p8_crowd_auc_most).
+
+Because Stata 15 was unavailable on the Linux host, the Stata script 230412 CR.do was translated line by line into R 4.6.1 (analysis/01_anchor/stata.R), whereas the crowd-accuracy R script (CovidCountryAUC.Rmd and bootstrap_fns.R) ran in R 4.6.1 using CR.csv in place of the unreleased CR.dta (analysis/01_anchor/crowd.R). Table S6 documents the exact software and estimator mapping, and Table S7 presents all 81 targets with attributed causes for every non-exact comparison.
+
+Table S6: Software and estimator translation mapping from released Stata 15 and R 3.6.1 scripts to R 4.6.1.
+
+Original source
+
+R 4.6.1 implementation
+
+Behaviour verified
+
+Stata do-file (ll. 1–105): data import, recoding, within-country z-scoring, reshape
+
+readr::read_csv, base R recodes, tidyr::pivot_longer (stata.R)
+
+Lowercase/abbreviated names, alphabetical country order, pass_Attention1 z-score mask, IEEE binary32 float storage, (rating - 1)/5 rescaling.
+
+Stata do-file (ll. 121–180, 226–232): statsby ... cluster2
+
+Base lm with Petersen two-way cluster covariance (stata.R)
+
+Exact per-dimension Stata finite-sample factors G/(G-1) * (N-1)/(N-k) and HC1 intersection subtraction; statsby binary32 export; no eigenvalue repair.
+
+Stata do-file (ll. 134, 227–232): metan ... random and Heterogi
+
+metafor::rma.uni(method = 'DL', test = 'z') plus explicit gamma CI (stata.R)
+
+DerSimonian–Laird random-effects pooling, normal Wald tests, Cochran Q (15 df), and Heterogi gamma 95% CI for I².
+
+Stata do-file (ll. 223–233): Fig. 5a/d relative intervention effects
+
+Four-arm country OLS, ratio B/D, fixed-denominator SE SE(B)/D, metan pooling
+
+Reproduces fixed-denominator ratio construction on fractional scale matching printed values.
+
+Stata do-file (ll. 353–403): Supplementary Table S7 column 3
+
+Matching Fig. 3 linear-with-controls models (active S7 lines run quadratic fits)
+
+Reproduces all 12 Table S7 column 3 targets exactly; quadratic calls translated separately.
+
+CovidCountryAUC.Rmd (ll. 20–84) and bootstrap_fns.R
+
+Base R batched sample.int and rank AUC on CR.csv (crowd.R)
+
+Replaces unreleased CR.dta with identical CR.csv fields; seed 3456 with R 3.6.1 RNG kinds; verified zero RNG-stream diff and < 1e-14 AUC diff against AUC::auc.
+
+Note. Original non-focal quirks (computing risk extremity from trust, repeating zcollege in a supplementary control list, and two non-executable branches in Supplementary Fig. S11 code) were logged without silent repair and do not affect any focal target.
+
+Table S7: Value-by-value concordance of all 81 reported targets against the translated original script and independent recode.
+
+Target
+
+Description
+
+Reported
+
+Translated code
+
+Recode
+
+vs Translated
+
+vs Recode
+
+Cause key
+
+p10_min_country_complete
+
+minimum number of complete responses in any country (Methods)
+
+1,928
+
+1928
+
+1928
+
+Exact
+
+Exact
+
+—
+
+p10_n_analysed
+
+respondents with at least one rating (Methods)
+
+34,286
+
+34286
+
+34286
+
+Exact
+
+Exact
+
+—
+
+p10_n_complete
+
+respondents with a complete set of 20 ratings (Methods)
+
+33,480
+
+33480
+
+33480
+
+Exact
+
+Exact
+
+—
+
+p10_no_ratings
+
+screened-in participants who provided no ratings (Methods)
+
+255
+
+255
+
+333
+
+Exact
+
+Material discrepancy
+
+[f]
+
+p10_obs
+
+total observations (Methods)
+
+676,605
+
+676605
+
+676605
+
+Exact
+
+Exact
+
+—
+
+p1_abstract_n
+
+total participants, abstract
+
+34,286
+
+34286
+
+34286
+
+Exact
+
+Exact
+
+—
+
+p1_abstract_obs
+
+total observations (ratings), abstract
+
+676,605
+
+676605
+
+676605
+
+Exact
+
+Exact
+
+—
+
+p2_intro_n
+
+total participants, introduction
+
+34,286
+
+34286
+
+34286
+
+Exact
+
+Exact
+
+—
+
+p2_intro_obs
+
+total observations (ratings), introduction
+
+676,605
+
+676605
+
+676605
+
+Exact
+
+Exact
+
+—
+
+p3_crt_b
+
+meta-analytic veracity x CRT score interaction
+
+0.034
+
+0.034
+
+0.034
+
+Exact
+
+Exact
+
+[a]
+
+p3_crt_ci_hi
+
+upper 95% CI bound of the meta-analytic veracity x CRT score interaction
+
+0.041
+
+0.041
+
+0.041
+
+Exact
+
+Exact
+
+[a]
+
+p3_crt_ci_lo
+
+lower 95% CI bound of the meta-analytic veracity x CRT score interaction
+
+0.026
+
+0.026
+
+0.026
+
+Exact
+
+Exact
+
+[a]
+
+p3_crt_p
+
+P value for the meta-analytic veracity x CRT score interaction
+
+< 0.001
+
+1.1e-19
+
+1.89e-19
+
+Exact
+
+Exact
+
+[a]
+
+p3_crt_z
+
+z statistic for the meta-analytic veracity x CRT score interaction
+
+9.078
+
+9.078
+
+9.020
+
+Exact
+
+Minor deviation
+
+[a]
+
+p3_pref_thinking_b
+
+meta-analytic veracity x self-reported preference for analytic thinking interaction
+
+0.037
+
+0.037
+
+0.037
+
+Exact
+
+Exact
+
+[a]
+
+p3_pref_thinking_ci_hi
+
+upper 95% CI bound of the meta-analytic veracity x self-reported preference for analytic thinking interaction
+
+0.044
+
+0.044
+
+0.044
+
+Exact
+
+Exact
+
+[a]
+
+p3_pref_thinking_ci_lo
+
+lower 95% CI bound of the meta-analytic veracity x self-reported preference for analytic thinking interaction
+
+0.030
+
+0.030
+
+0.030
+
+Exact
+
+Exact
+
+[a]
+
+p3_pref_thinking_p
+
+P value for the meta-analytic veracity x self-reported preference for analytic thinking interaction
+
+< 0.001
+
+4.61e-26
+
+7.36e-26
+
+Exact
+
+Exact
+
+[a]
+
+p3_pref_thinking_z
+
+z statistic for the meta-analytic veracity x self-reported preference for analytic thinking interaction
+
+10.559
+
+10.559
+
+10.515
+
+Exact
+
+Minor deviation
+
+[a]
+
+p4_democracy_b
+
+meta-analytic veracity x importance-of-democracy interaction
+
+0.045
+
+0.045
+
+0.045
+
+Exact
+
+Exact
+
+[a]
+
+p4_democracy_ci_hi
+
+upper 95% CI bound of the meta-analytic veracity x importance-of-democracy interaction
+
+0.055
+
+0.055
+
+0.055
+
+Exact
+
+Exact
+
+[a]
+
+p4_democracy_ci_lo
+
+lower 95% CI bound of the meta-analytic veracity x importance-of-democracy interaction
+
+0.035
+
+0.035
+
+0.035
+
+Exact
+
+Exact
+
+[a]
+
+p4_democracy_p
+
+P value for the meta-analytic veracity x importance-of-democracy interaction
+
+< 0.001
+
+1.37e-18
+
+1.46e-19
+
+Exact
+
+Exact
+
+[a]
+
+p4_democracy_z
+
+z statistic for the meta-analytic veracity x importance-of-democracy interaction
+
+8.800
+
+8.800
+
+9.048
+
+Exact
+
+Minor deviation
+
+[a]
+
+p4_evidence_cues_b
+
+meta-analytic veracity x evidence-over-party-cues interaction
+
+0.034
+
+0.034
+
+0.034
+
+Exact
+
+Exact
+
+[a]
+
+p4_evidence_cues_ci_hi
+
+upper 95% CI bound of the meta-analytic veracity x evidence-over-party-cues interaction
+
+0.041
+
+0.041
+
+0.041
+
+Exact
+
+Exact
+
+[a]
+
+p4_evidence_cues_ci_lo
+
+lower 95% CI bound of the meta-analytic veracity x evidence-over-party-cues interaction
+
+0.028
+
+0.028
+
+0.028
+
+Exact
+
+Exact
+
+[a]
+
+p4_evidence_cues_p
+
+P value for the meta-analytic veracity x evidence-over-party-cues interaction
+
+< 0.001
+
+7.78e-23
+
+1.17e-22
+
+Exact
+
+Exact
+
+[a]
+
+p4_evidence_cues_z
+
+z statistic for the meta-analytic veracity x evidence-over-party-cues interaction
+
+9.837
+
+9.837
+
+9.796
+
+Exact
+
+Minor deviation
+
+[a]
+
+p4_fig3_n_participants
+
+participants in the Accuracy-condition individual-difference models (Fig. 3; also underlies C2)
+
+8,527
+
+8527
+
+8527
+
+Exact
+
+Exact
+
+—
+
+p4_fig3_n_ratings
+
+ratings in the Accuracy-condition individual-difference models (Fig. 3; also underlies C2)
+
+167,725
+
+167725
+
+167725
+
+Exact
+
+Exact
+
+—
+
+p4_imp_accuracy_b
+
+meta-analytic veracity x importance-of-accuracy interaction
+
+0.049
+
+0.049
+
+0.049
+
+Exact
+
+Exact
+
+[a]
+
+p4_imp_accuracy_ci_hi
+
+upper 95% CI bound of the meta-analytic veracity x importance-of-accuracy interaction
+
+0.055
+
+0.055
+
+0.055
+
+Exact
+
+Exact
+
+[a]
+
+p4_imp_accuracy_ci_lo
+
+lower 95% CI bound of the meta-analytic veracity x importance-of-accuracy interaction
+
+0.044
+
+0.044
+
+0.044
+
+Exact
+
+Exact
+
+[a]
+
+p4_imp_accuracy_p
+
+P value for the meta-analytic veracity x importance-of-accuracy interaction
+
+< 0.001
+
+3.77e-67
+
+1.24e-67
+
+Exact
+
+Exact
+
+[a]
+
+p4_imp_accuracy_z
+
+z statistic for the meta-analytic veracity x importance-of-accuracy interaction
+
+17.313
+
+17.313
+
+17.376
+
+Exact
+
+Minor deviation
+
+[a]
+
+p4_ind_resp_b
+
+meta-analytic veracity x individual-responsibility-over-government-support interaction
+
+−0.015
+
+−0.015
+
+−0.015
+
+Exact
+
+Exact
+
+[a]
+
+p4_ind_resp_ci_hi
+
+upper 95% CI bound of the meta-analytic veracity x individual-responsibility-over-government-support interaction
+
+−0.009
+
+−0.009
+
+−0.009
+
+Exact
+
+Exact
+
+[a]
+
+p4_ind_resp_ci_lo
+
+lower 95% CI bound of the meta-analytic veracity x individual-responsibility-over-government-support interaction
+
+−0.022
+
+−0.022
+
+−0.022
+
+Exact
+
+Exact
+
+[a]
+
+p4_ind_resp_p
+
+P value for the meta-analytic veracity x individual-responsibility-over-government-support interaction
+
+< 0.001
+
+3.65e-06
+
+4.33e-06
+
+Exact
+
+Exact
+
+[a]
+
+p4_ind_resp_z
+
+z statistic for the meta-analytic veracity x individual-responsibility-over-government-support interaction
+
+4.630
+
+−4.630
+
+−4.595
+
+Material discrepancy
+
+Material discrepancy
+
+[e], [a]
+
+p5_prompt_b
+
+meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment
+
+0.171
+
+0.171
+
+0.159
+
+Exact
+
+Material discrepancy
+
+[b]
+
+p5_prompt_ci_hi
+
+upper 95% CI bound of the meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment
+
+0.244
+
+0.244
+
+0.234
+
+Exact
+
+Minor deviation
+
+[b]
+
+p5_prompt_ci_lo
+
+lower 95% CI bound of the meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment
+
+0.098
+
+0.098
+
+0.084
+
+Exact
+
+Material discrepancy
+
+[b]
+
+p5_prompt_het_chi2
+
+chi-squared heterogeneity statistic for the Prompt effect across countries
+
+58.57
+
+58.572
+
+45.946
+
+Exact
+
+Material discrepancy
+
+[c]
+
+p5_prompt_het_p
+
+P value of the heterogeneity test for the Prompt effect
+
+< 0.001
+
+4.43e-07
+
+5.42e-05
+
+Exact
+
+Exact
+
+[c]
+
+p5_prompt_i2
+
+I-squared for the Prompt effect across countries (printed with a per cent label)
+
+0.744
+
+0.744
+
+0.711
+
+Exact
+
+Minor deviation
+
+[b]
+
+p5_prompt_i2_ci_hi
+
+upper CI bound of I-squared for the Prompt effect
+
+0.867
+
+0.867
+
+0.909
+
+Exact
+
+Minor deviation
+
+[d]
+
+p5_prompt_i2_ci_lo
+
+lower CI bound of I-squared for the Prompt effect
+
+0.315
+
+0.315
+
+0.458
+
+Exact
+
+Material discrepancy
+
+[d]
+
+p5_prompt_p
+
+P value for the meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment
+
+< 0.001
+
+4.11e-06
+
+3.17e-05
+
+Exact
+
+Exact
+
+[b]
+
+p5_prompt_z
+
+z statistic for the meta-analytic effect of the Prompt condition (vs Sharing) on sharing discernment
+
+4.606
+
+4.606
+
+4.161
+
+Exact
+
+Material discrepancy
+
+[b]
+
+p5_tips_b
+
+meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment
+
+0.076
+
+0.076
+
+0.071
+
+Exact
+
+Material discrepancy
+
+[c]
+
+p5_tips_ci_hi
+
+upper 95% CI bound of the meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment
+
+0.110
+
+0.110
+
+0.107
+
+Exact
+
+Minor deviation
+
+[c]
+
+p5_tips_ci_lo
+
+lower 95% CI bound of the meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment
+
+0.041
+
+0.041
+
+0.035
+
+Exact
+
+Material discrepancy
+
+[c]
+
+p5_tips_het_chi2
+
+chi-squared heterogeneity statistic for the Tips effect across countries
+
+14.54
+
+14.544
+
+12.835
+
+Exact
+
+Material discrepancy
+
+[c]
+
+p5_tips_het_p
+
+P value of the heterogeneity test for the Tips effect
+
+0.485
+
+0.485
+
+0.615
+
+Exact
+
+Material discrepancy
+
+[c]
+
+p5_tips_i2
+
+I-squared for the Tips effect across countries (printed with a per cent label)
+
+0.000
+
+0
+
+0
+
+Exact
+
+Exact
+
+[h]
+
+p5_tips_i2_ci_hi
+
+upper CI bound of I-squared for the Tips effect
+
+0.437
+
+0.437
+
+0.548
+
+Exact
+
+Material discrepancy
+
+[d]
+
+p5_tips_i2_ci_lo
+
+lower CI bound of I-squared for the Tips effect
+
+0.000
+
+0
+
+0
+
+Exact
+
+Exact
+
+[h]
+
+p5_tips_p
+
+P value for the meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment
+
+< 0.001
+
+1.69e-05
+
+1.06e-04
+
+Exact
+
+Exact
+
+[c]
+
+p5_tips_z
+
+z statistic for the meta-analytic effect of the Tips condition (vs Sharing) on sharing discernment
+
+4.302
+
+4.302
+
+3.877
+
+Exact
+
+Material discrepancy
+
+[c]
+
+p7_fig5_n_participants
+
+participants in the intervention analyses (Fig. 5a-d)
+
+34,286
+
+34286
+
+34286
+
+Exact
+
+Exact
+
+—
+
+p7_fig5_n_ratings
+
+ratings in the intervention analyses (Fig. 5a-d)
+
+676,605
+
+676605
+
+676605
+
+Exact
+
+Exact
+
+—
+
+p8_crowd_auc_all
+
+AUC threshold exceeded in all countries at that crowd size
+
+> 80%
+
+80.734
+
+80.956
+
+Exact
+
+Exact
+
+—
+
+p8_crowd_auc_most
+
+AUC threshold exceeded in almost all countries at that crowd size
+
+> 90%
+
+—
+
+90.111
+
+Not reproducible
+
+Exact
+
+[g]
+
+p8_crowd_k_all
+
+crowd size (ratings per headline) said to suffice in all countries for the lower AUC threshold
+
+10
+
+10
+
+10
+
+Exact
+
+Exact
+
+—
+
+p8_crowd_k_most
+
+crowd size (ratings per headline) said to suffice in almost all countries for the higher AUC threshold
+
+15
+
+15
+
+19
+
+Exact
+
+Material discrepancy
+
+[g]
+
+p9_began
+
+participants who began the survey (Methods)
+
+54,757
+
+54757
+
+54757
+
+Exact
+
+Exact
+
+—
+
+p9_screened_out
+
+participants screened out for no social media account or failed initial attention checks (Methods)
+
+20,216
+
+20216
+
+20138
+
+Exact
+
+Material discrepancy
+
+[f]
+
+s7_democracy_b
+
+Supplementary Table S7 linear model with controls: meta-analytic veracity x Imp. of Democracy interaction
+
+.045
+
+0.045
+
+0.045
+
+Exact
+
+Exact
+
+[a]
+
+s7_democracy_p
+
+Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Imp. of Democracy interaction
+
+.000
+
+1.37e-18
+
+1.46e-19
+
+Exact
+
+Exact
+
+[a]
+
+s7_evidence_cues_b
+
+Supplementary Table S7 linear model with controls: meta-analytic veracity x Evidence over Cues interaction
+
+.034
+
+0.034
+
+0.034
+
+Exact
+
+Exact
+
+[a]
+
+s7_evidence_cues_p
+
+Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Evidence over Cues interaction
+
+.000
+
+7.78e-23
+
+1.17e-22
+
+Exact
+
+Exact
+
+[a]
+
+s7_imp_accuracy_b
+
+Supplementary Table S7 linear model with controls: meta-analytic veracity x Imp. of Accuracy interaction
+
+.049
+
+0.049
+
+0.049
+
+Exact
+
+Exact
+
+[a]
+
+s7_imp_accuracy_p
+
+Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Imp. of Accuracy interaction
+
+.000
+
+3.77e-67
+
+1.24e-67
+
+Exact
+
+Exact
+
+[a]
+
+s7_ind_resp_b
+
+Supplementary Table S7 linear model with controls: meta-analytic veracity x Individual Responsibility interaction
+
+−.015
+
+−0.015
+
+−0.015
+
+Exact
+
+Exact
+
+[a]
+
+s7_ind_resp_p
+
+Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Individual Responsibility interaction
+
+.000
+
+3.65e-06
+
+4.33e-06
+
+Exact
+
+Exact
+
+[a]
+
+s7_pref_thinking_b
+
+Supplementary Table S7 linear model with controls: meta-analytic veracity x Preference for Thinking interaction
+
+.037
+
+0.037
+
+0.037
+
+Exact
+
+Exact
+
+[a]
+
+s7_pref_thinking_p
+
+Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Preference for Thinking interaction
+
+.000
+
+4.61e-26
+
+7.36e-26
+
+Exact
+
+Exact
+
+[a]
+
+s7_thinking_perf_b
+
+Supplementary Table S7 linear model with controls: meta-analytic veracity x Thinking Performance interaction
+
+.034
+
+0.034
+
+0.034
+
+Exact
+
+Exact
+
+[a]
+
+s7_thinking_perf_p
+
+Supplementary Table S7 linear model with controls: bracketed two-sided p value for the veracity x Thinking Performance interaction
+
+.000
+
+1.1e-19
+
+1.89e-19
+
+Exact
+
+Exact
+
+[a]
+
+Note. Reported values keep printed precision and signs from Arechar et al. (2023) and Supplementary Table S7. Every non-exact comparison carries an attributed cause key supported by retrospective diagnostics T2-01 and T2-02 (zero unattributed discrepancies): [a] engine rejects closed-form DL versus iterative REML method labels and switching DL to REML on translated country inputs recovers the recode at printed precision (residual differences unresolved, T2-01); [b] delta-method ratio variances plus REML pooling recover the recode alongside the method-label flag (T2-01); [c] delta-method ratio variances alone recover the recode (Cochran’s Q/p unchanged by pooling estimator; Tips has zero heterogeneity under DL and REML, T2-01); [d] switching gamma to Q-profile heterogeneity intervals plus delta-method ratio variances recovers the recode interval alongside the method-label flag (T2-01); [e] taking the absolute value of the signed translated Wald statistic recovers the unsigned printed statistic (reason for omitting the minus sign unresolved, T2-01); [f] literal codebook screener and social-media flags shift 78 zero-rating starts between screened-out and no-ratings with identical analysed raters (T2-02); [g] 15-rating “almost all” threshold is non-identified in the article, whereas the recode’s 14-of-16 rule selects k = 19 on the same draws (T2-02); [h] method-label flag only, with identical stored values (T2-01).
+
+C. Full Results of Registered Checks and Operational Specifications
+
+To complement the pooled intervention results reported in the main text, Figure S1 displays per-country relative Prompt and Tips effects across all 16 countries with both delta-method and exact Fieller 95% confidence intervals (Fieller, 1954). Every country satisfied the strictly positive Sharing-baseline gate (minimum baseline z = 4.07 in South Africa), and all 16 Fieller intervals were bounded while showing modest right-skewness in countries with smaller baseline sharing discernment.
+
+Figure S1: Per-country and pooled relative sharing-intervention effects across 16 countries with delta-method and Fieller 95% intervals.
+
+Note. Per-country proportional changes in sharing discernment relative to the Sharing control (R = B/D) across 34,286 participants (676,605 ratings). Diamonds show pooled DerSimonian–Laird estimates with combined delta-method and shared-headline 95% intervals (T1-01, T1-02); circles show per-country estimates with solid delta-method 95% intervals and dashed Fieller 95% intervals. Open circles include zero. Source: T1-01 and T1-02.
+
+Operational specifications and diagnostic verification across all eight registered checks confirmed full execution compliance (execution_status: complete, matching checks_sha256, zero failed primary diagnostics except the pre-registered sparse-cell fallback in T1-08). For shared-headline covariance (T1-01), headline-level influence vectors reproduced each country’s baseline headline variance component within 1.94e-15 across all 10 comparisons, and all 16 × 16 covariance matrices passed the positive-semidefinite gate (minimum eigenvalue 3.10e-05; fallback F1 not triggered). The 2,000-draw stratified headline bootstrap (seed = 20261211, resampling 15 true and 30 false headlines jointly across all 16 countries) produced bootstrap-to-sandwich headline SD ratios from 0.962 to 1.157, all inside the registered [0.80, 1.25] check band. For delta-method ratio variance (T1-02), independent gradient-influence variances agreed with matrix delta-method variances within 2.40e-15 across all 16 countries, and all 2 × 2 covariance matrices passed eigenvalue gates (minimum eigenvalue 7.74e-05).
+
+For per-country conjunction tests (T1-03), all 96 country regressions passed full-rank and positive-variance gates, with unpooled 95% intervals evaluating intersection–union tests for the five positive predictors and 99.375% Bonferroni partial-conjunction intervals (z = 2.7344) evaluating at least 9 of 16 countries for individual responsibility. For exact crowd AUC (T1-04), all 45 headlines carried Accuracy ratings in all 16 countries, probability sums agreed with 1 within 1.11e-15, rank-based half-tie pair scoring matched AUC::auc within 3.67e-16 on every baseline draw at k = 10 and k = 15, and all 32 exact expectations fell within three Monte Carlo standard errors of the 1,000-draw rerun (seed = 3456; verification simulation and fallback F1 not triggered).
+
+For the four sensitivity checks, pre-task attention models (T1-05) retained full-sample within-country z-scoring before restricting to pass_Attention1 == 1 (minimum country sample n = 304, exceeding the 100-participant gate) or adding real * pass_Attention1. In Prompt mechanism correlations (T1-06), all 200 random Sharing-arm splits (seed = 20261212) contained both veracities in all 16 countries (Monte Carlo SE of back-transformed split correlation = 0.006). Pre-registered raw-scale pooling (T1-07-C3-A, T1-07-C3-B) pooled raw b6, b7, and b6 - b7 with two-way clustered covariances via DerSimonian–Laird, with both raw comparisons earning holds under the registered judgement rule. For categorical belief in God (T1-08), code 4 was modal in Egypt, Nigeria, Saudi Arabia, and the Philippines (coding: agrees_with_codebook); Egypt (3), Nigeria (2), and Saudi Arabia (2) fell below the 10-participant disbelief-endpoint gate, cleanly triggering registered fallback F1 across the 13 passing countries. Complete check outputs appear in Table S8 through Table S11.
+
+Table S8: Complete cell-by-cell results across all 142 comparisons in the eight registered checks.
+
+Leg
+
+Comparison
+
+Baseline rerun
+
+Registered alternative
+
+Route
+
+Label
+
+Basis
+
+T1-01-C1-A
+
+Preference for analytic thinking
+
+0.037 [0.030, 0.044]
+
+0.037 [0.028, 0.046]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1-A
+
+CRT
+
+0.034 [0.026, 0.041]
+
+0.034 [0.024, 0.043]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1-A
+
+Importance of accuracy
+
+0.049 [0.044, 0.055]
+
+0.049 [0.040, 0.059]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1-A
+
+Evidence over party cues
+
+0.034 [0.028, 0.041]
+
+0.034 [0.026, 0.043]
+
+primary
+
+holds
+
+computed
+
+T1-01-C2-A
+
+Importance of democracy
+
+0.045 [0.035, 0.055]
+
+0.045 [0.034, 0.057]
+
+primary
+
+holds
+
+computed
+
+T1-01-C2-B
+
+Individual responsibility
+
+−0.015 [−0.022, −0.009]
+
+−0.015 [−0.022, −0.008]
+
+primary
+
+holds
+
+computed
+
+T1-01-C3-A
+
+Prompt (fixed denominator)
+
+0.171 [0.098, 0.244]
+
+0.171 [0.093, 0.250]
+
+primary
+
+holds
+
+computed
+
+T1-01-C3-A
+
+Prompt (delta denominator)
+
+0.171 [0.098, 0.244]
+
+0.155 [0.078, 0.233]
+
+primary
+
+holds
+
+computed
+
+T1-01-C3-B
+
+Tips (fixed denominator)
+
+0.076 [0.041, 0.110]
+
+0.076 [0.035, 0.116]
+
+primary
+
+holds
+
+computed
+
+T1-01-C3-B
+
+Tips (delta denominator)
+
+0.076 [0.041, 0.110]
+
+0.071 [0.030, 0.112]
+
+primary
+
+holds
+
+computed
+
+T1-02-C3-A
+
+Prompt (delta ratio SE)
+
+0.171 [0.098, 0.244]
+
+0.155 [0.085, 0.226]
+
+primary
+
+holds
+
+computed
+
+T1-02-C3-B
+
+Tips (delta ratio SE)
+
+0.076 [0.041, 0.110]
+
+0.071 [0.035, 0.107]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Argentina
+
+0.037 [0.030, 0.044]
+
+0.021 [0.005, 0.037]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Australia
+
+0.037 [0.030, 0.044]
+
+0.050 [0.031, 0.069]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Brazil
+
+0.037 [0.030, 0.044]
+
+0.042 [0.024, 0.060]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — China
+
+0.037 [0.030, 0.044]
+
+0.031 [0.016, 0.046]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Egypt
+
+0.037 [0.030, 0.044]
+
+0.070 [0.047, 0.093]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Spain
+
+0.037 [0.030, 0.044]
+
+0.036 [0.016, 0.056]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — India
+
+0.037 [0.030, 0.044]
+
+0.033 [0.014, 0.052]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Italy
+
+0.037 [0.030, 0.044]
+
+0.034 [0.015, 0.053]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Mexico
+
+0.037 [0.030, 0.044]
+
+0.023 [0.005, 0.041]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Nigeria
+
+0.037 [0.030, 0.044]
+
+0.042 [0.019, 0.065]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Philippines
+
+0.037 [0.030, 0.044]
+
+0.025 [0.010, 0.041]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Russia
+
+0.037 [0.030, 0.044]
+
+0.020 [0.004, 0.036]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — Saudi Arabia
+
+0.037 [0.030, 0.044]
+
+0.036 [0.015, 0.056]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — United Kingdom
+
+0.037 [0.030, 0.044]
+
+0.057 [0.036, 0.077]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — United States
+
+0.037 [0.030, 0.044]
+
+0.061 [0.041, 0.081]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Preference for analytic thinking — South Africa
+
+0.037 [0.030, 0.044]
+
+0.030 [0.012, 0.049]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Argentina
+
+0.034 [0.026, 0.041]
+
+0.010 [−0.007, 0.027]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Australia
+
+0.034 [0.026, 0.041]
+
+0.053 [0.031, 0.075]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Brazil
+
+0.034 [0.026, 0.041]
+
+0.027 [0.009, 0.045]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — China
+
+0.034 [0.026, 0.041]
+
+0.017 [0.002, 0.033]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Egypt
+
+0.034 [0.026, 0.041]
+
+0.058 [0.033, 0.083]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Spain
+
+0.034 [0.026, 0.041]
+
+0.014 [−0.008, 0.036]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — India
+
+0.034 [0.026, 0.041]
+
+0.046 [0.027, 0.066]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Italy
+
+0.034 [0.026, 0.041]
+
+0.042 [0.022, 0.062]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Mexico
+
+0.034 [0.026, 0.041]
+
+0.023 [0.007, 0.039]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Nigeria
+
+0.034 [0.026, 0.041]
+
+0.032 [0.016, 0.047]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Philippines
+
+0.034 [0.026, 0.041]
+
+0.044 [0.024, 0.065]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Russia
+
+0.034 [0.026, 0.041]
+
+0.018 [0.004, 0.032]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — Saudi Arabia
+
+0.034 [0.026, 0.041]
+
+0.040 [0.024, 0.057]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — United Kingdom
+
+0.034 [0.026, 0.041]
+
+0.038 [0.020, 0.056]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — United States
+
+0.034 [0.026, 0.041]
+
+0.057 [0.038, 0.076]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Cognitive Reflection Test (CRT) — South Africa
+
+0.034 [0.026, 0.041]
+
+0.031 [0.014, 0.048]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Argentina
+
+0.049 [0.044, 0.055]
+
+0.038 [0.018, 0.058]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Australia
+
+0.049 [0.044, 0.055]
+
+0.069 [0.047, 0.091]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Brazil
+
+0.049 [0.044, 0.055]
+
+0.047 [0.030, 0.064]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — China
+
+0.049 [0.044, 0.055]
+
+0.044 [0.028, 0.061]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Egypt
+
+0.049 [0.044, 0.055]
+
+0.050 [0.030, 0.070]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Spain
+
+0.049 [0.044, 0.055]
+
+0.044 [0.024, 0.065]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — India
+
+0.049 [0.044, 0.055]
+
+0.049 [0.030, 0.068]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Italy
+
+0.049 [0.044, 0.055]
+
+0.058 [0.038, 0.079]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Mexico
+
+0.049 [0.044, 0.055]
+
+0.035 [0.020, 0.051]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Nigeria
+
+0.049 [0.044, 0.055]
+
+0.048 [0.031, 0.065]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Philippines
+
+0.049 [0.044, 0.055]
+
+0.049 [0.031, 0.068]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Russia
+
+0.049 [0.044, 0.055]
+
+0.037 [0.023, 0.052]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — Saudi Arabia
+
+0.049 [0.044, 0.055]
+
+0.053 [0.030, 0.076]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — United Kingdom
+
+0.049 [0.044, 0.055]
+
+0.068 [0.043, 0.093]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — United States
+
+0.049 [0.044, 0.055]
+
+0.077 [0.057, 0.097]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Importance of accuracy — South Africa
+
+0.049 [0.044, 0.055]
+
+0.048 [0.029, 0.067]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Argentina
+
+0.034 [0.028, 0.041]
+
+0.011 [−0.008, 0.030]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Australia
+
+0.034 [0.028, 0.041]
+
+0.057 [0.037, 0.076]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Brazil
+
+0.034 [0.028, 0.041]
+
+0.034 [0.013, 0.055]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — China
+
+0.034 [0.028, 0.041]
+
+0.021 [0.007, 0.034]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Egypt
+
+0.034 [0.028, 0.041]
+
+0.039 [0.021, 0.057]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Spain
+
+0.034 [0.028, 0.041]
+
+0.055 [0.032, 0.077]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — India
+
+0.034 [0.028, 0.041]
+
+0.028 [0.012, 0.044]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Italy
+
+0.034 [0.028, 0.041]
+
+0.039 [0.017, 0.060]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Mexico
+
+0.034 [0.028, 0.041]
+
+0.031 [0.013, 0.050]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Nigeria
+
+0.034 [0.028, 0.041]
+
+0.021 [0.005, 0.037]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Philippines
+
+0.034 [0.028, 0.041]
+
+0.040 [0.023, 0.056]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Russia
+
+0.034 [0.028, 0.041]
+
+0.028 [0.012, 0.045]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — Saudi Arabia
+
+0.034 [0.028, 0.041]
+
+0.027 [0.008, 0.047]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — United Kingdom
+
+0.034 [0.028, 0.041]
+
+0.061 [0.039, 0.082]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — United States
+
+0.034 [0.028, 0.041]
+
+0.054 [0.032, 0.077]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+Evidence over party cues — South Africa
+
+0.034 [0.028, 0.041]
+
+0.025 [0.005, 0.044]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Argentina
+
+0.045 [0.035, 0.055]
+
+0.024 [0.007, 0.041]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Australia
+
+0.045 [0.035, 0.055]
+
+0.073 [0.050, 0.096]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Brazil
+
+0.045 [0.035, 0.055]
+
+0.050 [0.031, 0.069]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — China
+
+0.045 [0.035, 0.055]
+
+0.012 [−0.001, 0.025]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Egypt
+
+0.045 [0.035, 0.055]
+
+0.053 [0.030, 0.076]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Spain
+
+0.045 [0.035, 0.055]
+
+0.045 [0.025, 0.066]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — India
+
+0.045 [0.035, 0.055]
+
+0.049 [0.028, 0.071]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Italy
+
+0.045 [0.035, 0.055]
+
+0.052 [0.031, 0.073]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Mexico
+
+0.045 [0.035, 0.055]
+
+0.046 [0.028, 0.063]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Nigeria
+
+0.045 [0.035, 0.055]
+
+0.028 [0.009, 0.046]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Philippines
+
+0.045 [0.035, 0.055]
+
+0.045 [0.026, 0.064]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Russia
+
+0.045 [0.035, 0.055]
+
+0.029 [0.011, 0.046]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — Saudi Arabia
+
+0.045 [0.035, 0.055]
+
+0.025 [0.008, 0.042]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — United Kingdom
+
+0.045 [0.035, 0.055]
+
+0.066 [0.045, 0.088]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — United States
+
+0.045 [0.035, 0.055]
+
+0.088 [0.067, 0.109]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-C
+
+Importance of democracy — South Africa
+
+0.045 [0.035, 0.055]
+
+0.053 [0.034, 0.072]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Argentina
+
+−0.015 [−0.022, −0.009]
+
+−0.010 [−0.033, 0.014]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Australia
+
+−0.015 [−0.022, −0.009]
+
+−0.029 [−0.056, −0.001]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Brazil
+
+−0.015 [−0.022, −0.009]
+
+−0.035 [−0.062, −0.009]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — China
+
+−0.015 [−0.022, −0.009]
+
+−0.016 [−0.033, 0.001]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Egypt
+
+−0.015 [−0.022, −0.009]
+
+−0.029 [−0.056, −0.002]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Spain
+
+−0.015 [−0.022, −0.009]
+
+−0.014 [−0.042, 0.014]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — India
+
+−0.015 [−0.022, −0.009]
+
+0.000 [−0.019, 0.019]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Italy
+
+−0.015 [−0.022, −0.009]
+
+−0.009 [−0.033, 0.016]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Mexico
+
+−0.015 [−0.022, −0.009]
+
+0.003 [−0.019, 0.026]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Nigeria
+
+−0.015 [−0.022, −0.009]
+
+−0.026 [−0.049, −0.003]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Philippines
+
+−0.015 [−0.022, −0.009]
+
+−0.009 [−0.031, 0.012]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Russia
+
+−0.015 [−0.022, −0.009]
+
+−0.021 [−0.042, 0.001]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — Saudi Arabia
+
+−0.015 [−0.022, −0.009]
+
+−0.019 [−0.046, 0.008]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — United Kingdom
+
+−0.015 [−0.022, −0.009]
+
+−0.005 [−0.030, 0.020]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — United States
+
+−0.015 [−0.022, −0.009]
+
+−0.043 [−0.074, −0.013]
+
+primary
+
+holds
+
+computed
+
+T1-03-C2-D
+
+Individual responsibility — South Africa
+
+−0.015 [−0.022, −0.009]
+
+0.006 [−0.021, 0.032]
+
+primary
+
+indeterminate
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Argentina
+
+0.116 [0.114, 0.118]
+
+0.114 [0.050, 0.179]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Australia
+
+0.129 [0.127, 0.131]
+
+0.129 [0.077, 0.181]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Brazil
+
+0.125 [0.123, 0.127]
+
+0.124 [0.063, 0.185]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — China
+
+0.089 [0.087, 0.092]
+
+0.086 [0.028, 0.145]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Egypt
+
+0.098 [0.096, 0.100]
+
+0.098 [0.031, 0.165]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Spain
+
+0.116 [0.114, 0.118]
+
+0.115 [0.051, 0.179]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — India
+
+0.007 [0.004, 0.011]
+
+0.007 [−0.075, 0.090]
+
+primary
+
+indeterminate
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Italy
+
+0.123 [0.121, 0.125]
+
+0.123 [0.058, 0.188]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Mexico
+
+0.094 [0.092, 0.096]
+
+0.092 [0.019, 0.165]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Nigeria
+
+0.053 [0.050, 0.056]
+
+0.054 [−0.038, 0.145]
+
+primary
+
+indeterminate
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Philippines
+
+0.106 [0.104, 0.108]
+
+0.105 [0.017, 0.192]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Russia
+
+0.112 [0.111, 0.114]
+
+0.113 [0.044, 0.183]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — Saudi Arabia
+
+0.059 [0.056, 0.062]
+
+0.058 [−0.015, 0.132]
+
+primary
+
+indeterminate
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — United Kingdom
+
+0.174 [0.173, 0.175]
+
+0.174 [0.148, 0.200]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — United States
+
+0.146 [0.144, 0.148]
+
+0.147 [0.117, 0.176]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+10 ratings (AUC − 0.80) — South Africa
+
+0.115 [0.113, 0.117]
+
+0.115 [0.033, 0.196]
+
+primary
+
+holds
+
+computed
+
+T1-05-C1-A
+
+Preference for analytic thinking (attentive only)
+
+0.037 [0.030, 0.044]
+
+0.033 [0.028, 0.039]
+
+primary
+
+holds
+
+computed
+
+T1-05-C1-A
+
+Preference for analytic thinking (attention adjusted)
+
+0.037 [0.030, 0.044]
+
+0.033 [0.027, 0.040]
+
+primary
+
+holds
+
+computed
+
+T1-05-C1-A
+
+Cognitive Reflection Test (CRT) (attentive only)
+
+0.034 [0.026, 0.041]
+
+0.030 [0.023, 0.036]
+
+primary
+
+holds
+
+computed
+
+T1-05-C1-A
+
+Cognitive Reflection Test (CRT) (attention adjusted)
+
+0.034 [0.026, 0.041]
+
+0.030 [0.024, 0.037]
+
+primary
+
+holds
+
+computed
+
+T1-05-C1-A
+
+Importance of accuracy (attentive only)
+
+0.049 [0.044, 0.055]
+
+0.048 [0.040, 0.055]
+
+primary
+
+holds
+
+computed
+
+T1-05-C1-A
+
+Importance of accuracy (attention adjusted)
+
+0.049 [0.044, 0.055]
+
+0.047 [0.042, 0.052]
+
+primary
+
+holds
+
+computed
+
+T1-05-C1-A
+
+Evidence over party cues (attentive only)
+
+0.034 [0.028, 0.041]
+
+0.033 [0.026, 0.039]
+
+primary
+
+holds
+
+computed
+
+T1-05-C1-A
+
+Evidence over party cues (attention adjusted)
+
+0.034 [0.028, 0.041]
+
+0.032 [0.026, 0.038]
+
+primary
+
+holds
+
+computed
+
+T1-05-C2-A
+
+Importance of democracy (attentive only)
+
+0.045 [0.035, 0.055]
+
+0.045 [0.035, 0.056]
+
+primary
+
+holds
+
+computed
+
+T1-05-C2-A
+
+Importance of democracy (attention adjusted)
+
+0.045 [0.035, 0.055]
+
+0.042 [0.033, 0.052]
+
+primary
+
+holds
+
+computed
+
+T1-05-C2-B
+
+Individual responsibility (attentive only)
+
+−0.015 [−0.022, −0.009]
+
+−0.014 [−0.022, −0.006]
+
+primary
+
+holds
+
+computed
+
+T1-05-C2-B
+
+Individual responsibility (attention adjusted)
+
+−0.015 [−0.022, −0.009]
+
+−0.014 [−0.020, −0.008]
+
+primary
+
+holds
+
+computed
+
+T1-06-SC2
+
+Fig. 5b: raw Prompt effect
+
+0.762 [0.428, 0.913]
+
+0.708 [0.327, 0.891]
+
+primary
+
+holds
+
+computed
+
+T1-06-SC2
+
+Fig. 5b: split Sharing control
+
+0.762 [0.428, 0.913]
+
+0.610 [0.164, 0.849]
+
+primary
+
+holds
+
+computed
+
+T1-06-SC2
+
+Fig. 5c: partial correlation within veracity
+
+0.908 [0.838, 0.949]
+
+0.738 [0.565, 0.849]
+
+primary
+
+holds
+
+computed
+
+T1-07-C3-A
+
+Prompt (raw 0–1 interaction)
+
+0.171 [0.098, 0.244]
+
+0.023 [0.015, 0.032]
+
+primary
+
+holds
+
+judgement
+
+T1-07-C3-B
+
+Tips (raw 0–1 interaction)
+
+0.076 [0.041, 0.110]
+
+0.013 [0.008, 0.018]
+
+primary
+
+holds
+
+judgement
+
+T1-08-SC3
+
+Belief vs. disbelief endpoint contrast (13 countries)
+
+−0.063 [−0.086, −0.040]
+
+−0.062 [−0.083, −0.041]
+
+F1
+
+holds
+
+computed
+
+Note. Baseline rerun gives the matching translated original-script estimate and interval on the same scale (except T1-07, which lists the relative-scale baseline beside the raw-scale alternative); T1-04 cells report AUC minus 0.80. Labels in code font follow the registered decision rules in Section A.
+
+Table S9: Arm-by-country sample flow of screened-in participants, missing or partial rating sets, and total ratings.
+
+Country
+
+Arm
+
+Screened in
+
+Zero ratings
+
+Partial (1–19)
+
+Complete (20)
+
+Total ratings
+
+All 16 countries
+
+Sharing
+
+8,672
+
+41 (0.47%)
+
+182
+
+8,449 (97.43%)
+
+170,511
+
+All 16 countries
+
+Accuracy
+
+8,579
+
+52 (0.61%)
+
+241
+
+8,286 (96.58%)
+
+167,725
+
+All 16 countries
+
+Prompt
+
+8,646
+
+98 (1.13%)
+
+183
+
+8,365 (96.75%)
+
+169,079
+
+All 16 countries
+
+Tips
+
+8,644
+
+64 (0.74%)
+
+200
+
+8,380 (96.95%)
+
+169,290
+
+Argentina
+
+Sharing
+
+536
+
+1
+
+15
+
+520
+
+10,504
+
+Argentina
+
+Accuracy
+
+511
+
+2
+
+18
+
+491
+
+9,972
+
+Argentina
+
+Prompt
+
+528
+
+10
+
+7
+
+511
+
+10,279
+
+Argentina
+
+Tips
+
+541
+
+4
+
+21
+
+516
+
+10,573
+
+Australia
+
+Sharing
+
+513
+
+8
+
+6
+
+499
+
+10,026
+
+Australia
+
+Accuracy
+
+531
+
+4
+
+10
+
+517
+
+10,393
+
+Australia
+
+Prompt
+
+538
+
+6
+
+6
+
+526
+
+10,570
+
+Australia
+
+Tips
+
+556
+
+5
+
+14
+
+537
+
+10,838
+
+Brazil
+
+Sharing
+
+562
+
+0
+
+14
+
+548
+
+11,119
+
+Brazil
+
+Accuracy
+
+548
+
+3
+
+19
+
+526
+
+10,718
+
+Brazil
+
+Prompt
+
+548
+
+9
+
+12
+
+527
+
+10,678
+
+Brazil
+
+Tips
+
+572
+
+3
+
+14
+
+555
+
+11,201
+
+China
+
+Sharing
+
+599
+
+4
+
+10
+
+585
+
+11,756
+
+China
+
+Accuracy
+
+610
+
+6
+
+16
+
+588
+
+11,901
+
+China
+
+Prompt
+
+578
+
+7
+
+17
+
+554
+
+11,272
+
+China
+
+Tips
+
+581
+
+3
+
+12
+
+566
+
+11,424
+
+Egypt
+
+Sharing
+
+540
+
+2
+
+9
+
+529
+
+10,654
+
+Egypt
+
+Accuracy
+
+518
+
+2
+
+2
+
+514
+
+10,307
+
+Egypt
+
+Prompt
+
+552
+
+2
+
+9
+
+541
+
+10,907
+
+Egypt
+
+Tips
+
+523
+
+3
+
+12
+
+508
+
+10,253
+
+India
+
+Sharing
+
+537
+
+3
+
+20
+
+514
+
+10,459
+
+India
+
+Accuracy
+
+541
+
+3
+
+23
+
+515
+
+10,527
+
+India
+
+Prompt
+
+576
+
+5
+
+13
+
+558
+
+11,267
+
+India
+
+Tips
+
+530
+
+1
+
+11
+
+518
+
+10,436
+
+Italy
+
+Sharing
+
+537
+
+1
+
+7
+
+529
+
+10,631
+
+Italy
+
+Accuracy
+
+514
+
+2
+
+7
+
+505
+
+10,129
+
+Italy
+
+Prompt
+
+541
+
+4
+
+4
+
+533
+
+10,694
+
+Italy
+
+Tips
+
+522
+
+2
+
+2
+
+518
+
+10,382
+
+Mexico
+
+Sharing
+
+488
+
+1
+
+6
+
+481
+
+9,707
+
+Mexico
+
+Accuracy
+
+538
+
+2
+
+19
+
+517
+
+10,510
+
+Mexico
+
+Prompt
+
+556
+
+3
+
+10
+
+543
+
+10,962
+
+Mexico
+
+Tips
+
+513
+
+3
+
+14
+
+496
+
+10,069
+
+Nigeria
+
+Sharing
+
+592
+
+4
+
+39
+
+549
+
+11,295
+
+Nigeria
+
+Accuracy
+
+559
+
+3
+
+38
+
+518
+
+10,723
+
+Nigeria
+
+Prompt
+
+572
+
+12
+
+44
+
+516
+
+10,748
+
+Nigeria
+
+Tips
+
+588
+
+13
+
+39
+
+536
+
+11,066
+
+Philippines
+
+Sharing
+
+601
+
+1
+
+14
+
+586
+
+11,853
+
+Philippines
+
+Accuracy
+
+571
+
+4
+
+22
+
+545
+
+11,049
+
+Philippines
+
+Prompt
+
+549
+
+5
+
+14
+
+530
+
+10,729
+
+Philippines
+
+Tips
+
+548
+
+2
+
+22
+
+524
+
+10,638
+
+Russia
+
+Sharing
+
+526
+
+2
+
+2
+
+522
+
+10,459
+
+Russia
+
+Accuracy
+
+527
+
+1
+
+3
+
+523
+
+10,497
+
+Russia
+
+Prompt
+
+506
+
+2
+
+1
+
+503
+
+10,062
+
+Russia
+
+Tips
+
+519
+
+1
+
+2
+
+516
+
+10,345
+
+Saudi Arabia
+
+Sharing
+
+495
+
+0
+
+9
+
+486
+
+9,791
+
+Saudi Arabia
+
+Accuracy
+
+481
+
+1
+
+1
+
+479
+
+9,581
+
+Saudi Arabia
+
+Prompt
+
+490
+
+3
+
+5
+
+482
+
+9,680
+
+Saudi Arabia
+
+Tips
+
+488
+
+1
+
+6
+
+481
+
+9,653
+
+South Africa
+
+Sharing
+
+540
+
+5
+
+15
+
+520
+
+10,546
+
+South Africa
+
+Accuracy
+
+553
+
+5
+
+30
+
+518
+
+10,587
+
+South Africa
+
+Prompt
+
+541
+
+11
+
+19
+
+511
+
+10,453
+
+South Africa
+
+Tips
+
+536
+
+3
+
+13
+
+520
+
+10,481
+
+Spain
+
+Sharing
+
+523
+
+1
+
+1
+
+521
+
+10,428
+
+Spain
+
+Accuracy
+
+504
+
+2
+
+12
+
+490
+
+9,900
+
+Spain
+
+Prompt
+
+522
+
+0
+
+6
+
+516
+
+10,375
+
+Spain
+
+Tips
+
+543
+
+0
+
+4
+
+539
+
+10,810
+
+United Kingdom
+
+Sharing
+
+536
+
+2
+
+7
+
+527
+
+10,588
+
+United Kingdom
+
+Accuracy
+
+528
+
+7
+
+9
+
+512
+
+10,288
+
+United Kingdom
+
+Prompt
+
+520
+
+7
+
+5
+
+508
+
+10,196
+
+United Kingdom
+
+Tips
+
+549
+
+9
+
+9
+
+531
+
+10,687
+
+United States
+
+Sharing
+
+547
+
+6
+
+8
+
+533
+
+10,695
+
+United States
+
+Accuracy
+
+545
+
+5
+
+12
+
+528
+
+10,643
+
+United States
+
+Prompt
+
+529
+
+12
+
+11
+
+506
+
+10,207
+
+United States
+
+Tips
+
+535
+
+11
+
+5
+
+519
+
+10,434
+
+Note. Top four rows give pooled totals across all 16 countries (with pre-rating loss and completion percentages in parentheses from T2-03); remaining 64 rows give country-by-arm counts from T1-02. Screened-in follows the original script’s non-missing pre-task attention flag (34,541 total).
+
+Country-level crowd-accuracy distributions and supplementary sensitivity diagnostics follow in Table S10 and Table S11.
+
+Table S10: Per-country exact crowd ROC AUC, strict-win and tie shares, and headline-sampling 95% intervals at 10 and 15 ratings.
+
+Country
+
+k = 10 exact AUC
+
+k = 10 strict / tie
+
+k = 10 DeLong 95% CI
+
+k = 10 bootstrap 95% CI
+
+k = 15 exact AUC
+
+k = 15 DeLong 95% CI
+
+k = 15 bootstrap 95% CI
+
+United Kingdom
+
+0.974
+
+0.971 / 0.006
+
+[0.948, 1.000]
+
+[0.945, 0.995]
+
+0.982
+
+[0.962, 1.000]
+
+[0.959, 0.998]
+
+United States
+
+0.947
+
+0.940 / 0.012
+
+[0.917, 0.976]
+
+[0.915, 0.972]
+
+0.967
+
+[0.944, 0.989]
+
+[0.942, 0.986]
+
+Australia
+
+0.929
+
+0.922 / 0.014
+
+[0.877, 0.981]
+
+[0.873, 0.973]
+
+0.946
+
+[0.900, 0.992]
+
+[0.894, 0.984]
+
+Brazil
+
+0.924
+
+0.918 / 0.012
+
+[0.863, 0.985]
+
+[0.855, 0.974]
+
+0.939
+
+[0.881, 0.997]
+
+[0.872, 0.984]
+
+Italy
+
+0.923
+
+0.917 / 0.013
+
+[0.858, 0.988]
+
+[0.852, 0.977]
+
+0.935
+
+[0.873, 0.997]
+
+[0.867, 0.986]
+
+Spain
+
+0.915
+
+0.908 / 0.015
+
+[0.851, 0.979]
+
+[0.845, 0.967]
+
+0.932
+
+[0.871, 0.994]
+
+[0.863, 0.981]
+
+South Africa
+
+0.915
+
+0.909 / 0.012
+
+[0.833, 0.996]
+
+[0.822, 0.972]
+
+0.929
+
+[0.845, 1.000]
+
+[0.834, 0.984]
+
+Argentina
+
+0.914
+
+0.907 / 0.014
+
+[0.850, 0.979]
+
+[0.845, 0.966]
+
+0.932
+
+[0.868, 0.995]
+
+[0.862, 0.980]
+
+Russia
+
+0.913
+
+0.904 / 0.018
+
+[0.844, 0.983]
+
+[0.836, 0.970]
+
+0.925
+
+[0.858, 0.993]
+
+[0.849, 0.980]
+
+Philippines
+
+0.905
+
+0.898 / 0.014
+
+[0.817, 0.992]
+
+[0.808, 0.968]
+
+0.920
+
+[0.829, 1.000]
+
+[0.818, 0.983]
+
+Egypt
+
+0.898
+
+0.889 / 0.018
+
+[0.831, 0.965]
+
+[0.824, 0.952]
+
+0.920
+
+[0.853, 0.987]
+
+[0.845, 0.971]
+
+Mexico
+
+0.892
+
+0.884 / 0.017
+
+[0.819, 0.965]
+
+[0.813, 0.952]
+
+0.912
+
+[0.839, 0.985]
+
+[0.832, 0.970]
+
+China
+
+0.886
+
+0.875 / 0.023
+
+[0.828, 0.945]
+
+[0.825, 0.939]
+
+0.911
+
+[0.856, 0.966]
+
+[0.852, 0.959]
+
+Saudi Arabia
+
+0.858
+
+0.846 / 0.024
+
+[0.785, 0.932]
+
+[0.779, 0.919]
+
+0.887
+
+[0.811, 0.963]
+
+[0.804, 0.946]
+
+Nigeria
+
+0.854
+
+0.844 / 0.020
+
+[0.762, 0.945]
+
+[0.752, 0.930]
+
+0.874
+
+[0.779, 0.969]
+
+[0.767, 0.950]
+
+India
+
+0.807
+
+0.793 / 0.029
+
+[0.725, 0.890]
+
+[0.721, 0.880]
+
+0.837
+
+[0.750, 0.923]
+
+[0.744, 0.911]
+
+Note. Exact expected AUC computed by discrete convolution over Accuracy-arm ratings across 15 true and 30 false headlines (T1-04). DeLong intervals use nonparametric structural components (upper bounds capped at 1.00); bootstrap intervals use 10,000 stratified headline resamples (seed = 20261211). Countries are ordered by 10-rating exact AUC.
+
+Table S11: Detailed diagnostic estimates for Prompt mechanism correlations, pre-registered raw contrasts, and categorical belief coding.
+
+Check
+
+Quantity
+
+Estimate and 95% CI
+
+T1-06 (SC2)
+
+Fig. 5b: published ratio correlation (r, 16 countries)
+
+0.762 [0.428, 0.913]
+
+T1-06 (SC2)
+
+Fig. 5b: mechanical baseline benchmark under constant absolute Prompt effect
+
+0.543 [0.065, 0.818]
+
+T1-06 (SC2)
+
+Fig. 5b: raw Prompt interaction (b6) vs. accuracy–sharing gap (b5)
+
+0.708 [0.327, 0.891]
+
+T1-06 (SC2)
+
+Fig. 5b: split-control Sharing halves (M = 200 splits)
+
+0.610 [0.164, 0.849]
+
+T1-06 (SC2)
+
+Fig. 5b: pre-registered OLS slope on gap (b6 ~ b1 + b5, 13 df)
+
+0.160 [0.025, 0.295], p = .024
+
+T1-06 (SC2)
+
+Fig. 5c: published pooled headline correlation (45 headlines)
+
+0.908 [0.838, 0.949]
+
+T1-06 (SC2)
+
+Fig. 5c: partial correlation within headline veracity (relative / raw)
+
+0.738 [0.565, 0.849] / 0.604 [0.374, 0.764]
+
+T1-06 (SC2)
+
+Fig. 5c: false headlines only (30 items; relative / raw)
+
+0.746 [0.527, 0.872] / 0.455 [0.114, 0.701]
+
+T1-06 (SC2)
+
+Fig. 5c: true headlines only (15 items; relative / raw)
+
+0.856 [0.613, 0.951] / 0.787 [0.461, 0.926]
+
+T1-07 (C3)
+
+Pre-registered raw-scale Prompt interaction (b6, 0–1 scale)
+
+0.023 [0.015, 0.032], z = 5.44, p < .001
+
+T1-07 (C3)
+
+Pre-registered raw-scale Tips interaction (b7, 0–1 scale)
+
+0.013 [0.008, 0.018], z = 4.73, p < .001
+
+T1-07 (C3)
+
+Pre-registered Prompt minus Tips contrast (raw b6 − b7 / relative R6 − R7)
+
+0.011 [0.004, 0.018] (p = .003) / 0.069 [0.016, 0.123] (p = .012)
+
+T1-08 (SC3)
+
+Belief in God: linear per-SD slope (all 16 countries)
+
+−0.015 [−0.024, −0.006]
+
+T1-08 (SC3)
+
+Belief vs. disbelief endpoint contrast (13 passing countries; Fallback F1)
+
+Categorical: −0.062 [−0.083, −0.041]; Linear implied: −0.063 [−0.086, −0.040]
+
+T1-08 (SC3)
+
+Intermediate belief categories vs. disbelief (13 passing countries)
+
+Unsure: 0.003 [−0.018, 0.023]; No stance: −0.051 [−0.080, −0.021]
+
+Note. Results from T1-06 (SC2), T1-07 (C3-A, C3-B), and T1-08 (SC3, Fallback F1 across 13 countries omitting Egypt, Nigeria, and Saudi Arabia). None of these separate checks alters any focal claim rating.
+
+D. Retrospective Diagnostics
+
+Three retrospective diagnostics (T2-01 through T2-03) were opened on 12 December 2026 after baseline concordance and post-lock external candidate triage. None was pre-specified and none alters any registered claim rating. Table S12 summarises the typed numerical results of all three tickets, and Table S13 documents the disposition of all ten data-aware post-lock external candidates (PX-01–PX-10) quarantined from pre-registration planning.
+
+Table S12: Retrospective diagnostics opened after registration.
+
+Ticket
+
+Status
+
+Trigger
+
+Key typed results
+
+T2-01
+
+confirmed
+
+Discrepant regression summaries and test sign.
+
+Signed individual-responsibility z = −4.630 vs. unsigned print 4.630. Crossing delta SE + REML on anchor inputs reproduces recode Prompt (0.159 [0.084, 0.234], Q = 45.95, I² = 0.711) and Tips (0.071 [0.035, 0.107], Q = 12.83).
+
+T2-02
+
+confirmed
+
+Different screening counts and crowd size for almost all.
+
+Literal screener flags move 78 zero-rating rows from screened-out (20,216 vs. 20,138) to no-ratings (255 vs. 333) with identical 34,286 raters. On the anchor crowd grid, reaching AUC > 0.90 requires k = 13 for 13/16 countries, k = 19 for 14/16, and k = 35 for 15/16.
+
+T2-03
+
+confirmed
+
+Incomplete ratings and possible differential loss by arm.
+
+Pre-rating loss is 1.13% in Prompt, 0.74% in Tips, 0.61% in Accuracy, and 0.47% in Sharing. Restricting to complete 20-rating responders gives delta-method Prompt 0.156 [0.085, 0.226] and Tips 0.070 [0.034, 0.106].
+
+Note. All numbers are bound directly from typed JSON fields in results/tier2/T2-01.json, T2-02.json, and T2-03.json. Retrospective diagnostics clarify concordance discrepancies and post-lock sensitivity questions without modifying registered claim labels.
+
+Table S13: Post-lock triage of the ten data-aware external candidates quarantined from pre-registration planning.
+
+Candidate
+
+Topic
+
+Post-lock disposition
+
+PX-01
+
+Between-arm accuracy–sharing gap vs. within-person overlap
+
+Not run: separate arms preclude identifying within-person joint responses; carried as design limit.
+
+PX-02
+
+Prompt attention mechanism vs. scrutiny or reporting threshold
+
+Not run: T1-06 tests raw and within-veracity associations; separating mechanisms needs a process measure.
+
+PX-03
+
+Shared Sharing arm in Fig. 5b cross-country correlation
+
+Already covered: T1-06 tests raw Prompt effects and split Sharing-control halves.
+
+PX-04
+
+Country-level moderator models and residual country slopes
+
+Not run: R code for exploratory Supplementary Tables S6B–C is not released.
+
+PX-05
+
+Convenience-sample transport to national populations
+
+Not run: national education targets are missing for five countries; carried as design limit.
+
+PX-06
+
+Post-task measurement of intervention moderators
+
+Not run: post-task items cannot identify pretreatment strata; carried as design limit.
+
+PX-07
+
+Vaccination intention association vs. causal exposure transport
+
+Not run: vaccination intentions are outside focal claims and lack randomised misinformation exposure.
+
+PX-08
+
+Incomplete rating sets and differential loss across arms
+
+Opened as retrospective ticket T2-03 (complete-responder refit) alongside T1-02 arm-by-country flow table.
+
+PX-09
+
+Late-question sample flow and per-model regression denominators
+
+Already recorded: T1-01 logs per-model participant/rating counts; item-level CRT answers are unreleased.
+
+PX-10
+
+Outcome-specific standardisation in Fig. 4 accuracy–sharing gap
+
+Documented: translation notes outcome-specific standardisation; T1-06 reports raw per-country gaps.
+
+Note. Candidates PX-01–PX-10 originated from ReviScope verification stages that accessed the OSF repository during external review and were therefore excluded from pre-registration planning packets (protocol/postlock_external_candidates.md). Only PX-08 triggered a new retrospective diagnostic (T2-03).
+
+E. External Paper-Only Review, Considered Not Run, and Dissent
+
+Prior knowledge (intake/prior_knowledge.md) was open during planning (blind_to_prior: false) and contained two records: a competing-interests correction with no empirical revisions (Arechar et al., 2023) and an Institute for Replication computational reproduction comment (Le Foll et al., 2025); neither record informed any registered check, so all eight registered checks remain outcome-blind.
+
+An automated external paper-only review engine (ReviScope v0.5.0a1) was also run online against the published article and supplement prior to registration, with the study OSF URL placed on its blocklist. Independent inspection of all 1,078 logged ReviScope tool calls (provenance/reviscope.json) revealed a split blinding outcome: the shared upstream mapping stage and all Codex generating stages had zero successful access to the OSF repository or critiques, keeping 67 of 92 eligible findings strictly outcome-blind (ten selected as X-01–X-10 in protocol/external_candidates.md), whereas five Claude verification stages (verification-design-1, verification-measurement-1, verification-measurement-2, verification-blind_spots-1, and verification-blind_spots-1-sources) accessed the OSF API via WebFetch and read released author scripts and survey files, contaminating 25 findings. All contaminated findings were quarantined from pre-registration planning packets (ten selected as PX-01–PX-10 in protocol/postlock_external_candidates.md) and triaged strictly post-lock (Table S13). Among the ten outcome-blind external candidates (X-01–X-10), X-05 and X-09 aligned with checks already proposed by the blinded planning memos (T1-07 and T1-01), while the remaining eight were documented as untestable design limits or cut with explicit reasons (Table S15).
+
+Table S14 attributes each registered check to its blinded planning memos (mapped to their revealed models and analytical focuses) and external candidates, Table S15 lists every proposal considered and not run, and Table S16 records planning disagreements and their resolutions.
+
+Table S14: Origins and blinding status of the eight registered checks.
+
+Check
+
+Proposed in
+
+Blinding
+
+T1-01
+
+Memo B (gemini-4-neon, design); Memo C (claude-opus-5-5, inference); X-09
+
+outcome blind
+
+T1-02
+
+Memo A (gpt-6.3-astra, data); Memo B (gemini-4-neon, design); Memo C (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-03
+
+Memo B (gemini-4-neon, design); Memo C (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-04
+
+Memo A (gpt-6.3-astra, data); Memo B (gemini-4-neon, design); Memo C (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-05
+
+Memo B (gemini-4-neon, design); Memo C (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-06
+
+Memo B (gemini-4-neon, design); Memo C (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-07
+
+Memo B (gemini-4-neon, design); X-05
+
+outcome blind
+
+T1-08
+
+Memo A (gpt-6.3-astra, data); Memo C (claude-opus-5-5, inference)
+
+outcome blind
+
+Note. Planning memos were anonymised during synthesis (protocol/proposals/memo_map.json) and revealed here: Memo A (gpt-6.3-astra, data), Memo B (gemini-4-neon, design), and Memo C (claude-opus-5-5, inference). All eight checks are outcome-blind.
+
+Table S15: Analytical proposals considered during blinded planning and not run.
+
+Proposal
+
+Reason not run
+
+Memo A check 1: replace the degree dummy by indicators for all education levels (C1, C2).
+
+Education is a nuisance control; residual confounding from within-category education is small against pooled associations with z between 8.8 and 17.3, so a half-anchor loss is not a credible outcome. The weak slope (individual responsibility) is exposed more directly by T1-01 and T1-03.
+
+Memo A check 2: worst-case bounds assigning every missing rating slot the adverse scale endpoint (C3).
+
+No discriminating power: with about 2% of slots missing, the bound on a treatment contrast is about 0.08 wide against raw effects near 0.02, so zero lies inside it by arithmetic. Its arm-wise flow table is kept and reported with T1-02.
+
+Memo A check 4 as a labelled check: thresholds without simulation error (C4).
+
+Simulation error in a mean of 1,000 draws is about 0.001, far below headline-sampling error. Its exact computation is used inside T1-04.
+
+Memo B cells 1A-1C: pooled crossed mixed model and two-way bootstrap for shared headlines.
+
+Changes estimator, country weighting, control slopes, random-effects structure and reference distribution at once; T1-01 isolates the variance change. A headline bootstrap is kept as an unlabelled cross-check in T1-01.
+
+Memo B cell 1D extras: Holm-adjusted country counts and estimated proportion of true effects.
+
+Redundant with the conjunction tests and the prediction interval reported in T1-03.
+
+REML with Hartung-Knapp-Sidik-Jonkman intervals as a label-bearing change (memo B cells 2A-2C).
+
+A second change in the same cell; every focal z is at least 4.30, so a t reference alone cannot move a test, and its superiority over DerSimonian-Laird here is not settled enough for a correction. Logged beside T1-02 without a label.
+
+Memo B cell 3B: linear slope net of same-item response extremity (C1, C2).
+
+The paper reports quadratic and extremity models itself; on ceiling-heavy items the score and its distance from the midpoint are near-collinear. Carried as an unresolved threat on C1-A and C2-B.
+
+Memo B cell 3C: all six predictors in one model.
+
+Answers a different question (unique variance) from the focal statistics; no printed statistic asserts it.
+
+Memo B cell 3D: condition effects on post-task measures (C1, C2, SC5).
+
+C1 and C2 are within-arm associations, which a shift in an arm’s mean does not confound; the SC5 absence claim has no defensible smallest effect of interest.
+
+Restricting to participants who passed both attention checks.
+
+The second check comes after the rating task, so the filter conditions on a post-task variable.
+
+Memo B cell 4B: education-reweighted and non-college crowds (C4).
+
+National benchmarks are missing for five countries, including those with the most extreme degree shares, and one binary margin applied to a quota convenience sample does not give a national estimate. Unresolved threat on C4.
+
+Memo B cell 4C: classification at the scale midpoint; vaccine versus other false headlines (C4).
+
+C4 is stated on AUC; fixed-cutoff accuracy and topic subsets are different quantities. T1-04 reports strict wins and ties separately.
+
+A label for ‘almost all countries’ at 15 ratings and AUC 0.90 (memos A and B).
+
+The paper gives no count and the memos’ cut-offs differ (15, 14, none); any count would be invented. T1-04 reports the counts under point-estimate and lower-bound readings.
+
+Ordinal (cumulative-link) refit of the 1-6 ratings.
+
+Moves the estimand to a latent scale and cannot be core; no memo proposed it in full.
+
+Small-cluster corrections to the per-country two-way clustered standard errors.
+
+Cannot move pooled tests of this size; retained as a stated assumption of T1-01 and T1-03.
+
+Equivalence or Bayes-factor tests of absence claims (Tips heterogeneity, generalized trust, moderation in SC5).
+
+No informed smallest effect of interest or defended prior exists on these scales; left untested.
+
+Raw-scale version of the accuracy-versus-sharing gap in Fig. 4 (SC1; also raised by X-04).
+
+Secondary, no full proposal; the raw per-country gap b5 is reported with T1-06 as the Fig. 5b x-axis.
+
+Memo B’s country-and-participant bootstrap interval and leverage diagnostics for the mechanism correlations.
+
+Not needed for a diagnostic of a secondary claim; Fisher intervals are kept and their limits stated.
+
+X-01: drop locally contingent headlines or leave one topic out when comparing countries (SC4).
+
+Targets an exploratory secondary claim with no check; which headlines count as locally contingent is a content judgement with no rule in the code or schema. T1-04 reports per-headline components.
+
+X-07: test whether lower-discernment groups benefit more from the interventions.
+
+The relevant three-way moderation analyses are already in the paper (Supplementary Fig. S12); their absence reading needs a smallest effect of interest that does not exist. A wording limit.
+
+X-08: refit the country-level moderator models with country-varying slopes (SC4).
+
+The R code for Supplementary Tables S6B-C is not released, so no faithful anchor exists; the claim is exploratory and secondary.
+
+X-10: verify the sign of the Gini three-way interaction for individual responsibility (SC4).
+
+The model code is not released, and an honest country-level test has 15 units and little power to settle a sign. Recorded as a possible text-versus-table discrepancy, not verified.
+
+Note. Includes proposals from planning memos A–C and outcome-blind external candidates X-01–X-10. Untestable threats relevant to focal claims are carried forward as registered unresolved threats in Section A.
+
+Table S16: Recorded methodological disagreements during blinded planning and their resolutions.
+
+Disagreement
+
+Resolution
+
+Reading of the country qualifiers: memo A treats them as sign claims, memo B as a diagnostic, memo C as a core conjunction test.
+
+T1-03 is core, confined to qualifier sub-claims C1-B, C2-C and C2-D so that it cannot relabel the pooled associations.
+
+Memo C specifies a Simes partial-conjunction test for ‘most countries’.
+
+The label uses the Bonferroni partial-conjunction test, which the cell logic can execute and which is valid under any dependence; the Simes p-value is reported beside it.
+
+Memo C labels a country whose interval includes zero but reaches the benchmark weakened (uncertain) (T1-03, T1-04).
+
+The executable rule compares interval width with the anchor’s and returns unresolved in these cells; the plan states how to read it.
+
+Memo B argues that adjusting for the pre-task attention check is same-estimand and core.
+
+Kept separate: attentiveness is one of the paper’s own correlates, so conditioning on it defines a different partial association.
+
+Memo B argues the headline-sampling check for C4 is a correction; memo A places performance on new headlines outside the design.
+
+Equally defensible: describing these 45 headlines is a legitimate reading.
+
+Memo B treats REML with Hartung-Knapp intervals as consensus and bundles it into core cells.
+
+The anchor’s DerSimonian-Laird method is kept for every label; the alternative is logged.
+
+Weak Sharing baselines in the ratio: memo A marks the pooled conclusion unresolved, memo B switches to a trimmed bootstrap with Fieller intervals.
+
+Memo A’s rule; Fieller intervals are reported per country without a label.
+
+Memo B argues the mechanism check (SC2) is a correction.
+
+Equally defensible, because the relative effect is the paper’s scale throughout Fig. 5.
+
+Memo C fits a country with too few attentive participants out of the pooled estimate; memo A never deletes a country.
+
+No deletion in T1-05: an infeasible country makes the cell unresolved. T1-08 allows a like-for-like country subset as a locked fallback, because very small non-believer groups are likely and the check is a diagnostic of a secondary claim.
+
+‘Almost all countries’ at 15 ratings: memo A reads 15 or 16, memo B at least 14, memo C gives no label.
+
+Counts only, no label, because the paper states no count.
+
+Note. Resolutions were finalised prior to registration and audited on synthetic data (review/step2_audit.md).
+
+F. Environment, AI Roles, and CRediT Contributions
+
+All computational analyses executed in an isolated, pinned R 4.6.1 environment on Linux x86-64 (Ubuntu 24.04.4 LTS, 4 cores, 15.5 GiB RAM, Posit Package Manager CRAN snapshot dated 1 December 2026) restored via bash env/restore.sh; Quarto document rendering used a separate pinned reporting library (env/render/renv.lock) reading saved JSON and YAML outputs only.
+
+Table S17 records every AI model, provider, effort setting, CRediT contribution, and current lifecycle status across the multi-stage pipeline, separating completed stages (intake, blinded planning and audit, translated rerun and independent recode, robustness execution, code and verdict audit, and initial manuscript drafting), the active Step 6 editorial-review and verification cycle (Stage 6A active; Stages 6B–6F scheduled within Step 6), and upcoming cold clean-room replay (Step 7). Human sign-off on sponsor oversight, competing interests, funding, repository DOI, and file-drawer attestations remains pending as marked in the main-text Statements. Table S18 summarises the core pinned analysis packages by task and directs readers to the full lockfile in the repository.
+
+Table S17: AI models, providers, effort settings, lifecycle status, and CRediT contributions by pipeline role.
+
+Role
+
+Provider
+
+Model
+
+Effort
+
+Stage status
+
+CRediT contribution
+
+coordinator
+
+antigravity
+
+gemini-4-neon
+
+xhigh
+
+In progress (Stage 6A)
+
+Project administration, Supervision
+
+2A-design
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Methodology (design and theory threats)
+
+2C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Validation (pre-registration audit)
+
+3B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Software, Validation (independent recode)
+
+4B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Validation (independent analysis audit)
+
+5
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Completed
+
+Writing – original draft
+
+6A
+
+antigravity
+
+gemini-4-neon
+
+high
+
+In progress (Stage 6A)
+
+Writing – review & editing (first editorial pass)
+
+6C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Scheduled (Step 6)
+
+Writing – review & editing (canonical accuracy revision)
+
+6E
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Scheduled (Step 6)
+
+Writing – review & editing, Data curation (final polish & packaging)
+
+1A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Completed
+
+Data curation, Software (environment)
+
+3A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Completed
+
+Formal analysis (original-code rerun)
+
+7
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Scheduled (upcoming)
+
+Validation (cold clean-room replay)
+
+2A-data
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Completed
+
+Methodology (data-processing threats)
+
+4A
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Completed
+
+Formal analysis, Software, Visualization
+
+6B
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Scheduled (Step 6)
+
+Writing – review & editing (accuracy & spine audit)
+
+1B
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Completed
+
+Conceptualization (claims and targets)
+
+2A-inference
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Completed
+
+Methodology (inference threats)
+
+2B
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Completed
+
+Methodology (plan synthesis and registration)
+
+6D
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Scheduled (Step 6)
+
+Writing – review & editing (informed editorial review)
+
+6F
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Scheduled (Step 6)
+
+Validation (diff-scoped final gate)
+
+reviscope-reviewer
+
+codex
+
+gpt-6.2-sol
+
+high
+
+Completed
+
+Methodology (independent paper-only review)
+
+reviscope-verifier
+
+claude
+
+claude-opus-5-5
+
+high
+
+Completed
+
+Validation (external review verification)
+
+Note. Lifecycle status reflects state/pipeline.json during Stage 6A: Steps 1–5 are complete, Step 6 is in progress (Stage 6A active; Stages 6B–6F scheduled for independent accuracy audit, canonical revision, informed editorial review, final polish/packaging, and diff-scoped final gate), and Step 7 (cold clean-room replay) is pending. ReviScope external-review roles ran during Step 2 under tool-call audit (provenance/reviscope.json).
+
+Table S18: Core pinned R 4.6.1 analysis packages grouped by analytical task.
+
+Analytical task
+
+Pinned R 4.6.1 packages (versions)
+
+Data import and reshaping
+
+readr (2.2.0), haven (2.5.5), dplyr (1.2.1), tidyr (1.3.2), purrr (1.2.2)
+
+Two-way clustered OLS and variance estimation
+
+fixest (0.14.2), sandwich (3.1-3), clubSandwich (0.7.0)
+
+Random-effects and multivariate meta-analysis
+
+metafor (5.2-1), lme4 (2.1-0), ordinal (2026.7-26)
+
+Crowd bootstrap and ROC AUC validation
+
+AUC (0.3.2), pROC (1.19.1), cvAUC (1.1.4), plyr (1.8.9), foreach (1.5.2), doParallel (1.0.17)
+
+Visualisation and machine-readable exports
+
+ggplot2 (4.0.4), jsonlite (2.0.0)
+
+Complete lockfile
+
+All 85 pinned analysis packages are recorded in env/renv.lock and env/packages.json; report rendering uses an isolated library in env/render/renv.lock.
+
+Note. Complete version specifications and cryptographic hashes for all 85 pinned analysis packages reside in env/renv.lock and env/packages.json; report-rendering packages reside separately in env/render/renv.lock.
+
+References
+
+Arechar, A. A., Allen, J., Berinsky, A. J., Cole, R., Epstein, Z., Garimella, K., Gully, A., Lu, J. G., Ross, R. M., Stagnaro, M. N., Zhang, Y., Pennycook, G., & Rand, D. G. (2023). Author correction: Understanding and combatting misinformation across 16 countries on six continents. Nature Human Behaviour, 7(10), 1797. https://doi.org/10.1038/s41562-023-01676-9
+
+Fieller, E. C. (1954). Some problems in interval estimation. Journal of the Royal Statistical Society: Series B (Methodological), 16(2), 175–185. https://doi.org/10.1111/j.2517-6161.1954.tb00159.x
+
+Le Foll, E., Leung, A. Y., Nießen, D., & Poppa, C. (2025). A comment on Arechar et al.’s (2023) ‘understanding and combatting misinformation across 16 countries on six continents’ (I4R Discussion Paper Series No. 277). Institute for Replication (I4R). https://www.econstor.eu/bitstream/10419/334158/1/I4R-DP277.pdf
