@@ -489,9 +489,9 @@ Note. Each contested choice (B1–B8) is counted once regardless of how many foc
 
 B. Value-by-Value Concordance and Software Translation
 
-Concordance compares every printed statistic against both the translated original-code run (paper_vs_anchor) and the independent clean-room recode (paper_vs_recode). A value is classified as Exact if it lies within the printed rounding interval (\(\pm 0.5 \times 10^{-d}\) for \(d\) printed decimals; integer counts require exact equality) or satisfies a printed inequality. For stochastic estimators the rubric adds \(3 \times \mathrm{MCSE}\), though all 136 computable targets in this study are deterministic (121 printed-precision matches, 0 Monte Carlo-toleranced matches, and 0 convergence or diagnostic flags). Values outside the rounding interval that preserve sign and inferential conclusion within the larger of 5% or one printed unit are classified as Minor deviation; larger differences or sign/inference changes are Material discrepancy. Cross-implementation comparisons (anchor_vs_recode: 83 of 136 exact) apply deterministic numerical tolerance (\(\max(10^{-10}, 10^{-8} \max(|a|, |b|))\) for closed-form estimators). Three targets (p1_n_managers, tab1_s6_n_total, p8_s6_n_total, all equal to 119) are unavailable source records because the twelve excluded Study 6 managers were omitted from the OSF deposit (no formal data restriction applies).
+Concordance compares 139 selected reported targets from the article and supplement against both the translated original-code run (paper_vs_anchor) and the independent clean-room recode (paper_vs_recode); coverage is bounded to these selected targets rather than every statistic printed in the publication. Against print, a value is classified as Exact if it lies within the printed rounding interval (\(\pm 0.5 \times 10^{-d}\) for \(d\) printed decimals; integer counts require exact equality) or satisfies a printed inequality. For stochastic estimators the rubric adds \(3 \times \mathrm{MCSE}\), though all 136 computable targets here are deterministic (121 printed-precision matches, 0 Monte Carlo-toleranced matches, and 0 convergence or diagnostic failures). Values outside the rounding interval that preserve sign and inferential conclusion within the larger of 5% or one printed unit are classified as Minor deviation; larger differences or sign/inference changes are Material discrepancy. Cross-implementation comparisons (anchor_vs_recode: 83 of 136 exact) apply exact equality to 25 integer counts, closed-form tolerance (\(\max(10^{-10}, 10^{-8} \max(|a|, |b|))\)) across 119 closed-form targets, and iterative tolerance (\(\max(10^{-3} |a|, 0.01 \times \mathrm{SE})\)) across 17 optimiser-based targets; for the 13 optimiser comparisons with no SE recorded, comparison falls back to the absolute/relative floor (9 within tolerance, 4 exceeding tolerance). Separately from computable targets and diagnostic failures, 3 targets (p1_n_managers, tab1_s6_n_total, p8_s6_n_total, all equal to 119) are unavailable source records because the twelve excluded Study 6 managers were omitted from the OSF deposit (no formal data restriction applies).
 
-Because Stata 14.2 was unavailable in our reproducible environment, every executable line of original/replication code.do and all formula blocks of the publisher Excel workbook (41562_2023_1703_MOESM4_ESM.xlsx) were translated faithfully into pinned R 4.6.1 (analysis/01_anchor/). Table S7 documents the Stata/Excel-to-R software mappings, including preserved author-code errors (invalid random-effects syntax on poisson and nbreg lines 232 and 241, and empty-sample normality tests on lines 303 and 304) and the one-sample t test for the Study 6 work-outcomes composite described in Supplementary Table 25 but omitted from the released script. Table S8 defines the concise attribution keys referenced in the full 139-target value-by-value concordance (Table S9; zero unattributed non-exact comparisons).
+Because Stata 14.2 was unavailable in our reproducible environment, every executable line of original/replication code.do and all formula blocks of the publisher Excel workbook (41562_2023_1703_MOESM4_ESM.xlsx) were translated faithfully into pinned R 4.6.1 (analysis/01_anchor/). Table S7 documents the Stata/Excel-to-R software mappings, separating runnable focal estimates from preserved auxiliary author-code failures (invalid random-effects syntax on poisson and nbreg lines 232 and 241 that also invalidated paired pwcompare lines 233 and 242, plus separate empty-sample normality tests on lines 303 and 304), the Supplementary Table 25 Study 6 work-outcomes composite t test omitted from the do-file and supplied by our translation, and unavailable data-preparation scripts for shipped scores. Table S8 defines the concise attribution keys referenced in the full 139-target value-by-value concordance (Table S9; zero unattributed non-exact comparisons).
 
 Table S7: Stata 14.2 and Excel workbook to R 4.6.1 software and estimator mapping (verified in analysis/01_anchor/PATCHES.md). 
 
@@ -643,7 +643,7 @@ K25
 
 Replacing shipped effort with the recode’s within-arm pooled-SD score changes the reduced coefficient. Dropping the residualised mediator leaves the coefficient unchanged.
 
-Note. Cause keys (K1–K25) are generated directly from results/concordance.json attributions (protocol/concordance_causes.yaml and results/tier2/T2-01.json through T2-02.json). Every non-exact comparison in Table S9 carries at least one cause key.
+Note. Cause keys (K1–K25) are generated directly from results/concordance.json attributions (analysis/04_tier2/concordance_causes.yaml and results/tier2/T2-01.json through T2-02.json). Every non-exact comparison in Table S9 carries at least one cause key.
 
 Table S9: Value-by-value concordance of all 139 reported targets against the translated original code and the independent clean-room recode (cause keys defined in Table S8).
 
@@ -661,6 +661,8 @@ Vs. translated
 
 Vs. recode
 
+Trans. vs. recode
+
 Cause key
 
 fig1_s2_n
@@ -672,6 +674,8 @@ C3
 96
 
 96
+
+Exact
 
 Exact
 
@@ -693,6 +697,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 fig2_meta_adv_p
@@ -704,6 +710,8 @@ C1
 0.003
 
 0.003
+
+Exact
 
 Exact
 
@@ -725,6 +733,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 fig2_meta_n
@@ -741,6 +751,8 @@ Material discrepancy
 
 Material discrepancy
 
+Exact
+
 K1
 
 fig2_s1_adv_p
@@ -752,6 +764,8 @@ C1
 0.079
 
 0.079
+
+Exact
 
 Exact
 
@@ -773,6 +787,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 fig2_s1_n
@@ -789,6 +805,8 @@ Material discrepancy
 
 Material discrepancy
 
+Exact
+
 K1
 
 fig2_s2_adv_p
@@ -800,6 +818,8 @@ C1
 0.256
 
 0.256
+
+Exact
 
 Exact
 
@@ -821,6 +841,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 fig2_s2_n
@@ -832,6 +854,8 @@ C1
 96
 
 96
+
+Exact
 
 Exact
 
@@ -853,6 +877,8 @@ Exact
 
 Exact
 
+Material
+
 K2
 
 fig2_s3_dis_p
@@ -869,6 +895,8 @@ Exact
 
 Exact
 
+Material
+
 K2
 
 fig2_s3_n
@@ -880,6 +908,8 @@ C1
 68
 
 68
+
+Exact
 
 Exact
 
@@ -901,6 +931,8 @@ Exact
 
 Exact
 
+Material
+
 K2
 
 fig2_s4_dis_p
@@ -917,6 +949,8 @@ Exact
 
 Exact
 
+Material
+
 K2
 
 fig2_s4_n
@@ -928,6 +962,8 @@ C1
 258
 
 258
+
+Exact
 
 Exact
 
@@ -949,6 +985,8 @@ Exact
 
 Exact
 
+Material
+
 K2
 
 fig2_s5_dis_p
@@ -960,6 +998,8 @@ C1
 0.002
 
 0.002
+
+Exact
 
 Exact
 
@@ -981,6 +1021,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 fig3_adv_full_p
@@ -996,6 +1038,8 @@ C3
 Minor deviation
 
 Minor deviation
+
+Material
 
 K3, K4
 
@@ -1013,6 +1057,8 @@ Exact
 
 Material discrepancy
 
+Material
+
 K5
 
 fig3_dis_full_p
@@ -1028,6 +1074,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K4
 
@@ -1045,6 +1093,8 @@ Exact
 
 Exact
 
+Material
+
 K5
 
 fig3_n
@@ -1061,6 +1111,8 @@ Material discrepancy
 
 Material discrepancy
 
+Exact
+
 K6
 
 fig4_competence_p
@@ -1072,6 +1124,8 @@ C4
 1.76e-22
 
 1.76e-22
+
+Exact
 
 Exact
 
@@ -1093,6 +1147,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 fig4_warmth_p
@@ -1104,6 +1160,8 @@ C4
 1.67e-06
 
 1.67e-06
+
+Exact
 
 Exact
 
@@ -1125,6 +1183,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p1_n_managers
@@ -1140,6 +1200,8 @@ C4
 Source record unavailable
 
 Source record unavailable
+
+Unavailable
 
 K7
 
@@ -1157,6 +1219,8 @@ Exact
 
 Material discrepancy
 
+Material
+
 K8
 
 p2_n_analytic_s1_5
@@ -1168,6 +1232,8 @@ C1
 1041
 
 1041
+
+Exact
 
 Exact
 
@@ -1189,6 +1255,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p3_s2_slope_adv_ci_hi
@@ -1204,6 +1272,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K9
 
@@ -1221,6 +1291,8 @@ Exact
 
 Exact
 
+Material
+
 K9
 
 p3_s2_slope_adv_df
@@ -1232,6 +1304,8 @@ C3
 93
 
 93
+
+Exact
 
 Exact
 
@@ -1253,6 +1327,8 @@ Exact
 
 Exact
 
+Material
+
 K9
 
 p3_s2_slope_ctrl_mean
@@ -1269,6 +1345,8 @@ Exact
 
 Exact
 
+Material
+
 K9
 
 p3_s2_slope_dis_b
@@ -1280,6 +1358,8 @@ C3
 −0.253
 
 −0.253
+
+Exact
 
 Exact
 
@@ -1301,6 +1381,8 @@ Exact
 
 Exact
 
+Material
+
 K9
 
 p3_s2_slope_dis_ci_lo
@@ -1312,6 +1394,8 @@ C3
 −0.384
 
 −0.384
+
+Exact
 
 Exact
 
@@ -1333,6 +1417,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p3_s2_slope_dis_p
@@ -1344,6 +1430,8 @@ C3
 2.11e-04
 
 2.11e-04
+
+Exact
 
 Exact
 
@@ -1365,6 +1453,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p3_s35_slope_adv_ci_hi
@@ -1381,6 +1471,8 @@ Exact
 
 Minor deviation
 
+Exact
+
 K10
 
 p3_s35_slope_adv_ci_lo
@@ -1392,6 +1484,8 @@ C3
 −7.201
 
 −7.205
+
+Exact
 
 Exact
 
@@ -1413,6 +1507,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p3_s35_slope_adv_p
@@ -1424,6 +1520,8 @@ C3
 7.63e-29
 
 6.5e-27
+
+Exact
 
 Exact
 
@@ -1445,6 +1543,8 @@ Exact
 
 Exact
 
+Material
+
 K11
 
 p3_s35_slope_ctrl_mean
@@ -1461,6 +1561,8 @@ Minor deviation
 
 Minor deviation
 
+Exact
+
 K12
 
 p3_s35_slope_dis_b
@@ -1472,6 +1574,8 @@ C3
 −7.995
 
 −7.995
+
+Exact
 
 Exact
 
@@ -1493,6 +1597,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p3_s35_slope_dis_ci_lo
@@ -1504,6 +1610,8 @@ C3
 −9.070
 
 −9.073
+
+Exact
 
 Exact
 
@@ -1525,6 +1633,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p3_s35_slope_dis_p
@@ -1536,6 +1646,8 @@ C3
 3.24e-48
 
 5.19e-43
+
+Exact
 
 Exact
 
@@ -1557,6 +1669,8 @@ Exact
 
 Minor deviation
 
+Material
+
 K4
 
 p4_med_dis_pct
@@ -1572,6 +1686,8 @@ C3
 Exact
 
 Minor deviation
+
+Material
 
 K4
 
@@ -1589,6 +1705,8 @@ Minor deviation
 
 Material discrepancy
 
+Material
+
 K13, K14
 
 p4_med_s2_slope_ci_hi
@@ -1604,6 +1722,8 @@ C3
 Exact
 
 Material discrepancy
+
+Material
 
 K14
 
@@ -1621,6 +1741,8 @@ Exact
 
 Material discrepancy
 
+Material
+
 K14
 
 p4_med_s2_slope_df
@@ -1636,6 +1758,8 @@ C3
 Exact
 
 Minor deviation
+
+Material
 
 K15
 
@@ -1653,6 +1777,8 @@ Exact
 
 Material discrepancy
 
+Material
+
 K14
 
 p4_med_s35_slope_beta
@@ -1668,6 +1794,8 @@ C3
 Exact
 
 Material discrepancy
+
+Material
 
 K16
 
@@ -1685,6 +1813,8 @@ Exact
 
 Material discrepancy
 
+Material
+
 K16
 
 p4_med_s35_slope_ci_lo
@@ -1700,6 +1830,8 @@ C3
 Exact
 
 Material discrepancy
+
+Material
 
 K16
 
@@ -1717,6 +1849,8 @@ Material discrepancy
 
 Material discrepancy
 
+Material
+
 K17, K15
 
 p4_med_s35_slope_p
@@ -1728,6 +1862,8 @@ C3
 2.51e-09
 
 1.54e-05
+
+Exact
 
 Exact
 
@@ -1749,6 +1885,8 @@ Exact
 
 Exact
 
+Material
+
 K18
 
 p4_meta_adv_ctrl_ci_lo
@@ -1765,6 +1903,8 @@ Exact
 
 Exact
 
+Material
+
 K18
 
 p4_meta_adv_ctrl_d
@@ -1776,6 +1916,8 @@ C1
 −0.226
 
 −0.226
+
+Exact
 
 Exact
 
@@ -1797,6 +1939,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p4_meta_dis_adv_ci_hi
@@ -1812,6 +1956,8 @@ C2
 Exact
 
 Exact
+
+Material
 
 K18
 
@@ -1829,6 +1975,8 @@ Minor deviation
 
 Minor deviation
 
+Material
+
 K19, K18
 
 p4_meta_dis_adv_d
@@ -1845,6 +1993,8 @@ Material discrepancy
 
 Material discrepancy
 
+Exact
+
 K20
 
 p4_meta_dis_adv_p
@@ -1856,6 +2006,8 @@ C2
 3.66e-04
 
 3.66e-04
+
+Exact
 
 Exact
 
@@ -1877,6 +2029,8 @@ Exact
 
 Exact
 
+Material
+
 K18
 
 p4_meta_dis_ctrl_ci_lo
@@ -1893,6 +2047,8 @@ Exact
 
 Exact
 
+Material
+
 K18
 
 p4_meta_dis_ctrl_d
@@ -1904,6 +2060,8 @@ C1
 −0.489
 
 −0.489
+
+Exact
 
 Exact
 
@@ -1925,6 +2083,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p4_n_analytic_s1_5
@@ -1936,6 +2096,8 @@ C1
 1041
 
 1041
+
+Exact
 
 Exact
 
@@ -1957,6 +2119,8 @@ Material discrepancy
 
 Material discrepancy
 
+Exact
+
 K21
 
 p5_disc_dis_d_approx
@@ -1972,6 +2136,8 @@ C2
 Minor deviation
 
 Minor deviation
+
+Exact
 
 K21
 
@@ -1989,6 +2155,8 @@ Exact
 
 Exact
 
+Material
+
 K22
 
 p5_s6_competence_ci_hi
@@ -2005,6 +2173,8 @@ Exact
 
 Exact
 
+Material
+
 K22
 
 p5_s6_competence_ci_lo
@@ -2016,6 +2186,8 @@ C4
 0.904
 
 0.904
+
+Exact
 
 Exact
 
@@ -2037,6 +2209,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_competence_p
@@ -2048,6 +2222,8 @@ C4
 1.76e-22
 
 1.76e-22
+
+Exact
 
 Exact
 
@@ -2069,6 +2245,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_hire_ci_hi
@@ -2080,6 +2258,8 @@ C4
 1.883
 
 1.883
+
+Exact
 
 Exact
 
@@ -2101,6 +2281,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_hire_df
@@ -2112,6 +2294,8 @@ C4
 106
 
 106
+
+Exact
 
 Exact
 
@@ -2133,6 +2317,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_promote_b
@@ -2144,6 +2330,8 @@ C4
 1.692
 
 1.692
+
+Exact
 
 Exact
 
@@ -2165,6 +2353,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_promote_ci_lo
@@ -2176,6 +2366,8 @@ C4
 1.487
 
 1.487
+
+Exact
 
 Exact
 
@@ -2197,6 +2389,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_promote_p
@@ -2208,6 +2402,8 @@ C4
 7.94e-31
 
 7.94e-31
+
+Exact
 
 Exact
 
@@ -2229,6 +2425,8 @@ Material discrepancy
 
 Material discrepancy
 
+Exact
+
 K23
 
 p5_s6_warmth_b
@@ -2244,6 +2442,8 @@ C4
 Exact
 
 Exact
+
+Material
 
 K22
 
@@ -2261,6 +2461,8 @@ Exact
 
 Exact
 
+Material
+
 K22
 
 p5_s6_warmth_ci_lo
@@ -2277,6 +2479,8 @@ Exact
 
 Exact
 
+Material
+
 K22
 
 p5_s6_warmth_df
@@ -2288,6 +2492,8 @@ C4
 106
 
 106
+
+Exact
 
 Exact
 
@@ -2309,6 +2515,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_workwith_b
@@ -2320,6 +2528,8 @@ C4
 1.421
 
 1.421
+
+Exact
 
 Exact
 
@@ -2341,6 +2551,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_workwith_ci_lo
@@ -2352,6 +2564,8 @@ C4
 1.188
 
 1.188
+
+Exact
 
 Exact
 
@@ -2373,6 +2587,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p5_s6_workwith_p
@@ -2384,6 +2600,8 @@ C4
 1.03e-21
 
 1.03e-21
+
+Exact
 
 Exact
 
@@ -2405,6 +2623,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 p8_s6_n_total
@@ -2420,6 +2640,8 @@ C4
 Source record unavailable
 
 Source record unavailable
+
+Unavailable
 
 K7
 
@@ -2437,6 +2659,8 @@ Material discrepancy
 
 Material discrepancy
 
+Exact
+
 K23
 
 stab15_log_adv_diff_b
@@ -2452,6 +2676,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K4
 
@@ -2469,6 +2695,8 @@ Exact
 
 Exact
 
+Material
+
 K24
 
 stab15_log_adv_diff_se
@@ -2484,6 +2712,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K24
 
@@ -2501,6 +2731,8 @@ Exact
 
 Exact
 
+Material
+
 K4
 
 stab15_log_adv_full_se
@@ -2516,6 +2748,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K4
 
@@ -2533,6 +2767,8 @@ Exact
 
 Exact
 
+Material
+
 K25
 
 stab15_log_adv_reduced_se
@@ -2548,6 +2784,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K5
 
@@ -2565,6 +2803,8 @@ Exact
 
 Minor deviation
 
+Material
+
 K4
 
 stab15_log_dis_diff_p
@@ -2580,6 +2820,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K24
 
@@ -2597,6 +2839,8 @@ Exact
 
 Exact
 
+Material
+
 K24
 
 stab15_log_dis_full_b
@@ -2612,6 +2856,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K4
 
@@ -2629,6 +2875,8 @@ Minor deviation
 
 Minor deviation
 
+Material
+
 K3, K4
 
 stab15_log_dis_reduced_b
@@ -2644,6 +2892,8 @@ C3
 Exact
 
 Exact
+
+Material
 
 K25
 
@@ -2661,6 +2911,8 @@ Exact
 
 Exact
 
+Material
+
 K5
 
 stab25_workoutcomes_mean
@@ -2672,6 +2924,8 @@ C4
 1.595
 
 1.595
+
+Exact
 
 Exact
 
@@ -2693,6 +2947,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 tab1_s1_n_analytic
@@ -2704,6 +2960,8 @@ C1
 101
 
 101
+
+Exact
 
 Exact
 
@@ -2725,6 +2983,8 @@ Material discrepancy
 
 Exact
 
+Material
+
 K8
 
 tab1_s2_n_analytic
@@ -2736,6 +2996,8 @@ C1
 96
 
 96
+
+Exact
 
 Exact
 
@@ -2757,6 +3019,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 tab1_s3_n_analytic
@@ -2768,6 +3032,8 @@ C1
 68
 
 68
+
+Exact
 
 Exact
 
@@ -2789,6 +3055,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 tab1_s4_n_analytic
@@ -2800,6 +3068,8 @@ C1
 258
 
 258
+
+Exact
 
 Exact
 
@@ -2821,6 +3091,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 tab1_s5_n_analytic
@@ -2832,6 +3104,8 @@ C1
 518
 
 518
+
+Exact
 
 Exact
 
@@ -2853,6 +3127,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 tab1_s6_n_analytic
@@ -2864,6 +3140,8 @@ C4
 107
 
 107
+
+Exact
 
 Exact
 
@@ -2885,17 +3163,23 @@ Source record unavailable
 
 Source record unavailable
 
+Unavailable
+
 K7
 
-Note. Printed values derive from reconciled intake (intake/original_values.yaml); translated and recode columns come from results/repro_anchor.json and results/repro_recode.json. Cause keys map to Table S8 (— denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked Source record unavailable.
+Note. Printed values derive from reconciled intake (intake/original_values.yaml); translated and recode columns come from results/repro_anchor.json and results/repro_recode.json. Vs. translated and Vs. recode compare against print; Trans. vs. recode reports the cross-implementation comparison (anchor_vs_recode), explaining rows where both runs match print (Exact / Exact) yet differ below printed precision (e.g., K18, K22). Cause keys map to Table S8 (— denotes exact agreement across all three pairs). Three unavailable Study 6 recruitment counts are marked Source record unavailable.
 
 C. Full Results and Operational Specifications of Registered Checks
 
 Table S10 reports every labelled cell across all eight registered checks (19 cells across 12 legs). All 19 cells passed their pre-registered verification gates on the primary route without triggering fallback F1 (glmmTMB in T1-08).
 
-Operational specifications supporting full reproducibility are as follows. For the mini meta-analysis checks (T1-01, T1-03, T1-07), the XML formula graph of workbook sheet tokens and ln_numbersearches reproduced all cached study and pooled cells with zero discrepancy (max_cache_error = 0.00, gate tolerance 10−6), and recomputed log(numbersearches) matched ln_numbersearches within 8.8e-08 (tolerance 10−5). In T1-01, truncated Knapp–Hartung variance \(V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])\) matched metafor::rma.uni(method = "EE", test = "adhoc") within 2.2e-16 and Study 5’s condition/majority mapping audit found 0 conflicts alongside 79 full-row repeats (69 in Study 1, 10 in Study 2, zero in Studies 3–5). In T1-07, probability of superiority \(A = P(Y_{\mathrm{ref}} > Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})\) used midranks and placement-value variance \(S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}\), pooled by inverse-variance equal effects, with baseline Cohen’s d mapped via \(\Phi(-d/\sqrt{2}) - 0.5\) (reversing CI endpoints for the decreasing transform). 
+Operational specifications supporting full reproducibility follow protocol/tier1_plan.md §b. For the mini meta-analysis checks (T1-01, T1-03, T1-07), the XML formula graph of workbook sheet tokens and ln_numbersearches reproduced all cached study and pooled cells with zero discrepancy (max_cache_error = 0.00, gate M1 tolerance 10−6), recomputed log(numbersearches) matched ln_numbersearches within 8.8e-08 (gate M2 tolerance 10−5), and every arm satisfied gate M3 (at least two rows, positive SD, valid counts). In T1-01, truncated Knapp–Hartung variance \(V_{\mathrm{KH}} = \max(V_A, \sum w_i(d_i - \bar{d})^2 / [4\sum w_i])\) matched metafor::rma.uni(method = "EE", test = "adhoc") within 2.2e-16, and Study 5’s condition/majority mapping audit found 0 conflicts alongside 79 full-row repeats (69 in Study 1, 10 in Study 2, zero in Studies 3–5). In T1-07, probability of superiority \(A = P(Y_{\mathrm{ref}} > Y_{\mathrm{focal}}) + 0.5 P(\mathrm{tie})\) used midranks and placement-value variance \(S_{10}/n_{\mathrm{ref}} + S_{01}/n_{\mathrm{focal}}\) (gate: finite positive variance per study), pooled by inverse-variance equal effects, with baseline Cohen’s d mapped via \(\Phi(-d/\sqrt{2}) - 0.5\) (reversing CI endpoints for the decreasing transform). 
 
-For the mediation checks (T1-02, T1-04, T1-05, T1-06), all baseline and alternative OLS systems satisfied decomposition and total-effect identities within 10−8, and all three stratified bootstraps (Mersenne-Twister / Inversion / Rejection, study-by-condition strata, quantile type 7; seeds 20,261,212 with B = 5,000, 20,261,213 with B = 20,000, and 20,261,214 with B = 5,000) completed with zero failed draws. Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced the shipped standardised variables within 10−5, checks T1-05, T1-06, and T1-08 applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (rebuilt_both = TRUE) while reporting shipped-field reruns alongside. In T1-08, both lme4::lmer(REML = FALSE) fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), as expected for within-study mean-centred outcomes. Table S11 details the study-by-arm exclusion flows and rank-order checks (T1-03), Table S12 compiles secondary mediation diagnostics (T1-02, T1-04, T1-05, T1-06), and Table S13 and Table S14 detail Studies 3–5 attempts versus preregistered correct searches and per-attempt accuracy (T1-08). 
+For the mediation checks (T1-02, T1-04, T1-05, T1-06), the registered Anchor K reference differs slightly from the translated KHB helper in Table S7: whereas the translated reproduction helper divides mediator-equation residual variance by N to match Stata sureg (e.g., advantaged indirect SE = 0.03217), Anchor K uses classical OLS residual degrees of freedom (\(n - 3\) for M ~ cond, giving coefficients \(a_j\) and residual \(r\), and \(n - 4\) for both the residualised reduced equation Y ~ cond + r and full equation Y ~ cond + M, e.g., T1-02 anchor SE = 0.03218), shared identically by both sides of T1-02. First-order delta-method normal variance is \(\mathrm{Var}(I_j) = b^2\mathrm{Var}(a_j) + a_j^2\mathrm{Var}(b)\) for common-slope products and \(\mathrm{Var}(\mathrm{TNIE}_t) = (b+\theta_t)^2\mathrm{Var}(a_t) + a_t^2[\mathrm{Var}(b)+\mathrm{Var}(\theta_t)+2\mathrm{Cov}(b,\theta_t)]\) for T1-02 interaction products. All mediation fits satisfied decomposition and total-effect identities within 10−8 (gate K1), full-rank three-arm presence (gate K2), positive per-arm mediator variance (T1-02), study/arm representation with positive rebuilt-score SD (T1-05), and the absolute collinearity gate \(|r(M, L)| < 0.95\) overall and within every arm (T1-06). Stratified bootstraps (Mersenne-Twister / Inversion / Rejection, study-by-condition strata, quantile type 7) mapped to seeds 20,261,212 (T1-02, B = 5,000, validity threshold ≥ 4,950 draws), 20,261,213 (T1-04, B = 20,000, threshold ≥ 19,800 draws), and 20,261,214 (T1-06, B = 5,000, diagnostic without cutoff); all three completed with zero failed draws, and deterministic labels do not depend on bootstrap outcomes. 
+
+Before reading Table S12, two diagnostic interpretation rules from protocol/tier1_plan.md apply (both descriptive only, never altering C3’s formal rating). In T1-04, joint bootstrap covariance of \((I, T)\) constructs the Fieller 95% set \(\{r : (I - rT)^2 \le 1.959964^2[V(I) - 2r\mathrm{Cov}(I, T) + r^2 V(T)]\}\) (keeping disconnected, empty, or unbounded sets as such); given a negative total effect excluding zero, a bounded non-empty Fieller set wholly above 50% supports “mostly”, wholly below 50% opposes it, and overlapping 50% leaves the wording uncertain. Separately, the percentile interval for the disadvantaged-minus-advantaged percentage-point share difference is declared unbounded if more than 2.5% of bootstrap draws yield a non-negative advantaged total (\(T_{\mathrm{adv}} \ge 0\)), a tail-sign criterion distinct from the 99% (19,800/20,000) valid-draw rule. In T1-06, \(\rho^*\) is the hypothetical correlation between the residuals of the rebuilt mediator regression (M ~ cond) and rebuilt effort regression (Y ~ cond) that nullifies both linear indirect effects under the single-mediator linear sensitivity model (Imai et al., 2010); it is neither the observed slope–level correlation nor a pass/fail gate. 
+
+Because neither candidate standardisation rule (all-arm sample SD or pooled within-arm SD) reproduced shipped z-fields within 10−5, T1-05, T1-06, and T1-08 applied within-study all-arm sample-SD standardisation symmetrically to both baseline and alternative (rebuilt_both = TRUE) while reporting shipped-field reruns alongside (Table S12, Table S13). In T1-08, both lme4::lmer(REML = FALSE) fits converged with zero warnings and accepted boundary-singular zero study variance (1.1e-33 and 3e-34), expected for within-study mean-centred outcomes and explicitly distinct from a convergence warning; had either model raised a warning, fallback F1 (glmmTMB) would have replaced both fits jointly. Table S11 details study-by-arm exclusions, excluded means, and arm shifts (T1-03), Table S12 compiles secondary mediation diagnostics (T1-02, T1-04, T1-05, T1-06), Table S13 and Table S14 detail Studies 3–5 attempts, preregistered correct searches, and accuracy (T1-08), and Table S15 compiles secondary pooling and rank outputs (T1-01, T1-07). Granular multi-row arrays beyond these tables are archived directly in results/tier1/T1-04.json (bootstrap.statistics, all nine component parameters), results/tier1/T1-05.json (accounting and per-study steps blocks for Studies 2–5), and results/tier1/T1-07.json (cells.*.reported.by_study). 
 
 Table S10: Every labelled comparison across all eight registered checks, with rerun baselines, alternatives, descriptive benchmarks, routes, and computed cell and leg labels.
 
@@ -2904,6 +3188,8 @@ Leg
 Role
 
 Comparison
+
+Scale
 
 Rerun baseline [95% CI]
 
@@ -2923,6 +3209,8 @@ Core
 
 Disadvantaged − control
 
+Cohen’s d
+
 −0.489 [−0.640, −0.338]
 
 −0.489 [−0.782, −0.196]
@@ -2940,6 +3228,8 @@ T1-01-C1
 Core
 
 Advantaged − control
+
+Cohen’s d
 
 −0.226 [−0.375, −0.077]
 
@@ -2959,6 +3249,8 @@ Core
 
 Disadvantaged − advantaged
 
+Cohen’s d
+
 −0.274 [−0.425, −0.123]
 
 −0.274 [−0.487, −0.060]
@@ -2975,7 +3267,9 @@ T1-02-C3
 
 Core
 
-Advantaged indirect (TNIE)
+Advantaged vs. control (TNIE)
+
+Std. effort SD
 
 −0.147 [−0.210, −0.084]
 
@@ -2993,7 +3287,9 @@ T1-02-C3
 
 Core
 
-Disadvantaged indirect (TNIE)
+Disadvantaged vs. control (TNIE)
+
+Std. effort SD
 
 −0.194 [−0.274, −0.114]
 
@@ -3013,6 +3309,8 @@ Separate
 
 Disadvantaged − control
 
+Cohen’s d
+
 −0.489 [−0.640, −0.338]
 
 −0.471 [−0.613, −0.329]
@@ -3030,6 +3328,8 @@ T1-03-C1
 Separate
 
 Advantaged − control
+
+Cohen’s d
 
 −0.226 [−0.375, −0.077]
 
@@ -3049,6 +3349,8 @@ Separate
 
 Disadvantaged − advantaged
 
+Cohen’s d
+
 −0.274 [−0.425, −0.123]
 
 −0.231 [−0.371, −0.091]
@@ -3065,7 +3367,9 @@ T1-04-C3
 
 Separate
 
-Direct difference (dis − adv)
+Disadvantaged − advantaged direct
+
+Std. effort SD
 
 −0.210 [−0.367, −0.053]
 
@@ -3083,7 +3387,9 @@ T1-05-C3
 
 Separate
 
-Advantaged interior indirect
+Advantaged vs. control interior indirect
+
+Std. effort SD (rebuilt)
 
 −0.146 [−0.207, −0.084]
 
@@ -3101,7 +3407,9 @@ T1-05-C3
 
 Separate
 
-Disadvantaged interior indirect
+Disadvantaged vs. control interior indirect
+
+Std. effort SD (rebuilt)
 
 −0.193 [−0.271, −0.115]
 
@@ -3119,7 +3427,9 @@ T1-06-C3
 
 Separate
 
-Advantaged slope | level
+Advantaged vs. control slope | level
+
+Std. effort SD (rebuilt)
 
 −0.142 [−0.204, −0.081]
 
@@ -3137,7 +3447,9 @@ T1-06-C3
 
 Separate
 
-Disadvantaged slope | level
+Disadvantaged vs. control slope | level
+
+Std. effort SD (rebuilt)
 
 −0.189 [−0.268, −0.110]
 
@@ -3155,7 +3467,9 @@ T1-07-C1
 
 Separate
 
-Disadvantaged − control
+Control > disadvantaged (A − 0.5)
+
+A − 0.5 (raw rank)
 
 0.135 [0.095, 0.175]
 
@@ -3173,7 +3487,9 @@ T1-07-C1
 
 Separate
 
-Advantaged − control
+Control > advantaged (A − 0.5)
+
+A − 0.5 (raw rank)
 
 0.063 [0.022, 0.105]
 
@@ -3191,7 +3507,9 @@ T1-07-C2
 
 Separate
 
-Disadvantaged − advantaged
+Advantaged > disadvantaged (A − 0.5)
+
+A − 0.5 (raw rank)
 
 0.077 [0.035, 0.118]
 
@@ -3211,6 +3529,8 @@ Separate
 
 Disadvantaged − control
 
+Within-study SD (rebuilt)
+
 −0.309 [−0.471, −0.146]
 
 −0.252 [−0.415, −0.089]
@@ -3228,6 +3548,8 @@ T1-08-C1
 Separate
 
 Advantaged − control
+
+Within-study SD (rebuilt)
 
 −0.151 [−0.314, 0.012]
 
@@ -3247,6 +3569,8 @@ Separate
 
 Disadvantaged − advantaged
 
+Within-study SD (rebuilt)
+
 −0.158 [−0.323, 0.007]
 
 −0.135 [−0.301, 0.030]
@@ -3259,7 +3583,7 @@ weakened_uncertain
 
 weakened_uncertain
 
-Note. In T1-07, cell estimates are reported as \(A - 0.5\) in the positive direction (higher raw effort in the reference arm: control for the first two contrasts, advantaged for the third); all other cells are negative in the claimed direction. Benchmark \(\delta\) equals half the same-sample rerun baseline estimate in each cell (descriptive only). All 19 cells passed primary verification gates without fallback (results/tier1/T1-01.json–T1-08.json, results/verdicts.json). 
+Note. All cells are evaluated after orienting the claimed direction positively: T1-07 rows are reported directly on the positive centred rank scale \(A - 0.5\) favouring the first-named reference arm (control for the first two contrasts, advantaged for the third), whereas all other rows are negative in the claimed direction. Benchmark \(\delta = 0.5 \times |b_0|\) is the positive half-magnitude of each cell’s same-sample rerun baseline estimate (descriptive only). Scale key: T1-01/T1-03 use Cohen’s d (raw tokens in Studies 1–2, log attempts in Studies 3–5); T1-02/T1-04–T1-06 use within-study SD of combined effort (raw tokens in Study 2, log attempts in Studies 3–5); T1-07 uses raw-scale rank \(A - 0.5\); T1-08 uses rebuilt within-study SD of raw attempts vs. correct searches (Studies 3–5). Displayed labels: holds = oriented \(lo > 0\) and \(b_1 \ge \delta\); weakened_uncertain = interval spans zero, \(hi \ge \delta\), and width \(\le 1.5 w_0\). All 19 cells passed primary gates without fallback (results/tier1/T1-01.json–T1-08.json, results/verdicts.json). 
 
 Table S11: Study-by-arm exclusion rates, Fisher exact tests, retained versus restored effort means, and strict control > advantaged > disadvantaged ordering (T1-03).
 
@@ -3279,7 +3603,11 @@ Fisher p
 
 Retained mean
 
+Excluded mean
+
 Restored mean
+
+Arm shift
 
 Strict order (before / after)
 
@@ -3299,7 +3627,11 @@ Control
 
 6.74
 
+—
+
 6.74
+
+0.000
 
 Yes / Yes
 
@@ -3319,7 +3651,11 @@ Advantaged
 
 5.53
 
+—
+
 5.53
+
+0.000
 
 —
 
@@ -3339,7 +3675,11 @@ Disadvantaged
 
 4.14
 
+—
+
 4.14
+
+0.000
 
 —
 
@@ -3359,7 +3699,11 @@ Control
 
 6.83
 
+6.75
+
 6.82
+
+−0.010
 
 Yes / Yes
 
@@ -3379,7 +3723,11 @@ Advantaged
 
 6.00
 
+5.00
+
 5.97
+
+−0.029
 
 —
 
@@ -3399,7 +3747,11 @@ Disadvantaged
 
 4.38
 
+7.00
+
 4.53
+
++0.154
 
 —
 
@@ -3419,7 +3771,11 @@ Control
 
 2.57
 
+—
+
 2.57
+
+0.000
 
 Yes / Yes
 
@@ -3439,7 +3795,11 @@ Advantaged
 
 2.40
 
+—
+
 2.40
+
+0.000
 
 —
 
@@ -3459,7 +3819,11 @@ Disadvantaged
 
 2.21
 
+—
+
 2.21
+
+0.000
 
 —
 
@@ -3479,7 +3843,11 @@ Control
 
 2.36
 
+2.56
+
 2.38
+
++0.023
 
 Yes / Yes
 
@@ -3499,7 +3867,11 @@ Advantaged
 
 2.10
 
+1.75
+
 2.04
+
+−0.056
 
 —
 
@@ -3519,7 +3891,11 @@ Disadvantaged
 
 1.88
 
+2.11
+
 1.93
+
++0.044
 
 —
 
@@ -3539,7 +3915,11 @@ Control
 
 2.20
 
+2.19
+
 2.20
+
+−0.001
 
 Yes / Yes
 
@@ -3559,7 +3939,11 @@ Advantaged
 
 2.10
 
+2.06
+
 2.09
+
+−0.008
 
 —
 
@@ -3579,15 +3963,21 @@ Disadvantaged
 
 1.93
 
+1.87
+
 1.92
+
+−0.008
 
 —
 
-Note. Counts cover all 1,183 assigned workers with observed effort (omitting the single unassigned Study 1 row). Fisher p tests independence of exclusion status across the three arms within each study (shown once per study on the control row). Retained and restored means are raw tokens in Studies 1–2 and natural-log number-search attempts in Studies 3–5 (results/tier1/T1-03.json).
+Note. Counts cover all 1,183 assigned workers with observed effort (omitting the single unassigned Study 1 row). Fisher p tests independence of exclusion status across the three arms within each study (shown once per study on the control row). Retained, excluded, and restored means are raw tokens in Studies 1–2 and natural-log number-search attempts in Studies 3–5; Arm shift equals the restored minus retained mean (excluded share × [excluded − retained]; — where zero rows were excluded; results/tier1/T1-03.json).
 
 Table S12: Secondary mediation diagnostics from T1-02, T1-04, T1-05, and T1-06 (interaction tests, bootstraps, Fieller intervals, per-step rating contrasts, reward-level indirect effects, and confounding threshold).
 
 Check
+
+Sample
 
 Diagnostic quantity
 
@@ -3595,9 +3985,11 @@ Estimate
 
 95% interval
 
-Test / note
+Inference / note
 
 T1-02
+
+S2–5 (n = 939)
 
 Interaction 2-df F test (condition × slope)
 
@@ -3605,89 +3997,107 @@ Interaction 2-df F test (condition × slope)
 
 —
 
-df = 2, 933; p = .357
+OLS F(2, 933); p = .357
 
 T1-02
 
-Advantaged TNIE (stratified bootstrap, B = 5,000)
+S2–5 (n = 939)
+
+Advantaged vs. control TNIE (bootstrap, B = 5,000)
 
 −0.191
 
 [−0.305, −0.083]
 
-0 / 5,000 failed
+Stratified percentile (SD units); 0 failed
 
 T1-02
 
-Disadvantaged TNIE (stratified bootstrap, B = 5,000)
+S2–5 (n = 939)
+
+Disadvantaged vs. control TNIE (bootstrap, B = 5,000)
 
 −0.213
 
 [−0.364, −0.071]
 
-0 / 5,000 failed
+Stratified percentile (SD units); 0 failed
 
 T1-02
 
-Advantaged PNIE
+S2–5 (n = 939)
+
+Advantaged vs. control PNIE (control-arm slope)
 
 −0.090
 
 [−0.191, 0.012]
 
-p = .083
+Delta normal (SD units); p = .083
 
 T1-02
 
-Advantaged mean natural indirect effect
+S2–5 (n = 939)
+
+Advantaged vs. control mean natural indirect effect
 
 −0.140
 
 [−0.215, −0.065]
 
-Average of PNIE and TNIE
+Delta normal; average of PNIE and TNIE
 
 T1-02
 
-Disadvantaged PNIE
+S2–5 (n = 939)
+
+Disadvantaged vs. control PNIE (control-arm slope)
 
 −0.118
 
 [−0.251, 0.015]
 
-p = .081
+Delta normal (SD units); p = .081
 
 T1-02
 
-Disadvantaged mean natural indirect effect
+S2–5 (n = 939)
+
+Disadvantaged vs. control mean natural indirect effect
 
 −0.166
 
 [−0.261, −0.070]
 
-Average of PNIE and TNIE
+Delta normal; average of PNIE and TNIE
 
 T1-02
 
-Studies 3–5 subset advantaged TNIE (n = 843)
+S3–5 (n = 843)
+
+Real-effort subset advantaged vs. control TNIE
 
 −0.158
 
 [−0.273, −0.044]
 
-Strictly negative
+Delta normal (log-attempt SD); p = .007
 
 T1-02
 
-Studies 3–5 subset disadvantaged TNIE (n = 843)
+S3–5 (n = 843)
+
+Real-effort subset disadvantaged vs. control TNIE
 
 −0.218
 
 [−0.365, −0.070]
 
-Strictly negative
+Delta normal (log-attempt SD); p = .004
 
 T1-04
+
+S2–5 (n = 939)
 
 Indirect-effect difference (dis − adv)
 
@@ -3695,9 +4105,11 @@ Indirect-effect difference (dis − adv)
 
 [−0.078, −0.015]
 
-p = .003
+Delta normal (SD units); p = .003
 
 T1-04
+
+S2–5 (n = 939)
 
 Advantaged mediated share (Fieller set, B = 20,000)
 
@@ -3705,9 +4117,11 @@ Advantaged mediated share (Fieller set, B = 20,000)
 
 [34.0%, 320.9%]
 
-Bounded; overlaps 50%
+Joint-bootstrap Fieller; bounded, overlaps 50%
 
 T1-04
+
+S2–5 (n = 939)
 
 Disadvantaged mediated share (Fieller set, B = 20,000)
 
@@ -3715,9 +4129,11 @@ Disadvantaged mediated share (Fieller set, B = 20,000)
 
 [22.7%, 75.2%]
 
-Bounded; overlaps 50%
+Joint-bootstrap Fieller; bounded, overlaps 50%
 
 T1-04
+
+S2–5 (n = 939)
 
 Difference in mediated shares (dis − adv, pp)
 
@@ -3725,109 +4141,153 @@ Difference in mediated shares (dis − adv, pp)
 
 [−234.3, −0.2]
 
-Non-negative adv total draws: 0.42%
+Percentile; non-negative adv total draws: 0.42% (<= 2.5%)
 
 T1-05
 
-Shipped-score indirect on bridge, advantaged (n = 934)
+S2–5 (n = 939)
 
-−0.151
+Shipped-score indirect, all rows: adv / dis vs. control
 
-[−0.215, −0.088]
+−0.147 / −0.194
 
-Matches shipped all-rows fit
+[−0.210, −0.084] / [−0.274, −0.114]
 
-T1-05
-
-Shipped-score indirect on bridge, disadvantaged (n = 934)
-
-−0.199
-
-[−0.279, −0.118]
-
-Matches shipped all-rows fit
+Delta normal (SD units); Anchor K reference
 
 T1-05
 
-Studies 3–5 step 1 (much lower → lower): adv / dis
+S2–5 complete (n = 934)
+
+Shipped-score indirect, complete bridge: adv / dis vs. control
+
+−0.151 / −0.199
+
+[−0.215, −0.088] / [−0.279, −0.118]
+
+Delta normal (SD units); close to all-rows fit
+
+T1-05
+
+S3–5 complete (n = 838)
+
+Step 1 increment vs. control (much lower → lower): adv / dis
 
 +9.59 / +3.55
 
 [7.52, 11.65] / [1.48, 5.61]
 
-Percentage points (endpoint)
+OLS t (pp difference vs. control; endpoint)
 
 T1-05
 
-Studies 3–5 step 2 (lower → same): adv / dis
+S3–5 complete (n = 838)
+
+Step 2 increment vs. control (lower → same): adv / dis
 
 −6.18 / −14.36
 
 [−9.24, −3.12] / [−17.42, −11.30]
 
-Percentage points (interior)
+OLS t (pp difference vs. control; interior)
 
 T1-05
 
-Studies 3–5 step 3 (same → higher): adv / dis
+S3–5 complete (n = 838)
+
+Step 3 increment vs. control (same → higher): adv / dis
 
 −28.17 / −25.84
 
 [−31.46, −24.87] / [−29.14, −22.54]
 
-Percentage points (interior)
+OLS t (pp difference vs. control; interior)
 
 T1-05
 
-Studies 3–5 step 4 (higher → much higher): adv / dis
+S3–5 complete (n = 838)
+
+Step 4 increment vs. control (higher → much higher): adv / dis
 
 +0.44 / +5.11
 
 [−2.02, 2.91] / [2.65, 7.58]
 
-Percentage points (endpoint)
+OLS t (pp difference vs. control; endpoint)
 
 T1-06
 
-Reward-level indirect effect, advantaged
+S2–5 (n = 939)
 
-+0.013
+Shipped-score single-mediator reference: adv / dis vs. control
 
-[−0.056, 0.081]
+−0.147 / −0.194
 
-p = .713
+[−0.210, −0.084] / [−0.274, −0.114]
 
-T1-06
-
-Reward-level indirect effect, disadvantaged
-
-−0.013
-
-[−0.080, 0.055]
-
-p = .713
+Delta normal (shipped z-fields)
 
 T1-06
 
-Mediator correlation r(slope, level)
+S2–5 (n = 939)
+
+Reward-level indirect effect (rebuilt): adv / dis vs. control
+
++0.013 / −0.013
+
+[−0.056, 0.081] / [−0.080, 0.055]
+
+Delta normal (SD units); p = .713 / = .713
+
+T1-06
+
+S2–5 (n = 939)
+
+Slope indirect (bootstrap, B = 5,000): adv / dis
+
+−0.143 / −0.190
+
+[−0.212, −0.078] / [−0.275, −0.107]
+
+Stratified percentile (rebuilt SD); 0 failed
+
+T1-06
+
+S2–5 (n = 939)
+
+Level indirect (bootstrap, B = 5,000): adv / dis
+
++0.013 / −0.013
+
+[−0.055, 0.083] / [−0.081, 0.055]
+
+Stratified percentile (rebuilt SD); 0 failed
+
+T1-06
+
+S2–5 (n = 939)
+
+Mediator correlation r(slope, level) [rebuilt]
 
 0.040
 
-Arms: −0.13 (ctrl), −0.43 (adv), 0.38 (dis)
+—
 
-All |r| < 0.95 gate
+Within-arm r: −0.13 (ctrl), −0.43 (adv), 0.38 (dis); all |r| < 0.95
 
 T1-06
 
-Confounding threshold ρ* (ACME = 0)
+S2–5 (n = 939)
+
+Confounding threshold ρ* (linear ACME = 0)
 
 0.160
 
 —
 
-Residual correlation eliminating linear indirect effects
+Rebuilt-anchor residual correlation (descriptive only)
 
-Note. All diagnostics come from the pooled Studies 2–5 mediation sample (n = 939), except the Studies 3–5 subset (n = 843) and complete-profile bridge (n = 934). TNIE = total natural indirect effect; PNIE = pure natural indirect effect; pp = percentage points; ACME = average causal mediation effect (results/tier1/T1-02.json, T1-04.json, T1-05.json, T1-06.json).
+Note. Sample identifies the four subsets: pooled Studies 2–5 mediation (n = 939), Studies 3–5 real-effort subset (n = 843), Studies 2–5 complete-profile bridge (n = 934), and Studies 3–5 complete-profile search subset (n = 838). Step rows report OLS differences from control in adjacent rating increments (percentage points). Indirect effects are in combined within-study standardised effort SD units (raw tokens in Study 2, log attempts in Studies 3–5); T1-05 and T1-06 include shipped-field references alongside rebuilt fits, and T1-06 includes stratified bootstrap percentile intervals (B = 5,000, seed 20,261,214). TNIE = total natural indirect effect; PNIE = pure natural indirect effect; pp = percentage points; ACME = average causal mediation effect (results/tier1/T1-02.json, T1-04.json, T1-05.json, T1-06.json).
 
 Table S13: Studies 3–5 attempts versus preregistered correct searches across standardised random-intercept ML models, raw random-intercept ML models, negative-binomial models, and per-study OLS (T1-08, n = 844).
 
@@ -3979,13 +4439,105 @@ Study 5 (mTurk, n = 518)
 
 Note. Computed across the real-effort analytic sample (n = 844) as mean ratio of correct searches to total attempts per participant (results/tier1/T1-08.json). Outcomes share participants with Table S13.
 
+Table S15: Registered secondary pooling and rank-superiority outputs from T1-01 and T1-07 (Studies 1–5, n = 1,041, unless noted).
+
+Check
+
+Specification
+
+Disadvantaged vs. control
+
+Advantaged vs. control
+
+Disadvantaged vs. advantaged
+
+Note
+
+T1-01
+
+Inverse-variance EE (z, metafor)
+
+−0.49 [−0.64, −0.34], p < .001
+
+−0.23 [−0.38, −0.08], p = .003
+
+−0.27 [−0.42, −0.12], p < .001
+
+Cohen’s d; matches workbook weighting
+
+T1-01
+
+Untruncated Knapp–Hartung (t4)
+
+−0.49 [−0.78, −0.20], p = .010
+
+−0.23 [−0.38, −0.08], p = .014
+
+−0.27 [−0.44, −0.10], p = .011
+
+Cohen’s d; Q = 7.53 / 2.02 / 2.56
+
+T1-01
+
+REML random effects (knha, t4)
+
+−0.56 [−0.89, −0.23]; τ²=0.033, I²=47.5%, PI [−1.16, 0.04]
+
+−0.23 [−0.38, −0.08]; τ²=0.000, I²=0.0%, PI [−0.38, −0.08]
+
+−0.27 [−0.44, −0.10]; τ²=0.000, I²=0.0%, PI [−0.44, −0.10]
+
+Cohen’s d with 95% prediction interval (PI)
+
+T1-01
+
+Studies 3–5 real-effort subset (z, n = 844)
+
+−0.40 [−0.57, −0.24], p < .001
+
+−0.20 [−0.36, −0.03], p = .021
+
+−0.21 [−0.38, −0.05], p = .012
+
+Cohen’s d on log searches alone
+
+T1-07
+
+Rank superiority A, truncated KH (t4)
+
+0.636 [0.554, 0.718], p = .010
+
+0.568 [0.507, 0.628], p = .036
+
+0.570 [0.509, 0.630], p = .033
+
+A > 0.50 favours reference arm (ctrl / ctrl / adv)
+
+T1-07
+
+Normal d-equivalent (√2 Φ⁻¹(A))
+
+0.491
+
+0.242
+
+0.248
+
+Reference minus focal (positive = ref higher)
+
+Note. Reports saved secondary cells promised in protocol/tier1_plan.md: T1-01 inverse-variance equal-effects (metafor::rma.uni), untruncated Knapp–Hartung (t4), REML random effects with 95% prediction intervals (PI), and Studies 3–5 real-effort subset; T1-07 truncated Knapp–Hartung rank superiority (A_kh) and normal-equivalent d (results/tier1/T1-01.json, T1-07.json).
+
 D. Retrospective Post-Registration Diagnostics
 
-Three retrospective diagnostic tickets (T2-01, T2-02, T2-03) were opened after registration (protocol/tier2_tickets.md) to investigate cross-implementation concordance differences, Study 4 stimulus and count-model discrepancies raised during post-lock review, and sensitivity to the out-of-range Study 5 mediator record located by T1-05. None of these retrospective analyses alters any registered check or claim rating (Table S15).
+Three retrospective diagnostic tickets (T2-01, T2-02, T2-03) were opened after registration (protocol/tier2_tickets.md) to investigate cross-implementation concordance differences, Study 4 stimulus and count-model discrepancies raised during post-lock review, and sensitivity to the out-of-range Study 5 mediator record located by T1-05. None of these retrospective analyses alters any registered check or claim rating (Table S16).
 
-Specifically, T2-01 replaced one convention at a time on identical rows to show that all 53 machine-tolerance differences between the translated original code and clean-room recode trace cleanly to condition adjustment in the separate slope regressions, rebuilt within-arm standardisation, REML versus ML with t versus z reference, and unresidualised OLS reduced-model variance. T2-02 verified on Study 4’s analytic sample (n = 258) that neither the arithmetic mean ratio (10.59%, 95% CI [−12.52%, 39.82%]) nor the geometric mean ratio (24.03%, 95% CI [−6.02%, 63.70%]) recovers the 12% stimulus cited for Study 6, and that Study 4’s recomputed Poisson SEs (0.044 and 0.046) and NB2 SEs (0.108 and 0.109) match the opposite columns in Supplementary Table 9a while each model’s printed Wald p values match its own column. T2-03 confirmed that removing the incomplete Study 5 control record with stored slope 32.5 (n = 938) leaves both common-slope (−0.15, 95% CI [−0.21, −0.08] advantaged; −0.19, 95% CI [−0.28, −0.11] disadvantaged) and interaction (−0.19, 95% CI [−0.30, −0.08] advantaged; −0.21, 95% CI [−0.35, −0.08] disadvantaged) indirect effects virtually unchanged. Table S16 records the post-lock triage of all ten data-aware external candidates (PX-01 through PX-10), none of which was promoted to a registered check. 
+Specifically, T2-01 replaced one convention at a time on identical rows to account for all 53 machine-tolerance differences (anchor_vs_recode material discrepancies in Table S9) across the meta-analysis, sample-count, manager, and mediation/effort blocks using the exact cause classes in Table S8: 6 workbook meta-analysis CI bounds from literal 1.96 versus the exact normal quantile (K18); 2 sample totals from counting all released rows versus requiring condition assignment on the unassigned Study 1 row (K8); 5 Study 6 manager composite summaries from available-item means centred after averaging versus shipped centred composites (K22, invisible at printed precision; the two manager reconstructions agree at print precision rather than to machine tolerance); and 40 mediation and effort regression targets (17 from rebuilt within-arm pooled-SD standardisation alone, K2/K4/K25; 4 combining rebuilt standardisation with omitting the residualised mediator from the reduced equation, K5; 4 combining rebuilt standardisation with residual-df helper covariance instead of Stata sureg’s N divisor, K24; 5 from Study 2 adjacent-difference slope reconstruction, K9; 9 from condition adjustment in bivariate slope models alone or combined with rebuilt standardisation and REML/t inference, K14–K16; and 1 from ML versus REML on the Studies 3–5 slope SE, K11). These cross-implementation differences are strictly separate from unresolved discrepancies against printed values (K1, K3, K6, K12, K13, K17, K19–K21, K23) and unavailable source records (K7).
 
-Table S15: Retrospective diagnostic tickets opened after registration (results/tier2/T2-01.json to T2-03.json).
+T2-02 examined Study 4’s analytic sample (n = 258) retrospectively. Neither the arithmetic percentage excess (10.59%, 95% CI [−12.52%, 39.82%]) nor the geometric percentage excess (24.03%, 95% CI [−6.02%, 63.70%]), each defined as \(100 \times (\mathrm{advantaged}/\mathrm{disadvantaged} - 1)\) rather than a raw ratio, reproduces the exact 12% stimulus cited for Study 6, though both 95% intervals contain 12%: thus the exact derivation remains unresolved without demonstrating incompatibility with its magnitude. On the count models in Supplementary Table 9a, recomputed Poisson and NB2 log-count contrasts are identical (−0.187 advantaged vs. control; −0.288 disadvantaged vs. control), but variance choice determines inference for advantaged versus control: Poisson (SE = 0.044, 95% CI [−0.273, −0.101], p < .001) excludes zero whereas NB2 (SE = 0.108, 95% CI [−0.398, 0.024], p = .082) spans zero, while both disadvantaged intervals exclude zero (Poisson SE = 0.046, 95% CI [−0.377, −0.199], p < .001; NB2 SE = 0.109, 95% CI [−0.502, −0.074], p = .008). The opposite-column SE matches are compatible with a column swap, and while printed p values match our reconstructed Wald tests, Supplementary Table 9a does not document how its p values were computed. 
+
+T2-03 confirmed retrospectively that removing the incomplete Study 5 control record with stored slope 32.5 (n = 938) shifts all four indirect estimates by at most 0.0011, leaving both common-slope (−0.15, 95% CI [−0.21, −0.08] advantaged; −0.19, 95% CI [−0.28, −0.11] disadvantaged) and interaction (−0.19, 95% CI [−0.30, −0.08] advantaged; −0.21, 95% CI [−0.35, −0.08] disadvantaged) indirect effects virtually unchanged. Table S17 records the post-lock triage of all ten data-aware external candidates (PX-01 through PX-10), none of which was promoted to a registered check. 
+
+Table S16: Retrospective diagnostic tickets opened after registration (results/tier2/T2-01.json to T2-03.json).
 
 Ticket
 
@@ -4029,7 +4581,7 @@ All indirect effects remain negative with intervals below zero after deletion.
 
 Note. All three tickets are retrospective post-registration diagnostics executed after unsealing raw data; none alters any registered check or formal claim rating in Table S4.
 
-Table S16: Post-lock triage of data-aware external review candidates (protocol/postlock_external_candidates.md).
+Table S17: Post-lock triage of data-aware external review candidates (protocol/postlock_external_candidates.md).
 
 Candidate
 
@@ -4093,7 +4645,7 @@ Tested in registered check T1-08 (outcome-blind from paper and SI)
 
 PX-10
 
-Cross-scale AIC/BIC ranking without Jacobian adjustment
+Cross-scale AIC/BIC ranking without documented common-scale adjustment
 
 Recorded under choice B7; transformation invariance tested in T1-07
 
@@ -4101,11 +4653,11 @@ Note. Candidates PX-01 through PX-10 originated from ReviScope consistency findi
 
 E. Considered, Not Run, External Review, and Dissent
 
-During planning, prior published reproducibility findings (Torka et al., 2026) were available in intake/prior_knowledge.md (not withheld); any check overlapping those findings (T1-03 and T1-07) was explicitly marked prior-informed and restricted to sensitivity status so it could not alter claim-level verdicts. Independent paper-only review was executed online using ReviScope (0.5.0a1, profile social_psychology, reviewer gpt-6.2-sol, verifier claude-opus-5-5) on the article and supplement PDFs; the run finished partially (all nine review modules and verification stages completed, while two final editorial/reader aggregation stages hit an upstream payload limit). An independent cross-vendor audit of all 682 recorded ReviScope tool calls (provenance/reviscope.json) verified that shared upstream mapping was clean and zero calls accessed the publisher workbook or Torka et al. (2026), while documenting two boundary breaches: one consistency-verification call (verification-consistency-4#28) fetched the live OSF repository file listing, contaminating all 11 consistency findings as data-aware (routed strictly to post-lock triage as PX-01 through PX-10, with one additional finding beyond the cap of ten), and one excluded non-methodological leaf stage (verification-social_psychology_context-1#37–#40) downloaded replication code.do. All 46 remaining eligible methodological findings stayed outcome-blind, supplying the 10 pre-lock external candidates (X-01 through X-10). No external candidate was adopted as a standalone check because five overlapped memo proposals (X-03, X-04, X-05, X-07, X-10, with X-03/X-10 per-step contrasts added as a reported table in T1-05), four named untestable design limits already logged as unresolved threats (X-01, X-02, X-06, X-09), and one (X-08) was cut as literature positioning outside empirical re-estimation. 
+During planning, prior published reproducibility findings (Torka et al., 2026) were available in intake/prior_knowledge.md (not withheld); any check overlapping those findings (T1-03 and T1-07) was explicitly marked prior-informed and restricted to sensitivity status so it could not alter claim-level verdicts. An independent external review under a paper-only remit was executed online using ReviScope (0.5.0a1, profile social_psychology, reviewer gpt-6.2-sol, verifier claude-opus-5-5) on the article and supplement PDFs; the run finished partially (all nine review modules and verification stages completed, while two final editorial/reader aggregation stages hit an upstream payload limit). An independent cross-vendor audit of all 682 recorded ReviScope tool calls (provenance/reviscope.json) verified that shared upstream mapping was clean and zero calls accessed the publisher workbook or Torka et al. (2026), while documenting two boundary breaches: one consistency-verification call (verification-consistency-4#28) fetched the live OSF repository file listing, contaminating all 11 consistency findings as data-aware (routed strictly to post-lock triage as PX-01 through PX-10, with one additional finding beyond the cap of ten), and one excluded non-methodological leaf stage (verification-social_psychology_context-1#37–#40) downloaded replication code.do. All 46 remaining eligible methodological findings stayed outcome-blind, supplying the 10 pre-lock external candidates (X-01 through X-10). No external candidate was adopted as a standalone check because five overlapped memo proposals (X-03, X-04, X-05, X-07, X-10, with X-03/X-10 per-step contrasts added as a reported table in T1-05), four named untestable design limits already logged as unresolved threats (X-01, X-02, X-06, X-09), and one (X-08) was cut as literature positioning outside empirical re-estimation. 
 
-Table S17 attributes every registered check to its proposing blinded memos (now revealed to model and focus), prior knowledge, and external candidates; Table S18 lists every proposal considered and not run; and Table S19 records all twelve planning disagreements and their resolutions.
+Table S18 attributes every registered check to its proposing blinded memos (now revealed to model and focus), prior knowledge, and external candidates; Table S19 lists every proposal considered and not run; and Table S20 records all twelve planning disagreements and their resolutions.
 
-Table S17: Origin and blinding status of each registered check, attributing blinded planning memos to their revealed models and focuses.
+Table S18: Origin and blinding status of each registered check, attributing blinded planning memos to their revealed models and focuses.
 
 Check
 
@@ -4163,7 +4715,7 @@ Outcome blind
 
 Note. Memo authorship was blinded during Stage 2 synthesis and revealed after execution from protocol/proposals/memo_map.json. Prior-informed checks overlap Torka et al. (2026) and are restricted to sensitivity status. 
 
-Table S18: Proposals and external candidates considered during planning and not executed as registered checks.
+Table S19: Proposals and external candidates considered during planning and not executed as registered checks.
 
 Proposal
 
@@ -4263,7 +4815,7 @@ cut: it concerns how the paper positions its contribution, no code or schema evi
 
 Note. Drawn verbatim from protocol/checks.json (considered_not_run). MA/MB/MC denote planning Memos A, B, and C; X-01–X-10 denote outcome-blind ReviScope pre-lock candidates; SC2/SC4 denote secondary claims in the registered plan.
 
-Table S19: Recorded planning disagreements and resolutions from protocol/checks.json.
+Table S20: Recorded planning disagreements and resolutions from protocol/checks.json.
 
 Disagreement
 
@@ -4321,9 +4873,9 @@ Note. All twelve disagreements arose during Stage 2 blinded plan synthesis prior
 
 F. Environment, AI Roles, and CRediT Contributions
 
-Table S20 documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in state/pipeline.json. Downstream editorial review substages and cold clean-room replay (7) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). Table S21 lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (env/renv.lock) and rendering library lockfile (env/render/renv.lock) are archived in the repository with restoration commands in env/restore.sh and README.md. 
+Table S21 documents every AI model, provider, effort setting, current stage completion status, and CRediT role bound in state/pipeline.json. Downstream editorial review substages and cold clean-room replay (7) that have not yet run are listed transparently as scheduled rather than completed work. All statistical analyses ran in pinned R 4.6.1 on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 cores, 15.5 GiB RAM), and manuscripts rendered via Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08). Table S22 lists the primary analysis and reporting packages; the complete 89-package analysis lockfile (env/renv.lock) and rendering library lockfile (env/render/renv.lock) are archived in the repository with restoration commands in env/restore.sh and README.md. 
 
-Table S20: AI models, providers, effort settings, stage status, and CRediT contributions by pipeline role.
+Table S21: AI models, providers, effort settings, stage status, and CRediT contributions by pipeline role.
 
 Role
 
@@ -4537,7 +5089,7 @@ gpt-6.3-astra
 
 high
 
-Scheduled (downstream)
+Completed
 
 Writing – review & editing (accuracy & spine audit)
 
@@ -4549,7 +5101,7 @@ gemini-4-neon
 
 high
 
-Scheduled (downstream)
+Completed
 
 Writing – review & editing (canonical accuracy revision)
 
@@ -4603,7 +5155,7 @@ Validation (cold clean-room replay)
 
 Note. Roles are ordered chronologically by pipeline stage from state/pipeline.json. Stage 6 substage completion tracks recorded editorial artefacts in review/editorial/; human sign-off responsibilities remain pending until final release. 
 
-Table S21: Primary pinned R analysis and reporting packages (complete 89-package lockfile archived in env/renv.lock).
+Table S22: Primary pinned R analysis and reporting packages (complete 89-package lockfile archived in env/renv.lock).
 
 Package
 
@@ -4658,5 +5210,7 @@ Note. Versions are read directly from env/packages.json recorded at analysis run
 References
 
 Heiserman, N., & Simpson, B. (2023). Discrimination reduces work effort of those who are disadvantaged and those who are advantaged by it. Nature Human Behaviour, 7(11), 1890–1898. https://doi.org/10.1038/s41562-023-01703-9
+
+Imai, K., Keele, L., & Yamamoto, T. (2010). Identification, inference and sensitivity analysis for causal mediation effects. Statistical Science, 25(1), 51–71. https://doi.org/10.1214/10-STS321
 
 Torka, A.-K., Wallrich, L., & Wang, J. (2026). Computational reproducibility of Heiserman & Simpson (2023) (I4R Discussion Paper Series No. 288). Institute for Replication (I4R). https://hdl.handle.net/10419/339569
