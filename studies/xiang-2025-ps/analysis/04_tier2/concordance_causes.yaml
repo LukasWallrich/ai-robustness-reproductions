@@ -1,0 +1,13 @@
+n_e1_method: &recruitment
+  paper_vs_anchor:
+    cause: The release contains completed trials but no recruitment records.
+    evidence: intake/rights.md
+  anchor_vs_recode:
+    cause: The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
+    evidence: analysis/02_recode/RECODE_NOTES.md
+n_e2_method: *recruitment
+n_e3_method: *recruitment
+e2b40_delta_lo:
+  paper_vs_recode:
+    cause: Changing only posterior simulation on the same centred data and fitted model recovered both rerun limits. The native limit rounds to the published value. The authors' original draws are unavailable.
+    evidence: results/tier2/T2-01.json

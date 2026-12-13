@@ -1,0 +1,24 @@
+{
+  "id": "T2-01",
+  "status": "confirmed",
+  "trigger": "Minor discrepancy in the lower credible limit for minority-colour choices",
+  "question": "Can a change to posterior simulation alone recover both limits?",
+  "finding": "Changing only the posterior simulation reproduced both rerun limits on the same fitted model.",
+  "native": {
+    "limit": -0.95020279668463625,
+    "draws": 10000,
+    "mcse": 0.002886545728638501
+  },
+  "recode": {
+    "limit": -0.94279403951980667,
+    "draws": 100000,
+    "mcse": 0.00068852668074864676
+  },
+  "recode_seeds": [20256606, 20256607, 20256608, 20256609],
+  "recode_burnin": 2000,
+  "matches_anchor": true,
+  "matches_recode": true,
+  "recode_minus_native": 0.0074087571648295825,
+  "mcse": 0.002967526787347323,
+  "mc_ci": [0.0015925115384709792, 0.013225002791188186]
+}

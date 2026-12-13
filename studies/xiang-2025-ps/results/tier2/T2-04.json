@@ -1,0 +1,28 @@
+{
+  "id": "T2-04",
+  "status": "confirmed",
+  "trigger": "Sampling mean outside the integrated-expectation gate",
+  "question": "Does trial weighting reproduce the discrepancy on the locked stream?",
+  "finding": "Independent trial weighting reproduces the simulated mean, expectation, and Monte Carlo error.",
+  "matches": true,
+  "integrated": 24.852050888750778,
+  "exact_mcse": 0.028345262851418716,
+  "locked": {
+    "seed_base": 300000,
+    "replicates": 1000,
+    "model": 24.938277825877826,
+    "error": 0.086226937127047876,
+    "empirical_mcse": 0.028603477267430531,
+    "error_in_mcse": 3.0145613528335082,
+    "error_mc_ci": [0.030671242805946089, 0.14178263144814968]
+  },
+  "independent": {
+    "seed_base": 800000,
+    "replicates": 1000,
+    "model": 24.848911627261625,
+    "error": -0.0031392614891530002,
+    "empirical_mcse": 0.028513948524029078,
+    "error_in_mcse": -0.11009564271701983,
+    "error_mc_ci": [-0.058694955810254787, 0.052416432831948787]
+  }
+}

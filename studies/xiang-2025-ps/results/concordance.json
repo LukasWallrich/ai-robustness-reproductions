@@ -1,0 +1,4552 @@
+{
+  "paper_label": "Exact",
+  "paper_rule": "mechanical worst original-code label over computable targets",
+  "values": {
+    "e1a_bf10": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00023469122203132,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "4",
+        "claim": "C1",
+        "describes": "Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 50%, Experiment 1a (probability judgments, 50% generator)",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian one-sample t test; prior not stated",
+        "value": "0.248",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.24823469122203132,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 0.000806952460140666,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00023469122203132,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 0.24823469122,
+        "method": "bayes_factor",
+        "mcse": 0.00020031359477,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 0.00080695246014
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00023469122,
+        "tolerance": 0.00110094078431
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.03132e-12,
+        "tolerance": 0.00060094078431
+      }
+    },
+    "e1a_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00395098552093594,
+      "tolerance": 0.00833174703781737,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "4",
+        "claim": "C1",
+        "describes": "posterior median of standardized effect size delta from the Bayesian one-sample t test against 50%, Experiment 1a (probability judgments, 50% generator)",
+        "method_detail": "posterior median of delta, Bayesian t test; prior not stated",
+        "value": "-0.11",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.11395098552093594,
+        "method": "mcmc",
+        "mcse": 0.0011105823459391234,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.000064236990645,
+          "ess_bulk": 9473.97408288486,
+          "ess_tail": 9682.14509366502,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00395098552093594,
+        "tolerance": 0.00833174703781737
+      },
+      "recode": {
+        "value": -0.11381310814,
+        "method": "mcmc",
+        "mcse": 0.00034313554277,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99998830384,
+          "ess_bulk": 99938.2159256072,
+          "ess_tail": 99151.9482657242,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00381310814,
+        "tolerance": 0.00602940662831
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00013787738093594,
+        "tolerance": 0.0034871501731949233
+      }
+    },
+    "e1a_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.001611530872814304,
+      "tolerance": 0.013925697603563129,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "4",
+        "claim": "C1",
+        "describes": "upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 1a (probability judgments, 50% generator)",
+        "value": "0.05",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.048388469127185696,
+        "method": "mcmc",
+        "mcse": 0.0029752325345210433,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.000064236990645,
+          "ess_bulk": 9473.97408288486,
+          "ess_tail": 9682.14509366502,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.001611530872814304,
+        "tolerance": 0.013925697603563129
+      },
+      "recode": {
+        "value": 0.044339225819,
+        "method": "mcmc",
+        "mcse": 0.00073040774868,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99998830384,
+          "ess_bulk": 99938.2159256072,
+          "ess_tail": 99151.9482657242,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.005660774181,
+        "tolerance": 0.00719122324604
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004049243308185696,
+        "tolerance": 0.009190731038619218
+      }
+    },
+    "e1a_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00082179956503823,
+      "tolerance": 0.01200593155797094,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "4",
+        "claim": "C1",
+        "describes": "lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 1a (probability judgments, 50% generator)",
+        "value": "-0.27",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.26917820043496177,
+        "method": "mcmc",
+        "mcse": 0.0023353105193236467,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.000064236990645,
+          "ess_bulk": 9473.97408288486,
+          "ess_tail": 9682.14509366502,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00082179956503823,
+        "tolerance": 0.01200593155797094
+      },
+      "recode": {
+        "value": -0.27289795069,
+        "method": "mcmc",
+        "mcse": 0.00063344252783,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99998830384,
+          "ess_bulk": 99938.2159256072,
+          "ess_tail": 99151.9482657242,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00289795069,
+        "tolerance": 0.00690032758349
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00371975025503823,
+        "tolerance": 0.007259085474048785
+      }
+    },
+    "e1a_lillie_d": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00488335398448022,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "4",
+        "claim": "C1",
+        "describes": "Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 1a (probability judgments, 50% generator)",
+        "method_detail": "Lilliefors normality test that selects the Wilcoxon test over the t test",
+        "value": "0.15",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.15488335398448022
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00488335398448022,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.15488335398,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00488335398,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.48022e-12,
+        "tolerance": 1.5488335398448023e-09
+      }
+    },
+    "e1a_lillie_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "4",
+        "claim": "C1",
+        "describes": "p value of the Lilliefors normality test, Experiment 1a (probability judgments, 50% generator)",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 2.0707853755783914e-09
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 2.0707853756e-09,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.16086e-20,
+        "tolerance": 1e-10
+      }
+    },
+    "e1a_wsr_p": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 1.198897591453e-05,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "4",
+        "claim": "C1",
+        "describes": "p value of the one-sample Wilcoxon signed-rank test against 50%, Experiment 1a (probability judgments, 50% generator)",
+        "value": ".304",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.3040119889759145
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.198897591453e-05,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 0.30401198898,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.198898e-05,
+        "tolerance": 0.0005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.08547e-12,
+        "tolerance": 3.0401198898e-09
+      }
+    },
+    "e1a_wsr_r": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.003925059486166548,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "4",
+        "claim": "C1",
+        "describes": "effect size r reported with the one-sample Wilcoxon signed-rank test against 50%, Experiment 1a (probability judgments, 50% generator)",
+        "method_detail": "effect size r for the Wilcoxon test; formula not stated",
+        "value": ".08",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.08392505948616655
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003925059486166548,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.083925059486,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003925059486,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.66548e-13,
+        "tolerance": 8.392505948616655e-10
+      }
+    },
+    "e1a_wsr_z": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.002132138130835,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "4",
+        "claim": "C1",
+        "describes": "Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 50%, Experiment 1a (probability judgments, 50% generator)",
+        "method_detail": "one-sample Wilcoxon signed-rank test against 50%",
+        "value": "-1.03",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -1.027867861869165
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.002132138130835,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -1.0278678619,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0021321381,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.0835e-11,
+        "tolerance": 1.0278678619e-08
+      }
+    },
+    "e1b_bf10": {
+      "label": "Exact",
+      "reason": "reported inequality BF10 > 1000",
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "4",
+        "claim": "C2",
+        "describes": "Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 50%, Experiment 1b (point predictions, 50% generator)",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian one-sample t test; prior not stated",
+        "value": "BF10 > 1,000",
+        "decimals": "0",
+        "adjudicated": "Verified on PDF page 4 (journal p. 454, right col, para 2): printed 'BF10 > 1,000'. Formatting difference only between Extract A ('BF10 > 1,000') and Extract B ('> 1000'); retained exact printed string with BF10 prefix per BRIEFS.md example."
+      },
+      "reproduced": {
+        "value": 3490950.8247655374,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 1.9805833347019487e-15,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality BF10 > 1000"
+      },
+      "recode": {
+        "value": 3490950.8247655374,
+        "method": "bayes_factor",
+        "mcse": 6.9141190258e-09,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 1.9805833347e-15
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality BF10 > 1000"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 2.07423570774e-08
+      }
+    },
+    "e1b_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00304293633685869,
+      "tolerance": 0.008444633175885003,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "4",
+        "claim": "C2",
+        "describes": "posterior median of standardized effect size delta from the Bayesian one-sample t test against 50%, Experiment 1b (point predictions, 50% generator)",
+        "method_detail": "posterior median of delta, Bayesian t test; prior not stated",
+        "value": "-0.51",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.5069570636631413,
+        "method": "mcmc",
+        "mcse": 0.0011482110586283345,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999820024321073,
+          "ess_bulk": 9471.425480055983,
+          "ess_tail": 9608.190415180572,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00304293633685869,
+        "tolerance": 0.008444633175885003
+      },
+      "recode": {
+        "value": -0.50830909759,
+        "method": "mcmc",
+        "mcse": 0.00035934020746,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000117244,
+          "ess_bulk": 93554.5717507399,
+          "ess_tail": 95741.8679347912,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00169090241,
+        "tolerance": 0.00607802062238
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00135203392685869,
+        "tolerance": 0.0036093803039696673
+      }
+    },
+    "e1b_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00369729856447585,
+      "tolerance": 0.011187173180675964,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "4",
+        "claim": "C2",
+        "describes": "upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 1b (point predictions, 50% generator)",
+        "value": "-0.34",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.33630270143552415,
+        "method": "mcmc",
+        "mcse": 0.0020623910602253215,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999820024321073,
+          "ess_bulk": 9471.425480055983,
+          "ess_tail": 9608.190415180572,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00369729856447585,
+        "tolerance": 0.011187173180675964
+      },
+      "recode": {
+        "value": -0.33899019278,
+        "method": "mcmc",
+        "mcse": 0.00078743739155,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000117244,
+          "ess_bulk": 93554.5717507399,
+          "ess_tail": 95741.8679347912,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00100980722,
+        "tolerance": 0.00736231217465
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00268749134447585,
+        "tolerance": 0.0066228113953347295
+      }
+    },
+    "e1b_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00240721193512111,
+      "tolerance": 0.012605689701162043,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "4",
+        "claim": "C2",
+        "describes": "lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 1b (point predictions, 50% generator)",
+        "value": "-0.68",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.6824072119351211,
+        "method": "mcmc",
+        "mcse": 0.002535229900387348,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999820024321073,
+          "ess_bulk": 9471.425480055983,
+          "ess_tail": 9608.190415180572,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00240721193512111,
+        "tolerance": 0.012605689701162043
+      },
+      "recode": {
+        "value": -0.67872167142,
+        "method": "mcmc",
+        "mcse": 0.00072715886152,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000117244,
+          "ess_bulk": 93554.5717507399,
+          "ess_tail": 95741.8679347912,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00127832858,
+        "tolerance": 0.00718147658456
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00368554051512111,
+        "tolerance": 0.007912354638117906
+      }
+    },
+    "e1b_lillie_d": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00356398528525247,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "4",
+        "claim": "C2",
+        "describes": "Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 1b (point predictions, 50% generator)",
+        "method_detail": "Lilliefors normality test that selects the Wilcoxon test over the t test",
+        "value": "0.11",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.11356398528525247
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00356398528525247,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.11356398529,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00356398529,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.74753e-12,
+        "tolerance": 1.1356398529e-09
+      }
+    },
+    "e1b_lillie_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "4",
+        "claim": "C2",
+        "describes": "p value of the Lilliefors normality test, Experiment 1b (point predictions, 50% generator)",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 6.565964309221128e-05
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 6.5659643092e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.11281e-16,
+        "tolerance": 1e-10
+      }
+    },
+    "e1b_wsr_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "4",
+        "claim": "C2",
+        "describes": "p value of the one-sample Wilcoxon signed-rank test against 50%, Experiment 1b (point predictions, 50% generator)",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 2.6306753421891334e-08
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 2.6306753422e-08,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.08666e-19,
+        "tolerance": 1e-10
+      }
+    },
+    "e1b_wsr_r": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00433072904288918,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "4",
+        "claim": "C2",
+        "describes": "effect size r reported with the one-sample Wilcoxon signed-rank test against 50%, Experiment 1b (point predictions, 50% generator)",
+        "method_detail": "effect size r for the Wilcoxon test; formula not stated",
+        "value": ".45",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.4543307290428892
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00433072904288918,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.45433072904,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00433072904,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.88918e-12,
+        "tolerance": 4.543307290428892e-09
+      }
+    },
+    "e1b_wsr_z": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0043923031088018,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "4",
+        "claim": "C2",
+        "describes": "Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 50%, Experiment 1b (point predictions, 50% generator)",
+        "method_detail": "one-sample Wilcoxon signed-rank test against 50%",
+        "value": "-5.56",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -5.564392303108802
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0043923031088018,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -5.5643923031,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0043923031,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 8.8018e-12,
+        "tolerance": 5.564392303108802e-08
+      }
+    },
+    "e2a40_bf10": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00047686251989084,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "9",
+        "claim": "C1",
+        "describes": "Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 40%, Experiment 2a (probability judgments), trials ending in the 40% color",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian one-sample t test; prior not stated",
+        "value": "0.148",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.14847686251989084,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 0.001280869985334775,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00047686251989084,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 0.14847686252,
+        "method": "bayes_factor",
+        "mcse": 0.00019017955672,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 0.0012808699853
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00047686252,
+        "tolerance": 0.00107053867016
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.0916e-13,
+        "tolerance": 0.00057053867016
+      }
+    },
+    "e2a40_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00049388945327508,
+      "tolerance": 0.008282744464777215,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "9",
+        "claim": "C1",
+        "describes": "posterior median of standardized effect size delta from the Bayesian one-sample t test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color",
+        "method_detail": "posterior median of delta, Bayesian t test; prior not stated",
+        "value": "-0.08",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.07950611054672492,
+        "method": "mcmc",
+        "mcse": 0.001094248154925738,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0001089886056445,
+          "ess_bulk": 10123.39004466828,
+          "ess_tail": 9991.442514084516,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00049388945327508,
+        "tolerance": 0.008282744464777215
+      },
+      "recode": {
+        "value": -0.079367503277,
+        "method": "mcmc",
+        "mcse": 0.00035017202959,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000258181,
+          "ess_bulk": 99310.9033829223,
+          "ess_tail": 100249.8670418948,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.000632496723,
+        "tolerance": 0.00605051608877
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00013860726972492,
+        "tolerance": 0.0034467369023164583
+      }
+    },
+    "e2a40_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.001677435236923651,
+      "tolerance": 0.012024653757234266,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "9",
+        "claim": "C1",
+        "describes": "upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color",
+        "value": "0.08",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.07832256476307635,
+        "method": "mcmc",
+        "mcse": 0.0023415512524114224,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0001089886056445,
+          "ess_bulk": 10123.39004466828,
+          "ess_tail": 9991.442514084516,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.001677435236923651,
+        "tolerance": 0.012024653757234266
+      },
+      "recode": {
+        "value": 0.078765086968,
+        "method": "mcmc",
+        "mcse": 0.00069862917069,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000258181,
+          "ess_bulk": 99310.9033829223,
+          "ess_tail": 100249.8670418948,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.001234913032,
+        "tolerance": 0.00709588751207
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.000442522204923651,
+        "tolerance": 0.007330655146184172
+      }
+    },
+    "e2a40_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00407057340380893,
+      "tolerance": 0.011609742602893833,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "9",
+        "claim": "C1",
+        "describes": "lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color",
+        "value": "-0.24",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.23592942659619107,
+        "method": "mcmc",
+        "mcse": 0.0022032475342979446,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0001089886056445,
+          "ess_bulk": 10123.39004466828,
+          "ess_tail": 9991.442514084516,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00407057340380893,
+        "tolerance": 0.011609742602893833
+      },
+      "recode": {
+        "value": -0.23829265803,
+        "method": "mcmc",
+        "mcse": 0.00077141064977,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000258181,
+          "ess_bulk": 99310.9033829223,
+          "ess_tail": 100249.8670418948,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00170734197,
+        "tolerance": 0.00731423194931
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00236323143380893,
+        "tolerance": 0.007003168339524398
+      }
+    },
+    "e2a40_lillie_d": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00064628267639308,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "9",
+        "claim": "C1",
+        "describes": "Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 2a (probability judgments), trials ending in the 40% color",
+        "method_detail": "Lilliefors normality test that selects the Wilcoxon test over the t test",
+        "value": "0.10",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.10064628267639308
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00064628267639308,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.10064628268,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00064628268,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.60692e-12,
+        "tolerance": 1.0064628268e-09
+      }
+    },
+    "e2a40_lillie_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "9",
+        "claim": "C1",
+        "describes": "p value of the Lilliefors normality test, Experiment 2a (probability judgments), trials ending in the 40% color",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.0007910377015958963
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 0.0007910377016,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.10374e-15,
+        "tolerance": 1e-10
+      }
+    },
+    "e2a40_mean": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.004068986568989,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "9",
+        "claim": "C1",
+        "describes": "mean participant-level P(repeat), Experiment 2a, trials ending in the 40% color",
+        "unit": "percent",
+        "value": "39.04%",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 39.03593101343101
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004068986568989,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 39.0359310134,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0040689866,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.1011e-11,
+        "tolerance": 3.903593101343101e-07
+      }
+    },
+    "e2a40_median": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00047619047619,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "9",
+        "claim": "C1",
+        "describes": "median participant-level P(repeat), Experiment 2a, trials ending in the 40% color",
+        "unit": "percent",
+        "value": "38.31%",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 38.30952380952381
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00047619047619,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 38.3095238095,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0004761905,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.381e-11,
+        "tolerance": 3.830952380952381e-07
+      }
+    },
+    "e2a40_wsr_p": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 6.569926372277e-05,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "9",
+        "claim": "C1",
+        "describes": "p value of the one-sample Wilcoxon signed-rank test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color",
+        "value": ".076",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.07593430073627723
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 6.569926372277e-05,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 0.075934300736,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 6.5699264e-05,
+        "tolerance": 0.0005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.7723e-13,
+        "tolerance": 7.593430073627723e-10
+      }
+    },
+    "e2a40_wsr_r": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00491014023996665,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "9",
+        "claim": "C1",
+        "describes": "effect size r reported with the one-sample Wilcoxon signed-rank test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color",
+        "method_detail": "effect size r for the Wilcoxon test; formula not stated",
+        "value": ".14",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.14491014023996665
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00491014023996665,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.14491014024,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00491014024,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.335e-14,
+        "tolerance": 1.4491014024e-09
+      }
+    },
+    "e2a40_wsr_z": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0047795107153508,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "9",
+        "claim": "C1",
+        "describes": "Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 40%, Experiment 2a (probability judgments), trials ending in the 40% color",
+        "method_detail": "one-sample Wilcoxon signed-rank test against 40%",
+        "value": "-1.77",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -1.7747795107153508
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0047795107153508,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -1.7747795107,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0047795107,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.53508e-11,
+        "tolerance": 1.7747795107153508e-08
+      }
+    },
+    "e2a60_bf10": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 2.446029384e-05,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "9",
+        "claim": "C1",
+        "describes": "Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 60%, Experiment 2a (probability judgments), trials ending in the 60% color",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian one-sample t test; prior not stated",
+        "value": "421.921",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 421.92102446029384,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 4.6849418227888277e-11,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 2.446029384e-05,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 421.9210244603,
+        "method": "bayes_factor",
+        "mcse": 1.9766754534e-08,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 4.6849418228e-11
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 2.44603e-05,
+        "tolerance": 0.000500059300263602
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 6.16e-12,
+        "tolerance": 5.9300263602e-08
+      }
+    },
+    "e2a60_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00132905442574474,
+      "tolerance": 0.008030491722905094,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "9",
+        "claim": "C1",
+        "describes": "posterior median of standardized effect size delta from the Bayesian one-sample t test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color",
+        "method_detail": "posterior median of delta, Bayesian t test; prior not stated",
+        "value": "-0.34",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.34132905442574474,
+        "method": "mcmc",
+        "mcse": 0.001010163907635031,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999285240465297,
+          "ess_bulk": 9775.574146832854,
+          "ess_tail": 9830.196949633328,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00132905442574474,
+        "tolerance": 0.008030491722905094
+      },
+      "recode": {
+        "value": -0.34189079385,
+        "method": "mcmc",
+        "mcse": 0.00031685524196,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99999809619,
+          "ess_bulk": 98344.3255196071,
+          "ess_tail": 99657.2662888279,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00189079385,
+        "tolerance": 0.00595056572588
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00056173942425526,
+        "tolerance": 0.0031760754527898187
+      }
+    },
+    "e2a60_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00319442311730184,
+      "tolerance": 0.011808596720871043,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "9",
+        "claim": "C1",
+        "describes": "upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color",
+        "value": "-0.18",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.17680557688269816,
+        "method": "mcmc",
+        "mcse": 0.002269532240290348,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999285240465297,
+          "ess_bulk": 9775.574146832854,
+          "ess_tail": 9830.196949633328,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00319442311730184,
+        "tolerance": 0.011808596720871043
+      },
+      "recode": {
+        "value": -0.17787205561,
+        "method": "mcmc",
+        "mcse": 0.00065405769285,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99999809619,
+          "ess_bulk": 98344.3255196071,
+          "ess_tail": 99657.2662888279,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00212794439,
+        "tolerance": 0.00696217307855
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00106647872730184,
+        "tolerance": 0.007085697742469849
+      }
+    },
+    "e2a60_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00102776557392548,
+      "tolerance": 0.011000883468450068,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "9",
+        "claim": "C1",
+        "describes": "lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color",
+        "value": "-0.50",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.5010277655739255,
+        "method": "mcmc",
+        "mcse": 0.0020002944894833563,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999285240465297,
+          "ess_bulk": 9775.574146832854,
+          "ess_tail": 9830.196949633328,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00102776557392548,
+        "tolerance": 0.011000883468450068
+      },
+      "recode": {
+        "value": -0.50547756889,
+        "method": "mcmc",
+        "mcse": 0.00082544284184,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99999809619,
+          "ess_bulk": 98344.3255196071,
+          "ess_tail": 99657.2662888279,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00547756889,
+        "tolerance": 0.00747632852552
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00444980331607452,
+        "tolerance": 0.0064917490222759985
+      }
+    },
+    "e2a60_lillie_d": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 8.662616251758e-05,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "9",
+        "claim": "C1",
+        "describes": "Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 2a (probability judgments), trials ending in the 60% color",
+        "method_detail": "Lilliefors normality test that selects the Wilcoxon test over the t test",
+        "value": "0.12",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.12008662616251758
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 8.662616251758e-05,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.12008662616,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 8.662616e-05,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.51758e-12,
+        "tolerance": 1.2008662616251757e-09
+      }
+    },
+    "e2a60_lillie_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "9",
+        "claim": "C1",
+        "describes": "p value of the Lilliefors normality test, Experiment 2a (probability judgments), trials ending in the 60% color",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 1.6310043475788807e-05
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 1.6310043476e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.11193e-16,
+        "tolerance": 1e-10
+      }
+    },
+    "e2a60_mean": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.004591972841971,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "9",
+        "claim": "C1",
+        "describes": "mean participant-level P(repeat), Experiment 2a, trials ending in the 60% color",
+        "unit": "percent",
+        "value": "55.47%",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 55.47459197284197
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004591972841971,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 55.4745919728,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0045919728,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.1971e-11,
+        "tolerance": 5.547459197284197e-07
+      }
+    },
+    "e2a60_median": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.003246753246756,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "9",
+        "claim": "C1",
+        "describes": "median participant-level P(repeat), Experiment 2a, trials ending in the 60% color",
+        "unit": "percent",
+        "value": "58.25%",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 58.253246753246756
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003246753246756,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 58.2532467532,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0032467532,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.6756e-11,
+        "tolerance": 5.825324675324675e-07
+      }
+    },
+    "e2a60_wsr_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "9",
+        "claim": "C1",
+        "describes": "p value of the one-sample Wilcoxon signed-rank test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.0002648826327788755
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 0.00026488263278,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.1245e-15,
+        "tolerance": 1e-10
+      }
+    },
+    "e2a60_wsr_r": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00218907817144083,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "9",
+        "claim": "C1",
+        "describes": "effect size r reported with the one-sample Wilcoxon signed-rank test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color",
+        "method_detail": "effect size r for the Wilcoxon test; formula not stated",
+        "value": ".30",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.29781092182855917
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00218907817144083,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.29781092183,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00218907817,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.44083e-12,
+        "tolerance": 2.9781092183e-09
+      }
+    },
+    "e2a60_wsr_z": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0025760084607072,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "9",
+        "claim": "C1",
+        "describes": "Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 60%, Experiment 2a (probability judgments), trials ending in the 60% color",
+        "method_detail": "one-sample Wilcoxon signed-rank test against 60%",
+        "value": "-3.65",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -3.6474239915392928
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0025760084607072,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -3.6474239915,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0025760085,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.92928e-11,
+        "tolerance": 3.6474239915392926e-08
+      }
+    },
+    "e2b40_bf10": {
+      "label": "Exact",
+      "reason": "reported inequality BF10 > 1000",
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "9",
+        "claim": "C2",
+        "describes": "Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 40%, Experiment 2b (point predictions), trials ending in the 40% color",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian one-sample t test; prior not stated",
+        "value": "BF10 > 1,000",
+        "decimals": "0",
+        "adjudicated": "Verified on PDF page 9 (journal p. 459, right col, para 1): printed 'BF10 > 1,000'. Formatting difference only between Extract A ('BF10 > 1,000') and Extract B ('> 1000'); retained exact printed string with BF10 prefix per BRIEFS.md example."
+      },
+      "reproduced": {
+        "value": 88183343116541.19,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 1.5267655799256682e-19,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality BF10 > 1000"
+      },
+      "recode": {
+        "value": 88183343116541.19,
+        "method": "bayes_factor",
+        "mcse": 1.3463529299e-05,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 1.5267655799e-19
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality BF10 > 1000"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 4.0390587897e-05
+      }
+    },
+    "e2b40_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00225640356154978,
+      "tolerance": 0.009377004314658094,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "9",
+        "claim": "C2",
+        "describes": "posterior median of standardized effect size delta from the Bayesian one-sample t test against 40%, Experiment 2b (point predictions), trials ending in the 40% color",
+        "method_detail": "posterior median of delta, Bayesian t test; prior not stated",
+        "value": "-0.76",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.7622564035615498,
+        "method": "mcmc",
+        "mcse": 0.001459001438219365,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.000415397945674,
+          "ess_bulk": 9319.789681043609,
+          "ess_tail": 9006.829931366317,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00225640356154978,
+        "tolerance": 0.009377004314658094
+      },
+      "recode": {
+        "value": -0.76084724204,
+        "method": "mcmc",
+        "mcse": 0.00037869970896,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.00002058,
+          "ess_bulk": 95510.0353312692,
+          "ess_tail": 94955.8960110855,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00084724204,
+        "tolerance": 0.00613609912688
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00140916152154978,
+        "tolerance": 0.004522044669906864
+      }
+    },
+    "e2b40_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00457691640727335,
+      "tolerance": 0.01427514612019259,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "9",
+        "claim": "C2",
+        "describes": "upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 40%, Experiment 2b (point predictions), trials ending in the 40% color",
+        "value": "-0.58",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.5754230835927266,
+        "method": "mcmc",
+        "mcse": 0.00309171537339753,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.000415397945674,
+          "ess_bulk": 9319.789681043609,
+          "ess_tail": 9006.829931366317,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00457691640727335,
+        "tolerance": 0.01427514612019259
+      },
+      "recode": {
+        "value": -0.58050647647,
+        "method": "mcmc",
+        "mcse": 0.00080488022747,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.00002058,
+          "ess_bulk": 95510.0353312692,
+          "ess_tail": 94955.8960110855,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00050647647,
+        "tolerance": 0.00741464068241
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00508339287727335,
+        "tolerance": 0.009584300974827173
+      }
+    },
+    "e2b40_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00020279668463625,
+      "tolerance": 0.013659637185915502,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "9",
+        "claim": "C2",
+        "describes": "lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 40%, Experiment 2b (point predictions), trials ending in the 40% color",
+        "value": "-0.95",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.9502027966846363,
+        "method": "mcmc",
+        "mcse": 0.002886545728638501,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.000415397945674,
+          "ess_bulk": 9319.789681043609,
+          "ess_tail": 9006.829931366317,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00020279668463625,
+        "tolerance": 0.013659637185915502
+      },
+      "recode": {
+        "value": -0.94279403952,
+        "method": "mcmc",
+        "mcse": 0.00068852668075,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.00002058,
+          "ess_bulk": 95510.0353312692,
+          "ess_tail": 94955.8960110855,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; qualified: original MCSE unknown; inferential conclusion not checked (no companion p value)",
+        "difference": 0.00720596048,
+        "tolerance": 0.00706558004225,
+        "attribution": {
+          "cause": "Changing only posterior simulation on the same centred data and fitted model recovered both rerun limits. The native limit rounds to the published value. The authors' original draws are unavailable.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00740875716463625,
+        "tolerance": 0.008902580362042911
+      }
+    },
+    "e2b40_lillie_d": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00164347193554713,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "9",
+        "claim": "C2",
+        "describes": "Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 2b (point predictions), trials ending in the 40% color",
+        "method_detail": "Lilliefors normality test that selects the Wilcoxon test over the t test",
+        "value": "0.21",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.20835652806445287
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00164347193554713,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.20835652806,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00164347194,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.45287e-12,
+        "tolerance": 2.0835652806445285e-09
+      }
+    },
+    "e2b40_lillie_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "9",
+        "claim": "C2",
+        "describes": "p value of the Lilliefors normality test, Experiment 2b (point predictions), trials ending in the 40% color",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 1.3496970261175547e-17
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 1.3496970261e-17,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.75547e-28,
+        "tolerance": 1e-10
+      }
+    },
+    "e2b40_wsr_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "9",
+        "claim": "C2",
+        "describes": "p value of the one-sample Wilcoxon signed-rank test against 40%, Experiment 2b (point predictions), trials ending in the 40% color",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 3.6636535847162486e-14
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 3.6636535847e-14,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.62486e-25,
+        "tolerance": 1e-10
+      }
+    },
+    "e2b40_wsr_r": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00171538004097649,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "9",
+        "claim": "C2",
+        "describes": "effect size r reported with the one-sample Wilcoxon signed-rank test against 40%, Experiment 2b (point predictions), trials ending in the 40% color",
+        "method_detail": "effect size r for the Wilcoxon test; formula not stated",
+        "value": ".62",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.6182846199590235
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00171538004097649,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.61828461996,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00171538004,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 9.7649e-13,
+        "tolerance": 6.1828461996e-09
+      }
+    },
+    "e2b40_wsr_z": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.002409173551117,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "9",
+        "claim": "C2",
+        "describes": "Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 40%, Experiment 2b (point predictions), trials ending in the 40% color",
+        "method_detail": "one-sample Wilcoxon signed-rank test against 40%",
+        "value": "-7.57",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -7.572409173551117
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.002409173551117,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -7.5724091736,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0024091736,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.8883e-11,
+        "tolerance": 7.5724091736e-08
+      }
+    },
+    "e2b60_bf10": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 9.002208609821e-05,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "9",
+        "claim": "C2",
+        "describes": "Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 60%, Experiment 2b (point predictions), trials ending in the 60% color",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian one-sample t test; prior not stated",
+        "value": "0.149",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.1489099779139018,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 0.0012775284679164382,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 9.002208609821e-05,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 0.14890997791,
+        "method": "bayes_factor",
+        "mcse": 0.00019023673594,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 0.0012775284679
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 9.002209e-05,
+        "tolerance": 0.00107071020782
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.90179e-12,
+        "tolerance": 0.00057071020782
+      }
+    },
+    "e2b60_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.001231883535885226,
+      "tolerance": 0.007657039994478562,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "9",
+        "claim": "C2",
+        "describes": "posterior median of standardized effect size delta from the Bayesian one-sample t test against 60%, Experiment 2b (point predictions), trials ending in the 60% color",
+        "method_detail": "posterior median of delta, Bayesian t test; prior not stated",
+        "value": "-0.08",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.07876811646411477,
+        "method": "mcmc",
+        "mcse": 0.0008856799981595206,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0003023716531103,
+          "ess_bulk": 10035.350003479409,
+          "ess_tail": 9076.767220327733,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.001231883535885226,
+        "tolerance": 0.007657039994478562
+      },
+      "recode": {
+        "value": -0.079663155532,
+        "method": "mcmc",
+        "mcse": 0.00031864866221,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000100345,
+          "ess_bulk": 101266.4917278048,
+          "ess_tail": 100759.446112933,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.000336844468,
+        "tolerance": 0.00595594598663
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.000895039067885226,
+        "tolerance": 0.002823773054197635
+      }
+    },
+    "e2b60_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.000488851702890423,
+      "tolerance": 0.010660592115338494,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "9",
+        "claim": "C2",
+        "describes": "upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 60%, Experiment 2b (point predictions), trials ending in the 60% color",
+        "value": "0.08",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.07951114829710958,
+        "method": "mcmc",
+        "mcse": 0.001886864038446165,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0003023716531103,
+          "ess_bulk": 10035.350003479409,
+          "ess_tail": 9076.767220327733,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.000488851702890423,
+        "tolerance": 0.010660592115338494
+      },
+      "recode": {
+        "value": 0.078221645669,
+        "method": "mcmc",
+        "mcse": 0.00067016630227,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000100345,
+          "ess_bulk": 101266.4917278048,
+          "ess_tail": 100759.446112933,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.001778354331,
+        "tolerance": 0.00701049890681
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001289502628109577,
+        "tolerance": 0.006007029960847252
+      }
+    },
+    "e2b60_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00182148269822209,
+      "tolerance": 0.01191450167680563,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "9",
+        "claim": "C2",
+        "describes": "lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 60%, Experiment 2b (point predictions), trials ending in the 60% color",
+        "value": "-0.24",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.23817851730177791,
+        "method": "mcmc",
+        "mcse": 0.002304833892268543,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0003023716531103,
+          "ess_bulk": 10035.350003479409,
+          "ess_tail": 9076.767220327733,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00182148269822209,
+        "tolerance": 0.01191450167680563
+      },
+      "recode": {
+        "value": -0.23658590809,
+        "method": "mcmc",
+        "mcse": 0.00067249127559,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000100345,
+          "ess_bulk": 101266.4917278048,
+          "ess_tail": 100759.446112933,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00341409191,
+        "tolerance": 0.00701747382677
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00159260921177791,
+        "tolerance": 0.00720281431665775
+      }
+    },
+    "e2b60_lillie_d": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00232945357461491,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "9",
+        "claim": "C2",
+        "describes": "Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 2b (point predictions), trials ending in the 60% color",
+        "method_detail": "Lilliefors normality test that selects the Wilcoxon test over the t test",
+        "value": "0.14",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.1423294535746149
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00232945357461491,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.14232945357,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00232945357,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.61491e-12,
+        "tolerance": 1.4232945357461492e-09
+      }
+    },
+    "e2b60_lillie_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "9",
+        "claim": "C2",
+        "describes": "p value of the Lilliefors normality test, Experiment 2b (point predictions), trials ending in the 60% color",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 7.110363277926605e-08
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 7.1103632779e-08,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.66051e-19,
+        "tolerance": 1e-10
+      }
+    },
+    "e2b60_wsr_p": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 8.465508631864e-05,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "9",
+        "claim": "C2",
+        "describes": "p value of the one-sample Wilcoxon signed-rank test against 60%, Experiment 2b (point predictions), trials ending in the 60% color",
+        "value": ".341",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.34091534491368136
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 8.465508631864e-05,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 0.34091534491,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 8.465509e-05,
+        "tolerance": 0.0005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.68136e-12,
+        "tolerance": 3.4091534491368137e-09
+      }
+    },
+    "e2b60_wsr_r": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.002240277640606357,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "9",
+        "claim": "C2",
+        "describes": "effect size r reported with the one-sample Wilcoxon signed-rank test against 60%, Experiment 2b (point predictions), trials ending in the 60% color",
+        "method_detail": "effect size r for the Wilcoxon test; formula not stated",
+        "value": ".08",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.07775972235939364
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.002240277640606357,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.077759722359,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.002240277641,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.93643e-13,
+        "tolerance": 7.775972235939364e-10
+      }
+    },
+    "e2b60_wsr_z": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00235821160501244,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "9",
+        "claim": "C2",
+        "describes": "Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 60%, Experiment 2b (point predictions), trials ending in the 60% color",
+        "method_detail": "one-sample Wilcoxon signed-rank test against 60%",
+        "value": "-0.95",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.9523582116050124
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00235821160501244,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -0.95235821161,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00235821161,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.98756e-12,
+        "tolerance": 9.5235821161e-09
+      }
+    },
+    "e3_bf10": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.0004031058647,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "10",
+        "claim": "C4",
+        "describes": "Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian one-sample t test; prior not stated",
+        "value": "273.609",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 273.6085968941353,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 7.457193979998389e-11,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.0004031058647,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 273.6085968941,
+        "method": "bayes_factor",
+        "mcse": 2.0403523816e-08,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 7.45719398e-11
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.0004031059,
+        "tolerance": 0.000500061210571448
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.53e-11,
+        "tolerance": 6.1210571448e-08
+      }
+    },
+    "e3_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00013757507044639,
+      "tolerance": 0.007804539842547915,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "10",
+        "claim": "C4",
+        "describes": "posterior median of standardized effect size delta from the Bayesian one-sample t test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "method_detail": "posterior median of delta, Bayesian t test; prior not stated",
+        "value": "-0.33",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.3301375750704464,
+        "method": "mcmc",
+        "mcse": 0.0009348466141826384,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0000167160027493,
+          "ess_bulk": 9620.006473495241,
+          "ess_tail": 10217.672692756883,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00013757507044639,
+        "tolerance": 0.007804539842547915
+      },
+      "recode": {
+        "value": -0.33215020588,
+        "method": "mcmc",
+        "mcse": 0.00034213209237,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000331355,
+          "ess_bulk": 97129.807703112,
+          "ess_tail": 98114.4741917625,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00215020588,
+        "tolerance": 0.00602639627711
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00201263080955361,
+        "tolerance": 0.002986458277978106
+      }
+    },
+    "e3_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00232697280621065,
+      "tolerance": 0.011443370008554355,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "10",
+        "claim": "C4",
+        "describes": "upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "value": "-0.17",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.16767302719378935,
+        "method": "mcmc",
+        "mcse": 0.002147790002851452,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0000167160027493,
+          "ess_bulk": 9620.006473495241,
+          "ess_tail": 10217.672692756883,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00232697280621065,
+        "tolerance": 0.011443370008554355
+      },
+      "recode": {
+        "value": -0.170059886,
+        "method": "mcmc",
+        "mcse": 0.00077472448661,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000331355,
+          "ess_bulk": 97129.807703112,
+          "ess_tail": 98114.4741917625,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 5.9886e-05,
+        "tolerance": 0.00732417345983
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00238685880621065,
+        "tolerance": 0.00684972987339763
+      }
+    },
+    "e3_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.0045589269388116,
+      "tolerance": 0.010815203951299474,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "10",
+        "claim": "C4",
+        "describes": "lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "value": "-0.50",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.4954410730611884,
+        "method": "mcmc",
+        "mcse": 0.0019384013170998249,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0000167160027493,
+          "ess_bulk": 9620.006473495241,
+          "ess_tail": 10217.672692756883,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": false
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.0045589269388116,
+        "tolerance": 0.010815203951299474
+      },
+      "recode": {
+        "value": -0.49542435149,
+        "method": "mcmc",
+        "mcse": 0.00069187297661,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000331355,
+          "ess_bulk": 97129.807703112,
+          "ess_tail": 98114.4741917625,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00457564851,
+        "tolerance": 0.00707561892983
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.67215711884e-05,
+        "tolerance": 0.006174527588170423
+      }
+    },
+    "e3_lillie_d": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00270086645644174,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "10",
+        "claim": "C4",
+        "describes": "Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "method_detail": "Lilliefors normality test that selects the Wilcoxon test over the t test",
+        "value": "0.12",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.12270086645644174
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00270086645644174,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.12270086646,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00270086646,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.55826e-12,
+        "tolerance": 1.2270086646e-09
+      }
+    },
+    "e3_lillie_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "10",
+        "claim": "C4",
+        "describes": "p value of the Lilliefors normality test, Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 9.097299294843211e-06
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 9.0972992948e-06,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.32115e-17,
+        "tolerance": 1e-10
+      }
+    },
+    "e3_pct_below40": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.003333333333333,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "pct",
+        "page": "10",
+        "claim": "C4",
+        "describes": "percentage of Experiment 3 participants whose P(repeat) was below 40%",
+        "value": "7.33%",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 7.333333333333333
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003333333333333,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 7.3333333333,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0033333333,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.3333e-11,
+        "tolerance": 7.333333333333333e-08
+      }
+    },
+    "e3_wsr_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "10",
+        "claim": "C4",
+        "describes": "p value of the one-sample Wilcoxon signed-rank test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 5.8179289688281596e-05
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 5.8179289688e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.81596e-16,
+        "tolerance": 1e-10
+      }
+    },
+    "e3_wsr_r": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00176214259474465,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "10",
+        "claim": "C4",
+        "describes": "effect size r reported with the one-sample Wilcoxon signed-rank test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "method_detail": "effect size r for the Wilcoxon test; formula not stated",
+        "value": ".33",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.32823785740525535
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00176214259474465,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.32823785741,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00176214259,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.74465e-12,
+        "tolerance": 3.2823785741e-09
+      }
+    },
+    "e3_wsr_z": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 7.63245365021e-05,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "10",
+        "claim": "C4",
+        "describes": "Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)",
+        "method_detail": "one-sample Wilcoxon signed-rank test against 50%",
+        "value": "-4.02",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -4.020076324536502
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 7.63245365021e-05,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -4.0200763245,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 7.63245e-05,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.65021e-11,
+        "tolerance": 4.020076324536502e-08
+      }
+    },
+    "e3vs1a_wsr_p": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.000369486500308389,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "10",
+        "claim": "C4",
+        "describes": "p value of the two-sample Wilcoxon test, Experiment 3 vs Experiment 1a",
+        "value": ".025",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.02463051349969161
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.000369486500308389,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 0.0246305135,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0003694865,
+        "tolerance": 0.0005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.08389e-13,
+        "tolerance": 2.46305135e-10
+      }
+    },
+    "e3vs1a_wsr_r": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00026079852682051,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "10",
+        "claim": "C4",
+        "describes": "effect size r of the two-sample Wilcoxon test, Experiment 3 vs Experiment 1a",
+        "method_detail": "effect size r for the Wilcoxon test; formula not stated",
+        "value": ".13",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.1297392014731795
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00026079852682051,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.12973920147,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00026079853,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.17949e-12,
+        "tolerance": 1.297392014731795e-09
+      }
+    },
+    "e3vs1a_wsr_z": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0028511131503817,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "10",
+        "claim": "C4",
+        "describes": "Z statistic of the two-sample Wilcoxon test comparing P(repeat) between Experiment 3 and Experiment 1a",
+        "method_detail": "two-sample Wilcoxon test between independent experiments",
+        "value": "-2.25",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -2.2471488868496183
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0028511131503817,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -2.2471488868,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0028511132,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.96183e-11,
+        "tolerance": 2.2471488868496183e-08
+      }
+    },
+    "n_e1_intro": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "2",
+        "claim": "C1",
+        "describes": "combined sample size of Experiments 1a and 1b, introduction",
+        "value": "300",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 300
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 300,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "n_e1_method": {
+      "label": "Not reproducible",
+      "reason": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+      "cause": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+      "original": {
+        "kind": "count",
+        "page": "3",
+        "claim": "C1",
+        "describes": "participants recruited for each of Experiments 1a and 1b, Method",
+        "value": "150",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": null,
+        "cause_code": "external_record",
+        "cause": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+        "participants_in_release": {
+          "Exp1a": 150,
+          "Exp1b": 150
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Not reproducible",
+        "reason": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+        "unavailable": true,
+        "cause_code": "external_record",
+        "attribution": {
+          "cause": "The release contains completed trials but no recruitment records.",
+          "evidence": "intake/rights.md"
+        }
+      },
+      "recode": {
+        "value": 150,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "value unavailable without a stated cause",
+        "unavailable": true,
+        "cause_code": "external_record",
+        "attribution": {
+          "cause": "The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.",
+          "evidence": "analysis/02_recode/RECODE_NOTES.md"
+        }
+      }
+    },
+    "n_e1_results": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "4",
+        "claim": "C1",
+        "describes": "sample size per experiment stated in Experiments 1a and 1b Results",
+        "value": "150",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 150
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 150,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "n_e2_intro": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "2",
+        "claim": "C1",
+        "describes": "combined sample size of Experiments 2a and 2b, introduction",
+        "value": "300",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 300
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 300,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "n_e2_method": {
+      "label": "Not reproducible",
+      "reason": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+      "cause": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+      "original": {
+        "kind": "count",
+        "page": "8",
+        "claim": "C1",
+        "describes": "participants recruited for each of Experiments 2a and 2b, Method",
+        "value": "150",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": null,
+        "cause_code": "external_record",
+        "cause": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+        "participants_in_release": {
+          "Exp2a": 150,
+          "Exp2b": 150
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Not reproducible",
+        "reason": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+        "unavailable": true,
+        "cause_code": "external_record",
+        "attribution": {
+          "cause": "The release contains completed trials but no recruitment records.",
+          "evidence": "intake/rights.md"
+        }
+      },
+      "recode": {
+        "value": 150,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "value unavailable without a stated cause",
+        "unavailable": true,
+        "cause_code": "external_record",
+        "attribution": {
+          "cause": "The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.",
+          "evidence": "analysis/02_recode/RECODE_NOTES.md"
+        }
+      }
+    },
+    "n_e3_method": {
+      "label": "Not reproducible",
+      "reason": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+      "cause": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+      "original": {
+        "kind": "count",
+        "page": "10",
+        "claim": "C4",
+        "describes": "participants recruited for Experiment 3, Method",
+        "value": "150",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": null,
+        "cause_code": "external_record",
+        "cause": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+        "participants_in_release": {
+          "Exp3": 150
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Not reproducible",
+        "reason": "The release contains completed trial records. The recruitment and enrolment records needed to verify the recruited count are unavailable (intake/rights.md).",
+        "unavailable": true,
+        "cause_code": "external_record",
+        "attribution": {
+          "cause": "The release contains completed trials but no recruitment records.",
+          "evidence": "intake/rights.md"
+        }
+      },
+      "recode": {
+        "value": 150,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "value unavailable without a stated cause",
+        "unavailable": true,
+        "cause_code": "external_record",
+        "attribution": {
+          "cause": "The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.",
+          "evidence": "analysis/02_recode/RECODE_NOTES.md"
+        }
+      }
+    },
+    "n_per_exp_intro_p3": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "3",
+        "claim": "C1",
+        "describes": "participants per experiment, Experiments 1a and 1b introductory text",
+        "value": "150",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 150
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 150,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "n_total_abstract": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "1",
+        "claim": "C1",
+        "describes": "total number of participants across all experiments, abstract",
+        "value": "750",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 750
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 750,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "thr1_bf10": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 1.0759578294e-05,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "6",
+        "claim": "C3",
+        "describes": "BF10 of the Bayesian t test comparing observed point-prediction P(repeat) with the thresholding model's P(repeat) derived from probability judgments, Experiment 1b vs model from Experiment 1a (50%)",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian t test, observed vs thresholding-model P(repeat); one- vs two-sample and prior not stated",
+        "value": "21.514",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 21.514010759578294,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 1.1807476616518344e-05,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 1.0759578294e-05,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 93.8275491804,
+        "method": "bayes_factor",
+        "mcse": 37.1034193896,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 3.0328925912e-06,
+          "tie_mc_sd": 37.1034193885,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 72.3135491804,
+        "tolerance": 111.3107581688
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 72.3135384208217,
+        "tolerance": 111.3102581688
+      }
+    },
+    "thr1_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00395859179270586,
+      "tolerance": 0.009324375835706522,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "6",
+        "claim": "C3",
+        "describes": "posterior median of effect size delta, observed vs thresholding-model P(repeat), Experiment 1b vs model from Experiment 1a (50%)",
+        "method_detail": "posterior median of delta, Bayesian t test",
+        "value": "-0.37",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.36604140820729414,
+        "method": "mcmc",
+        "mcse": 0.0014414586119021744,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0000149954035922,
+          "ess_bulk": 9177.511110847165,
+          "ess_tail": 9457.574710548348,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00395859179270586,
+        "tolerance": 0.009324375835706522
+      },
+      "recode": {
+        "value": -0.4174749088,
+        "method": "mcmc",
+        "mcse": 0.019821803476,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000157597,
+          "ess_bulk": 94758.8347834884,
+          "ess_tail": 97284.9360255441,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00046904877151,
+          "mcse_tie_delta": 0.019816253084,
+          "mcse_tie_delta_lo": 0.021520958451,
+          "mcse_tie_delta_hi": 0.01996001591,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.0474749088,
+        "tolerance": 0.064465410428
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.05143350059270586,
+        "tolerance": 0.05962243926357705
+      }
+    },
+    "thr1_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00056683158006447,
+      "tolerance": 0.017327354449881868,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "6",
+        "claim": "C3",
+        "describes": "upper bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 1b vs model from Experiment 1a (50%)",
+        "value": "-0.14",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.13943316841993553,
+        "method": "mcmc",
+        "mcse": 0.004109118149960622,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0000149954035922,
+          "ess_bulk": 9177.511110847165,
+          "ess_tail": 9457.574710548348,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00056683158006447,
+        "tolerance": 0.017327354449881868
+      },
+      "recode": {
+        "value": -0.19353504476,
+        "method": "mcmc",
+        "mcse": 0.019984257978,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000157597,
+          "ess_bulk": 94758.8347834884,
+          "ess_tail": 97284.9360255441,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00046904877151,
+          "mcse_tie_delta": 0.019816253084,
+          "mcse_tie_delta_lo": 0.021520958451,
+          "mcse_tie_delta_hi": 0.01996001591,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.05353504476,
+        "tolerance": 0.064952773934
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.05410187634006447,
+        "tolerance": 0.0612070156935815
+      }
+    },
+    "thr1_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00389036087420139,
+      "tolerance": 0.015183783201548279,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "6",
+        "claim": "C3",
+        "describes": "lower bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 1b vs model from Experiment 1a (50%)",
+        "value": "-0.59",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.5861096391257986,
+        "method": "mcmc",
+        "mcse": 0.0033945944005160933,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0000149954035922,
+          "ess_bulk": 9177.511110847165,
+          "ess_tail": 9457.574710548348,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00389036087420139,
+        "tolerance": 0.015183783201548279
+      },
+      "recode": {
+        "value": -0.64464899498,
+        "method": "mcmc",
+        "mcse": 0.021539264965,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000157597,
+          "ess_bulk": 94758.8347834884,
+          "ess_tail": 97284.9360255441,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00046904877151,
+          "mcse_tie_delta": 0.019816253084,
+          "mcse_tie_delta_lo": 0.021520958451,
+          "mcse_tie_delta_hi": 0.01996001591,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.05464899498,
+        "tolerance": 0.069617794895
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.05853935585420139,
+        "tolerance": 0.06541535643400886
+      }
+    },
+    "thr2_40_bf10": {
+      "label": "Exact",
+      "reason": "reported inequality BF10 > 1000",
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "10",
+        "claim": "C3",
+        "describes": "BF10 of the Bayesian t test comparing observed point-prediction P(repeat) with the thresholding model's P(repeat) derived from probability judgments, Experiment 2b vs model from Experiment 2a, 40% color",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian t test, observed vs thresholding-model P(repeat); one- vs two-sample and prior not stated",
+        "value": "BF10 > 1,000",
+        "decimals": "0",
+        "adjudicated": "Verified on PDF page 10 (journal p. 460, left col, para 1): printed 'BF10 > 1,000'. Formatting difference only between Extract A ('BF10 > 1,000') and Extract B ('> 1000'); retained exact printed string with BF10 prefix per BRIEFS.md example."
+      },
+      "reproduced": {
+        "value": 576058.0751788223,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 2.949670795011821e-14,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality BF10 > 1000"
+      },
+      "recode": {
+        "value": 636019.8052387665,
+        "method": "bayes_factor",
+        "mcse": 717419.676293892,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 2.6528615309e-14,
+          "tie_mc_sd": 717419.676293892,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality BF10 > 1000"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 59961.73005994423,
+        "tolerance": 2152259.028881676
+      }
+    },
+    "thr2_40_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00266598146175703,
+      "tolerance": 0.008952071112497068,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "10",
+        "claim": "C3",
+        "describes": "posterior median of effect size delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 40% color",
+        "method_detail": "posterior median of delta, Bayesian t test",
+        "value": "-0.65",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.652665981461757,
+        "method": "mcmc",
+        "mcse": 0.0013173570374990229,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0002274713673291,
+          "ess_bulk": 9870.892009375792,
+          "ess_tail": 10089.141791805838,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00266598146175703,
+        "tolerance": 0.008952071112497068
+      },
+      "recode": {
+        "value": -0.65177124045,
+        "method": "mcmc",
+        "mcse": 0.014415544239,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000173564,
+          "ess_bulk": 95442.6114127877,
+          "ess_tail": 98228.0650819918,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00046714842109,
+          "mcse_tie_delta": 0.014407973073,
+          "mcse_tie_delta_lo": 0.015817198885,
+          "mcse_tie_delta_hi": 0.014911197714,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00177124045,
+        "tolerance": 0.048246632717
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00089474101175703,
+        "tolerance": 0.04342683625866992
+      }
+    },
+    "thr2_40_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00068516946347789,
+      "tolerance": 0.015835543917074254,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "10",
+        "claim": "C3",
+        "describes": "upper bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 40% color",
+        "value": "-0.42",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.4206851694634779,
+        "method": "mcmc",
+        "mcse": 0.0036118479723580843,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0002274713673291,
+          "ess_bulk": 9870.892009375792,
+          "ess_tail": 10089.141791805838,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00068516946347789,
+        "tolerance": 0.015835543917074254
+      },
+      "recode": {
+        "value": -0.42095874584,
+        "method": "mcmc",
+        "mcse": 0.014958164465,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000173564,
+          "ess_bulk": 95442.6114127877,
+          "ess_tail": 98228.0650819918,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00046714842109,
+          "mcse_tie_delta": 0.014407973073,
+          "mcse_tie_delta_lo": 0.015817198885,
+          "mcse_tie_delta_hi": 0.014911197714,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00095874584,
+        "tolerance": 0.049874493395
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00027357637652211,
+        "tolerance": 0.046164154594628325
+      }
+    },
+    "thr2_40_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00408836189142648,
+      "tolerance": 0.0170750832214106,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "10",
+        "claim": "C3",
+        "describes": "lower bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 40% color",
+        "value": "-0.88",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.8840883618914265,
+        "method": "mcmc",
+        "mcse": 0.0040250277404701995,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 1.0002274713673291,
+          "ess_bulk": 9870.892009375792,
+          "ess_tail": 10089.141791805838,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00408836189142648,
+        "tolerance": 0.0170750832214106
+      },
+      "recode": {
+        "value": -0.88480412615,
+        "method": "mcmc",
+        "mcse": 0.015849035443,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 1.0000173564,
+          "ess_bulk": 95442.6114127877,
+          "ess_tail": 98228.0650819918,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00046714842109,
+          "mcse_tie_delta": 0.014407973073,
+          "mcse_tie_delta_lo": 0.015817198885,
+          "mcse_tie_delta_hi": 0.014911197714,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00480412615,
+        "tolerance": 0.052547106329
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00071576425857352,
+        "tolerance": 0.04905644662085936
+      }
+    },
+    "thr2_60_bf10": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.0002495352250711,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "bf10",
+        "page": "9",
+        "claim": "C3",
+        "describes": "BF10 of the Bayesian t test comparing observed point-prediction P(repeat) with the thresholding model's P(repeat) derived from probability judgments, Experiment 2b vs model from Experiment 2a, 60% color",
+        "method": "bayes_factor",
+        "method_detail": "Bayesian t test, observed vs thresholding-model P(repeat); one- vs two-sample and prior not stated",
+        "value": "2.097",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 2.096750464774929,
+        "method": "bayes_factor",
+        "mcse": 0,
+        "diagnostics": {
+          "converged": true,
+          "relative_integration_error": 9.61572784493566e-05,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.0002495352250711,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 2.7407798253,
+        "method": "bayes_factor",
+        "mcse": 0.40407044145,
+        "diagnostics": {
+          "converged": true,
+          "rel_error": 7.5819235012e-05,
+          "tie_mc_sd": 0.40407038801,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.6437798253,
+        "tolerance": 1.21271132435
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.6440293605250711,
+        "tolerance": 1.21221132435
+      }
+    },
+    "thr2_60_delta": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.0007621912626297,
+      "tolerance": 0.009550001744785899,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "9",
+        "claim": "C3",
+        "describes": "posterior median of effect size delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 60% color",
+        "method_detail": "posterior median of delta, Bayesian t test",
+        "value": "0.27",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.2692378087373703,
+        "method": "mcmc",
+        "mcse": 0.0015166672482619659,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999187097162943,
+          "ess_bulk": 9962.489194832082,
+          "ess_tail": 9980.45986017839,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.0007621912626297,
+        "tolerance": 0.009550001744785899
+      },
+      "recode": {
+        "value": 0.28240408787,
+        "method": "mcmc",
+        "mcse": 0.0079786380005,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99999555686,
+          "ess_bulk": 97309.2357341152,
+          "ess_tail": 99421.6675023121,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00043380413449,
+          "mcse_tie_delta": 0.0079668361547,
+          "mcse_tie_delta_lo": 0.0093255453462,
+          "mcse_tie_delta_hi": 0.0092905394792,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.01240408787,
+        "tolerance": 0.0289359140015
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0131662791326297,
+        "tolerance": 0.024364533547038377
+      }
+    },
+    "thr2_60_delta_hi": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.00469536804793014,
+      "tolerance": 0.014973657663937179,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "10",
+        "claim": "C3",
+        "describes": "upper bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 60% color",
+        "value": "0.50",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.49530463195206986,
+        "method": "mcmc",
+        "mcse": 0.0033245525546457266,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999187097162943,
+          "ess_bulk": 9962.489194832082,
+          "ess_tail": 9980.45986017839,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00469536804793014,
+        "tolerance": 0.014973657663937179
+      },
+      "recode": {
+        "value": 0.50483495736,
+        "method": "mcmc",
+        "mcse": 0.0093342112557,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99999555686,
+          "ess_bulk": 97309.2357341152,
+          "ess_tail": 99421.6675023121,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00043380413449,
+          "mcse_tie_delta": 0.0079668361547,
+          "mcse_tie_delta_lo": 0.0093255453462,
+          "mcse_tie_delta_hi": 0.0092905394792,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.00483495736,
+        "tolerance": 0.0330026337671
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00953032540793014,
+        "tolerance": 0.029725769041216443
+      }
+    },
+    "thr2_60_delta_lo": {
+      "label": "Exact",
+      "reason": "within tolerance; qualified: original MCSE unknown",
+      "difference": 0.004022262339823561,
+      "tolerance": 0.01361666671198134,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "10",
+        "claim": "C3",
+        "describes": "lower bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 60% color",
+        "value": "0.05",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.04597773766017644,
+        "method": "mcmc",
+        "mcse": 0.0028722222373271135,
+        "diagnostics": {
+          "converged": true,
+          "chains": 1,
+          "draws": 10000,
+          "rhat": 0.9999187097162943,
+          "ess_bulk": 9962.489194832082,
+          "ess_tail": 9980.45986017839,
+          "divergences": 0,
+          "divergences_applicable": false,
+          "conditional_on_threshold_tie_draw": true
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.004022262339823561,
+        "tolerance": 0.01361666671198134
+      },
+      "recode": {
+        "value": 0.059137781377,
+        "method": "mcmc",
+        "mcse": 0.0093777070459,
+        "diagnostics": {
+          "converged": true,
+          "rhat": 0.99999555686,
+          "ess_bulk": 97309.2357341152,
+          "ess_tail": 99421.6675023121,
+          "divergences": 0,
+          "n_chains": 4,
+          "n_draws": 100000,
+          "mcse_mcmc_delta": 0.00043380413449,
+          "mcse_tie_delta": 0.0079668361547,
+          "mcse_tie_delta_lo": 0.0093255453462,
+          "mcse_tie_delta_hi": 0.0092905394792,
+          "tie_mc_reps": 100
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance; qualified: original MCSE unknown",
+        "difference": 0.009137781377,
+        "tolerance": 0.0331331211377
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.01316004371682356,
+        "tolerance": 0.029423110817414767
+      }
+    }
+  },
+  "summary": {
+    "paper_vs_anchor": {
+      "computable": 88,
+      "Exact": 88,
+      "Minor deviation": 0,
+      "Unquantified": 0,
+      "Material discrepancy": 0,
+      "Not reproducible": 0,
+      "unavailable_source_records": [
+        "n_e1_method",
+        "n_e2_method",
+        "n_e3_method"
+      ]
+    },
+    "paper_vs_recode": {
+      "computable": 91,
+      "Exact": 90,
+      "Minor deviation": 1,
+      "Unquantified": 0,
+      "Material discrepancy": 0,
+      "Not reproducible": 0,
+      "unavailable_source_records": []
+    },
+    "anchor_vs_recode": {
+      "computable": 88,
+      "Exact": 88,
+      "Minor deviation": 0,
+      "Unquantified": 0,
+      "Material discrepancy": 0,
+      "Not reproducible": 0,
+      "unavailable_source_records": [
+        "n_e1_method",
+        "n_e2_method",
+        "n_e3_method"
+      ]
+    }
+  },
+  "numerical_summary": {
+    "paper_vs_anchor": {
+      "computable": 88,
+      "numerical_exact_printed": 88,
+      "numerical_exact_tolerance": 88,
+      "numerical_minor": 0,
+      "numerical_unquantified": 0,
+      "numerical_material": 0,
+      "numerical_not_reproducible": 0,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    },
+    "paper_vs_recode": {
+      "computable": 91,
+      "numerical_exact_printed": 81,
+      "numerical_exact_tolerance": 90,
+      "numerical_minor": 1,
+      "numerical_unquantified": 0,
+      "numerical_material": 0,
+      "numerical_not_reproducible": 0,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    },
+    "anchor_vs_recode": {
+      "computable": 88,
+      "numerical_exact_printed": 77,
+      "numerical_exact_tolerance": 88,
+      "numerical_minor": 0,
+      "numerical_unquantified": 0,
+      "numerical_material": 0,
+      "numerical_not_reproducible": 0,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    }
+  },
+  "anchor_mode": "native",
+  "original_lang": "r",
+  "reproduction_scope": "partial",
+  "unattributed": []
+}
