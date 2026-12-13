@@ -3,7 +3,7 @@ version: https://codecheck.org.uk/spec/config/1.0/
 
 # Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
 paper:
-  title: "[[TO DRAFT: manuscript title]]"
+  title: "Probability judgements under unequal odds show a small gambler's fallacy in Xiang et al. (2025)"
   authors:
     - name: "AI Robustness Reproduction Team"
   reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
@@ -13,9 +13,19 @@ manifest:
     comment: "Reported values against the original code and the recode"
   - file: results/verdicts.json
     comment: "Check and claim verdicts"
+  - file: manuscript/figures/colour-components.png
+    comment: "Figure 1: Experiment 2 deviations decomposed into fallacy and colour-preference components"
+  - file: manuscript/figures/sampling-family.png
+    comment: "Figure 2: Evidence for mismatch across optional-stopping sampling thresholds"
   - file: manuscript/rendered/manuscript.html
-    comment: "Manuscript"
+    comment: "Manuscript (HTML)"
+  - file: manuscript/rendered/manuscript.pdf
+    comment: "Manuscript (PDF)"
+  - file: manuscript/rendered/manuscript.docx
+    comment: "Manuscript (DOCX)"
   - file: manuscript/rendered/supplement.html
-    comment: "Supplement"
+    comment: "Supplement (HTML)"
+  - file: manuscript/rendered/supplement.pdf
+    comment: "Supplement (PDF)"
   - file: manuscript/rendered/manuscript_with_supplement.pdf
     comment: "Combined review PDF (manuscript + supplement)"

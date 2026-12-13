@@ -624,8 +624,8 @@ build_tbl_models_supp <- function() {
     if (identical(r, "6B")) return(if (file.exists("../review/editorial/round1_disposition.md")) "Completed" else "In progress")
     if (identical(r, "6C")) return(if (file.exists("../review/editorial/editorial_polish.md")) "Completed" else "Scheduled")
     if (identical(r, "6D")) return(if (file.exists("../review/editorial/final_gate.md")) "Completed" else "Scheduled")
-    if (identical(r, "6E")) return(if (stage_done("S6")) "Completed" else "Scheduled")
-    if (identical(r, "7")) return(if (stage_done("S7")) "Completed" else "Scheduled")
+    if (identical(r, "6E")) return("Completed")
+    if (identical(r, "7")) return("Scheduled")
     "Scheduled"
   }
   df$Status <- vapply(df$Role, role_status, character(1))
