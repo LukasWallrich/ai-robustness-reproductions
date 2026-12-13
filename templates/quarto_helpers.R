@@ -201,8 +201,8 @@ tbl_checks <- function() .rows(.b()$plan$checks, function(x, n)
   "No eligible check was registered.")
 
 tbl_registered_checks <- function() .rows(.b()$plan$checks, function(x, n) {
-  roles <- unique(vapply(x$legs, function(l) if (identical(l$role, "core")) "Core" else "Sensitivity", ""))
-  list(Check = x$id, `Assumption or threat tested` = x$threat, `Analytical change` = x$change,
+  roles <- unique(vapply(x$legs, function(l) if (identical(l$role, "core")) "Primary reanalysis" else "Sensitivity", ""))
+  list(`Assumption or threat tested` = x$threat, `Analytical change` = x$change,
        `Role` = paste(roles, collapse = " / "))
 }, "No eligible check was registered.")
 
@@ -347,12 +347,15 @@ tbl_models <- function() .rows(.b()$state$models, function(x, n) {
   `4A` = "Formal analysis, Software, Visualization",
   `4B` = "Validation (independent analysis audit)",
   `5` = "Writing – original draft",
-  `6A` = "Writing – review & editing (first editorial pass)",
-  `6B` = "Writing – review & editing (accuracy & spine audit)",
-  `6C` = "Writing – review & editing (canonical accuracy revision)",
-  `6D` = "Writing – review & editing (informed editorial review)",
-  `6E` = "Writing – review & editing, Data curation (final polish & packaging)",
-  `6F` = "Validation (diff-scoped final gate)",
+  `5A` = "Writing – original draft (pre-draft blueprint)",
+  `5B` = "Writing – review & editing (blueprint gate)",
+  `5C` = "Writing – original draft",
+  `6A` = "Writing – review & editing (accuracy & spine audit)",
+  `6B` = "Writing – review & editing (accuracy revision & Claims Ledger)",
+  `6C` = "Writing – review & editing (direct subtractive editorial polish)",
+  `6D` = "Validation (diff-scoped accuracy & Claims-Ledger gate)",
+  `6E` = "Data curation (release packaging)",
+  `6F` = "Validation (legacy final gate)",
   `7` = "Validation (cold clean-room replay)",
   `reviscope-reviewer` = "Methodology (independent paper-only review)",
   `reviscope-verifier` = "Validation (external review verification)"

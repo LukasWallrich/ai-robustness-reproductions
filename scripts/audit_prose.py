@@ -19,9 +19,9 @@ import re
 from update_tasks import read_json, save_json
 
 AUDIT_SCOPE = (
-    "mechanical prose, formatting, and label-consistency checks only; "
-    "does not verify semantic accuracy, unit comparability, baseline provenance, "
-    "or construct referents"
+    "mechanical and structural prose dashboard only; "
+    "zero advisories never certifies readability, absence of conceptual pipeline leaks, "
+    "semantic accuracy, unit comparability, baseline provenance, or construct referents"
 )
 
 ADVISORY_PHRASES = """delve|crucial|crucially|landscape|tapestry|interplay|intricate|intricacies|nuanced|
@@ -48,7 +48,25 @@ PIPELINE_JARGON = [
     re.compile(r"\bharmonised\s+(?:target|method|label|concordance|count|classification)s?\b", re.I),
     re.compile(r"\boriented\b", re.I),
     re.compile(r"\b(?:model|fit|rerun|specification|value|estimate|refit|original)\s+anchors?\b|\banchor\s+(?:model|fit|rerun|specification|value|estimate|refit|run|code|script)\b", re.I),
+    re.compile(r"\b(?:synthetic executability|planning memos?|synthesising model|decision-bearing|verification layers?|half-estimate|clean-room|sample-flow bridge|rebuilt same-sample)\b", re.I),
+    re.compile(r"\bour\s+runner\b", re.I),
 ]
+MAIN_TABLE_ID = re.compile(r"\b(?:T[12]-\d{2}(?:-(?:S?C)\d+(?:-[A-Z])?)?|CAND-\d+|P?X-\d{2}|S?C\d+(?:-[A-Z])?|[BF]\d+)\b")
+MAIN_TABLE_TAXONOMY = re.compile(
+    r"(?:\b(?:outcome[- ]blind|prior[- ]informed|changed estimand|same[- ]estimand|"
+    r"delivered[- ]basis)\b|\b(?:left|right)\s+est\.|"
+    r"\bsensitivity\s*\((?:changed estimand|diagnostic)\)|"
+    r"^(?:core(?:\s*[/;].*)?|sensitivity\s*\(.*\))$)",
+    re.I,
+)
+RESULTS_HEADING = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s+)?results\b", re.I)
+ABSTRACT_HEADING = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s+)?abstract\b", re.I)
+INTRO_HEADING = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s+)?introduction\b", re.I)
+TOP_SECTION_HEADING = re.compile(
+    r"^(?:(?:\d+\.?\s+)?(?:abstract|introduction|original study|methods|computational reproduction|"
+    r"results|discussion|social impact|statements|references)\b|\d+\s+[A-Z])",
+    re.I,
+)
 REQUIRED = {
     "original study disclosure": r"\boriginal (?:study|paper|analysis|article)\b",
     "social impact and responsibility": r"\bsocial impact\s*(?:&|and)\s*responsibility\b",
@@ -113,6 +131,10 @@ class HtmlStructureAudit(HTMLParser):
         self.current_bold = None
         self.uncaptioned_tables = []
         self.table_cells = []    # (cell_text, has_code)
+        self.main_table_cells = []
+        self.main_exhibit_notes = []
+        self.in_stop_section = False
+        self.current_heading = None
         self.prose_paragraphs = []
         self.bold_in_prose = []
 
@@ -125,6 +147,8 @@ class HtmlStructureAudit(HTMLParser):
         hidden = (tag in ("head", "script", "style", "nav", "noscript", "button")
                   or info.get("role") in ("navigation", "doc-backlink", "doc-noteref")
                   or info.get("aria-hidden") == "true" or "hidden" in info)
+        if tag in ("h1", "h2") and not self._hidden():
+            self.current_heading = []
         if tag == "section":
             if self.abstract_depth or info.get("id") == "abstract":
                 self.abstract_depth += 1
@@ -159,6 +183,11 @@ class HtmlStructureAudit(HTMLParser):
             if self.stack[i][0] == tag:
                 del self.stack[i:]
                 break
+        if tag in ("h1", "h2") and self.current_heading is not None:
+            htxt = re.sub(r"\s+", " ", "".join(self.current_heading)).strip()
+            if MAIN_STOP_SECTION.search(htxt):
+                self.in_stop_section = True
+            self.current_heading = None
         if tag == "section" and self.abstract_depth:
             self.abstract_depth -= 1
         if tag in ("code", "pre") and self.in_code:
@@ -168,6 +197,8 @@ class HtmlStructureAudit(HTMLParser):
             if self.table_stack:
                 self.table_stack[-1]["cells"].append(txt)
             self.table_cells.append((txt, self.current_cell["has_code"]))
+            if not self.in_stop_section:
+                self.main_table_cells.append((txt, self.current_cell["has_code"]))
             self.current_cell = None
         if tag == "table" and self.table_stack:
             tbl = self.table_stack.pop()
@@ -189,6 +220,8 @@ class HtmlStructureAudit(HTMLParser):
             ptxt = re.sub(r"\s+", " ", "".join(p["parts"])).strip()
             if ptxt:
                 self.prose_paragraphs.append(ptxt)
+                if not self.in_stop_section and (p["in_note"] or re.match(r"^Note\.\s+", ptxt)):
+                    self.main_exhibit_notes.append(ptxt)
                 if not p["in_note"] and not re.match(r"^(?:Table|Figure)\s+S?\d+\b", ptxt):
                     for b in p["bold"]:
                         if len(WORD.findall(b)) >= 3 or len(b) >= 18:
@@ -198,6 +231,8 @@ class HtmlStructureAudit(HTMLParser):
     def handle_data(self, data):
         if self._hidden():
             return
+        if self.current_heading is not None:
+            self.current_heading.append(data)
         if self.abstract_depth:
             self.abstract_parts.append(data)
         if self.current_cell is not None:
@@ -405,7 +440,9 @@ def audit(paths, rendered, verdicts, base=None):
             local_id = heading_id
             for line_text in plain.splitlines():
                 is_table_line = line_text.lstrip().startswith("|")
-                for sentence in re.split(r"(?<=[.!?])\s+", line_text):
+                protected_line = CODE_SPAN.sub(lambda m: m.group(0).replace(".", "\u0000"), line_text)
+                for raw_sentence in re.split(r"(?<=[.!?])\s+", protected_line):
+                    sentence = raw_sentence.replace("\u0000", ".")
                     if not sentence.strip():
                         continue
                     hits = list(id_regex.finditer(sentence))
@@ -450,11 +487,12 @@ def audit(paths, rendered, verdicts, base=None):
                     if not is_source:
                         continue
                     # Editorial word/phrase advisories for Step 6A/6E editing passes (always soft).
+                    unquoted = CODE_SPAN.sub("", sentence)
                     for pat in PATTERNS:
-                        for m in pat.finditer(sentence):
-                            if not literal_use(m, sentence):
+                        for m in pat.finditer(unquoted):
+                            if not literal_use(m, unquoted):
                                 flag(soft, "A5", path, f"advisory word/phrase: {m.group().strip()}")
-                    for m in re.finditer(r"\b(?:inconclusive|mixed|failed to (?:replicate|reproduce)|casts? doubt|undermines?)\b", sentence, re.I):
+                    for m in re.finditer(r"\b(?:inconclusive|mixed|failed to (?:replicate|reproduce)|casts? doubt|undermines?)\b", unquoted, re.I):
                         term = m.group().lower()
                         actual = expected.get(associated(m.start()), (None, None))[1]
                         ok = ((term == "inconclusive" and actual == "Indeterminate")
@@ -474,7 +512,6 @@ def audit(paths, rendered, verdicts, base=None):
                         if m.group() != "Robust" or not label_use:
                             flag(soft, "A5", path, f"advisory category-like word: {m.group()}")
                     if not is_table_line:
-                        unquoted = CODE_SPAN.sub("", sentence)
                         for m in re.finditer(r"\b(?:indeterminate|fragile)\b", unquoted):
                             if not (m.group() == "indeterminate" and hits):
                                 flag(soft, "A5", path, f"category word used in prose: {m.group()}")
@@ -492,10 +529,10 @@ def audit(paths, rendered, verdicts, base=None):
             if rate > 1:
                 flag(soft, "A10", path, f"{rate:.2f} em dashes per thousand words")
             if index == 0:
-                if not 3500 * .85 <= main_words <= 4800 * 1.15:
-                    flag(soft, "A9", path, f"{main_words} main-text words outside target budget")
+                if not 2200 <= main_words <= 4200:
+                    flag(soft, "A9", path, f"{main_words} main-text words outside 3,000-3,800 target (soft band 2,200-4,200)")
                 if prose_id_count > 15:
-                    flag(soft, "A10", path, f"{prose_id_count} internal IDs in main prose; use plain names in text and keep IDs in tables/supplement")
+                    flag(soft, "A10", path, f"{prose_id_count} internal IDs in main prose; use plain names in main text/tables and keep IDs in Supplement A")
                 main_prose = "\n".join(main_body_for_checks)
                 for m in RAW_PATH.finditer(main_prose):
                     flag(soft, "A10", path, f"raw study path in main prose: {m.group()}")
@@ -538,6 +575,28 @@ def audit(paths, rendered, verdicts, base=None):
                     rendered_lines.append(line)
                 rendered_main_text = "\n".join(rendered_lines)
                 rendered_main_words = len(WORD.findall(rendered_main_text))
+                rendered_main_ws_words = len(rendered_main_text.split())
+                # Structural section breakdown and pre-Results share (whitespace words).
+                section_ws = Counter()
+                cur_sec = "Preamble"
+                saw_results = False
+                pre_results_ws = 0
+                methods_repro_ws = 0
+                for line in rendered_lines:
+                    s = line.strip()
+                    if not s:
+                        continue
+                    if len(s.split()) <= 14 and not re.search(r"[.!?]$", s) and TOP_SECTION_HEADING.match(s):
+                        cur_sec = s
+                        if RESULTS_HEADING.match(s):
+                            saw_results = True
+                        continue
+                    wcnt = len(s.split())
+                    section_ws[cur_sec] += wcnt
+                    if not saw_results and cur_sec != "Preamble" and not ABSTRACT_HEADING.match(cur_sec):
+                        pre_results_ws += wcnt
+                        if not INTRO_HEADING.match(cur_sec):
+                            methods_repro_ws += wcnt
                 for m in PRIME_POSSESSIVE.finditer(rendered_main_text):
                     flag(soft, "A10", path, f"prime character in digit possessive: {m.group()!r}")
                 if path.suffix.lower() == ".html":
@@ -559,6 +618,23 @@ def audit(paths, rendered, verdicts, base=None):
                 if jargon_hits:
                     top_jargon = ", ".join(f"{k} ({v}x)" for k, v in Counter(j.lower() for j in jargon_hits).most_common(10))
                     flag(soft, "A5", path, f"pipeline jargon in rendered main prose: {top_jargon}")
+                # Main-text table ID, taxonomy, and exhibit-note checks (HTML only).
+                table_id_hits, table_tax_hits, long_notes = [], [], []
+                if html_audit is not None:
+                    for ctxt, _ in html_audit.main_table_cells:
+                        table_id_hits.extend(MAIN_TABLE_ID.findall(ctxt))
+                        table_tax_hits.extend(m.group().strip() for m in MAIN_TABLE_TAXONOMY.finditer(ctxt))
+                    if table_id_hits:
+                        top_ids = ", ".join(f"{k} ({v}x)" for k, v in Counter(table_id_hits).most_common(8))
+                        flag(soft, "A10", path, f"internal IDs in main-text tables ({len(table_id_hits)}): {top_ids}")
+                    if table_tax_hits:
+                        top_tax = ", ".join(f"{k} ({v}x)" for k, v in Counter(t.lower() for t in table_tax_hits).most_common(8))
+                        flag(soft, "A10", path, f"pipeline taxonomy labels in main-text tables ({len(table_tax_hits)}): {top_tax}")
+                    for ntxt in html_audit.main_exhibit_notes:
+                        nw = len(ntxt.split())
+                        if nw > 80:
+                            long_notes.append({"words": nw, "snippet": ntxt[:80]})
+                            flag(soft, "A10", path, f"exhibit note too long ({nw} words; target <= 80): {ntxt[:80]}...")
                 # Exact and near-duplicate sentences.
                 prose_sents = split_prose_sentences(prose_main_text)
                 seen_sents = Counter()
@@ -571,11 +647,23 @@ def audit(paths, rendered, verdicts, base=None):
                         flag(soft, "A10", path, f"duplicate sentence ({cnt}x) in main prose: {dup[:100]}")
                 for jac, sent_a, sent_b in find_near_duplicates(prose_sents):
                     flag(soft, "A10", path, f"near-duplicate sentences ({jac:.0%} overlap): {sent_a[:65]} ... / {sent_b[:65]} ...")
-                # Local paragraph empirical numeric density (replaces rigid global sentence-length targets).
-                para_density = []
+                # Local paragraph empirical numeric density and paragraph length.
+                para_density, long_paras = [], []
+                max_para_ws = 0
+                abs_norm = ""
+                if html_audit is not None:
+                    abs_raw = re.sub(r"\s+", " ", "".join(html_audit.abstract_parts)).strip()
+                    abs_norm = re.sub(r"^Abstract\b\s*", "", abs_raw, flags=re.I).strip()
                 for pblock in re.split(r"\n\s*\n", prose_main_text):
                     pline = re.sub(r"\s+", " ", pblock).strip()
                     pwords = len(WORD.findall(pline))
+                    pws = len(pline.split())
+                    is_abstract_para = bool(abs_norm and pline == abs_norm)
+                    if not is_abstract_para and pws > max_para_ws:
+                        max_para_ws = pws
+                    if pws > 175 and not is_abstract_para and not re.match(r"^(?:Note\.|Abstract\b)", pline):
+                        long_paras.append({"words": pws, "snippet": pline[:85]})
+                        flag(soft, "A10", path, f"long prose paragraph ({pws} words; target <= 175): {pline[:85]}...")
                     if pwords < 25:
                         continue
                     stripped_struct = re.sub(
@@ -585,10 +673,27 @@ def audit(paths, rendered, verdicts, base=None):
                     pnums = len(NUM.findall(stripped_struct))
                     rate100 = round(100.0 * pnums / pwords, 1)
                     para_density.append({"numbers": pnums, "words": pwords, "per_100_words": rate100, "snippet": pline[:90]})
-                    if pnums >= 15 and rate100 >= 12.0:
+                    if pnums >= 11 and rate100 >= 11.0:
                         flag(soft, "A10", path, f"dense numeric paragraph ({pnums} empirical numbers in {pwords} words): {pline[:85]}...")
                 para_density.sort(key=lambda r: (r["numbers"], r["per_100_words"]), reverse=True)
-                metrics_entry = {"rendered_main_words": rendered_main_words}
+                metrics_entry = {
+                    "rendered_main_words": rendered_main_words,
+                    "rendered_main_whitespace_words": rendered_main_ws_words,
+                    "section_whitespace_words": dict(section_ws),
+                    "max_paragraph_words": max_para_ws,
+                    "paragraphs_over_175": len(long_paras),
+                }
+                if saw_results and rendered_main_ws_words > 0:
+                    pre_pct = round(100.0 * pre_results_ws / rendered_main_ws_words, 1)
+                    metrics_entry["pre_results_whitespace_words"] = pre_results_ws
+                    metrics_entry["methods_and_repro_whitespace_words"] = methods_repro_ws
+                    metrics_entry["pre_results_share_pct"] = pre_pct
+                    if methods_repro_ws > 1000 or (rendered_main_ws_words >= 1500 and pre_pct > 38.0):
+                        flag(soft, "A9", path, f"heavy pre-Results wall (Methods + Computational Reproduction = {methods_repro_ws} words, target <= 1,000; total before Results = {pre_results_ws} words, {pre_pct}%)")
+                if html_audit is not None:
+                    metrics_entry["main_table_internal_ids"] = len(table_id_hits)
+                    metrics_entry["main_table_taxonomy_hits"] = len(table_tax_hits)
+                    metrics_entry["long_exhibit_notes"] = len(long_notes)
                 if para_density:
                     metrics_entry["top_numeric_paragraphs"] = para_density[:5]
                 if html_audit is not None:
@@ -601,18 +706,24 @@ def audit(paths, rendered, verdicts, base=None):
                             flag(soft, "A9", path, f"rendered abstract is {abs_words} words (Style D target 160-210; envelope 140-230)")
                 if len(prose_sents) >= 15:
                     lengths = [len(WORD.findall(s)) for s in prose_sents]
+                    mean_sw = round(sum(lengths) / len(lengths), 1)
+                    pct_35 = round(100.0 * sum(n > 35 for n in lengths) / len(lengths), 1)
                     multi_paren = sum(len(PAREN_GROUP.findall(s)) >= 3 for s in prose_sents)
                     metrics_entry.update({
                         "prose_sentences": len(prose_sents),
-                        "mean_sentence_words": round(sum(lengths) / len(lengths), 1),
-                        "pct_sentences_over_35": round(100.0 * sum(n > 35 for n in lengths) / len(lengths), 1),
+                        "mean_sentence_words": mean_sw,
+                        "pct_sentences_over_35": pct_35,
                         "multi_paren_sentences": multi_paren,
                     })
+                    if mean_sw > 24.0:
+                        flag(soft, "A10", path, f"high mean sentence length ({mean_sw} words; target <= 24)")
+                    if pct_35 > 12.0:
+                        flag(soft, "A10", path, f"too many long sentences ({pct_35}% over 35 words; target <= 12%)")
                     if multi_paren > 10:
                         flag(soft, "A10", path, f"dense parentheticals: {multi_paren} sentences contain 3+ parentheticals (target <= 10)")
                 metrics[shown(path)] = metrics_entry
-                if not 3500 * .80 <= rendered_main_words <= 4800 * 1.15:
-                    flag(soft, "A9", path, f"{rendered_main_words} rendered main-text words (including tables) outside target budget")
+                if not 2200 <= rendered_main_ws_words <= 4200:
+                    flag(soft, "A9", path, f"{rendered_main_ws_words} rendered main-text whitespace words (including tables) outside 3,000-3,800 target (soft band 2,200-4,200)")
             elif is_supp_rendered and html_audit is not None:
                 snake_tokens = sorted({
                     m.group()

@@ -8,7 +8,7 @@ Nothing below has been done on the authors' behalf. Agents never tick these boxe
 
 - [ ] I read the rendered manuscript and supplement in full.
 - [ ] I checked the verdicts against `results/verdicts.json`, including the judgements, departures and contested readings it lists.
-- [ ] I read `review/final_audit.md`, `review/editorial/round1_disposition.md` (including Protected Distinctions), and `review/editorial/round2_disposition.md`.
+- [ ] I read `review/final_audit.md`, `review/editorial/round1_disposition.md` (including the Claims Ledger), and `review/editorial/editorial_polish.md`.
 - [ ] I take responsibility for all content, including text drafted by AI models.
 
 ## Complete in the manuscript

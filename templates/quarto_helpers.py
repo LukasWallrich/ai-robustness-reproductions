@@ -292,8 +292,8 @@ def tbl_checks():
 def tbl_registered_checks():
     rows = []
     for x in _b()["plan"]["checks"]:
-        roles = _distinct("Core" if leg["role"] == "core" else "Sensitivity" for leg in x["legs"])
-        rows.append({"Check": x["id"], "Assumption or threat tested": x["threat"],
+        roles = _distinct("Primary reanalysis" if leg["role"] == "core" else "Sensitivity" for leg in x["legs"])
+        rows.append({"Assumption or threat tested": x["threat"],
                      "Analytical change": x["change"], "Role": " / ".join(roles)})
     return rows or _empty("No eligible check was registered.")
 
@@ -452,12 +452,15 @@ _CREDIT_MAP = {
     "4A": "Formal analysis, Software, Visualization",
     "4B": "Validation (independent analysis audit)",
     "5": "Writing – original draft",
-    "6A": "Writing – review & editing (first editorial pass)",
-    "6B": "Writing – review & editing (accuracy & spine audit)",
-    "6C": "Writing – review & editing (canonical accuracy revision)",
-    "6D": "Writing – review & editing (informed editorial review)",
-    "6E": "Writing – review & editing, Data curation (final polish & packaging)",
-    "6F": "Validation (diff-scoped final gate)",
+    "5A": "Writing – original draft (pre-draft blueprint)",
+    "5B": "Writing – review & editing (blueprint gate)",
+    "5C": "Writing – original draft",
+    "6A": "Writing – review & editing (accuracy & spine audit)",
+    "6B": "Writing – review & editing (accuracy revision & Claims Ledger)",
+    "6C": "Writing – review & editing (direct subtractive editorial polish)",
+    "6D": "Validation (diff-scoped accuracy & Claims-Ledger gate)",
+    "6E": "Data curation (release packaging)",
+    "6F": "Validation (legacy final gate)",
     "7": "Validation (cold clean-room replay)",
     "reviscope-reviewer": "Methodology (independent paper-only review)",
     "reviscope-verifier": "Validation (external review verification)",
