@@ -1,0 +1,329 @@
+Probability judgements under unequal odds show a small gambler’s fallacy in Xiang et al. (2025)
+
+ 
+Author
+
+ 
+Affiliation
+
+ 
+ 
+
+ 
+AI Robustness Reproduction Team 
+
+ 
+
+ 
+
+ 
+
+ Automated Multi-Model Robustness Reproduction Pipeline
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+Keywords
+
+ 
+gambler’s fallacy, probability judgements, point predictions, robustness reproduction, computational reproducibility
+
+ 
+
+Abstract
+
+Does the gambler’s fallacy, expecting an independent random event to reverse after it occurs, arise in probability beliefs or only in single-outcome choices? Xiang et al. (2025) asked US online workers to watch eight-ball bingo sequences and predict the ninth draw as either a percentage probability or a red-or-blue choice across equal (50/50), unequal (60/40), and designed sequences. They found a fallacy in choices and designed sequences, none consistently in random-sequence probability judgements, and could not rebuild choices by sampling from judgements, placing the bias at the decision stage. Running their R scripts unmodified reproduced all computable statistics, though unreleased recruitment logs leave enrolment counts unverified. Our registered reanalyses revise three conclusions. First, separating stable colour preferences under unequal odds (following prior critiques) reveals a small fallacy in probability judgements (−2.74 percentage points below the true rate) while confirming a larger choice bias (−10.16 percentage points). Second, at equal odds, an informed replication prior leaves absence unproven, as does the authors’ Bayesian test for their designed-versus-random contrast. Third, no sampling setting reproduces choices, with one narrowly missing our precision check. Under unequal odds, the bias extends to probability judgements; equal-odds absence and decision-stage origin remain unresolved given separate cohorts and unreleased response-quality records. 
+
+1 Introduction
+
+Most theories of the gambler’s fallacy treat it as a bias in subjective probability, driven by representativeness heuristics or by rational inference under mistaken or memory-limited world models (Xiang et al., 2025). On these views, people expect reversals after a run because they believe repetition is less likely, and that belief guides their choices. Xiang et al. (2025) challenged this consensus across five online experiments with 750 US adults predicting the ninth draw of an eight-ball bingo sequence. They reported a clear fallacy in binary point predictions, no consistent fallacy in numeric probability judgements about independent sequences, and a small judgement shift only on the non-independent sequences of Rao & Hastie (2023). Because sampling from reported probabilities failed to reconstruct choices, they concluded that the fallacy originates at the decision stage rather than in probabilistic reasoning.
+
+Three subsequent critiques have already contested parts of that conclusion using the released data (Banki & Simonsohn, 2026; Choi & DeKay, 2026; van den Berg et al., 2026), focusing on unequal-odds benchmarks, streak-conditional judgements, median-versus-mean summaries, and alternative models. Several further choices in Xiang et al. (2025) still warrant pre-registered evaluation: the unreported prior behind claims of absence, the missing Bayes factor on the designed-versus-random contrast, a mathematical error in describing the infinite-sample limit of the sampling model, and the use of a quadratic term to infer a U-shaped curve.
+
+We first verify computational reproducibility using the authors’ R scripts and an independent recode from the Methods text, then evaluate 8 registered reanalyses and targeted post-registration diagnostics across all five experiments.
+
+2 Original Study and Registered Robustness Plan
+
+Xiang et al. (2025) ran five between-subjects experiments on Amazon Mechanical Turk across three dates in July 2024, enrolling 150 participants per experiment (750 total, no exclusions reported). On each of 18 trials, participants watched eight red or blue balls drawn with replacement from a bingo cage and predicted the ninth. Experiments 1a and 1b used independent 50/50 sequences, and Experiments 2a and 2b used independent 60/40 sequences with majority colour randomised per participant. Experiment 3 used the 18 designed 50/50 sequences of Rao & Hastie (2023), with 12 ending in streak length 1 and one each in lengths 2 to 7. 
+
+Participants reported either the probability that the next ball would be red via an unincentivised slider starting at a hidden value of 60 (Experiments 1a, 2a, and 3) or a red-or-blue choice coded as 0% or 100% (Experiments 1b and 2b). The primary outcome was each participant’s mean \(P(\text{repeat})\), analysed separately by terminal colour (60% and 40%) in Experiment 2. Because normality tests rejected normality throughout, the authors used Wilcoxon signed-rank tests and default Bayesian one-sample t tests. They also ran a two-sample Wilcoxon test comparing Experiments 3 and 1a, Bayesian quadratic streak models in Experiments 1b and 3, and optional-stopping (Zhu et al., 2024) and thresholding choice models. Page citations to Xiang et al. (2025) refer to journal pages 451–464 (PDF pages 1–14 in Supplement Section A). On p. 462, the authors noted that another belief-to-choice mapping might exist, unincentivised sliders might misrepresent internal beliefs, and MTurk workers might not generalise broadly. 
+
+Automated AI models planned, ran, audited, and drafted this reproduction under a documented protocol (Supplement Section F). Before opening the raw data, we registered 8 reanalyses on 2026-12-13 (Supplement Section A; Table 1). Four were blind to published critiques, and four addressed issues from prior commentaries (Banki & Simonsohn, 2026; Choi & DeKay, 2026; van den Berg et al., 2026). An independent paper-only AI review run during planning retrieved released code and data during verification, so its suggestions were excluded from the registered plan and considered only afterwards as exploratory checks (Supplement Sections D and E). For Bayes factors, we apply thresholds of 3 for moderate evidence and 10 for strong evidence (Jeffreys, 1961; Lee & Wagenmakers, 2014), reporting BF₀₁ for absence and BF₁₀ for a fallacy or model mismatch. Negative deviations always indicate responses below the true base rate or lower repetition in Experiment 3 than in Experiment 1a. 
+
+Table 1: Registered reanalyses of Xiang et al. (2025) and the assumptions they test.
+
+Reanalysis
+
+Assumption tested
+
+Analytical change
+
+Role
+
+Sampling settings
+
+Choice mapping tested at one base-rate cutoff and one tie draw
+
+Evaluate k in {1, 2, 5, 10, 20, ∞} (50% limit) over 1,000 draws
+
+Primary
+
+Informed prior
+
+Absence read from an unreported default Cauchy prior
+
+Use replication prior from Rao and Hastie’s (2023) bingo data
+
+Primary
+
+Colour averaging†
+
+Separate 60% and 40% tests isolate reversal bias from colour preference
+
+Average each participant’s 60% and 40% deviations so preference cancels
+
+Primary
+
+Bayesian Exp. 3 contrast
+
+Exp. 3 vs. 1a judged from a Wilcoxon p value without a Bayes factor
+
+Apply the authors’ default Bayesian two-sample t test
+
+Primary
+
+Streak matching
+
+Exp. 3 vs. 1a gap reflects response change, not streak-length mix
+
+Reweight Exp. 3 to Exp. 1a’s streak 1–7 mix; check identical sequences
+
+Sensitivity
+
+Sample median†
+
+Signed-rank test describes the literal median under skew
+
+Compute sample median and distribution-free 95% interval
+
+Sensitivity
+
+Two-lines test†
+
+Positive quadratic term establishes a U-shaped curve in Exp. 1b
+
+Fit Bayesian two-lines regression at the quadratic vertex knot
+
+Sensitivity
+
+Longer streaks†
+
+All-trial average captures responses to runs despite length-1 trials
+
+Restrict to streaks of two or more; check trial-level streak slopes
+
+Sensitivity
+
+Note. † denotes reanalyses informed by prior published critiques (Banki & Simonsohn, 2026; Choi & DeKay, 2026; van den Berg et al., 2026). Primary reanalyses evaluate the paper’s focal conclusions directly; sensitivity reanalyses examine distinct estimands, literal wording, or secondary shape claims. Full specifications, formal scoring rules, and the identifier crosswalk appear in Supplement Section A.
+
+3 Computational Reproduction
+
+Running the authors’ original R scripts unmodified under a pinned R 4.5.3 environment reproduced all 88 of 88 computable reported values within printed rounding intervals, with no consequential coding errors or convergence failures. Coverage is partial because 3 recruitment-count statements in the Method sections (150 recruited per experiment) cannot be verified against the public deposit, which releases completed trial panels without MTurk enrolment, dropout, timing, comprehension-attempt, or attention-check logs (Supplement Section B). 
+
+An independent recode built solely from the article text and preregistrations reproduced 90 of 91 values within tolerance, using completed panels for the three recruitment statements under the authors’ no-exclusions statement. One credible-interval bound in Experiment 2b’s 40% colour showed a minor Monte Carlo difference: recode −0.9428 versus printed −0.95 and original-code rerun −0.9502. An exploratory check confirmed that posterior-sampling variation alone recovers both limits on the identical model (Supplement Sections B and D). 
+
+Two minor reporting slips appeared in print without affecting any conclusion. In Table 1 of Xiang et al. (2025) (p. 458), the upper credible bound for Experiment 1b’s linear streak slope omitted a minus sign (refit upper bound −10.22), and Experiment 1’s compensation sentence printed “eight trials” instead of 18 (p. 453). One substantive mathematical error in describing the choice-model cutoff (p. 454) is evaluated below. 
+
+4 Results
+
+4.1 Does a gambler’s fallacy appear in unequal-odds judgements once colour preference is separated?
+
+When outcomes have unequal odds (60% and 40% in Experiment 2), testing \(P(\text{repeat})\) separately against 60% and 40% mixes the gambler’s fallacy with any stable preference for one colour. A participant who ignores sequence history, such as always picking the 60% colour or pulling sliders towards 50%, shifts the two colour deviations in opposite directions by equal amounts. Averaging a participant’s two colour-cell deviations cancels stable colour preference by algebraic identity and isolates the fallacy component, half the drop in support for a colour after it just occurred; half their difference isolates colour preference. This decomposition builds on van den Berg et al. (2026) and Choi & DeKay (2026) and is therefore critique-informed. 
+
+Figure 1: Experiment 2 deviations from true base rates decomposed into fallacy and colour-preference components.
+
+Note. Hodges–Lehmann estimates and 95% confidence intervals (percentage points, \(N = 150\) per experiment) for Experiment 2a probability judgements and Experiment 2b point predictions. Negative values indicate responses below the true base rate (gambler’s fallacy). Averaging each participant’s 60% and 40% deviations cancels stable colour preference to isolate the common fallacy component (filled diamonds); half their difference captures colour preference (positive = favouring the 60% colour; negative = compression towards 50%). 
+
+In Experiment 2a probability judgements, Xiang et al. (2025) found a below-benchmark mean in the 60% colour alongside modest evidence for absence in the 40% colour (Table 2). They concluded that they “did not find the gambler’s fallacy consistently” (p. 460), wording already weaker than their abstract’s categorical statement (p. 451). Averaging out colour preference (Figure 1; Table 2) reveals a small but decisive fallacy component of −2.74 percentage points below the base rate. Evidence is strong under both the default prior and the informed replication prior (BF₁₀ = 12,309.6), overturning the no-consistent-fallacy claim. 
+
+Two caveats qualify that revision. First, although the colour-preference component leans towards 50% compression at −1.78 percentage points, evidence for it is weak (BF₁₀ = 0.88). Compression is therefore not established as the sole driver of the raw cell gap. Second, colour averaging tests sequential reversal rather than per-colour calibration; within the 40% cell alone, evidence still favours absence under both the default prior and the informed replication prior (BF₀₁ = 5.52). 
+
+In Experiment 2b point predictions, separating colour preference strongly confirms a large gambler’s fallacy averaging −10.16 percentage points (Figure 1; Table 2), consistent with van den Berg et al. (2026). Colour preference is strongly positive at 7.80 percentage points (BF₁₀ = 763.4), so majority-colour maximising inflated the raw 40%-colour deficit while masking the 60%-colour fallacy. By contrast, an exploratory check refutes the visual claim of Xiang et al. (2025) (p. 459) that rare eight-ball minority runs drove the 40%-colour deficit. Only 3 such trials occurred across 3 participants, and omitting them shifts the 40%-colour mean by 0.09 percentage points, 95% CI [−0.04, 0.23] (Supplement Section D). Trial-level regressions adjusting for unequal cell counts corroborate both Experiment 2 fallacy components (Supplement Section C). 
+
+4.2 Is the absence of a gambler’s fallacy established at equal odds?
+
+In Experiment 1a (50/50 probability judgements), Xiang et al. (2025) read BF₀₁ = 4.03 (p. 454) as four-to-one evidence for absence. That test relied on an unreported default Cauchy prior with scale \(\sqrt{2}/2\) (Rouder et al., 2009), which spreads mass over large effects and favours a point null when true effects are small. Because Xiang et al. (2025) contrasted Experiment 1a directly with Rao & Hastie (2023) (p. 458) and reanalysed their 56-participant bingo subset, we applied a replication Bayes factor (Verhagen & Wagenmakers, 2014) centred on Rao and Hastie’s posterior effect, \(\delta\) = −0.36 (Supplement Section C). 
+
+Under this informed prior, evidence for absence falls below the moderate-evidence threshold of 3 (Table 2). Much of that shift comes from orienting the alternative in the fallacy direction, as a one-sided default Cauchy prior already yields BF₀₁ = 2.19. Neither prior shows evidence for a fallacy (mean −0.67 percentage points), leaving equal-odds absence unresolved. Unreleased timing, comprehension-attempt, and attention logs compound that uncertainty because constant 50% responding mimics calibrated judgement and favours absence. Likewise, the unincentivised slider starting at 60 for red may not capture choice beliefs (Xiang et al., 2025, p. 462). 
+
+4.3 Are probability judgements clearly sensitive to designed sequences?
+
+Experiment 3 reproduced the small below-50% shift on the designed sequences of Rao & Hastie (2023), averaging −1.78 percentage points (BF₁₀ = 273.6). However, Xiang et al. (2025) described their signed-rank test as a test of the median (p. 460), whereas signed-rank estimates target the pseudomedian, which can diverge from the literal median under skew and discreteness (Banki & Simonsohn, 2026). A critique-informed check confirms that Experiment 3’s exact sample median sits much closer to 50% than its pseudomedian (Table 2), consistent with the authors’ note that the effect is small and skewed (p. 460). 
+
+More consequentially, Xiang et al. (2025) concluded that participants were “clearly sensitive” to Rao and Hastie’s non-random sequences (p. 461) from an unregistered two-sample Wilcoxon test comparing Experiments 3 and 1a, the only contrast reported without a Bayes factor. Applying the authors’ own Bayesian two-sample t test yields non-discriminating evidence, with a mean difference of −1.12 percentage points (Table 2). 
+
+Follow-up comparisons leave the mechanism unresolved. Reweighting Experiment 3 to match Experiment 1a’s streak 1 to 7 mix enlarges the Experiment 3 minus Experiment 1a rank shift (Table 2; \(p\) = .001), ruling out streak-length composition alone as the cause. Yet restricting the comparison to the 46 identical sequences shared across both experiments (147 Experiment 1a participants) shrinks the difference towards zero: −0.47, 95% CI [−2.85, 1.91] percentage points, \(p\) = .696. The trial-order interaction shows no clear in-task learning (Supplement Section C), and separate non-randomised MTurk collections begun eight days apart (pp. 452–453) without worker identifiers leave sequence type confounded with cohort. 
+
+Table 2: Key original estimates and registered reanalysis comparisons across Experiments 1a, 2a, 2b, and 3.
+
+Comparison
+
+Measure
+
+Original analysis
+
+Reanalysis
+
+Exp. 2a judgements (60/40)
+
+Mean dev. (pp); BF
+
+40%: −0.96 (BF₀₁ = 6.74); 60%: −4.53 (BF₁₀ = 421.9)
+
+Colour-averaged: −2.74 (BF₁₀ = 1,751.8)
+
+Exp. 2b choices (60/40)
+
+Mean dev. (pp); BF
+
+40%: −17.96 (BF10 > 1,000); 60%: −2.37 (BF₀₁ = 6.72)
+
+Colour-averaged: −10.16 (BF₁₀ = 1.80 × 10¹¹)
+
+Exp. 1a judgements (50/50)
+
+Evidence for absence
+
+Default prior: BF₀₁ = 4.03
+
+Informed prior: BF₀₁ = 2.27
+
+Exp. 3 vs. 1a contrast
+
+Test evidence
+
+Wilcoxon p = .025 (no BF)
+
+Bayesian t test: BF₁₀ = 0.56 (Welch p = .078)
+
+Exp. 3 vs. 1a rank shift
+
+Exp. 3 − 1a (pp, 95% CI)
+
+Unadjusted: −0.78 [−1.94, −0.06]
+
+Streak-matched: −1.41 [−2.75, −0.43]
+
+Exp. 3 central location
+
+Dev. from 50% (pp, 95% CI)
+
+Pseudomedian: −1.53 [−2.39, −0.75]
+
+Sample median: −0.33 [−1.83, −0.11]
+
+Note. \(N = 150\) per experiment; negative values indicate responses below the true base rate or lower repetition in Experiment 3 than in Experiment 1a. pp = percentage points; BF₀₁ = Bayes factor favouring absence; BF₁₀ = Bayes factor favouring a fallacy or difference (default Cauchy scale \(\sqrt{2}/2\) except Experiment 1a’s Rao–Hastie replication prior). Colour averaging and sample median are critique-informed; full check outputs appear in Supplement Section C. 
+
+4.4 Can point predictions be rebuilt by sampling from probability judgements?
+
+No setting of the optional-stopping sampling rule in Xiang et al. (2025) reproduces observed point predictions in either Experiment 1 or Experiment 2 (Figure 2). The authors inspected the sampling rule only visually at \(k = 5\) (Zhu et al., 2024), omitted single-sample probability matching (\(k = 1\); Vul et al. (2014)), and tested statistically only one thresholding model using a ground-truth cutoff (50%, 60%, or 40%) with ties broken by one random draw. They described that ground-truth cutoff as “effectively drawing an infinite number of samples” (p. 454). Under symmetric optional stopping, however, any probability above 50% eventually hits the upper barrier and any below 50% hits the lower barrier, so the true infinite-sample limit is a 50% cutoff; the two coincide only in Experiment 1. 
+
+Figure 2: Evidence for mismatch between observed point predictions and choices simulated from probability judgements across sampling thresholds.
+
+Note. Median two-sample Bayes factors (BF₁₀, log scale) and 95% Monte Carlo intervals over 1,000 replicated draws per sampling threshold \(k\) (\(k = \infty\) is the 50% cutoff limit), comparing observed choices (\(N = 150\)) with choices simulated from probability judgements (\(N = 150\)). For Experiment 2, each point shows the larger of the 60% and 40% condition medians. The cross at Experiment 2, \(k = 5\) marks the setting that narrowly missed the registered simulation-precision check. 
+
+Correcting the limit to a 50% cutoff reverses which Experiment 2 colour misfits observed choices. Under the ground-truth cutoff, the 40% colour showed extreme misfit (BF10 > 1,000) whereas the 60% colour showed weak, tie-sensitive evidence (BF₁₀ = 2.10; 95% range [1.72, 3.45] across 1,000 tie draws). Under the 50% cutoff and for every \(k \ge 5\), the sampler already reproduces 40%-colour choices via majority-colour maximising (BF₁₀ \(\le 0.21\)), while overshooting 60%-colour choices (BF₁₀ = 152.5 at \(k = \infty\)). 
+
+Across all 11 settings passing our registered checks, mismatch evidence was strong, spanning BF₁₀ = 60.25 to 2.93 × 10⁷ (Figure 2). At \(k = 5\) in Experiment 2, mismatch evidence was moderate (BF₁₀ = 7.91). That setting narrowly missed our registered simulation-precision check against its analytical expectation, leaving the registered conclusion formally unresolved; an exploratory run on an independent seed block confirmed a random tail fluctuation rather than a coding error (Supplement Sections C and D). Even aside from that boundary, misfit across separate, non-randomised cohorts cannot locate the fallacy at the decision stage. No participant gave both formats, alternative mappings remain untested (Xiang et al., 2025, p. 462), and Supplemental Fig. S1 was not released. 
+
+4.5 Does the Experiment 1b choice fallacy hold and follow a U-shape, and how do longer streaks behave?
+
+Experiment 1b’s choice fallacy reproduces cleanly, averaging −8.59 percentage points below 50% (BF10 > 1,000), and holds at its sample median (Supplement Section C). Xiang et al. (2025) also inferred a U-shape over terminal streak length from a positive quadratic term (p. 458, Table 1), which convex monotone curves can also produce (Lind & Mehlum, 2010; Simonsohn, 2018). Our critique-informed two-lines model at the locked breakpoint of streak length 5 confirms opposite-signed slopes: repetition falls on the lower arm (−7.48, 95% CI [−9.95, −4.94] pp/ball) and rises on the upper arm (7.54, 95% CI [1.32, 13.70] pp/ball). Yet the rising arm rests on just 93 trials above streak length 5 (3.4% of trials) and is knot-sensitive: shifting the knot to 4 includes zero (1.64, 95% CI [−2.47, 5.64]), while shifting it to 6 steepens the rise (Supplement Section C). 
+
+Finally, roughly half of independent trials, and two-thirds in Experiment 3, end in a streak of length 1 after a reversal. Restricting every experiment to streaks of two or more (critique-informed) made mean deviations more negative throughout, strengthening evidence for the fallacy in Experiment 2a judgements and both choice experiments while leaving Experiment 1a (BF₀₁ = 1.32) and Experiment 3 (BF₁₀ = 1.16) non-discriminating (Supplement Section C). 
+
+5 Discussion
+
+Finding a small but decisive gambler’s fallacy in unequal-odds probability judgements keeps belief-based theories, including representativeness heuristics and rational or bounded-optimal models, firmly in play. Yet the persistent gap between reported probabilities and binary choices under the sampling rule of Xiang et al. (2025) poses a genuine explanatory puzzle: whatever reversal bias enters numeric judgements here is smaller than in choices, and independent-draw sampling does not bridge that divide. Thus, the proposal that the fallacy originates solely at the decision stage is neither established nor refuted; belief-stage distortion, slider elicitation, and decision-stage heuristics all remain live explanations.
+
+Our results converge with prior reanalyses of Experiment 2 (Choi & DeKay, 2026; van den Berg et al., 2026) while adding three new findings. Replacing the unreported default prior in Experiment 1a with a prior calibrated to Rao & Hastie (2023) leaves equal-odds absence unproven. Applying the authors’ Bayesian test to the unregistered Experiment 3 versus Experiment 1a contrast leaves their “clearly sensitive” claim unresolved, with identical-sequence differences near zero. Finally, correcting the infinite-sample limit of the optional-stopping sampler to a 50% cutoff reverses which Experiment 2 colour misfits choices, while an exploratory check rules out rare eight-ball runs as the driver of Experiment 2b’s minority-colour deficit. 
+
+Limitations of the original design restrict what any reanalysis can settle. Separate, non-randomised MTurk cohorts collected on different dates without worker identifiers confound format and sequence comparisons with cohort differences. Unreleased timing, comprehension, attention, and recruitment logs prevent screening inattentive responders whose constant 50% answers mimic calibrated belief. Moreover, the unincentivised slider’s hidden 60% start for red complicates linking reported probabilities to latent beliefs (Xiang et al., 2025, p. 462). 
+
+This reproduction also has clear boundaries. Four of our eight registered checks, including Experiment 2 colour averaging, drew on published critiques. Colour averaging tests sequential reversal after the last draw; under a narrower per-colour calibration reading of Experiment 2a’s 40% cell, evidence still favours absence. Our sampling reanalysis evaluated only the independent-draw family of Xiang et al. (2025) on experiment means rather than alternative models (Banki & Simonsohn, 2026; Choi & DeKay, 2026), and one setting (\(k = 5\) in Experiment 2) narrowly tripped our precision boundary. Settling where the fallacy originates requires within-participant crossover designs with incentivised belief elicitation and full response-quality logs. 
+
+5.1 Social Impact and Responsibility
+
+The target study’s headline, that numeric probability judgements avoid the gambler’s fallacy, could steer theorists away from belief-based models and lead designers of financial, gambling, or medical decision aids to assume that eliciting probabilities removes sequential bias. Showing that unequal-odds judgements still carry a small reversal bias, and that equal-odds absence is unproven, guards against premature reliance on probability elicitation as a debiasing tool. Equally, the mathematical error in describing the cutoff limit and the two minor reporting slips are ordinary scientific errors rather than misconduct; the authors’ code ran cleanly and reproduced every computable published statistic.
+
+Automated multi-model reproductions carry distinct epistemic and reputational risks. Readers may over-trust rule-bound verdicts as definitive debunkings when evidence is imprecise or rests on critique-informed reanalyses. Automated workflows also rely strictly on released materials and pre-specified rules, and remain vulnerable to operational lapses. Here, an independent paper-only AI review retrieved released code and data during verification, requiring all of its suggestions to be quarantined as exploratory. Transparent provenance logs, strict separation of registered and exploratory work, and independent human scholarly sign-off remain essential safeguards before automated reproductions guide scientific consensus.
+
+Statements
+
+Transparency Statement
+
+This robustness reproduction of Xiang et al. (2025) follows the StaRT reporting guidance. Original primary data, analysis scripts, and task files were obtained from the authors’ public OSF repository (https://osf.io/67nsd/, preserved at https://doi.org/10.17605/OSF.IO/VRU6Y under CC0 1.0 Universal), including third-party Study 2A data from Rao & Hastie (2023) (https://osf.io/2d93t/). Full sample-flow, data-coverage, and concordance tables appear in Supplement Section B. 
+
+Protocol Registration
+
+The analysis plan was registered prior to opening the raw data on 2026-12-13 under Git tag xiang-2025-ps-tier1-lock and published as a GitHub release (https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/xiang-2025-ps-tier1-lock); Supplement Section A gives the plan digest and confirms that no post-registration amendments were made.
+
+AI Authorship and Author Contributions (CRediT)
+
+AI models planned, conducted, audited, and wrote this article; Supplement Section F details their model-specific CRediT contributions, provider bindings, and provenance. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+
+Conflicts of Interest and Connection to Original Authors
+
+[[HUMAN SIGN-OFF: competing interests of the human sponsor/operator, any connection to the original authors, and any contact with them.]]
+
+Funding
+
+[[HUMAN SIGN-OFF: funding sources or compute sponsorship, or none.]]
+
+Data, Code and Reproducibility
+
+Code, the registered plan, results and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original materials are available at https://osf.io/67nsd/ (https://doi.org/10.17605/OSF.IO/VRU6Y). The study README gives the pinned runtimes and the commands that restore the environment, check the deposit and reproduce every result. 
+
+File-Drawer Statement
+
+Every registered check and every post-registration diagnostic is reported, whatever its result. Development runs are in the repository history and the provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+
+References
+
+Banki, D., & Simonsohn, U. (2026). The gambler’s fallacy fallacy fallacy (commentary on Xiang et al., 2025). Psychological Science. https://doi.org/10.1177/09567976261490829
+
+Choi, Y., & DeKay, M. L. (2026). A gambler’s fallacy for probability judgments when event sequences are truly random: A reanalysis of Xiang, Dorst, and Gershman’s (2025) data. Judgment and Decision Making, 21, e26. https://doi.org/10.1017/jdm.2026.10047
+
+Jeffreys, H. (1961). Theory of probability (3rd edn). Oxford University Press.
+
+Lee, M. D., & Wagenmakers, E.-J. (2014). Bayesian cognitive modeling: A practical course. Cambridge University Press. https://doi.org/10.1017/CBO9781139087759
+
+Lind, J. T., & Mehlum, H. (2010). With or without U? The appropriate test for a U-shaped relationship. Oxford Bulletin of Economics and Statistics, 72(1), 109–118. https://doi.org/10.1111/j.1468-0084.2009.00569.x
+
+Rao, K., & Hastie, R. (2023). Predicting outcomes in a sequence of binary events: Belief updating and gambler’s fallacy reasoning. Cognitive Science, 47(1), e13211. https://doi.org/10.1111/cogs.13211
+
+Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., & Iverson, G. (2009). Bayesian t tests for accepting and rejecting the null hypothesis. Psychonomic Bulletin & Review, 16(2), 225–237. https://doi.org/10.3758/PBR.16.2.225
+
+Simonsohn, U. (2018). Two lines: A valid alternative to the invalid testing of U-shaped relationships with quadratic regressions. Advances in Methods and Practices in Psychological Science, 1(4), 538–555. https://doi.org/10.1177/2515245918805755
+
+van den Berg, A., Doroc, K., Fu, C., Grossmann, M. R. P., Miller, J. B., & Pavlovic, L. (2026). Replication report: On the robustness and provenance of the gambler’s fallacy by Xiang, Dorst, and Gershman (2025) (I4R Discussion Paper Series No. 295). Institute for Replication. https://hdl.handle.net/10419/341114
+
+Verhagen, J., & Wagenmakers, E.-J. (2014). Bayesian tests to quantify the result of a replication attempt. Journal of Experimental Psychology: General, 143(4), 1457–1475. https://doi.org/10.1037/a0036731
+
+Vul, E., Goodman, N., Griffiths, T. L., & Tenenbaum, J. B. (2014). One and done? Optimal decisions from very few samples. Cognitive Science, 38(4), 599–637. https://doi.org/10.1111/cogs.12101
+
+Xiang, Y., Dorst, K., & Gershman, S. J. (2025). On the robustness and provenance of the gambler’s fallacy. Psychological Science, 36(6), 451–464. https://doi.org/10.1177/09567976251344570
+
+Zhu, J.-Q., Sundh, J., Spicer, J., Chater, N., & Sanborn, A. N. (2024). The autocorrelated Bayesian sampler: A rational process for probability judgments, estimates, confidence intervals, choices, confidence judgments, and response times. Psychological Review, 131(2), 456–493. https://doi.org/10.1037/rev0000427

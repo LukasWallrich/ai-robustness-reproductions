@@ -1,0 +1,4376 @@
+Supplement: Probability judgements under unequal odds show a small gambler’s fallacy in Xiang et al. (2025)
+
+ 
+ 
+ 
+ 
+
+ 
+
+A. Registered Plan and Formal Scorecard
+
+The registered analysis plan is stored in the study repository as the Tier 1 protocol document. Table S 1 records the registration tag, Git commit, UTC timestamp, cryptographic digests of the plan and machine-readable check specification, and the published GitHub release URL. No post-registration amendments were made, no rubric or scoring standard changed after registration, and no third-party software defect required a workaround. Page references in Table S 4 correspond to PDF pages 1–14 of Xiang et al. (2025); published journal pages 451–464 equal PDF page plus 450. 
+
+Table S 1: Registration record and cryptographic digests for the locked analysis plan.
+
+Field
+
+Value
+
+Git tag
+
+xiang-2025-ps-tier1-lock
+
+Commit
+
+36212ca23869f6a50e6e19a126f32292847711d3
+
+Locked (UTC)
+
+2026-12-13T15:02:34.712664+00:00
+
+Plan SHA-256
+
+4bb846745f163688d37f451c1476f1d6b269e97292ef8d5e3e87863e6f8ca944
+
+Checks SHA-256
+
+44f115bcb2b6f45b162a7741cb956c0696c0f3bb6be9ad205d0bd76ac51a1d4a
+
+GitHub release URL
+
+https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/xiang-2025-ps-tier1-lock
+
+Decision-Rule Hierarchy
+
+Every check cell is evaluated mechanically against its registered rule, except the Experiment 1b two-lines shape check, which uses a locked judgement rule applied directly to the credible intervals of both slopes. For directional checks with a same-sample descriptive benchmark equal to 0.5 times the rerun anchor estimate and anchor interval width \(w_0\), a cell holds when the 95% interval lies wholly above zero and the point estimate is at least the benchmark; is weakened (smaller) when the interval lies wholly above zero with an estimate below 0.5 times the anchor; is weakened (uncertain) when the interval includes zero, reaches the benchmark, and has width at most 1.5 times \(w_0\); is unresolved when the interval includes zero, reaches the benchmark, and exceeds 1.5 times \(w_0\); and does not hold when the interval lies wholly below zero or includes zero while excluding the benchmark. For Bayes-factor checks targeting absence, support requires \(\text{BF}_{01} \ge 3\) (\(\text{BF}_{10} \le 1/3\)), non-support requires \(\text{BF}_{10} \ge 3\), and values between \(1/3\) and \(3\) do not discriminate. For Bayes-factor checks targeting presence or mismatch, full support requires \(\text{BF}_{10} \ge 10\) (or \(\ge 3\) for the Experiment 3 versus 1a contrast), weakened support applies between 3 and 10 when the claimed threshold is 10, non-support requires \(\text{BF}_{10} \le 1/3\), and values between \(1/3\) and \(3\) do not discriminate. Any cell failing a required diagnostic gate with no applicable fallback is marked infeasible and scored as unresolved. 
+
+Each leg takes the weakest cell outcome among its required cells. Claim-level ratings in Table S 3 aggregate only core legs in priority order: untested (no core leg), not supported (any core correction fails), sensitivity-overturned (any outcome-blind equally defensible core leg fails), unresolved (any core correction is infeasible or non-discriminating, or all core legs are), qualified (any core leg weakened or any unresolved design threat), and well-supported (all core legs hold with no unresolved threat). Separate legs (changed-estimand checks, diagnostics, and prior-informed equally defensible checks) and retrospective Tier 2 diagnostics never alter claim ratings. Table S 2 links main-text plain check names to internal check, claim, and choice identifiers. 
+
+Table S 2: Crosswalk between main-text plain check names (Table 1) and internal pipeline identifiers, standing, blinding status, and decision thresholds.
+
+Main-text name
+
+Check ID
+
+Choice ID
+
+Claims
+
+Main-text role
+
+Standing
+
+Estimand relation
+
+Blinding
+
+Decision rule and thresholds
+
+Sampling settings
+
+T1-01
+
+B1
+
+C3
+
+Primary
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+Bayes factor (alternative; claimed 10, moderate 3)
+
+Informed prior
+
+T1-02
+
+B4
+
+C1-A, C1-B
+
+Primary
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+Bayes factor (null; claimed 3, moderate 3)
+
+Colour averaging†
+
+T1-03
+
+B5
+
+C1-B, C2-B
+
+Primary
+
+correction
+
+same estimand
+
+prior informed
+
+Bayes factor (null; claimed 3, moderate 3); Bayes factor (alternative; claimed 10, moderate 3)
+
+Bayesian Exp. 3 contrast
+
+T1-04
+
+B6
+
+C4-B
+
+Primary
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+Bayes factor (alternative; claimed 3, moderate 3)
+
+Streak matching
+
+T1-05
+
+B7
+
+C4-B
+
+Sensitivity
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+Directional (0.5× anchor benchmark; positive)
+
+Sample median†
+
+T1-06
+
+B8
+
+C2-A, C2-B, C4-A
+
+Sensitivity
+
+equally defensible
+
+same estimand
+
+prior informed
+
+Directional (0.5× anchor benchmark; positive)
+
+Two-lines test†
+
+T1-07
+
+B9
+
+SC1
+
+Sensitivity
+
+correction
+
+diagnostic
+
+prior informed
+
+Locked judgement (opposite-signed 95% CrIs at vertex knot)
+
+Longer streaks†
+
+T1-08
+
+B10
+
+C1-A, C1-B, C2-A, C2-B, C4-A
+
+Sensitivity
+
+equally defensible
+
+changed estimand
+
+prior informed
+
+Bayes factor (null; claimed 3, moderate 3); Bayes factor (alternative; claimed 10, moderate 3)
+
+Table S 3: Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
+
+Claim
+
+Original claim
+
+Reproduced
+
+Verdict
+
+What was tested
+
+C1-A
+
+Probability judgements about 50/50 IID sequences show no gambler’s fallacy (Experiment 1a).
+
+13 / 13 (+1 unavailable)
+
+Indeterminate
+
+Withstood 0 of 1 core check. Others: absence of a gambler’s fallacy is read from a Bayes factor under an unreported default prior that spreads the alternative over large effects (unresolved). Not testable here: Response quality cannot be screened: timing, comprehension-check attempts and attention records were collected but not released, and constant responding at the base rate is also the calibrated answer; inattentive responding would favour the absence claim; Whether slider reports reflect the beliefs that drive choices cannot be tested: the slider was unincentivised and its hidden thumb started at 60 for P(RED).
+
+C1-B
+
+Probability judgements about 60/40 IID sequences show no consistent gambler’s fallacy (Experiment 2a).
+
+23 / 23 (+1 unavailable)
+
+Not supported
+
+Withstood 1 of 2 core checks: absence of a gambler’s fallacy is read from a Bayes factor under an unreported default prior that spreads the alternative over large effects. Others: separate tests against 60 and 40 in Experiment 2 mix the gambler’s fallacy with any stable preference for one colour (maximising in choices, compression toward 50% in judgements) (did not hold). Not testable here: Response quality cannot be screened: timing, comprehension-check attempts and attention records were collected but not released, and constant responding at the base rate is also the calibrated answer; inattentive responding would favour the absence claim; Whether slider reports reflect the beliefs that drive choices cannot be tested: the slider was unincentivised and its hidden thumb started at 60 for P(RED). Includes 1 prior-critique correction (not outcome-blind to prior published results).
+
+C2-A
+
+Point predictions about 50/50 IID sequences show a gambler’s fallacy (Experiment 1b).
+
+9 / 9
+
+Untested
+
+No eligible check tested this claim: The only shortlisted checks bearing on the Experiment 1b one-sample result (T1-06 median interval, T1-08 streak conditioning) are prior-informed and equally defensible, which the rubric keeps separate; no other threat to this registered result passed both screens, and the registered Wilcoxon test and the added Bayesian t test agree.
+
+C2-B
+
+Point predictions about 60/40 IID sequences show a gambler’s fallacy (Experiment 2b).
+
+18 / 18
+
+Robust
+
+Withstood 1 of 1 core check: separate tests against 60 and 40 in Experiment 2 mix the gambler’s fallacy with any stable preference for one colour (maximising in choices, compression toward 50% in judgements). Includes 1 prior-critique correction (not outcome-blind to prior published results).
+
+C3
+
+Point predictions cannot be reconstructed by sampling from the probability judgements.
+
+12 / 12
+
+Indeterminate
+
+Withstood 0 of 1 core check. Others: the mapping from probability judgement to choice is tested for one cutoff rule and one random tie draw, with the sampling parameter fixed and judged by eye (unresolved). Not testable here: No participant gave both response formats and the two formats were collected as separate, non-randomised cohorts, so the gap between observed and model-generated choices confounds the mapping with the cohort; Mappings outside the sampling family cannot be ruled out, as the authors acknowledge (p. 12); Supplemental Fig. S1 with the other stopping thresholds is not in the packet.
+
+C4-A
+
+With Rao and Hastie’s designed sequences, probability judgements fall below 50% (Experiment 3).
+
+10 / 10 (+1 unavailable)
+
+Untested
+
+No eligible check tested this claim: The only shortlisted checks bearing on the Experiment 3 one-sample result (T1-06 median interval, T1-08 streak conditioning) are prior-informed and equally defensible, which the rubric keeps separate; no other threat to this registered result passed both screens, and the registered Wilcoxon test and the added Bayesian t test agree.
+
+C4-B
+
+Probability judgements differ between Rao and Hastie’s designed sequences and IID sequences: P(repeat) is lower in Experiment 3 than in Experiment 1a.
+
+3 / 3
+
+Indeterminate
+
+Withstood 0 of 1 core check. Others: the Experiment 3 versus Experiment 1a contrast rests on one unregistered Wilcoxon p value, the only contrast reported without a Bayes factor (unresolved). Not testable here: Experiments 1a and 3 were separate collections begun on different dates with no random assignment and no released worker identifiers, so the contrast confounds the sequence type with the cohort.
+
+Table S 4: Focal and secondary claims, PDF page locations (journal page = PDF page + 450), and combination logic. 
+
+Claim
+
+What was claimed
+
+Location
+
+How its parts combine
+
+C1-A
+
+Probability judgements about 50/50 IID sequences show no gambler’s fallacy (Experiment 1a).
+
+p. 8
+
+holds if participant-level P(repeat) in Experiment 1a is not below 50%, with evidence favouring no effect over a gambler’s fallacy
+
+C1-B
+
+Probability judgements about 60/40 IID sequences show no consistent gambler’s fallacy (Experiment 2a).
+
+p. 10
+
+holds if no reliable reduction in P(repeat) after a colour has just occurred appears across the two colour cells of Experiment 2a
+
+C2-A
+
+Point predictions about 50/50 IID sequences show a gambler’s fallacy (Experiment 1b).
+
+p. 8
+
+holds if the participant-level proportion of repeat predictions in Experiment 1b is below 50%
+
+C2-B
+
+Point predictions about 60/40 IID sequences show a gambler’s fallacy (Experiment 2b).
+
+p. 12
+
+holds if repeat predictions in Experiment 2b are reduced after a colour has just occurred
+
+C3
+
+Point predictions cannot be reconstructed by sampling from the probability judgements.
+
+p. 1
+
+holds if no member of the paper’s sampling family reproduces observed point-prediction P(repeat) in every condition of an experiment (Experiment 1: 50%; Experiment 2: 60% and 40%)
+
+C4-A
+
+With Rao and Hastie’s designed sequences, probability judgements fall below 50% (Experiment 3).
+
+p. 10
+
+holds if participant-level P(repeat) in Experiment 3 is below 50%
+
+C4-B
+
+Probability judgements differ between Rao and Hastie’s designed sequences and IID sequences: P(repeat) is lower in Experiment 3 than in Experiment 1a.
+
+p. 11
+
+holds if participant-level P(repeat) is lower in Experiment 3 than in Experiment 1a
+
+SC1
+
+Repeat predictions in Experiment 1b follow a U-shape over terminal streak length.
+
+p. 8
+
+Secondary claim; diagnostic only, no verdict
+
+Table S 5: Full specification of registered checks, standing, estimand relation, and blinding status.
+
+Check
+
+Claims
+
+Threat
+
+Change
+
+Standing
+
+Estimand
+
+Blinding
+
+T1-01
+
+C3
+
+the mapping from probability judgement to choice is tested for one cutoff rule and one random tie draw, with the sampling parameter fixed and judged by eye
+
+evaluate the paper’s sampling rule at k in {1, 2, 5, 10, 20, infinity (cutoff at 50%)} with the median two-sample BF10 over 1,000 replicated Bernoulli draws per condition; cell value is that median for Experiment 1 and the larger of the two condition medians (60%, 40%) for Experiment 2
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-02
+
+C1-A, C1-B
+
+absence of a gambler’s fallacy is read from a Bayes factor under an unreported default prior that spreads the alternative over large effects
+
+replace the Cauchy(0, sqrt(2)/2) alternative with the posterior for delta from the Rao and Hastie bingo data (replication Bayes factor; flat prior, t-statistic likelihood, grid on [-3, 3] with step 1e-4)
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-03
+
+C1-B, C2-B
+
+separate tests against 60 and 40 in Experiment 2 mix the gambler’s fallacy with any stable preference for one colour (maximising in choices, compression toward 50% in judgements)
+
+test the within-participant mean of the two colour-cell deviations, G = (a + b)/2, against 0 with the paper’s pipeline, separately for Experiments 2a and 2b
+
+correction
+
+same estimand
+
+prior informed
+
+T1-04
+
+C4-B
+
+the Experiment 3 versus Experiment 1a contrast rests on one unregistered Wilcoxon p value, the only contrast reported without a Bayes factor
+
+evaluate the contrast with the paper’s own Bayesian two-sample t test: ttestBF(x = Experiment 3 means, y = Experiment 1a means, rscale ‘medium’)
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-05
+
+C4-B
+
+Experiments 3 and 1a differ in the mix of terminal streak lengths, so a difference in 18-trial means can arise with identical judgements per sequence
+
+reweight each Experiment 3 participant’s streak-wise means to the Experiment 1a distribution of streak lengths (1 to 7) and rerun the original two-sample Wilcoxon test with its Hodges-Lehmann shift
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+T1-06
+
+C2-A, C2-B, C4-A
+
+signed-rank results are reported as statements about the median, although the test concerns the centre of symmetry and the data are skewed and discrete
+
+replace the signed-rank location estimate and interval with the sample median and its distribution-free order-statistic 95% interval
+
+equally defensible
+
+same estimand
+
+prior informed
+
+T1-07
+
+SC1
+
+a positive quadratic coefficient is read as a U-shape, although convex monotone relations also produce it and the upper arm rests on about 3% of trials
+
+replace the quadratic in streak length with two lines joined at a locked breakpoint (the integer nearest the vertex of the anchor refit), keeping data, likelihood, priors and random-effects logic
+
+correction
+
+diagnostic
+
+prior informed
+
+T1-08
+
+C1-A, C1-B, C2-A, C2-B, C4-A
+
+every focal test averages all 18 trials, about half of which (two thirds in Experiment 3) end in a streak of 1 and so follow a reversal
+
+rerun the paper’s pipeline on participant means over trials with a terminal streak of at least 2 (in Experiment 2, on the T1-03 contrast computed from those trials)
+
+equally defensible
+
+changed estimand
+
+prior informed
+
+Table S 6: Positions taken on contested original analytical choices before and after viewing results.
+
+Choice
+
+Original choice
+
+Alternative
+
+Claims
+
+Position before results
+
+Final position
+
+Basis
+
+B1
+
+The sampling rule is fixed at k = 5 and compared with the data by eye; only one cutoff model is tested statistically.
+
+evaluate the paper’s sampling rule at k in {1, 2, 5, 10, 20, infinity (cutoff at 50%)} with the median two-sample BF10 over 1,000 replicated Bernoulli draws per condition; cell value is that median for Experiment 1 and the larger of the two condition medians (60%, 40%) for Experiment 2
+
+C3
+
+Equally defensible
+
+Equally defensible
+
+Fixing k = 5 by citation to Zhu et al. (2024) and testing one cutoff model statistically while inspecting the sampling model visually is a defensible heuristic for a single published parameterisation, whereas testing a locked grid of k on a common Bayesian metric is a principled multiverse alternative; Supplemental Fig. S1 is absent from the release, so no condition to change the provisional position is met.
+
+B2
+
+The thresholding model cuts at the ground truth and is described as the infinite-sample limit of the sampling rule.
+
+—
+
+C3
+
+Error
+
+Error
+
+Describing a ground-truth cutoff as effectively drawing an infinite number of samples from the paper’s symmetric optional-stopping rule is mathematically false for asymmetric base rates (60/40): the exact absorption probability converges to a step function at 50%, not at 60% or 40%, assigning opposite binary predictions to probability judgements between 40% and 60% (the two cutoffs coincide only in Experiment 1).
+
+B3
+
+Judgements equal to the ground truth are resolved by one random draw on a seed path shared with earlier MCMC calls, with no Monte Carlo error reported.
+
+—
+
+C3
+
+Inferior
+
+Inferior
+
+Resolving exact ties with a single random draw inherited from an earlier MCMC RNG stream without reporting Monte Carlo error adds avoidable stochastic noise to a deterministic model comparison; replicated draws or exact expectations are strictly stronger standard practice.
+
+B4
+
+Absence of an effect is read from a Bayes factor under the unreported default Cauchy prior.
+
+replace the Cauchy(0, sqrt(2)/2) alternative with the posterior for delta from the Rao and Hastie bingo data (replication Bayes factor; flat prior, t-statistic likelihood, grid on [-3, 3] with step 1e-4)
+
+C1-A, C1-B
+
+Equally defensible
+
+Equally defensible
+
+The default JZS Cauchy(0, sqrt(2)/2) prior is a widely recognised default convention (though leaving it unreported is an omission), whereas a replication Bayes factor calibrated to the Rao–Hastie bingo posterior is the standard method for testing absence against a specific prior benchmark; both have legitimate methodological rationales and trade-offs.
+
+B5
+
+In Experiment 2, P(repeat) is tested against 60 and against 40 in separate colour cells.
+
+test the within-participant mean of the two colour-cell deviations, G = (a + b)/2, against 0 with the paper’s pipeline, separately for Experiments 2a and 2b
+
+C1-B, C2-B
+
+Inferior
+
+Inferior
+
+Testing Experiment 2 P(repeat) separately against 60% and 40% confounds reversal after the last draw (G) with any stable colour preference (S) by exact algebraic identity (G + S and G - S), so a sequence-independent participant with nonzero S rejects both registered tests. Averaging the two deviations within participant (G) cancels S without modelling assumptions and directly estimates the paper’s own definition of the gambler’s fallacy.
+
+B6
+
+The Experiment 3 versus Experiment 1a contrast is evaluated by a Wilcoxon p value alone.
+
+evaluate the contrast with the paper’s own Bayesian two-sample t test: ttestBF(x = Experiment 3 means, y = Experiment 1a means, rscale ‘medium’)
+
+C4-B
+
+Equally defensible
+
+Equally defensible
+
+Reporting a two-sample Wilcoxon p value is standard frequentist practice, while applying the paper’s own default Bayesian t test achieves internal consistency with every other contrast in the paper; because the Exp 3 versus Exp 1a contrast was unregistered and neither test is invalid, the two reporting choices are equally defensible.
+
+B7
+
+Experiments 3 and 1a are compared on 18-trial means although their mixes of terminal streak lengths differ.
+
+reweight each Experiment 3 participant’s streak-wise means to the Experiment 1a distribution of streak lengths (1 to 7) and rerun the original two-sample Wilcoxon test with its Hodges-Lehmann shift
+
+C4-B
+
+Equally defensible
+
+Equally defensible
+
+Comparing 18-trial participant means answers whether Rao and Hastie’s full presentation protocol yields lower judgements than IID sequences, whereas reweighting to a common streak-length distribution isolates whether judgements differ for the same terminal streak length; the two target distinct but defensible estimands.
+
+B8
+
+Signed-rank test results are reported as statements about the median.
+
+replace the signed-rank location estimate and interval with the sample median and its distribution-free order-statistic 95% interval
+
+C2-A, C2-B, C4-A
+
+Equally defensible
+
+Equally defensible
+
+The one-sample Wilcoxon signed-rank test is a standard nonparametric location test for focal claims about central tendency, whereas an order-statistic interval targets the literal population median without requiring symmetry; while describing signed-rank results as statements about the median is imprecise under skew and discreteness, the test choice itself is equally defensible for location claims.
+
+B9
+
+A U-shape is inferred from a positive quadratic coefficient.
+
+replace the quadratic in streak length with two lines joined at a locked breakpoint (the integer nearest the vertex of the anchor refit), keeping data, likelihood, priors and random-effects logic
+
+SC1
+
+Inferior
+
+Inferior
+
+A positive quadratic coefficient does not establish a U-shaped relation because convex monotone relations also yield positive quadratic terms (Simonsohn, 2018; Lind & Mehlum, 2010); a two-lines test directly testing opposite-signed slopes on either side of a locked breakpoint is a strictly stronger standard test of non-monotonicity and proved well-identified on these eight discrete streak lengths.
+
+B10
+
+Every focal test averages all 18 trials, including those ending in a streak of 1.
+
+rerun the paper’s pipeline on participant means over trials with a terminal streak of at least 2 (in Experiment 2, on the T1-03 contrast computed from those trials)
+
+C1-A, C1-B, C2-A, C2-B, C4-A
+
+Equally defensible
+
+Equally defensible
+
+Averaging all 18 trials was preregistered and measures overall repetition probability across complete sequences, whereas conditioning on trials ending in a run of length at least two isolates responses following a repeated event; both operationalisations are defensible and target distinct estimands.
+
+B. Sample Flow, Concordance Tolerances, and Value-by-Value Audit
+
+All original R scripts ran natively and unmodified under R 4.5.3 using the pinned package library restored from the 5 June 2025 Posit Package Manager CRAN snapshot (execution mode native; zero upstream lines edited; zero third-party software bugs). No primary analysis dataset was restricted or exempted. Three recruitment-count targets in the Method sections (n-e1-method, n-e2-method, n-e3-method) are unavailable from the public OSF deposit because MTurk recruitment, enrolment, dropout, timing, comprehension-attempt, and attention-check logs were not released. Table S 7 summarises sample flow and released data coverage across all datasets. 
+
+Table S 7: Sample flow and data-coverage boundary across all released datasets.
+
+Dataset
+
+Recruited (logged)
+
+Completed N
+
+Trials per N
+
+Total trials
+
+Missing fields
+
+Unreleased source records
+
+Experiment 1a (50/50 judgements)
+
+Unavailable
+
+150
+
+18
+
+2,700
+
+0
+
+Enrolment, dropout, timing, comprehension attempts, attention checks
+
+Experiment 1b (50/50 choices)
+
+Unavailable
+
+150
+
+18
+
+2,700
+
+0
+
+Enrolment, dropout, timing, comprehension attempts, attention checks
+
+Experiment 2a (60/40 judgements)
+
+Unavailable
+
+150
+
+18
+
+2,700
+
+0
+
+Enrolment, dropout, timing, comprehension attempts, attention checks
+
+Experiment 2b (60/40 choices)
+
+Unavailable
+
+150
+
+18
+
+2,700
+
+0
+
+Enrolment, dropout, timing, comprehension attempts, attention checks
+
+Experiment 3 (Rao–Hastie judgements)
+
+Unavailable
+
+150
+
+18
+
+2,700
+
+0
+
+Enrolment, dropout, timing, comprehension attempts, attention checks
+
+Rao & Hastie (2023) Study 2A bingo50
+
+External deposit
+
+56
+
+18
+
+1,008
+
+0
+
+Unknown-rate conditions (not used in focal claims)
+
+Concordance Tolerances and Summary
+
+Printed values with \(d\) decimal places are classified as exact at printed precision when the absolute difference does not exceed \(0.5 \times 10^{-d}\) (or satisfies a printed inequality such as \(\text{BF}_{10} > 1{,}000\)). For stochastic quantities (MCMC posterior quantiles and random tie draws), agreement within tolerance extends that rounding half-unit by \(3 \times \text{MCSE}\) against the paper (or \(3 \times \sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}\) between two reruns). Values outside tolerance with the same sign and inferential conclusion, and within the larger of 5% or one printed unit, are classified as minor deviations. Table S 8 partitions numerical agreement from diagnostic eligibility across all three comparison pairs. Against the original-code rerun, all 88 of 88 computable targets match within printed rounding intervals with 0 convergence flags. Against the independent recode (which uses completed-panel counts as proxies for the three recruitment statements under the authors’ no-exclusions statement), 90 of 91 targets match within tolerance (81 within printed rounding), with one minor deviation on the Experiment 2b minority-colour lower credible bound (e2b40-delta-lo, printed −0.95, original-code rerun −0.9502, recode −0.9428), explained by posterior-sampling variation in Section D. 
+
+Table S 8: Summary of numerical agreement, diagnostic flags, and unavailable source records across comparison pairs.
+
+Comparison
+
+Computable
+
+Exact (printed)
+
+Exact (within tolerance)
+
+Minor deviation
+
+Material discrepancy
+
+Diagnostic flags
+
+Unavailable records
+
+Paper vs. original R code
+
+88
+
+88
+
+88
+
+0
+
+0
+
+0
+
+3
+
+Paper vs. independent recode
+
+91
+
+81
+
+90
+
+1
+
+0
+
+0
+
+0
+
+Original R code vs. recode
+
+88
+
+77
+
+88
+
+0
+
+0
+
+0
+
+3
+
+Table S 9: Complete value-by-value concordance of all 91 reported targets against the unmodified original R scripts and the independent recode.
+
+Value
+
+Reported
+
+Original code
+
+Recode
+
+Reported vs original code
+
+Reported vs recode
+
+Attributed cause
+
+e1a-bf10: Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 50%, Experiment 1a (probability judgments, 50% generator)
+
+0.248
+
+0.248
+
+0.248
+
+Exact
+
+Exact
+
+—
+
+e1a-delta: posterior median of standardized effect size delta from the Bayesian one-sample t test against 50%, Experiment 1a (probability judgments, 50% generator)
+
+−0.11
+
+−0.114
+
+−0.114
+
+Exact
+
+Exact
+
+—
+
+e1a-delta-hi: upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 1a (probability judgments, 50% generator)
+
+0.05
+
+0.048
+
+0.044
+
+Exact
+
+Exact
+
+—
+
+e1a-delta-lo: lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 1a (probability judgments, 50% generator)
+
+−0.27
+
+−0.269
+
+−0.273
+
+Exact
+
+Exact
+
+—
+
+e1a-lillie-d: Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 1a (probability judgments, 50% generator)
+
+0.15
+
+0.155
+
+0.155
+
+Exact
+
+Exact
+
+—
+
+e1a-lillie-p: p value of the Lilliefors normality test, Experiment 1a (probability judgments, 50% generator)
+
+< .001
+
+2.07e-09
+
+2.07e-09
+
+Exact
+
+Exact
+
+—
+
+e1a-wsr-p: p value of the one-sample Wilcoxon signed-rank test against 50%, Experiment 1a (probability judgments, 50% generator)
+
+.304
+
+0.304
+
+0.304
+
+Exact
+
+Exact
+
+—
+
+e1a-wsr-r: effect size r reported with the one-sample Wilcoxon signed-rank test against 50%, Experiment 1a (probability judgments, 50% generator)
+
+.08
+
+0.084
+
+0.084
+
+Exact
+
+Exact
+
+—
+
+e1a-wsr-z: Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 50%, Experiment 1a (probability judgments, 50% generator)
+
+−1.03
+
+−1.028
+
+−1.028
+
+Exact
+
+Exact
+
+—
+
+e1b-bf10: Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 50%, Experiment 1b (point predictions, 50% generator)
+
+BF10 > 1,000
+
+3490950.825
+
+3490950.825
+
+Exact
+
+Exact
+
+—
+
+e1b-delta: posterior median of standardized effect size delta from the Bayesian one-sample t test against 50%, Experiment 1b (point predictions, 50% generator)
+
+−0.51
+
+−0.507
+
+−0.508
+
+Exact
+
+Exact
+
+—
+
+e1b-delta-hi: upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 1b (point predictions, 50% generator)
+
+−0.34
+
+−0.336
+
+−0.339
+
+Exact
+
+Exact
+
+—
+
+e1b-delta-lo: lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 1b (point predictions, 50% generator)
+
+−0.68
+
+−0.682
+
+−0.679
+
+Exact
+
+Exact
+
+—
+
+e1b-lillie-d: Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 1b (point predictions, 50% generator)
+
+0.11
+
+0.114
+
+0.114
+
+Exact
+
+Exact
+
+—
+
+e1b-lillie-p: p value of the Lilliefors normality test, Experiment 1b (point predictions, 50% generator)
+
+< .001
+
+6.57e-05
+
+6.57e-05
+
+Exact
+
+Exact
+
+—
+
+e1b-wsr-p: p value of the one-sample Wilcoxon signed-rank test against 50%, Experiment 1b (point predictions, 50% generator)
+
+< .001
+
+2.63e-08
+
+2.63e-08
+
+Exact
+
+Exact
+
+—
+
+e1b-wsr-r: effect size r reported with the one-sample Wilcoxon signed-rank test against 50%, Experiment 1b (point predictions, 50% generator)
+
+.45
+
+0.454
+
+0.454
+
+Exact
+
+Exact
+
+—
+
+e1b-wsr-z: Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 50%, Experiment 1b (point predictions, 50% generator)
+
+−5.56
+
+−5.564
+
+−5.564
+
+Exact
+
+Exact
+
+—
+
+e2a40-bf10: Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 40%, Experiment 2a (probability judgments), trials ending in the 40% color
+
+0.148
+
+0.148
+
+0.148
+
+Exact
+
+Exact
+
+—
+
+e2a40-delta: posterior median of standardized effect size delta from the Bayesian one-sample t test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color
+
+−0.08
+
+−0.080
+
+−0.079
+
+Exact
+
+Exact
+
+—
+
+e2a40-delta-hi: upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color
+
+0.08
+
+0.078
+
+0.079
+
+Exact
+
+Exact
+
+—
+
+e2a40-delta-lo: lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color
+
+−0.24
+
+−0.236
+
+−0.238
+
+Exact
+
+Exact
+
+—
+
+e2a40-lillie-d: Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 2a (probability judgments), trials ending in the 40% color
+
+0.10
+
+0.101
+
+0.101
+
+Exact
+
+Exact
+
+—
+
+e2a40-lillie-p: p value of the Lilliefors normality test, Experiment 2a (probability judgments), trials ending in the 40% color
+
+< .001
+
+7.91e-04
+
+7.91e-04
+
+Exact
+
+Exact
+
+—
+
+e2a40-mean: mean participant-level P(repeat), Experiment 2a, trials ending in the 40% color
+
+39.04%
+
+39.036
+
+39.036
+
+Exact
+
+Exact
+
+—
+
+e2a40-median: median participant-level P(repeat), Experiment 2a, trials ending in the 40% color
+
+38.31%
+
+38.310
+
+38.310
+
+Exact
+
+Exact
+
+—
+
+e2a40-wsr-p: p value of the one-sample Wilcoxon signed-rank test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color
+
+.076
+
+0.076
+
+0.076
+
+Exact
+
+Exact
+
+—
+
+e2a40-wsr-r: effect size r reported with the one-sample Wilcoxon signed-rank test against 40%, Experiment 2a (probability judgments), trials ending in the 40% color
+
+.14
+
+0.145
+
+0.145
+
+Exact
+
+Exact
+
+—
+
+e2a40-wsr-z: Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 40%, Experiment 2a (probability judgments), trials ending in the 40% color
+
+−1.77
+
+−1.775
+
+−1.775
+
+Exact
+
+Exact
+
+—
+
+e2a60-bf10: Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 60%, Experiment 2a (probability judgments), trials ending in the 60% color
+
+421.921
+
+421.921
+
+421.921
+
+Exact
+
+Exact
+
+—
+
+e2a60-delta: posterior median of standardized effect size delta from the Bayesian one-sample t test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color
+
+−0.34
+
+−0.341
+
+−0.342
+
+Exact
+
+Exact
+
+—
+
+e2a60-delta-hi: upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color
+
+−0.18
+
+−0.177
+
+−0.178
+
+Exact
+
+Exact
+
+—
+
+e2a60-delta-lo: lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color
+
+−0.50
+
+−0.501
+
+−0.505
+
+Exact
+
+Exact
+
+—
+
+e2a60-lillie-d: Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 2a (probability judgments), trials ending in the 60% color
+
+0.12
+
+0.120
+
+0.120
+
+Exact
+
+Exact
+
+—
+
+e2a60-lillie-p: p value of the Lilliefors normality test, Experiment 2a (probability judgments), trials ending in the 60% color
+
+< .001
+
+1.63e-05
+
+1.63e-05
+
+Exact
+
+Exact
+
+—
+
+e2a60-mean: mean participant-level P(repeat), Experiment 2a, trials ending in the 60% color
+
+55.47%
+
+55.475
+
+55.475
+
+Exact
+
+Exact
+
+—
+
+e2a60-median: median participant-level P(repeat), Experiment 2a, trials ending in the 60% color
+
+58.25%
+
+58.253
+
+58.253
+
+Exact
+
+Exact
+
+—
+
+e2a60-wsr-p: p value of the one-sample Wilcoxon signed-rank test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color
+
+< .001
+
+2.65e-04
+
+2.65e-04
+
+Exact
+
+Exact
+
+—
+
+e2a60-wsr-r: effect size r reported with the one-sample Wilcoxon signed-rank test against 60%, Experiment 2a (probability judgments), trials ending in the 60% color
+
+.30
+
+0.298
+
+0.298
+
+Exact
+
+Exact
+
+—
+
+e2a60-wsr-z: Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 60%, Experiment 2a (probability judgments), trials ending in the 60% color
+
+−3.65
+
+−3.647
+
+−3.647
+
+Exact
+
+Exact
+
+—
+
+e2b40-bf10: Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 40%, Experiment 2b (point predictions), trials ending in the 40% color
+
+BF10 > 1,000
+
+88183343116541.188
+
+88183343116541.188
+
+Exact
+
+Exact
+
+—
+
+e2b40-delta: posterior median of standardized effect size delta from the Bayesian one-sample t test against 40%, Experiment 2b (point predictions), trials ending in the 40% color
+
+−0.76
+
+−0.762
+
+−0.761
+
+Exact
+
+Exact
+
+—
+
+e2b40-delta-hi: upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 40%, Experiment 2b (point predictions), trials ending in the 40% color
+
+−0.58
+
+−0.575
+
+−0.581
+
+Exact
+
+Exact
+
+—
+
+e2b40-delta-lo: lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 40%, Experiment 2b (point predictions), trials ending in the 40% color
+
+−0.95
+
+−0.950
+
+−0.943
+
+Exact
+
+Minor deviation
+
+Changing only posterior simulation on the same centred data and fitted model recovered both rerun limits. The native limit rounds to the published value. The authors’ original draws are unavailable.
+
+e2b40-lillie-d: Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 2b (point predictions), trials ending in the 40% color
+
+0.21
+
+0.208
+
+0.208
+
+Exact
+
+Exact
+
+—
+
+e2b40-lillie-p: p value of the Lilliefors normality test, Experiment 2b (point predictions), trials ending in the 40% color
+
+< .001
+
+1.35e-17
+
+1.35e-17
+
+Exact
+
+Exact
+
+—
+
+e2b40-wsr-p: p value of the one-sample Wilcoxon signed-rank test against 40%, Experiment 2b (point predictions), trials ending in the 40% color
+
+< .001
+
+3.66e-14
+
+3.66e-14
+
+Exact
+
+Exact
+
+—
+
+e2b40-wsr-r: effect size r reported with the one-sample Wilcoxon signed-rank test against 40%, Experiment 2b (point predictions), trials ending in the 40% color
+
+.62
+
+0.618
+
+0.618
+
+Exact
+
+Exact
+
+—
+
+e2b40-wsr-z: Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 40%, Experiment 2b (point predictions), trials ending in the 40% color
+
+−7.57
+
+−7.572
+
+−7.572
+
+Exact
+
+Exact
+
+—
+
+e2b60-bf10: Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 60%, Experiment 2b (point predictions), trials ending in the 60% color
+
+0.149
+
+0.149
+
+0.149
+
+Exact
+
+Exact
+
+—
+
+e2b60-delta: posterior median of standardized effect size delta from the Bayesian one-sample t test against 60%, Experiment 2b (point predictions), trials ending in the 60% color
+
+−0.08
+
+−0.079
+
+−0.080
+
+Exact
+
+Exact
+
+—
+
+e2b60-delta-hi: upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 60%, Experiment 2b (point predictions), trials ending in the 60% color
+
+0.08
+
+0.080
+
+0.078
+
+Exact
+
+Exact
+
+—
+
+e2b60-delta-lo: lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 60%, Experiment 2b (point predictions), trials ending in the 60% color
+
+−0.24
+
+−0.238
+
+−0.237
+
+Exact
+
+Exact
+
+—
+
+e2b60-lillie-d: Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 2b (point predictions), trials ending in the 60% color
+
+0.14
+
+0.142
+
+0.142
+
+Exact
+
+Exact
+
+—
+
+e2b60-lillie-p: p value of the Lilliefors normality test, Experiment 2b (point predictions), trials ending in the 60% color
+
+< .001
+
+7.11e-08
+
+7.11e-08
+
+Exact
+
+Exact
+
+—
+
+e2b60-wsr-p: p value of the one-sample Wilcoxon signed-rank test against 60%, Experiment 2b (point predictions), trials ending in the 60% color
+
+.341
+
+0.341
+
+0.341
+
+Exact
+
+Exact
+
+—
+
+e2b60-wsr-r: effect size r reported with the one-sample Wilcoxon signed-rank test against 60%, Experiment 2b (point predictions), trials ending in the 60% color
+
+.08
+
+0.078
+
+0.078
+
+Exact
+
+Exact
+
+—
+
+e2b60-wsr-z: Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 60%, Experiment 2b (point predictions), trials ending in the 60% color
+
+−0.95
+
+−0.952
+
+−0.952
+
+Exact
+
+Exact
+
+—
+
+e3-bf10: Bayes factor BF10 of the Bayesian one-sample t test of mean P(repeat) against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+273.609
+
+273.609
+
+273.609
+
+Exact
+
+Exact
+
+—
+
+e3-delta: posterior median of standardized effect size delta from the Bayesian one-sample t test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+−0.33
+
+−0.330
+
+−0.332
+
+Exact
+
+Exact
+
+—
+
+e3-delta-hi: upper bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+−0.17
+
+−0.168
+
+−0.170
+
+Exact
+
+Exact
+
+—
+
+e3-delta-lo: lower bound of the 95% credible interval for delta, Bayesian one-sample t test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+−0.50
+
+−0.495
+
+−0.495
+
+Exact
+
+Exact
+
+—
+
+e3-lillie-d: Lilliefors (Kolmogorov-Smirnov) normality test statistic D for participant-level P(repeat), Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+0.12
+
+0.123
+
+0.123
+
+Exact
+
+Exact
+
+—
+
+e3-lillie-p: p value of the Lilliefors normality test, Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+< .001
+
+9.1e-06
+
+9.1e-06
+
+Exact
+
+Exact
+
+—
+
+e3-pct-below40: percentage of Experiment 3 participants whose P(repeat) was below 40%
+
+7.33%
+
+7.333
+
+7.333
+
+Exact
+
+Exact
+
+—
+
+e3-wsr-p: p value of the one-sample Wilcoxon signed-rank test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+< .001
+
+5.82e-05
+
+5.82e-05
+
+Exact
+
+Exact
+
+—
+
+e3-wsr-r: effect size r reported with the one-sample Wilcoxon signed-rank test against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+.33
+
+0.328
+
+0.328
+
+Exact
+
+Exact
+
+—
+
+e3-wsr-z: Z statistic of the one-sample Wilcoxon signed-rank test of P(repeat) against 50%, Experiment 3 (probability judgments, Rao and Hastie sequences)
+
+−4.02
+
+−4.020
+
+−4.020
+
+Exact
+
+Exact
+
+—
+
+e3vs1a-wsr-p: p value of the two-sample Wilcoxon test, Experiment 3 vs Experiment 1a
+
+.025
+
+0.025
+
+0.025
+
+Exact
+
+Exact
+
+—
+
+e3vs1a-wsr-r: effect size r of the two-sample Wilcoxon test, Experiment 3 vs Experiment 1a
+
+.13
+
+0.130
+
+0.130
+
+Exact
+
+Exact
+
+—
+
+e3vs1a-wsr-z: Z statistic of the two-sample Wilcoxon test comparing P(repeat) between Experiment 3 and Experiment 1a
+
+−2.25
+
+−2.247
+
+−2.247
+
+Exact
+
+Exact
+
+—
+
+n-e1-intro: combined sample size of Experiments 1a and 1b, introduction
+
+300
+
+300
+
+300
+
+Exact
+
+Exact
+
+—
+
+n-e1-method: participants recruited for each of Experiments 1a and 1b, Method
+
+150
+
+—
+
+150
+
+source record unavailable
+
+Exact
+
+The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
+
+n-e1-results: sample size per experiment stated in Experiments 1a and 1b Results
+
+150
+
+150
+
+150
+
+Exact
+
+Exact
+
+—
+
+n-e2-intro: combined sample size of Experiments 2a and 2b, introduction
+
+300
+
+300
+
+300
+
+Exact
+
+Exact
+
+—
+
+n-e2-method: participants recruited for each of Experiments 2a and 2b, Method
+
+150
+
+—
+
+150
+
+source record unavailable
+
+Exact
+
+The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
+
+n-e3-method: participants recruited for Experiment 3, Method
+
+150
+
+—
+
+150
+
+source record unavailable
+
+Exact
+
+The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
+
+n-per-exp-intro-p3: participants per experiment, Experiments 1a and 1b introductory text
+
+150
+
+150
+
+150
+
+Exact
+
+Exact
+
+—
+
+n-total-abstract: total number of participants across all experiments, abstract
+
+750
+
+750
+
+750
+
+Exact
+
+Exact
+
+—
+
+thr1-bf10: BF10 of the Bayesian t test comparing observed point-prediction P(repeat) with the thresholding model’s P(repeat) derived from probability judgments, Experiment 1b vs model from Experiment 1a (50%)
+
+21.514
+
+21.514
+
+93.828
+
+Exact
+
+Exact
+
+—
+
+thr1-delta: posterior median of effect size delta, observed vs thresholding-model P(repeat), Experiment 1b vs model from Experiment 1a (50%)
+
+−0.37
+
+−0.366
+
+−0.417
+
+Exact
+
+Exact
+
+—
+
+thr1-delta-hi: upper bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 1b vs model from Experiment 1a (50%)
+
+−0.14
+
+−0.139
+
+−0.194
+
+Exact
+
+Exact
+
+—
+
+thr1-delta-lo: lower bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 1b vs model from Experiment 1a (50%)
+
+−0.59
+
+−0.586
+
+−0.645
+
+Exact
+
+Exact
+
+—
+
+thr2-40-bf10: BF10 of the Bayesian t test comparing observed point-prediction P(repeat) with the thresholding model’s P(repeat) derived from probability judgments, Experiment 2b vs model from Experiment 2a, 40% color
+
+BF10 > 1,000
+
+576058.075
+
+636019.805
+
+Exact
+
+Exact
+
+—
+
+thr2-40-delta: posterior median of effect size delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 40% color
+
+−0.65
+
+−0.653
+
+−0.652
+
+Exact
+
+Exact
+
+—
+
+thr2-40-delta-hi: upper bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 40% color
+
+−0.42
+
+−0.421
+
+−0.421
+
+Exact
+
+Exact
+
+—
+
+thr2-40-delta-lo: lower bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 40% color
+
+−0.88
+
+−0.884
+
+−0.885
+
+Exact
+
+Exact
+
+—
+
+thr2-60-bf10: BF10 of the Bayesian t test comparing observed point-prediction P(repeat) with the thresholding model’s P(repeat) derived from probability judgments, Experiment 2b vs model from Experiment 2a, 60% color
+
+2.097
+
+2.097
+
+2.741
+
+Exact
+
+Exact
+
+—
+
+thr2-60-delta: posterior median of effect size delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 60% color
+
+0.27
+
+0.269
+
+0.282
+
+Exact
+
+Exact
+
+—
+
+thr2-60-delta-hi: upper bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 60% color
+
+0.50
+
+0.495
+
+0.505
+
+Exact
+
+Exact
+
+—
+
+thr2-60-delta-lo: lower bound of the 95% credible interval for delta, observed vs thresholding-model P(repeat), Experiment 2b vs model from Experiment 2a, 60% color
+
+0.05
+
+0.046
+
+0.059
+
+Exact
+
+Exact
+
+—
+
+C. Full Results, Diagnostics, and Operational Specifications of Registered Checks
+
+Table S 10 presents every comparison in every registered check alongside its saved estimate, route, and label. All 8 checks executed to completion under the locked protocol (checks digest matching Table S 1). No statistical fallback (F1) was triggered in any check: the only completed-fit gate failure occurred on the simulation-mean cross-check (Gate 2) of T1-01 at Experiment 2, \(k = 5\), which had no fallback and therefore rendered that cell infeasible under the locked rule. During execution, the first run of T1-07 received a SIGTERM interruption and remained pending until resumed with the identical locked specification and seed (seed = 1). All Wilcoxon bootstrap equivalence optimisations and compiled Stan model reuse were audited and verified bit-for-bit identical to standard calls. 
+
+Table S 10: Every comparison across all registered checks (T1-01–T1-08). Computed labels follow mechanically from saved estimates and registered rules; the single judged cell (T1-07-SC1) is marked.
+
+Check
+
+Comparison
+
+Original analysis rerun
+
+Alternative
+
+Evidence
+
+Label
+
+Basis
+
+T1-01-C3
+
+exp1 k1
+
+BF₁₀ = 21.51
+
+BF₁₀ = 3442.46
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp1 k2
+
+BF₁₀ = 21.51
+
+BF₁₀ = 1065.35
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp1 k5
+
+BF₁₀ = 21.51
+
+BF₁₀ = 302.32
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp1 k10
+
+BF₁₀ = 21.51
+
+BF₁₀ = 130.14
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp1 k20
+
+BF₁₀ = 21.51
+
+BF₁₀ = 74.35
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp1 kinf
+
+BF₁₀ = 21.51
+
+BF₁₀ = 60.25
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp2 k1
+
+BF₁₀ = 576058.08
+
+BF₁₀ = 29339358.74
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp2 k2
+
+BF₁₀ = 576058.08
+
+BF₁₀ = 287.77
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp2 k5
+
+BF₁₀ = 576058.08
+
+BF₁₀ = 7.91
+
+Simulation disagrees with integrated expectation
+
+indeterminate
+
+computed
+
+T1-01-C3
+
+exp2 k10
+
+BF₁₀ = 576058.08
+
+BF₁₀ = 93.51
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp2 k20
+
+BF₁₀ = 576058.08
+
+BF₁₀ = 188.77
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+exp2 kinf
+
+BF₁₀ = 576058.08
+
+BF₁₀ = 152.46
+
+primary
+
+holds
+
+computed
+
+T1-02-C1-A
+
+exp1a
+
+BF₁₀ = 0.25
+
+BF₁₀ = 0.44
+
+primary
+
+indeterminate
+
+computed
+
+T1-02-C1-B
+
+exp2a 40
+
+BF₁₀ = 0.15
+
+BF₁₀ = 0.18
+
+primary
+
+holds
+
+computed
+
+T1-03-C1-B
+
+exp2a common
+
+BF₁₀ = 0.15
+
+BF₁₀ = 1751.84
+
+primary
+
+does not hold
+
+computed
+
+T1-03-C2-B
+
+exp2b common
+
+BF₁₀ = 88183343116541.19
+
+BF₁₀ = 180273449793.08
+
+primary
+
+holds
+
+computed
+
+T1-04-C4-B
+
+exp3 vs exp1a
+
+BF₁₀ = 4.03
+
+BF₁₀ = 0.56
+
+primary
+
+indeterminate
+
+computed
+
+T1-05-C4-B
+
+reweighted
+
+0.78 [0.06, 1.94]
+
+1.41 [0.43, 2.75]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2-A
+
+exp1b median
+
+11.11 [8.33, 13.89]
+
+11.11 [5.56, 11.11]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2-B
+
+exp2b40 median
+
+21.25 [15.00, 25.71]
+
+22.58 [17.78, 27.50]
+
+primary
+
+holds
+
+computed
+
+T1-06-C4-A
+
+exp3 median
+
+1.53 [0.75, 2.39]
+
+0.33 [0.11, 1.83]
+
+primary
+
+weakened (smaller)
+
+computed
+
+T1-07-SC1
+
+two lines
+
+—
+
+—
+
+primary
+
+holds
+
+judgement
+
+T1-08-C1-A
+
+exp1a streak2plus
+
+BF₁₀ = 0.25
+
+BF₁₀ = 0.76
+
+primary
+
+indeterminate
+
+computed
+
+T1-08-C1-B
+
+exp2a streak2plus
+
+BF₁₀ = 0.15
+
+BF₁₀ = 223712.50
+
+primary
+
+does not hold
+
+computed
+
+T1-08-C2-A
+
+exp1b streak2plus
+
+BF₁₀ = 3490950.82
+
+BF₁₀ = 1182101086.12
+
+primary
+
+holds
+
+computed
+
+T1-08-C2-B
+
+exp2b streak2plus
+
+BF₁₀ = 88183343116541.19
+
+BF₁₀ = 1043568769738834.00
+
+primary
+
+holds
+
+computed
+
+T1-08-C4-A
+
+exp3 streak2plus
+
+BF₁₀ = 273.61
+
+BF₁₀ = 1.16
+
+primary
+
+indeterminate
+
+computed
+
+Operational Specifications and Auxiliary Diagnostics
+
+Sampling Family and Tie-Lottery Diagnostics (T1-01)
+
+The authors’ optional-stopping sampling rule draws independent Bernoulli(\(x\)) samples until one outcome leads by \(k\) samples, yielding exact absorption probability \(\pi_k(x) = x^k / [x^k + (1 - x)^k]\) with \(\pi_k(0) = 0\), \(\pi_k(1) = 1\), and infinite-sample limit \(\pi_\infty(x) = 1\) if \(x > 0.5\), \(0\) if \(x < 0.5\), and \(0.5\) if \(x = 0.5\). Pre-data backend verification against a verbatim copy of the authors’ decision_rule function (\(10^5\) draws, set.seed(1)) matched the closed form at all 9 test points (\(x \in \{0.3, 0.5, 0.6\}\), \(k \in \{1, 2, 5\}\); maximum absolute error 0.00216 \(\le 0.005\)). Each grid value (\(k \in \{1, 2, 5, 10, 20, \infty\}\)) drew 1,000 replicated binary choice sets across the 5,400 Experiment 1a and 2a probability trials (seed stride 100,000), aggregated to participant means, and computed two-sample ttestBF(..., rscale = "medium") against observed Experiment 1b and 2b choices, with 2,000 paired bootstrap resamples (set.seed(3)) for Monte Carlo intervals. Table S 11 gives full per-condition results, integrated expectations, and Gate 2 cross-checks. At Experiment 2, \(k = 5\) (40% colour), the simulated model mean (24.9383) differed from the integrated expectation (24.8521) by 0.08623 (3.0146 empirical MCSE > 3.0), while the bootstrap precision gate passed (BF₁₀ = 7.91, 95% MC CI [7.64, 8.26]), leaving Fallback F1 untriggered and the cell infeasible. 
+
+Across 1,000 replicated tie-break draws (seed base 700,000) of Xiang et al. (2025)’s exact ground-truth cutoff rule, exact ties occurred on 12.0% of Experiment 1a trials (median BF₁₀ = 58.9, 95% range [18.8, 207.3]; original-code draw at percentile 4.3), 4.9% of Experiment 2a 60%-colour trials (median BF₁₀ = 2.38, 95% range [1.72, 3.45], 87.3% below 3; original-code draw at percentile 23.3), and 6.3% of Experiment 2a 40%-colour trials (median BF₁₀ = 7.25 × 10⁵, 95% range [2.36 × 10⁵, 2.41 × 10⁶]). 
+
+Table S 11: Per-condition sampling-family results (T1-01), integrated-expectation cross-checks, and Gate 2 simulation-mean diagnostics. 
+
+Condition
+
+k
+
+Observed (%)
+
+Simulated (%)
+
+Obs − Mod (pp)
+
+Median BF10
+
+Integrated (%)
+
+Integrated BF10
+
+Sim error / MCSE
+
+Gate 2
+
+Exp. 1 (50%)
+
+1
+
+41.41
+
+49.33
+
+−7.92
+
+3,442.5
+
+49.33
+
+1.58 × 10⁵
+
+−0.14
+
+Pass
+
+Exp. 2 (60%)
+
+1
+
+57.63
+
+55.48
+
+2.15
+
+0.17
+
+55.47
+
+0.18
+
+0.15
+
+Pass
+
+Exp. 2 (40%)
+
+1
+
+22.04
+
+38.99
+
+−16.95
+
+2.93 × 10⁷
+
+39.04
+
+1.88 × 10¹¹
+
+−0.90
+
+Pass
+
+Exp. 1 (50%)
+
+2
+
+41.41
+
+48.98
+
+−7.57
+
+1,065.4
+
+49.01
+
+14,401.4
+
+−1.14
+
+Pass
+
+Exp. 2 (60%)
+
+2
+
+57.63
+
+60.05
+
+−2.41
+
+0.18
+
+60.04
+
+0.18
+
+0.13
+
+Pass
+
+Exp. 2 (40%)
+
+2
+
+22.04
+
+32.85
+
+−10.81
+
+287.8
+
+32.88
+
+2,780.1
+
+−0.77
+
+Pass
+
+Exp. 1 (50%)
+
+5
+
+41.41
+
+48.58
+
+−7.17
+
+302.3
+
+48.58
+
+1,268.5
+
+0.05
+
+Pass
+
+Exp. 2 (60%)
+
+5
+
+57.63
+
+67.03
+
+−9.40
+
+7.91
+
+67.04
+
+9.34
+
+−0.11
+
+Pass
+
+Exp. 2 (40%)
+
+5
+
+22.04
+
+24.94
+
+−2.90
+
+0.21
+
+24.85
+
+0.22
+
+3.01
+
+Fail
+
+Exp. 1 (50%)
+
+10
+
+41.41
+
+48.21
+
+−6.80
+
+130.1
+
+48.21
+
+337.9
+
+−0.11
+
+Pass
+
+Exp. 2 (60%)
+
+10
+
+57.63
+
+70.06
+
+−12.43
+
+93.51
+
+70.08
+
+108.9
+
+−1.05
+
+Pass
+
+Exp. 2 (40%)
+
+10
+
+22.04
+
+21.52
+
+0.52
+
+0.13
+
+21.52
+
+0.13
+
+0.09
+
+Pass
+
+Exp. 1 (50%)
+
+20
+
+41.41
+
+47.95
+
+−6.54
+
+74.35
+
+47.94
+
+139.2
+
+0.57
+
+Pass
+
+Exp. 2 (60%)
+
+20
+
+57.63
+
+70.88
+
+−13.24
+
+188.8
+
+70.87
+
+197.9
+
+0.44
+
+Pass
+
+Exp. 2 (40%)
+
+20
+
+22.04
+
+20.43
+
+1.61
+
+0.15
+
+20.43
+
+0.15
+
+−0.22
+
+Pass
+
+Exp. 1 (50%)
+
+∞ (50%)
+
+41.41
+
+47.85
+
+−6.44
+
+60.25
+
+47.83
+
+73.18
+
+1.20
+
+Pass
+
+Exp. 2 (60%)
+
+∞ (50%)
+
+57.63
+
+70.78
+
+−13.15
+
+152.5
+
+70.78
+
+154.5
+
+0.74
+
+Pass
+
+Exp. 2 (40%)
+
+∞ (50%)
+
+22.04
+
+19.99
+
+2.05
+
+0.16
+
+20.00
+
+0.16
+
+−1.64
+
+Pass
+
+Replication Bayes Factor (T1-02)
+
+From Rao & Hastie (2023) Study 2A (generator = bingo, \(n = 56\), \(t = −2.70\)), the flat-prior noncentral-t posterior for \(\delta\) on \([-3, 3]\) (grid step 1 × 10⁻⁴) has mean −0.36, SD 0.14, and 95% credible interval [−0.63, −0.09] (Verhagen & Wagenmakers, 2014). Grid integration agreed with adaptive quadrature (stats::integrate) within relative error 1.20 × 10⁻¹¹ (\(\le 1\%\)), and endpoint density ratios were 0. For Experiment 1a, the one-sided default Cauchy (\(\delta < 0\)) Bayes factor is BF₁₀ = 0.46 (BF₀₁ = 2.19). For Experiment 2a’s 40% colour, the replication Bayes factor is BF₁₀ = 0.18 (BF₀₁ = 5.52; one-sided default BF₁₀ = 0.25). Reported outside the leg, Experiment 2a’s 60% colour yields replication BF₁₀ = 2,875.0 (one-sided default BF₁₀ = 843.8). 
+
+Experiment 2 Colour Decomposition and Trial-Level Corroboration (T1-03) 
+
+For each Experiment 2 participant, let \(a\) be the mean deviation from 60% on majority-colour terminal trials and \(b\) the mean deviation from 40% on minority-colour terminal trials. No participant was dropped in Experiment 2a (0) or Experiment 2b (0). The common fallacy component \(G = (a + b)/2\) equals half the difference in support for the majority colour after that colour versus after the minority colour, cancelling stable colour preference \(S = (a - b)/2\) by algebraic identity. In Experiment 2a, \(G\) had mean −2.74 pp, median −1.25 pp, Hodges–Lehmann −2.11, 95% CI [−3.37, −1.16] pp (\(Z = −5.11\), \(p\) < .001), default BF₁₀ = 1,751.8, replication BF₁₀ = 12,309.6, and \(\delta\) = −0.37, 95% CI [−0.53, −0.20]; \(S\) had mean −1.78 pp, Hodges–Lehmann −1.18, 95% CI [−2.67, 0.17] pp (\(p\) = .086), and BF₁₀ = 0.88. The trial-level participant fixed-effects model with CR2 standard errors agreed (−2.55, 95% CI [−3.71, −1.39] pp, \(p\) < .001, \(n = 2,700\) trials). In Experiment 2b, \(G\) had mean −10.16 pp, Hodges–Lehmann −13.96, 95% CI [−16.79, −10.90] pp (\(p\) < .001), BF₁₀ = 1.80 × 10¹¹, and \(\delta\) = −0.67, 95% CI [−0.85, −0.49]; \(S\) had mean 7.80 pp, Hodges–Lehmann 8.01, 95% CI [3.54, 12.22] pp (\(p\) < .001), and BF₁₀ = 763.4; trial-level CR2 agreed (−10.31, 95% CI [−12.72, −7.91] pp, \(p\) < .001). 
+
+Experiment 3 Versus Experiment 1a Contrasts (T1-04 and T1-05) 
+
+In T1-04, the Sellke–Bayarri–Berger upper bound (Sellke et al., 2001) on the original Wilcoxon \(p = 0.0246\) is BF₁₀ \(\le 4.03\). Applying ttestBF(x = Exp 3, y = Exp 1a, rscale = "medium") gave BF₁₀ = 0.56 (proportional error 3.03 × 10⁻⁴), posterior \(\delta\) = −0.20, 95% CI [−0.41, 0.03], mean difference −1.12 pp, and Welch \(t(296.3) = −1.77\), 95% CI [−2.36, 0.13], \(p\) = .078. 
+
+In T1-05, restricting Experiment 1a to the common support (streaks 1 to 7) excluded 27 streak-8 trials and yielded a bridging unadjusted shift (Exp 1a − Exp 3) of 0.83, 95% CI [0.11, 1.89] pp (\(p\) = .021). Reweighting Experiment 3’s streak-wise means to Experiment 1a’s streak 1 to 7 proportions raised the shift to 1.41, 95% CI [0.43, 2.75] pp (\(p\) = .001; 10,000-resample joint bootstrap difference minus 0.5× anchor: [0.34, 1.90]). Trial-level CR2 adjustment for streak length and terminal-colour count \(M\) agreed (Exp 3 − Exp 1a = −1.53, 95% CI [−2.70, −0.36] pp, \(p\) = .011). Adding centred trial order (trial − 9.5) yielded an interaction whose interval spanned zero (−0.17, 95% CI [−0.37, 0.04] pp/trial, \(p\) = .107). Restricting to the 46 exact shared sequences (147 Experiment 1a participants, 3,193 trials) gave Exp 3 − Exp 1a = −0.47, 95% CI [−2.85, 1.91] pp (\(p\) = .696). 
+
+Exact Median Intervals (T1-06) and Two-Lines U-Shape Test (T1-07)
+
+In T1-06, order-statistic 95% intervals used rank index \(k = 63\) out of \(n = 150\) (exact coverage 95.91%), expressed as benchmark minus value (positive = gambler’s fallacy) with 10,000 bootstrap resamples (seed 606): Experiment 1b median 11.11, 95% CI [5.56, 11.11] pp (benchmark-difference CI [1.39, 6.94]), Experiment 2b 40% median 22.58, 95% CI [17.78, 27.50] pp (benchmark-difference CI [8.08, 15.79]), Experiment 3 median 0.33, 95% CI [0.11, 1.83] pp (benchmark-difference CI [−0.63, 0.71]), and descriptive Experiment 2b 60% median 10.00, 95% CI [0.00, 13.85] pp (anchor pseudomedian 1.88, 95% CI [−2.50, 8.35] pp). 
+
+In T1-07, the anchor quadratic brms refit on 690 participant-by-streak cells converged cleanly (max \(\hat{R} = 1.0084\), min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CI [0.83, 2.30], linear term −15.85, 95% CI [−21.37, −10.22], and vertex 5.03 (locked knot \(x_c = 5\)). The primary two-lines brms model passed all convergence gates (max \(\hat{R} = 1.0042\), min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CI [−9.95, −4.94] and upper slope 7.54, 95% CI [1.32, 13.70] (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], \(p\) = .014). Sensitivity fits at \(x_c = 4\) gave lower −9.17, 95% CI [−12.66, −5.67] and upper 1.64, 95% CI [−2.47, 5.64]; at \(x_c = 6\) they gave lower −6.95, 95% CI [−9.11, −4.87] and upper 18.30, 95% CI [6.61, 30.21]. The upper arm comprised 183 trials at streak \(\ge 5\), including 93 trials strictly above 5. 
+
+Streak-Restricted Estimates and Trial-Level Slopes (T1-08)
+
+Table S 12 reports all five experiments restricted to trials ending in a streak of at least two, together with participant counts dropped for lacking such trials in both Experiment 2 colours and within-participant-by-colour trial-level linear streak slopes (CR2 standard errors). 
+
+Table S 12: Streak-of-two-or-more participant analyses and trial-level linear streak slopes across all five experiments (T1-08).
+
+Experiment
+
+Analysed N (dropped)
+
+Selected trials
+
+Mean dev. (pp)
+
+Wilcoxon p
+
+Default BF10
+
+Delta (95% CrI)
+
+Trial slope (pp/step, 95% CI)
+
+Exp. 1a (50/50 judgements)
+
+150 (0)
+
+1,348
+
+−1.70
+
+= .027
+
+0.76
+
+−0.17, 95% CI [−0.32, 0.00]
+
+−0.66, 95% CI [−1.61, 0.28], p = .166
+
+Exp. 1b (50/50 choices)
+
+150 (0)
+
+1,310
+
+−16.37
+
+< .001
+
+1.18 × 10⁹
+
+−0.60, 95% CI [−0.77, −0.42]
+
+−4.89, 95% CI [−6.80, −2.98], p < .001
+
+Exp. 2a (60/40 judgements, G)
+
+137 (13)
+
+1,291
+
+−6.22
+
+< .001
+
+2.24 × 10⁵
+
+−0.48, 95% CI [−0.66, −0.30]
+
+−2.53, 95% CI [−3.29, −1.77], p < .001
+
+Exp. 2b (60/40 choices, G)
+
+148 (2)
+
+1,406
+
+−17.75
+
+< .001
+
+1.04 × 10¹⁵
+
+−0.80, 95% CI [−0.99, −0.61]
+
+−6.02, 95% CI [−7.37, −4.66], p < .001
+
+Exp. 3 (Rao–Hastie judgements)
+
+150 (0)
+
+900
+
+−3.21
+
+= .021
+
+1.16
+
+−0.18, 95% CI [−0.34, −0.02]
+
+−0.35, 95% CI [−1.22, 0.53], p = .432
+
+D. Retrospective Diagnostics and Post-Lock Triage
+
+Four retrospective Tier 2 diagnostic tickets were opened after registration (T2-01–T2-04); none alters any registered claim rating. Table S 13 summarises their triggers, statuses, and findings. 
+
+Table S 13: Retrospective diagnostics opened after registration (T2-01–T2-04), including data-aware external candidates triaged post-lock.
+
+Ticket
+
+Trigger
+
+Question
+
+Status
+
+Finding
+
+T2-01
+
+Minor discrepancy in the lower credible limit for minority-colour choices
+
+Can a change to posterior simulation alone recover both limits?
+
+confirmed
+
+Changing only the posterior simulation reproduced both rerun limits on the same fitted model.
+
+T2-02
+
+PX-03
+
+Does the difference between response formats change across generators?
+
+not confirmed
+
+The interval for the difference between cohort contrasts includes zero.
+
+T2-03
+
+PX-10
+
+Does the minority-colour deficit persist when all-minority trials are omitted?
+
+confirmed
+
+The mean remains below the benchmark after removal, including the upper confidence limit.
+
+T2-04
+
+Sampling mean outside the integrated-expectation gate
+
+Does trial weighting reproduce the discrepancy on the locked stream?
+
+confirmed
+
+Independent trial weighting reproduces the simulated mean, expectation, and Monte Carlo error.
+
+Diagnostic T2-01 isolated posterior simulation variation on the Experiment 2b minority-colour lower credible bound (e2b40-delta-lo) by holding the centred participant vector and fitted ttestBF object constant while switching from the original single chain (10,000 draws, limit −0.9502, MCSE 0.0029) to the recode’s four-chain stream (100,000 post-warmup draws, limit −0.9428, MCSE 0.0007). Both rerun limits were recovered identically (difference 0.0074, 95% MC CI [0.0016, 0.0132]).
+
+A cross-cohort format check (T2-02, from post-lock external candidate PX-03) estimated percentage-point gaps between binary choices and probability judgements using participant deviations in Experiment 1 and the common component \(G\) in Experiment 2. Choices were lower than judgements by −7.93, 95% CI [−10.76, −5.10] pp in Experiment 1 and by −7.42, 95% CI [−10.08, −4.76] pp in Experiment 2, with a between-generator difference of 0.51, 95% CI [−3.36, 4.38] pp. Because cohorts were separate and non-randomised, these contrasts describe cohort-level differences rather than a causal effect of response format. 
+
+Exposure to all-minority eight-ball runs (T2-03, from PX-10) was audited across Experiment 2b (Table S 14). Only 3 trials of streak length 8 occurred across 3 participants out of 1,107 minority-colour trials. Removing those trials dropped 0 participants and shifted the Experiment 2b minority-colour mean from −17.96, 95% CI [−21.71, −14.21] pp to −17.87, 95% CI [−21.64, −14.10] pp (paired change 0.09, 95% CI [−0.04, 0.23] pp). 
+
+Table S 14: Experiment 2b minority-colour trial counts and unique participants by terminal streak length (T2-03).
+
+Terminal streak length
+
+Minority-colour trials
+
+Unique participants
+
+1
+
+668
+
+150
+
+2
+
+258
+
+128
+
+3
+
+112
+
+78
+
+4
+
+46
+
+40
+
+5
+
+15
+
+15
+
+6
+
+3
+
+3
+
+7
+
+2
+
+2
+
+8
+
+3
+
+3
+
+An independent trial-weighted re-implementation (T2-04) verified the T1-01 Experiment 2, \(k = 5\) minority-colour simulation. On the locked seed stream (base 300,000, 1,000 replicates), it reproduced the exact simulated mean (24.9383 vs. analytical 24.8521, error 0.08623, 3.01 empirical MCSE against exact Bernoulli MCSE 0.02835). On an independent seed stream (base 800,000, 1,000 replicates), the discrepancy was negligible (−0.00314, −0.11 empirical MCSE), confirming a random simulation tail fluctuation rather than a coding defect. 
+
+Table S 15 records the post-lock triage of all 10 external candidates (PX-01–PX-10) quarantined from Step 2. 
+
+Table S 15: Post-lock triage of the ten external review candidates (PX-01–PX-10) quarantined from pre-registration planning. 
+
+Candidate
+
+Blinding status
+
+Topic
+
+Post-lock disposition
+
+PX-01
+
+data-aware
+
+Format difference does not identify decision-stage origin
+
+Already addressed by T1-01 and unresolved threats on C3
+
+PX-02
+
+ambiguous
+
+All-trial averages can mask streak-specific bias
+
+Already covered by T1-08 streak restriction and within-colour slopes
+
+PX-03
+
+ambiguous
+
+Separate one-sample tests do not estimate format-by-generator interaction
+
+Opened retrospective diagnostic T2-02
+
+PX-04
+
+ambiguous
+
+Experiment 2b 40%-cell test confounds probability matching with fallacy
+
+Already covered by T1-03 colour-preference decomposition
+
+PX-05
+
+ambiguous
+
+Abstract’s categorical absence wording omits Experiment 2a 60% result
+
+Already documented in claim intake and anchor results
+
+PX-06
+
+data-aware
+
+Ground-truth cutoff differs from 50% infinite-sample limit in Experiment 2
+
+Already covered by T1-01 50% limit and tie-lottery replicates
+
+PX-07
+
+ambiguous
+
+Cohort comparability and worker independence across MTurk collections
+
+Untestable without unreleased recruitment logs and worker IDs
+
+PX-08
+
+ambiguous
+
+Experiment 3 vs. 1a mixes stimulus composition, prefixes, and learning
+
+Already covered by T1-05 reweighting, exact sequences, and trial order
+
+PX-09
+
+ambiguous
+
+Wilcoxon signed-rank tests interpreted as statements about medians
+
+Already covered by T1-06 order-statistic median intervals
+
+PX-10
+
+ambiguous
+
+Eight-ball minority runs too rare to drive Experiment 2b 40% deficit
+
+Opened retrospective diagnostic T2-03
+
+E. External Review Audit, Proposals Not Run, and Dissent
+
+An automated external paper-only review (ReviScope 0.5.0a1, social-psychology profile, reviewer gpt-6.2-sol and verifier claude-opus-5-5) was executed online on the published article and preregistrations, and audited post-run by an independent tool-call blinding auditor (gemini-4-neon) across all 764 recorded tool calls. Although the shared upstream study-mapping stage remained clean (shared stage contamination = false), four verification stages queried the OSF API and read Xiang et al.’s released R scripts and CSV file listings (classifying 9 of 24 findings as data-aware), and generating review stages received search results referencing Choi & DeKay (2026) with truncated previews (classifying the remaining 15 findings as ambiguous). Consequently, 0 external candidates entered pre-registration planning; the top 10 were routed to post-lock diagnostic triage (Table S 15), and 14 fell beyond the ten-candidate post-lock cap. Separately, prior-knowledge intake was enabled (blind to prior = false), making published summaries of van den Berg et al. (2026), Choi & DeKay (2026), and Banki & Simonsohn (2026) available before registration; every check informed by that literature is marked prior-informed in Table S 16. 
+
+Table S 16: Source proposals and blinding status of each registered check, attributing blinded planning memos to their models and focuses.
+
+Check
+
+Proposed in
+
+Blinding
+
+T1-01
+
+Memo A (gpt-6.3-astra, data); Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-02
+
+Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-03
+
+Memo A (gpt-6.3-astra, data); Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design); Prior published critique
+
+prior informed
+
+T1-04
+
+Memo B (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-05
+
+Memo A (gpt-6.3-astra, data); Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-06
+
+Memo A (gpt-6.3-astra, data); Prior published critique
+
+prior informed
+
+T1-07
+
+Memo B (claude-opus-5-5, inference); Prior published critique
+
+prior informed
+
+T1-08
+
+Memo C (gemini-4-neon, design); Prior published critique
+
+prior informed
+
+Table S 17: Analytical proposals considered during planning and not executed, with recorded reasons.
+
+Proposal
+
+Reason not run
+
+A2: contribution of eight-rare-ball trials to the Experiment 2b-40 deficit (SC6)
+
+Design arithmetic fixes the outcome (about 1.8 such trials expected), so the check has no discriminating power; the bound is stated in the report without a run.
+
+A3: leverage of the most extreme reports
+
+A stress test cannot alter a label and ordering participants by outcome makes each count a worst-case bound; the load-bearing use of the outlier account is tested by T1-03.
+
+C5 Cell B: equivalence test at d = -0.20
+
+Cohen’s benchmark is generic and not justified for this construct and scale.
+
+C5 Cell A at Cauchy scales 0.35 and 0.20
+
+Superseded by T1-02, which takes the alternative from external data; 0.35 was set partly from this paper’s own estimates. The one-sided default-scale value is reported beside T1-02.
+
+Small-telescopes equivalence margin from the Rao and Hastie study (memo B)
+
+Same assumption as T1-02; one equally defensible check per assumption.
+
+C1’s colour-balanced contrast for Experiments 1a and 1b
+
+The terminal colour is random in 50/50 sequences, so a colour bias already cancels in expectation.
+
+A5’s two-sample median cell (Experiment 3 versus 1a)
+
+A union-bound interval has little power on a p = .025 contrast; the choice of test for that contrast is T1-04.
+
+C2’s Cell B (streak of 2 or more against streak 1) and its half-the-Experiment-3-slope margin
+
+A third variant of the same choice with a comparator that is itself a post-reversal state; the margin is a same-sample benchmark.
+
+C3’s model-versus-observed comparison of the within-participant contrast
+
+Outside the three components the shortlist carried into the merged check.
+
+Per-condition weakest-cell leg and correction standing for the 50% cutoff (memo C)
+
+The claim fails only if a model matches every condition of an experiment; the cutoff at the ground truth is mislabelled but remains a coherent candidate mapping. Per-condition values are reported.
+
+Pratt zero handling; share of participants above and below the benchmark
+
+The first cannot flip Z = -5.56 or -7.57; the second is prior-informed and overlaps T1-06.
+
+Response-quality filter
+
+Constant responding at the base rate is the calibrated answer, and timing and attention records are unreleased; carried as an unresolved threat for C1-A and C1-B.
+
+Multiplicity correction across cells; SC4 normality test on participant means
+
+Neither can flip a claim.
+
+SC2: absence of curvature in Experiment 3
+
+No informed margin or prior exists for a quadratic slope, so the absence claim is left untested.
+
+External candidates
+
+None passed the filter; ten were routed to post-lock review and are not visible to this plan.
+
+Table S 18: Recorded methodological disagreements during plan synthesis and their resolutions.
+
+Disagreement
+
+Resolution
+
+T1-03: memo A classed the contrast as equally defensible with a changed estimand and memo B as a diagnostic, both separate; memo C argued correction, same estimand, core; the shortlist’s provisional position was separate.
+
+Core as a correction for both formats: the identity shows the registered statistics do not isolate dependence on the recent outcome and the contrast does. If C1-B and C2-B are read as claims about calibration to the stated base rate, the check is changed-estimand and separate; C2-B would then have no core check (untested) and C1-B would rest on T1-02 alone.
+
+T1-01: memo C argued correction for the 50% cutoff with a weakest-condition leg; memo A scored the integrated expectation and required BF10 of 10; memo B used a family rule at 3.
+
+One equally defensible leg over the family, replicated draws scored, experiment-level logic, thresholds 3 and 10; the integrated expectation is a cross-check and per-condition values are reported.
+
+T1-02: memo A held that no defended prior exists for an absence test; memo C wanted Experiment 2a-60 in the leg.
+
+Run with the replication prior. Experiment 2a-60 is reported and stays out of the leg, because its anchor already fails an unqualified absence claim and would fix the label whatever the prior.
+
+T1-05: memo C argued correction and core.
+
+Separate, changed estimand: the stated claim is satisfied by a difference that arises through the stimulus mix.
+
+T1-06: memo A argued correction and outcome-blind.
+
+Equally defensible and prior-informed as a precaution, hence separate; this leaves C2-A and C4-A without a core check.
+
+Outlier attribution has no dedicated check after the A3 cut.
+
+Unresolved; T1-03 and T1-06 bear on it and the paper’s statements that effects were driven by a small percentage of participants are not tested as such.
+
+F. Environment, AI Roles, and CRediT Contributions
+
+All computational analyses ran in R 4.5.3 on Linux (Linux-7.0.0-43-generic-x86_64-with-glibc2.39, 4 cores, 15.5 GiB RAM) with 170 packages pinned to the 5 June 2025 Posit Package Manager CRAN snapshot (the article’s online publication date; system R 4.6.1 could not compile the snapshot’s rlang, so R 4.5.3 preserved historical versions). Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08) rendered all outputs from saved JSON files without refitting any model. Table S 19 lists every AI pipeline role, provider, model, effort setting, and CRediT contribution; Table S 20 aggregates CRediT contributions by model; and Table S 21 lists all pinned analysis packages. 
+
+Table S 19: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+
+Role
+
+Provider
+
+Model
+
+Effort
+
+CRediT contribution
+
+coordinator
+
+antigravity
+
+gemini-4-neon
+
+xhigh
+
+Project administration, Supervision
+
+2A-design
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Methodology (design and theory threats)
+
+2C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Validation (pre-registration audit)
+
+3B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Software, Validation (independent recode)
+
+4B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Validation (independent analysis audit)
+
+5A
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – original draft (pre-draft blueprint)
+
+5C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – original draft
+
+6B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – review & editing (accuracy revision & Claims Ledger)
+
+6E
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Data curation (release packaging)
+
+1A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Data curation, Software (environment)
+
+3A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Formal analysis (original-code rerun)
+
+7
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Validation (cold clean-room replay)
+
+2A-data
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Methodology (data-processing threats)
+
+4A
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Formal analysis, Software, Visualization
+
+6A
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Writing – review & editing (accuracy & spine audit)
+
+6D
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Validation (diff-scoped accuracy & Claims-Ledger gate)
+
+1B
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Conceptualization (claims and targets)
+
+2A-inference
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Methodology (inference threats)
+
+2B
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Methodology (plan synthesis and registration)
+
+5B
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Writing – review & editing (blueprint gate)
+
+6C
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Writing – review & editing (direct subtractive editorial polish)
+
+reviscope-reviewer
+
+codex
+
+gpt-6.2-sol
+
+high
+
+Methodology (independent paper-only review)
+
+reviscope-verifier
+
+claude
+
+claude-opus-5-5
+
+high
+
+Validation (external review verification)
+
+Table S 20: Aggregated CRediT contributions by AI model across pipeline roles.
+
+Model
+
+CRediT contributions (pipeline roles)
+
+gemini-4-neon
+
+Project administration, Supervision [coordinator]; Methodology (design and theory threats) [2A-design]; Validation (pre-registration audit) [2C]; Software, Validation (independent recode) [3B]; Validation (independent analysis audit) [4B]; Writing – original draft (pre-draft blueprint) [5A]; Writing – original draft [5C]; Writing – review & editing (accuracy revision & Claims Ledger) [6B]; Data curation (release packaging) [6E]
+
+gpt-6.2-sol
+
+Data curation, Software (environment) [1A]; Formal analysis (original-code rerun) [3A]; Validation (cold clean-room replay) [7]; Methodology (independent paper-only review) [reviscope-reviewer]
+
+gpt-6.3-astra
+
+Methodology (data-processing threats) [2A-data]; Formal analysis, Software, Visualization [4A]; Writing – review & editing (accuracy & spine audit) [6A]; Validation (diff-scoped accuracy & Claims-Ledger gate) [6D]
+
+claude-opus-5-5
+
+Conceptualization (claims and targets) [1B]; Methodology (inference threats) [2A-inference]; Validation (external review verification) [reviscope-verifier]
+
+claude-fable-5-2
+
+Methodology (plan synthesis and registration) [2B]; Writing – review & editing (blueprint gate) [5B]; Writing – review & editing (direct subtractive editorial polish) [6C]
+
+Table S 21: Complete list of 170 pinned analysis packages (env/renv.lock, Posit Package Manager CRAN snapshot 5 June 2025). 
+
+Package
+
+Version
+
+Package
+
+Version
+
+Package
+
+Version
+
+BH
+
+1.87.0-1
+
+fansi
+
+1.0.6
+
+pbapply
+
+1.7-2
+
+BayesFactor
+
+0.9.12-4.7
+
+farver
+
+2.1.2
+
+pillar
+
+1.10.2
+
+Brobdingnag
+
+1.2-9
+
+fastmap
+
+1.2.0
+
+pkgbuild
+
+1.4.8
+
+DBI
+
+1.2.3
+
+fontawesome
+
+0.5.3
+
+pkgconfig
+
+2.0.3
+
+Formula
+
+1.2-5
+
+forcats
+
+1.0.0
+
+plyr
+
+1.8.9
+
+Hmisc
+
+5.2-3
+
+foreign
+
+0.8-90
+
+posterior
+
+1.6.1
+
+MASS
+
+7.3-65
+
+fs
+
+1.6.6
+
+prettyunits
+
+1.2.0
+
+Matrix
+
+1.7-3
+
+future
+
+1.49.0
+
+processx
+
+3.8.6
+
+MatrixModels
+
+0.5-4
+
+future.apply
+
+1.11.3
+
+progress
+
+1.2.3
+
+QuickJSR
+
+1.7.0
+
+gargle
+
+1.5.2
+
+ps
+
+1.9.1
+
+R6
+
+2.6.1
+
+generics
+
+0.1.4
+
+purrr
+
+1.0.4
+
+RColorBrewer
+
+1.1-3
+
+ggplot2
+
+3.5.2
+
+ragg
+
+1.4.0
+
+Rcpp
+
+1.0.14
+
+ggridges
+
+0.5.6
+
+rappdirs
+
+0.3.3
+
+RcppEigen
+
+0.3.4.0.2
+
+globals
+
+0.18.0
+
+readr
+
+2.1.5
+
+RcppParallel
+
+5.1.10
+
+glue
+
+1.8.0
+
+readxl
+
+1.4.5
+
+StanHeaders
+
+2.32.10
+
+googledrive
+
+2.1.1
+
+rematch
+
+2.0.0
+
+TH.data
+
+1.1-3
+
+googlesheets4
+
+1.1.1
+
+rematch2
+
+2.1.2
+
+abind
+
+1.4-8
+
+gridExtra
+
+2.3
+
+renv
+
+1.1.4
+
+askpass
+
+1.2.1
+
+gtable
+
+0.3.6
+
+reprex
+
+2.1.1
+
+backports
+
+1.5.0
+
+haven
+
+2.5.5
+
+reshape2
+
+1.4.4
+
+base64enc
+
+0.1-3
+
+highr
+
+0.11
+
+rlang
+
+1.1.6
+
+bayesplot
+
+1.12.0
+
+hms
+
+1.1.3
+
+rmarkdown
+
+2.29
+
+bit
+
+4.6.0
+
+htmlTable
+
+2.4.3
+
+rpart
+
+4.1.24
+
+bit64
+
+4.6.0-1
+
+htmltools
+
+0.5.8.1
+
+rstan
+
+2.32.7
+
+blob
+
+1.2.4
+
+htmlwidgets
+
+1.6.4
+
+rstantools
+
+2.4.0
+
+boot
+
+1.3-31
+
+httr
+
+1.4.7
+
+rstudioapi
+
+0.17.1
+
+bridgesampling
+
+1.1-2
+
+hypergeo
+
+1.2-14
+
+rvest
+
+1.0.4
+
+brms
+
+2.22.0
+
+ids
+
+1.0.1
+
+sandwich
+
+3.1-1
+
+broom
+
+1.0.8
+
+inline
+
+0.3.21
+
+sass
+
+0.4.10
+
+bslib
+
+0.9.0
+
+isoband
+
+0.2.7
+
+scales
+
+1.4.0
+
+cachem
+
+1.1.0
+
+jquerylib
+
+0.1.4
+
+selectr
+
+0.4-2
+
+callr
+
+3.7.6
+
+jsonlite
+
+2.0.0
+
+stringi
+
+1.8.7
+
+cellranger
+
+1.1.0
+
+knitr
+
+1.50
+
+stringr
+
+1.5.1
+
+checkmate
+
+2.3.2
+
+labeling
+
+0.4.3
+
+survival
+
+3.8-3
+
+cli
+
+3.6.5
+
+lattice
+
+0.22-7
+
+sys
+
+3.4.3
+
+clipr
+
+0.8.0
+
+libcoin
+
+1.0-10
+
+systemfonts
+
+1.2.3
+
+clubSandwich
+
+0.6.0
+
+lifecycle
+
+1.0.4
+
+tensorA
+
+0.36.2.1
+
+cluster
+
+2.1.8.1
+
+listenv
+
+0.9.1
+
+textshaping
+
+1.0.1
+
+coda
+
+0.19-4.1
+
+loo
+
+2.8.0
+
+tibble
+
+3.2.1
+
+codetools
+
+0.2-20
+
+lubridate
+
+1.9.4
+
+tidyr
+
+1.3.1
+
+coin
+
+1.4-3
+
+magrittr
+
+2.0.3
+
+tidyselect
+
+1.2.1
+
+colorspace
+
+2.1-1
+
+matrixStats
+
+1.5.0
+
+tidyverse
+
+2.0.0
+
+conflicted
+
+1.2.0
+
+memoise
+
+2.0.1
+
+timechange
+
+0.3.0
+
+contfrac
+
+1.1-12
+
+mgcv
+
+1.9-3
+
+tinytex
+
+0.57
+
+cpp11
+
+0.5.2
+
+mime
+
+0.13
+
+tzdb
+
+0.5.0
+
+crayon
+
+1.5.3
+
+modelr
+
+0.1.11
+
+utf8
+
+1.2.5
+
+curl
+
+6.2.3
+
+modeltools
+
+0.2-24
+
+uuid
+
+1.2-1
+
+data.table
+
+1.17.4
+
+multcomp
+
+1.4-28
+
+vctrs
+
+0.6.5
+
+dbplyr
+
+2.5.0
+
+mvtnorm
+
+1.3-3
+
+viridis
+
+0.6.5
+
+deSolve
+
+1.40
+
+nleqslv
+
+3.3.5
+
+viridisLite
+
+0.4.2
+
+desc
+
+1.4.3
+
+nlme
+
+3.1-168
+
+vroom
+
+1.6.5
+
+digest
+
+0.6.37
+
+nnet
+
+7.3-20
+
+withr
+
+3.0.2
+
+distributional
+
+0.5.0
+
+nortest
+
+1.0-4
+
+xfun
+
+0.52
+
+dplyr
+
+1.1.4
+
+numDeriv
+
+2016.8-1.1
+
+xml2
+
+1.3.8
+
+dtplyr
+
+1.3.1
+
+openssl
+
+2.3.3
+
+yaml
+
+2.3.10
+
+elliptic
+
+1.4-0
+
+parallelly
+
+1.45.0
+
+zoo
+
+1.8-14
+
+evaluate
+
+1.0.3
+
+patchwork
+
+1.3.0
+
+References
+
+Banki, D., & Simonsohn, U. (2026). The gambler’s fallacy fallacy fallacy (commentary on Xiang et al., 2025). Psychological Science. https://doi.org/10.1177/09567976261490829
+
+Choi, Y., & DeKay, M. L. (2026). A gambler’s fallacy for probability judgments when event sequences are truly random: A reanalysis of Xiang, Dorst, and Gershman’s (2025) data. Judgment and Decision Making, 21, e26. https://doi.org/10.1017/jdm.2026.10047
+
+Rao, K., & Hastie, R. (2023). Predicting outcomes in a sequence of binary events: Belief updating and gambler’s fallacy reasoning. Cognitive Science, 47(1), e13211. https://doi.org/10.1111/cogs.13211
+
+Sellke, T., Bayarri, M. J., & Berger, J. O. (2001). Calibration of p values for testing precise null hypotheses. The American Statistician, 55(1), 62–71. https://doi.org/10.1198/000313001300339950
+
+van den Berg, A., Doroc, K., Fu, C., Grossmann, M. R. P., Miller, J. B., & Pavlovic, L. (2026). Replication report: On the robustness and provenance of the gambler’s fallacy by Xiang, Dorst, and Gershman (2025) (I4R Discussion Paper Series No. 295). Institute for Replication. https://hdl.handle.net/10419/341114
+
+Verhagen, J., & Wagenmakers, E.-J. (2014). Bayesian tests to quantify the result of a replication attempt. Journal of Experimental Psychology: General, 143(4), 1457–1475. https://doi.org/10.1037/a0036731
+
+Xiang, Y., Dorst, K., & Gershman, S. J. (2025). On the robustness and provenance of the gambler’s fallacy. Psychological Science, 36(6), 451–464. https://doi.org/10.1177/09567976251344570
