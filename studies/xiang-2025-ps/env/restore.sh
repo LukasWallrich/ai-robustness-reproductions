@@ -20,7 +20,7 @@ pinned_renv <- sub('.*"renv":\\s*\\{\\s*"Package":\\s*"renv",\\s*"Version":\\s*"
 repo <- sub('.*"URL":\\s*"([^"]+)".*', "\\1", lock_text, perl = TRUE)
 stopifnot(identical(as.character(getRversion()), pinned_r))
 options(repos = c(CRAN = repo), Ncpus = 3)
-Sys.setenv(RENV_CONFIG_PAK_ENABLED = "FALSE")
+Sys.setenv(RENV_CONFIG_PAK_ENABLED = "FALSE", RENV_CONFIG_CACHE_SYMLINKS = "FALSE")
 .libPaths(library_dir, include.site = FALSE)
 
 if (!requireNamespace("renv", quietly = TRUE) ||
@@ -34,4 +34,26 @@ if (!requireNamespace("renv", quietly = TRUE) ||
 }
 renv::restore(project = normalizePath("env"), lockfile = lock, library = library_dir,
               prompt = FALSE)
+
+packages <- renv::lockfile_read(lock)$Packages
+library_dir <- normalizePath(library_dir)
+installed_locally <- function(record) {
+  path <- file.path(library_dir, record$Package)
+  dir.exists(path) && identical(normalizePath(path), path) &&
+    identical(utils::packageDescription(record$Package, lib.loc = library_dir,
+                                        fields = "Version"), record$Version)
+}
+
+# renv can satisfy a recommended package from R's bundled library.
+missing <- packages[!vapply(packages, installed_locally, logical(1))]
+for (record in missing) {
+  url <- sprintf("%s/src/contrib/%s_%s.tar.gz", repo, record$Package, record$Version)
+  utils::install.packages(url, lib = library_dir, repos = NULL, type = "source")
+}
+
+unresolved <- names(packages)[!vapply(packages, installed_locally, logical(1))]
+if (length(unresolved)) {
+  stop("Locked packages missing from the study library at their pinned versions: ",
+       paste(unresolved, collapse = ", "))
+}
 RS
