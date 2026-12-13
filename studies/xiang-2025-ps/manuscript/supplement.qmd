@@ -1,110 +1,346 @@
 ---
-title: "Supplement: [[TO DRAFT: manuscript title]]"
+title: "Supplement: Probability judgements under unequal odds show a small gambler's fallacy in Xiang et al. (2025)"
+crossref:
+  custom:
+    - kind: float
+      key: stbl
+      reference-prefix: "Table S"
+      caption-location: top
+    - kind: float
+      key: sfig
+      reference-prefix: "Figure S"
+      caption-location: top
+number-sections: false
 format:
   html: default
-  typst: default
+  typst:
+    page-numbering: "S1"
 ---
 
 ```{r}
 #| label: setup
 #| include: false
 source("setup.R")
+m <- supp_meta()
 ```
 
 # A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
 
-The registered plan is `protocol/tier1_plan.md`; @tbl-s-lock identifies the registered tag and digest (plus GitHub release URL where published). [[TO DRAFT: amendments with dates (or a sentence stating there were none), an ID crosswalk linking main-text plain check names to internal check/claim IDs, and the complete registered decision-rule hierarchy including cell-level labels (`holds`, `weakened_smaller`, `weakened_uncertain`, `does_not_hold`, `indeterminate`), any descriptive benchmark thresholds, and how claim-level categories aggregate.]] @tbl-s-summary gives the formal claim-level scorecard, @tbl-s-claims lists the focal and secondary claims in full, @tbl-s-checks lists every registered check specification, and @tbl-s-choices gives the position taken on each contested original choice before and after the results.
+The registered analysis plan is stored in the study repository as the Tier 1 protocol document. @stbl-lock records the registration tag, Git commit, UTC timestamp, cryptographic digests of the plan and machine-readable check specification, and the published GitHub release URL. No post-registration amendments were made, no rubric or scoring standard changed after registration, and no third-party software defect required a workaround. Page references in @stbl-claims correspond to PDF pages 1–14 of @xiang2025; published journal pages 451–464 equal PDF page plus 450. <!-- allow-num: 1, 14, 450 -->
 
+::: {#stbl-lock}
 ```{r}
-#| label: tbl-s-lock
-#| tbl-cap: "Registration record."
-show_table(tbl_lock())
+show_table(build_tbl_lock_supp(m))
 ```
 
+Registration record and cryptographic digests for the locked analysis plan.
+:::
+
+## Decision-Rule Hierarchy
+
+Every check cell is evaluated mechanically against its registered rule, except the Experiment 1b two-lines shape check, which uses a locked judgement rule applied directly to the credible intervals of both slopes. For directional checks with a same-sample descriptive benchmark equal to 0.5 times the rerun anchor estimate and anchor interval width $w_0$, a cell holds when the 95% interval lies wholly above zero and the point estimate is at least the benchmark; is weakened (smaller) when the interval lies wholly above zero with an estimate below 0.5 times the anchor; is weakened (uncertain) when the interval includes zero, reaches the benchmark, and has width at most 1.5 times $w_0$; is unresolved when the interval includes zero, reaches the benchmark, and exceeds 1.5 times $w_0$; and does not hold when the interval lies wholly below zero or includes zero while excluding the benchmark. For Bayes-factor checks targeting absence, support requires $\text{BF}_{01} \ge 3$ ($\text{BF}_{10} \le 1/3$), non-support requires $\text{BF}_{10} \ge 3$, and values between $1/3$ and $3$ do not discriminate. For Bayes-factor checks targeting presence or mismatch, full support requires $\text{BF}_{10} \ge 10$ (or $\ge 3$ for the Experiment 3 versus 1a contrast), weakened support applies between 3 and 10 when the claimed threshold is 10, non-support requires $\text{BF}_{10} \le 1/3$, and values between $1/3$ and $3$ do not discriminate. Any cell failing a required diagnostic gate with no applicable fallback is marked infeasible and scored as unresolved. <!-- allow-num: 0.5, 1, 1.5, 3, 10, 01 -->
+
+Each leg takes the weakest cell outcome among its required cells. Claim-level ratings in @stbl-summary aggregate only core legs in priority order: untested (no core leg), not supported (any core correction fails), sensitivity-overturned (any outcome-blind equally defensible core leg fails), unresolved (any core correction is infeasible or non-discriminating, or all core legs are), qualified (any core leg weakened or any unresolved design threat), and well-supported (all core legs hold with no unresolved threat). Separate legs (changed-estimand checks, diagnostics, and prior-informed equally defensible checks) and retrospective Tier 2 diagnostics never alter claim ratings. @stbl-crosswalk links main-text plain check names to internal check, claim, and choice identifiers. <!-- allow-num: 2 -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-crosswalk}
 ```{r}
-#| label: tbl-s-summary
-#| tbl-cap: "Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope."
+show_table(build_tbl_crosswalk_supp(m))
+```
+
+Crosswalk between main-text plain check names (Table 1) and internal pipeline identifiers, standing, blinding status, and decision thresholds.
+:::
+
+::: {#stbl-summary}
+```{r}
 show_table(tbl_summary())
 ```
 
+Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
+:::
+
+::: {#stbl-claims}
 ```{r}
-#| label: tbl-s-claims
-#| tbl-cap: "Focal and secondary claims, source locations and combination logic."
 show_table(tbl_claims())
 ```
 
+Focal and secondary claims, PDF page locations (journal page = PDF page + 450), and combination logic. <!-- allow-num: 450 -->
+:::
+
+::: {#stbl-checks}
 ```{r}
-#| label: tbl-s-checks
-#| tbl-cap: "Full specification of locked checks, standing and estimand relation."
 show_table(tbl_checks())
 ```
 
+Full specification of registered checks, standing, estimand relation, and blinding status.
+:::
+
+::: {#stbl-choices}
 ```{r}
-#| label: tbl-s-choices
-#| tbl-cap: "Positions on contested original choices and articulated alternatives."
 show_table(tbl_choices())
 ```
 
-# B. Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
+Positions taken on contested original analytical choices before and after viewing results.
+:::
 
-<!-- Define the concordance tolerances (printed rounding vs. rounding plus 3 × MCSE for stochastic values) so readers can distinguish exact printed matches from within-tolerance matches. Where original scripts were translated from an unavailable runtime (e.g., Stata to R), include the software/estimator mapping table here; where datasets were restricted/exempted, list the uncomputable targets and exemption citations. -->
-
-```{r}
-#| label: tbl-s-concordance
-#| tbl-cap: "Reported values against the original code and the recode."
-show_table(tbl_concordance())
+```{=typst}
+#set page(flipped: false)
 ```
 
-# C. Full Results of the Locked Checks {.unnumbered #sec-supp-results}
+# B. Sample Flow, Concordance Tolerances, and Value-by-Value Audit {.unnumbered #sec-supp-concordance}
 
+All original R scripts ran natively and unmodified under R 4.5.3 using the pinned package library restored from the 5 June 2025 Posit Package Manager CRAN snapshot (execution mode native; zero upstream lines edited; zero third-party software bugs). No primary analysis dataset was restricted or exempted. Three recruitment-count targets in the Method sections (`n-e1-method`, `n-e2-method`, `n-e3-method`) are unavailable from the public OSF deposit because MTurk recruitment, enrolment, dropout, timing, comprehension-attempt, and attention-check logs were not released. @stbl-sample summarises sample flow and released data coverage across all datasets. <!-- allow-num: 4.5.3, 5 -->
+
+::: {#stbl-sample}
 ```{r}
-#| label: tbl-s-tier1
-#| tbl-cap: "Every comparison in every locked check. Computed labels follow from the saved estimates and the locked rule; judged labels are marked."
-show_table(tbl_tier1())
+show_table(build_tbl_sample_supp())
 ```
 
-[[TO DRAFT: fit limitations, diagnostics and exact operational specifications needed to reproduce each check (sampling pools, interval functions, contrast anchor definitions, missing-item scoring rules, reliability/transformation formulas), bound to saved status fields]]
+Sample flow and data-coverage boundary across all released datasets.
+:::
 
-# D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
+## Concordance Tolerances and Summary
 
+Printed values with $d$ decimal places are classified as exact at printed precision when the absolute difference does not exceed $0.5 \times 10^{-d}$ (or satisfies a printed inequality such as $\text{BF}_{10} > 1{,}000$). For stochastic quantities (MCMC posterior quantiles and random tie draws), agreement within tolerance extends that rounding half-unit by $3 \times \text{MCSE}$ against the paper (or $3 \times \sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}$ between two reruns). Values outside tolerance with the same sign and inferential conclusion, and within the larger of 5% or one printed unit, are classified as minor deviations. @stbl-concordance-summary partitions numerical agreement from diagnostic eligibility across all three comparison pairs. Against the original-code rerun, all `r repro_numerical_printed("paper_vs_anchor")` of `r repro_count("computable", "paper_vs_anchor")` computable targets match within printed rounding intervals with `r repro_diagnostic_flagged("paper_vs_anchor")` convergence flags. Against the independent recode (which uses completed-panel counts as proxies for the three recruitment statements under the authors' no-exclusions statement), `r repro_count("Exact", "paper_vs_recode")` of `r repro_count("computable", "paper_vs_recode")` targets match within tolerance (`r repro_numerical_printed("paper_vs_recode")` within printed rounding), with one minor deviation on the Experiment 2b minority-colour lower credible bound (`e2b40-delta-lo`, printed `r orig_val("e2b40_delta_lo")`, original-code rerun `r fmt_num(t2_val("T2-01", "native", "limit"), 4)`, recode `r fmt_num(t2_val("T2-01", "recode", "limit"), 4)`), explained by posterior-sampling variation in Section D. <!-- allow-num: 0.5, 1, 2, 3, 5%, 10, 000 -->
+
+::: {#stbl-concordance-summary}
 ```{r}
-#| label: tbl-s-tier2
-#| tbl-cap: "Diagnostics opened after the lock (including any data-aware post-lock external candidates triaged in Step 4A). None was pre-specified."
-show_table(tbl_tier2())
+show_table(build_tbl_conc_summary_supp(m))
 ```
 
-# E. Considered, Not Run, and Dissent {.unnumbered #sec-supp-considered}
+Summary of numerical agreement, diagnostic flags, and unavailable source records across comparison pairs.
+:::
 
-[[TO DRAFT: how the external paper-only reviewer (ReviScope) was run online and audited via its recorded tool-call log, how many eligible findings were classified as outcome-blind vs. prior-informed (`X-`, pre-lock) vs. data-aware/ambiguous (`PX-`, routed post-lock), whether `intake/prior_knowledge.md` was available pre-lock or withheld (`--blind-to-prior`), and what became of each candidate; or the recorded reason ReviScope gave none]] @tbl-s-origin gives the source and blinding status of each locked check.
+```{=typst}
+#set page(flipped: true)
+```
 
+::: {#stbl-concordance}
 ```{r}
-#| label: tbl-s-origin
-#| tbl-cap: "Where each registered check was proposed and its blinding status, attributing blinded planning memos to their revealed models and focuses."
+show_table(build_tbl_concordance_supp())
+```
+
+Complete value-by-value concordance of all `r fmt_int(m$n_targets)` reported targets against the unmodified original R scripts and the independent recode.
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+# C. Full Results, Diagnostics, and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
+
+@stbl-tier1 presents every comparison in every registered check alongside its saved estimate, route, and label. All `r n_checks()` checks executed to completion under the locked protocol (`checks` digest matching @stbl-lock). No statistical fallback (`F1`) was triggered in any check: the only completed-fit gate failure occurred on the simulation-mean cross-check (Gate 2) of `T1-01` at Experiment 2, $k = 5$, which had no fallback and therefore rendered that cell infeasible under the locked rule. During execution, the first run of `T1-07` received a SIGTERM interruption and remained pending until resumed with the identical locked specification and seed (`seed = 1`). All Wilcoxon bootstrap equivalence optimisations and compiled Stan model reuse were audited and verified bit-for-bit identical to standard calls. <!-- allow-num: 1, 2, 5 -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-tier1}
+```{r}
+show_table(build_tbl_tier1_supp())
+```
+
+Every comparison across all registered checks (`T1-01`–`T1-08`). Computed labels follow mechanically from saved estimates and registered rules; the single judged cell (`T1-07-SC1`) is marked.
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+## Operational Specifications and Auxiliary Diagnostics
+
+### Sampling Family and Tie-Lottery Diagnostics (T1-01)
+
+The authors' optional-stopping sampling rule draws independent Bernoulli($x$) samples until one outcome leads by $k$ samples, yielding exact absorption probability $\pi_k(x) = x^k / [x^k + (1 - x)^k]$ with $\pi_k(0) = 0$, $\pi_k(1) = 1$, and infinite-sample limit $\pi_\infty(x) = 1$ if $x > 0.5$, $0$ if $x < 0.5$, and $0.5$ if $x = 0.5$. Pre-data backend verification against a verbatim copy of the authors' `decision_rule` function ($10^5$ draws, `set.seed(1)`) matched the closed form at all `r fmt_int(t101_backend_n())` test points ($x \in \{0.3, 0.5, 0.6\}$, $k \in \{1, 2, 5\}$; maximum absolute error `r fmt_num(t101_backend_max_err(), 5)` $\le 0.005$). Each grid value ($k \in \{1, 2, 5, 10, 20, \infty\}$) drew `r fmt_int(t1_val("T1-01", "exp1_k1", "alternative", "replicates"))` replicated binary choice sets across the `r fmt_int(t1_raw("T1-01", "n_rows") / 2)` Experiment 1a and 2a probability trials (seed stride `r fmt_int(t1_raw("T1-01", "replicate_stride"))`), aggregated to participant means, and computed two-sample `ttestBF(..., rscale = "medium")` against observed Experiment 1b and 2b choices, with `r fmt_int(t1_raw("T1-01", "bootstrap_resamples"))` paired bootstrap resamples (`set.seed(3)`) for Monte Carlo intervals. @stbl-t101-cond gives full per-condition results, integrated expectations, and Gate 2 cross-checks. At Experiment 2, $k = 5$ (40% colour), the simulated model mean (`r fmt_num(t1_val("T1-01", "exp2_k5", "alternative", "conditions", "thr2_40", "model"), 4)`) differed from the integrated expectation (`r fmt_num(t1_val("T1-01", "exp2_k5", "alternative", "conditions", "thr2_40", "integrated_mean"), 4)`) by `r fmt_num(t1_val("T1-01", "exp2_k5", "alternative", "conditions", "thr2_40", "error"), 5)` (`r fmt_num(t1_val("T1-01", "exp2_k5", "alternative", "conditions", "thr2_40", "error") / t1_val("T1-01", "exp2_k5", "alternative", "conditions", "thr2_40", "mcse"), 4)` empirical MCSE > 3.0), while the bootstrap precision gate passed (BF₁₀ = `r fmt_num(t1_val("T1-01", "exp2_k5", "alternative", "bf10"))`, 95% MC CI `r fmt_ci(t1_val("T1-01", "exp2_k5", "alternative", "mc_ci"))`), leaving Fallback F1 untriggered and the cell infeasible. <!-- allow-num: 0, 0.005, 0.3, 0.5, 0.6, 1, 2, 3, 3.0, 5, 10, 20, 40% -->
+
+Across `r fmt_int(t1_val("T1-01", "exp1_k1", "alternative", "replicates"))` replicated tie-break draws (seed base `r fmt_int(t1_raw("T1-01", "tie_seed_base"))`) of @xiang2025's exact ground-truth cutoff rule, exact ties occurred on `r fmt_pct(t1_raw("T1-01", "tie_lottery", "thr1", "tied_share"))` of Experiment 1a trials (median BF₁₀ = `r fmt_num(t1_raw("T1-01", "tie_lottery", "thr1", "median"), 1)`, 95% range `r fmt_ci(t1_raw("T1-01", "tie_lottery", "thr1", "range95"), 1)`; original-code draw at percentile `r fmt_num(t1_raw("T1-01", "tie_lottery", "thr1", "anchor_percentile"), 1)`), `r fmt_pct(t1_raw("T1-01", "tie_lottery", "thr2_60", "tied_share"))` of Experiment 2a 60%-colour trials (median BF₁₀ = `r fmt_num(t1_raw("T1-01", "tie_lottery", "thr2_60", "median"))`, 95% range `r fmt_ci(t1_raw("T1-01", "tie_lottery", "thr2_60", "range95"))`, `r fmt_pct(t1_raw("T1-01", "tie_lottery", "thr2_60", "below_three"))` below 3; original-code draw at percentile `r fmt_num(t1_raw("T1-01", "tie_lottery", "thr2_60", "anchor_percentile"), 1)`), and `r fmt_pct(t1_raw("T1-01", "tie_lottery", "thr2_40", "tied_share"))` of Experiment 2a 40%-colour trials (median BF₁₀ = `r fmt_bf_any(t1_raw("T1-01", "tie_lottery", "thr2_40", "median"))`, 95% range `r t101_tie_range_fmt("thr2_40")`). <!-- allow-num: 3, 40%, 60% -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-t101-cond}
+```{r}
+show_table(build_tbl_t101_cond_supp())
+```
+
+Per-condition sampling-family results (`T1-01`), integrated-expectation cross-checks, and Gate 2 simulation-mean diagnostics. <!-- allow-num: 2 -->
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+### Replication Bayes Factor (T1-02)
+
+From @rao2023 Study 2A (`generator = bingo`, $n = `r fmt_int(t1_val("T1-02", "exp1a", "alternative", "prior", "n"))`$, $t = `r fmt_num(t1_val("T1-02", "exp1a", "alternative", "prior", "t"))`$), the flat-prior noncentral-*t* posterior for $\delta$ on $[-3, 3]$ (grid step `r fmt_sci(t1_val("T1-02", "exp1a", "alternative", "grid_step"), 0)`) has mean `r fmt_num(t1_val("T1-02", "exp1a", "alternative", "prior", "mean"))`, SD `r fmt_num(t1_val("T1-02", "exp1a", "alternative", "prior", "sd"))`, and 95% credible interval `r fmt_ci(t1_val("T1-02", "exp1a", "alternative", "prior", "ci"))` [@verhagen2014]. Grid integration agreed with adaptive quadrature (`stats::integrate`) within relative error `r fmt_sci(max(t1_val("T1-02", "exp1a", "alternative", "relative_error"), t1_val("T1-02", "exp2a_40", "alternative", "relative_error"), t1_raw("T1-02", "exp2a_60", "alternative", "relative_error")))` ($\le 1\%$), and endpoint density ratios were `r fmt_num(max(unlist(t1_val("T1-02", "exp1a", "alternative", "endpoints"))), 0)`. For Experiment 1a, the one-sided default Cauchy ($\delta < 0$) Bayes factor is BF₁₀ = `r fmt_num(t1_val("T1-02", "exp1a", "default_negative_bf10"))` (BF₀₁ = `r fmt_num(1 / t1_val("T1-02", "exp1a", "default_negative_bf10"))`). For Experiment 2a's 40% colour, the replication Bayes factor is BF₁₀ = `r fmt_num(t1_val("T1-02", "exp2a_40", "alternative", "bf10"))` (BF₀₁ = `r fmt_num(1 / t1_val("T1-02", "exp2a_40", "alternative", "bf10"))`; one-sided default BF₁₀ = `r fmt_num(t1_val("T1-02", "exp2a_40", "default_negative_bf10"))`). Reported outside the leg, Experiment 2a's 60% colour yields replication BF₁₀ = `r fmt_bf_any(t1_raw("T1-02", "exp2a_60", "alternative", "bf10"))` (one-sided default BF₁₀ = `r fmt_bf_any(t1_raw("T1-02", "exp2a_60", "default_negative_bf10"))`). <!-- allow-num: -3, 0, 1, 3, 40%, 60% -->
+
+### Experiment 2 Colour Decomposition and Trial-Level Corroboration (T1-03) <!-- allow-num: 2 -->
+
+For each Experiment 2 participant, let $a$ be the mean deviation from 60% on majority-colour terminal trials and $b$ the mean deviation from 40% on minority-colour terminal trials. No participant was dropped in Experiment 2a (`r fmt_int(t1_val("T1-03", "exp2a_common", "dropped"))`) or Experiment 2b (`r fmt_int(t1_val("T1-03", "exp2b_common", "dropped"))`). The common fallacy component $G = (a + b)/2$ equals half the difference in support for the majority colour after that colour versus after the minority colour, cancelling stable colour preference $S = (a - b)/2$ by algebraic identity. In Experiment 2a, $G$ had mean `r fmt_num(t1_val("T1-03", "exp2a_common", "alternative", "mean"))` pp, median `r fmt_num(t1_val("T1-03", "exp2a_common", "alternative", "median"))` pp, Hodges–Lehmann `r fmt_est_ci(t1_val("T1-03", "exp2a_common", "alternative", "wilcoxon", "estimate"), t1_val("T1-03", "exp2a_common", "alternative", "wilcoxon", "ci"))` pp ($Z = `r fmt_num(t1_val("T1-03", "exp2a_common", "alternative", "wilcoxon", "z"))`$, $p$ `r fmt_p(t1_val("T1-03", "exp2a_common", "alternative", "wilcoxon", "p"))`), default BF₁₀ = `r fmt_bf_any(t1_val("T1-03", "exp2a_common", "alternative", "bf10"))`, replication BF₁₀ = `r fmt_bf_any(t1_val("T1-03", "exp2a_common", "replication", "alternative", "bf10"))`, and $\delta$ = `r fmt_est_ci(t1_val("T1-03", "exp2a_common", "alternative", "delta"), t1_val("T1-03", "exp2a_common", "alternative", "delta_ci"))`; $S$ had mean `r fmt_num(t1_val("T1-03", "exp2a_common", "level", "mean"))` pp, Hodges–Lehmann `r fmt_est_ci(t1_val("T1-03", "exp2a_common", "level", "wilcoxon", "estimate"), t1_val("T1-03", "exp2a_common", "level", "wilcoxon", "ci"))` pp ($p$ `r fmt_p(t1_val("T1-03", "exp2a_common", "level", "wilcoxon", "p"))`), and BF₁₀ = `r fmt_num(t1_val("T1-03", "exp2a_common", "level", "bf10"))`. The trial-level participant fixed-effects model with CR2 standard errors agreed (`r fmt_est_ci(t1_val("T1-03", "exp2a_common", "trial", "estimate"), t1_val("T1-03", "exp2a_common", "trial", "ci"))` pp, $p$ `r fmt_p(t1_val("T1-03", "exp2a_common", "trial", "p"))`, $n = `r fmt_int(t1_val("T1-03", "exp2a_common", "trial", "n"))`$ trials). In Experiment 2b, $G$ had mean `r fmt_num(t1_val("T1-03", "exp2b_common", "alternative", "mean"))` pp, Hodges–Lehmann `r fmt_est_ci(t1_val("T1-03", "exp2b_common", "alternative", "wilcoxon", "estimate"), t1_val("T1-03", "exp2b_common", "alternative", "wilcoxon", "ci"))` pp ($p$ `r fmt_p(t1_val("T1-03", "exp2b_common", "alternative", "wilcoxon", "p"))`), BF₁₀ = `r fmt_bf_any(t1_val("T1-03", "exp2b_common", "alternative", "bf10"))`, and $\delta$ = `r fmt_est_ci(t1_val("T1-03", "exp2b_common", "alternative", "delta"), t1_val("T1-03", "exp2b_common", "alternative", "delta_ci"))`; $S$ had mean `r fmt_num(t1_val("T1-03", "exp2b_common", "level", "mean"))` pp, Hodges–Lehmann `r fmt_est_ci(t1_val("T1-03", "exp2b_common", "level", "wilcoxon", "estimate"), t1_val("T1-03", "exp2b_common", "level", "wilcoxon", "ci"))` pp ($p$ `r fmt_p(t1_val("T1-03", "exp2b_common", "level", "wilcoxon", "p"))`), and BF₁₀ = `r fmt_bf_any(t1_val("T1-03", "exp2b_common", "level", "bf10"))`; trial-level CR2 agreed (`r fmt_est_ci(t1_val("T1-03", "exp2b_common", "trial", "estimate"), t1_val("T1-03", "exp2b_common", "trial", "ci"))` pp, $p$ `r fmt_p(t1_val("T1-03", "exp2b_common", "trial", "p"))`). <!-- allow-num: 2, 40%, 60% -->
+
+### Experiment 3 Versus Experiment 1a Contrasts (T1-04 and T1-05) <!-- allow-num: 3 -->
+
+In `T1-04`, the Sellke–Bayarri–Berger upper bound [@sellke2001] on the original Wilcoxon $p = `r fmt_num(t1_val("T1-04", "exp3_vs_exp1a", "anchor", "p"), 4)`$ is BF₁₀ $\le `r fmt_num(t1_val("T1-04", "exp3_vs_exp1a", "anchor", "bf10"))`$. Applying `ttestBF(x = Exp 3, y = Exp 1a, rscale = "medium")` gave BF₁₀ = `r fmt_num(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "bf10"))` (proportional error `r fmt_sci(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "proportional_error"))`), posterior $\delta$ = `r fmt_est_ci(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "delta"), t1_val("T1-04", "exp3_vs_exp1a", "alternative", "delta_ci"))`, mean difference `r fmt_num(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "mean"))` pp, and Welch $t(`r fmt_num(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "welch", "df"), 1)`) = `r fmt_num(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "welch", "t"))`$, 95% CI `r fmt_ci(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "welch", "ci"))`, $p$ `r fmt_p(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "welch", "p"))`. <!-- allow-num: 3 -->
+
+In `T1-05`, restricting Experiment 1a to the common support (streaks 1 to 7) excluded `r fmt_int(t1_val("T1-05", "reweighted", "excluded_trials"))` streak-8 trials and yielded a bridging unadjusted shift (`Exp 1a − Exp 3`) of `r fmt_est_ci(t1_val("T1-05", "reweighted", "bridge", "estimate"), t1_val("T1-05", "reweighted", "bridge", "ci"))` pp ($p$ `r fmt_p(t1_val("T1-05", "reweighted", "bridge", "p"))`). Reweighting Experiment 3's streak-wise means to Experiment 1a's streak 1 to 7 proportions raised the shift to `r fmt_est_ci(t1_val("T1-05", "reweighted", "alternative", "estimate"), t1_val("T1-05", "reweighted", "alternative", "ci"))` pp ($p$ `r fmt_p(t1_val("T1-05", "reweighted", "alternative", "p"))`; `r fmt_int(t1_raw("T1-05", "resamples"))`-resample joint bootstrap difference minus 0.5× anchor: `r fmt_ci(t1_val("T1-05", "reweighted", "alternative", "benchmark_difference_ci"))`). Trial-level CR2 adjustment for streak length and terminal-colour count $M$ agreed (`Exp 3 − Exp 1a` = `r fmt_est_ci(t1_val("T1-05", "reweighted", "trial", "exp3", "estimate"), t1_val("T1-05", "reweighted", "trial", "exp3", "ci"))` pp, $p$ `r fmt_p(t1_val("T1-05", "reweighted", "trial", "exp3", "p"))`). Adding centred trial order (`trial − 9.5`) yielded an interaction whose interval spanned zero (`r fmt_est_ci(t1_val("T1-05", "reweighted", "trial_order", "exp3:trial_c", "estimate"), t1_val("T1-05", "reweighted", "trial_order", "exp3:trial_c", "ci"))` pp/trial, $p$ `r fmt_p(t1_val("T1-05", "reweighted", "trial_order", "exp3:trial_c", "p"))`). Restricting to the `r fmt_int(t1_val("T1-05", "reweighted", "exact_sequences", "strings"))` exact shared sequences (`r fmt_int(t1_val("T1-05", "reweighted", "exact_sequences", "participants"))` Experiment 1a participants, `r fmt_int(t1_val("T1-05", "reweighted", "exact_sequences", "model", "exp3", "n"))` trials) gave `Exp 3 − Exp 1a` = `r fmt_est_ci(t1_val("T1-05", "reweighted", "exact_sequences", "model", "exp3", "estimate"), t1_val("T1-05", "reweighted", "exact_sequences", "model", "exp3", "ci"))` pp ($p$ `r fmt_p(t1_val("T1-05", "reweighted", "exact_sequences", "model", "exp3", "p"))`). <!-- allow-num: 0.5, 1, 3, 7, 8, 9.5 -->
+
+### Exact Median Intervals (T1-06) and Two-Lines U-Shape Test (T1-07)
+
+In `T1-06`, order-statistic 95% intervals used rank index $k = `r fmt_int(t1_val("T1-06", "exp1b_median", "alternative", "k"))`$ out of $n = `r fmt_int(t1_val("T1-06", "exp1b_median", "alternative", "n"))`$ (exact coverage `r fmt_pct(t1_val("T1-06", "exp1b_median", "alternative", "coverage"), 2)`), expressed as benchmark minus value (positive = gambler's fallacy) with `r fmt_int(t1_raw("T1-06", "resamples"))` bootstrap resamples (seed `r fmt_int(t1_raw("T1-06", "seed"))`): Experiment 1b median `r fmt_est_ci(t1_val("T1-06", "exp1b_median", "alternative", "estimate"), t1_val("T1-06", "exp1b_median", "alternative", "ci"))` pp (benchmark-difference CI `r fmt_ci(t1_val("T1-06", "exp1b_median", "alternative", "benchmark_difference_ci"))`), Experiment 2b 40% median `r fmt_est_ci(t1_val("T1-06", "exp2b40_median", "alternative", "estimate"), t1_val("T1-06", "exp2b40_median", "alternative", "ci"))` pp (benchmark-difference CI `r fmt_ci(t1_val("T1-06", "exp2b40_median", "alternative", "benchmark_difference_ci"))`), Experiment 3 median `r fmt_est_ci(t1_val("T1-06", "exp3_median", "alternative", "estimate"), t1_val("T1-06", "exp3_median", "alternative", "ci"))` pp (benchmark-difference CI `r fmt_ci(t1_val("T1-06", "exp3_median", "alternative", "benchmark_difference_ci"))`), and descriptive Experiment 2b 60% median `r fmt_est_ci(t1_raw("T1-06", "exp2b60", "alternative", "estimate"), t1_raw("T1-06", "exp2b60", "alternative", "ci"))` pp (anchor pseudomedian `r fmt_est_ci(t1_raw("T1-06", "exp2b60", "anchor", "estimate"), t1_raw("T1-06", "exp2b60", "anchor", "ci"))` pp). <!-- allow-num: 3, 40%, 60% -->
+
+In `T1-07`, the anchor quadratic `brms` refit on `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "n"))` participant-by-streak cells converged cleanly (max $\hat{R} = `r fmt_num(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "max_rhat"), 4)`$, min bulk ESS `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "min_bulk"))`, min tail ESS `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "min_tail"))`, `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "divergences"))` divergences), giving quadratic term `r fmt_est_ci(t1_val("T1-07", "two_lines", "anchor", "coefficients", "IstreakE2", "estimate"), t1_val("T1-07", "two_lines", "anchor", "coefficients", "IstreakE2", "ci"))`, linear term `r fmt_est_ci(t1_val("T1-07", "two_lines", "anchor", "coefficients", "streak", "estimate"), t1_val("T1-07", "two_lines", "anchor", "coefficients", "streak", "ci"))`, and vertex `r fmt_num(t1_val("T1-07", "two_lines", "anchor", "vertex"))` (locked knot $x_c = `r fmt_int(t1_val("T1-07", "two_lines", "breakpoint"))`$). The primary two-lines `brms` model passed all convergence gates (max $\hat{R} = `r fmt_num(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "max_rhat"), 4)`$, min bulk ESS `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "min_bulk"))`, min tail ESS `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "min_tail"))`, `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "divergences"))` divergences; Fallback F1 unused), yielding lower slope `r fmt_est_ci(t1_val("T1-07", "two_lines", "alternative", "coefficients", "xlow", "estimate"), t1_val("T1-07", "two_lines", "alternative", "coefficients", "xlow", "ci"))` and upper slope `r fmt_est_ci(t1_val("T1-07", "two_lines", "alternative", "coefficients", "xhigh", "estimate"), t1_val("T1-07", "two_lines", "alternative", "coefficients", "xhigh", "ci"))` (trial-level CR2: lower `r fmt_est_ci(t1_val("T1-07", "two_lines", "trial", "xlow", "estimate"), t1_val("T1-07", "two_lines", "trial", "xlow", "ci"))`, upper `r fmt_est_ci(t1_val("T1-07", "two_lines", "trial", "xhigh", "estimate"), t1_val("T1-07", "two_lines", "trial", "xhigh", "ci"))`, $p$ `r fmt_p(t1_val("T1-07", "two_lines", "trial", "xhigh", "p"))`). Sensitivity fits at $x_c = 4$ gave lower `r fmt_est_ci(t107_sens_coef(1, "xlow", "estimate"), t107_sens_coef(1, "xlow", "ci"))` and upper `r fmt_est_ci(t107_sens_coef(1, "xhigh", "estimate"), t107_sens_coef(1, "xhigh", "ci"))`; at $x_c = 6$ they gave lower `r fmt_est_ci(t107_sens_coef(2, "xlow", "estimate"), t107_sens_coef(2, "xlow", "ci"))` and upper `r fmt_est_ci(t107_sens_coef(2, "xhigh", "estimate"), t107_sens_coef(2, "xhigh", "ci"))`. The upper arm comprised `r fmt_int(t1_val("T1-07", "two_lines", "upper_arm_trials"))` trials at streak $\ge 5$, including `r fmt_int(t1_val("T1-07", "two_lines", "above_breakpoint_trials"))` trials strictly above 5. <!-- allow-num: 4, 5, 6 -->
+
+### Streak-Restricted Estimates and Trial-Level Slopes (T1-08)
+
+@stbl-t108 reports all five experiments restricted to trials ending in a streak of at least two, together with participant counts dropped for lacking such trials in both Experiment 2 colours and within-participant-by-colour trial-level linear streak slopes (CR2 standard errors). <!-- allow-num: 2 -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-t108}
+```{r}
+show_table(build_tbl_t108_supp())
+```
+
+Streak-of-two-or-more participant analyses and trial-level linear streak slopes across all five experiments (`T1-08`).
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+# D. Retrospective Diagnostics and Post-Lock Triage {.unnumbered #sec-supp-tier2}
+
+Four retrospective Tier 2 diagnostic tickets were opened after registration (`T2-01`–`T2-04`); none alters any registered claim rating. @stbl-tier2 summarises their triggers, statuses, and findings. <!-- allow-num: 2 -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-tier2}
+```{r}
+show_table(build_tbl_tier2_supp())
+```
+
+Retrospective diagnostics opened after registration (`T2-01`–`T2-04`), including data-aware external candidates triaged post-lock.
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+Diagnostic `T2-01` isolated posterior simulation variation on the Experiment 2b minority-colour lower credible bound (`e2b40-delta-lo`) by holding the centred participant vector and fitted `ttestBF` object constant while switching from the original single chain (`r fmt_int(t2_val("T2-01", "native", "draws"))` draws, limit `r fmt_num(t2_val("T2-01", "native", "limit"), 4)`, MCSE `r fmt_num(t2_val("T2-01", "native", "mcse"), 4)`) to the recode's four-chain stream (`r fmt_int(t2_val("T2-01", "recode", "draws"))` post-warmup draws, limit `r fmt_num(t2_val("T2-01", "recode", "limit"), 4)`, MCSE `r fmt_num(t2_val("T2-01", "recode", "mcse"), 4)`). Both rerun limits were recovered identically (difference `r fmt_num(t2_val("T2-01", "recode_minus_native"), 4)`, 95% MC CI `r fmt_ci(t2_val("T2-01", "mc_ci"), 4)`).
+
+A cross-cohort format check (`T2-02`, from post-lock external candidate `PX-03`) estimated percentage-point gaps between binary choices and probability judgements using participant deviations in Experiment 1 and the common component $G$ in Experiment 2. Choices were lower than judgements by `r fmt_est_ci(t2_val("T2-02", "exp1_choice_minus_judgement", "estimate"), t2_val("T2-02", "exp1_choice_minus_judgement", "ci"))` pp in Experiment 1 and by `r fmt_est_ci(t2_val("T2-02", "exp2_choice_minus_judgement", "estimate"), t2_val("T2-02", "exp2_choice_minus_judgement", "ci"))` pp in Experiment 2, with a between-generator difference of `r fmt_est_ci(t2_val("T2-02", "exp2_minus_exp1", "estimate"), t2_val("T2-02", "exp2_minus_exp1", "ci"))` pp. Because cohorts were separate and non-randomised, these contrasts describe cohort-level differences rather than a causal effect of response format. <!-- allow-num: 1, 2, 03 -->
+
+Exposure to all-minority eight-ball runs (`T2-03`, from `PX-10`) was audited across Experiment 2b (@stbl-t203). Only `r fmt_int(t203_streak8("trials"))` trials of streak length 8 occurred across `r fmt_int(t203_streak8("participants"))` participants out of `r fmt_int(t203_total_trials())` minority-colour trials. Removing those trials dropped `r fmt_int(t2_val("T2-03", "dropped"))` participants and shifted the Experiment 2b minority-colour mean from `r fmt_est_ci(t2_val("T2-03", "before", "estimate"), t2_val("T2-03", "before", "ci"))` pp to `r fmt_est_ci(t2_val("T2-03", "after", "estimate"), t2_val("T2-03", "after", "ci"))` pp (paired change `r fmt_est_ci(t2_val("T2-03", "paired_change", "estimate"), t2_val("T2-03", "paired_change", "ci"))` pp). <!-- allow-num: 8, 10 -->
+
+::: {#stbl-t203}
+```{r}
+show_table(build_tbl_t203_supp())
+```
+
+Experiment 2b minority-colour trial counts and unique participants by terminal streak length (`T2-03`).
+:::
+
+An independent trial-weighted re-implementation (`T2-04`) verified the `T1-01` Experiment 2, $k = 5$ minority-colour simulation. On the locked seed stream (base `r fmt_int(t2_val("T2-04", "locked", "seed_base"))`, `r fmt_int(t2_val("T2-04", "locked", "replicates"))` replicates), it reproduced the exact simulated mean (`r fmt_num(t2_val("T2-04", "locked", "model"), 4)` vs. analytical `r fmt_num(t2_val("T2-04", "integrated"), 4)`, error `r fmt_num(t2_val("T2-04", "locked", "error"), 5)`, `r fmt_num(t2_val("T2-04", "locked", "error_in_mcse"), 2)` empirical MCSE against exact Bernoulli MCSE `r fmt_num(t2_val("T2-04", "exact_mcse"), 5)`). On an independent seed stream (base `r fmt_int(t2_val("T2-04", "independent", "seed_base"))`, `r fmt_int(t2_val("T2-04", "independent", "replicates"))` replicates), the discrepancy was negligible (`r fmt_num(t2_val("T2-04", "independent", "error"), 5)`, `r fmt_num(t2_val("T2-04", "independent", "error_in_mcse"), 2)` empirical MCSE), confirming a random simulation tail fluctuation rather than a coding defect. <!-- allow-num: 2, 5 -->
+
+@stbl-px records the post-lock triage of all `r fmt_int(m$rev_postlock)` external candidates (`PX-01`–`PX-10`) quarantined from Step 2. <!-- allow-num: 01, 2, 10 -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-px}
+```{r}
+show_table(build_tbl_px_supp())
+```
+
+Post-lock triage of the ten external review candidates (`PX-01`–`PX-10`) quarantined from pre-registration planning. <!-- allow-num: 01, 10 -->
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+# E. External Review Audit, Proposals Not Run, and Dissent {.unnumbered #sec-supp-considered}
+
+An automated external paper-only review (ReviScope `r m$rev_engine`, social-psychology profile, reviewer `r m$rev_reviewer` and verifier `r m$rev_verifier`) was executed online on the published article and preregistrations, and audited post-run by an independent tool-call blinding auditor (`gemini-4-neon`) across all `r fmt_int(m$rev_tool_calls)` recorded tool calls. Although the shared upstream study-mapping stage remained clean (shared stage contamination = false), four verification stages queried the OSF API and read Xiang et al.'s released R scripts and CSV file listings (classifying `r fmt_int(m$rev_data_aware)` of `r fmt_int(m$rev_total)` findings as data-aware), and generating review stages received search results referencing @choi2026 with truncated previews (classifying the remaining `r fmt_int(m$rev_ambiguous)` findings as ambiguous). Consequently, `r fmt_int(m$rev_prelock)` external candidates entered pre-registration planning; the top `r fmt_int(m$rev_postlock)` were routed to post-lock diagnostic triage (@stbl-px), and `r fmt_int(m$rev_beyond)` fell beyond the ten-candidate post-lock cap. Separately, prior-knowledge intake was enabled (blind to prior = false), making published summaries of @vandenberg2026, @choi2026, and @banki2026 available before registration; every check informed by that literature is marked prior-informed in @stbl-origin. <!-- allow-num: 4 -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-origin}
+```{r}
 show_table(tbl_origin())
 ```
 
+Source proposals and blinding status of each registered check, attributing blinded planning memos to their models and focuses.
+:::
+
+::: {#stbl-considered}
 ```{r}
-#| label: tbl-s-considered
-#| tbl-cap: "Proposals not run."
 show_table(tbl_considered())
 ```
 
+Analytical proposals considered during planning and not executed, with recorded reasons.
+:::
+
+::: {#stbl-dissent}
 ```{r}
-#| label: tbl-s-dissent
-#| tbl-cap: "Recorded disagreements."
-show_table(tbl_dissent())
+show_table(build_tbl_dissent_supp())
+```
+
+Recorded methodological disagreements during plan synthesis and their resolutions.
+:::
+
+```{=typst}
+#set page(flipped: false)
 ```
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
+All computational analyses ran in R 4.5.3 on Linux (`r m$host_system`, `r m$host_cores` cores, `r m$host_ram` GiB RAM) with `r fmt_int(m$n_packages)` packages pinned to the 5 June 2025 Posit Package Manager CRAN snapshot (the article's online publication date; system R 4.6.1 could not compile the snapshot's `rlang`, so R 4.5.3 preserved historical versions). Quarto `r m$quarto_ver` and Typst `r m$typst_ver` rendered all outputs from saved JSON files without refitting any model. @stbl-models lists every AI pipeline role, provider, model, effort setting, and CRediT contribution; @stbl-credit aggregates CRediT contributions by model; and @stbl-packages lists all pinned analysis packages. <!-- allow-num: 4.5.3, 4.6.1, 5 -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-models}
 ```{r}
-#| label: tbl-s-models
-#| tbl-cap: "AI models, providers, effort settings, and CRediT contributions by pipeline role."
 show_table(tbl_models())
 ```
 
+AI models, providers, effort settings, and CRediT contributions by pipeline role.
+:::
+
+::: {#stbl-credit}
 ```{r}
-#| label: tbl-s-packages
-#| tbl-cap: "Pinned analysis packages."
-show_table(tbl_packages())
+show_table(tbl_credit())
 ```
+
+Aggregated CRediT contributions by AI model across pipeline roles.
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+::: {#stbl-packages}
+```{r}
+show_table(build_tbl_packages_supp())
+```
+
+Complete list of `r fmt_int(m$n_packages)` pinned analysis packages (`env/renv.lock`, Posit Package Manager CRAN snapshot 5 June 2025). <!-- allow-num: 5 -->
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
