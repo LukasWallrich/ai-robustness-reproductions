@@ -1,0 +1,614 @@
+$ Rscript --vanilla statistical_analysis.R
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.1
+✔ ggplot2   3.5.2     ✔ tibble    3.2.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.1
+✔ purrr     1.0.4     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+Loading required package: Rcpp
+Loading 'brms' package (version 2.22.0). Useful instructions
+can be found by typing help('brms'). A more detailed introduction
+to the package is available through vignette('brms_overview').
+
+Attaching package: ‘brms’
+
+The following object is masked from ‘package:stats’:
+
+    ar
+
+Loading required package: coda
+Loading required package: Matrix
+
+Attaching package: ‘Matrix’
+
+The following objects are masked from ‘package:tidyr’:
+
+    expand, pack, unpack
+
+************
+Welcome to BayesFactor 0.9.12-4.7. If you have questions, please contact Richard Morey (richarddmorey@gmail.com).
+
+Type BFManual() to open the manual.
+************
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+         Mean       SD  Naive SE Time-series SE
+mu    -0.6433  0.45819 0.0045819      0.0046070
+sig2  32.4016  3.72982 0.0372982      0.0372982
+delta -0.1136  0.08071 0.0008071      0.0008083
+g      2.8880 37.78982 0.3778982      0.3778982
+
+2. Quantiles for each variable:
+
+          2.5%     25%     50%      75%    97.5%
+mu    -1.52854 -0.9525 -0.6449 -0.34325  0.28195
+sig2  25.90220 29.7632 32.1691 34.79738 40.52740
+delta -0.26918 -0.1681 -0.1140 -0.06024  0.04839
+g      0.07247  0.1895  0.3772  0.92582 11.45584
+
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+          Mean        SD  Naive SE Time-series SE
+mu     -8.4401   1.39251 0.0139251       0.014254
+sig2  279.5453  32.50660 0.3250660       0.325066
+delta  -0.5074   0.08858 0.0008858       0.000916
+g       4.4175 132.89293 1.3289293       1.328929
+
+2. Quantiles for each variable:
+
+          2.5%      25%      50%      75%    97.5%
+mu    -11.1881  -9.3729  -8.4492  -7.5050  -5.7656
+sig2  223.6859 256.3364 276.9274 300.2508 349.8962
+delta  -0.6824  -0.5670  -0.5070  -0.4474  -0.3363
+g       0.1028   0.2706   0.5455   1.3467  16.9237
+
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+Compiling Stan program...
+Start sampling
+
+SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 1).
+Chain 1: 
+Chain 1: Gradient evaluation took 0.000251 seconds
+Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 2.51 seconds.
+Chain 1: Adjust your expectations accordingly!
+Chain 1: 
+Chain 1: 
+Chain 1: Iteration:    1 / 4000 [  0%]  (Warmup)
+Chain 1: Iteration:  400 / 4000 [ 10%]  (Warmup)
+Chain 1: Iteration:  800 / 4000 [ 20%]  (Warmup)
+Chain 1: Iteration: 1200 / 4000 [ 30%]  (Warmup)
+Chain 1: Iteration: 1600 / 4000 [ 40%]  (Warmup)
+Chain 1: Iteration: 2000 / 4000 [ 50%]  (Warmup)
+Chain 1: Iteration: 2001 / 4000 [ 50%]  (Sampling)
+Chain 1: Iteration: 2400 / 4000 [ 60%]  (Sampling)
+Chain 1: Iteration: 2800 / 4000 [ 70%]  (Sampling)
+Chain 1: Iteration: 3200 / 4000 [ 80%]  (Sampling)
+Chain 1: Iteration: 3600 / 4000 [ 90%]  (Sampling)
+Chain 1: Iteration: 4000 / 4000 [100%]  (Sampling)
+Chain 1: 
+Chain 1:  Elapsed Time: 18.445 seconds (Warm-up)
+Chain 1:                25.598 seconds (Sampling)
+Chain 1:                44.043 seconds (Total)
+Chain 1: 
+
+SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 2).
+Chain 2: 
+Chain 2: Gradient evaluation took 0.000107 seconds
+Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 1.07 seconds.
+Chain 2: Adjust your expectations accordingly!
+Chain 2: 
+Chain 2: 
+Chain 2: Iteration:    1 / 4000 [  0%]  (Warmup)
+Chain 2: Iteration:  400 / 4000 [ 10%]  (Warmup)
+Chain 2: Iteration:  800 / 4000 [ 20%]  (Warmup)
+Chain 2: Iteration: 1200 / 4000 [ 30%]  (Warmup)
+Chain 2: Iteration: 1600 / 4000 [ 40%]  (Warmup)
+Chain 2: Iteration: 2000 / 4000 [ 50%]  (Warmup)
+Chain 2: Iteration: 2001 / 4000 [ 50%]  (Sampling)
+Chain 2: Iteration: 2400 / 4000 [ 60%]  (Sampling)
+Chain 2: Iteration: 2800 / 4000 [ 70%]  (Sampling)
+Chain 2: Iteration: 3200 / 4000 [ 80%]  (Sampling)
+Chain 2: Iteration: 3600 / 4000 [ 90%]  (Sampling)
+Chain 2: Iteration: 4000 / 4000 [100%]  (Sampling)
+Chain 2: 
+Chain 2:  Elapsed Time: 17.579 seconds (Warm-up)
+Chain 2:                13.217 seconds (Sampling)
+Chain 2:                30.796 seconds (Total)
+Chain 2: 
+
+SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 3).
+Chain 3: 
+Chain 3: Gradient evaluation took 0.00012 seconds
+Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 1.2 seconds.
+Chain 3: Adjust your expectations accordingly!
+Chain 3: 
+Chain 3: 
+Chain 3: Iteration:    1 / 4000 [  0%]  (Warmup)
+Chain 3: Iteration:  400 / 4000 [ 10%]  (Warmup)
+Chain 3: Iteration:  800 / 4000 [ 20%]  (Warmup)
+Chain 3: Iteration: 1200 / 4000 [ 30%]  (Warmup)
+Chain 3: Iteration: 1600 / 4000 [ 40%]  (Warmup)
+Chain 3: Iteration: 2000 / 4000 [ 50%]  (Warmup)
+Chain 3: Iteration: 2001 / 4000 [ 50%]  (Sampling)
+Chain 3: Iteration: 2400 / 4000 [ 60%]  (Sampling)
+Chain 3: Iteration: 2800 / 4000 [ 70%]  (Sampling)
+Chain 3: Iteration: 3200 / 4000 [ 80%]  (Sampling)
+Chain 3: Iteration: 3600 / 4000 [ 90%]  (Sampling)
+Chain 3: Iteration: 4000 / 4000 [100%]  (Sampling)
+Chain 3: 
+Chain 3:  Elapsed Time: 17.354 seconds (Warm-up)
+Chain 3:                15.066 seconds (Sampling)
+Chain 3:                32.42 seconds (Total)
+Chain 3: 
+
+SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 4).
+Chain 4: 
+Chain 4: Gradient evaluation took 0.000107 seconds
+Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 1.07 seconds.
+Chain 4: Adjust your expectations accordingly!
+Chain 4: 
+Chain 4: 
+Chain 4: Iteration:    1 / 4000 [  0%]  (Warmup)
+Chain 4: Iteration:  400 / 4000 [ 10%]  (Warmup)
+Chain 4: Iteration:  800 / 4000 [ 20%]  (Warmup)
+Chain 4: Iteration: 1200 / 4000 [ 30%]  (Warmup)
+Chain 4: Iteration: 1600 / 4000 [ 40%]  (Warmup)
+Chain 4: Iteration: 2000 / 4000 [ 50%]  (Warmup)
+Chain 4: Iteration: 2001 / 4000 [ 50%]  (Sampling)
+Chain 4: Iteration: 2400 / 4000 [ 60%]  (Sampling)
+Chain 4: Iteration: 2800 / 4000 [ 70%]  (Sampling)
+Chain 4: Iteration: 3200 / 4000 [ 80%]  (Sampling)
+Chain 4: Iteration: 3600 / 4000 [ 90%]  (Sampling)
+Chain 4: Iteration: 4000 / 4000 [100%]  (Sampling)
+Chain 4: 
+Chain 4:  Elapsed Time: 17.153 seconds (Warm-up)
+Chain 4:                25.553 seconds (Sampling)
+Chain 4:                42.706 seconds (Total)
+Chain 4: 
+ Family: gaussian 
+  Links: mu = identity; sigma = identity 
+Formula: repetition ~ 1 + I(streak^2) + streak + (1 + I(streak^2) + streak | subject) 
+   Data: dat_point_50_streak (Number of observations: 690) 
+  Draws: 4 chains, each with iter = 4000; warmup = 2000; thin = 1;
+         total post-warmup draws = 8000
+
+Multilevel Hyperparameters:
+~subject (Number of levels: 150) 
+                         Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+sd(Intercept)               16.14      4.45     7.15    24.66 1.00     2206
+sd(IstreakE2)                2.53      0.40     1.74     3.35 1.00     1117
+sd(streak)                  20.23      3.01    14.26    26.14 1.00     1220
+cor(Intercept,IstreakE2)     0.73      0.16     0.32     0.94 1.01      536
+cor(Intercept,streak)       -0.89      0.09    -0.99    -0.67 1.01      486
+cor(IstreakE2,streak)       -0.94      0.02    -0.97    -0.88 1.00     1228
+                         Tail_ESS
+sd(Intercept)                1517
+sd(IstreakE2)                1647
+sd(streak)                   1130
+cor(Intercept,IstreakE2)      817
+cor(Intercept,streak)         770
+cor(IstreakE2,streak)        1836
+
+Regression Coefficients:
+          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept    63.84      3.84    56.17    71.39 1.00     6023     6582
+IstreakE2     1.58      0.38     0.83     2.30 1.00     4009     4599
+streak      -15.85      2.84   -21.37   -10.22 1.00     3857     5199
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma    25.35      0.90    23.69    27.17 1.00     3851     5423
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+                 Mean      SD Naive SE Time-series SE
+mu            44.3059  0.8725 0.008725       0.008725
+beta (x - y)  -5.5955  1.7229 0.017229       0.017604
+sig2         234.1627 19.3808 0.193808       0.189944
+delta         -0.3666  0.1136 0.001136       0.001160
+g              2.8251 31.8058 0.318058       0.318058
+
+2. Quantiles for each variable:
+
+                  2.5%      25%      50%     75%    97.5%
+mu            42.60401  43.7209  44.2948  44.903  46.0051
+beta (x - y)  -8.97060  -6.7539  -5.5988  -4.444  -2.1555
+sig2         199.33673 220.6378 233.0895 246.537 275.0040
+delta         -0.58611  -0.4438  -0.3660  -0.290  -0.1394
+g              0.08513   0.2323   0.4723   1.132  13.1961
+
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+          Mean        SD  Naive SE Time-series SE
+mu     -4.4148   1.05398 0.0105398      0.0107180
+sig2  169.8710  19.89146 0.1989146      0.2020583
+delta  -0.3404   0.08301 0.0008301      0.0008301
+g       4.0545 111.04411 1.1104411      1.1104411
+
+2. Quantiles for each variable:
+
+           2.5%      25%      50%      75%    97.5%
+mu     -6.47275  -5.1139  -4.4304  -3.7205  -2.3262
+sig2  135.30922 155.6329 168.1262 182.3651 212.9801
+delta  -0.50103  -0.3971  -0.3413  -0.2852  -0.1768
+g       0.08613   0.2258   0.4469   1.0804  12.2649
+
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+           Mean        SD  Naive SE Time-series SE
+mu     -0.93488 9.566e-01 9.566e-03      9.566e-03
+sig2  140.13363 1.645e+01 1.645e-01      1.670e-01
+delta  -0.07934 8.087e-02 8.087e-04      8.087e-04
+g      29.21539 2.615e+03 2.615e+01      2.615e+01
+
+2. Quantiles for each variable:
+
+           2.5%      25%       50%       75%     97.5%
+mu     -2.77391  -1.5686  -0.93625  -0.29307   0.93062
+sig2  111.91419 128.4223 138.80965 150.21111 176.09532
+delta  -0.23593  -0.1333  -0.07951  -0.02487   0.07832
+g       0.06785   0.1854   0.36840   0.87740  10.10442
+
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+           Mean       SD  Naive SE Time-series SE
+mu     -2.29051  2.33037 0.0233037      0.0233037
+sig2  837.81677 98.13345 0.9813345      0.9874374
+delta  -0.07955  0.08069 0.0008069      0.0008069
+g       2.63436 75.66157 0.7566157      0.7566157
+
+2. Quantiles for each variable:
+
+           2.5%      25%       50%       75%     97.5%
+mu     -6.84004  -3.8358  -2.28102  -0.70204 2.279e+00
+sig2  665.28163 768.9660 831.51997 898.16555 1.051e+03
+delta  -0.23818  -0.1338  -0.07877  -0.02428 7.951e-02
+g       0.06709   0.1822   0.36470   0.89249 9.535e+00
+
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+          Mean       SD  Naive SE Time-series SE
+mu    -17.7722  1.92581 0.0192581      0.0195578
+sig2  547.9960 64.03224 0.6403224      0.6403224
+delta  -0.7632  0.09463 0.0009463      0.0009604
+g       5.0614 50.38912 0.5038912      0.5038912
+
+2. Quantiles for each variable:
+
+          2.5%      25%      50%      75%    97.5%
+mu    -21.5223 -19.0942 -17.7736 -16.4971 -13.9635
+sig2  434.2034 502.5097 543.8462 588.6536 684.0842
+delta  -0.9502  -0.8266  -0.7623  -0.6999  -0.5754
+g       0.1483   0.3825   0.7733   1.9266  22.4625
+
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+                 Mean       SD Naive SE Time-series SE
+mu            53.3682   1.7586 0.017586       0.017586
+beta (x - y)   8.1717   3.4662 0.034662       0.034662
+sig2         924.9218  76.7083 0.767083       0.784989
+delta          0.2694   0.1146 0.001146       0.001146
+g              8.9596 648.2383 6.482383       6.482383
+
+2. Quantiles for each variable:
+
+                  2.5%      25%      50%      75%     97.5%
+mu            49.99705  52.1623  53.3513  54.5764   56.8333
+beta (x - y)   1.39189   5.8016   8.1748  10.5143   14.9491
+sig2         786.56867 872.0567 920.4894 971.9949 1089.6946
+delta          0.04598   0.1908   0.2692   0.3472    0.4953
+g              0.08057   0.2111   0.4266   1.0153   11.7510
+
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+                 Mean       SD Naive SE Time-series SE
+mu            31.4298   1.6236 0.016236       0.016236
+beta (x - y) -18.3681   3.2520 0.032520       0.032520
+sig2         798.1702  66.0555 0.660555       0.685878
+delta         -0.6519   0.1186 0.001186       0.001186
+g              6.3627 180.7081 1.807081       1.807081
+
+2. Quantiles for each variable:
+
+                 2.5%      25%      50%      75%    97.5%
+mu            28.2174  30.3325  31.4304  32.5362  34.5955
+beta (x - y) -24.7254 -20.5791 -18.3718 -16.1622 -11.9910
+sig2         679.1333 751.5630 794.7564 840.3597 936.1812
+delta         -0.8841  -0.7315  -0.6527  -0.5713  -0.4207
+g              0.1201   0.3320   0.6857   1.6270  18.7898
+
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+[1] "7.33%"
+
+Iterations = 1:10000
+Thinning interval = 1 
+Number of chains = 1 
+Sample size per chain = 10000 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+         Mean       SD  Naive SE Time-series SE
+mu    -1.7428  0.42806 0.0042806      0.0043522
+sig2  28.0229  3.24352 0.0324352      0.0330081
+delta -0.3309  0.08314 0.0008314      0.0008478
+g      3.0238 48.91903 0.4891903      0.4891903
+
+2. Quantiles for each variable:
+
+          2.5%     25%     50%     75%   97.5%
+mu    -2.59153 -2.0255 -1.7393 -1.4586 -0.9001
+sig2  22.37368 25.7845 27.7388 30.0319 35.1184
+delta -0.49544 -0.3861 -0.3301 -0.2756 -0.1677
+g      0.08141  0.2211  0.4393  1.0879 12.7131
+
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+Compiling Stan program...
+Start sampling
+
+SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 1).
+Chain 1: 
+Chain 1: Gradient evaluation took 0.000219 seconds
+Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 2.19 seconds.
+Chain 1: Adjust your expectations accordingly!
+Chain 1: 
+Chain 1: 
+Chain 1: Iteration:    1 / 2000 [  0%]  (Warmup)
+Chain 1: Iteration:  200 / 2000 [ 10%]  (Warmup)
+Chain 1: Iteration:  400 / 2000 [ 20%]  (Warmup)
+Chain 1: Iteration:  600 / 2000 [ 30%]  (Warmup)
+Chain 1: Iteration:  800 / 2000 [ 40%]  (Warmup)
+Chain 1: Iteration: 1000 / 2000 [ 50%]  (Warmup)
+Chain 1: Iteration: 1001 / 2000 [ 50%]  (Sampling)
+Chain 1: Iteration: 1200 / 2000 [ 60%]  (Sampling)
+Chain 1: Iteration: 1400 / 2000 [ 70%]  (Sampling)
+Chain 1: Iteration: 1600 / 2000 [ 80%]  (Sampling)
+Chain 1: Iteration: 1800 / 2000 [ 90%]  (Sampling)
+Chain 1: Iteration: 2000 / 2000 [100%]  (Sampling)
+Chain 1: 
+Chain 1:  Elapsed Time: 18.637 seconds (Warm-up)
+Chain 1:                17.398 seconds (Sampling)
+Chain 1:                36.035 seconds (Total)
+Chain 1: 
+
+SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 2).
+Chain 2: 
+Chain 2: Gradient evaluation took 0.000144 seconds
+Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 1.44 seconds.
+Chain 2: Adjust your expectations accordingly!
+Chain 2: 
+Chain 2: 
+Chain 2: Iteration:    1 / 2000 [  0%]  (Warmup)
+Chain 2: Iteration:  200 / 2000 [ 10%]  (Warmup)
+Chain 2: Iteration:  400 / 2000 [ 20%]  (Warmup)
+Chain 2: Iteration:  600 / 2000 [ 30%]  (Warmup)
+Chain 2: Iteration:  800 / 2000 [ 40%]  (Warmup)
+Chain 2: Iteration: 1000 / 2000 [ 50%]  (Warmup)
+Chain 2: Iteration: 1001 / 2000 [ 50%]  (Sampling)
+Chain 2: Iteration: 1200 / 2000 [ 60%]  (Sampling)
+Chain 2: Iteration: 1400 / 2000 [ 70%]  (Sampling)
+Chain 2: Iteration: 1600 / 2000 [ 80%]  (Sampling)
+Chain 2: Iteration: 1800 / 2000 [ 90%]  (Sampling)
+Chain 2: Iteration: 2000 / 2000 [100%]  (Sampling)
+Chain 2: 
+Chain 2:  Elapsed Time: 17.264 seconds (Warm-up)
+Chain 2:                13.372 seconds (Sampling)
+Chain 2:                30.636 seconds (Total)
+Chain 2: 
+
+SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 3).
+Chain 3: 
+Chain 3: Gradient evaluation took 0.000143 seconds
+Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 1.43 seconds.
+Chain 3: Adjust your expectations accordingly!
+Chain 3: 
+Chain 3: 
+Chain 3: Iteration:    1 / 2000 [  0%]  (Warmup)
+Chain 3: Iteration:  200 / 2000 [ 10%]  (Warmup)
+Chain 3: Iteration:  400 / 2000 [ 20%]  (Warmup)
+Chain 3: Iteration:  600 / 2000 [ 30%]  (Warmup)
+Chain 3: Iteration:  800 / 2000 [ 40%]  (Warmup)
+Chain 3: Iteration: 1000 / 2000 [ 50%]  (Warmup)
+Chain 3: Iteration: 1001 / 2000 [ 50%]  (Sampling)
+Chain 3: Iteration: 1200 / 2000 [ 60%]  (Sampling)
+Chain 3: Iteration: 1400 / 2000 [ 70%]  (Sampling)
+Chain 3: Iteration: 1600 / 2000 [ 80%]  (Sampling)
+Chain 3: Iteration: 1800 / 2000 [ 90%]  (Sampling)
+Chain 3: Iteration: 2000 / 2000 [100%]  (Sampling)
+Chain 3: 
+Chain 3:  Elapsed Time: 16.598 seconds (Warm-up)
+Chain 3:                16.772 seconds (Sampling)
+Chain 3:                33.37 seconds (Total)
+Chain 3: 
+
+SAMPLING FOR MODEL 'anon_model' NOW (CHAIN 4).
+Chain 4: 
+Chain 4: Gradient evaluation took 0.000146 seconds
+Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 1.46 seconds.
+Chain 4: Adjust your expectations accordingly!
+Chain 4: 
+Chain 4: 
+Chain 4: Iteration:    1 / 2000 [  0%]  (Warmup)
+Chain 4: Iteration:  200 / 2000 [ 10%]  (Warmup)
+Chain 4: Iteration:  400 / 2000 [ 20%]  (Warmup)
+Chain 4: Iteration:  600 / 2000 [ 30%]  (Warmup)
+Chain 4: Iteration:  800 / 2000 [ 40%]  (Warmup)
+Chain 4: Iteration: 1000 / 2000 [ 50%]  (Warmup)
+Chain 4: Iteration: 1001 / 2000 [ 50%]  (Sampling)
+Chain 4: Iteration: 1200 / 2000 [ 60%]  (Sampling)
+Chain 4: Iteration: 1400 / 2000 [ 70%]  (Sampling)
+Chain 4: Iteration: 1600 / 2000 [ 80%]  (Sampling)
+Chain 4: Iteration: 1800 / 2000 [ 90%]  (Sampling)
+Chain 4: Iteration: 2000 / 2000 [100%]  (Sampling)
+Chain 4: 
+Chain 4:  Elapsed Time: 17.352 seconds (Warm-up)
+Chain 4:                17.066 seconds (Sampling)
+Chain 4:                34.418 seconds (Total)
+Chain 4: 
+ Family: gaussian 
+  Links: mu = identity; sigma = identity 
+Formula: repetition ~ 1 + I(streak^2) + streak + (1 + I(streak^2) + streak | subject) 
+   Data: rh_replication_streak (Number of observations: 1050) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Multilevel Hyperparameters:
+~subject (Number of levels: 150) 
+                         Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+sd(Intercept)               11.27      1.70     7.95    14.79 1.00     2577
+sd(IstreakE2)                0.83      0.14     0.55     1.11 1.01      565
+sd(streak)                   9.42      1.10     7.39    11.67 1.00     1206
+cor(Intercept,IstreakE2)     0.73      0.10     0.49     0.88 1.00      778
+cor(Intercept,streak)       -0.96      0.02    -0.99    -0.91 1.00      414
+cor(IstreakE2,streak)       -0.86      0.05    -0.93    -0.76 1.00     3008
+                         Tail_ESS
+sd(Intercept)                3063
+sd(IstreakE2)                 892
+sd(streak)                   2035
+cor(Intercept,IstreakE2)     1508
+cor(Intercept,streak)         960
+cor(IstreakE2,streak)        2722
+
+Regression Coefficients:
+          Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept    47.77      1.70    44.40    51.14 1.00     2812     3022
+IstreakE2     0.12      0.12    -0.12     0.36 1.00     2983     2579
+streak       -0.77      1.13    -3.00     1.44 1.00     2144     2311
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma    11.49      0.30    10.92    12.10 1.00     2710     2698
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+
+Statistical analysis exit status: 0
+
+$ Rscript --vanilla plot_figures.R
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.5
+✔ forcats   1.0.0     ✔ stringr   1.5.1
+✔ ggplot2   3.5.2     ✔ tibble    3.2.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.1
+✔ purrr     1.0.4     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+null device 
+          1 
+Joining with `by = join_by(Var1)`
+`summarise()` has grouped output by 'sequence', 'subject'. You can override
+using the `.groups` argument.
+null device 
+          1 
+null device 
+          1 
+`summarise()` has grouped output by 'ground_truth', 'subject'. You can override
+using the `.groups` argument.
+`summarise()` has grouped output by 'ground_truth', 'subject'. You can override
+using the `.groups` argument.
+`summarise()` has grouped output by 'ground_truth', 'subject'. You can override
+using the `.groups` argument.
+null device 
+          1 
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+`summarise()` has grouped output by 'subject'. You can override using the
+`.groups` argument.
+null device 
+          1 
+`summarise()` has grouped output by 'ground_truth', 'subject'. You can override
+using the `.groups` argument.
+null device 
+          1 
+
+Plotting exit status: 0
