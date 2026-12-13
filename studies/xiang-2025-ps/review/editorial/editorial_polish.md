@@ -169,3 +169,20 @@ Run from the study directory after the final edit:
 - `audit_prose.py --study . --rendered manuscript/rendered/manuscript.html --rendered manuscript/rendered/supplement.html --verdicts results/verdicts.json --out results/prose_audit.json` — exit 0: 0 hard failures, 2 soft findings (listed in Section 5).
 - `verdict_engine.py verdicts --study . --check` — exit 0; `results/verdicts.json` unchanged.
 - All 8 main-text pages and every changed supplement page (Sections B–F openings, Tables S7–S9, S12, S13, S15–S19) were rasterised and inspected: no clipped, overlapping, or split exhibits. Temporary images were deleted.
+
+## 8. Post-6D micro-fix
+
+One item from `review/editorial/final_gate.md` (Ledger `#4`), and nothing else, was changed.
+
+| Location | Rendered text before | Rendered text after |
+|---|---|---|
+| `manuscript/manuscript.qmd` line 99, §4.3 ¶2, PDF p. 5 | "The authors' own Bayesian two-sample *t* test gives only anecdotal evidence for a mean difference of −1.12 percentage points (Table 2)." | "The observed mean difference was −1.12 percentage points, but the authors' own Bayesian two-sample *t* test weakly favours equal means (Table 2)." |
+
+The earlier wording read as weak evidence *for* a difference. The saved Bayes factor is BF₁₀ = 0.56 (`results/tier1/T1-04.json`, `cells.exp3_vs_exp1a.alternative.bf10`), which weakly favours equal means, as Table 2 and Supplement Section C already report. The sentence now separates the estimate from the test. The inline binding for the mean difference (`t1_val("T1-04", "exp3_vs_exp1a", "alternative", "mean")`), the `@tbl-results` cross-reference, and the paragraph's `allow-num` comment are unchanged. The next sentence, that the claim remains unresolved, stands as written. Ledger `#4` stays intact.
+
+Verification after the micro-fix, run from the study directory:
+
+- `verify_render.py --study .` — exit 0: "Verified 6 output(s) and 418 manuscript numeric tokens". The new sentence is present in `manuscript.html`, `manuscript.docx`, `manuscript.pdf` and `manuscript_with_supplement.pdf`; the old one is absent.
+- `audit_prose.py --study . --rendered manuscript/rendered/manuscript.html --rendered manuscript/rendered/supplement.html --verdicts results/verdicts.json --out results/prose_audit.json` — exit 0: 0 hard failures, 2 soft findings (the two advisories in Section 5).
+- `verdict_engine.py verdicts --study . --check` — exit 0; `results/verdicts.json` unchanged.
+- Page counts are unchanged at 8 / 34 / 42. PDF p. 5 was rasterised and inspected, with pp. 4 and 6 checked for reflow: the paragraph runs to five lines, Figure 2 stays on p. 5 with its full note, and nothing is clipped or overlapping. Temporary images were deleted.
