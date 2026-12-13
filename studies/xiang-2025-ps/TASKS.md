@@ -4,7 +4,7 @@
 |---|---|---|---:|---|
 | S1 | Intake, environment and blind packet | completed | 1 | intake/reconcile_report.json, data/.sealed_manifest.json |
 | S2 | Blinded Tier 1 ideation, cull, audit and lock | completed | 1 | protocol/lock_receipt.json, review/step2_audit.md |
-| S3 | Computational reproduction and clean-room recode | pending | 0 |  |
+| S3 | Computational reproduction and clean-room recode | in_progress | 1 |  |
 | S4 | Tier 1 and Tier 2 execution, audit and verdicts | pending | 0 |  |
 | S5 | Manuscript and supplement | pending | 0 |  |
 | S6 | Editorial review, revision and packaging | pending | 0 |  |
