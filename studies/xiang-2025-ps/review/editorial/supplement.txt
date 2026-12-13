@@ -43,9 +43,9 @@ https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/xiang-
 
 Decision-Rule Hierarchy
 
-Every check cell is evaluated mechanically against its registered rule, except the Experiment 1b two-lines shape check, which uses a locked judgement rule applied directly to the credible intervals of both slopes. For directional checks with a same-sample descriptive benchmark equal to 0.5 times the rerun anchor estimate and anchor interval width \(w_0\), a cell holds when the 95% interval lies wholly above zero and the point estimate is at least the benchmark; is weakened (smaller) when the interval lies wholly above zero with an estimate below 0.5 times the anchor; is weakened (uncertain) when the interval includes zero, reaches the benchmark, and has width at most 1.5 times \(w_0\); is unresolved when the interval includes zero, reaches the benchmark, and exceeds 1.5 times \(w_0\); and does not hold when the interval lies wholly below zero or includes zero while excluding the benchmark. For Bayes-factor checks targeting absence, support requires \(\text{BF}_{01} \ge 3\) (\(\text{BF}_{10} \le 1/3\)), non-support requires \(\text{BF}_{10} \ge 3\), and values between \(1/3\) and \(3\) do not discriminate. For Bayes-factor checks targeting presence or mismatch, full support requires \(\text{BF}_{10} \ge 10\) (or \(\ge 3\) for the Experiment 3 versus 1a contrast), weakened support applies between 3 and 10 when the claimed threshold is 10, non-support requires \(\text{BF}_{10} \le 1/3\), and values between \(1/3\) and \(3\) do not discriminate. Any cell failing a required diagnostic gate with no applicable fallback is marked infeasible and scored as unresolved. 
+Every check cell is evaluated mechanically against its registered rule, except the Experiment 1b two-lines shape check, which uses a locked judgement rule applied directly to the credible intervals of both slopes. For directional checks with a same-sample descriptive benchmark equal to 0.5 times the rerun anchor estimate and anchor interval width \(w_0\), a cell is scored holds when the 95% interval lies wholly above zero and the point estimate is at least the benchmark; weakened (smaller) when the interval lies wholly above zero with an estimate below 0.5 times the anchor; weakened (uncertain) when the interval includes zero, reaches the benchmark, and has width at most 1.5 times \(w_0\); indeterminate when the interval includes zero, reaches the benchmark, and exceeds 1.5 times \(w_0\); and does not hold when the interval lies wholly below zero or includes zero while excluding the benchmark. For Bayes-factor checks targeting absence, holds requires \(\text{BF}_{01} \ge 3\) (\(\text{BF}_{10} \le 1/3\)), does not hold requires \(\text{BF}_{10} \ge 3\), and values between \(1/3\) and \(3\) are indeterminate. For Bayes-factor checks targeting presence or mismatch, holds requires \(\text{BF}_{10} \ge 10\) (or \(\ge 3\) for the Experiment 3 versus 1a contrast), weakened (smaller) applies between 3 and 10 when the claimed threshold is 10, does not hold requires \(\text{BF}_{10} \le 1/3\), and values between \(1/3\) and \(3\) are indeterminate. Any cell failing a required diagnostic gate with no applicable fallback is marked infeasible and scored indeterminate. 
 
-Each leg takes the weakest cell outcome among its required cells. Claim-level ratings in Table S 3 aggregate only core legs in priority order: untested (no core leg), not supported (any core correction fails), sensitivity-overturned (any outcome-blind equally defensible core leg fails), unresolved (any core correction is infeasible or non-discriminating, or all core legs are), qualified (any core leg weakened or any unresolved design threat), and well-supported (all core legs hold with no unresolved threat). Separate legs (changed-estimand checks, diagnostics, and prior-informed equally defensible checks) and retrospective Tier 2 diagnostics never alter claim ratings. Table S 2 links main-text plain check names to internal check, claim, and choice identifiers. 
+Each leg takes the weakest cell outcome among its required cells. Formal ratings in Table S 3 aggregate only core legs in strict priority order: Untested (no core leg, or every core leg infeasible), Not supported (any core correction does not hold), Fragile (any outcome-blind equally defensible core leg does not hold), Indeterminate (any core correction is indeterminate, or every core leg is), Qualified (any core leg other than holds, or any unresolved design threat), and Robust (all core legs hold with no unresolved threat). Separate legs (changed-estimand checks, diagnostics, and prior-informed equally defensible checks) and retrospective Tier 2 diagnostics never alter these formal ratings. Table S 2 links main-text plain check names to internal check, claim, and choice identifiers. 
 
 Table S 2: Crosswalk between main-text plain check names (Table 1) and internal pipeline identifiers, standing, blinding status, and decision thresholds.
 
@@ -293,11 +293,11 @@ Indeterminate
 
 Withstood 0 of 1 core check. Others: the Experiment 3 versus Experiment 1a contrast rests on one unregistered Wilcoxon p value, the only contrast reported without a Bayes factor (unresolved). Not testable here: Experiments 1a and 3 were separate collections begun on different dates with no random assignment and no released worker identifiers, so the contrast confounds the sequence type with the cohort.
 
-Table S 4: Focal and secondary claims, PDF page locations (journal page = PDF page + 450), and combination logic. 
+Table S 4: Verbatim original claim passages, PDF page locations (journal page = PDF page + 450), and combination logic. 
 
 Claim
 
-What was claimed
+Verbatim claim passage
 
 Location
 
@@ -305,7 +305,7 @@ How its parts combine
 
 C1-A
 
-Probability judgements about 50/50 IID sequences show no gambler’s fallacy (Experiment 1a).
+“We failed to observe the gambler’s fallacy in participants’ probability judgments (Experiment 1a).”
 
 p. 8
 
@@ -313,7 +313,7 @@ holds if participant-level P(repeat) in Experiment 1a is not below 50%, with evi
 
 C1-B
 
-Probability judgements about 60/40 IID sequences show no consistent gambler’s fallacy (Experiment 2a).
+“As in the previous experiments, we did not find the gambler’s fallacy consistently, and the effects we did find were still numerically small.”
 
 p. 10
 
@@ -321,7 +321,7 @@ holds if no reliable reduction in P(repeat) after a colour has just occurred app
 
 C2-A
 
-Point predictions about 50/50 IID sequences show a gambler’s fallacy (Experiment 1b).
+“In contrast, we observed the gambler’s fallacy in point predictions (Experiment 1b).”
 
 p. 8
 
@@ -329,7 +329,7 @@ holds if the participant-level proportion of repeat predictions in Experiment 1b
 
 C2-B
 
-Point predictions about 60/40 IID sequences show a gambler’s fallacy (Experiment 2b).
+“By contrast, we observed the gambler’s fallacy when participants made point predictions (Experiments 1b and 2b)”
 
 p. 12
 
@@ -337,7 +337,7 @@ holds if repeat predictions in Experiment 2b are reduced after a colour has just
 
 C3
 
-Point predictions cannot be reconstructed by sampling from the probability judgements.
+“Moreover, the point predictions could not be reconstructed by sampling from the probability judgments.”
 
 p. 1
 
@@ -345,7 +345,7 @@ holds if no member of the paper’s sampling family reproduces observed point-pr
 
 C4-A
 
-With Rao and Hastie’s designed sequences, probability judgements fall below 50% (Experiment 3).
+“In Experiment 3, we replicated the small gambler’s fallacy for the probabilistic predictions reported in Rao and Hastie (2023).”
 
 p. 10
 
@@ -353,7 +353,7 @@ holds if participant-level P(repeat) in Experiment 3 is below 50%
 
 C4-B
 
-Probability judgements differ between Rao and Hastie’s designed sequences and IID sequences: P(repeat) is lower in Experiment 3 than in Experiment 1a.
+“participants were clearly sensitive to this difference even though they were told in both experiments that the sequences were truly random”
 
 p. 11
 
@@ -361,13 +361,13 @@ holds if participant-level P(repeat) is lower in Experiment 3 than in Experiment
 
 SC1
 
-Repeat predictions in Experiment 1b follow a U-shape over terminal streak length.
+“We found a positive effect for the quadratic term (b = 1.58), and the 95% CrI—95% CrI = [0.82, 2.32]—excluded zero. This finding was consistent with the U-shape in Figure 5b.”
 
 p. 8
 
 Secondary claim; diagnostic only, no verdict
 
-Table S 5: Full specification of registered checks, standing, estimand relation, and blinding status.
+Table S 5: Full specification of registered checks, standing, estimand relation, and blinding status. For T1-07, the registered two-lines model permits a level shift at the rounded vertex \(x_c\) via an upper-arm indicator alongside separate lower- and upper-arm slopes and participant random intercepts and slopes (Section C).
 
 Check
 
@@ -495,7 +495,7 @@ changed estimand
 
 prior informed
 
-Table S 6: Positions taken on contested original analytical choices before and after viewing results.
+Table S 6: Positions taken on contested original analytical choices before and after viewing results (registered wording preserved). Historical qualifications: for B1, Xiang et al. (2025) also plotted \(k \in \{2, 10, 20\}\) alongside \(k = 5\) (Zhu et al., 2024) in their released script for online Fig. S1 (pp. 454, 459); for B2, the opposite-prediction region between the ground-truth cutoff and the 50% limit depends on terminal colour (50%–60% in the 60% cell; 40%–50% in the 40% cell, with ties handled separately); B9 relies on Simonsohn (2018) and Lind & Mehlum (2010). 
 
 Choice
 
@@ -653,7 +653,7 @@ Averaging all 18 trials was preregistered and measures overall repetition probab
 
 B. Sample Flow, Concordance Tolerances, and Value-by-Value Audit
 
-All original R scripts ran natively and unmodified under R 4.5.3 using the pinned package library restored from the 5 June 2025 Posit Package Manager CRAN snapshot (execution mode native; zero upstream lines edited; zero third-party software bugs). No primary analysis dataset was restricted or exempted. Three recruitment-count targets in the Method sections (n-e1-method, n-e2-method, n-e3-method) are unavailable from the public OSF deposit because MTurk recruitment, enrolment, dropout, timing, comprehension-attempt, and attention-check logs were not released. Table S 7 summarises sample flow and released data coverage across all datasets. 
+All original R scripts ran natively and unmodified under R 4.5.3 using the pinned package library restored from the 5 June 2025 Posit Package Manager CRAN snapshot (execution mode native; zero upstream lines edited; zero third-party software bugs). No primary analysis dataset was restricted or exempted. Three recruitment-count targets in the Method sections (n-e1-method, n-e2-method, n-e3-method) are unavailable from the public OSF deposit because MTurk recruitment, enrolment, dropout, timing, comprehension-attempt, and attention-check logs were not released. In addition, the released Xiang CSVs omit the original trial-level slider and choice response fields, so Xiang et al.’s row-by-row reverse-coding of repetition cannot be independently verified from raw inputs (whereas recomputing orientation from prediction_raw in Rao and Hastie’s 1,008 bingo rows agreed completely). Table S 7 summarises sample flow and released data coverage across all datasets; zero missing fields pertains strictly to the released files. 
 
 Table S 7: Sample flow and data-coverage boundary across all released datasets.
 
@@ -667,7 +667,7 @@ Trials per N
 
 Total trials
 
-Missing fields
+Missing fields (released)
 
 Unreleased source records
 
@@ -683,7 +683,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks
+Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
 
 Experiment 1b (50/50 choices)
 
@@ -697,7 +697,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks
+Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
 
 Experiment 2a (60/40 judgements)
 
@@ -711,7 +711,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks
+Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
 
 Experiment 2b (60/40 choices)
 
@@ -725,7 +725,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks
+Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
 
 Experiment 3 (Rao–Hastie judgements)
 
@@ -739,7 +739,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks
+Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
 
 Rao & Hastie (2023) Study 2A bingo50
 
@@ -825,7 +825,7 @@ Original R code vs. recode
 
 3
 
-Table S 9: Complete value-by-value concordance of all 91 reported targets against the unmodified original R scripts and the independent recode.
+Table S 9: Complete value-by-value concordance of all 91 reported targets against the unmodified original R scripts and the independent recode. Status “Exact” follows the rubric tolerance rule (within printed rounding, or within printed rounding plus \(3 \times \text{MCSE}\) for stochastic quantities such as thr1-bf10); Table S 8 partitions printed-precision versus tolerance-only matches. 
 
 Value
 
@@ -2119,13 +2119,13 @@ C. Full Results, Diagnostics, and Operational Specifications of Registered Check
 
 Table S 10 presents every comparison in every registered check alongside its saved estimate, route, and label. All 8 checks executed to completion under the locked protocol (checks digest matching Table S 1). No statistical fallback (F1) was triggered in any check: the only completed-fit gate failure occurred on the simulation-mean cross-check (Gate 2) of T1-01 at Experiment 2, \(k = 5\), which had no fallback and therefore rendered that cell infeasible under the locked rule. During execution, the first run of T1-07 received a SIGTERM interruption and remained pending until resumed with the identical locked specification and seed (seed = 1). All Wilcoxon bootstrap equivalence optimisations and compiled Stan model reuse were audited and verified bit-for-bit identical to standard calls. 
 
-Table S 10: Every comparison across all registered checks (T1-01–T1-08). Computed labels follow mechanically from saved estimates and registered rules; the single judged cell (T1-07-SC1) is marked.
+Table S 10: Every comparison across all registered checks (T1-01–T1-08). Computed labels follow mechanically from saved estimates and registered rules; the single judged cell (T1-07-SC1) is marked. For T1-05 (Exp. 1a minus Exp. 3, pp) and T1-06 (benchmark minus participant mean, pp), positive estimates indicate lower repetition in Experiment 3 or a gambler’s fallacy. Experiment 2 T1-01 comparators show the larger of the 60% and 40% ground-truth thresholding BFs; T1-07 shows the anchor quadratic coefficient and the two locked-knot slopes (detailed below). 
 
 Check
 
 Comparison
 
-Original analysis rerun
+Original comparator
 
 Alternative
 
@@ -2141,7 +2141,7 @@ exp1 k1
 
 BF₁₀ = 21.51
 
-BF₁₀ = 3442.46
+BF₁₀ = 3,442.5
 
 primary
 
@@ -2155,7 +2155,7 @@ exp1 k2
 
 BF₁₀ = 21.51
 
-BF₁₀ = 1065.35
+BF₁₀ = 1,065.4
 
 primary
 
@@ -2169,7 +2169,7 @@ exp1 k5
 
 BF₁₀ = 21.51
 
-BF₁₀ = 302.32
+BF₁₀ = 302.3
 
 primary
 
@@ -2183,7 +2183,7 @@ exp1 k10
 
 BF₁₀ = 21.51
 
-BF₁₀ = 130.14
+BF₁₀ = 130.1
 
 primary
 
@@ -2223,9 +2223,9 @@ T1-01-C3
 
 exp2 k1
 
-BF₁₀ = 576058.08
+BF₁₀ = 5.76 × 10⁵
 
-BF₁₀ = 29339358.74
+BF₁₀ = 2.93 × 10⁷
 
 primary
 
@@ -2237,9 +2237,9 @@ T1-01-C3
 
 exp2 k2
 
-BF₁₀ = 576058.08
+BF₁₀ = 5.76 × 10⁵
 
-BF₁₀ = 287.77
+BF₁₀ = 287.8
 
 primary
 
@@ -2251,7 +2251,7 @@ T1-01-C3
 
 exp2 k5
 
-BF₁₀ = 576058.08
+BF₁₀ = 5.76 × 10⁵
 
 BF₁₀ = 7.91
 
@@ -2265,7 +2265,7 @@ T1-01-C3
 
 exp2 k10
 
-BF₁₀ = 576058.08
+BF₁₀ = 5.76 × 10⁵
 
 BF₁₀ = 93.51
 
@@ -2279,9 +2279,9 @@ T1-01-C3
 
 exp2 k20
 
-BF₁₀ = 576058.08
+BF₁₀ = 5.76 × 10⁵
 
-BF₁₀ = 188.77
+BF₁₀ = 188.8
 
 primary
 
@@ -2293,9 +2293,9 @@ T1-01-C3
 
 exp2 kinf
 
-BF₁₀ = 576058.08
+BF₁₀ = 5.76 × 10⁵
 
-BF₁₀ = 152.46
+BF₁₀ = 152.5
 
 primary
 
@@ -2321,7 +2321,7 @@ T1-02-C1-B
 
 exp2a 40
 
-BF₁₀ = 0.15
+40% cell: BF₁₀ = 0.15
 
 BF₁₀ = 0.18
 
@@ -2335,9 +2335,9 @@ T1-03-C1-B
 
 exp2a common
 
-BF₁₀ = 0.15
+40% cell: BF₁₀ = 0.15; 60% cell: BF₁₀ = 421.9
 
-BF₁₀ = 1751.84
+Common G: BF₁₀ = 1,751.8
 
 primary
 
@@ -2349,9 +2349,9 @@ T1-03-C2-B
 
 exp2b common
 
-BF₁₀ = 88183343116541.19
+40% cell: BF₁₀ = 8.82 × 10¹³; 60% cell: BF₁₀ = 0.15
 
-BF₁₀ = 180273449793.08
+Common G: BF₁₀ = 1.80 × 10¹¹
 
 primary
 
@@ -2363,7 +2363,7 @@ T1-04-C4-B
 
 exp3 vs exp1a
 
-BF₁₀ = 4.03
+Wilcoxon p = .025 (SBB bound: BF₁₀ ≤ 4.03)
 
 BF₁₀ = 0.56
 
@@ -2377,9 +2377,9 @@ T1-05-C4-B
 
 reweighted
 
-0.78 [0.06, 1.94]
+0.78 [0.06, 1.94] pp
 
-1.41 [0.43, 2.75]
+1.41 [0.43, 2.75] pp
 
 primary
 
@@ -2391,9 +2391,9 @@ T1-06-C2-A
 
 exp1b median
 
-11.11 [8.33, 13.89]
+11.11 [8.33, 13.89] pp
 
-11.11 [5.56, 11.11]
+11.11 [5.56, 11.11] pp
 
 primary
 
@@ -2405,9 +2405,9 @@ T1-06-C2-B
 
 exp2b40 median
 
-21.25 [15.00, 25.71]
+21.25 [15.00, 25.71] pp
 
-22.58 [17.78, 27.50]
+22.58 [17.78, 27.50] pp
 
 primary
 
@@ -2419,9 +2419,9 @@ T1-06-C4-A
 
 exp3 median
 
-1.53 [0.75, 2.39]
+1.53 [0.75, 2.39] pp
 
-0.33 [0.11, 1.83]
+0.33 [0.11, 1.83] pp
 
 primary
 
@@ -2433,9 +2433,9 @@ T1-07-SC1
 
 two lines
 
-—
+Quadratic b = 1.58 [0.83, 2.30] (95% CrI)
 
-—
+Lower −7.48 [−9.95, −4.94]; upper 7.54 [1.32, 13.70] (95% CrI)
 
 primary
 
@@ -2447,7 +2447,7 @@ T1-08-C1-A
 
 exp1a streak2plus
 
-BF₁₀ = 0.25
+All trials: BF₁₀ = 0.25
 
 BF₁₀ = 0.76
 
@@ -2461,9 +2461,9 @@ T1-08-C1-B
 
 exp2a streak2plus
 
-BF₁₀ = 0.15
+All-trial common G (n = 150): BF₁₀ = 1,751.8; orig. 40% cell: BF₁₀ = 0.15
 
-BF₁₀ = 223712.50
+Common G (n = 137, see Table S12): BF₁₀ = 2.24 × 10⁵
 
 primary
 
@@ -2475,9 +2475,9 @@ T1-08-C2-A
 
 exp1b streak2plus
 
-BF₁₀ = 3490950.82
+All trials: BF₁₀ = 3.49 × 10⁶
 
-BF₁₀ = 1182101086.12
+BF₁₀ = 1.18 × 10⁹
 
 primary
 
@@ -2489,9 +2489,9 @@ T1-08-C2-B
 
 exp2b streak2plus
 
-BF₁₀ = 88183343116541.19
+All-trial common G (n = 150): BF₁₀ = 1.80 × 10¹¹; orig. 40% cell: BF₁₀ = 8.82 × 10¹³
 
-BF₁₀ = 1043568769738834.00
+Common G (n = 148, see Table S12): BF₁₀ = 1.04 × 10¹⁵
 
 primary
 
@@ -2503,7 +2503,7 @@ T1-08-C4-A
 
 exp3 streak2plus
 
-BF₁₀ = 273.61
+All trials: BF₁₀ = 273.6
 
 BF₁₀ = 1.16
 
@@ -2513,13 +2513,15 @@ indeterminate
 
 computed
 
-Operational Specifications and Auxiliary Diagnostics
+Shared Operational Rules and Diagnostics
+
+Across all checks, common integrity gates verified 150 participants with 18 unique trials per Xiang experiment, binary 0/100 point responses, exact agreement between recorded terminal streak length and sequence endings, and a constant implied majority colour per Experiment 2 participant. Throughout this section, Bayesian posterior intervals (T1-02, T1-03, T1-04, T1-07, T1-08) are 95% equal-tailed credible intervals (CrI), whereas Wilcoxon, Welch, CR2, order-statistic, and bootstrap intervals are 95% confidence or Monte Carlo intervals (CI). For directional Bayes-factor checks (T1-03, T1-04, T1-08), the registered orientation gate fails only when two-sided BF₁₀ \(\ge 3\) while the sample mean lies opposite to the gambler’s-fallacy direction, triggering Fallback F1 (one-sided ttestBF(..., nullInterval = c(-Inf, 0))[1]). Other unused F1 triggers were 10,000 replicates in T1-01 if the Gate 3 bootstrap precision check failed, grid step \(10^{-5}\) in T1-02 if quadrature differed by more than 1%, and adapt_delta = 0.99 with 8,000 iterations in T1-07 if any MCMC convergence gate failed. 
 
 Sampling Family and Tie-Lottery Diagnostics (T1-01)
 
-The authors’ optional-stopping sampling rule draws independent Bernoulli(\(x\)) samples until one outcome leads by \(k\) samples, yielding exact absorption probability \(\pi_k(x) = x^k / [x^k + (1 - x)^k]\) with \(\pi_k(0) = 0\), \(\pi_k(1) = 1\), and infinite-sample limit \(\pi_\infty(x) = 1\) if \(x > 0.5\), \(0\) if \(x < 0.5\), and \(0.5\) if \(x = 0.5\). Pre-data backend verification against a verbatim copy of the authors’ decision_rule function (\(10^5\) draws, set.seed(1)) matched the closed form at all 9 test points (\(x \in \{0.3, 0.5, 0.6\}\), \(k \in \{1, 2, 5\}\); maximum absolute error 0.00216 \(\le 0.005\)). Each grid value (\(k \in \{1, 2, 5, 10, 20, \infty\}\)) drew 1,000 replicated binary choice sets across the 5,400 Experiment 1a and 2a probability trials (seed stride 100,000), aggregated to participant means, and computed two-sample ttestBF(..., rscale = "medium") against observed Experiment 1b and 2b choices, with 2,000 paired bootstrap resamples (set.seed(3)) for Monte Carlo intervals. Table S 11 gives full per-condition results, integrated expectations, and Gate 2 cross-checks. At Experiment 2, \(k = 5\) (40% colour), the simulated model mean (24.9383) differed from the integrated expectation (24.8521) by 0.08623 (3.0146 empirical MCSE > 3.0), while the bootstrap precision gate passed (BF₁₀ = 7.91, 95% MC CI [7.64, 8.26]), leaving Fallback F1 untriggered and the cell infeasible. 
+The authors’ optional-stopping sampling rule (Zhu et al., 2024) draws independent Bernoulli(\(x\)) samples until one outcome leads by \(k\) samples (including single-sample matching at \(k = 1\); Vul et al. (2014)), yielding exact absorption probability \(\pi_k(x) = x^k / [x^k + (1 - x)^k]\) with \(\pi_k(0) = 0\), \(\pi_k(1) = 1\), and infinite-sample limit \(\pi_\infty(x) = 1\) if \(x > 0.5\), \(0\) if \(x < 0.5\), and \(0.5\) if \(x = 0.5\). Pre-data backend verification against a verbatim copy of the authors’ decision_rule function (\(10^5\) draws, set.seed(1)) matched the closed form at all 9 test points (\(x \in \{0.3, 0.5, 0.6\}\), \(k \in \{1, 2, 5\}\); maximum absolute error 0.00216 \(\le 0.005\)). Each grid value (\(k \in \{1, 2, 5, 10, 20, \infty\}\)) drew 1,000 replicated binary choice sets across the 5,400 Experiment 1a and 2a probability trials (seed stride 100,000), aggregated to participant means, and computed two-sample ttestBF(..., rscale = "medium") against observed Experiment 1b and 2b choices. Gate 3 checked Monte Carlo precision via 2,000 paired percentile bootstrap resamples of replicate indices (set.seed(3), keeping both Experiment 2 conditions paired), requiring each cell’s 95% bootstrap interval to exclude \(1/3\), \(3\), and \(10\). Table S 11 gives full per-condition results, integrated expectations, and Gate 2 cross-checks. At Experiment 2, \(k = 5\) (40% colour), the simulated model mean (24.9383) differed from the integrated expectation (24.8521) by 0.08623 (3.0146 empirical MCSE > 3.0), while the bootstrap precision gate passed (BF₁₀ = 7.91, 95% MC CI [7.64, 8.26]), leaving Fallback F1 untriggered and the cell infeasible. 
 
-Across 1,000 replicated tie-break draws (seed base 700,000) of Xiang et al. (2025)’s exact ground-truth cutoff rule, exact ties occurred on 12.0% of Experiment 1a trials (median BF₁₀ = 58.9, 95% range [18.8, 207.3]; original-code draw at percentile 4.3), 4.9% of Experiment 2a 60%-colour trials (median BF₁₀ = 2.38, 95% range [1.72, 3.45], 87.3% below 3; original-code draw at percentile 23.3), and 6.3% of Experiment 2a 40%-colour trials (median BF₁₀ = 7.25 × 10⁵, 95% range [2.36 × 10⁵, 2.41 × 10⁶]). 
+Across 1,000 replicated tie-break draws (seed base 700,000) of Xiang et al. (2025)’s exact ground-truth cutoff rule, exact ties occurred on 12.0% of Experiment 1a trials (median BF₁₀ = 58.9, 95% range [18.8, 207.3], 0.0% below 1 and 0.0% below 3; original-code draw at percentile 4.3), 4.9% of Experiment 2a 60%-colour trials (median BF₁₀ = 2.38, 95% range [1.72, 3.45], 0.0% below 1 and 87.3% below 3; original-code draw at percentile 23.3), and 6.3% of Experiment 2a 40%-colour trials (median BF₁₀ = 7.25 × 10⁵, 95% range [2.36 × 10⁵, 2.41 × 10⁶], 0.0% below 1 and 0.0% below 3; original-code draw at percentile 36.3). 
 
 Table S 11: Per-condition sampling-family results (T1-01), integrated-expectation cross-checks, and Gate 2 simulation-mean diagnostics. 
 
@@ -2905,35 +2907,37 @@ Pass
 
 Replication Bayes Factor (T1-02)
 
-From Rao & Hastie (2023) Study 2A (generator = bingo, \(n = 56\), \(t = −2.70\)), the flat-prior noncentral-t posterior for \(\delta\) on \([-3, 3]\) (grid step 1 × 10⁻⁴) has mean −0.36, SD 0.14, and 95% credible interval [−0.63, −0.09] (Verhagen & Wagenmakers, 2014). Grid integration agreed with adaptive quadrature (stats::integrate) within relative error 1.20 × 10⁻¹¹ (\(\le 1\%\)), and endpoint density ratios were 0. For Experiment 1a, the one-sided default Cauchy (\(\delta < 0\)) Bayes factor is BF₁₀ = 0.46 (BF₀₁ = 2.19). For Experiment 2a’s 40% colour, the replication Bayes factor is BF₁₀ = 0.18 (BF₀₁ = 5.52; one-sided default BF₁₀ = 0.25). Reported outside the leg, Experiment 2a’s 60% colour yields replication BF₁₀ = 2,875.0 (one-sided default BF₁₀ = 843.8). 
+From Rao & Hastie (2023) Study 2A (generator = bingo, \(n = 56\), \(t = −2.70\)), the flat-prior noncentral-t posterior for \(\delta\) on \([-3, 3]\) (grid step 1 × 10⁻⁴) has mean −0.36, SD 0.14, and 95% CrI [−0.63, −0.09] (Verhagen & Wagenmakers, 2014). Grid integration agreed with adaptive quadrature (stats::integrate) within relative error 1.20 × 10⁻¹¹ (\(\le 1\%\)), and endpoint density ratios were 0 (\(< 10^{-8}\) gate). For Experiment 1a, the one-sided default Cauchy (\(\delta < 0\)) Bayes factor is BF₁₀ = 0.46 (BF₀₁ = 2.19). For Experiment 2a’s 40% colour, the replication Bayes factor is BF₁₀ = 0.18 (BF₀₁ = 5.52; one-sided default BF₁₀ = 0.25). Reported outside the leg, Experiment 2a’s 60% colour yields replication BF₁₀ = 2,875.0 (one-sided default BF₁₀ = 843.8). 
 
 Experiment 2 Colour Decomposition and Trial-Level Corroboration (T1-03) 
 
-For each Experiment 2 participant, let \(a\) be the mean deviation from 60% on majority-colour terminal trials and \(b\) the mean deviation from 40% on minority-colour terminal trials. No participant was dropped in Experiment 2a (0) or Experiment 2b (0). The common fallacy component \(G = (a + b)/2\) equals half the difference in support for the majority colour after that colour versus after the minority colour, cancelling stable colour preference \(S = (a - b)/2\) by algebraic identity. In Experiment 2a, \(G\) had mean −2.74 pp, median −1.25 pp, Hodges–Lehmann −2.11, 95% CI [−3.37, −1.16] pp (\(Z = −5.11\), \(p\) < .001), default BF₁₀ = 1,751.8, replication BF₁₀ = 12,309.6, and \(\delta\) = −0.37, 95% CI [−0.53, −0.20]; \(S\) had mean −1.78 pp, Hodges–Lehmann −1.18, 95% CI [−2.67, 0.17] pp (\(p\) = .086), and BF₁₀ = 0.88. The trial-level participant fixed-effects model with CR2 standard errors agreed (−2.55, 95% CI [−3.71, −1.39] pp, \(p\) < .001, \(n = 2,700\) trials). In Experiment 2b, \(G\) had mean −10.16 pp, Hodges–Lehmann −13.96, 95% CI [−16.79, −10.90] pp (\(p\) < .001), BF₁₀ = 1.80 × 10¹¹, and \(\delta\) = −0.67, 95% CI [−0.85, −0.49]; \(S\) had mean 7.80 pp, Hodges–Lehmann 8.01, 95% CI [3.54, 12.22] pp (\(p\) < .001), and BF₁₀ = 763.4; trial-level CR2 agreed (−10.31, 95% CI [−12.72, −7.91] pp, \(p\) < .001). 
+For each Experiment 2 participant, let \(a\) be the mean deviation from 60% on majority-colour terminal trials and \(b\) the mean deviation from 40% on minority-colour terminal trials. No participant was dropped in Experiment 2a (0) or Experiment 2b (0). The common fallacy component \(G = (a + b)/2\) equals half the difference in support for the majority colour after that colour versus after the minority colour, cancelling stable colour preference \(S = (a - b)/2\) by algebraic identity. To adjust for unequal per-colour trial counts, the trial-level cross-check fitted lm(Y_maj ~ I(ground_truth == 60) + factor(subject)) (where Y_maj = repetition in the 60% cell and 100 − repetition in the 40% cell) with subject-clustered CR2 standard errors and Satterthwaite degrees of freedom, dividing the slope and its 95% CI by 2 to match the scale of \(G\). 
+
+In Experiment 2a, \(G\) had mean −2.74 pp, median −1.25 pp, Lilliefors \(D = 0.14\) (\(p\) < .001), Hodges–Lehmann −2.11, 95% CI [−3.37, −1.16] pp (\(Z = −5.11\), \(p\) < .001), default BF₁₀ = 1,751.8, replication BF₁₀ = 12,309.6, and \(\delta\) = −0.37, 95% CrI [−0.53, −0.20]; \(S\) had mean −1.78 pp, median −0.88 pp, Lilliefors \(D = 0.11\) (\(p\) < .001), Hodges–Lehmann −1.18, 95% CI [−2.67, 0.17] pp (\(Z = −1.72\), \(p\) = .086), BF₁₀ = 0.88, and \(\delta\) = −0.17, 95% CrI [−0.33, −0.01]. The half-scaled trial-level CR2 estimate agreed (−2.55, 95% CI [−3.71, −1.39] pp, \(p\) < .001, \(n = 2,700\) trials). In Experiment 2b, \(G\) had mean −10.16 pp, median −7.74 pp, Lilliefors \(D = 0.15\) (\(p\) < .001), Hodges–Lehmann −13.96, 95% CI [−16.79, −10.90] pp (\(Z = −6.98\), \(p\) < .001), BF₁₀ = 1.80 × 10¹¹, and \(\delta\) = −0.67, 95% CrI [−0.85, −0.49]; \(S\) had mean 7.80 pp, median 3.12 pp, Lilliefors \(D = 0.13\) (\(p\) < .001), Hodges–Lehmann 8.01, 95% CI [3.54, 12.22] pp (\(Z = −3.43\), \(p\) < .001), BF₁₀ = 763.4, and \(\delta\) = 0.36, 95% CrI [0.19, 0.52]; trial-level CR2 agreed (−10.31, 95% CI [−12.72, −7.91] pp, \(p\) < .001).
 
 Experiment 3 Versus Experiment 1a Contrasts (T1-04 and T1-05) 
 
-In T1-04, the Sellke–Bayarri–Berger upper bound (Sellke et al., 2001) on the original Wilcoxon \(p = 0.0246\) is BF₁₀ \(\le 4.03\). Applying ttestBF(x = Exp 3, y = Exp 1a, rscale = "medium") gave BF₁₀ = 0.56 (proportional error 3.03 × 10⁻⁴), posterior \(\delta\) = −0.20, 95% CI [−0.41, 0.03], mean difference −1.12 pp, and Welch \(t(296.3) = −1.77\), 95% CI [−2.36, 0.13], \(p\) = .078. 
+In T1-04, the Sellke–Bayarri–Berger upper bound (Sellke et al., 2001) on the original Wilcoxon \(p = 0.0246\) is BF₁₀ \(\le 4.03\). Applying ttestBF(x = Exp 3, y = Exp 1a, rscale = "medium") gave BF₁₀ = 0.56 (proportional error 3.03 × 10⁻⁴ \(\le 1\%\) gate), posterior \(\delta\) = −0.20, 95% CrI [−0.41, 0.03], mean difference −1.12 pp, and Welch \(t(296.3) = −1.77\), 95% CI [−2.36, 0.13], \(p\) = .078. 
 
-In T1-05, restricting Experiment 1a to the common support (streaks 1 to 7) excluded 27 streak-8 trials and yielded a bridging unadjusted shift (Exp 1a − Exp 3) of 0.83, 95% CI [0.11, 1.89] pp (\(p\) = .021). Reweighting Experiment 3’s streak-wise means to Experiment 1a’s streak 1 to 7 proportions raised the shift to 1.41, 95% CI [0.43, 2.75] pp (\(p\) = .001; 10,000-resample joint bootstrap difference minus 0.5× anchor: [0.34, 1.90]). Trial-level CR2 adjustment for streak length and terminal-colour count \(M\) agreed (Exp 3 − Exp 1a = −1.53, 95% CI [−2.70, −0.36] pp, \(p\) = .011). Adding centred trial order (trial − 9.5) yielded an interaction whose interval spanned zero (−0.17, 95% CI [−0.37, 0.04] pp/trial, \(p\) = .107). Restricting to the 46 exact shared sequences (147 Experiment 1a participants, 3,193 trials) gave Exp 3 − Exp 1a = −0.47, 95% CI [−2.85, 1.91] pp (\(p\) = .696). 
+In T1-05, restricting Experiment 1a to the common support (streaks 1 to 7) excluded 27 streak-8 trials and yielded a bridging unadjusted shift (Exp 1a − Exp 3) of 0.83, 95% CI [0.11, 1.89] pp (\(p\) = .021). Reweighting Experiment 3’s streak-wise means to Experiment 1a’s streak 1 to 7 proportions raised the shift to 1.41, 95% CI [0.43, 2.75] pp (\(p\) = .001; 10,000-resample joint bootstrap difference minus 0.5× anchor: [0.34, 1.90]). Trial-level adjustment lm(repetition ~ exp3 + factor(streak) + I(M − 4)) on streak \(\le 7\) (where \(M\) is the count of terminal-colour balls, CR2 SEs clustered by experiment × subject) agreed (Exp 3 − Exp 1a = −1.53, 95% CI [−2.70, −0.36] pp, \(p\) = .011). Adding centred trial order (trial − 9.5) tested differential change across trials between cohorts; the interaction interval spanned zero (−0.17, 95% CI [−0.37, 0.04] pp/trial, \(p\) = .107). Restricting to the 46 exact shared sequences (passing the overlap gate of \(\ge 80\) Experiment 1a participants and \(\ge 35\) strings) with sequence fixed effects lm(repetition ~ exp3 + factor(sequence)) (297 total participants, 147 in Experiment 1a, 3,193 trials, CR2 SEs) gave Exp 3 − Exp 1a = −0.47, 95% CI [−2.85, 1.91] pp (\(p\) = .696). 
 
 Exact Median Intervals (T1-06) and Two-Lines U-Shape Test (T1-07)
 
 In T1-06, order-statistic 95% intervals used rank index \(k = 63\) out of \(n = 150\) (exact coverage 95.91%), expressed as benchmark minus value (positive = gambler’s fallacy) with 10,000 bootstrap resamples (seed 606): Experiment 1b median 11.11, 95% CI [5.56, 11.11] pp (benchmark-difference CI [1.39, 6.94]), Experiment 2b 40% median 22.58, 95% CI [17.78, 27.50] pp (benchmark-difference CI [8.08, 15.79]), Experiment 3 median 0.33, 95% CI [0.11, 1.83] pp (benchmark-difference CI [−0.63, 0.71]), and descriptive Experiment 2b 60% median 10.00, 95% CI [0.00, 13.85] pp (anchor pseudomedian 1.88, 95% CI [−2.50, 8.35] pp). 
 
-In T1-07, the anchor quadratic brms refit on 690 participant-by-streak cells converged cleanly (max \(\hat{R} = 1.0084\), min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CI [0.83, 2.30], linear term −15.85, 95% CI [−21.37, −10.22], and vertex 5.03 (locked knot \(x_c = 5\)). The primary two-lines brms model passed all convergence gates (max \(\hat{R} = 1.0042\), min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CI [−9.95, −4.94] and upper slope 7.54, 95% CI [1.32, 13.70] (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], \(p\) = .014). Sensitivity fits at \(x_c = 4\) gave lower −9.17, 95% CI [−12.66, −5.67] and upper 1.64, 95% CI [−2.47, 5.64]; at \(x_c = 6\) they gave lower −6.95, 95% CI [−9.11, −4.87] and upper 18.30, 95% CI [6.61, 30.21]. The upper arm comprised 183 trials at streak \(\ge 5\), including 93 trials strictly above 5. 
+In T1-07 (Lind & Mehlum, 2010; Simonsohn, 2018), the anchor quadratic brms refit on 690 participant-by-streak cells converged cleanly (max \(\hat{R} = 1.0084\), min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CrI [0.83, 2.30], linear term −15.85, 95% CrI [−21.37, −10.22], and vertex 5.03 (locked knot \(x_c = 5\)). The primary two-lines model fitted repetition ~ 1 + xlow + xhigh + high + (1 + xlow + xhigh | subject) with lower arm xlow = (streak − x_c)·1[streak < x_c], upper arm xhigh = (streak − x_c)·1[streak ≥ x_c], and level-change indicator high = 1[streak ≥ x_c] permitting a discontinuity at \(x_c\). It passed all convergence gates (\(\hat{R} \le 1.01\), bulk and tail ESS \(\ge 400\), zero divergences; observed max \(\hat{R} = 1.0042\), min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CrI [−9.95, −4.94], upper slope 7.54, 95% CrI [1.32, 13.70], and level step 1.02, 95% CrI [−8.08, 10.20] pp (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], \(p\) = .014). Sensitivity fits at \(x_c = 4\) gave lower −9.17, 95% CrI [−12.66, −5.67] and upper 1.64, 95% CrI [−2.47, 5.64]; at \(x_c = 6\) they gave lower −6.95, 95% CrI [−9.11, −4.87] and upper 18.30, 95% CrI [6.61, 30.21]. The upper arm comprised 183 trials at streak \(\ge 5\), including 93 trials strictly above 5. 
 
 Streak-Restricted Estimates and Trial-Level Slopes (T1-08)
 
-Table S 12 reports all five experiments restricted to trials ending in a streak of at least two, together with participant counts dropped for lacking such trials in both Experiment 2 colours and within-participant-by-colour trial-level linear streak slopes (CR2 standard errors). 
+Table S 12 reports two distinct denominators side by side. The restricted participant-level analyses use only trials ending in a streak of at least two (dropping participants who lack such trials in both Experiment 2 colours; passing the \(\le 10\%\) dropout gate in both Experiment 2a and 2b). The rightmost column reports an auxiliary within-participant-by-colour fixed-effects linear streak slope (CR2 standard errors) fitted on all 2,700 trials across all 150 participant clusters in each experiment (including streak-1 singletons), which therefore reuses the observations analysed in the restricted subset. 
 
-Table S 12: Streak-of-two-or-more participant analyses and trial-level linear streak slopes across all five experiments (T1-08).
+Table S 12: Streak-of-two-or-more participant analyses (Streak ≥ 2 columns) and auxiliary all-trial fixed-effects linear streak slopes (n = 2,700 trials, 150 clusters per experiment, including streak-1 singletons) across all five experiments (T1-08). 
 
 Experiment
 
-Analysed N (dropped)
+Streak ≥ 2 N (dropped)
 
-Selected trials
+Streak ≥ 2 trials
 
 Mean dev. (pp)
 
@@ -2943,7 +2947,7 @@ Default BF10
 
 Delta (95% CrI)
 
-Trial slope (pp/step, 95% CI)
+All-trial FE slope (pp/step, 95% CI)
 
 Exp. 1a (50/50 judgements)
 
@@ -2957,9 +2961,9 @@ Exp. 1a (50/50 judgements)
 
 0.76
 
-−0.17, 95% CI [−0.32, 0.00]
+−0.17 [−0.32, 0.00]
 
-−0.66, 95% CI [−1.61, 0.28], p = .166
+−0.66 [−1.61, 0.28], p = .166
 
 Exp. 1b (50/50 choices)
 
@@ -2973,9 +2977,9 @@ Exp. 1b (50/50 choices)
 
 1.18 × 10⁹
 
-−0.60, 95% CI [−0.77, −0.42]
+−0.60 [−0.77, −0.42]
 
-−4.89, 95% CI [−6.80, −2.98], p < .001
+−4.89 [−6.80, −2.98], p < .001
 
 Exp. 2a (60/40 judgements, G)
 
@@ -2989,9 +2993,9 @@ Exp. 2a (60/40 judgements, G)
 
 2.24 × 10⁵
 
-−0.48, 95% CI [−0.66, −0.30]
+−0.48 [−0.66, −0.30]
 
-−2.53, 95% CI [−3.29, −1.77], p < .001
+−2.53 [−3.29, −1.77], p < .001
 
 Exp. 2b (60/40 choices, G)
 
@@ -3005,9 +3009,9 @@ Exp. 2b (60/40 choices, G)
 
 1.04 × 10¹⁵
 
-−0.80, 95% CI [−0.99, −0.61]
+−0.80 [−0.99, −0.61]
 
-−6.02, 95% CI [−7.37, −4.66], p < .001
+−6.02 [−7.37, −4.66], p < .001
 
 Exp. 3 (Rao–Hastie judgements)
 
@@ -3021,9 +3025,9 @@ Exp. 3 (Rao–Hastie judgements)
 
 1.16
 
-−0.18, 95% CI [−0.34, −0.02]
+−0.18 [−0.34, −0.02]
 
-−0.35, 95% CI [−1.22, 0.53], p = .432
+−0.35 [−1.22, 0.53], p = .432
 
 D. Retrospective Diagnostics and Post-Lock Triage
 
@@ -3143,7 +3147,7 @@ Unique participants
 
 3
 
-An independent trial-weighted re-implementation (T2-04) verified the T1-01 Experiment 2, \(k = 5\) minority-colour simulation. On the locked seed stream (base 300,000, 1,000 replicates), it reproduced the exact simulated mean (24.9383 vs. analytical 24.8521, error 0.08623, 3.01 empirical MCSE against exact Bernoulli MCSE 0.02835). On an independent seed stream (base 800,000, 1,000 replicates), the discrepancy was negligible (−0.00314, −0.11 empirical MCSE), confirming a random simulation tail fluctuation rather than a coding defect. 
+An independent trial-weighted re-implementation (T2-04) verified the T1-01 Experiment 2, \(k = 5\) minority-colour simulation. On the locked seed stream (base 300,000, 1,000 replicates), it reproduced the exact simulated mean (24.9383 vs. analytical 24.8521, error 0.08623, 95% MC CI [0.0307, 0.1418], 3.01 empirical MCSE against exact Bernoulli MCSE 0.02835). On an independent seed stream (base 800,000, 1,000 replicates), the discrepancy was negligible (−0.00314, 95% MC CI [−0.0587, 0.0524], −0.11 empirical MCSE). This reproduces the locked-stream discrepancy without an aggregation error and shows results consistent with random simulation noise, without proving its cause or restoring formal eligibility to the cell. 
 
 Table S 15 records the post-lock triage of all 10 external candidates (PX-01–PX-10) quarantined from Step 2. 
 
@@ -3239,7 +3243,7 @@ Opened retrospective diagnostic T2-03
 
 E. External Review Audit, Proposals Not Run, and Dissent
 
-An automated external paper-only review (ReviScope 0.5.0a1, social-psychology profile, reviewer gpt-6.2-sol and verifier claude-opus-5-5) was executed online on the published article and preregistrations, and audited post-run by an independent tool-call blinding auditor (gemini-4-neon) across all 764 recorded tool calls. Although the shared upstream study-mapping stage remained clean (shared stage contamination = false), four verification stages queried the OSF API and read Xiang et al.’s released R scripts and CSV file listings (classifying 9 of 24 findings as data-aware), and generating review stages received search results referencing Choi & DeKay (2026) with truncated previews (classifying the remaining 15 findings as ambiguous). Consequently, 0 external candidates entered pre-registration planning; the top 10 were routed to post-lock diagnostic triage (Table S 15), and 14 fell beyond the ten-candidate post-lock cap. Separately, prior-knowledge intake was enabled (blind to prior = false), making published summaries of van den Berg et al. (2026), Choi & DeKay (2026), and Banki & Simonsohn (2026) available before registration; every check informed by that literature is marked prior-informed in Table S 16. 
+An automated external paper-only review (ReviScope 0.5.0a1, social-psychology profile, reviewer gpt-6.2-sol and verifier claude-opus-5-5) was executed online on the published article and preregistrations, and audited post-run by an independent tool-call blinding auditor (gemini-4-neon) across all 764 recorded tool calls. Although the shared upstream study-mapping stage remained clean (shared stage contamination = false), four verification stages queried the OSF API and read Xiang et al.’s released R scripts and CSV file listings without documented retrieval of participant data (classifying 9 of 24 findings as data-aware), and generating review stages received search results referencing Choi & DeKay (2026) with truncated previews (classifying the remaining 15 findings as ambiguous). Consequently, 0 external candidates entered pre-registration planning; the top 10 were routed to post-lock diagnostic triage (Table S 15), and 14 fell beyond the ten-candidate post-lock cap. Separately, prior-knowledge intake was enabled (blind to prior = false), making published summaries of van den Berg et al. (2026), Choi & DeKay (2026), and Banki & Simonsohn (2026) available before registration; checks derived from that literature are marked prior-informed in Table S 16, whereas checks classified as outcome-blind drew solely on the original article, scripts, and preregistrations without relying on those summaries. 
 
 Table S 16: Source proposals and blinding status of each registered check, attributing blinded planning memos to their models and focuses.
 
@@ -3297,71 +3301,103 @@ Memo C (gemini-4-neon, design); Prior published critique
 
 prior informed
 
-Table S 17: Analytical proposals considered during planning and not executed, with recorded reasons.
+Table S 17: Analytical proposals declined at pre-registration, with recorded planning reasons and subsequent post-lock execution status (distinguishing pre-registration decisions from retrospective diagnostics in Section D).
 
 Proposal
 
-Reason not run
+Pre-registration decision reason
+
+Post-lock status
 
 A2: contribution of eight-rare-ball trials to the Experiment 2b-40 deficit (SC6)
 
 Design arithmetic fixes the outcome (about 1.8 such trials expected), so the check has no discriminating power; the bound is stated in the report without a run.
 
+Tested retrospectively as T2-03 (Section D)
+
 A3: leverage of the most extreme reports
 
 A stress test cannot alter a label and ordering participants by outcome makes each count a worst-case bound; the load-bearing use of the outlier account is tested by T1-03.
+
+Not run
 
 C5 Cell B: equivalence test at d = -0.20
 
 Cohen’s benchmark is generic and not justified for this construct and scale.
 
+Not run
+
 C5 Cell A at Cauchy scales 0.35 and 0.20
 
 Superseded by T1-02, which takes the alternative from external data; 0.35 was set partly from this paper’s own estimates. The one-sided default-scale value is reported beside T1-02.
+
+Not run
 
 Small-telescopes equivalence margin from the Rao and Hastie study (memo B)
 
 Same assumption as T1-02; one equally defensible check per assumption.
 
+Not run
+
 C1’s colour-balanced contrast for Experiments 1a and 1b
 
 The terminal colour is random in 50/50 sequences, so a colour bias already cancels in expectation.
+
+Not run
 
 A5’s two-sample median cell (Experiment 3 versus 1a)
 
 A union-bound interval has little power on a p = .025 contrast; the choice of test for that contrast is T1-04.
 
+Not run
+
 C2’s Cell B (streak of 2 or more against streak 1) and its half-the-Experiment-3-slope margin
 
 A third variant of the same choice with a comparator that is itself a post-reversal state; the margin is a same-sample benchmark.
+
+Not run
 
 C3’s model-versus-observed comparison of the within-participant contrast
 
 Outside the three components the shortlist carried into the merged check.
 
+Not run
+
 Per-condition weakest-cell leg and correction standing for the 50% cutoff (memo C)
 
 The claim fails only if a model matches every condition of an experiment; the cutoff at the ground truth is mislabelled but remains a coherent candidate mapping. Per-condition values are reported.
+
+Not run
 
 Pratt zero handling; share of participants above and below the benchmark
 
 The first cannot flip Z = -5.56 or -7.57; the second is prior-informed and overlaps T1-06.
 
+Not run
+
 Response-quality filter
 
 Constant responding at the base rate is the calibrated answer, and timing and attention records are unreleased; carried as an unresolved threat for C1-A and C1-B.
+
+Not run
 
 Multiplicity correction across cells; SC4 normality test on participant means
 
 Neither can flip a claim.
 
+Not run
+
 SC2: absence of curvature in Experiment 3
 
 No informed margin or prior exists for a quadratic slope, so the absence claim is left untested.
 
+Not run
+
 External candidates
 
 None passed the filter; ten were routed to post-lock review and are not visible to this plan.
+
+10 triaged post-lock (Table S15); 2 run (T2-02, T2-03)
 
 Table S 18: Recorded methodological disagreements during plan synthesis and their resolutions.
 
@@ -3395,9 +3431,9 @@ Unresolved; T1-03 and T1-06 bear on it and the paper’s statements that effects
 
 F. Environment, AI Roles, and CRediT Contributions
 
-All computational analyses ran in R 4.5.3 on Linux (Linux-7.0.0-43-generic-x86_64-with-glibc2.39, 4 cores, 15.5 GiB RAM) with 170 packages pinned to the 5 June 2025 Posit Package Manager CRAN snapshot (the article’s online publication date; system R 4.6.1 could not compile the snapshot’s rlang, so R 4.5.3 preserved historical versions). Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08) rendered all outputs from saved JSON files without refitting any model. Table S 19 lists every AI pipeline role, provider, model, effort setting, and CRediT contribution; Table S 20 aggregates CRediT contributions by model; and Table S 21 lists all pinned analysis packages. 
+All computational analyses ran in R 4.5.3 on Linux (Linux-7.0.0-43-generic-x86_64-with-glibc2.39, 4 cores, 15.5 GiB RAM) with 170 packages pinned to the 5 June 2025 Posit Package Manager CRAN snapshot (the article’s online publication date; system R 4.6.1 could not compile the snapshot’s rlang, so R 4.5.3 preserved historical versions). Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08) rendered all outputs from saved JSON files without refitting any model. Table S 19 lists every AI pipeline role, provider, model, effort setting, current execution status (distinguishing completed work from scheduled downstream steps, while human sponsor attestations remain separate and unsigned in the main text), and CRediT contribution; Table S 20 aggregates CRediT contributions by model; and Table S 21 lists all pinned analysis packages. 
 
-Table S 19: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+Table S 19: AI models, providers, effort settings, execution status, and CRediT contributions by pipeline role.
 
 Role
 
@@ -3406,6 +3442,8 @@ Provider
 Model
 
 Effort
+
+Status
 
 CRediT contribution
 
@@ -3417,6 +3455,8 @@ gemini-4-neon
 
 xhigh
 
+Active across stages
+
 Project administration, Supervision
 
 2A-design
@@ -3426,6 +3466,8 @@ antigravity
 gemini-4-neon
 
 high
+
+Completed
 
 Methodology (design and theory threats)
 
@@ -3437,6 +3479,8 @@ gemini-4-neon
 
 high
 
+Completed
+
 Validation (pre-registration audit)
 
 3B
@@ -3446,6 +3490,8 @@ antigravity
 gemini-4-neon
 
 high
+
+Completed
 
 Software, Validation (independent recode)
 
@@ -3457,6 +3503,8 @@ gemini-4-neon
 
 high
 
+Completed
+
 Validation (independent analysis audit)
 
 5A
@@ -3466,6 +3514,8 @@ antigravity
 gemini-4-neon
 
 high
+
+Completed
 
 Writing – original draft (pre-draft blueprint)
 
@@ -3477,6 +3527,8 @@ gemini-4-neon
 
 high
 
+Completed
+
 Writing – original draft
 
 6B
@@ -3486,6 +3538,8 @@ antigravity
 gemini-4-neon
 
 high
+
+Completed
 
 Writing – review & editing (accuracy revision & Claims Ledger)
 
@@ -3497,6 +3551,8 @@ gemini-4-neon
 
 high
 
+Scheduled
+
 Data curation (release packaging)
 
 1A
@@ -3506,6 +3562,8 @@ codex
 gpt-6.2-sol
 
 medium
+
+Completed
 
 Data curation, Software (environment)
 
@@ -3517,6 +3575,8 @@ gpt-6.2-sol
 
 medium
 
+Completed
+
 Formal analysis (original-code rerun)
 
 7
@@ -3526,6 +3586,8 @@ codex
 gpt-6.2-sol
 
 medium
+
+Scheduled
 
 Validation (cold clean-room replay)
 
@@ -3537,6 +3599,8 @@ gpt-6.3-astra
 
 high
 
+Completed
+
 Methodology (data-processing threats)
 
 4A
@@ -3546,6 +3610,8 @@ codex
 gpt-6.3-astra
 
 high
+
+Completed
 
 Formal analysis, Software, Visualization
 
@@ -3557,6 +3623,8 @@ gpt-6.3-astra
 
 high
 
+Completed
+
 Writing – review & editing (accuracy & spine audit)
 
 6D
@@ -3566,6 +3634,8 @@ codex
 gpt-6.3-astra
 
 high
+
+Scheduled
 
 Validation (diff-scoped accuracy & Claims-Ledger gate)
 
@@ -3577,6 +3647,8 @@ claude-opus-5-5
 
 high
 
+Completed
+
 Conceptualization (claims and targets)
 
 2A-inference
@@ -3586,6 +3658,8 @@ claudeAgent
 claude-opus-5-5
 
 high
+
+Completed
 
 Methodology (inference threats)
 
@@ -3597,6 +3671,8 @@ claude-fable-5-2
 
 high
 
+Completed
+
 Methodology (plan synthesis and registration)
 
 5B
@@ -3606,6 +3682,8 @@ claudeAgent
 claude-fable-5-2
 
 high
+
+Completed
 
 Writing – review & editing (blueprint gate)
 
@@ -3617,6 +3695,8 @@ claude-fable-5-2
 
 high
 
+Scheduled
+
 Writing – review & editing (direct subtractive editorial polish)
 
 reviscope-reviewer
@@ -3627,6 +3707,8 @@ gpt-6.2-sol
 
 high
 
+Completed
+
 Methodology (independent paper-only review)
 
 reviscope-verifier
@@ -3636,6 +3718,8 @@ claude
 claude-opus-5-5
 
 high
+
+Completed
 
 Validation (external review verification)
 
@@ -4365,12 +4449,20 @@ Banki, D., & Simonsohn, U. (2026). The gambler’s fallacy fallacy fallacy (comm
 
 Choi, Y., & DeKay, M. L. (2026). A gambler’s fallacy for probability judgments when event sequences are truly random: A reanalysis of Xiang, Dorst, and Gershman’s (2025) data. Judgment and Decision Making, 21, e26. https://doi.org/10.1017/jdm.2026.10047
 
+Lind, J. T., & Mehlum, H. (2010). With or without U? The appropriate test for a U-shaped relationship. Oxford Bulletin of Economics and Statistics, 72(1), 109–118. https://doi.org/10.1111/j.1468-0084.2009.00569.x
+
 Rao, K., & Hastie, R. (2023). Predicting outcomes in a sequence of binary events: Belief updating and gambler’s fallacy reasoning. Cognitive Science, 47(1), e13211. https://doi.org/10.1111/cogs.13211
 
 Sellke, T., Bayarri, M. J., & Berger, J. O. (2001). Calibration of p values for testing precise null hypotheses. The American Statistician, 55(1), 62–71. https://doi.org/10.1198/000313001300339950
+
+Simonsohn, U. (2018). Two lines: A valid alternative to the invalid testing of U-shaped relationships with quadratic regressions. Advances in Methods and Practices in Psychological Science, 1(4), 538–555. https://doi.org/10.1177/2515245918805755
 
 van den Berg, A., Doroc, K., Fu, C., Grossmann, M. R. P., Miller, J. B., & Pavlovic, L. (2026). Replication report: On the robustness and provenance of the gambler’s fallacy by Xiang, Dorst, and Gershman (2025) (I4R Discussion Paper Series No. 295). Institute for Replication. https://hdl.handle.net/10419/341114
 
 Verhagen, J., & Wagenmakers, E.-J. (2014). Bayesian tests to quantify the result of a replication attempt. Journal of Experimental Psychology: General, 143(4), 1457–1475. https://doi.org/10.1037/a0036731
 
+Vul, E., Goodman, N., Griffiths, T. L., & Tenenbaum, J. B. (2014). One and done? Optimal decisions from very few samples. Cognitive Science, 38(4), 599–637. https://doi.org/10.1111/cogs.12101
+
 Xiang, Y., Dorst, K., & Gershman, S. J. (2025). On the robustness and provenance of the gambler’s fallacy. Psychological Science, 36(6), 451–464. https://doi.org/10.1177/09567976251344570
+
+Zhu, J.-Q., Sundh, J., Spicer, J., Chater, N., & Sanborn, A. N. (2024). The autocorrelated Bayesian sampler: A rational process for probability judgments, estimates, confidence intervals, choices, confidence judgments, and response times. Psychological Review, 131(2), 456–493. https://doi.org/10.1037/rev0000427

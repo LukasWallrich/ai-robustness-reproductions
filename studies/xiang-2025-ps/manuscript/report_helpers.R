@@ -76,6 +76,16 @@ neg_ci <- function(ci) c(-as.numeric(ci[[2L]]), -as.numeric(ci[[1L]]))
 ci_lo <- function(ci) as.numeric(ci[[1L]])
 ci_hi <- function(ci) as.numeric(ci[[2L]])
 
+fmt_est_cri <- function(estimate, lo, hi = NULL, digits = 2L, level = 95) {
+  if (is.null(hi) && length(lo) == 2L) {
+    hi <- lo[[2L]]
+    lo <- lo[[1L]]
+  }
+  if (.repro_number(lo) > .repro_number(hi) || level <= 0 || level >= 100)
+    stop("Invalid interval or credible level", call. = FALSE)
+  paste0(fmt_num(estimate, digits), ", ", level, "% CrI [", fmt_num(lo, digits), ", ", fmt_num(hi, digits), "]")
+}
+
 clean_snake <- function(x) {
   x <- as.character(x)
   x <- gsub("does_not_hold", "does not hold", x, fixed = TRUE)
@@ -194,12 +204,12 @@ build_tbl_results_main <- function() {
       paste0("Default prior: ", fmt_bf01(t1_val("T1-02", "exp1a", "anchor", "bf10"))),
       paste0("Wilcoxon p = ", orig_val("e3vs1a_wsr_p"), " (no BF)"),
       paste0(
-        "Unadjusted: ",
+        "Unadjusted (18 trials)ᵃ: ",
         fmt_num(-t1_val("T1-05", "reweighted", "anchor", "estimate")), " ",
         fmt_ci(neg_ci(t1_val("T1-05", "reweighted", "anchor", "ci")))
       ),
       paste0(
-        "Pseudomedian: ",
+        "Pseudomedianᵃ: ",
         fmt_num(-t1_val("T1-06", "exp3_median", "anchor", "estimate")), " ",
         fmt_ci(neg_ci(t1_val("T1-06", "exp3_median", "anchor", "ci")))
       )
@@ -219,7 +229,7 @@ build_tbl_results_main <- function() {
         " (Welch p ", fmt_p(t1_val("T1-04", "exp3_vs_exp1a", "alternative", "welch", "p")), ")"
       ),
       paste0(
-        "Streak-matched: ",
+        "Streak-matched (1–7): ",
         fmt_num(-t1_val("T1-05", "reweighted", "alternative", "estimate")), " ",
         fmt_ci(neg_ci(t1_val("T1-05", "reweighted", "alternative", "ci")))
       ),
@@ -319,6 +329,19 @@ build_tbl_crosswalk_supp <- function(m) {
   }))
 }
 
+build_tbl_claims_supp <- function() {
+  plan <- .b()$plan
+  sec <- lapply(plan$secondary_claims, function(x)
+    list(id = x$id, quote = x$quote, page = x$page, logic = "Secondary claim; diagnostic only, no verdict"))
+  .rows(c(plan$claims, sec), function(x, n)
+    list(
+      Claim = x$id,
+      `Verbatim claim passage` = paste0("\u201c", x$quote, "\u201d"),
+      Location = .page(x$page),
+      `How its parts combine` = x$logic
+    ), "No claims")
+}
+
 build_tbl_sample_supp <- function() {
   data.frame(
     Dataset = c(
@@ -340,13 +363,13 @@ build_tbl_sample_supp <- function() {
     ),
     `Trials per N` = rep("18", 6),
     `Total trials` = c("2,700", "2,700", "2,700", "2,700", "2,700", "1,008"),
-    `Missing fields` = rep("0", 6),
+    `Missing fields (released)` = rep("0", 6),
     `Unreleased source records` = c(
-      "Enrolment, dropout, timing, comprehension attempts, attention checks",
-      "Enrolment, dropout, timing, comprehension attempts, attention checks",
-      "Enrolment, dropout, timing, comprehension attempts, attention checks",
-      "Enrolment, dropout, timing, comprehension attempts, attention checks",
-      "Enrolment, dropout, timing, comprehension attempts, attention checks",
+      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
+      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
+      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
+      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
+      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
       "Unknown-rate conditions (not used in focal claims)"
     ),
     check.names = FALSE,
@@ -385,9 +408,73 @@ build_tbl_concordance_supp <- function() {
 }
 
 build_tbl_tier1_supp <- function() {
-  df <- tbl_tier1()
-  df$Label <- clean_snake(df$Label)
-  df
+  legs <- .b()$verdicts$checks
+  fmt_s10_orig <- function(check_id, cell_name, cobj) {
+    anc <- cobj$anchor
+    if (identical(check_id, "T1-04")) {
+      return(paste0("Wilcoxon p ", fmt_p(anc$p), " (SBB bound: BF₁₀ ≤ ", fmt_num(anc$bf10), ")"))
+    }
+    if (identical(check_id, "T1-02") && identical(cell_name, "exp2a_40")) {
+      return(paste0("40% cell: ", fmt_bf10(anc$bf10)))
+    }
+    if (identical(check_id, "T1-03")) {
+      return(paste0("40% cell: ", fmt_bf10(anc$bf10), "; 60% cell: ", fmt_bf10(cobj$anchor60$bf10)))
+    }
+    if (identical(check_id, "T1-07")) {
+      q <- anc$coefficients$IstreakE2
+      return(paste0("Quadratic b = ", fmt_num(q$estimate), " ", fmt_ci(q$ci), " (95% CrI)"))
+    }
+    if (identical(check_id, "T1-08") && !is.null(anc$common)) {
+      return(paste0(
+        "All-trial common G (n = ", anc$common$n, "): ", fmt_bf10(anc$common$bf10),
+        "; orig. 40% cell: ", fmt_bf10(anc$bf10)
+      ))
+    }
+    if (identical(check_id, "T1-08")) {
+      return(paste0("All trials: ", fmt_bf10(anc$bf10)))
+    }
+    if (!is.null(anc$bf10)) return(fmt_bf10(anc$bf10))
+    if (!is.null(anc$estimate)) return(paste0(fmt_num(anc$estimate), " ", fmt_ci(anc$ci), " pp"))
+    "—"
+  }
+  fmt_s10_alt <- function(check_id, cell_name, cobj) {
+    alt <- cobj$alternative
+    if (identical(check_id, "T1-07")) {
+      xl <- alt$coefficients$xlow
+      xh <- alt$coefficients$xhigh
+      return(paste0(
+        "Lower ", fmt_num(xl$estimate), " ", fmt_ci(xl$ci),
+        "; upper ", fmt_num(xh$estimate), " ", fmt_ci(xh$ci), " (95% CrI)"
+      ))
+    }
+    if (identical(check_id, "T1-03")) {
+      return(paste0("Common G: ", fmt_bf10(alt$bf10)))
+    }
+    if (identical(check_id, "T1-08") && !is.null(cobj$anchor$common)) {
+      return(paste0("Common G (n = ", alt$n, ", see Table S12): ", fmt_bf10(alt$bf10)))
+    }
+    if (!is.null(alt$bf10)) return(fmt_bf10(alt$bf10))
+    if (!is.null(alt$estimate)) return(paste0(fmt_num(alt$estimate), " ", fmt_ci(alt$ci), " pp"))
+    "—"
+  }
+  do.call(rbind, lapply(names(legs), function(k) {
+    leg <- legs[[k]]
+    run <- .b()$tier1[[leg$check]]$cells
+    do.call(rbind, lapply(names(leg$cells), function(cell) {
+      cobj <- run[[cell]]
+      data.frame(
+        Check = k,
+        Comparison = .words(cell),
+        `Original comparator` = fmt_s10_orig(leg$check, cell, cobj),
+        Alternative = fmt_s10_alt(leg$check, cell, cobj),
+        Evidence = if (identical(leg$cells[[cell]]$evidence_status, "infeasible")) leg$cells[[cell]]$reason else leg$cells[[cell]]$route,
+        Label = clean_snake(leg$cells[[cell]]$label),
+        Basis = leg$basis,
+        check.names = FALSE,
+        stringsAsFactors = FALSE
+      )
+    }))
+  }))
 }
 
 build_tbl_t101_cond_supp <- function() {
@@ -432,13 +519,15 @@ build_tbl_t108_supp <- function() {
     c0 <- cells_08[[k]]
     data.frame(
       Experiment = unname(exp_names_08[k]),
-      `Analysed N (dropped)` = paste0(c0$alternative$n, " (", c0$dropped, ")"),
-      `Selected trials` = fmt_int(c0$selected_trials),
+      `Streak ≥ 2 N (dropped)` = paste0(c0$alternative$n, " (", c0$dropped, ")"),
+      `Streak ≥ 2 trials` = fmt_int(c0$selected_trials),
       `Mean dev. (pp)` = fmt_num(c0$alternative$mean),
       `Wilcoxon p` = fmt_p(c0$alternative$wilcoxon$p),
       `Default BF10` = fmt_bf_any(c0$alternative$bf10),
-      `Delta (95% CrI)` = fmt_est_ci(c0$alternative$delta, c0$alternative$delta_ci),
-      `Trial slope (pp/step, 95% CI)` = paste0(fmt_est_ci(c0$trial_slope$estimate, c0$trial_slope$ci), ", p ", fmt_p(c0$trial_slope$p)),
+      `Delta (95% CrI)` = paste0(fmt_num(c0$alternative$delta), " ", fmt_ci(c0$alternative$delta_ci)),
+      `All-trial FE slope (pp/step, 95% CI)` = paste0(
+        fmt_num(c0$trial_slope$estimate), " ", fmt_ci(c0$trial_slope$ci), ", p ", fmt_p(c0$trial_slope$p)
+      ),
       check.names = FALSE,
       stringsAsFactors = FALSE
     )
@@ -494,6 +583,41 @@ build_tbl_px_supp <- function() {
     check.names = FALSE,
     stringsAsFactors = FALSE
   )
+}
+
+build_tbl_considered_supp <- function() {
+  df <- tbl_considered()
+  names(df)[names(df) == "Reason not run"] <- "Pre-registration decision reason"
+  post_status <- rep("Not run", nrow(df))
+  post_status[grepl("^A2:", df$Proposal)] <- "Tested retrospectively as T2-03 (Section D)"
+  post_status[grepl("^External candidates$", df$Proposal)] <- "10 triaged post-lock (Table S15); 2 run (T2-02, T2-03)"
+  df$`Post-lock status` <- post_status
+  df
+}
+
+build_tbl_models_supp <- function() {
+  df <- tbl_models()
+  st <- .b()$state$stages
+  rev <- read_study_json("provenance", "reviscope.json")
+  stage_done <- function(s) identical(st[[s]]$status, "completed")
+  role_status <- function(r) {
+    if (identical(r, "coordinator")) return("Active across stages")
+    if (grepl("^reviscope-", r)) return(if (identical(rev$status, "complete")) "Completed" else "Scheduled")
+    if (grepl("^1", r)) return(if (stage_done("S1")) "Completed" else "Scheduled")
+    if (grepl("^2", r)) return(if (stage_done("S2")) "Completed" else "Scheduled")
+    if (grepl("^3", r)) return(if (stage_done("S3")) "Completed" else "Scheduled")
+    if (grepl("^4", r)) return(if (stage_done("S4")) "Completed" else "Scheduled")
+    if (grepl("^5", r)) return(if (stage_done("S5")) "Completed" else "Scheduled")
+    if (identical(r, "6A")) return(if (file.exists("../review/editorial/round1_review.md")) "Completed" else "Scheduled")
+    if (identical(r, "6B")) return(if (file.exists("../review/editorial/round1_disposition.md")) "Completed" else "In progress")
+    if (identical(r, "6C")) return(if (file.exists("../review/editorial/editorial_polish.md")) "Completed" else "Scheduled")
+    if (identical(r, "6D")) return(if (file.exists("../review/editorial/final_gate.md")) "Completed" else "Scheduled")
+    if (identical(r, "6E")) return(if (stage_done("S6")) "Completed" else "Scheduled")
+    if (identical(r, "7")) return(if (stage_done("S7")) "Completed" else "Scheduled")
+    "Scheduled"
+  }
+  df$Status <- vapply(df$Role, role_status, character(1))
+  df[, c("Role", "Provider", "Model", "Effort", "Status", "CRediT contribution")]
 }
 
 build_tbl_dissent_supp <- function() {

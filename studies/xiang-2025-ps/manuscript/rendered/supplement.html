@@ -2348,7 +2348,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-supp-results" id="toc-sec-supp-results" class="nav-link" data-scroll-target="#sec-supp-results">C. Full Results, Diagnostics, and Operational Specifications of Registered Checks</a>
   <ul class="collapse">
-  <li><a href="#operational-specifications-and-auxiliary-diagnostics" id="toc-operational-specifications-and-auxiliary-diagnostics" class="nav-link" data-scroll-target="#operational-specifications-and-auxiliary-diagnostics">Operational Specifications and Auxiliary Diagnostics</a></li>
+  <li><a href="#shared-operational-rules-and-diagnostics" id="toc-shared-operational-rules-and-diagnostics" class="nav-link" data-scroll-target="#shared-operational-rules-and-diagnostics">Shared Operational Rules and Diagnostics</a></li>
   </ul></li>
   <li><a href="#sec-supp-tier2" id="toc-sec-supp-tier2" class="nav-link" data-scroll-target="#sec-supp-tier2">D. Retrospective Diagnostics and Post-Lock Triage</a></li>
   <li><a href="#sec-supp-considered" id="toc-sec-supp-considered" class="nav-link" data-scroll-target="#sec-supp-considered">E. External Review Audit, Proposals Not Run, and Dissent</a></li>
@@ -2434,8 +2434,8 @@ Table S 1: Registration record and cryptographic digests for the locked analysi
 </div>
 <section id="decision-rule-hierarchy" class="level2">
 <h2 class="anchored" data-anchor-id="decision-rule-hierarchy">Decision-Rule Hierarchy</h2>
-<p>Every check cell is evaluated mechanically against its registered rule, except the Experiment 1b two-lines shape check, which uses a locked judgement rule applied directly to the credible intervals of both slopes. For directional checks with a same-sample descriptive benchmark equal to 0.5 times the rerun anchor estimate and anchor interval width <span class="math inline">\(w_0\)</span>, a cell holds when the 95% interval lies wholly above zero and the point estimate is at least the benchmark; is weakened (smaller) when the interval lies wholly above zero with an estimate below 0.5 times the anchor; is weakened (uncertain) when the interval includes zero, reaches the benchmark, and has width at most 1.5 times <span class="math inline">\(w_0\)</span>; is unresolved when the interval includes zero, reaches the benchmark, and exceeds 1.5 times <span class="math inline">\(w_0\)</span>; and does not hold when the interval lies wholly below zero or includes zero while excluding the benchmark. For Bayes-factor checks targeting absence, support requires <span class="math inline">\(\text{BF}_{01} \ge 3\)</span> (<span class="math inline">\(\text{BF}_{10} \le 1/3\)</span>), non-support requires <span class="math inline">\(\text{BF}_{10} \ge 3\)</span>, and values between <span class="math inline">\(1/3\)</span> and <span class="math inline">\(3\)</span> do not discriminate. For Bayes-factor checks targeting presence or mismatch, full support requires <span class="math inline">\(\text{BF}_{10} \ge 10\)</span> (or <span class="math inline">\(\ge 3\)</span> for the Experiment 3 versus 1a contrast), weakened support applies between 3 and 10 when the claimed threshold is 10, non-support requires <span class="math inline">\(\text{BF}_{10} \le 1/3\)</span>, and values between <span class="math inline">\(1/3\)</span> and <span class="math inline">\(3\)</span> do not discriminate. Any cell failing a required diagnostic gate with no applicable fallback is marked infeasible and scored as unresolved. <!-- allow-num: 0.5, 1, 1.5, 3, 10, 01 --></p>
-<p>Each leg takes the weakest cell outcome among its required cells. Claim-level ratings in <a href="#stbl-summary" class="quarto-xref">Table S 3</a> aggregate only core legs in priority order: untested (no core leg), not supported (any core correction fails), sensitivity-overturned (any outcome-blind equally defensible core leg fails), unresolved (any core correction is infeasible or non-discriminating, or all core legs are), qualified (any core leg weakened or any unresolved design threat), and well-supported (all core legs hold with no unresolved threat). Separate legs (changed-estimand checks, diagnostics, and prior-informed equally defensible checks) and retrospective Tier 2 diagnostics never alter claim ratings. <a href="#stbl-crosswalk" class="quarto-xref">Table S 2</a> links main-text plain check names to internal check, claim, and choice identifiers. <!-- allow-num: 2 --></p>
+<p>Every check cell is evaluated mechanically against its registered rule, except the Experiment 1b two-lines shape check, which uses a locked judgement rule applied directly to the credible intervals of both slopes. For directional checks with a same-sample descriptive benchmark equal to 0.5 times the rerun anchor estimate and anchor interval width <span class="math inline">\(w_0\)</span>, a cell is scored <code>holds</code> when the 95% interval lies wholly above zero and the point estimate is at least the benchmark; <code>weakened (smaller)</code> when the interval lies wholly above zero with an estimate below 0.5 times the anchor; <code>weakened (uncertain)</code> when the interval includes zero, reaches the benchmark, and has width at most 1.5 times <span class="math inline">\(w_0\)</span>; <code>indeterminate</code> when the interval includes zero, reaches the benchmark, and exceeds 1.5 times <span class="math inline">\(w_0\)</span>; and <code>does not hold</code> when the interval lies wholly below zero or includes zero while excluding the benchmark. For Bayes-factor checks targeting absence, <code>holds</code> requires <span class="math inline">\(\text{BF}_{01} \ge 3\)</span> (<span class="math inline">\(\text{BF}_{10} \le 1/3\)</span>), <code>does not hold</code> requires <span class="math inline">\(\text{BF}_{10} \ge 3\)</span>, and values between <span class="math inline">\(1/3\)</span> and <span class="math inline">\(3\)</span> are <code>indeterminate</code>. For Bayes-factor checks targeting presence or mismatch, <code>holds</code> requires <span class="math inline">\(\text{BF}_{10} \ge 10\)</span> (or <span class="math inline">\(\ge 3\)</span> for the Experiment 3 versus 1a contrast), <code>weakened (smaller)</code> applies between 3 and 10 when the claimed threshold is 10, <code>does not hold</code> requires <span class="math inline">\(\text{BF}_{10} \le 1/3\)</span>, and values between <span class="math inline">\(1/3\)</span> and <span class="math inline">\(3\)</span> are <code>indeterminate</code>. Any cell failing a required diagnostic gate with no applicable fallback is marked infeasible and scored <code>indeterminate</code>. <!-- allow-num: 0.5, 1, 1.5, 3, 10, 01 --></p>
+<p>Each leg takes the weakest cell outcome among its required cells. Formal ratings in <a href="#stbl-summary" class="quarto-xref">Table S 3</a> aggregate only core legs in strict priority order: <code>Untested</code> (no core leg, or every core leg infeasible), <code>Not supported</code> (any core correction does not hold), <code>Fragile</code> (any outcome-blind equally defensible core leg does not hold), <code>Indeterminate</code> (any core correction is <code>indeterminate</code>, or every core leg is), <code>Qualified</code> (any core leg other than <code>holds</code>, or any unresolved design threat), and <code>Robust</code> (all core legs hold with no unresolved threat). Separate legs (changed-estimand checks, diagnostics, and prior-informed equally defensible checks) and retrospective Tier 2 diagnostics never alter these formal ratings. <a href="#stbl-crosswalk" class="quarto-xref">Table S 2</a> links main-text plain check names to internal check, claim, and choice identifiers. <!-- allow-num: 2 --></p>
 <div id="stbl-crosswalk" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-crosswalk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2650,7 +2650,7 @@ Table S 3: Formal claim-level scorecard: computational reproduction within tole
 <div id="stbl-claims" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 4: Focal and secondary claims, PDF page locations (journal page = PDF page + 450), and combination logic. <!-- allow-num: 450 -->
+Table S 4: Verbatim original claim passages, PDF page locations (journal page = PDF page + 450), and combination logic. <!-- allow-num: 450 -->
 </figcaption>
 <div aria-describedby="stbl-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -2658,14 +2658,14 @@ Table S 4: Focal and secondary claims, PDF page locations (journal page = PDF p
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 1%">
-<col style="width: 43%">
+<col style="width: 47%">
 <col style="width: 2%">
-<col style="width: 52%">
+<col style="width: 48%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Claim</th>
-<th style="text-align: left;">What was claimed</th>
+<th style="text-align: left;">Verbatim claim passage</th>
 <th style="text-align: left;">Location</th>
 <th style="text-align: left;">How its parts combine</th>
 </tr>
@@ -2673,49 +2673,49 @@ Table S 4: Focal and secondary claims, PDF page locations (journal page = PDF p
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">C1-A</td>
-<td style="text-align: left;">Probability judgements about 50/50 IID sequences show no gambler’s fallacy (Experiment 1a).</td>
+<td style="text-align: left;">“We failed to observe the gambler’s fallacy in participants’ probability judgments (Experiment 1a).”</td>
 <td style="text-align: left;">p. 8</td>
 <td style="text-align: left;">holds if participant-level P(repeat) in Experiment 1a is not below 50%, with evidence favouring no effect over a gambler’s fallacy</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C1-B</td>
-<td style="text-align: left;">Probability judgements about 60/40 IID sequences show no consistent gambler’s fallacy (Experiment 2a).</td>
+<td style="text-align: left;">“As in the previous experiments, we did not find the gambler’s fallacy consistently, and the effects we did find were still numerically small.”</td>
 <td style="text-align: left;">p. 10</td>
 <td style="text-align: left;">holds if no reliable reduction in P(repeat) after a colour has just occurred appears across the two colour cells of Experiment 2a</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C2-A</td>
-<td style="text-align: left;">Point predictions about 50/50 IID sequences show a gambler’s fallacy (Experiment 1b).</td>
+<td style="text-align: left;">“In contrast, we observed the gambler’s fallacy in point predictions (Experiment 1b).”</td>
 <td style="text-align: left;">p. 8</td>
 <td style="text-align: left;">holds if the participant-level proportion of repeat predictions in Experiment 1b is below 50%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C2-B</td>
-<td style="text-align: left;">Point predictions about 60/40 IID sequences show a gambler’s fallacy (Experiment 2b).</td>
+<td style="text-align: left;">“By contrast, we observed the gambler’s fallacy when participants made point predictions (Experiments 1b and 2b)”</td>
 <td style="text-align: left;">p. 12</td>
 <td style="text-align: left;">holds if repeat predictions in Experiment 2b are reduced after a colour has just occurred</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C3</td>
-<td style="text-align: left;">Point predictions cannot be reconstructed by sampling from the probability judgements.</td>
+<td style="text-align: left;">“Moreover, the point predictions could not be reconstructed by sampling from the probability judgments.”</td>
 <td style="text-align: left;">p. 1</td>
 <td style="text-align: left;">holds if no member of the paper’s sampling family reproduces observed point-prediction P(repeat) in every condition of an experiment (Experiment 1: 50%; Experiment 2: 60% and 40%)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C4-A</td>
-<td style="text-align: left;">With Rao and Hastie’s designed sequences, probability judgements fall below 50% (Experiment 3).</td>
+<td style="text-align: left;">“In Experiment 3, we replicated the small gambler’s fallacy for the probabilistic predictions reported in Rao and Hastie (2023).”</td>
 <td style="text-align: left;">p. 10</td>
 <td style="text-align: left;">holds if participant-level P(repeat) in Experiment 3 is below 50%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C4-B</td>
-<td style="text-align: left;">Probability judgements differ between Rao and Hastie’s designed sequences and IID sequences: P(repeat) is lower in Experiment 3 than in Experiment 1a.</td>
+<td style="text-align: left;">“participants were clearly sensitive to this difference even though they were told in both experiments that the sequences were truly random”</td>
 <td style="text-align: left;">p. 11</td>
 <td style="text-align: left;">holds if participant-level P(repeat) is lower in Experiment 3 than in Experiment 1a</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">SC1</td>
-<td style="text-align: left;">Repeat predictions in Experiment 1b follow a U-shape over terminal streak length.</td>
+<td style="text-align: left;">“We found a positive effect for the quadratic term (b = 1.58), and the 95% CrI—95% CrI = [0.82, 2.32]—excluded zero. This finding was consistent with the U-shape in Figure 5b.”</td>
 <td style="text-align: left;">p. 8</td>
 <td style="text-align: left;">Secondary claim; diagnostic only, no verdict</td>
 </tr>
@@ -2729,7 +2729,7 @@ Table S 4: Focal and secondary claims, PDF page locations (journal page = PDF p
 <div id="stbl-checks" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 5: Full specification of registered checks, standing, estimand relation, and blinding status.
+Table S 5: Full specification of registered checks, standing, estimand relation, and blinding status. For <code>T1-07</code>, the registered two-lines model permits a level shift at the rounded vertex <span class="math inline">\(x_c\)</span> via an upper-arm indicator alongside separate lower- and upper-arm slopes and participant random intercepts and slopes (Section C).
 </figcaption>
 <div aria-describedby="stbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -2838,7 +2838,7 @@ Table S 5: Full specification of registered checks, standing, estimand relation
 <div id="stbl-choices" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-choices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 6: Positions taken on contested original analytical choices before and after viewing results.
+Table S 6: Positions taken on contested original analytical choices before and after viewing results (registered wording preserved). Historical qualifications: for <code>B1</code>, <span class="citation" data-cites="xiang2025">Xiang et al. (<a href="#ref-xiang2025" role="doc-biblioref">2025</a>)</span> also plotted <span class="math inline">\(k \in \{2, 10, 20\}\)</span> alongside <span class="math inline">\(k = 5\)</span> <span class="citation" data-cites="zhu2024">(<a href="#ref-zhu2024" role="doc-biblioref">Zhu et al., 2024</a>)</span> in their released script for online Fig. S1 (pp. 454, 459); for <code>B2</code>, the opposite-prediction region between the ground-truth cutoff and the 50% limit depends on terminal colour (50%–60% in the 60% cell; 40%–50% in the 40% cell, with ties handled separately); <code>B9</code> relies on <span class="citation" data-cites="simonsohn2018">Simonsohn (<a href="#ref-simonsohn2018" role="doc-biblioref">2018</a>)</span> and <span class="citation" data-cites="lind2010">Lind &amp; Mehlum (<a href="#ref-lind2010" role="doc-biblioref">2010</a>)</span>. <!-- allow-num: 2, 5, 10, 20, 40%, 50%, 60% -->
 </figcaption>
 <div aria-describedby="stbl-choices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -2966,7 +2966,7 @@ Table S 6: Positions taken on contested original analytical choices before and 
 </section>
 <section id="sec-supp-concordance" class="level1 unnumbered">
 <h1 class="unnumbered">B. Sample Flow, Concordance Tolerances, and Value-by-Value Audit</h1>
-<p>All original R scripts ran natively and unmodified under R 4.5.3 using the pinned package library restored from the 5 June 2025 Posit Package Manager CRAN snapshot (execution mode native; zero upstream lines edited; zero third-party software bugs). No primary analysis dataset was restricted or exempted. Three recruitment-count targets in the Method sections (<code>n-e1-method</code>, <code>n-e2-method</code>, <code>n-e3-method</code>) are unavailable from the public OSF deposit because MTurk recruitment, enrolment, dropout, timing, comprehension-attempt, and attention-check logs were not released. <a href="#stbl-sample" class="quarto-xref">Table S 7</a> summarises sample flow and released data coverage across all datasets. <!-- allow-num: 4.5.3, 5 --></p>
+<p>All original R scripts ran natively and unmodified under R 4.5.3 using the pinned package library restored from the 5 June 2025 Posit Package Manager CRAN snapshot (execution mode native; zero upstream lines edited; zero third-party software bugs). No primary analysis dataset was restricted or exempted. Three recruitment-count targets in the Method sections (<code>n-e1-method</code>, <code>n-e2-method</code>, <code>n-e3-method</code>) are unavailable from the public OSF deposit because MTurk recruitment, enrolment, dropout, timing, comprehension-attempt, and attention-check logs were not released. In addition, the released Xiang CSVs omit the original trial-level slider and choice response fields, so Xiang et al.’s row-by-row reverse-coding of <code>repetition</code> cannot be independently verified from raw inputs (whereas recomputing orientation from <code>prediction_raw</code> in Rao and Hastie’s 1,008 bingo rows agreed completely). <a href="#stbl-sample" class="quarto-xref">Table S 7</a> summarises sample flow and released data coverage across all datasets; zero missing fields pertains strictly to the released files. <!-- allow-num: 4.5.3, 5, 1,008 --></p>
 <div id="stbl-sample" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2977,13 +2977,13 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 10%">
-<col style="width: 6%">
-<col style="width: 7%">
-<col style="width: 7%">
+<col style="width: 16%">
 <col style="width: 8%">
-<col style="width: 38%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 11%">
+<col style="width: 45%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2992,7 +2992,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <th style="text-align: left;">Completed N</th>
 <th style="text-align: left;">Trials per N</th>
 <th style="text-align: left;">Total trials</th>
-<th style="text-align: left;">Missing fields</th>
+<th style="text-align: left;">Missing fields (released)</th>
 <th style="text-align: left;">Unreleased source records</th>
 </tr>
 </thead>
@@ -3004,7 +3004,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks</td>
+<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Experiment 1b (50/50 choices)</td>
@@ -3013,7 +3013,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks</td>
+<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Experiment 2a (60/40 judgements)</td>
@@ -3022,7 +3022,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks</td>
+<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Experiment 2b (60/40 choices)</td>
@@ -3031,7 +3031,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks</td>
+<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Experiment 3 (Rao–Hastie judgements)</td>
@@ -3040,7 +3040,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks</td>
+<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Rao &amp; Hastie (2023) Study 2A bingo50</td>
@@ -3133,7 +3133,7 @@ Table S 8: Summary of numerical agreement, diagnostic flags, and unavailable so
 <div id="stbl-concordance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 9: Complete value-by-value concordance of all 91 reported targets against the unmodified original R scripts and the independent recode.
+Table S 9: Complete value-by-value concordance of all 91 reported targets against the unmodified original R scripts and the independent recode. Status “Exact” follows the rubric tolerance rule (within printed rounding, or within printed rounding plus <span class="math inline">\(3 \times \text{MCSE}\)</span> for stochastic quantities such as <code>thr1-bf10</code>); <a href="#stbl-concordance-summary" class="quarto-xref">Table S 8</a> partitions printed-precision versus tolerance-only matches. <!-- allow-num: 3 -->
 </figcaption>
 <div aria-describedby="stbl-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -3994,26 +3994,26 @@ Table S 9: Complete value-by-value concordance of all 91 reported targets again
 <div id="stbl-tier1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 10: Every comparison across all registered checks (<code>T1-01</code>–<code>T1-08</code>). Computed labels follow mechanically from saved estimates and registered rules; the single judged cell (<code>T1-07-SC1</code>) is marked.
+Table S 10: Every comparison across all registered checks (<code>T1-01</code>–<code>T1-08</code>). Computed labels follow mechanically from saved estimates and registered rules; the single judged cell (<code>T1-07-SC1</code>) is marked. For <code>T1-05</code> (Exp. 1a minus Exp. 3, pp) and <code>T1-06</code> (benchmark minus participant mean, pp), positive estimates indicate lower repetition in Experiment 3 or a gambler’s fallacy. Experiment 2 <code>T1-01</code> comparators show the larger of the 60% and 40% ground-truth thresholding BFs; <code>T1-07</code> shows the anchor quadratic coefficient and the two locked-knot slopes (detailed below). <!-- allow-num: 2, 3, 40%, 60% -->
 </figcaption>
 <div aria-describedby="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 6%">
-<col style="width: 11%">
-<col style="width: 15%">
-<col style="width: 16%">
-<col style="width: 30%">
-<col style="width: 11%">
-<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 33%">
+<col style="width: 24%">
+<col style="width: 19%">
+<col style="width: 7%">
+<col style="width: 3%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Check</th>
 <th style="text-align: left;">Comparison</th>
-<th style="text-align: left;">Original analysis rerun</th>
+<th style="text-align: left;">Original comparator</th>
 <th style="text-align: left;">Alternative</th>
 <th style="text-align: left;">Evidence</th>
 <th style="text-align: left;">Label</th>
@@ -4025,7 +4025,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp1 k1</td>
 <td style="text-align: left;">BF₁₀ = 21.51</td>
-<td style="text-align: left;">BF₁₀ = 3442.46</td>
+<td style="text-align: left;">BF₁₀ = 3,442.5</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4034,7 +4034,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp1 k2</td>
 <td style="text-align: left;">BF₁₀ = 21.51</td>
-<td style="text-align: left;">BF₁₀ = 1065.35</td>
+<td style="text-align: left;">BF₁₀ = 1,065.4</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4043,7 +4043,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp1 k5</td>
 <td style="text-align: left;">BF₁₀ = 21.51</td>
-<td style="text-align: left;">BF₁₀ = 302.32</td>
+<td style="text-align: left;">BF₁₀ = 302.3</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4052,7 +4052,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp1 k10</td>
 <td style="text-align: left;">BF₁₀ = 21.51</td>
-<td style="text-align: left;">BF₁₀ = 130.14</td>
+<td style="text-align: left;">BF₁₀ = 130.1</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4078,8 +4078,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp2 k1</td>
-<td style="text-align: left;">BF₁₀ = 576058.08</td>
-<td style="text-align: left;">BF₁₀ = 29339358.74</td>
+<td style="text-align: left;">BF₁₀ = 5.76 × 10⁵</td>
+<td style="text-align: left;">BF₁₀ = 2.93 × 10⁷</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4087,8 +4087,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp2 k2</td>
-<td style="text-align: left;">BF₁₀ = 576058.08</td>
-<td style="text-align: left;">BF₁₀ = 287.77</td>
+<td style="text-align: left;">BF₁₀ = 5.76 × 10⁵</td>
+<td style="text-align: left;">BF₁₀ = 287.8</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4096,7 +4096,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp2 k5</td>
-<td style="text-align: left;">BF₁₀ = 576058.08</td>
+<td style="text-align: left;">BF₁₀ = 5.76 × 10⁵</td>
 <td style="text-align: left;">BF₁₀ = 7.91</td>
 <td style="text-align: left;">Simulation disagrees with integrated expectation</td>
 <td style="text-align: left;">indeterminate</td>
@@ -4105,7 +4105,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp2 k10</td>
-<td style="text-align: left;">BF₁₀ = 576058.08</td>
+<td style="text-align: left;">BF₁₀ = 5.76 × 10⁵</td>
 <td style="text-align: left;">BF₁₀ = 93.51</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
@@ -4114,8 +4114,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp2 k20</td>
-<td style="text-align: left;">BF₁₀ = 576058.08</td>
-<td style="text-align: left;">BF₁₀ = 188.77</td>
+<td style="text-align: left;">BF₁₀ = 5.76 × 10⁵</td>
+<td style="text-align: left;">BF₁₀ = 188.8</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4123,8 +4123,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">exp2 kinf</td>
-<td style="text-align: left;">BF₁₀ = 576058.08</td>
-<td style="text-align: left;">BF₁₀ = 152.46</td>
+<td style="text-align: left;">BF₁₀ = 5.76 × 10⁵</td>
+<td style="text-align: left;">BF₁₀ = 152.5</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4141,7 +4141,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-02-C1-B</td>
 <td style="text-align: left;">exp2a 40</td>
-<td style="text-align: left;">BF₁₀ = 0.15</td>
+<td style="text-align: left;">40% cell: BF₁₀ = 0.15</td>
 <td style="text-align: left;">BF₁₀ = 0.18</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
@@ -4150,8 +4150,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-03-C1-B</td>
 <td style="text-align: left;">exp2a common</td>
-<td style="text-align: left;">BF₁₀ = 0.15</td>
-<td style="text-align: left;">BF₁₀ = 1751.84</td>
+<td style="text-align: left;">40% cell: BF₁₀ = 0.15; 60% cell: BF₁₀ = 421.9</td>
+<td style="text-align: left;">Common G: BF₁₀ = 1,751.8</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">does not hold</td>
 <td style="text-align: left;">computed</td>
@@ -4159,8 +4159,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-03-C2-B</td>
 <td style="text-align: left;">exp2b common</td>
-<td style="text-align: left;">BF₁₀ = 88183343116541.19</td>
-<td style="text-align: left;">BF₁₀ = 180273449793.08</td>
+<td style="text-align: left;">40% cell: BF₁₀ = 8.82 × 10¹³; 60% cell: BF₁₀ = 0.15</td>
+<td style="text-align: left;">Common G: BF₁₀ = 1.80 × 10¹¹</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4168,7 +4168,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-04-C4-B</td>
 <td style="text-align: left;">exp3 vs exp1a</td>
-<td style="text-align: left;">BF₁₀ = 4.03</td>
+<td style="text-align: left;">Wilcoxon p = .025 (SBB bound: BF₁₀ ≤ 4.03)</td>
 <td style="text-align: left;">BF₁₀ = 0.56</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">indeterminate</td>
@@ -4177,8 +4177,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-05-C4-B</td>
 <td style="text-align: left;">reweighted</td>
-<td style="text-align: left;">0.78 [0.06, 1.94]</td>
-<td style="text-align: left;">1.41 [0.43, 2.75]</td>
+<td style="text-align: left;">0.78 [0.06, 1.94] pp</td>
+<td style="text-align: left;">1.41 [0.43, 2.75] pp</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4186,8 +4186,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-06-C2-A</td>
 <td style="text-align: left;">exp1b median</td>
-<td style="text-align: left;">11.11 [8.33, 13.89]</td>
-<td style="text-align: left;">11.11 [5.56, 11.11]</td>
+<td style="text-align: left;">11.11 [8.33, 13.89] pp</td>
+<td style="text-align: left;">11.11 [5.56, 11.11] pp</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4195,8 +4195,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-06-C2-B</td>
 <td style="text-align: left;">exp2b40 median</td>
-<td style="text-align: left;">21.25 [15.00, 25.71]</td>
-<td style="text-align: left;">22.58 [17.78, 27.50]</td>
+<td style="text-align: left;">21.25 [15.00, 25.71] pp</td>
+<td style="text-align: left;">22.58 [17.78, 27.50] pp</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4204,8 +4204,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-06-C4-A</td>
 <td style="text-align: left;">exp3 median</td>
-<td style="text-align: left;">1.53 [0.75, 2.39]</td>
-<td style="text-align: left;">0.33 [0.11, 1.83]</td>
+<td style="text-align: left;">1.53 [0.75, 2.39] pp</td>
+<td style="text-align: left;">0.33 [0.11, 1.83] pp</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">weakened (smaller)</td>
 <td style="text-align: left;">computed</td>
@@ -4213,8 +4213,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-07-SC1</td>
 <td style="text-align: left;">two lines</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">Quadratic b = 1.58 [0.83, 2.30] (95% CrI)</td>
+<td style="text-align: left;">Lower −7.48 [−9.95, −4.94]; upper 7.54 [1.32, 13.70] (95% CrI)</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
@@ -4222,7 +4222,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-08-C1-A</td>
 <td style="text-align: left;">exp1a streak2plus</td>
-<td style="text-align: left;">BF₁₀ = 0.25</td>
+<td style="text-align: left;">All trials: BF₁₀ = 0.25</td>
 <td style="text-align: left;">BF₁₀ = 0.76</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">indeterminate</td>
@@ -4231,8 +4231,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-08-C1-B</td>
 <td style="text-align: left;">exp2a streak2plus</td>
-<td style="text-align: left;">BF₁₀ = 0.15</td>
-<td style="text-align: left;">BF₁₀ = 223712.50</td>
+<td style="text-align: left;">All-trial common G (n = 150): BF₁₀ = 1,751.8; orig. 40% cell: BF₁₀ = 0.15</td>
+<td style="text-align: left;">Common G (n = 137, see Table S12): BF₁₀ = 2.24 × 10⁵</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">does not hold</td>
 <td style="text-align: left;">computed</td>
@@ -4240,8 +4240,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-08-C2-A</td>
 <td style="text-align: left;">exp1b streak2plus</td>
-<td style="text-align: left;">BF₁₀ = 3490950.82</td>
-<td style="text-align: left;">BF₁₀ = 1182101086.12</td>
+<td style="text-align: left;">All trials: BF₁₀ = 3.49 × 10⁶</td>
+<td style="text-align: left;">BF₁₀ = 1.18 × 10⁹</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4249,8 +4249,8 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="even">
 <td style="text-align: left;">T1-08-C2-B</td>
 <td style="text-align: left;">exp2b streak2plus</td>
-<td style="text-align: left;">BF₁₀ = 88183343116541.19</td>
-<td style="text-align: left;">BF₁₀ = 1043568769738834.00</td>
+<td style="text-align: left;">All-trial common G (n = 150): BF₁₀ = 1.80 × 10¹¹; orig. 40% cell: BF₁₀ = 8.82 × 10¹³</td>
+<td style="text-align: left;">Common G (n = 148, see Table S12): BF₁₀ = 1.04 × 10¹⁵</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
@@ -4258,7 +4258,7 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 <tr class="odd">
 <td style="text-align: left;">T1-08-C4-A</td>
 <td style="text-align: left;">exp3 streak2plus</td>
-<td style="text-align: left;">BF₁₀ = 273.61</td>
+<td style="text-align: left;">All trials: BF₁₀ = 273.6</td>
 <td style="text-align: left;">BF₁₀ = 1.16</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;">indeterminate</td>
@@ -4271,12 +4271,13 @@ Table S 10: Every comparison across all registered checks (<code>T1-01</code>�
 </div>
 </figure>
 </div>
-<section id="operational-specifications-and-auxiliary-diagnostics" class="level2">
-<h2 class="anchored" data-anchor-id="operational-specifications-and-auxiliary-diagnostics">Operational Specifications and Auxiliary Diagnostics</h2>
+<section id="shared-operational-rules-and-diagnostics" class="level2">
+<h2 class="anchored" data-anchor-id="shared-operational-rules-and-diagnostics">Shared Operational Rules and Diagnostics</h2>
+<p>Across all checks, common integrity gates verified 150 participants with 18 unique trials per Xiang experiment, binary 0/100 point responses, exact agreement between recorded terminal streak length and sequence endings, and a constant implied majority colour per Experiment 2 participant. Throughout this section, Bayesian posterior intervals (<code>T1-02</code>, <code>T1-03</code>, <code>T1-04</code>, <code>T1-07</code>, <code>T1-08</code>) are 95% equal-tailed credible intervals (CrI), whereas Wilcoxon, Welch, CR2, order-statistic, and bootstrap intervals are 95% confidence or Monte Carlo intervals (CI). For directional Bayes-factor checks (<code>T1-03</code>, <code>T1-04</code>, <code>T1-08</code>), the registered orientation gate fails only when two-sided BF₁₀ <span class="math inline">\(\ge 3\)</span> while the sample mean lies opposite to the gambler’s-fallacy direction, triggering Fallback F1 (one-sided <code>ttestBF(..., nullInterval = c(-Inf, 0))[1]</code>). Other unused F1 triggers were 10,000 replicates in <code>T1-01</code> if the Gate 3 bootstrap precision check failed, grid step <span class="math inline">\(10^{-5}\)</span> in <code>T1-02</code> if quadrature differed by more than 1%, and <code>adapt_delta = 0.99</code> with 8,000 iterations in <code>T1-07</code> if any MCMC convergence gate failed. <!-- allow-num: -5, 0, 0.99, 1, 1%, 2, 3, 5, 10, 18, 100, 150, 8,000, 10,000 --></p>
 <section id="sampling-family-and-tie-lottery-diagnostics-t1-01" class="level3">
 <h3 class="anchored" data-anchor-id="sampling-family-and-tie-lottery-diagnostics-t1-01">Sampling Family and Tie-Lottery Diagnostics (T1-01)</h3>
-<p>The authors’ optional-stopping sampling rule draws independent Bernoulli(<span class="math inline">\(x\)</span>) samples until one outcome leads by <span class="math inline">\(k\)</span> samples, yielding exact absorption probability <span class="math inline">\(\pi_k(x) = x^k / [x^k + (1 - x)^k]\)</span> with <span class="math inline">\(\pi_k(0) = 0\)</span>, <span class="math inline">\(\pi_k(1) = 1\)</span>, and infinite-sample limit <span class="math inline">\(\pi_\infty(x) = 1\)</span> if <span class="math inline">\(x &gt; 0.5\)</span>, <span class="math inline">\(0\)</span> if <span class="math inline">\(x &lt; 0.5\)</span>, and <span class="math inline">\(0.5\)</span> if <span class="math inline">\(x = 0.5\)</span>. Pre-data backend verification against a verbatim copy of the authors’ <code>decision_rule</code> function (<span class="math inline">\(10^5\)</span> draws, <code>set.seed(1)</code>) matched the closed form at all 9 test points (<span class="math inline">\(x \in \{0.3, 0.5, 0.6\}\)</span>, <span class="math inline">\(k \in \{1, 2, 5\}\)</span>; maximum absolute error 0.00216 <span class="math inline">\(\le 0.005\)</span>). Each grid value (<span class="math inline">\(k \in \{1, 2, 5, 10, 20, \infty\}\)</span>) drew 1,000 replicated binary choice sets across the 5,400 Experiment 1a and 2a probability trials (seed stride 100,000), aggregated to participant means, and computed two-sample <code>ttestBF(..., rscale = &quot;medium&quot;)</code> against observed Experiment 1b and 2b choices, with 2,000 paired bootstrap resamples (<code>set.seed(3)</code>) for Monte Carlo intervals. <a href="#stbl-t101-cond" class="quarto-xref">Table S 11</a> gives full per-condition results, integrated expectations, and Gate 2 cross-checks. At Experiment 2, <span class="math inline">\(k = 5\)</span> (40% colour), the simulated model mean (24.9383) differed from the integrated expectation (24.8521) by 0.08623 (3.0146 empirical MCSE &gt; 3.0), while the bootstrap precision gate passed (BF₁₀ = 7.91, 95% MC CI [7.64, 8.26]), leaving Fallback F1 untriggered and the cell infeasible. <!-- allow-num: 0, 0.005, 0.3, 0.5, 0.6, 1, 2, 3, 3.0, 5, 10, 20, 40% --></p>
-<p>Across 1,000 replicated tie-break draws (seed base 700,000) of <span class="citation" data-cites="xiang2025">Xiang et al. (<a href="#ref-xiang2025" role="doc-biblioref">2025</a>)</span>’s exact ground-truth cutoff rule, exact ties occurred on 12.0% of Experiment 1a trials (median BF₁₀ = 58.9, 95% range [18.8, 207.3]; original-code draw at percentile 4.3), 4.9% of Experiment 2a 60%-colour trials (median BF₁₀ = 2.38, 95% range [1.72, 3.45], 87.3% below 3; original-code draw at percentile 23.3), and 6.3% of Experiment 2a 40%-colour trials (median BF₁₀ = 7.25 × 10⁵, 95% range [2.36 × 10⁵, 2.41 × 10⁶]). <!-- allow-num: 3, 40%, 60% --></p>
+<p>The authors’ optional-stopping sampling rule <span class="citation" data-cites="zhu2024">(<a href="#ref-zhu2024" role="doc-biblioref">Zhu et al., 2024</a>)</span> draws independent Bernoulli(<span class="math inline">\(x\)</span>) samples until one outcome leads by <span class="math inline">\(k\)</span> samples (including single-sample matching at <span class="math inline">\(k = 1\)</span>; <span class="citation" data-cites="vul2014">Vul et al. (<a href="#ref-vul2014" role="doc-biblioref">2014</a>)</span>), yielding exact absorption probability <span class="math inline">\(\pi_k(x) = x^k / [x^k + (1 - x)^k]\)</span> with <span class="math inline">\(\pi_k(0) = 0\)</span>, <span class="math inline">\(\pi_k(1) = 1\)</span>, and infinite-sample limit <span class="math inline">\(\pi_\infty(x) = 1\)</span> if <span class="math inline">\(x &gt; 0.5\)</span>, <span class="math inline">\(0\)</span> if <span class="math inline">\(x &lt; 0.5\)</span>, and <span class="math inline">\(0.5\)</span> if <span class="math inline">\(x = 0.5\)</span>. Pre-data backend verification against a verbatim copy of the authors’ <code>decision_rule</code> function (<span class="math inline">\(10^5\)</span> draws, <code>set.seed(1)</code>) matched the closed form at all 9 test points (<span class="math inline">\(x \in \{0.3, 0.5, 0.6\}\)</span>, <span class="math inline">\(k \in \{1, 2, 5\}\)</span>; maximum absolute error 0.00216 <span class="math inline">\(\le 0.005\)</span>). Each grid value (<span class="math inline">\(k \in \{1, 2, 5, 10, 20, \infty\}\)</span>) drew 1,000 replicated binary choice sets across the 5,400 Experiment 1a and 2a probability trials (seed stride 100,000), aggregated to participant means, and computed two-sample <code>ttestBF(..., rscale = &quot;medium&quot;)</code> against observed Experiment 1b and 2b choices. Gate 3 checked Monte Carlo precision via 2,000 paired percentile bootstrap resamples of replicate indices (<code>set.seed(3)</code>, keeping both Experiment 2 conditions paired), requiring each cell’s 95% bootstrap interval to exclude <span class="math inline">\(1/3\)</span>, <span class="math inline">\(3\)</span>, and <span class="math inline">\(10\)</span>. <a href="#stbl-t101-cond" class="quarto-xref">Table S 11</a> gives full per-condition results, integrated expectations, and Gate 2 cross-checks. At Experiment 2, <span class="math inline">\(k = 5\)</span> (40% colour), the simulated model mean (24.9383) differed from the integrated expectation (24.8521) by 0.08623 (3.0146 empirical MCSE &gt; 3.0), while the bootstrap precision gate passed (BF₁₀ = 7.91, 95% MC CI [7.64, 8.26]), leaving Fallback F1 untriggered and the cell infeasible. <!-- allow-num: 0, 0.005, 0.3, 0.5, 0.6, 1, 2, 3, 3.0, 5, 10, 20, 40% --></p>
+<p>Across 1,000 replicated tie-break draws (seed base 700,000) of <span class="citation" data-cites="xiang2025">Xiang et al. (<a href="#ref-xiang2025" role="doc-biblioref">2025</a>)</span>’s exact ground-truth cutoff rule, exact ties occurred on 12.0% of Experiment 1a trials (median BF₁₀ = 58.9, 95% range [18.8, 207.3], 0.0% below 1 and 0.0% below 3; original-code draw at percentile 4.3), 4.9% of Experiment 2a 60%-colour trials (median BF₁₀ = 2.38, 95% range [1.72, 3.45], 0.0% below 1 and 87.3% below 3; original-code draw at percentile 23.3), and 6.3% of Experiment 2a 40%-colour trials (median BF₁₀ = 7.25 × 10⁵, 95% range [2.36 × 10⁵, 2.41 × 10⁶], 0.0% below 1 and 0.0% below 3; original-code draw at percentile 36.3). <!-- allow-num: 1, 3, 40%, 60% --></p>
 <div id="stbl-t101-cond" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t101-cond-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -4539,54 +4540,55 @@ Table S 11: Per-condition sampling-family results (<code>T1-01</code>), integra
 </section>
 <section id="replication-bayes-factor-t1-02" class="level3">
 <h3 class="anchored" data-anchor-id="replication-bayes-factor-t1-02">Replication Bayes Factor (T1-02)</h3>
-<p>From <span class="citation" data-cites="rao2023">Rao &amp; Hastie (<a href="#ref-rao2023" role="doc-biblioref">2023</a>)</span> Study 2A (<code>generator = bingo</code>, <span class="math inline">\(n = 56\)</span>, <span class="math inline">\(t = −2.70\)</span>), the flat-prior noncentral-<em>t</em> posterior for <span class="math inline">\(\delta\)</span> on <span class="math inline">\([-3, 3]\)</span> (grid step 1 × 10⁻⁴) has mean −0.36, SD 0.14, and 95% credible interval [−0.63, −0.09] <span class="citation" data-cites="verhagen2014">(<a href="#ref-verhagen2014" role="doc-biblioref">Verhagen &amp; Wagenmakers, 2014</a>)</span>. Grid integration agreed with adaptive quadrature (<code>stats::integrate</code>) within relative error 1.20 × 10⁻¹¹ (<span class="math inline">\(\le 1\%\)</span>), and endpoint density ratios were 0. For Experiment 1a, the one-sided default Cauchy (<span class="math inline">\(\delta &lt; 0\)</span>) Bayes factor is BF₁₀ = 0.46 (BF₀₁ = 2.19). For Experiment 2a’s 40% colour, the replication Bayes factor is BF₁₀ = 0.18 (BF₀₁ = 5.52; one-sided default BF₁₀ = 0.25). Reported outside the leg, Experiment 2a’s 60% colour yields replication BF₁₀ = 2,875.0 (one-sided default BF₁₀ = 843.8). <!-- allow-num: -3, 0, 1, 3, 40%, 60% --></p>
+<p>From <span class="citation" data-cites="rao2023">Rao &amp; Hastie (<a href="#ref-rao2023" role="doc-biblioref">2023</a>)</span> Study 2A (<code>generator = bingo</code>, <span class="math inline">\(n = 56\)</span>, <span class="math inline">\(t = −2.70\)</span>), the flat-prior noncentral-<em>t</em> posterior for <span class="math inline">\(\delta\)</span> on <span class="math inline">\([-3, 3]\)</span> (grid step 1 × 10⁻⁴) has mean −0.36, SD 0.14, and 95% CrI [−0.63, −0.09] <span class="citation" data-cites="verhagen2014">(<a href="#ref-verhagen2014" role="doc-biblioref">Verhagen &amp; Wagenmakers, 2014</a>)</span>. Grid integration agreed with adaptive quadrature (<code>stats::integrate</code>) within relative error 1.20 × 10⁻¹¹ (<span class="math inline">\(\le 1\%\)</span>), and endpoint density ratios were 0 (<span class="math inline">\(&lt; 10^{-8}\)</span> gate). For Experiment 1a, the one-sided default Cauchy (<span class="math inline">\(\delta &lt; 0\)</span>) Bayes factor is BF₁₀ = 0.46 (BF₀₁ = 2.19). For Experiment 2a’s 40% colour, the replication Bayes factor is BF₁₀ = 0.18 (BF₀₁ = 5.52; one-sided default BF₁₀ = 0.25). Reported outside the leg, Experiment 2a’s 60% colour yields replication BF₁₀ = 2,875.0 (one-sided default BF₁₀ = 843.8). <!-- allow-num: -3, -8, 0, 1, 3, 10, 40%, 60% --></p>
 </section>
 <section id="experiment-2-colour-decomposition-and-trial-level-corroboration-t1-03" class="level3">
 <h3 class="anchored" data-anchor-id="experiment-2-colour-decomposition-and-trial-level-corroboration-t1-03">Experiment 2 Colour Decomposition and Trial-Level Corroboration (T1-03) <!-- allow-num: 2 --></h3>
-<p>For each Experiment 2 participant, let <span class="math inline">\(a\)</span> be the mean deviation from 60% on majority-colour terminal trials and <span class="math inline">\(b\)</span> the mean deviation from 40% on minority-colour terminal trials. No participant was dropped in Experiment 2a (0) or Experiment 2b (0). The common fallacy component <span class="math inline">\(G = (a + b)/2\)</span> equals half the difference in support for the majority colour after that colour versus after the minority colour, cancelling stable colour preference <span class="math inline">\(S = (a - b)/2\)</span> by algebraic identity. In Experiment 2a, <span class="math inline">\(G\)</span> had mean −2.74 pp, median −1.25 pp, Hodges–Lehmann −2.11, 95% CI [−3.37, −1.16] pp (<span class="math inline">\(Z = −5.11\)</span>, <span class="math inline">\(p\)</span> &lt; .001), default BF₁₀ = 1,751.8, replication BF₁₀ = 12,309.6, and <span class="math inline">\(\delta\)</span> = −0.37, 95% CI [−0.53, −0.20]; <span class="math inline">\(S\)</span> had mean −1.78 pp, Hodges–Lehmann −1.18, 95% CI [−2.67, 0.17] pp (<span class="math inline">\(p\)</span> = .086), and BF₁₀ = 0.88. The trial-level participant fixed-effects model with CR2 standard errors agreed (−2.55, 95% CI [−3.71, −1.39] pp, <span class="math inline">\(p\)</span> &lt; .001, <span class="math inline">\(n = 2,700\)</span> trials). In Experiment 2b, <span class="math inline">\(G\)</span> had mean −10.16 pp, Hodges–Lehmann −13.96, 95% CI [−16.79, −10.90] pp (<span class="math inline">\(p\)</span> &lt; .001), BF₁₀ = 1.80 × 10¹¹, and <span class="math inline">\(\delta\)</span> = −0.67, 95% CI [−0.85, −0.49]; <span class="math inline">\(S\)</span> had mean 7.80 pp, Hodges–Lehmann 8.01, 95% CI [3.54, 12.22] pp (<span class="math inline">\(p\)</span> &lt; .001), and BF₁₀ = 763.4; trial-level CR2 agreed (−10.31, 95% CI [−12.72, −7.91] pp, <span class="math inline">\(p\)</span> &lt; .001). <!-- allow-num: 2, 40%, 60% --></p>
+<p>For each Experiment 2 participant, let <span class="math inline">\(a\)</span> be the mean deviation from 60% on majority-colour terminal trials and <span class="math inline">\(b\)</span> the mean deviation from 40% on minority-colour terminal trials. No participant was dropped in Experiment 2a (0) or Experiment 2b (0). The common fallacy component <span class="math inline">\(G = (a + b)/2\)</span> equals half the difference in support for the majority colour after that colour versus after the minority colour, cancelling stable colour preference <span class="math inline">\(S = (a - b)/2\)</span> by algebraic identity. To adjust for unequal per-colour trial counts, the trial-level cross-check fitted <code>lm(Y_maj ~ I(ground_truth == 60) + factor(subject))</code> (where <code>Y_maj = repetition</code> in the 60% cell and <code>100 − repetition</code> in the 40% cell) with subject-clustered CR2 standard errors and Satterthwaite degrees of freedom, dividing the slope and its 95% CI by 2 to match the scale of <span class="math inline">\(G\)</span>. <!-- allow-num: 2, 40%, 60, 60%, 100 --></p>
+<p>In Experiment 2a, <span class="math inline">\(G\)</span> had mean −2.74 pp, median −1.25 pp, Lilliefors <span class="math inline">\(D = 0.14\)</span> (<span class="math inline">\(p\)</span> &lt; .001), Hodges–Lehmann −2.11, 95% CI [−3.37, −1.16] pp (<span class="math inline">\(Z = −5.11\)</span>, <span class="math inline">\(p\)</span> &lt; .001), default BF₁₀ = 1,751.8, replication BF₁₀ = 12,309.6, and <span class="math inline">\(\delta\)</span> = −0.37, 95% CrI [−0.53, −0.20]; <span class="math inline">\(S\)</span> had mean −1.78 pp, median −0.88 pp, Lilliefors <span class="math inline">\(D = 0.11\)</span> (<span class="math inline">\(p\)</span> &lt; .001), Hodges–Lehmann −1.18, 95% CI [−2.67, 0.17] pp (<span class="math inline">\(Z = −1.72\)</span>, <span class="math inline">\(p\)</span> = .086), BF₁₀ = 0.88, and <span class="math inline">\(\delta\)</span> = −0.17, 95% CrI [−0.33, −0.01]. The half-scaled trial-level CR2 estimate agreed (−2.55, 95% CI [−3.71, −1.39] pp, <span class="math inline">\(p\)</span> &lt; .001, <span class="math inline">\(n = 2,700\)</span> trials). In Experiment 2b, <span class="math inline">\(G\)</span> had mean −10.16 pp, median −7.74 pp, Lilliefors <span class="math inline">\(D = 0.15\)</span> (<span class="math inline">\(p\)</span> &lt; .001), Hodges–Lehmann −13.96, 95% CI [−16.79, −10.90] pp (<span class="math inline">\(Z = −6.98\)</span>, <span class="math inline">\(p\)</span> &lt; .001), BF₁₀ = 1.80 × 10¹¹, and <span class="math inline">\(\delta\)</span> = −0.67, 95% CrI [−0.85, −0.49]; <span class="math inline">\(S\)</span> had mean 7.80 pp, median 3.12 pp, Lilliefors <span class="math inline">\(D = 0.13\)</span> (<span class="math inline">\(p\)</span> &lt; .001), Hodges–Lehmann 8.01, 95% CI [3.54, 12.22] pp (<span class="math inline">\(Z = −3.43\)</span>, <span class="math inline">\(p\)</span> &lt; .001), BF₁₀ = 763.4, and <span class="math inline">\(\delta\)</span> = 0.36, 95% CrI [0.19, 0.52]; trial-level CR2 agreed (−10.31, 95% CI [−12.72, −7.91] pp, <span class="math inline">\(p\)</span> &lt; .001).</p>
 </section>
 <section id="experiment-3-versus-experiment-1a-contrasts-t1-04-and-t1-05" class="level3">
 <h3 class="anchored" data-anchor-id="experiment-3-versus-experiment-1a-contrasts-t1-04-and-t1-05">Experiment 3 Versus Experiment 1a Contrasts (T1-04 and T1-05) <!-- allow-num: 3 --></h3>
-<p>In <code>T1-04</code>, the Sellke–Bayarri–Berger upper bound <span class="citation" data-cites="sellke2001">(<a href="#ref-sellke2001" role="doc-biblioref">Sellke et al., 2001</a>)</span> on the original Wilcoxon <span class="math inline">\(p = 0.0246\)</span> is BF₁₀ <span class="math inline">\(\le 4.03\)</span>. Applying <code>ttestBF(x = Exp 3, y = Exp 1a, rscale = &quot;medium&quot;)</code> gave BF₁₀ = 0.56 (proportional error 3.03 × 10⁻⁴), posterior <span class="math inline">\(\delta\)</span> = −0.20, 95% CI [−0.41, 0.03], mean difference −1.12 pp, and Welch <span class="math inline">\(t(296.3) = −1.77\)</span>, 95% CI [−2.36, 0.13], <span class="math inline">\(p\)</span> = .078. <!-- allow-num: 3 --></p>
-<p>In <code>T1-05</code>, restricting Experiment 1a to the common support (streaks 1 to 7) excluded 27 streak-8 trials and yielded a bridging unadjusted shift (<code>Exp 1a − Exp 3</code>) of 0.83, 95% CI [0.11, 1.89] pp (<span class="math inline">\(p\)</span> = .021). Reweighting Experiment 3’s streak-wise means to Experiment 1a’s streak 1 to 7 proportions raised the shift to 1.41, 95% CI [0.43, 2.75] pp (<span class="math inline">\(p\)</span> = .001; 10,000-resample joint bootstrap difference minus 0.5× anchor: [0.34, 1.90]). Trial-level CR2 adjustment for streak length and terminal-colour count <span class="math inline">\(M\)</span> agreed (<code>Exp 3 − Exp 1a</code> = −1.53, 95% CI [−2.70, −0.36] pp, <span class="math inline">\(p\)</span> = .011). Adding centred trial order (<code>trial − 9.5</code>) yielded an interaction whose interval spanned zero (−0.17, 95% CI [−0.37, 0.04] pp/trial, <span class="math inline">\(p\)</span> = .107). Restricting to the 46 exact shared sequences (147 Experiment 1a participants, 3,193 trials) gave <code>Exp 3 − Exp 1a</code> = −0.47, 95% CI [−2.85, 1.91] pp (<span class="math inline">\(p\)</span> = .696). <!-- allow-num: 0.5, 1, 3, 7, 8, 9.5 --></p>
+<p>In <code>T1-04</code>, the Sellke–Bayarri–Berger upper bound <span class="citation" data-cites="sellke2001">(<a href="#ref-sellke2001" role="doc-biblioref">Sellke et al., 2001</a>)</span> on the original Wilcoxon <span class="math inline">\(p = 0.0246\)</span> is BF₁₀ <span class="math inline">\(\le 4.03\)</span>. Applying <code>ttestBF(x = Exp 3, y = Exp 1a, rscale = &quot;medium&quot;)</code> gave BF₁₀ = 0.56 (proportional error 3.03 × 10⁻⁴ <span class="math inline">\(\le 1\%\)</span> gate), posterior <span class="math inline">\(\delta\)</span> = −0.20, 95% CrI [−0.41, 0.03], mean difference −1.12 pp, and Welch <span class="math inline">\(t(296.3) = −1.77\)</span>, 95% CI [−2.36, 0.13], <span class="math inline">\(p\)</span> = .078. <!-- allow-num: 1, 1%, 3 --></p>
+<p>In <code>T1-05</code>, restricting Experiment 1a to the common support (streaks 1 to 7) excluded 27 streak-8 trials and yielded a bridging unadjusted shift (<code>Exp 1a − Exp 3</code>) of 0.83, 95% CI [0.11, 1.89] pp (<span class="math inline">\(p\)</span> = .021). Reweighting Experiment 3’s streak-wise means to Experiment 1a’s streak 1 to 7 proportions raised the shift to 1.41, 95% CI [0.43, 2.75] pp (<span class="math inline">\(p\)</span> = .001; 10,000-resample joint bootstrap difference minus 0.5× anchor: [0.34, 1.90]). Trial-level adjustment <code>lm(repetition ~ exp3 + factor(streak) + I(M − 4))</code> on streak <span class="math inline">\(\le 7\)</span> (where <span class="math inline">\(M\)</span> is the count of terminal-colour balls, CR2 SEs clustered by experiment × subject) agreed (<code>Exp 3 − Exp 1a</code> = −1.53, 95% CI [−2.70, −0.36] pp, <span class="math inline">\(p\)</span> = .011). Adding centred trial order (<code>trial − 9.5</code>) tested differential change across trials between cohorts; the interaction interval spanned zero (−0.17, 95% CI [−0.37, 0.04] pp/trial, <span class="math inline">\(p\)</span> = .107). Restricting to the 46 exact shared sequences (passing the overlap gate of <span class="math inline">\(\ge 80\)</span> Experiment 1a participants and <span class="math inline">\(\ge 35\)</span> strings) with sequence fixed effects <code>lm(repetition ~ exp3 + factor(sequence))</code> (297 total participants, 147 in Experiment 1a, 3,193 trials, CR2 SEs) gave <code>Exp 3 − Exp 1a</code> = −0.47, 95% CI [−2.85, 1.91] pp (<span class="math inline">\(p\)</span> = .696). <!-- allow-num: 0.5, 1, 3, 4, 7, 8, 9.5, 35, 80 --></p>
 </section>
 <section id="exact-median-intervals-t1-06-and-two-lines-u-shape-test-t1-07" class="level3">
 <h3 class="anchored" data-anchor-id="exact-median-intervals-t1-06-and-two-lines-u-shape-test-t1-07">Exact Median Intervals (T1-06) and Two-Lines U-Shape Test (T1-07)</h3>
 <p>In <code>T1-06</code>, order-statistic 95% intervals used rank index <span class="math inline">\(k = 63\)</span> out of <span class="math inline">\(n = 150\)</span> (exact coverage 95.91%), expressed as benchmark minus value (positive = gambler’s fallacy) with 10,000 bootstrap resamples (seed 606): Experiment 1b median 11.11, 95% CI [5.56, 11.11] pp (benchmark-difference CI [1.39, 6.94]), Experiment 2b 40% median 22.58, 95% CI [17.78, 27.50] pp (benchmark-difference CI [8.08, 15.79]), Experiment 3 median 0.33, 95% CI [0.11, 1.83] pp (benchmark-difference CI [−0.63, 0.71]), and descriptive Experiment 2b 60% median 10.00, 95% CI [0.00, 13.85] pp (anchor pseudomedian 1.88, 95% CI [−2.50, 8.35] pp). <!-- allow-num: 3, 40%, 60% --></p>
-<p>In <code>T1-07</code>, the anchor quadratic <code>brms</code> refit on 690 participant-by-streak cells converged cleanly (max <span class="math inline">\(\hat{R} = 1.0084\)</span>, min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CI [0.83, 2.30], linear term −15.85, 95% CI [−21.37, −10.22], and vertex 5.03 (locked knot <span class="math inline">\(x_c = 5\)</span>). The primary two-lines <code>brms</code> model passed all convergence gates (max <span class="math inline">\(\hat{R} = 1.0042\)</span>, min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CI [−9.95, −4.94] and upper slope 7.54, 95% CI [1.32, 13.70] (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], <span class="math inline">\(p\)</span> = .014). Sensitivity fits at <span class="math inline">\(x_c = 4\)</span> gave lower −9.17, 95% CI [−12.66, −5.67] and upper 1.64, 95% CI [−2.47, 5.64]; at <span class="math inline">\(x_c = 6\)</span> they gave lower −6.95, 95% CI [−9.11, −4.87] and upper 18.30, 95% CI [6.61, 30.21]. The upper arm comprised 183 trials at streak <span class="math inline">\(\ge 5\)</span>, including 93 trials strictly above 5. <!-- allow-num: 4, 5, 6 --></p>
+<p>In <code>T1-07</code> <span class="citation" data-cites="simonsohn2018 lind2010">(<a href="#ref-lind2010" role="doc-biblioref">Lind &amp; Mehlum, 2010</a>; <a href="#ref-simonsohn2018" role="doc-biblioref">Simonsohn, 2018</a>)</span>, the anchor quadratic <code>brms</code> refit on 690 participant-by-streak cells converged cleanly (max <span class="math inline">\(\hat{R} = 1.0084\)</span>, min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CrI [0.83, 2.30], linear term −15.85, 95% CrI [−21.37, −10.22], and vertex 5.03 (locked knot <span class="math inline">\(x_c = 5\)</span>). The primary two-lines model fitted <code>repetition ~ 1 + xlow + xhigh + high + (1 + xlow + xhigh | subject)</code> with lower arm <code>xlow = (streak − x_c)·1[streak &lt; x_c]</code>, upper arm <code>xhigh = (streak − x_c)·1[streak ≥ x_c]</code>, and level-change indicator <code>high = 1[streak ≥ x_c]</code> permitting a discontinuity at <span class="math inline">\(x_c\)</span>. It passed all convergence gates (<span class="math inline">\(\hat{R} \le 1.01\)</span>, bulk and tail ESS <span class="math inline">\(\ge 400\)</span>, zero divergences; observed max <span class="math inline">\(\hat{R} = 1.0042\)</span>, min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CrI [−9.95, −4.94], upper slope 7.54, 95% CrI [1.32, 13.70], and level step 1.02, 95% CrI [−8.08, 10.20] pp (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], <span class="math inline">\(p\)</span> = .014). Sensitivity fits at <span class="math inline">\(x_c = 4\)</span> gave lower −9.17, 95% CrI [−12.66, −5.67] and upper 1.64, 95% CrI [−2.47, 5.64]; at <span class="math inline">\(x_c = 6\)</span> they gave lower −6.95, 95% CrI [−9.11, −4.87] and upper 18.30, 95% CrI [6.61, 30.21]. The upper arm comprised 183 trials at streak <span class="math inline">\(\ge 5\)</span>, including 93 trials strictly above 5. <!-- allow-num: 1, 1.01, 4, 5, 6, 400 --></p>
 </section>
 <section id="streak-restricted-estimates-and-trial-level-slopes-t1-08" class="level3">
 <h3 class="anchored" data-anchor-id="streak-restricted-estimates-and-trial-level-slopes-t1-08">Streak-Restricted Estimates and Trial-Level Slopes (T1-08)</h3>
-<p><a href="#stbl-t108" class="quarto-xref">Table S 12</a> reports all five experiments restricted to trials ending in a streak of at least two, together with participant counts dropped for lacking such trials in both Experiment 2 colours and within-participant-by-colour trial-level linear streak slopes (CR2 standard errors). <!-- allow-num: 2 --></p>
+<p><a href="#stbl-t108" class="quarto-xref">Table S 12</a> reports two distinct denominators side by side. The restricted participant-level analyses use only trials ending in a streak of at least two (dropping participants who lack such trials in both Experiment 2 colours; passing the <span class="math inline">\(\le 10\%\)</span> dropout gate in both Experiment 2a and 2b). The rightmost column reports an auxiliary within-participant-by-colour fixed-effects linear streak slope (CR2 standard errors) fitted on all 2,700 trials across all 150 participant clusters in each experiment (including streak-1 singletons), which therefore reuses the observations analysed in the restricted subset. <!-- allow-num: 1, 2, 10, 10% --></p>
 <div id="stbl-t108" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t108-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 12: Streak-of-two-or-more participant analyses and trial-level linear streak slopes across all five experiments (<code>T1-08</code>).
+Table S 12: Streak-of-two-or-more participant analyses (<code>Streak ≥ 2</code> columns) and auxiliary all-trial fixed-effects linear streak slopes (<code>n = 2,700</code> trials, <code>150</code> clusters per experiment, including streak-1 singletons) across all five experiments (<code>T1-08</code>). <!-- allow-num: 1, 2, 150, 2,700 -->
 </figcaption>
 <div aria-describedby="stbl-t108-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 17%">
-<col style="width: 12%">
-<col style="width: 9%">
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 10%">
 <col style="width: 8%">
 <col style="width: 6%">
 <col style="width: 7%">
-<col style="width: 16%">
-<col style="width: 22%">
+<col style="width: 12%">
+<col style="width: 21%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Experiment</th>
-<th style="text-align: left;">Analysed N (dropped)</th>
-<th style="text-align: left;">Selected trials</th>
+<th style="text-align: left;">Streak ≥ 2 N (dropped)</th>
+<th style="text-align: left;">Streak ≥ 2 trials</th>
 <th style="text-align: left;">Mean dev. (pp)</th>
 <th style="text-align: left;">Wilcoxon p</th>
 <th style="text-align: left;">Default BF10</th>
 <th style="text-align: left;">Delta (95% CrI)</th>
-<th style="text-align: left;">Trial slope (pp/step, 95% CI)</th>
+<th style="text-align: left;">All-trial FE slope (pp/step, 95% CI)</th>
 </tr>
 </thead>
 <tbody>
@@ -4597,8 +4599,8 @@ Table S 12: Streak-of-two-or-more participant analyses and trial-level linear s
 <td style="text-align: left;">−1.70</td>
 <td style="text-align: left;">= .027</td>
 <td style="text-align: left;">0.76</td>
-<td style="text-align: left;">−0.17, 95% CI [−0.32, 0.00]</td>
-<td style="text-align: left;">−0.66, 95% CI [−1.61, 0.28], p = .166</td>
+<td style="text-align: left;">−0.17 [−0.32, 0.00]</td>
+<td style="text-align: left;">−0.66 [−1.61, 0.28], p = .166</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Exp. 1b (50/50 choices)</td>
@@ -4607,8 +4609,8 @@ Table S 12: Streak-of-two-or-more participant analyses and trial-level linear s
 <td style="text-align: left;">−16.37</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">1.18 × 10⁹</td>
-<td style="text-align: left;">−0.60, 95% CI [−0.77, −0.42]</td>
-<td style="text-align: left;">−4.89, 95% CI [−6.80, −2.98], p &lt; .001</td>
+<td style="text-align: left;">−0.60 [−0.77, −0.42]</td>
+<td style="text-align: left;">−4.89 [−6.80, −2.98], p &lt; .001</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Exp. 2a (60/40 judgements, G)</td>
@@ -4617,8 +4619,8 @@ Table S 12: Streak-of-two-or-more participant analyses and trial-level linear s
 <td style="text-align: left;">−6.22</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">2.24 × 10⁵</td>
-<td style="text-align: left;">−0.48, 95% CI [−0.66, −0.30]</td>
-<td style="text-align: left;">−2.53, 95% CI [−3.29, −1.77], p &lt; .001</td>
+<td style="text-align: left;">−0.48 [−0.66, −0.30]</td>
+<td style="text-align: left;">−2.53 [−3.29, −1.77], p &lt; .001</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Exp. 2b (60/40 choices, G)</td>
@@ -4627,8 +4629,8 @@ Table S 12: Streak-of-two-or-more participant analyses and trial-level linear s
 <td style="text-align: left;">−17.75</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">1.04 × 10¹⁵</td>
-<td style="text-align: left;">−0.80, 95% CI [−0.99, −0.61]</td>
-<td style="text-align: left;">−6.02, 95% CI [−7.37, −4.66], p &lt; .001</td>
+<td style="text-align: left;">−0.80 [−0.99, −0.61]</td>
+<td style="text-align: left;">−6.02 [−7.37, −4.66], p &lt; .001</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Exp. 3 (Rao–Hastie judgements)</td>
@@ -4637,8 +4639,8 @@ Table S 12: Streak-of-two-or-more participant analyses and trial-level linear s
 <td style="text-align: left;">−3.21</td>
 <td style="text-align: left;">= .021</td>
 <td style="text-align: left;">1.16</td>
-<td style="text-align: left;">−0.18, 95% CI [−0.34, −0.02]</td>
-<td style="text-align: left;">−0.35, 95% CI [−1.22, 0.53], p = .432</td>
+<td style="text-align: left;">−0.18 [−0.34, −0.02]</td>
+<td style="text-align: left;">−0.35 [−1.22, 0.53], p = .432</td>
 </tr>
 </tbody>
 </table>
@@ -4781,7 +4783,7 @@ Table S 14: Experiment 2b minority-colour trial counts and unique participants 
 </div>
 </figure>
 </div>
-<p>An independent trial-weighted re-implementation (<code>T2-04</code>) verified the <code>T1-01</code> Experiment 2, <span class="math inline">\(k = 5\)</span> minority-colour simulation. On the locked seed stream (base 300,000, 1,000 replicates), it reproduced the exact simulated mean (24.9383 vs. analytical 24.8521, error 0.08623, 3.01 empirical MCSE against exact Bernoulli MCSE 0.02835). On an independent seed stream (base 800,000, 1,000 replicates), the discrepancy was negligible (−0.00314, −0.11 empirical MCSE), confirming a random simulation tail fluctuation rather than a coding defect. <!-- allow-num: 2, 5 --></p>
+<p>An independent trial-weighted re-implementation (<code>T2-04</code>) verified the <code>T1-01</code> Experiment 2, <span class="math inline">\(k = 5\)</span> minority-colour simulation. On the locked seed stream (base 300,000, 1,000 replicates), it reproduced the exact simulated mean (24.9383 vs. analytical 24.8521, error 0.08623, 95% MC CI [0.0307, 0.1418], 3.01 empirical MCSE against exact Bernoulli MCSE 0.02835). On an independent seed stream (base 800,000, 1,000 replicates), the discrepancy was negligible (−0.00314, 95% MC CI [−0.0587, 0.0524], −0.11 empirical MCSE). This reproduces the locked-stream discrepancy without an aggregation error and shows results consistent with random simulation noise, without proving its cause or restoring formal eligibility to the cell. <!-- allow-num: 2, 5 --></p>
 <p><a href="#stbl-px" class="quarto-xref">Table S 15</a> records the post-lock triage of all 10 external candidates (<code>PX-01</code>–<code>PX-10</code>) quarantined from Step 2. <!-- allow-num: 01, 2, 10 --></p>
 <div id="stbl-px" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -4877,7 +4879,7 @@ Table S 15: Post-lock triage of the ten external review candidates (<code>PX-01
 </section>
 <section id="sec-supp-considered" class="level1 unnumbered">
 <h1 class="unnumbered">E. External Review Audit, Proposals Not Run, and Dissent</h1>
-<p>An automated external paper-only review (ReviScope 0.5.0a1, social-psychology profile, reviewer gpt-6.2-sol and verifier claude-opus-5-5) was executed online on the published article and preregistrations, and audited post-run by an independent tool-call blinding auditor (<code>gemini-4-neon</code>) across all 764 recorded tool calls. Although the shared upstream study-mapping stage remained clean (shared stage contamination = false), four verification stages queried the OSF API and read Xiang et al.’s released R scripts and CSV file listings (classifying 9 of 24 findings as data-aware), and generating review stages received search results referencing <span class="citation" data-cites="choi2026">Choi &amp; DeKay (<a href="#ref-choi2026" role="doc-biblioref">2026</a>)</span> with truncated previews (classifying the remaining 15 findings as ambiguous). Consequently, 0 external candidates entered pre-registration planning; the top 10 were routed to post-lock diagnostic triage (<a href="#stbl-px" class="quarto-xref">Table S 15</a>), and 14 fell beyond the ten-candidate post-lock cap. Separately, prior-knowledge intake was enabled (blind to prior = false), making published summaries of <span class="citation" data-cites="vandenberg2026"><span class="nocase">van den Berg et al.</span> (<a href="#ref-vandenberg2026" role="doc-biblioref">2026</a>)</span>, <span class="citation" data-cites="choi2026">Choi &amp; DeKay (<a href="#ref-choi2026" role="doc-biblioref">2026</a>)</span>, and <span class="citation" data-cites="banki2026">Banki &amp; Simonsohn (<a href="#ref-banki2026" role="doc-biblioref">2026</a>)</span> available before registration; every check informed by that literature is marked prior-informed in <a href="#stbl-origin" class="quarto-xref">Table S 16</a>. <!-- allow-num: 4 --></p>
+<p>An automated external paper-only review (ReviScope 0.5.0a1, social-psychology profile, reviewer gpt-6.2-sol and verifier claude-opus-5-5) was executed online on the published article and preregistrations, and audited post-run by an independent tool-call blinding auditor (<code>gemini-4-neon</code>) across all 764 recorded tool calls. Although the shared upstream study-mapping stage remained clean (shared stage contamination = false), four verification stages queried the OSF API and read Xiang et al.’s released R scripts and CSV file listings without documented retrieval of participant data (classifying 9 of 24 findings as data-aware), and generating review stages received search results referencing <span class="citation" data-cites="choi2026">Choi &amp; DeKay (<a href="#ref-choi2026" role="doc-biblioref">2026</a>)</span> with truncated previews (classifying the remaining 15 findings as ambiguous). Consequently, 0 external candidates entered pre-registration planning; the top 10 were routed to post-lock diagnostic triage (<a href="#stbl-px" class="quarto-xref">Table S 15</a>), and 14 fell beyond the ten-candidate post-lock cap. Separately, prior-knowledge intake was enabled (blind to prior = false), making published summaries of <span class="citation" data-cites="vandenberg2026"><span class="nocase">van den Berg et al.</span> (<a href="#ref-vandenberg2026" role="doc-biblioref">2026</a>)</span>, <span class="citation" data-cites="choi2026">Choi &amp; DeKay (<a href="#ref-choi2026" role="doc-biblioref">2026</a>)</span>, and <span class="citation" data-cites="banki2026">Banki &amp; Simonsohn (<a href="#ref-banki2026" role="doc-biblioref">2026</a>)</span> available before registration; checks derived from that literature are marked prior-informed in <a href="#stbl-origin" class="quarto-xref">Table S 16</a>, whereas checks classified as outcome-blind drew solely on the original article, scripts, and preregistrations without relying on those summaries. <!-- allow-num: 4 --></p>
 <div id="stbl-origin" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-origin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -4950,82 +4952,99 @@ Table S 16: Source proposals and blinding status of each registered check, attr
 <div id="stbl-considered" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-considered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 17: Analytical proposals considered during planning and not executed, with recorded reasons.
+Table S 17: Analytical proposals declined at pre-registration, with recorded planning reasons and subsequent post-lock execution status (distinguishing pre-registration decisions from retrospective diagnostics in Section D).
 </figcaption>
 <div aria-describedby="stbl-considered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 32%">
-<col style="width: 67%">
+<col style="width: 27%">
+<col style="width: 56%">
+<col style="width: 15%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Proposal</th>
-<th style="text-align: left;">Reason not run</th>
+<th style="text-align: left;">Pre-registration decision reason</th>
+<th style="text-align: left;">Post-lock status</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">A2: contribution of eight-rare-ball trials to the Experiment 2b-40 deficit (SC6)</td>
 <td style="text-align: left;">Design arithmetic fixes the outcome (about 1.8 such trials expected), so the check has no discriminating power; the bound is stated in the report without a run.</td>
+<td style="text-align: left;">Tested retrospectively as T2-03 (Section D)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">A3: leverage of the most extreme reports</td>
 <td style="text-align: left;">A stress test cannot alter a label and ordering participants by outcome makes each count a worst-case bound; the load-bearing use of the outlier account is tested by T1-03.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C5 Cell B: equivalence test at d = -0.20</td>
 <td style="text-align: left;">Cohen’s benchmark is generic and not justified for this construct and scale.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C5 Cell A at Cauchy scales 0.35 and 0.20</td>
 <td style="text-align: left;">Superseded by T1-02, which takes the alternative from external data; 0.35 was set partly from this paper’s own estimates. The one-sided default-scale value is reported beside T1-02.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Small-telescopes equivalence margin from the Rao and Hastie study (memo B)</td>
 <td style="text-align: left;">Same assumption as T1-02; one equally defensible check per assumption.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C1’s colour-balanced contrast for Experiments 1a and 1b</td>
 <td style="text-align: left;">The terminal colour is random in 50/50 sequences, so a colour bias already cancels in expectation.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">A5’s two-sample median cell (Experiment 3 versus 1a)</td>
 <td style="text-align: left;">A union-bound interval has little power on a p = .025 contrast; the choice of test for that contrast is T1-04.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C2’s Cell B (streak of 2 or more against streak 1) and its half-the-Experiment-3-slope margin</td>
 <td style="text-align: left;">A third variant of the same choice with a comparator that is itself a post-reversal state; the margin is a same-sample benchmark.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C3’s model-versus-observed comparison of the within-participant contrast</td>
 <td style="text-align: left;">Outside the three components the shortlist carried into the merged check.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Per-condition weakest-cell leg and correction standing for the 50% cutoff (memo C)</td>
 <td style="text-align: left;">The claim fails only if a model matches every condition of an experiment; the cutoff at the ground truth is mislabelled but remains a coherent candidate mapping. Per-condition values are reported.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Pratt zero handling; share of participants above and below the benchmark</td>
 <td style="text-align: left;">The first cannot flip Z = -5.56 or -7.57; the second is prior-informed and overlaps T1-06.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Response-quality filter</td>
 <td style="text-align: left;">Constant responding at the base rate is the calibrated answer, and timing and attention records are unreleased; carried as an unresolved threat for C1-A and C1-B.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Multiplicity correction across cells; SC4 normality test on participant means</td>
 <td style="text-align: left;">Neither can flip a claim.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">SC2: absence of curvature in Experiment 3</td>
 <td style="text-align: left;">No informed margin or prior exists for a quadratic slope, so the absence claim is left untested.</td>
+<td style="text-align: left;">Not run</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">External candidates</td>
 <td style="text-align: left;">None passed the filter; ten were routed to post-lock review and are not visible to this plan.</td>
+<td style="text-align: left;">10 triaged post-lock (Table S15); 2 run (T2-02, T2-03)</td>
 </tr>
 </tbody>
 </table>
@@ -5088,22 +5107,23 @@ Table S 18: Recorded methodological disagreements during plan synthesis and the
 </section>
 <section id="sec-supp-environment" class="level1 unnumbered">
 <h1 class="unnumbered">F. Environment, AI Roles, and CRediT Contributions</h1>
-<p>All computational analyses ran in R 4.5.3 on Linux (Linux-7.0.0-43-generic-x86_64-with-glibc2.39, 4 cores, 15.5 GiB RAM) with 170 packages pinned to the 5 June 2025 Posit Package Manager CRAN snapshot (the article’s online publication date; system R 4.6.1 could not compile the snapshot’s <code>rlang</code>, so R 4.5.3 preserved historical versions). Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08) rendered all outputs from saved JSON files without refitting any model. <a href="#stbl-models" class="quarto-xref">Table S 19</a> lists every AI pipeline role, provider, model, effort setting, and CRediT contribution; <a href="#stbl-credit" class="quarto-xref">Table S 20</a> aggregates CRediT contributions by model; and <a href="#stbl-packages" class="quarto-xref">Table S 21</a> lists all pinned analysis packages. <!-- allow-num: 4.5.3, 4.6.1, 5 --></p>
+<p>All computational analyses ran in R 4.5.3 on Linux (Linux-7.0.0-43-generic-x86_64-with-glibc2.39, 4 cores, 15.5 GiB RAM) with 170 packages pinned to the 5 June 2025 Posit Package Manager CRAN snapshot (the article’s online publication date; system R 4.6.1 could not compile the snapshot’s <code>rlang</code>, so R 4.5.3 preserved historical versions). Quarto 1.10.18 and Typst 0.15.1 (9dfd3a08) rendered all outputs from saved JSON files without refitting any model. <a href="#stbl-models" class="quarto-xref">Table S 19</a> lists every AI pipeline role, provider, model, effort setting, current execution status (distinguishing completed work from scheduled downstream steps, while human sponsor attestations remain separate and unsigned in the main text), and CRediT contribution; <a href="#stbl-credit" class="quarto-xref">Table S 20</a> aggregates CRediT contributions by model; and <a href="#stbl-packages" class="quarto-xref">Table S 21</a> lists all pinned analysis packages. <!-- allow-num: 4.5.3, 4.6.1, 5 --></p>
 <div id="stbl-models" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 19: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+Table S 19: AI models, providers, effort settings, execution status, and CRediT contributions by pipeline role.
 </figcaption>
 <div aria-describedby="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 15%">
-<col style="width: 10%">
+<col style="width: 13%">
+<col style="width: 8%">
+<col style="width: 12%">
+<col style="width: 4%">
 <col style="width: 14%">
-<col style="width: 5%">
-<col style="width: 54%">
+<col style="width: 46%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -5111,6 +5131,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <th style="text-align: left;">Provider</th>
 <th style="text-align: left;">Model</th>
 <th style="text-align: left;">Effort</th>
+<th style="text-align: left;">Status</th>
 <th style="text-align: left;">CRediT contribution</th>
 </tr>
 </thead>
@@ -5120,6 +5141,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">xhigh</td>
+<td style="text-align: left;">Active across stages</td>
 <td style="text-align: left;">Project administration, Supervision</td>
 </tr>
 <tr class="even">
@@ -5127,6 +5149,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Methodology (design and theory threats)</td>
 </tr>
 <tr class="odd">
@@ -5134,6 +5157,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Validation (pre-registration audit)</td>
 </tr>
 <tr class="even">
@@ -5141,6 +5165,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Software, Validation (independent recode)</td>
 </tr>
 <tr class="odd">
@@ -5148,6 +5173,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Validation (independent analysis audit)</td>
 </tr>
 <tr class="even">
@@ -5155,6 +5181,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – original draft (pre-draft blueprint)</td>
 </tr>
 <tr class="odd">
@@ -5162,6 +5189,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – original draft</td>
 </tr>
 <tr class="even">
@@ -5169,6 +5197,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – review &amp; editing (accuracy revision &amp; Claims Ledger)</td>
 </tr>
 <tr class="odd">
@@ -5176,6 +5205,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Scheduled</td>
 <td style="text-align: left;">Data curation (release packaging)</td>
 </tr>
 <tr class="even">
@@ -5183,6 +5213,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">medium</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Data curation, Software (environment)</td>
 </tr>
 <tr class="odd">
@@ -5190,6 +5221,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">medium</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Formal analysis (original-code rerun)</td>
 </tr>
 <tr class="even">
@@ -5197,6 +5229,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">medium</td>
+<td style="text-align: left;">Scheduled</td>
 <td style="text-align: left;">Validation (cold clean-room replay)</td>
 </tr>
 <tr class="odd">
@@ -5204,6 +5237,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Methodology (data-processing threats)</td>
 </tr>
 <tr class="even">
@@ -5211,6 +5245,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Formal analysis, Software, Visualization</td>
 </tr>
 <tr class="odd">
@@ -5218,6 +5253,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – review &amp; editing (accuracy &amp; spine audit)</td>
 </tr>
 <tr class="even">
@@ -5225,6 +5261,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Scheduled</td>
 <td style="text-align: left;">Validation (diff-scoped accuracy &amp; Claims-Ledger gate)</td>
 </tr>
 <tr class="odd">
@@ -5232,6 +5269,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-opus-5-5</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Conceptualization (claims and targets)</td>
 </tr>
 <tr class="even">
@@ -5239,6 +5277,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-opus-5-5</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Methodology (inference threats)</td>
 </tr>
 <tr class="odd">
@@ -5246,6 +5285,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-fable-5-2</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Methodology (plan synthesis and registration)</td>
 </tr>
 <tr class="even">
@@ -5253,6 +5293,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-fable-5-2</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – review &amp; editing (blueprint gate)</td>
 </tr>
 <tr class="odd">
@@ -5260,6 +5301,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-fable-5-2</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Scheduled</td>
 <td style="text-align: left;">Writing – review &amp; editing (direct subtractive editorial polish)</td>
 </tr>
 <tr class="even">
@@ -5267,6 +5309,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Methodology (independent paper-only review)</td>
 </tr>
 <tr class="odd">
@@ -5274,6 +5317,7 @@ Table S 19: AI models, providers, effort settings, and CRediT contributions by 
 <td style="text-align: left;">claude</td>
 <td style="text-align: left;">claude-opus-5-5</td>
 <td style="text-align: left;">high</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Validation (external review verification)</td>
 </tr>
 </tbody>
@@ -5831,11 +5875,17 @@ Banki, D., &amp; Simonsohn, U. (2026). The gambler’s fallacy fallacy fallacy (
 <div id="ref-choi2026" class="csl-entry" role="listitem">
 Choi, Y., &amp; DeKay, M. L. (2026). A gambler’s fallacy for probability judgments when event sequences are truly random: A reanalysis of <span>Xiang</span>, <span>Dorst</span>, and <span>Gershman</span>’s (2025) data. <em>Judgment and Decision Making</em>, <em>21</em>, e26. <a href="https://doi.org/10.1017/jdm.2026.10047">https://doi.org/10.1017/jdm.2026.10047</a>
 </div>
+<div id="ref-lind2010" class="csl-entry" role="listitem">
+Lind, J. T., &amp; Mehlum, H. (2010). With or without <span>U</span>? <span>The</span> appropriate test for a <span>U</span>-shaped relationship. <em>Oxford Bulletin of Economics and Statistics</em>, <em>72</em>(1), 109–118. <a href="https://doi.org/10.1111/j.1468-0084.2009.00569.x">https://doi.org/10.1111/j.1468-0084.2009.00569.x</a>
+</div>
 <div id="ref-rao2023" class="csl-entry" role="listitem">
 Rao, K., &amp; Hastie, R. (2023). Predicting outcomes in a sequence of binary events: Belief updating and gambler’s fallacy reasoning. <em>Cognitive Science</em>, <em>47</em>(1), e13211. <a href="https://doi.org/10.1111/cogs.13211">https://doi.org/10.1111/cogs.13211</a>
 </div>
 <div id="ref-sellke2001" class="csl-entry" role="listitem">
 Sellke, T., Bayarri, M. J., &amp; Berger, J. O. (2001). Calibration of p values for testing precise null hypotheses. <em>The American Statistician</em>, <em>55</em>(1), 62–71. <a href="https://doi.org/10.1198/000313001300339950">https://doi.org/10.1198/000313001300339950</a>
+</div>
+<div id="ref-simonsohn2018" class="csl-entry" role="listitem">
+Simonsohn, U. (2018). Two lines: A valid alternative to the invalid testing of <span>U</span>-shaped relationships with quadratic regressions. <em>Advances in Methods and Practices in Psychological Science</em>, <em>1</em>(4), 538–555. <a href="https://doi.org/10.1177/2515245918805755">https://doi.org/10.1177/2515245918805755</a>
 </div>
 <div id="ref-vandenberg2026" class="csl-entry" role="listitem">
 <span class="nocase">van den Berg, A., Doroc, K., Fu, C., Grossmann, M. R. P., Miller, J. B., &amp; Pavlovic, L.</span> (2026). <em>Replication report: On the robustness and provenance of the gambler’s fallacy by <span>Xiang</span>, <span>Dorst</span>, and <span>Gershman</span> (2025)</em> (I4R Discussion Paper Series No. 295). Institute for Replication. <a href="https://hdl.handle.net/10419/341114">https://hdl.handle.net/10419/341114</a>
@@ -5843,8 +5893,14 @@ Sellke, T., Bayarri, M. J., &amp; Berger, J. O. (2001). Calibration of p values 
 <div id="ref-verhagen2014" class="csl-entry" role="listitem">
 Verhagen, J., &amp; Wagenmakers, E.-J. (2014). Bayesian tests to quantify the result of a replication attempt. <em>Journal of Experimental Psychology: General</em>, <em>143</em>(4), 1457–1475. <a href="https://doi.org/10.1037/a0036731">https://doi.org/10.1037/a0036731</a>
 </div>
+<div id="ref-vul2014" class="csl-entry" role="listitem">
+Vul, E., Goodman, N., Griffiths, T. L., &amp; Tenenbaum, J. B. (2014). One and done? <span>Optimal</span> decisions from very few samples. <em>Cognitive Science</em>, <em>38</em>(4), 599–637. <a href="https://doi.org/10.1111/cogs.12101">https://doi.org/10.1111/cogs.12101</a>
+</div>
 <div id="ref-xiang2025" class="csl-entry" role="listitem">
 Xiang, Y., Dorst, K., &amp; Gershman, S. J. (2025). On the robustness and provenance of the gambler’s fallacy. <em>Psychological Science</em>, <em>36</em>(6), 451–464. <a href="https://doi.org/10.1177/09567976251344570">https://doi.org/10.1177/09567976251344570</a>
+</div>
+<div id="ref-zhu2024" class="csl-entry" role="listitem">
+Zhu, J.-Q., Sundh, J., Spicer, J., Chater, N., &amp; Sanborn, A. N. (2024). The autocorrelated <span>Bayesian</span> sampler: A rational process for probability judgments, estimates, confidence intervals, choices, confidence judgments, and response times. <em>Psychological Review</em>, <em>131</em>(2), 456–493. <a href="https://doi.org/10.1037/rev0000427">https://doi.org/10.1037/rev0000427</a>
 </div>
 </div>
 </section>
