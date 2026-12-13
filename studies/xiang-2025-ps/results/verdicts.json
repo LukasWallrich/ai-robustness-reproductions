@@ -1,0 +1,817 @@
+{
+  "contract": "1.0",
+  "study": "xiang-2025-ps",
+  "anchor_mode": "native",
+  "reproduction_scope": "partial",
+  "lock": {
+    "tag": "xiang-2025-ps-tier1-lock",
+    "commit": "36212ca23869f6a50e6e19a126f32292847711d3",
+    "locked_at": "2026-12-13T15:02:34.712664+00:00",
+    "plan_sha256": "4bb846745f163688d37f451c1476f1d6b269e97292ef8d5e3e87863e6f8ca944",
+    "checks_sha256": "44f115bcb2b6f45b162a7741cb956c0696c0f3bb6be9ad205d0bd76ac51a1d4a",
+    "standards_changed_since_lock": []
+  },
+  "claims": {
+    "C1-A": {
+      "text": "Probability judgements about 50/50 IID sequences show no gambler's fallacy (Experiment 1a).",
+      "label": "Indeterminate",
+      "scope": "Withstood 0 of 1 core check. Others: absence of a gambler's fallacy is read from a Bayes factor under an unreported default prior that spreads the alternative over large effects (unresolved). Not testable here: Response quality cannot be screened: timing, comprehension-check attempts and attention records were collected but not released, and constant responding at the base rate is also the calibrated answer; inattentive responding would favour the absence claim; Whether slider reports reflect the beliefs that drive choices cannot be tested: the slider was unincentivised and its hidden thumb started at 60 for P(RED).",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-02-C1-A"
+      ],
+      "separate_checks": [
+        "T1-08-C1-A"
+      ],
+      "unresolved": [
+        "T1-02-C1-A",
+        "Response quality cannot be screened: timing, comprehension-check attempts and attention records were collected but not released, and constant responding at the base rate is also the calibrated answer; inattentive responding would favour the absence claim.",
+        "Whether slider reports reflect the beliefs that drive choices cannot be tested: the slider was unincentivised and its hidden thumb started at 60 for P(RED)."
+      ],
+      "margin_scope": [],
+      "takeaway": "Under a replication prior calibrated to the Rao and Hastie bingo effect rather than the unreported default Cauchy prior, Experiment 1a probability judgements do not provide moderate evidence for absence of a gambler's fallacy over a small reversal effect, leaving the absence claim unresolved.",
+      "limits": [
+        "Response quality cannot be screened because timing, comprehension-check attempts, and attention records were not released, and constant base-rate responding is observationally identical to calibrated judgement; inattentive responding biases toward the null.",
+        "Whether unincentivised slider reports (whose hidden thumb started at 60 for P(RED)) reflect internal beliefs driving choices cannot be tested (authors raise this caveat on p. 12).",
+        "The replication Bayes factor tests only whether IID 50/50 judgements favour a point null over a Rao–Hastie-sized effect transported from designed sequences, not smaller effects; restricting to trials ending in a streak of at least two (T1-08, separate) also leaves evidence inconclusive under the default prior."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Prior published reanalyses (van den Berg et al., 2026; Choi & DeKay, 2026; Banki & Simonsohn, 2026) already challenged the paper's absence conclusion for probability judgements using alternative benchmarks, streak-conditional models, and directional-share analyses; the Verhagen–Wagenmakers replication Bayes factor on Experiment 1a is new here.",
+      "axis_a": {
+        "computable": 13,
+        "Exact": 13,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": [
+          "n_e1_method"
+        ]
+      }
+    },
+    "C1-B": {
+      "text": "Probability judgements about 60/40 IID sequences show no consistent gambler's fallacy (Experiment 2a).",
+      "label": "Not supported",
+      "scope": "Withstood 1 of 2 core checks: absence of a gambler's fallacy is read from a Bayes factor under an unreported default prior that spreads the alternative over large effects. Others: separate tests against 60 and 40 in Experiment 2 mix the gambler's fallacy with any stable preference for one colour (maximising in choices, compression toward 50% in judgements) (did not hold). Not testable here: Response quality cannot be screened: timing, comprehension-check attempts and attention records were collected but not released, and constant responding at the base rate is also the calibrated answer; inattentive responding would favour the absence claim; Whether slider reports reflect the beliefs that drive choices cannot be tested: the slider was unincentivised and its hidden thumb started at 60 for P(RED). Includes 1 prior-critique correction (not outcome-blind to prior published results).",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-02-C1-B",
+        "T1-03-C1-B"
+      ],
+      "separate_checks": [
+        "T1-08-C1-B"
+      ],
+      "unresolved": [
+        "Response quality cannot be screened: timing, comprehension-check attempts and attention records were collected but not released, and constant responding at the base rate is also the calibrated answer; inattentive responding would favour the absence claim.",
+        "Whether slider reports reflect the beliefs that drive choices cannot be tested: the slider was unincentivised and its hidden thumb started at 60 for P(RED)."
+      ],
+      "margin_scope": [],
+      "takeaway": "Once Experiment 2a's per-colour deviations are averaged within participant so that stable colour preference cancels by algebraic identity, probability judgements show decisive evidence of a small gambler's fallacy rather than absence, overturning the paper's no-consistent-fallacy claim (which also conflicted with the paper's own majority-colour result and the abstract's categorical wording).",
+      "limits": [
+        "T1-03 is a prior-informed correction informed by van den Berg et al. (2026) and is not outcome-blind to prior published critiques.",
+        "T1-03's primary Bayes factor uses the paper's default Cauchy prior, though pairing the common component with the T1-02 replication prior yields even stronger evidence against absence; both the trial-level fixed-effects check and the streak-of-two-or-more check (T1-08, separate) agree.",
+        "If C1-B were read strictly as a claim about calibration to the stated base rate within each colour cell rather than dependence on the recent outcome, T1-03 would change the estimand and C1-B would rest on T1-02 alone (where the 40%-cell replication Bayes factor favours the null, while the 60% cell already contradicts absence).",
+        "Response-quality records are unreleased and slider elicitation effects cannot be separated from latent beliefs (p. 12)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Already reported in prior published critiques: van den Berg et al. (2026) showed reversal expectations after the last draw in Experiment 2a once stable colour preferences are separated, and Choi & DeKay (2026) reported a gambler's fallacy in probability judgements on the same released data.",
+      "axis_a": {
+        "computable": 23,
+        "Exact": 23,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": [
+          "n_e2_method"
+        ]
+      }
+    },
+    "C2-A": {
+      "text": "Point predictions about 50/50 IID sequences show a gambler's fallacy (Experiment 1b).",
+      "label": "Untested",
+      "scope": "No eligible check tested this claim: The only shortlisted checks bearing on the Experiment 1b one-sample result (T1-06 median interval, T1-08 streak conditioning) are prior-informed and equally defensible, which the rubric keeps separate; no other threat to this registered result passed both screens, and the registered Wilcoxon test and the added Bayesian t test agree.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [],
+      "separate_checks": [
+        "T1-06-C2-A",
+        "T1-08-C2-A"
+      ],
+      "unresolved": [],
+      "margin_scope": [],
+      "takeaway": "The Experiment 1b point-prediction gambler's fallacy reproduces exactly and had no outcome-blind core threat registered against it; both separate prior-informed checks (distribution-free median interval and restriction to streaks of two or more) support the same negative direction and substantial size.",
+      "limits": [
+        "No core check was locked because the only shortlisted checks (T1-06 median interval and T1-08 streak restriction) are prior-informed and equally defensible, which the rubric keeps separate; Untested is not a criticism of the claim.",
+        "Pre-submission dropout and recruitment records are unreleased (p. 3), so cohort selection before server submission cannot be verified."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of the Experiment 1b point-prediction fallacy was already reported by van den Berg et al. (2026); the median-interval question relates to Banki & Simonsohn (2026).",
+      "axis_a": {
+        "computable": 9,
+        "Exact": 9,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C2-B": {
+      "text": "Point predictions about 60/40 IID sequences show a gambler's fallacy (Experiment 2b).",
+      "label": "Robust",
+      "scope": "Withstood 1 of 1 core check: separate tests against 60 and 40 in Experiment 2 mix the gambler's fallacy with any stable preference for one colour (maximising in choices, compression toward 50% in judgements). Includes 1 prior-critique correction (not outcome-blind to prior published results).",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-03-C2-B"
+      ],
+      "separate_checks": [
+        "T1-06-C2-B",
+        "T1-08-C2-B"
+      ],
+      "unresolved": [],
+      "margin_scope": [],
+      "takeaway": "After removing Experiment 2b participants' strong preference for choosing the majority colour, point predictions still show decisive evidence of a gambler's fallacy, confirming the claim while showing that maximising inflated the minority-colour deficit and masked the fallacy in the majority-colour cell.",
+      "limits": [
+        "Robustness is established to this one tested threat (per-colour benchmark confounding) only, and T1-03 is a prior-informed correction not outcome-blind to prior published critiques.",
+        "T1-03 uses the paper's default Cauchy prior and pools all 18 trials; both the trial-level fixed-effects check and the streak-of-two-or-more check (T1-08, separate) agree, and a retrospective diagnostic (T2-03) shows the minority-colour deficit persists when all-minority eight-ball trials are removed, refuting the paper's visual attribution to eight-ball streaks (p. 9).",
+        "Pre-submission dropout and MTurk recruitment logs are unreleased."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "van den Berg et al. (2026) already showed that separating baseline colour preference in Experiment 2b preserves reversal expectations while explaining the asymmetry between the 60% and 40% cells.",
+      "axis_a": {
+        "computable": 18,
+        "Exact": 18,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C3": {
+      "text": "Point predictions cannot be reconstructed by sampling from the probability judgements.",
+      "label": "Indeterminate",
+      "scope": "Withstood 0 of 1 core check. Others: the mapping from probability judgement to choice is tested for one cutoff rule and one random tie draw, with the sampling parameter fixed and judged by eye (unresolved). Not testable here: No participant gave both response formats and the two formats were collected as separate, non-randomised cohorts, so the gap between observed and model-generated choices confounds the mapping with the cohort; Mappings outside the sampling family cannot be ruled out, as the authors acknowledge (p. 12); Supplemental Fig. S1 with the other stopping thresholds is not in the packet.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C3"
+      ],
+      "separate_checks": [],
+      "unresolved": [
+        "T1-01-C3",
+        "No participant gave both response formats and the two formats were collected as separate, non-randomised cohorts, so the gap between observed and model-generated choices confounds the mapping with the cohort.",
+        "Mappings outside the sampling family cannot be ruled out, as the authors acknowledge (p. 12); Supplemental Fig. S1 with the other stopping thresholds is not in the packet."
+      ],
+      "margin_scope": [],
+      "takeaway": "Across all eleven eligible parameterisations of the paper's sampling family (including single-sample and 50%-cutoff limits), simulated choices strongly mismatch observed point predictions; however, the registered claim label is Indeterminate because one cell (Experiment 2 at k = 5) failed its locked three-MCSE simulation-mean gate on a Monte Carlo tail fluctuation despite showing moderate mismatch evidence, and between-experiment cohort confounding plus non-sampling mappings remain untestable.",
+      "limits": [
+        "In Experiment 2 at k = 5, the minority-colour simulated mean differed from its exact integrated expectation by slightly more than three Monte Carlo standard errors on the locked seed stream; because the bootstrap precision gate passed, the ten-thousand-replicate fallback was not triggered, and the simulation-mean gate has no separate fallback, making the cell infeasible under the locked rule even though T2-04 confirmed exact implementation agreement and negligible discrepancy on an independent seed block.",
+        "Even if Experiment 2 at k = 5 were eligible, its moderate mismatch Bayes factor would yield Qualified rather than Robust, and at k = 5 and above the 50%-cutoff sampler matches the 40% cell while overshooting the 60% cell.",
+        "No participant completed both response formats and the cohorts were collected on separate dates without random assignment or worker identifiers, confounding the mapping test with cohort differences.",
+        "Mappings outside the tested independent-draw sampling family cannot be ruled out (acknowledged by the authors on p. 12), Supplemental Fig. S1 is absent from the release, and mean-level mismatches do not isolate whether bias arises at the decision stage versus slider elicitation."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Choi & DeKay (2026) and Banki & Simonsohn (2026) challenged the decision-stage provenance conclusion using alternative cognitive models and belief-elicitation arguments; the multiverse evaluation of Xiang et al.'s own sampling family with replicated tie draws (T1-01) is new here.",
+      "axis_a": {
+        "computable": 12,
+        "Exact": 12,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C4-A": {
+      "text": "With Rao and Hastie's designed sequences, probability judgements fall below 50% (Experiment 3).",
+      "label": "Untested",
+      "scope": "No eligible check tested this claim: The only shortlisted checks bearing on the Experiment 3 one-sample result (T1-06 median interval, T1-08 streak conditioning) are prior-informed and equally defensible, which the rubric keeps separate; no other threat to this registered result passed both screens, and the registered Wilcoxon test and the added Bayesian t test agree.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [],
+      "separate_checks": [
+        "T1-06-C4-A",
+        "T1-08-C4-A"
+      ],
+      "unresolved": [],
+      "margin_scope": [],
+      "takeaway": "The Experiment 3 one-sample below-50% judgement effect reproduces exactly and had no outcome-blind core threat registered against it, though separate prior-informed checks show the literal sample median is much closer to 50% than the signed-rank pseudomedian and restricting to streaks of two or more yields inconclusive Bayesian evidence.",
+      "limits": [
+        "No core check was locked because the only shortlisted checks (T1-06 median interval and T1-08 streak restriction) are prior-informed and equally defensible, kept separate by rubric; Untested is not a criticism of the claim.",
+        "Separate checks show sensitivity to operationalisation: the distribution-free median interval excludes zero but the point median is less than half the signed-rank pseudomedian, and restricting to streaks of two or more yields an inconclusive Bayes factor with a null within-subject linear streak slope.",
+        "Pre-submission dropout and recruitment logs are unreleased."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Computational reproduction of Experiment 3 was reported by van den Berg et al. (2026); the gap between mean, pseudomedian, and median relates to Banki & Simonsohn (2026).",
+      "axis_a": {
+        "computable": 10,
+        "Exact": 10,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": [
+          "n_e3_method"
+        ]
+      }
+    },
+    "C4-B": {
+      "text": "Probability judgements differ between Rao and Hastie's designed sequences and IID sequences: P(repeat) is lower in Experiment 3 than in Experiment 1a.",
+      "label": "Indeterminate",
+      "scope": "Withstood 0 of 1 core check. Others: the Experiment 3 versus Experiment 1a contrast rests on one unregistered Wilcoxon p value, the only contrast reported without a Bayes factor (unresolved). Not testable here: Experiments 1a and 3 were separate collections begun on different dates with no random assignment and no released worker identifiers, so the contrast confounds the sequence type with the cohort.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-04-C4-B"
+      ],
+      "separate_checks": [
+        "T1-05-C4-B"
+      ],
+      "unresolved": [
+        "T1-04-C4-B",
+        "Experiments 1a and 3 were separate collections begun on different dates with no random assignment and no released worker identifiers, so the contrast confounds the sequence type with the cohort."
+      ],
+      "margin_scope": [],
+      "takeaway": "Evaluated under the paper's own default Bayesian two-sample t test—the evidence standard it applied to every other contrast—the Experiment 3 versus Experiment 1a difference is inconclusive rather than clear evidence of sensitivity to sequence nonrandomness, even though holding the streak-length mix fixed (T1-05, separate) enlarges the rank shift.",
+      "limits": [
+        "Experiments 1a and 3 were separate non-randomised MTurk collections begun two weeks apart with no released worker identifiers, so sequence type is confounded with cohort and participant independence cannot be verified.",
+        "T1-04 assumes Gaussian equal-variance errors on skewed participant means, though Welch's t test agrees in being non-significant.",
+        "While reweighting by terminal streak length (T1-05, separate) strengthens the difference, restricting to exact shared sequences yields a small, imprecise estimate whose interval spans zero, and the trial-order interaction is inconclusive, leaving the mechanism unresolved."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Not previously highlighted as a Bayes-factor reversal in the three verified commentaries in intake/prior_knowledge.md.",
+      "axis_a": {
+        "computable": 3,
+        "Exact": 3,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    }
+  },
+  "checks": {
+    "T1-01-C3": {
+      "check": "T1-01",
+      "claim": "C3",
+      "result": "results/tier1/T1-01.json",
+      "threat": "the mapping from probability judgement to choice is tested for one cutoff rule and one random tie draw, with the sampling parameter fixed and judged by eye",
+      "change": "evaluate the paper's sampling rule at k in {1, 2, 5, 10, 20, infinity (cutoff at 50%)} with the median two-sample BF10 over 1,000 replicated Bernoulli draws per condition; cell value is that median for Experiment 1 and the larger of the two condition medians (60%, 40%) for Experiment 2",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "partial",
+      "label": "indeterminate",
+      "cells": {
+        "exp1_k1": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp1_k2": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp1_k5": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp1_k10": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp1_k20": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp1_kinf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp2_k1": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp2_k2": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp2_k5": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "primary",
+          "reason": "Simulation disagrees with integrated expectation",
+          "cause": "failed_diagnostics"
+        },
+        "exp2_k10": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp2_k20": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "exp2_kinf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-02-C1-A": {
+      "check": "T1-02",
+      "claim": "C1-A",
+      "result": "results/tier1/T1-02.json",
+      "threat": "absence of a gambler's fallacy is read from a Bayes factor under an unreported default prior that spreads the alternative over large effects",
+      "change": "replace the Cauchy(0, sqrt(2)/2) alternative with the posterior for delta from the Rao and Hastie bingo data (replication Bayes factor; flat prior, t-statistic likelihood, grid on [-3, 3] with step 1e-4)",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B4",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "exp1a": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "reason": "the Bayes factor does not discriminate between the hypotheses"
+        }
+      }
+    },
+    "T1-02-C1-B": {
+      "check": "T1-02",
+      "claim": "C1-B",
+      "result": "results/tier1/T1-02.json",
+      "threat": "absence of a gambler's fallacy is read from a Bayes factor under an unreported default prior that spreads the alternative over large effects",
+      "change": "replace the Cauchy(0, sqrt(2)/2) alternative with the posterior for delta from the Rao and Hastie bingo data (replication Bayes factor; flat prior, t-statistic likelihood, grid on [-3, 3] with step 1e-4)",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B4",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "exp2a_40": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-03-C1-B": {
+      "check": "T1-03",
+      "claim": "C1-B",
+      "result": "results/tier1/T1-03.json",
+      "threat": "separate tests against 60 and 40 in Experiment 2 mix the gambler's fallacy with any stable preference for one colour (maximising in choices, compression toward 50% in judgements)",
+      "change": "test the within-participant mean of the two colour-cell deviations, G = (a + b)/2, against 0 with the paper's pipeline, separately for Experiments 2a and 2b",
+      "standing": "correction",
+      "blinding": "prior_informed",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B5",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "does_not_hold",
+      "cells": {
+        "exp2a_common": {
+          "label": "does_not_hold",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-03-C2-B": {
+      "check": "T1-03",
+      "claim": "C2-B",
+      "result": "results/tier1/T1-03.json",
+      "threat": "separate tests against 60 and 40 in Experiment 2 mix the gambler's fallacy with any stable preference for one colour (maximising in choices, compression toward 50% in judgements)",
+      "change": "test the within-participant mean of the two colour-cell deviations, G = (a + b)/2, against 0 with the paper's pipeline, separately for Experiments 2a and 2b",
+      "standing": "correction",
+      "blinding": "prior_informed",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B5",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "exp2b_common": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-04-C4-B": {
+      "check": "T1-04",
+      "claim": "C4-B",
+      "result": "results/tier1/T1-04.json",
+      "threat": "the Experiment 3 versus Experiment 1a contrast rests on one unregistered Wilcoxon p value, the only contrast reported without a Bayes factor",
+      "change": "evaluate the contrast with the paper's own Bayesian two-sample t test: ttestBF(x = Experiment 3 means, y = Experiment 1a means, rscale 'medium')",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B6",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "exp3_vs_exp1a": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "reason": "the Bayes factor does not discriminate between the hypotheses"
+        }
+      }
+    },
+    "T1-05-C4-B": {
+      "check": "T1-05",
+      "claim": "C4-B",
+      "result": "results/tier1/T1-05.json",
+      "threat": "Experiments 3 and 1a differ in the mix of terminal streak lengths, so a difference in 18-trial means can arise with identical judgements per sequence",
+      "change": "reweight each Experiment 3 participant's streak-wise means to the Experiment 1a distribution of streak lengths (1 to 7) and rerun the original two-sample Wilcoxon test with its Hodges-Lehmann shift",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B7",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "reweighted": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.3888973943921048,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-06-C2-A": {
+      "check": "T1-06",
+      "claim": "C2-A",
+      "result": "results/tier1/T1-06.json",
+      "threat": "signed-rank results are reported as statements about the median, although the test concerns the centre of symmetry and the data are skewed and discrete",
+      "change": "replace the signed-rank location estimate and interval with the sample median and its distribution-free order-statistic 95% interval",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "same_estimand",
+      "role": "separate",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "exp1b_median": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 5.555534189102488,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-06-C2-B": {
+      "check": "T1-06",
+      "claim": "C2-B",
+      "result": "results/tier1/T1-06.json",
+      "threat": "signed-rank results are reported as statements about the median, although the test concerns the centre of symmetry and the data are skewed and discrete",
+      "change": "replace the signed-rank location estimate and interval with the sample median and its distribution-free order-statistic 95% interval",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "same_estimand",
+      "role": "separate",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "exp2b40_median": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 10.625037542436548,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-06-C4-A": {
+      "check": "T1-06",
+      "claim": "C4-A",
+      "result": "results/tier1/T1-06.json",
+      "threat": "signed-rank results are reported as statements about the median, although the test concerns the centre of symmetry and the data are skewed and discrete",
+      "change": "replace the signed-rank location estimate and interval with the sample median and its distribution-free order-statistic 95% interval",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "same_estimand",
+      "role": "separate",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_smaller",
+      "cells": {
+        "exp3_median": {
+          "label": "weakened_smaller",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.7638554116511926,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-SC1": {
+      "check": "T1-07",
+      "claim": "SC1",
+      "result": "results/tier1/T1-07.json",
+      "threat": "a positive quadratic coefficient is read as a U-shape, although convex monotone relations also produce it and the upper arm rests on about 3% of trials",
+      "change": "replace the quadratic in streak length with two lines joined at a locked breakpoint (the integer nearest the vertex of the anchor refit), keeping data, likelihood, priors and random-effects logic",
+      "standing": "correction",
+      "blinding": "prior_informed",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B9",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "two_lines": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "Applied mechanically at the locked breakpoint (the integer nearest the anchor quadratic vertex, x_c = 5): the primary Bayesian two-lines fit passed all convergence gates, the 95% equal-tailed credible interval of the lower-arm slope (xlow) lies wholly below zero, and that of the upper-arm slope (xhigh) lies wholly above zero. Sensitivity and trial-level checks do not enter the locked rule (the trial-level CR2 check agrees at x_c = 5, while shifting the knot to 4 puts zero inside the upper-arm interval)."
+    },
+    "T1-08-C1-A": {
+      "check": "T1-08",
+      "claim": "C1-A",
+      "result": "results/tier1/T1-08.json",
+      "threat": "every focal test averages all 18 trials, about half of which (two thirds in Experiment 3) end in a streak of 1 and so follow a reversal",
+      "change": "rerun the paper's pipeline on participant means over trials with a terminal streak of at least 2 (in Experiment 2, on the T1-03 contrast computed from those trials)",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "exp1a_streak2plus": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "reason": "the Bayes factor does not discriminate between the hypotheses"
+        }
+      }
+    },
+    "T1-08-C1-B": {
+      "check": "T1-08",
+      "claim": "C1-B",
+      "result": "results/tier1/T1-08.json",
+      "threat": "every focal test averages all 18 trials, about half of which (two thirds in Experiment 3) end in a streak of 1 and so follow a reversal",
+      "change": "rerun the paper's pipeline on participant means over trials with a terminal streak of at least 2 (in Experiment 2, on the T1-03 contrast computed from those trials)",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "does_not_hold",
+      "cells": {
+        "exp2a_streak2plus": {
+          "label": "does_not_hold",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-08-C2-A": {
+      "check": "T1-08",
+      "claim": "C2-A",
+      "result": "results/tier1/T1-08.json",
+      "threat": "every focal test averages all 18 trials, about half of which (two thirds in Experiment 3) end in a streak of 1 and so follow a reversal",
+      "change": "rerun the paper's pipeline on participant means over trials with a terminal streak of at least 2 (in Experiment 2, on the T1-03 contrast computed from those trials)",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "exp1b_streak2plus": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-08-C2-B": {
+      "check": "T1-08",
+      "claim": "C2-B",
+      "result": "results/tier1/T1-08.json",
+      "threat": "every focal test averages all 18 trials, about half of which (two thirds in Experiment 3) end in a streak of 1 and so follow a reversal",
+      "change": "rerun the paper's pipeline on participant means over trials with a terminal streak of at least 2 (in Experiment 2, on the T1-03 contrast computed from those trials)",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "exp2b_streak2plus": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      }
+    },
+    "T1-08-C4-A": {
+      "check": "T1-08",
+      "claim": "C4-A",
+      "result": "results/tier1/T1-08.json",
+      "threat": "every focal test averages all 18 trials, about half of which (two thirds in Experiment 3) end in a streak of 1 and so follow a reversal",
+      "change": "rerun the paper's pipeline on participant means over trials with a terminal streak of at least 2 (in Experiment 2, on the T1-03 contrast computed from those trials)",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "bayes_factor",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "exp3_streak2plus": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "reason": "the Bayes factor does not discriminate between the hypotheses"
+        }
+      }
+    }
+  },
+  "choices": {
+    "B1": {
+      "statement": "The sampling rule is fixed at k = 5 and compared with the data by eye; only one cutoff model is tested statistically.",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Fixing k = 5 by citation to Zhu et al. (2024) and testing one cutoff model statistically while inspecting the sampling model visually is a defensible heuristic for a single published parameterisation, whereas testing a locked grid of k on a common Bayesian metric is a principled multiverse alternative; Supplemental Fig. S1 is absent from the release, so no condition to change the provisional position is met."
+    },
+    "B2": {
+      "statement": "The thresholding model cuts at the ground truth and is described as the infinite-sample limit of the sampling rule.",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Error",
+      "judged": true,
+      "position": "Error",
+      "basis": "Describing a ground-truth cutoff as effectively drawing an infinite number of samples from the paper's symmetric optional-stopping rule is mathematically false for asymmetric base rates (60/40): the exact absorption probability converges to a step function at 50%, not at 60% or 40%, assigning opposite binary predictions to probability judgements between 40% and 60% (the two cutoffs coincide only in Experiment 1)."
+    },
+    "B3": {
+      "statement": "Judgements equal to the ground truth are resolved by one random draw on a seed path shared with earlier MCMC calls, with no Monte Carlo error reported.",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Resolving exact ties with a single random draw inherited from an earlier MCMC RNG stream without reporting Monte Carlo error adds avoidable stochastic noise to a deterministic model comparison; replicated draws or exact expectations are strictly stronger standard practice."
+    },
+    "B4": {
+      "statement": "Absence of an effect is read from a Bayes factor under the unreported default Cauchy prior.",
+      "claims": [
+        "C1-A",
+        "C1-B"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "The default JZS Cauchy(0, sqrt(2)/2) prior is a widely recognised default convention (though leaving it unreported is an omission), whereas a replication Bayes factor calibrated to the Rao–Hastie bingo posterior is the standard method for testing absence against a specific prior benchmark; both have legitimate methodological rationales and trade-offs."
+    },
+    "B5": {
+      "statement": "In Experiment 2, P(repeat) is tested against 60 and against 40 in separate colour cells.",
+      "claims": [
+        "C1-B",
+        "C2-B"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Testing Experiment 2 P(repeat) separately against 60% and 40% confounds reversal after the last draw (G) with any stable colour preference (S) by exact algebraic identity (G + S and G - S), so a sequence-independent participant with nonzero S rejects both registered tests. Averaging the two deviations within participant (G) cancels S without modelling assumptions and directly estimates the paper's own definition of the gambler's fallacy."
+    },
+    "B6": {
+      "statement": "The Experiment 3 versus Experiment 1a contrast is evaluated by a Wilcoxon p value alone.",
+      "claims": [
+        "C4-B"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Reporting a two-sample Wilcoxon p value is standard frequentist practice, while applying the paper's own default Bayesian t test achieves internal consistency with every other contrast in the paper; because the Exp 3 versus Exp 1a contrast was unregistered and neither test is invalid, the two reporting choices are equally defensible."
+    },
+    "B7": {
+      "statement": "Experiments 3 and 1a are compared on 18-trial means although their mixes of terminal streak lengths differ.",
+      "claims": [
+        "C4-B"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Comparing 18-trial participant means answers whether Rao and Hastie's full presentation protocol yields lower judgements than IID sequences, whereas reweighting to a common streak-length distribution isolates whether judgements differ for the same terminal streak length; the two target distinct but defensible estimands."
+    },
+    "B8": {
+      "statement": "Signed-rank test results are reported as statements about the median.",
+      "claims": [
+        "C2-A",
+        "C2-B",
+        "C4-A"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "The one-sample Wilcoxon signed-rank test is a standard nonparametric location test for focal claims about central tendency, whereas an order-statistic interval targets the literal population median without requiring symmetry; while describing signed-rank results as statements about the median is imprecise under skew and discreteness, the test choice itself is equally defensible for location claims."
+    },
+    "B9": {
+      "statement": "A U-shape is inferred from a positive quadratic coefficient.",
+      "claims": [
+        "SC1"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "A positive quadratic coefficient does not establish a U-shaped relation because convex monotone relations also yield positive quadratic terms (Simonsohn, 2018; Lind & Mehlum, 2010); a two-lines test directly testing opposite-signed slopes on either side of a locked breakpoint is a strictly stronger standard test of non-monotonicity and proved well-identified on these eight discrete streak lengths."
+    },
+    "B10": {
+      "statement": "Every focal test averages all 18 trials, including those ending in a streak of 1.",
+      "claims": [
+        "C1-A",
+        "C1-B",
+        "C2-A",
+        "C2-B",
+        "C4-A"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Averaging all 18 trials was preregistered and measures overall repetition probability across complete sequences, whereas conditioning on trials ending in a run of length at least two isolates responses following a repeated event; both operationalisations are defensible and target distinct estimands."
+    }
+  },
+  "original_lang": "r"
+}
