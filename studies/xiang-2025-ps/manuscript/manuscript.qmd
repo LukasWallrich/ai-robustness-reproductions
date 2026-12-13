@@ -1,0 +1,143 @@
+---
+title: "[[TO DRAFT: concrete main finding and its scope, naming the original study once]]"
+author:
+  - name: "AI Robustness Reproduction Team"
+    affiliation: "Automated Multi-Model Robustness Reproduction Pipeline"
+keywords: [robustness reproduction, computational reproducibility, AI-authored research]
+format:
+  html: default
+  typst: default
+  docx: default
+---
+
+<!--
+Version 1.0 starter, opened against the saved outputs of Steps 1-4 (rubrics/result_contract.md).
+Follow rubrics/verdict_calibration.md and rubrics/style_and_editorial.md.
+Bind every empirical number, status and label through quarto_helpers.R (never regex-parse prose fields). Inline R:
+  fmt_est_ci(t1_val("T1-01", "cell", "alternative", "estimate"), t1_val("T1-01", "cell", "alternative", "ci"))
+  orig_val("target_id")   repro_numerical_printed()   repro_numerical_exact()   repro_diagnostic_flagged()
+Keep formal verdict categories (Robust, Qualified, Fragile, Not supported, Indeterminate, Untested)
+out of running prose (the full scorecard lives in Supplement Section A). Keep internal IDs
+(C1, T1-01, B1, X-01, F1) and scoring-engine labels (Core, changed estimand, outcome-blind, prior-informed)
+out of main-text prose, headings, AND main-text tables (keep the ID crosswalk in Supplement Section A).
+Use plain journal language ("planned reanalyses", "registered checks") and keep the main text to
+3,000-3,800 whitespace words including main tables (Methods + Computational Reproduction <= 1,000),
+with captions <= 65 words and exhibit notes <= 80 words. Follow APA 7 exhibit formatting: place short titles
+ABOVE both figures and tables (`fig-cap:`/`tbl-cap:`), and put concise explanatory notes in a
+`::: {.exhibit-note}` `*Note.* ...` block beneath. Draw 1-2 crisp headline figures directly from saved
+results/*.json (remove any stale unreferenced files from manuscript/figures/). Replace every TO DRAFT
+marker. Delete these comments before Step 6A.
+-->
+
+```{r}
+#| label: setup
+#| include: false
+source("setup.R")
+```
+
+# Abstract {.unnumbered #abstract}
+
+<!-- Follow rubrics/style_and_editorial.md §1.2 (Style D).
+What should readers now believe about the phenomenon, and why?
+Write the answer in everyday language before adding any numbers.
+Can a reader explain the finding and its limits after reading the rendered abstract once? -->
+
+[[TO DRAFT: abstract]]
+
+# Introduction {#sec-intro}
+
+<!-- 2-3 concise paragraphs (~250-350 words): the scientific question and concrete task/measures; why the study
+warrants a robustness reproduction (including relevant prior critiques); and a 1-2 sentence scope preview.
+Do NOT summarise the results here. -->
+
+[[TO DRAFT: introduction]]
+
+# Original Study and Registered Robustness Plan {#sec-methods}
+
+<!-- Concise (~500-650 words including Table 1): plain-English summary of the original design, key sample sizes,
+measures, models, and authors' stated caveats with page locators (noting edition pagination once if needed).
+Introduce AI authorship and pre-registration in 2-3 plain sentences (disclosing any actual external-review access
+breach in one plain sentence without tool-call tallies). Present the planned reanalyses once in @tbl-checks without
+repeating them in a preceding paragraph. Offload agent choreography, unused fallbacks, zero-count categories,
+arbitrary 0.5x/1.5x mechanical thresholds, ID crosswalks, and full operational specs to Supplement Sections A-F. -->
+
+[[TO DRAFT: original study design and concise overview of the registered robustness plan]]
+
+```{r}
+#| label: tbl-checks
+#| tbl-cap: "Planned reanalyses and the assumptions they test."
+show_table(tbl_registered_checks())
+```
+
+# Computational Reproduction {#sec-repro}
+
+<!-- Concise (~250-350 words): lead directly with focal-claim reproducibility, any software translation
+(anchor_mode() == "translated") or partial data coverage (repro_scope() == "partial"), consequential author-code
+errors, material reporting discrepancies, and convergence failures that affect substantive conclusions. Never call
+MCSE-toleranced matches "exact at printed precision". Offload target-by-target concordance arithmetic, zero-count
+categories, zero-bug declarations, target-table bookkeeping, and translation mappings to Supplement Section B. -->
+
+[[TO DRAFT: computational reproduction, substantive code-correctness assessment, and independent recode findings]]
+
+# Results {#sec-results}
+
+<!-- Open directly with the headline figure (drawn from saved JSON using one consistent sign convention, enlarged and
+readable) and concrete plain-language findings ordered by how much they shift belief. Never lead with a mechanical
+verdict scorecard (that lives in Supplement Section A). Explain any software-bug mechanism once clearly before citing
+bug-fixed results, and note upstream fix status from an authoritative release note or issue tracker when verifiable
+(logged in review/reference_check.json). State why each check or diagnostic matters in plain English; keep captions
+<= 65 words and avoid repeating results already shown in tables. -->
+
+[[TO DRAFT: headline figure, concise results table where helpful, and plainly titled subsections ordered by consequence]]
+
+# Discussion {#sec-discussion}
+
+<!-- Open directly with theoretical and substantive interpretation (~400-550 words)—what the evidence changes
+relative to prior literature and why—NOT a fourth summary list of Results. State limitations of both the original
+study and this reproduction concisely. -->
+
+[[TO DRAFT: discussion]]
+
+## Social Impact and Responsibility {#sec-sir}
+
+<!-- Reflect on BOTH: (1) who might act on the target study's claims and how this evidence changes that use, AND
+(2) the social impact and risks of this AI-authored reproduction article itself (e.g., risk of AI-authored
+reproductions being over-trusted or misread as debunking when evidence is merely imprecise; impact on original authors
+and scientific norms; transparency about AI authorship and verification limits). -->
+
+[[TO DRAFT: social impact and responsibility of both the target claims and this AI-authored reproduction]]
+
+# Statements {.unnumbered}
+
+## Transparency Statement {.unnumbered}
+
+This robustness reproduction of the original study follows the StaRT reporting guidance. [[TO DRAFT: concise statement of original materials, identifiers, and pointer to Supplement Section B for full sample-flow tables.]]
+
+## Protocol Registration {.unnumbered}
+
+The analysis plan was registered prior to opening the raw data on `r substr(lock_info("locked_at"), 1, 10)` under Git tag `r lock_info("tag")` (with GitHub release registration where published; see Supplement Section A for the plan digest, release URL if applicable, and any dated amendments).
+
+## AI Authorship and Author Contributions (CRediT) {.unnumbered}
+
+AI models planned, conducted, audited, and wrote this article; Supplement Section F details their model-specific CRediT contributions, provider bindings, and provenance. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+
+## Conflicts of Interest and Connection to Original Authors {.unnumbered}
+
+[[HUMAN SIGN-OFF: competing interests of the human sponsor/operator, any connection to the original authors, and any contact with them.]]
+
+## Funding {.unnumbered}
+
+[[HUMAN SIGN-OFF: funding sources or compute sponsorship, or none.]]
+
+## Data, Code and Reproducibility {.unnumbered}
+
+Code, the registered plan, results and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original materials are available at [[TO DRAFT: identifier]]. The study README gives the pinned runtimes and the commands that restore the environment, check the deposit and reproduce every result.
+
+## File-Drawer Statement {.unnumbered}
+
+Every registered check and every post-registration diagnostic is reported, whatever its result. Development runs are in the repository history and the provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
