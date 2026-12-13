@@ -106,6 +106,10 @@ Sample flow and data-coverage boundary across all released datasets.
 
 Printed values with $d$ decimal places are classified as exact at printed precision when the absolute difference does not exceed $0.5 \times 10^{-d}$ (or satisfies a printed inequality such as $\text{BF}_{10} > 1{,}000$). For stochastic quantities (MCMC posterior quantiles and random tie draws), agreement within tolerance extends that rounding half-unit by $3 \times \text{MCSE}$ against the paper (or $3 \times \sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}$ between two reruns). Values outside tolerance with the same sign and inferential conclusion, and within the larger of 5% or one printed unit, are classified as minor deviations. @stbl-concordance-summary partitions numerical agreement from diagnostic eligibility across all three comparison pairs. Against the original-code rerun, all `r repro_numerical_printed("paper_vs_anchor")` of `r repro_count("computable", "paper_vs_anchor")` computable targets match within printed rounding intervals with `r repro_diagnostic_flagged("paper_vs_anchor")` convergence flags. Against the independent recode (which uses completed-panel counts as proxies for the three recruitment statements under the authors' no-exclusions statement), `r repro_count("Exact", "paper_vs_recode")` of `r repro_count("computable", "paper_vs_recode")` targets match within tolerance (`r repro_numerical_printed("paper_vs_recode")` within printed rounding), with one minor deviation on the Experiment 2b minority-colour lower credible bound (`e2b40-delta-lo`, printed `r orig_val("e2b40_delta_lo")`, original-code rerun `r fmt_num(t2_val("T2-01", "native", "limit"), 4)`, recode `r fmt_num(t2_val("T2-01", "recode", "limit"), 4)`), explained by posterior-sampling variation in Section D. <!-- allow-num: 0.5, 1, 2, 3, 5%, 10, 000 -->
 
+```{=typst}
+#pagebreak(weak: true)
+```
+
 ::: {#stbl-concordance-summary}
 ```{r}
 show_table(build_tbl_conc_summary_supp(m))
@@ -113,6 +117,8 @@ show_table(build_tbl_conc_summary_supp(m))
 
 Summary of numerical agreement, diagnostic flags, and unavailable source records across comparison pairs.
 :::
+
+Two misprints fall outside the checked statistics and affect no conclusion. In Table 1 of @xiang2025 (journal p. 458), the upper credible bound of Experiment 1b's linear streak slope is printed as positive although the estimate and lower bound are negative (probably a missing minus sign; the refit upper bound is `r fmt_num(t107_anchor_streak_hi())`). Experiment 1's compensation sentence refers to "eight trials" rather than 18 (journal p. 453). <!-- allow-num: 1, 18 -->
 
 ```{=typst}
 #set page(flipped: true)
@@ -126,16 +132,16 @@ show_table(build_tbl_concordance_supp())
 Complete value-by-value concordance of all `r fmt_int(m$n_targets)` reported targets against the unmodified original R scripts and the independent recode. Status "Exact" follows the rubric tolerance rule (within printed rounding, or within printed rounding plus $3 \times \text{MCSE}$ for stochastic quantities such as `thr1-bf10`); @stbl-concordance-summary partitions printed-precision versus tolerance-only matches. <!-- allow-num: 3 -->
 :::
 
-```{=typst}
-#set page(flipped: false)
-```
-
 # C. Full Results, Diagnostics, and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
+
+```{=typst}
+#block(width: 17cm)[
+```
 
 @stbl-tier1 presents every comparison in every registered check alongside its saved estimate, route, and label. All `r n_checks()` checks executed to completion under the locked protocol (`checks` digest matching @stbl-lock). No statistical fallback (`F1`) was triggered in any check: the only completed-fit gate failure occurred on the simulation-mean cross-check (Gate 2) of `T1-01` at Experiment 2, $k = 5$, which had no fallback and therefore rendered that cell infeasible under the locked rule. During execution, the first run of `T1-07` received a SIGTERM interruption and remained pending until resumed with the identical locked specification and seed (`seed = 1`). All Wilcoxon bootstrap equivalence optimisations and compiled Stan model reuse were audited and verified bit-for-bit identical to standard calls. <!-- allow-num: 1, 2, 5 -->
 
 ```{=typst}
-#set page(flipped: true)
+]
 ```
 
 ::: {#stbl-tier1}
@@ -196,7 +202,7 @@ In `T1-05`, restricting Experiment 1a to the common support (streaks 1 to 7) exc
 
 In `T1-06`, order-statistic 95% intervals used rank index $k = `r fmt_int(t1_val("T1-06", "exp1b_median", "alternative", "k"))`$ out of $n = `r fmt_int(t1_val("T1-06", "exp1b_median", "alternative", "n"))`$ (exact coverage `r fmt_pct(t1_val("T1-06", "exp1b_median", "alternative", "coverage"), 2)`), expressed as benchmark minus value (positive = gambler's fallacy) with `r fmt_int(t1_raw("T1-06", "resamples"))` bootstrap resamples (seed `r fmt_int(t1_raw("T1-06", "seed"))`): Experiment 1b median `r fmt_est_ci(t1_val("T1-06", "exp1b_median", "alternative", "estimate"), t1_val("T1-06", "exp1b_median", "alternative", "ci"))` pp (benchmark-difference CI `r fmt_ci(t1_val("T1-06", "exp1b_median", "alternative", "benchmark_difference_ci"))`), Experiment 2b 40% median `r fmt_est_ci(t1_val("T1-06", "exp2b40_median", "alternative", "estimate"), t1_val("T1-06", "exp2b40_median", "alternative", "ci"))` pp (benchmark-difference CI `r fmt_ci(t1_val("T1-06", "exp2b40_median", "alternative", "benchmark_difference_ci"))`), Experiment 3 median `r fmt_est_ci(t1_val("T1-06", "exp3_median", "alternative", "estimate"), t1_val("T1-06", "exp3_median", "alternative", "ci"))` pp (benchmark-difference CI `r fmt_ci(t1_val("T1-06", "exp3_median", "alternative", "benchmark_difference_ci"))`), and descriptive Experiment 2b 60% median `r fmt_est_ci(t1_raw("T1-06", "exp2b60", "alternative", "estimate"), t1_raw("T1-06", "exp2b60", "alternative", "ci"))` pp (anchor pseudomedian `r fmt_est_ci(t1_raw("T1-06", "exp2b60", "anchor", "estimate"), t1_raw("T1-06", "exp2b60", "anchor", "ci"))` pp). <!-- allow-num: 3, 40%, 60% -->
 
-In `T1-07` [@simonsohn2018; @lind2010], the anchor quadratic `brms` refit on `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "n"))` participant-by-streak cells converged cleanly (max $\hat{R} = `r fmt_num(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "max_rhat"), 4)`$, min bulk ESS `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "min_bulk"))`, min tail ESS `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "min_tail"))`, `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "divergences"))` divergences), giving quadratic term `r fmt_est_cri(t1_val("T1-07", "two_lines", "anchor", "coefficients", "IstreakE2", "estimate"), t1_val("T1-07", "two_lines", "anchor", "coefficients", "IstreakE2", "ci"))`, linear term `r fmt_est_cri(t1_val("T1-07", "two_lines", "anchor", "coefficients", "streak", "estimate"), t1_val("T1-07", "two_lines", "anchor", "coefficients", "streak", "ci"))`, and vertex `r fmt_num(t1_val("T1-07", "two_lines", "anchor", "vertex"))` (locked knot $x_c = `r fmt_int(t1_val("T1-07", "two_lines", "breakpoint"))`$). The primary two-lines model fitted `repetition ~ 1 + xlow + xhigh + high + (1 + xlow + xhigh | subject)` with lower arm `xlow = (streak − x_c)·1[streak < x_c]`, upper arm `xhigh = (streak − x_c)·1[streak ≥ x_c]`, and level-change indicator `high = 1[streak ≥ x_c]` permitting a discontinuity at $x_c$. It passed all convergence gates ($\hat{R} \le 1.01$, bulk and tail ESS $\ge 400$, zero divergences; observed max $\hat{R} = `r fmt_num(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "max_rhat"), 4)`$, min bulk ESS `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "min_bulk"))`, min tail ESS `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "min_tail"))`, `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "divergences"))` divergences; Fallback F1 unused), yielding lower slope `r fmt_est_cri(t1_val("T1-07", "two_lines", "alternative", "coefficients", "xlow", "estimate"), t1_val("T1-07", "two_lines", "alternative", "coefficients", "xlow", "ci"))`, upper slope `r fmt_est_cri(t1_val("T1-07", "two_lines", "alternative", "coefficients", "xhigh", "estimate"), t1_val("T1-07", "two_lines", "alternative", "coefficients", "xhigh", "ci"))`, and level step `r fmt_est_cri(t1_val("T1-07", "two_lines", "alternative", "coefficients", "high", "estimate"), t1_val("T1-07", "two_lines", "alternative", "coefficients", "high", "ci"))` pp (trial-level CR2: lower `r fmt_est_ci(t1_val("T1-07", "two_lines", "trial", "xlow", "estimate"), t1_val("T1-07", "two_lines", "trial", "xlow", "ci"))`, upper `r fmt_est_ci(t1_val("T1-07", "two_lines", "trial", "xhigh", "estimate"), t1_val("T1-07", "two_lines", "trial", "xhigh", "ci"))`, $p$ `r fmt_p(t1_val("T1-07", "two_lines", "trial", "xhigh", "p"))`). Sensitivity fits at $x_c = 4$ gave lower `r fmt_est_cri(t107_sens_coef(1, "xlow", "estimate"), t107_sens_coef(1, "xlow", "ci"))` and upper `r fmt_est_cri(t107_sens_coef(1, "xhigh", "estimate"), t107_sens_coef(1, "xhigh", "ci"))`; at $x_c = 6$ they gave lower `r fmt_est_cri(t107_sens_coef(2, "xlow", "estimate"), t107_sens_coef(2, "xlow", "ci"))` and upper `r fmt_est_cri(t107_sens_coef(2, "xhigh", "estimate"), t107_sens_coef(2, "xhigh", "ci"))`. The upper arm comprised `r fmt_int(t1_val("T1-07", "two_lines", "upper_arm_trials"))` trials at streak $\ge 5$, including `r fmt_int(t1_val("T1-07", "two_lines", "above_breakpoint_trials"))` trials strictly above 5. <!-- allow-num: 1, 1.01, 4, 5, 6, 400 -->
+In `T1-07` [@simonsohn2018; @lind2010], the anchor quadratic `brms` refit on `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "n"))` participant-by-streak cells converged cleanly (max $\hat{R} = `r fmt_num(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "max_rhat"), 4)`$, min bulk ESS `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "min_bulk"))`, min tail ESS `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "min_tail"))`, `r fmt_int(t1_val("T1-07", "two_lines", "anchor", "diagnostics", "divergences"))` divergences), giving quadratic term `r fmt_est_cri(t1_val("T1-07", "two_lines", "anchor", "coefficients", "IstreakE2", "estimate"), t1_val("T1-07", "two_lines", "anchor", "coefficients", "IstreakE2", "ci"))`, linear term `r fmt_est_cri(t1_val("T1-07", "two_lines", "anchor", "coefficients", "streak", "estimate"), t1_val("T1-07", "two_lines", "anchor", "coefficients", "streak", "ci"))`, and vertex `r fmt_num(t1_val("T1-07", "two_lines", "anchor", "vertex"))` (locked knot $x_c = `r fmt_int(t1_val("T1-07", "two_lines", "breakpoint"))`$). The primary two-lines model fitted `repetition ~ 1 + xlow + xhigh + high + (1 + xlow + xhigh | subject)` with lower arm `xlow = (streak − x_c)·1[streak < x_c]`, upper arm `xhigh = (streak − x_c)·1[streak ≥ x_c]`, and level-change indicator `high = 1[streak ≥ x_c]` permitting a discontinuity at $x_c$. It passed all convergence gates ($\hat{R} \le 1.01$, bulk and tail ESS $\ge 400$, zero divergences; observed max $\hat{R} = `r fmt_num(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "max_rhat"), 4)`$, min bulk ESS `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "min_bulk"))`, min tail ESS `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "min_tail"))`, `r fmt_int(t1_val("T1-07", "two_lines", "alternative", "diagnostics", "divergences"))` divergences; Fallback F1 unused), yielding lower slope `r fmt_est_cri(t1_val("T1-07", "two_lines", "alternative", "coefficients", "xlow", "estimate"), t1_val("T1-07", "two_lines", "alternative", "coefficients", "xlow", "ci"))`, upper slope `r fmt_est_cri(t1_val("T1-07", "two_lines", "alternative", "coefficients", "xhigh", "estimate"), t1_val("T1-07", "two_lines", "alternative", "coefficients", "xhigh", "ci"))`, and level step `r fmt_est_cri(t1_val("T1-07", "two_lines", "alternative", "coefficients", "high", "estimate"), t1_val("T1-07", "two_lines", "alternative", "coefficients", "high", "ci"))` pp (trial-level CR2: lower `r fmt_est_ci(t1_val("T1-07", "two_lines", "trial", "xlow", "estimate"), t1_val("T1-07", "two_lines", "trial", "xlow", "ci"))`, upper `r fmt_est_ci(t1_val("T1-07", "two_lines", "trial", "xhigh", "estimate"), t1_val("T1-07", "two_lines", "trial", "xhigh", "ci"))`, $p$ `r fmt_p(t1_val("T1-07", "two_lines", "trial", "xhigh", "p"))`). Sensitivity fits at $x_c = 4$ gave lower `r fmt_est_cri(t107_sens_coef(1, "xlow", "estimate"), t107_sens_coef(1, "xlow", "ci"))` and upper `r fmt_est_cri(t107_sens_coef(1, "xhigh", "estimate"), t107_sens_coef(1, "xhigh", "ci"))`; at $x_c = 6$ they gave lower `r fmt_est_cri(t107_sens_coef(2, "xlow", "estimate"), t107_sens_coef(2, "xlow", "ci"))` and upper `r fmt_est_cri(t107_sens_coef(2, "xhigh", "estimate"), t107_sens_coef(2, "xhigh", "ci"))`. The upper arm comprised `r fmt_int(t1_val("T1-07", "two_lines", "upper_arm_trials"))` trials at streak $\ge 5$, including `r fmt_int(t1_val("T1-07", "two_lines", "above_breakpoint_trials"))` trials strictly above 5. The two-lines model therefore supports opposite-signed slopes at the registered breakpoint, but the rising arm is sparse (`r fmt_pct(t1_val("T1-07", "two_lines", "above_breakpoint_trials") / t1_val("T1-07", "two_lines", "trials"))` of trials lie above the breakpoint) and its credible interval includes zero when the breakpoint is moved to 4. <!-- allow-num: 1, 1.01, 4, 5, 6, 400 -->
 
 ### Streak-Restricted Estimates and Trial-Level Slopes (T1-08)
 
@@ -214,16 +220,16 @@ show_table(build_tbl_t108_supp())
 Streak-of-two-or-more participant analyses (`Streak ≥ 2` columns) and auxiliary all-trial fixed-effects linear streak slopes (`n = 2,700` trials, `150` clusters per experiment, including streak-1 singletons) across all five experiments (`T1-08`). <!-- allow-num: 1, 2, 150, 2,700 -->
 :::
 
-```{=typst}
-#set page(flipped: false)
-```
-
 # D. Retrospective Diagnostics and Post-Lock Triage {.unnumbered #sec-supp-tier2}
+
+```{=typst}
+#block(width: 17cm)[
+```
 
 Four retrospective Tier 2 diagnostic tickets were opened after registration (`T2-01`–`T2-04`); none alters any registered claim rating. @stbl-tier2 summarises their triggers, statuses, and findings. <!-- allow-num: 2 -->
 
 ```{=typst}
-#set page(flipped: true)
+]
 ```
 
 ::: {#stbl-tier2}
@@ -268,16 +274,17 @@ show_table(build_tbl_px_supp())
 Post-lock triage of the ten external review candidates (`PX-01`–`PX-10`) quarantined from pre-registration planning. <!-- allow-num: 01, 10 -->
 :::
 
-```{=typst}
-#set page(flipped: false)
-```
-
 # E. External Review Audit, Proposals Not Run, and Dissent {.unnumbered #sec-supp-considered}
+
+```{=typst}
+#block(width: 17cm)[
+```
 
 An automated external paper-only review (ReviScope `r m$rev_engine`, social-psychology profile, reviewer `r m$rev_reviewer` and verifier `r m$rev_verifier`) was executed online on the published article and preregistrations, and audited post-run by an independent tool-call blinding auditor (`gemini-4-neon`) across all `r fmt_int(m$rev_tool_calls)` recorded tool calls. Although the shared upstream study-mapping stage remained clean (shared stage contamination = false), four verification stages queried the OSF API and read Xiang et al.'s released R scripts and CSV file listings without documented retrieval of participant data (classifying `r fmt_int(m$rev_data_aware)` of `r fmt_int(m$rev_total)` findings as data-aware), and generating review stages received search results referencing @choi2026 with truncated previews (classifying the remaining `r fmt_int(m$rev_ambiguous)` findings as ambiguous). Consequently, `r fmt_int(m$rev_prelock)` external candidates entered pre-registration planning; the top `r fmt_int(m$rev_postlock)` were routed to post-lock diagnostic triage (@stbl-px), and `r fmt_int(m$rev_beyond)` fell beyond the ten-candidate post-lock cap. Separately, prior-knowledge intake was enabled (blind to prior = false), making published summaries of @vandenberg2026, @choi2026, and @banki2026 available before registration; checks derived from that literature are marked prior-informed in @stbl-origin, whereas checks classified as outcome-blind drew solely on the original article, scripts, and preregistrations without relying on those summaries. <!-- allow-num: 4 -->
 
 ```{=typst}
-#set page(flipped: true)
+]
+#pagebreak(weak: true)
 ```
 
 ::: {#stbl-origin}
@@ -304,16 +311,16 @@ show_table(build_tbl_dissent_supp())
 Recorded methodological disagreements during plan synthesis and their resolutions.
 :::
 
-```{=typst}
-#set page(flipped: false)
-```
-
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
+
+```{=typst}
+#block(width: 17cm)[
+```
 
 All computational analyses ran in R 4.5.3 on Linux (`r m$host_system`, `r m$host_cores` cores, `r m$host_ram` GiB RAM) with `r fmt_int(m$n_packages)` packages pinned to the 5 June 2025 Posit Package Manager CRAN snapshot (the article's online publication date; system R 4.6.1 could not compile the snapshot's `rlang`, so R 4.5.3 preserved historical versions). Quarto `r m$quarto_ver` and Typst `r m$typst_ver` rendered all outputs from saved JSON files without refitting any model. @stbl-models lists every AI pipeline role, provider, model, effort setting, current execution status (distinguishing completed work from scheduled downstream steps, while human sponsor attestations remain separate and unsigned in the main text), and CRediT contribution; @stbl-credit aggregates CRediT contributions by model; and @stbl-packages lists all pinned analysis packages. <!-- allow-num: 4.5.3, 4.6.1, 5 -->
 
 ```{=typst}
-#set page(flipped: true)
+]
 ```
 
 ::: {#stbl-models}

@@ -2977,13 +2977,13 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 8%">
-<col style="width: 5%">
-<col style="width: 5%">
-<col style="width: 5%">
-<col style="width: 11%">
-<col style="width: 45%">
+<col style="width: 20%">
+<col style="width: 10%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 14%">
+<col style="width: 32%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3004,7 +3004,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
+<td style="text-align: left;">Recruitment and response-quality logs; raw trial responses</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Experiment 1b (50/50 choices)</td>
@@ -3013,7 +3013,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
+<td style="text-align: left;">Recruitment and response-quality logs; raw trial responses</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Experiment 2a (60/40 judgements)</td>
@@ -3022,7 +3022,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
+<td style="text-align: left;">Recruitment and response-quality logs; raw trial responses</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Experiment 2b (60/40 choices)</td>
@@ -3031,7 +3031,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
+<td style="text-align: left;">Recruitment and response-quality logs; raw trial responses</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Experiment 3 (Rao–Hastie judgements)</td>
@@ -3040,7 +3040,7 @@ Table S 7: Sample flow and data-coverage boundary across all released datasets.
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">2,700</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: left;">Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses</td>
+<td style="text-align: left;">Recruitment and response-quality logs; raw trial responses</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Rao &amp; Hastie (2023) Study 2A bingo50</td>
@@ -3071,14 +3071,14 @@ Table S 8: Summary of numerical agreement, diagnostic flags, and unavailable so
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 18%">
+<col style="width: 16%">
 <col style="width: 7%">
 <col style="width: 10%">
 <col style="width: 16%">
 <col style="width: 10%">
 <col style="width: 13%">
-<col style="width: 10%">
-<col style="width: 12%">
+<col style="width: 11%">
+<col style="width: 13%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3094,7 +3094,7 @@ Table S 8: Summary of numerical agreement, diagnostic flags, and unavailable so
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Paper vs. original R code</td>
+<td style="text-align: left;">Paper vs. original code</td>
 <td style="text-align: left;">88</td>
 <td style="text-align: left;">88</td>
 <td style="text-align: left;">88</td>
@@ -3104,7 +3104,7 @@ Table S 8: Summary of numerical agreement, diagnostic flags, and unavailable so
 <td style="text-align: left;">3</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Paper vs. independent recode</td>
+<td style="text-align: left;">Paper vs. recode</td>
 <td style="text-align: left;">91</td>
 <td style="text-align: left;">81</td>
 <td style="text-align: left;">90</td>
@@ -3114,7 +3114,7 @@ Table S 8: Summary of numerical agreement, diagnostic flags, and unavailable so
 <td style="text-align: left;">0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Original R code vs. recode</td>
+<td style="text-align: left;">Original code vs. recode</td>
 <td style="text-align: left;">88</td>
 <td style="text-align: left;">77</td>
 <td style="text-align: left;">88</td>
@@ -3130,6 +3130,7 @@ Table S 8: Summary of numerical agreement, diagnostic flags, and unavailable so
 </div>
 </figure>
 </div>
+<p>Two misprints fall outside the checked statistics and affect no conclusion. In Table 1 of <span class="citation" data-cites="xiang2025">Xiang et al. (<a href="#ref-xiang2025" role="doc-biblioref">2025</a>)</span> (journal p. 458), the upper credible bound of Experiment 1b’s linear streak slope is printed as positive although the estimate and lower bound are negative (probably a missing minus sign; the refit upper bound is −10.22). Experiment 1’s compensation sentence refers to “eight trials” rather than 18 (journal p. 453). <!-- allow-num: 1, 18 --></p>
 <div id="stbl-concordance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3815,7 +3816,7 @@ Table S 9: Complete value-by-value concordance of all 91 reported targets again
 <td style="text-align: left;">150</td>
 <td style="text-align: left;">source record unavailable</td>
 <td style="text-align: left;">Exact</td>
-<td style="text-align: left;">The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.</td>
+<td style="text-align: left;">The release contains completed trials but no recruitment records. The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">n-e1-results: sample size per experiment stated in Experiments 1a and 1b Results</td>
@@ -3842,7 +3843,7 @@ Table S 9: Complete value-by-value concordance of all 91 reported targets again
 <td style="text-align: left;">150</td>
 <td style="text-align: left;">source record unavailable</td>
 <td style="text-align: left;">Exact</td>
-<td style="text-align: left;">The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.</td>
+<td style="text-align: left;">The release contains completed trials but no recruitment records. The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">n-e3-method: participants recruited for Experiment 3, Method</td>
@@ -3851,7 +3852,7 @@ Table S 9: Complete value-by-value concordance of all 91 reported targets again
 <td style="text-align: left;">150</td>
 <td style="text-align: left;">source record unavailable</td>
 <td style="text-align: left;">Exact</td>
-<td style="text-align: left;">The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.</td>
+<td style="text-align: left;">The release contains completed trials but no recruitment records. The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">n-per-exp-intro-p3: participants per experiment, Experiments 1a and 1b introductory text</td>
@@ -4555,7 +4556,7 @@ Table S 11: Per-condition sampling-family results (<code>T1-01</code>), integra
 <section id="exact-median-intervals-t1-06-and-two-lines-u-shape-test-t1-07" class="level3">
 <h3 class="anchored" data-anchor-id="exact-median-intervals-t1-06-and-two-lines-u-shape-test-t1-07">Exact Median Intervals (T1-06) and Two-Lines U-Shape Test (T1-07)</h3>
 <p>In <code>T1-06</code>, order-statistic 95% intervals used rank index <span class="math inline">\(k = 63\)</span> out of <span class="math inline">\(n = 150\)</span> (exact coverage 95.91%), expressed as benchmark minus value (positive = gambler’s fallacy) with 10,000 bootstrap resamples (seed 606): Experiment 1b median 11.11, 95% CI [5.56, 11.11] pp (benchmark-difference CI [1.39, 6.94]), Experiment 2b 40% median 22.58, 95% CI [17.78, 27.50] pp (benchmark-difference CI [8.08, 15.79]), Experiment 3 median 0.33, 95% CI [0.11, 1.83] pp (benchmark-difference CI [−0.63, 0.71]), and descriptive Experiment 2b 60% median 10.00, 95% CI [0.00, 13.85] pp (anchor pseudomedian 1.88, 95% CI [−2.50, 8.35] pp). <!-- allow-num: 3, 40%, 60% --></p>
-<p>In <code>T1-07</code> <span class="citation" data-cites="simonsohn2018 lind2010">(<a href="#ref-lind2010" role="doc-biblioref">Lind &amp; Mehlum, 2010</a>; <a href="#ref-simonsohn2018" role="doc-biblioref">Simonsohn, 2018</a>)</span>, the anchor quadratic <code>brms</code> refit on 690 participant-by-streak cells converged cleanly (max <span class="math inline">\(\hat{R} = 1.0084\)</span>, min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CrI [0.83, 2.30], linear term −15.85, 95% CrI [−21.37, −10.22], and vertex 5.03 (locked knot <span class="math inline">\(x_c = 5\)</span>). The primary two-lines model fitted <code>repetition ~ 1 + xlow + xhigh + high + (1 + xlow + xhigh | subject)</code> with lower arm <code>xlow = (streak − x_c)·1[streak &lt; x_c]</code>, upper arm <code>xhigh = (streak − x_c)·1[streak ≥ x_c]</code>, and level-change indicator <code>high = 1[streak ≥ x_c]</code> permitting a discontinuity at <span class="math inline">\(x_c\)</span>. It passed all convergence gates (<span class="math inline">\(\hat{R} \le 1.01\)</span>, bulk and tail ESS <span class="math inline">\(\ge 400\)</span>, zero divergences; observed max <span class="math inline">\(\hat{R} = 1.0042\)</span>, min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CrI [−9.95, −4.94], upper slope 7.54, 95% CrI [1.32, 13.70], and level step 1.02, 95% CrI [−8.08, 10.20] pp (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], <span class="math inline">\(p\)</span> = .014). Sensitivity fits at <span class="math inline">\(x_c = 4\)</span> gave lower −9.17, 95% CrI [−12.66, −5.67] and upper 1.64, 95% CrI [−2.47, 5.64]; at <span class="math inline">\(x_c = 6\)</span> they gave lower −6.95, 95% CrI [−9.11, −4.87] and upper 18.30, 95% CrI [6.61, 30.21]. The upper arm comprised 183 trials at streak <span class="math inline">\(\ge 5\)</span>, including 93 trials strictly above 5. <!-- allow-num: 1, 1.01, 4, 5, 6, 400 --></p>
+<p>In <code>T1-07</code> <span class="citation" data-cites="simonsohn2018 lind2010">(<a href="#ref-lind2010" role="doc-biblioref">Lind &amp; Mehlum, 2010</a>; <a href="#ref-simonsohn2018" role="doc-biblioref">Simonsohn, 2018</a>)</span>, the anchor quadratic <code>brms</code> refit on 690 participant-by-streak cells converged cleanly (max <span class="math inline">\(\hat{R} = 1.0084\)</span>, min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CrI [0.83, 2.30], linear term −15.85, 95% CrI [−21.37, −10.22], and vertex 5.03 (locked knot <span class="math inline">\(x_c = 5\)</span>). The primary two-lines model fitted <code>repetition ~ 1 + xlow + xhigh + high + (1 + xlow + xhigh | subject)</code> with lower arm <code>xlow = (streak − x_c)·1[streak &lt; x_c]</code>, upper arm <code>xhigh = (streak − x_c)·1[streak ≥ x_c]</code>, and level-change indicator <code>high = 1[streak ≥ x_c]</code> permitting a discontinuity at <span class="math inline">\(x_c\)</span>. It passed all convergence gates (<span class="math inline">\(\hat{R} \le 1.01\)</span>, bulk and tail ESS <span class="math inline">\(\ge 400\)</span>, zero divergences; observed max <span class="math inline">\(\hat{R} = 1.0042\)</span>, min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CrI [−9.95, −4.94], upper slope 7.54, 95% CrI [1.32, 13.70], and level step 1.02, 95% CrI [−8.08, 10.20] pp (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], <span class="math inline">\(p\)</span> = .014). Sensitivity fits at <span class="math inline">\(x_c = 4\)</span> gave lower −9.17, 95% CrI [−12.66, −5.67] and upper 1.64, 95% CrI [−2.47, 5.64]; at <span class="math inline">\(x_c = 6\)</span> they gave lower −6.95, 95% CrI [−9.11, −4.87] and upper 18.30, 95% CrI [6.61, 30.21]. The upper arm comprised 183 trials at streak <span class="math inline">\(\ge 5\)</span>, including 93 trials strictly above 5. The two-lines model therefore supports opposite-signed slopes at the registered breakpoint, but the rising arm is sparse (3.4% of trials lie above the breakpoint) and its credible interval includes zero when the breakpoint is moved to 4. <!-- allow-num: 1, 1.01, 4, 5, 6, 400 --></p>
 </section>
 <section id="streak-restricted-estimates-and-trial-level-slopes-t1-08" class="level3">
 <h3 class="anchored" data-anchor-id="streak-restricted-estimates-and-trial-level-slopes-t1-08">Streak-Restricted Estimates and Trial-Level Slopes (T1-08)</h3>
@@ -4597,7 +4598,7 @@ Table S 12: Streak-of-two-or-more participant analyses (<code>Streak ≥ 2</cod
 <td style="text-align: left;">150 (0)</td>
 <td style="text-align: left;">1,348</td>
 <td style="text-align: left;">−1.70</td>
-<td style="text-align: left;">= .027</td>
+<td style="text-align: left;">.027</td>
 <td style="text-align: left;">0.76</td>
 <td style="text-align: left;">−0.17 [−0.32, 0.00]</td>
 <td style="text-align: left;">−0.66 [−1.61, 0.28], p = .166</td>
@@ -4637,7 +4638,7 @@ Table S 12: Streak-of-two-or-more participant analyses (<code>Streak ≥ 2</cod
 <td style="text-align: left;">150 (0)</td>
 <td style="text-align: left;">900</td>
 <td style="text-align: left;">−3.21</td>
-<td style="text-align: left;">= .021</td>
+<td style="text-align: left;">.021</td>
 <td style="text-align: left;">1.16</td>
 <td style="text-align: left;">−0.18 [−0.34, −0.02]</td>
 <td style="text-align: left;">−0.35 [−1.22, 0.53], p = .432</td>
@@ -5301,7 +5302,7 @@ Table S 19: AI models, providers, effort settings, execution status, and CRediT
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-fable-5-2</td>
 <td style="text-align: left;">high</td>
-<td style="text-align: left;">Scheduled</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">Writing – review &amp; editing (direct subtractive editorial polish)</td>
 </tr>
 <tr class="even">

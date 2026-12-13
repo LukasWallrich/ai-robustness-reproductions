@@ -86,6 +86,15 @@ fmt_est_cri <- function(estimate, lo, hi = NULL, digits = 2L, level = 95) {
   paste0(fmt_num(estimate, digits), ", ", level, "% CrI [", fmt_num(lo, digits), ", ", fmt_num(hi, digits), "]")
 }
 
+# Printed Bayes-factor inequalities (e.g. "BF10 > 1,000") shown with the subscript used elsewhere.
+orig_bf <- function(id) sub("BF10", "BF₁₀", orig_val(id), fixed = TRUE)
+
+# Keep "BF = x", "p = x" and "a × 10^b" on one line inside narrow table cells.
+nb_stats <- function(x) {
+  x <- gsub("(BF[₀₁]+|p) ([=<>≤≥]) ", "\\1\u00a0\\2\u00a0", x)
+  gsub(" × ", "\u00a0×\u00a0", x, fixed = TRUE)
+}
+
 clean_snake <- function(x) {
   x <- as.character(x)
   x <- gsub("does_not_hold", "does not hold", x, fixed = TRUE)
@@ -142,24 +151,24 @@ build_tbl_plan_main <- function() {
       "Longer streaks†"
     ),
     `Assumption tested` = c(
-      "Choice mapping tested at one base-rate cutoff and one tie draw",
+      "Choice mapping tested at one true-rate cutoff and one tie draw",
       "Absence read from an unreported default Cauchy prior",
       "Separate 60% and 40% tests isolate reversal bias from colour preference",
-      "Exp. 3 vs. 1a judged from a Wilcoxon p value without a Bayes factor",
+      "Exp. 3 vs. 1a judged from a Wilcoxon p value alone",
       "Exp. 3 vs. 1a gap reflects response change, not streak-length mix",
       "Signed-rank test describes the literal median under skew",
       "Positive quadratic term establishes a U-shaped curve in Exp. 1b",
       "All-trial average captures responses to runs despite length-1 trials"
     ),
     `Analytical change` = c(
-      "Evaluate k in {1, 2, 5, 10, 20, ∞} (50% limit) over 1,000 draws",
-      "Use replication prior from Rao and Hastie's (2023) bingo data",
-      "Average each participant's 60% and 40% deviations so preference cancels",
+      "Test six stopping thresholds, including the 50% limit, over 1,000 draws",
+      "Use a replication prior from Rao and Hastie's bingo data",
+      "Average each participant's two colour deviations so preference cancels",
       "Apply the authors' default Bayesian two-sample t test",
       "Reweight Exp. 3 to Exp. 1a's streak 1–7 mix; check identical sequences",
       "Compute sample median and distribution-free 95% interval",
-      "Fit Bayesian two-lines regression at the quadratic vertex knot",
-      "Restrict to streaks of two or more; check trial-level streak slopes"
+      "Fit a Bayesian two-lines model at the quadratic's vertex",
+      "Restrict to streaks of two or more"
     ),
     Role = c(
       "Primary", "Primary", "Primary", "Primary",
@@ -171,7 +180,7 @@ build_tbl_plan_main <- function() {
 }
 
 build_tbl_results_main <- function() {
-  data.frame(
+  out <- data.frame(
     Comparison = c(
       "Exp. 2a judgements (60/40)",
       "Exp. 2b choices (60/40)",
@@ -197,7 +206,7 @@ build_tbl_results_main <- function() {
       ),
       paste0(
         "40%: ", fmt_num(t1_val("T1-03", "exp2b_common", "anchor", "mean")),
-        " (", orig_val("e2b40_bf10"), "); ",
+        " (", orig_bf("e2b40_bf10"), "); ",
         "60%: ", fmt_num(t1_val("T1-03", "exp2b_common", "anchor60", "mean")),
         " (", fmt_bf01(t1_val("T1-03", "exp2b_common", "anchor60", "bf10")), ")"
       ),
@@ -242,6 +251,8 @@ build_tbl_results_main <- function() {
     check.names = FALSE,
     stringsAsFactors = FALSE
   )
+  out[] <- lapply(out, nb_stats)
+  out
 }
 
 # ---- Supplement helpers ----
@@ -365,11 +376,11 @@ build_tbl_sample_supp <- function() {
     `Total trials` = c("2,700", "2,700", "2,700", "2,700", "2,700", "1,008"),
     `Missing fields (released)` = rep("0", 6),
     `Unreleased source records` = c(
-      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
-      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
-      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
-      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
-      "Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses",
+      "Recruitment and response-quality logs; raw trial responses",
+      "Recruitment and response-quality logs; raw trial responses",
+      "Recruitment and response-quality logs; raw trial responses",
+      "Recruitment and response-quality logs; raw trial responses",
+      "Recruitment and response-quality logs; raw trial responses",
       "Unknown-rate conditions (not used in focal claims)"
     ),
     check.names = FALSE,
@@ -379,9 +390,9 @@ build_tbl_sample_supp <- function() {
 
 build_tbl_conc_summary_supp <- function(m) {
   pair_labels <- c(
-    paper_vs_anchor = "Paper vs. original R code",
-    paper_vs_recode = "Paper vs. independent recode",
-    anchor_vs_recode = "Original R code vs. recode"
+    paper_vs_anchor = "Paper vs. original code",
+    paper_vs_recode = "Paper vs. recode",
+    anchor_vs_recode = "Original code vs. recode"
   )
   do.call(rbind, lapply(names(pair_labels), function(p) {
     s <- m$concordance$summary[[p]]
@@ -404,6 +415,7 @@ build_tbl_conc_summary_supp <- function(m) {
 build_tbl_concordance_supp <- function() {
   df <- tbl_concordance()
   df$Value <- gsub("_", "-", df$Value, fixed = TRUE)
+  df[["Attributed cause"]] <- gsub(".; ", ". ", df[["Attributed cause"]], fixed = TRUE)
   df
 }
 
@@ -522,7 +534,7 @@ build_tbl_t108_supp <- function() {
       `Streak ≥ 2 N (dropped)` = paste0(c0$alternative$n, " (", c0$dropped, ")"),
       `Streak ≥ 2 trials` = fmt_int(c0$selected_trials),
       `Mean dev. (pp)` = fmt_num(c0$alternative$mean),
-      `Wilcoxon p` = fmt_p(c0$alternative$wilcoxon$p),
+      `Wilcoxon p` = sub("^= ", "", fmt_p(c0$alternative$wilcoxon$p)),
       `Default BF10` = fmt_bf_any(c0$alternative$bf10),
       `Delta (95% CrI)` = paste0(fmt_num(c0$alternative$delta), " ", fmt_ci(c0$alternative$delta_ci)),
       `All-trial FE slope (pp/step, 95% CI)` = paste0(

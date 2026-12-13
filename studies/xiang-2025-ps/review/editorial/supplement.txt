@@ -683,7 +683,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
+Recruitment and response-quality logs; raw trial responses
 
 Experiment 1b (50/50 choices)
 
@@ -697,7 +697,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
+Recruitment and response-quality logs; raw trial responses
 
 Experiment 2a (60/40 judgements)
 
@@ -711,7 +711,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
+Recruitment and response-quality logs; raw trial responses
 
 Experiment 2b (60/40 choices)
 
@@ -725,7 +725,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
+Recruitment and response-quality logs; raw trial responses
 
 Experiment 3 (Rao–Hastie judgements)
 
@@ -739,7 +739,7 @@ Unavailable
 
 0
 
-Enrolment, dropout, timing, comprehension attempts, attention checks, raw pre-recoded trial responses
+Recruitment and response-quality logs; raw trial responses
 
 Rao & Hastie (2023) Study 2A bingo50
 
@@ -777,7 +777,7 @@ Diagnostic flags
 
 Unavailable records
 
-Paper vs. original R code
+Paper vs. original code
 
 88
 
@@ -793,7 +793,7 @@ Paper vs. original R code
 
 3
 
-Paper vs. independent recode
+Paper vs. recode
 
 91
 
@@ -809,7 +809,7 @@ Paper vs. independent recode
 
 0
 
-Original R code vs. recode
+Original code vs. recode
 
 88
 
@@ -824,6 +824,8 @@ Original R code vs. recode
 0
 
 3
+
+Two misprints fall outside the checked statistics and affect no conclusion. In Table 1 of Xiang et al. (2025) (journal p. 458), the upper credible bound of Experiment 1b’s linear streak slope is printed as positive although the estimate and lower bound are negative (probably a missing minus sign; the refit upper bound is −10.22). Experiment 1’s compensation sentence refers to “eight trials” rather than 18 (journal p. 453). 
 
 Table S 9: Complete value-by-value concordance of all 91 reported targets against the unmodified original R scripts and the independent recode. Status “Exact” follows the rubric tolerance rule (within printed rounding, or within printed rounding plus \(3 \times \text{MCSE}\) for stochastic quantities such as thr1-bf10); Table S 8 partitions printed-precision versus tolerance-only matches. 
 
@@ -1861,7 +1863,7 @@ source record unavailable
 
 Exact
 
-The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
+The release contains completed trials but no recruitment records. The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
 
 n-e1-results: sample size per experiment stated in Experiments 1a and 1b Results
 
@@ -1903,7 +1905,7 @@ source record unavailable
 
 Exact
 
-The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
+The release contains completed trials but no recruitment records. The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
 
 n-e3-method: participants recruited for Experiment 3, Method
 
@@ -1917,7 +1919,7 @@ source record unavailable
 
 Exact
 
-The release contains completed trials but no recruitment records.; The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
+The release contains completed trials but no recruitment records. The recode uses completer counts as proxies for recruitment. The anchor leaves recruitment unverified.
 
 n-per-exp-intro-p3: participants per experiment, Experiments 1a and 1b introductory text
 
@@ -2925,7 +2927,7 @@ Exact Median Intervals (T1-06) and Two-Lines U-Shape Test (T1-07)
 
 In T1-06, order-statistic 95% intervals used rank index \(k = 63\) out of \(n = 150\) (exact coverage 95.91%), expressed as benchmark minus value (positive = gambler’s fallacy) with 10,000 bootstrap resamples (seed 606): Experiment 1b median 11.11, 95% CI [5.56, 11.11] pp (benchmark-difference CI [1.39, 6.94]), Experiment 2b 40% median 22.58, 95% CI [17.78, 27.50] pp (benchmark-difference CI [8.08, 15.79]), Experiment 3 median 0.33, 95% CI [0.11, 1.83] pp (benchmark-difference CI [−0.63, 0.71]), and descriptive Experiment 2b 60% median 10.00, 95% CI [0.00, 13.85] pp (anchor pseudomedian 1.88, 95% CI [−2.50, 8.35] pp). 
 
-In T1-07 (Lind & Mehlum, 2010; Simonsohn, 2018), the anchor quadratic brms refit on 690 participant-by-streak cells converged cleanly (max \(\hat{R} = 1.0084\), min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CrI [0.83, 2.30], linear term −15.85, 95% CrI [−21.37, −10.22], and vertex 5.03 (locked knot \(x_c = 5\)). The primary two-lines model fitted repetition ~ 1 + xlow + xhigh + high + (1 + xlow + xhigh | subject) with lower arm xlow = (streak − x_c)·1[streak < x_c], upper arm xhigh = (streak − x_c)·1[streak ≥ x_c], and level-change indicator high = 1[streak ≥ x_c] permitting a discontinuity at \(x_c\). It passed all convergence gates (\(\hat{R} \le 1.01\), bulk and tail ESS \(\ge 400\), zero divergences; observed max \(\hat{R} = 1.0042\), min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CrI [−9.95, −4.94], upper slope 7.54, 95% CrI [1.32, 13.70], and level step 1.02, 95% CrI [−8.08, 10.20] pp (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], \(p\) = .014). Sensitivity fits at \(x_c = 4\) gave lower −9.17, 95% CrI [−12.66, −5.67] and upper 1.64, 95% CrI [−2.47, 5.64]; at \(x_c = 6\) they gave lower −6.95, 95% CrI [−9.11, −4.87] and upper 18.30, 95% CrI [6.61, 30.21]. The upper arm comprised 183 trials at streak \(\ge 5\), including 93 trials strictly above 5. 
+In T1-07 (Lind & Mehlum, 2010; Simonsohn, 2018), the anchor quadratic brms refit on 690 participant-by-streak cells converged cleanly (max \(\hat{R} = 1.0084\), min bulk ESS 486, min tail ESS 770, 0 divergences), giving quadratic term 1.58, 95% CrI [0.83, 2.30], linear term −15.85, 95% CrI [−21.37, −10.22], and vertex 5.03 (locked knot \(x_c = 5\)). The primary two-lines model fitted repetition ~ 1 + xlow + xhigh + high + (1 + xlow + xhigh | subject) with lower arm xlow = (streak − x_c)·1[streak < x_c], upper arm xhigh = (streak − x_c)·1[streak ≥ x_c], and level-change indicator high = 1[streak ≥ x_c] permitting a discontinuity at \(x_c\). It passed all convergence gates (\(\hat{R} \le 1.01\), bulk and tail ESS \(\ge 400\), zero divergences; observed max \(\hat{R} = 1.0042\), min bulk ESS 1,404, min tail ESS 2,872, 0 divergences; Fallback F1 unused), yielding lower slope −7.48, 95% CrI [−9.95, −4.94], upper slope 7.54, 95% CrI [1.32, 13.70], and level step 1.02, 95% CrI [−8.08, 10.20] pp (trial-level CR2: lower −8.06, 95% CI [−10.93, −5.20], upper 8.34, 95% CI [1.78, 14.90], \(p\) = .014). Sensitivity fits at \(x_c = 4\) gave lower −9.17, 95% CrI [−12.66, −5.67] and upper 1.64, 95% CrI [−2.47, 5.64]; at \(x_c = 6\) they gave lower −6.95, 95% CrI [−9.11, −4.87] and upper 18.30, 95% CrI [6.61, 30.21]. The upper arm comprised 183 trials at streak \(\ge 5\), including 93 trials strictly above 5. The two-lines model therefore supports opposite-signed slopes at the registered breakpoint, but the rising arm is sparse (3.4% of trials lie above the breakpoint) and its credible interval includes zero when the breakpoint is moved to 4. 
 
 Streak-Restricted Estimates and Trial-Level Slopes (T1-08)
 
@@ -2957,7 +2959,7 @@ Exp. 1a (50/50 judgements)
 
 −1.70
 
-= .027
+.027
 
 0.76
 
@@ -3021,7 +3023,7 @@ Exp. 3 (Rao–Hastie judgements)
 
 −3.21
 
-= .021
+.021
 
 1.16
 
@@ -3695,7 +3697,7 @@ claude-fable-5-2
 
 high
 
-Scheduled
+Completed
 
 Writing – review & editing (direct subtractive editorial polish)
 
