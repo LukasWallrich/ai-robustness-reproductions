@@ -56,3 +56,18 @@ Prior knowledge was available before locking. The reversal, slope, and
 median concerns informed T1-03 and T1-06 to T1-08. New belief models and
 external participants fall outside these diagnostics. No confirmed software
 bug prompted a workaround at registration.
+
+## T2-04 · Sampling cross-check in Experiment 2
+
+The locked k = 5 minority-colour simulation misses its integrated mean by
+slightly more than three Monte Carlo standard errors. The paired bootstrap
+interval for the experiment clears the decision thresholds, so the precision
+fallback does not apply. Does an independent implementation recover that
+gap? Recreate the locked seed stream with the same file order and compute
+the minority mean as a weighted trial sum. Compare the result with the
+saved simulation, calculate the exact Bernoulli Monte Carlo standard error,
+and report a 95% Monte Carlo interval for the discrepancy. Repeat the
+mean-only diagnostic on a separate block of 1,000 seeds (800001–801000).
+This can detect aggregation errors and assess the size of simulation noise.
+It cannot prove the cause of a random fluctuation, replace the locked
+stream, or restore eligibility to the cell.
