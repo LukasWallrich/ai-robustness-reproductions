@@ -142,44 +142,44 @@ tbl_main_checks <- function() {
     list(
       id = "T1-01",
       name = "Shared vignette texts and decks",
-      assumption = "Ratings of the same text and deck are independent",
-      change = "Add crossed profile and deck random intercepts; report deck-clustered errors"
+      assumption = "Ratings of the same profile and deck are independent",
+      change = "Add crossed random intercepts for profiles and decks; report deck-clustered errors"
     ),
     list(
       id = "T1-06",
       name = "Respondent controls removed",
       assumption = "Row-wise imputed controls do not distort contrasts",
-      change = "Drop all seven respondent controls and fit once on observed ratings"
+      change = "Drop the seven respondent controls; fit once on observed ratings"
     ),
     list(
       id = "T1-05",
       name = "Ordinal model",
       assumption = "Linear model holds despite floor and ceiling clustering",
-      change = "Fit an ordinal cumulative-link model for AI vignettes mapped to rating points"
+      change = "Fit an ordinal cumulative-link model to AI vignettes, reported in rating points"
     ),
     list(
       id = "T1-02",
       name = "Intervals for claimed absences",
-      assumption = "Non-significance and omnibus power establish no difference",
-      change = "Report pooled intervals for program vs AI, male vs female name, and names vs serial"
+      assumption = "Non-significance and a general power statement establish no difference",
+      change = "Report intervals for program vs AI and for the AI naming contrasts"
     ),
     list(
       id = "T1-03",
       name = "Effects varying by agent",
-      assumption = "Performance and ranking slopes are equal across agents",
+      assumption = "Performance and ranking effects are equal across agents",
       change = "Interact every vignette factor with agent; refit AIC comparisons by maximum likelihood"
     ),
     list(
       id = "T1-04",
       name = "First vignette only",
       assumption = "Side-by-side ratings across six vignettes do not drive the human gap",
-      change = "Restrict models to each respondent's first vignette and first vignette per block"
+      change = "Restrict to each respondent's first vignette, or first per situation block"
     ),
     list(
       id = "T1-07",
       name = "Careless respondents excluded",
       assumption = "Speeding or straightlining does not dilute contrasts",
-      change = "Exclude flagged speeders and straightliners across all six of their rows"
+      change = "Exclude flagged speeders and straightliners"
     ),
     list(
       id = "T1-08",
@@ -200,33 +200,55 @@ tbl_main_checks <- function() {
   }))
 }
 
-# ---- Main-Text Table 2: Key Reanalysis Comparisons (No Figure Duplicates) ----
-tbl_main_results <- function() {
-  row_from <- function(label, spec, node) {
+# ---- Main-Text Table 2: Joint Tests of the Claimed Effect Orderings ----
+tbl_main_orderings <- function() {
+  row_from <- function(label, scope, cell) {
+    node <- t1_val("T1-08", cell, "alternative")
     data.frame(
-      Contrast = label,
-      Model = spec,
+      `Difference tested` = label,
+      Vignettes = scope,
       Estimate = fmt_num(node$estimate, 2L),
       `95% CI` = fmt_ci(node$ci, 2L),
-      p = fmt_p_val(node$p),
+      `*p*` = fmt_p_val(node$p),
       check.names = FALSE,
       stringsAsFactors = FALSE
     )
   }
   rbind(
-    row_from("Simple program minus AI (all vignettes)", "Respondent-only", t1_val("T1-02", "m1_cp_vs_ai", "anchor")),
-    row_from("Simple program minus AI (all vignettes)", "Shared texts and decks", t1_val("T1-02", "m1_cp_vs_ai", "crossed")),
-    row_from("Male minus female name (AI vignettes)", "Respondent-only", t1_val("T1-02", "m2_male_vs_female", "anchor")),
-    row_from("Male minus female name (AI vignettes)", "Shared texts and decks", t1_val("T1-02", "m2_male_vs_female", "crossed")),
-    row_from("Human names minus serial number (AI vignettes)", "Respondent-only", t1_val("T1-02", "m2_names_vs_serial", "anchor")),
-    row_from("Human names minus serial number (AI vignettes)", "Shared texts and decks", t1_val("T1-02", "m2_names_vs_serial", "crossed")),
-    row_from("Named human minus unsupervised AI", "First vignette OLS (deck-clustered CR2)", t1_val("T1-04", "first_vignette", "alternative")),
-    row_from("Human advantage minus outcome penalty", "Respondent-only (all vignettes)", t1_val("T1-08", "human_minus_outcome", "alternative")),
-    row_from("Human advantage minus bias penalty", "Respondent-only (all vignettes)", t1_val("T1-08", "human_minus_bias", "alternative")),
-    row_from("Human advantage minus twice transparency", "Respondent-only (all vignettes)", t1_val("T1-08", "human_minus_twice_transparency", "alternative")),
-    row_from("Transparency minus ranking (smallest AI gap)", "Respondent-only (AI vignettes)", t1_val("T1-08", "transparency_minus_rank_ai", "alternative")),
-    row_from("Combined performance minus combined status", "Respondent-only (all vignettes)", t1_val("T1-08", "performance_sum_minus_status_sum", "alternative"))
+    row_from("Human advantage minus outcome penalty", "All", "human_minus_outcome"),
+    row_from("Human advantage minus bias penalty", "All", "human_minus_bias"),
+    row_from("Human advantage minus twice the transparency effect", "All", "human_minus_twice_transparency"),
+    row_from("Transparency effect minus ranking effect (smallest of three AI gaps)", "AI only", "transparency_minus_rank_ai"),
+    row_from("Combined performance minus combined status", "All", "performance_sum_minus_status_sum")
   )
+}
+
+# ---- Main-Text Table 3: Claimed Absences Under Two Error Structures ----
+tbl_main_absences <- function() {
+  est_ci <- function(node) paste(fmt_num(node$estimate, 2L), fmt_ci(node$ci, 2L))
+  row_from <- function(label, cell) {
+    base <- t1_val("T1-02", cell, "anchor")
+    crossed <- t1_val("T1-02", cell, "crossed")
+    data.frame(
+      contrast = label,
+      base_est = est_ci(base),
+      base_p = fmt_p_val(base$p),
+      crossed_est = est_ci(crossed),
+      crossed_p = fmt_p_val(crossed$p),
+      stringsAsFactors = FALSE
+    )
+  }
+  out <- rbind(
+    row_from("Simple program minus AI", "m1_cp_vs_ai"),
+    row_from("Male minus female name, AI", "m2_male_vs_female"),
+    row_from("Human names minus serial number, AI", "m2_names_vs_serial")
+  )
+  names(out) <- c(
+    "Contrast",
+    "Respondent intercept only", "*p*",
+    "Profile and deck intercepts added", "*p*"
+  )
+  out
 }
 
 # ---- Supplement Tables (Zero snake_case in non-code cells) ----
