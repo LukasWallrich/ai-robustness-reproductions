@@ -2,7 +2,7 @@
 
 | Stage | Task | Status | Attempts | Receipts |
 |---|---|---|---:|---|
-| S1 | Intake, environment and blind packet | in_progress | 1 |  |
+| S1 | Intake, environment and blind packet | completed | 1 | intake/reconcile_report.json, data/.sealed_manifest.json |
 | S2 | Blinded Tier 1 ideation, cull, audit and lock | pending | 0 |  |
 | S3 | Computational reproduction and clean-room recode | pending | 0 |  |
 | S4 | Tier 1 and Tier 2 execution, audit and verdicts | pending | 0 |  |
