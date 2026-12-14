@@ -1,0 +1,1436 @@
+# Page numbers are PDF page numbers of intake/paper.pdf (journal page = PDF page + 1286).
+values:
+  s1_n_riskpool:
+    kind: count
+    page: 3
+    claim: C1
+    describes: Study 1 risk-pool members analysed (all genders)
+  s1_n_riskpool_male:
+    kind: count
+    page: 3
+    claim: C1
+    describes: Study 1 male risk-pool members
+  s1_n_riskpool_female:
+    kind: count
+    page: 3
+    claim: C1
+    describes: Study 1 female risk-pool members
+  s1_n_opps:
+    kind: count
+    page: 4
+    claim: C1
+    describes: Study 1 person-year opportunities to run, all risk-pool members
+  s1_n_opps_male:
+    kind: count
+    page: 4
+    claim: C1
+    describes: Study 1 person-year opportunities to run, male risk-pool members
+  s1_n_opps_female:
+    kind: count
+    page: 4
+    claim: C1
+    describes: Study 1 person-year opportunities to run, female risk-pool members
+  t2_m1_female_b:
+    kind: coef
+    page: 8
+    claim: C1
+    describes: cloglog coefficient for Female, Study 1 main model with full controls and state fixed effects
+    table: '2'
+    row: Female
+    column: b
+    model: 'Model 1: All observations'
+  t2_m1_female_se:
+    kind: se
+    page: 8
+    claim: C1
+    describes: individual-clustered standard error for Female, Study 1 main model
+    table: '2'
+    row: Female
+    column: SE
+    model: 'Model 1: All observations'
+  t2_m1_exp_b:
+    kind: coef
+    page: 8
+    claim: C1
+    describes: cloglog coefficient for Experience, Study 1 main model with full controls and state fixed effects
+    table: '2'
+    row: Experience
+    column: b
+    model: 'Model 1: All observations'
+  t2_m1_exp_se:
+    kind: se
+    page: 8
+    claim: C1
+    describes: individual-clustered standard error for Experience, Study 1 main model
+    table: '2'
+    row: Experience
+    column: SE
+    model: 'Model 1: All observations'
+  t2_m1_fxe_b:
+    kind: coef
+    page: 8
+    claim: C1
+    describes: cloglog coefficient for Female x Experience, Study 1 main model with full controls and state fixed effects
+    table: '2'
+    row: Female x Experience
+    column: b
+    model: 'Model 1: All observations'
+  t2_m1_fxe_se:
+    kind: se
+    page: 8
+    claim: C1
+    describes: individual-clustered standard error for Female x Experience, Study 1 main model
+    table: '2'
+    row: Female x Experience
+    column: SE
+    model: 'Model 1: All observations'
+  t2_m1_exp2_b:
+    kind: coef
+    page: 8
+    claim: C1
+    describes: cloglog coefficient for Experience squared, Study 1 main model with full controls and state fixed effects
+    table: '2'
+    row: Experience squared
+    column: b
+    model: 'Model 1: All observations'
+  t2_m1_exp2_se:
+    kind: se
+    page: 8
+    claim: C1
+    describes: individual-clustered standard error for Experience squared, Study 1 main model
+    table: '2'
+    row: Experience squared
+    column: SE
+    model: 'Model 1: All observations'
+  t2_m1_fxe2_b:
+    kind: coef
+    page: 8
+    claim: C1
+    describes: cloglog coefficient for Female x Experience Squared, Study 1 main model with full controls and state fixed effects
+    table: '2'
+    row: Female x Experience Squared
+    column: b
+    model: 'Model 1: All observations'
+  t2_m1_fxe2_se:
+    kind: se
+    page: 8
+    claim: C1
+    describes: individual-clustered standard error for Female x Experience Squared, Study 1 main model
+    table: '2'
+    row: Female x Experience Squared
+    column: SE
+    model: 'Model 1: All observations'
+  t2_m1_female_pstar:
+    kind: p
+    page: 8
+    claim: C1
+    describes: significance threshold indicated by the star(s) on the Female coefficient, Study 1 main model (star legend in table note)
+    table: '2'
+    row: Female
+    column: b
+    model: 'Model 1: All observations'
+  t2_m1_fxe_pstar:
+    kind: p
+    page: 8
+    claim: C1
+    describes: significance threshold indicated by the star(s) on the Female x Experience coefficient, Study 1 main model (star legend in table note)
+    table: '2'
+    row: Female x Experience
+    column: b
+    model: 'Model 1: All observations'
+  t2_m1_nobs:
+    kind: count
+    page: 8
+    claim: C1
+    describes: number of person-year observations, Study 1 main model
+    table: '2'
+    row: Number of observations
+    model: 'Model 1: All observations'
+  t2_m1_nind:
+    kind: count
+    page: 8
+    claim: C1
+    describes: number of individuals (clusters), Study 1 main model
+    table: '2'
+    row: (individuals)
+    model: 'Model 1: All observations'
+  s1_text_fxe2_p:
+    kind: p
+    page: 8
+    claim: C1
+    describes: p value in text for the Female x Experience Squared interaction, Study 1 main model
+  s1_text_fxe_p:
+    kind: p
+    page: 8
+    claim: C1
+    describes: p value in text for the linear Female x Experience interaction, Study 1 main model (first key test)
+  ta1_y01_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 1 year(s) of experience
+    table: A1
+    row: '1'
+    column: Female derivative value
+  ta1_y01_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 1 year(s) of experience
+    table: A1
+    row: '1'
+    column: Male derivative value
+  ta1_y01_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 1 year(s) of experience
+    table: A1
+    row: '1'
+    column: Standard error of difference
+  ta1_y01_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 1 year(s) of experience (star legend in table note)
+    table: A1
+    row: '1'
+    column: Standard error of difference
+  ta1_y02_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 2 year(s) of experience
+    table: A1
+    row: '2'
+    column: Female derivative value
+  ta1_y02_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 2 year(s) of experience
+    table: A1
+    row: '2'
+    column: Male derivative value
+  ta1_y02_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 2 year(s) of experience
+    table: A1
+    row: '2'
+    column: Standard error of difference
+  ta1_y02_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 2 year(s) of experience (star legend in table note)
+    table: A1
+    row: '2'
+    column: Standard error of difference
+  ta1_y03_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 3 year(s) of experience
+    table: A1
+    row: '3'
+    column: Female derivative value
+  ta1_y03_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 3 year(s) of experience
+    table: A1
+    row: '3'
+    column: Male derivative value
+  ta1_y03_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 3 year(s) of experience
+    table: A1
+    row: '3'
+    column: Standard error of difference
+  ta1_y03_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 3 year(s) of experience (star legend in table note)
+    table: A1
+    row: '3'
+    column: Standard error of difference
+  ta1_y04_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 4 year(s) of experience
+    table: A1
+    row: '4'
+    column: Female derivative value
+  ta1_y04_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 4 year(s) of experience
+    table: A1
+    row: '4'
+    column: Male derivative value
+  ta1_y04_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 4 year(s) of experience
+    table: A1
+    row: '4'
+    column: Standard error of difference
+  ta1_y04_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 4 year(s) of experience (star legend in table note)
+    table: A1
+    row: '4'
+    column: Standard error of difference
+  ta1_y05_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 5 year(s) of experience
+    table: A1
+    row: '5'
+    column: Female derivative value
+  ta1_y05_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 5 year(s) of experience
+    table: A1
+    row: '5'
+    column: Male derivative value
+  ta1_y05_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 5 year(s) of experience
+    table: A1
+    row: '5'
+    column: Standard error of difference
+  ta1_y05_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 5 year(s) of experience (star legend in table note)
+    table: A1
+    row: '5'
+    column: Standard error of difference
+  ta1_y06_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 6 year(s) of experience
+    table: A1
+    row: '6'
+    column: Female derivative value
+  ta1_y06_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 6 year(s) of experience
+    table: A1
+    row: '6'
+    column: Male derivative value
+  ta1_y06_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 6 year(s) of experience
+    table: A1
+    row: '6'
+    column: Standard error of difference
+  ta1_y06_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 6 year(s) of experience (star legend in table note)
+    table: A1
+    row: '6'
+    column: Standard error of difference
+  ta1_y07_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 7 year(s) of experience
+    table: A1
+    row: '7'
+    column: Female derivative value
+  ta1_y07_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 7 year(s) of experience
+    table: A1
+    row: '7'
+    column: Male derivative value
+  ta1_y07_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 7 year(s) of experience
+    table: A1
+    row: '7'
+    column: Standard error of difference
+  ta1_y07_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 7 year(s) of experience (star legend in table note)
+    table: A1
+    row: '7'
+    column: Standard error of difference
+  ta1_y08_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 8 year(s) of experience
+    table: A1
+    row: '8'
+    column: Female derivative value
+  ta1_y08_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 8 year(s) of experience
+    table: A1
+    row: '8'
+    column: Male derivative value
+  ta1_y08_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 8 year(s) of experience
+    table: A1
+    row: '8'
+    column: Standard error of difference
+  ta1_y08_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 8 year(s) of experience (star legend in table note)
+    table: A1
+    row: '8'
+    column: Standard error of difference
+  ta1_y09_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 9 year(s) of experience
+    table: A1
+    row: '9'
+    column: Female derivative value
+  ta1_y09_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 9 year(s) of experience
+    table: A1
+    row: '9'
+    column: Male derivative value
+  ta1_y09_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 9 year(s) of experience
+    table: A1
+    row: '9'
+    column: Standard error of difference
+  ta1_y09_pstar:
+    kind: p
+    page: 17
+    claim: C1
+    describes: two-sided significance threshold indicated by star(s) on the derivative-difference test at 9 year(s) of experience (star legend in table note)
+    table: A1
+    row: '9'
+    column: Standard error of difference
+  ta1_y10_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 10 year(s) of experience
+    table: A1
+    row: '10'
+    column: Female derivative value
+  ta1_y10_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 10 year(s) of experience
+    table: A1
+    row: '10'
+    column: Male derivative value
+  ta1_y10_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 10 year(s) of experience
+    table: A1
+    row: '10'
+    column: Standard error of difference
+  ta1_y11_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 11 year(s) of experience
+    table: A1
+    row: '11'
+    column: Female derivative value
+  ta1_y11_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 11 year(s) of experience
+    table: A1
+    row: '11'
+    column: Male derivative value
+  ta1_y11_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 11 year(s) of experience
+    table: A1
+    row: '11'
+    column: Standard error of difference
+  ta1_y12_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 12 year(s) of experience
+    table: A1
+    row: '12'
+    column: Female derivative value
+  ta1_y12_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 12 year(s) of experience
+    table: A1
+    row: '12'
+    column: Male derivative value
+  ta1_y12_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 12 year(s) of experience
+    table: A1
+    row: '12'
+    column: Standard error of difference
+  ta1_y13_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 13 year(s) of experience
+    table: A1
+    row: '13'
+    column: Female derivative value
+  ta1_y13_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 13 year(s) of experience
+    table: A1
+    row: '13'
+    column: Male derivative value
+  ta1_y13_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 13 year(s) of experience
+    table: A1
+    row: '13'
+    column: Standard error of difference
+  ta1_y14_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 14 year(s) of experience
+    table: A1
+    row: '14'
+    column: Female derivative value
+  ta1_y14_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 14 year(s) of experience
+    table: A1
+    row: '14'
+    column: Male derivative value
+  ta1_y14_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 14 year(s) of experience
+    table: A1
+    row: '14'
+    column: Standard error of difference
+  ta1_y15_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 15 year(s) of experience
+    table: A1
+    row: '15'
+    column: Female derivative value
+  ta1_y15_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 15 year(s) of experience
+    table: A1
+    row: '15'
+    column: Male derivative value
+  ta1_y15_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 15 year(s) of experience
+    table: A1
+    row: '15'
+    column: Standard error of difference
+  ta1_y16_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 16 year(s) of experience
+    table: A1
+    row: '16'
+    column: Female derivative value
+  ta1_y16_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 16 year(s) of experience
+    table: A1
+    row: '16'
+    column: Male derivative value
+  ta1_y16_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 16 year(s) of experience
+    table: A1
+    row: '16'
+    column: Standard error of difference
+  ta1_y17_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 17 year(s) of experience
+    table: A1
+    row: '17'
+    column: Female derivative value
+  ta1_y17_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 17 year(s) of experience
+    table: A1
+    row: '17'
+    column: Male derivative value
+  ta1_y17_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 17 year(s) of experience
+    table: A1
+    row: '17'
+    column: Standard error of difference
+  ta1_y18_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 18 year(s) of experience
+    table: A1
+    row: '18'
+    column: Female derivative value
+  ta1_y18_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 18 year(s) of experience
+    table: A1
+    row: '18'
+    column: Male derivative value
+  ta1_y18_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 18 year(s) of experience
+    table: A1
+    row: '18'
+    column: Standard error of difference
+  ta1_y19_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 19 year(s) of experience
+    table: A1
+    row: '19'
+    column: Female derivative value
+  ta1_y19_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 19 year(s) of experience
+    table: A1
+    row: '19'
+    column: Male derivative value
+  ta1_y19_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 19 year(s) of experience
+    table: A1
+    row: '19'
+    column: Standard error of difference
+  ta1_y20_fem_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for women at 20 year(s) of experience
+    table: A1
+    row: '20'
+    column: Female derivative value
+  ta1_y20_male_deriv:
+    kind: other
+    page: 17
+    claim: C1
+    describes: derivative of the Study 1 main model with respect to experience for men at 20 year(s) of experience
+    table: A1
+    row: '20'
+    column: Male derivative value
+  ta1_y20_diff_se:
+    kind: se
+    page: 17
+    claim: C1
+    describes: standard error of the female-minus-male derivative difference at 20 year(s) of experience
+    table: A1
+    row: '20'
+    column: Standard error of difference
+  s2_n_final:
+    kind: count
+    page: 12
+    claim: C2
+    describes: Study 2 final analysed sample after exclusions
+  s2_pct_female:
+    kind: pct
+    page: 12
+    claim: C2
+    describes: Study 2 percentage of final sample identifying as female
+  ta3_n_low:
+    kind: count
+    page: 17
+    claim: C2
+    describes: Study 2 participants in low-experience condition
+    table: A3
+    column: Low-experience condition
+  ta3_n_high:
+    kind: count
+    page: 17
+    claim: C2
+    describes: Study 2 participants in high-experience condition
+    table: A3
+    column: High-experience condition
+  s2c_high_m:
+    kind: mean
+    page: 13
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): mean, high-experience condition (pooled over gender)'
+  s2c_high_sd:
+    kind: sd
+    page: 13
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience condition (pooled over gender)'
+  s2c_low_m:
+    kind: mean
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience condition (pooled over gender)'
+  s2c_low_sd:
+    kind: sd
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience condition (pooled over gender)'
+  s2c_exp_f:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): two-way ANOVA F for experience main effect'
+  s2c_exp_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): p for experience main effect'
+  s2c_exp_eta:
+    kind: other
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): partial eta squared for experience main effect'
+  s2c_gender_f:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): two-way ANOVA F for gender main effect'
+  s2c_gender_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): p for gender main effect'
+  s2c_gender_eta:
+    kind: other
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): partial eta squared for gender main effect'
+  s2c_int_df1:
+    kind: df
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): numerator df for Experience x Gender interaction F'
+  s2c_int_df2:
+    kind: df
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): denominator df for Experience x Gender interaction F'
+  s2c_int_f:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): F for Experience Condition x Participant Gender interaction'
+  s2c_int_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): p for Experience x Gender interaction'
+  s2c_int_eta:
+    kind: other
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): partial eta squared for Experience x Gender interaction'
+  s2c_lowF_m:
+    kind: mean
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience women (simple-effects paragraph)'
+  s2c_lowF_sd:
+    kind: sd
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience women (simple-effects paragraph)'
+  s2c_lowM_m:
+    kind: mean
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience men'
+  s2c_lowM_sd:
+    kind: sd
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience men'
+  s2c_low_gdiff_df:
+    kind: df
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): df of t test, women vs men within low experience'
+  s2c_low_gdiff_t:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): t, women vs men within low experience'
+  s2c_low_gdiff_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): p, women vs men within low experience'
+  s2c_low_gdiff_d:
+    kind: other
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): Cohen''s d, women vs men within low experience'
+  s2c_highF_m:
+    kind: mean
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): mean, high-experience women'
+  s2c_highF_sd:
+    kind: sd
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience women'
+  s2c_highM_m:
+    kind: mean
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): mean, high-experience men'
+  s2c_highM_sd:
+    kind: sd
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience men'
+  s2c_high_gdiff_df:
+    kind: df
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): df of t test, women vs men within high experience'
+  s2c_high_gdiff_t:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): t, women vs men within high experience'
+  s2c_high_gdiff_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): p, women vs men within high experience'
+  s2c_high_gdiff_d:
+    kind: other
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): Cohen''s d, women vs men within high experience'
+  s2c_expF_t:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): t, experience effect among women'
+  s2c_expF_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): p, experience effect among women'
+  s2c_expF_d:
+    kind: other
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): Cohen''s d, experience effect among women'
+  s2c_expM_t:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): t, experience effect among men'
+  s2c_expM_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): p, experience effect among men'
+  s2c_expM_d:
+    kind: other
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): Cohen''s d, experience effect among men'
+  s2c_con_lowF_m:
+    kind: mean
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience women (focal-contrast paragraph)'
+  s2c_con_lowF_sd:
+    kind: sd
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience women (focal-contrast paragraph)'
+  s2c_con_rest_m:
+    kind: mean
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): mean, other three cells pooled'
+  s2c_con_rest_sd:
+    kind: sd
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): SD, other three cells pooled'
+  s2c_con_df:
+    kind: df
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): Welch-type df of t test, low-experience women vs other three cells'
+  s2c_con_t:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): t, low-experience women vs other three cells'
+  s2c_con_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): p, low-experience women vs other three cells'
+  s2c_con_d:
+    kind: other
+    page: 14
+    claim: C2
+    describes: 'Study 2 continuous likelihood-to-run measure (1-5): Cohen''s d, low-experience women vs other three cells'
+  s2b_exp_b:
+    kind: coef
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): coefficient for experience condition'
+  s2b_exp_z:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): z for experience condition'
+  s2b_exp_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): p for experience condition'
+  s2b_gender_b:
+    kind: coef
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): coefficient for participant gender'
+  s2b_gender_z:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): z for participant gender'
+  s2b_gender_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): p for participant gender'
+  s2b_int_b:
+    kind: coef
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): coefficient for Experience Condition x Participant Gender interaction'
+  s2b_int_z:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): z for Experience x Gender interaction'
+  s2b_int_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): p for Experience x Gender interaction'
+  s2b_lowF_pct:
+    kind: pct
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): percentage choosing to run, low-experience women'
+  s2b_lowM_pct:
+    kind: pct
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): percentage choosing to run, low-experience men'
+  s2b_low_gdiff_z:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): z, women vs men within low experience'
+  s2b_low_gdiff_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): p, women vs men within low experience'
+  s2b_highF_pct:
+    kind: pct
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): percentage choosing to run, high-experience women'
+  s2b_highM_pct:
+    kind: pct
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): percentage choosing to run, high-experience men'
+  s2b_high_gdiff_z:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): z, women vs men within high experience'
+  s2b_high_gdiff_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): p, women vs men within high experience'
+  s2b_expF_z:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): z, experience effect among women'
+  s2b_expF_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): p, experience effect among women'
+  s2b_expM_z:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): z, experience effect among men'
+  s2b_expM_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): p, experience effect among men'
+  s2b_con_b:
+    kind: coef
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): coefficient for low-experience women vs other three cells contrast'
+  s2b_con_z:
+    kind: stat
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): z for low-experience women vs other three cells contrast'
+  s2b_con_p:
+    kind: p
+    page: 14
+    claim: C2
+    describes: 'Study 2 binary decision to run (logistic regression): p for low-experience women vs other three cells contrast'
+  s2_alpha_other:
+    kind: other
+    page: 13
+    claim: C3
+    describes: Cronbach's alpha, others'-expectations composite (five items)
+  s2_alpha_self:
+    kind: other
+    page: 13
+    claim: C3
+    describes: Cronbach's alpha, self-expectations composite (four items)
+  s2o_exp_f:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: two-way ANOVA F for experience main effect'
+  s2o_exp_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: p for experience main effect'
+  s2o_exp_eta:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: partial eta squared for experience main effect'
+  s2o_gender_f:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: F for gender main effect'
+  s2o_gender_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: p for gender main effect'
+  s2o_int_f:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: F for Experience x Gender interaction'
+  s2o_int_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: p for Experience x Gender interaction'
+  s2o_int_eta:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: partial eta squared for Experience x Gender interaction'
+  s2o_low_gdiff_t:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: t, women vs men within low experience'
+  s2o_low_gdiff_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: p, women vs men within low experience'
+  s2o_low_gdiff_d:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: Cohen''s d, women vs men within low experience'
+  s2o_high_gdiff_t:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: t, women vs men within high experience'
+  s2o_high_gdiff_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: p, women vs men within high experience'
+  s2o_high_gdiff_d:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: Cohen''s d, women vs men within high experience'
+  s2o_con_lowF_m:
+    kind: mean
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: mean, low-experience women'
+  s2o_con_lowF_sd:
+    kind: sd
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: SD, low-experience women'
+  s2o_con_rest_m:
+    kind: mean
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: mean, other three cells pooled'
+  s2o_con_rest_sd:
+    kind: sd
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: SD, other three cells pooled'
+  s2o_con_df:
+    kind: df
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: Welch-type df, low-experience women vs other three cells'
+  s2o_con_t:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: t, low-experience women vs other three cells'
+  s2o_con_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: p, low-experience women vs other three cells'
+  s2o_con_d:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 others''-expectations composite: Cohen''s d, low-experience women vs other three cells'
+  s2s_exp_f:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: two-way ANOVA F for experience main effect'
+  s2s_exp_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: p for experience main effect'
+  s2s_exp_eta:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: partial eta squared for experience main effect'
+  s2s_gender_f:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: F for gender main effect'
+  s2s_gender_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: p for gender main effect'
+  s2s_int_f:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: F for Experience x Gender interaction'
+  s2s_int_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: p for Experience x Gender interaction'
+  s2s_int_eta:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: partial eta squared for Experience x Gender interaction'
+  s2s_lowF_m:
+    kind: mean
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: mean, low-experience women (simple-effects text)'
+  s2s_lowF_sd:
+    kind: sd
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: SD, low-experience women (simple-effects text)'
+  s2s_lowM_m:
+    kind: mean
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: mean, low-experience men'
+  s2s_lowM_sd:
+    kind: sd
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: SD, low-experience men'
+  s2s_low_gdiff_t:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: t, women vs men within low experience'
+  s2s_low_gdiff_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: p, women vs men within low experience'
+  s2s_low_gdiff_d:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: Cohen''s d, women vs men within low experience'
+  s2s_highF_m:
+    kind: mean
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: mean, high-experience women'
+  s2s_highF_sd:
+    kind: sd
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: SD, high-experience women'
+  s2s_highM_m:
+    kind: mean
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: mean, high-experience men'
+  s2s_highM_sd:
+    kind: sd
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: SD, high-experience men'
+  s2s_high_gdiff_t:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: t, women vs men within high experience'
+  s2s_high_gdiff_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: p, women vs men within high experience'
+  s2s_high_gdiff_d:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: Cohen''s d, women vs men within high experience'
+  s2s_con_lowF_m:
+    kind: mean
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: mean, low-experience women (focal-contrast text)'
+  s2s_con_lowF_sd:
+    kind: sd
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: SD, low-experience women (focal-contrast text)'
+  s2s_con_rest_m:
+    kind: mean
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: mean, other three cells pooled'
+  s2s_con_rest_sd:
+    kind: sd
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: SD, other three cells pooled'
+  s2s_con_df:
+    kind: df
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: Welch-type df, low-experience women vs other three cells'
+  s2s_con_t:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: t, low-experience women vs other three cells'
+  s2s_con_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: p, low-experience women vs other three cells'
+  s2s_con_d:
+    kind: other
+    page: 15
+    claim: C3
+    describes: 'Study 2 self-expectations composite: Cohen''s d, low-experience women vs other three cells'
+  s2m_nboot:
+    kind: count
+    page: 15
+    claim: C3
+    describes: number of bootstrap resamples for the simultaneous mediation model
+  s2m_self_b:
+    kind: coef
+    page: 15
+    claim: C3
+    describes: indirect effect via self-expectations, simultaneous mediation model
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_self_ci_lo:
+    kind: ci_lo
+    page: 15
+    claim: C3
+    describes: lower bound of 95% CI for indirect effect via self-expectations
+    method: bootstrap
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_self_ci_hi:
+    kind: ci_hi
+    page: 15
+    claim: C3
+    describes: upper bound of 95% CI for indirect effect via self-expectations
+    method: bootstrap
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_self_z:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: z for indirect effect via self-expectations
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_self_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: p for indirect effect via self-expectations
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_other_b:
+    kind: coef
+    page: 15
+    claim: C3
+    describes: indirect effect via others'-expectations, simultaneous mediation model
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_other_ci_lo:
+    kind: ci_lo
+    page: 15
+    claim: C3
+    describes: lower bound of 95% CI for indirect effect via others'-expectations
+    method: bootstrap
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_other_ci_hi:
+    kind: ci_hi
+    page: 15
+    claim: C3
+    describes: upper bound of 95% CI for indirect effect via others'-expectations
+    method: bootstrap
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_other_z:
+    kind: stat
+    page: 15
+    claim: C3
+    describes: z for indirect effect via others'-expectations
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
+  s2m_other_p:
+    kind: p
+    page: 15
+    claim: C3
+    describes: p for indirect effect via others'-expectations
+    method_detail: simultaneous mediation; IV = contrast code (low-experience women vs other three cells); mediators = others'- and self-expectations composites; outcome = binary decision to run; bootstrap
+      resamples as printed in text
