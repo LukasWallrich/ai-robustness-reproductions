@@ -1,0 +1,42 @@
+{
+  "attempts": 1,
+  "pid": 3033508,
+  "started": "2026-12-14T23:06:55.590565+00:00",
+  "run": "/home/lukas/.cache/ai-repro-packets/wald-2024-ps-reviscope",
+  "inputs": {
+    "intake/paper.pdf": "1dbda230137e90f6eca6d0d371d777d52b62a36818ee02c6628db177117880b5",
+    "intake/supplement.pdf": "90390d02aff881968c62ea5f3602a0db6dbc9d62a1dfb1153b35d147efbe40a5",
+    "intake/preregistration.pdf": "33516d7698a46e6677f674644a37c2288885d1b99a9aa7a9d454752343f32e14"
+  },
+  "title": "Gender Differences in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap",
+  "blocked": [
+    "10.1177/09567976241266778",
+    "https://osf.io/w8e35/"
+  ],
+  "command": [
+    "/home/lukas/Documents/Coding/coarse-socpsy/.venv/bin/reviscope",
+    "review",
+    "in/paper.pdf",
+    "--profile",
+    "social_psychology",
+    "--no-metacheck",
+    "--backend",
+    "codex",
+    "--model",
+    "gpt-6.2-sol",
+    "--effort",
+    "high",
+    "--verifier-backend",
+    "claude",
+    "--verifier-model",
+    "claude-opus-5-5",
+    "--verifier-effort",
+    "high",
+    "--out",
+    "out",
+    "--supplement",
+    "in/supplement.pdf",
+    "--preregistration",
+    "in/preregistration.pdf"
+  ]
+}
