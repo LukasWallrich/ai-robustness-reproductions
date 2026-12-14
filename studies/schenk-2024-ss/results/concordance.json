@@ -1,0 +1,1846 @@
+{
+  "paper_label": "Material discrepancy",
+  "paper_rule": "mechanical worst original-code label over computable targets",
+  "values": {
+    "abs_n_participants": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "1",
+        "claim": "C1",
+        "describes": "number of participants in the factorial survey experiment stated in the abstract",
+        "value": "578",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 578,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 578,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "t3_m1_cp_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.001598363636651887,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "15",
+        "claim": "C3",
+        "describes": "pooled all-agent model coefficient for agent simple computer program vs self-learning AI (reference)",
+        "table": "3",
+        "row": "Agent: Simple computer program",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "-0.06",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.06159836363665189,
+        "method": "optimizer",
+        "mcse": 0.0004989466816829135,
+        "se": 0.05895611516042426,
+        "p": 0.2961808412398181,
+        "df": 3441.470571633257,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001598363636651887,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -0.0617927195827788,
+        "method": "iterative",
+        "mcse": 0.00044569223018879,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.00128391946394625,
+          "riv": 0.000704259546568336,
+          "mc_replicates": 20,
+          "mc_mean": -0.0615617346445002,
+          "mc_min": -0.0622081513761908,
+          "mc_max": -0.0606159819058184
+        },
+        "se": 0.058958373173311,
+        "p": 0.294678246844555
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0017927195827788,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_cp_se": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.001043884839575739,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "se",
+        "page": "15",
+        "claim": "C3",
+        "describes": "standard error of the pooled all-agent model simple computer program vs AI coefficient",
+        "table": "3",
+        "row": "Agent: Simple computer program",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "0.06",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.05895611516042426,
+        "method": "optimizer",
+        "mcse": 1.0566919278726062e-05,
+        "se": 0.05895611516042426,
+        "p": 0.2961808412398181,
+        "df": 3441.470571633257,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001043884839575739,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.058958373173311,
+        "method": "iterative",
+        "mcse": 5.54682089808644e-06,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.00128391946394625,
+          "riv": 0.000704259546568336,
+          "mc_replicates": 20,
+          "mc_mean": 0.0589488279033393,
+          "mc_min": 0.0589395090603843,
+          "mc_max": 0.058958373173311
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001041626826689,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_functional_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.004194397634863017,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "15",
+        "claim": "C4",
+        "describes": "pooled all-agent model coefficient for functional serial-number framing vs female-name framing (reference)",
+        "table": "3",
+        "row": "Functional framing",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "-0.01",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.014194397634863017,
+        "method": "optimizer",
+        "mcse": 0.00023887002394517545,
+        "se": 0.06783495697030811,
+        "p": 0.8342662279823974,
+        "df": 3444.507320499272,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004194397634863017,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -0.0139895970022176,
+        "method": "iterative",
+        "mcse": 0.000189387424261784,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.000696866663463138,
+          "riv": 0.000116831232331185,
+          "mc_replicates": 20,
+          "mc_mean": -0.0139195032019824,
+          "mc_min": -0.0141830023914845,
+          "mc_max": -0.0135353082623846
+        },
+        "se": 0.0678416015143985,
+        "p": 0.836639289799825
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0039895970022176,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_functional_se": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.002165043029691887,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "se",
+        "page": "15",
+        "claim": "C4",
+        "describes": "standard error of the pooled all-agent model functional framing coefficient",
+        "table": "3",
+        "row": "Functional framing",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "0.07",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.06783495697030811,
+        "method": "optimizer",
+        "mcse": 9.577716252690528e-06,
+        "se": 0.06783495697030811,
+        "p": 0.8342662279823974,
+        "df": 3444.507320499272,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.002165043029691887,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.0678416015143985,
+        "method": "iterative",
+        "mcse": 3.73484664751502e-06,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.000696866663463138,
+          "riv": 0.000116831232331185,
+          "mc_replicates": 20,
+          "mc_mean": 0.0678375944413526,
+          "mc_min": 0.0678317233349853,
+          "mc_max": 0.0678443532458025
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0021583984856015,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_human_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0040158796116794,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "15",
+        "claim": "C1",
+        "describes": "pooled all-agent model coefficient for agent human vs self-learning AI (reference) on moral acceptability",
+        "table": "3",
+        "row": "Agent: Human",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "1.17",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 1.1659841203883206,
+        "method": "optimizer",
+        "mcse": 0.0007669901619778966,
+        "se": 0.06796229723530448,
+        "p": 2.2818011478247267e-63,
+        "df": 3437.5962307936225,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0040158796116794,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 1.16585435939462,
+        "method": "iterative",
+        "mcse": 0.000612734593297138,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.00178300648126671,
+          "riv": 0.00120408859945854,
+          "mc_replicates": 20,
+          "mc_mean": 1.166173044059,
+          "mc_min": 1.16523262520926,
+          "mc_max": 1.1673516332848
+        },
+        "se": 0.0679616462285225,
+        "p": 2.34054758188629e-63
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00414564060538,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_human_p": {
+      "label": "Exact",
+      "reason": "reported inequality < 0.001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "15",
+        "claim": "C1",
+        "describes": "two-tailed significance band of the pooled all-agent model agent human vs AI coefficient, from the printed stars and table legend",
+        "table": "3",
+        "row": "Agent: Human",
+        "column": "M1: All",
+        "model": "M1",
+        "method_detail": "band read from star marker using legend (dagger p<0.10, * p<0.05, ** p<0.01, *** p<0.001)",
+        "value": "< 0.001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 2.2818011478247267e-63,
+        "method": "optimizer",
+        "mcse": 4.5378164014876606e-64,
+        "se": 0.06796229723530448,
+        "p": 2.2818011478247267e-63,
+        "df": 3437.5962307936225,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < 0.001"
+      },
+      "recode": {
+        "value": 2.34054758188629e-63,
+        "method": "iterative",
+        "mcse": 3.19009297373199e-64,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.00178300648126671,
+          "riv": 0.00120408859945854,
+          "mc_replicates": 20,
+          "mc_mean": 2.02678013543404e-63,
+          "mc_min": 1.46449908921252e-63,
+          "mc_max": 2.5445747078387e-63
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < 0.001"
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_human_se": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.002037702764695525,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "se",
+        "page": "15",
+        "claim": "C1",
+        "describes": "standard error of the pooled all-agent model agent human vs AI coefficient",
+        "table": "3",
+        "row": "Agent: Human",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "0.07",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.06796229723530448,
+        "method": "optimizer",
+        "mcse": 1.6748669185355105e-05,
+        "se": 0.06796229723530448,
+        "p": 2.2818011478247267e-63,
+        "df": 3437.5962307936225,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.002037702764695525,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.0679616462285225,
+        "method": "iterative",
+        "mcse": 9.21283536589693e-06,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.00178300648126671,
+          "riv": 0.00120408859945854,
+          "mc_replicates": 20,
+          "mc_mean": 0.0679424407289417,
+          "mc_min": 0.0679276019100679,
+          "mc_max": 0.0679616462285225
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0020383537714775,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_male_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0005811270328119888,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "15",
+        "claim": "C4",
+        "describes": "pooled all-agent model coefficient for male-name framing vs female-name framing (reference)",
+        "table": "3",
+        "row": "Male gender framing",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "0.00",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.0005811270328119888,
+        "method": "optimizer",
+        "mcse": 0.0007708552489349506,
+        "se": 0.059016587436086274,
+        "p": 0.9921440554697385,
+        "df": 3433.9159448048918,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0005811270328119888,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.00085577064579065,
+        "method": "iterative",
+        "mcse": 0.000455988898646812,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.00141793998115254,
+          "riv": 0.000838441132793551,
+          "mc_replicates": 20,
+          "mc_mean": 0.000593540928325181,
+          "mc_min": -0.000373124175072938,
+          "mc_max": 0.00125476854335939
+        },
+        "se": 0.0589923012661762,
+        "p": 0.988426750353163
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00085577064579065,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_male_se": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.000983412563913726,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "se",
+        "page": "15",
+        "claim": "C4",
+        "describes": "standard error of the pooled all-agent model male-name framing coefficient",
+        "table": "3",
+        "row": "Male gender framing",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "0.06",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.059016587436086274,
+        "method": "optimizer",
+        "mcse": 2.2929029690328257e-05,
+        "se": 0.059016587436086274,
+        "p": 0.9921440554697385,
+        "df": 3433.9159448048918,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.000983412563913726,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.0589923012661762,
+        "method": "iterative",
+        "mcse": 6.16769718536516e-06,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.00141793998115254,
+          "riv": 0.000838441132793551,
+          "mc_replicates": 20,
+          "mc_mean": 0.0589803273290771,
+          "mc_min": 0.0589700887275944,
+          "mc_max": 0.0589923012661762
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0010076987338238,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m1_n_resp": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "15",
+        "claim": "C1",
+        "describes": "number of respondents in the pooled all-agent model",
+        "table": "3",
+        "row": "Number of respondents",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "578",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 578,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 578,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "t3_m1_n_vignettes": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "15",
+        "claim": "C1",
+        "describes": "number of vignette judgments in the pooled all-agent model (all agent types)",
+        "table": "3",
+        "row": "Number of vignettes",
+        "column": "M1: All",
+        "model": "M1",
+        "value": "3468",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 3468,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 3468,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "t3_m2_functional_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00357182816954931,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "15",
+        "claim": "C4",
+        "describes": "AI-only model coefficient for functional serial-number framing vs female-name framing (reference)",
+        "table": "3",
+        "row": "Functional framing",
+        "column": "M2: AI",
+        "model": "M2",
+        "value": "-0.13",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.1264281718304507,
+        "method": "optimizer",
+        "mcse": 0.0005772621036161281,
+        "se": 0.10587809079753653,
+        "p": 0.23267028375015286,
+        "df": 1240.580742792823,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00357182816954931,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -0.126824254678609,
+        "method": "iterative",
+        "mcse": 0.000404644403642166,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00190972013864821,
+          "riv": 0.000302081554548007,
+          "mc_replicates": 20,
+          "mc_mean": -0.12637830233224,
+          "mc_min": -0.127015073941794,
+          "mc_max": -0.125707754017638
+        },
+        "se": 0.105868715866821,
+        "p": 0.231169607843727
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003175745321391,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m2_functional_se": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00412190920246347,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "se",
+        "page": "15",
+        "claim": "C4",
+        "describes": "standard error of the AI-only model functional framing coefficient",
+        "table": "3",
+        "row": "Functional framing",
+        "column": "M2: AI",
+        "model": "M2",
+        "value": "0.11",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.10587809079753653,
+        "method": "optimizer",
+        "mcse": 2.7543825952412805e-05,
+        "se": 0.10587809079753653,
+        "p": 0.23267028375015286,
+        "df": 1240.580742792823,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00412190920246347,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.105868715866821,
+        "method": "iterative",
+        "mcse": 1.42383295673661e-05,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00190972013864821,
+          "riv": 0.000302081554548007,
+          "mc_replicates": 20,
+          "mc_mean": 0.105845080550146,
+          "mc_min": 0.105809143096076,
+          "mc_max": 0.105868715866821
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004131284133179,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m2_male_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.004536111356910041,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "15",
+        "claim": "C4",
+        "describes": "AI-only model coefficient for male-name framing vs female-name framing (reference)",
+        "table": "3",
+        "row": "Male gender framing",
+        "column": "M2: AI",
+        "model": "M2",
+        "value": "-0.05",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.05453611135691004,
+        "method": "optimizer",
+        "mcse": 0.0013060885858516313,
+        "se": 0.11381538581497079,
+        "p": 0.6319073051449964,
+        "df": 1238.849222624906,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004536111356910041,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -0.0546210180314291,
+        "method": "iterative",
+        "mcse": 0.000811161538580961,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00208760654788794,
+          "riv": 0.000480077057827049,
+          "mc_replicates": 20,
+          "mc_mean": -0.054625550383648,
+          "mc_min": -0.0562804096225976,
+          "mc_max": -0.0533643088289645
+        },
+        "se": 0.113754847391766,
+        "p": 0.631195225859218
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0046210180314291,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m2_male_se": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00381538581497079,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "se",
+        "page": "15",
+        "claim": "C4",
+        "describes": "standard error of the AI-only model male-name framing coefficient",
+        "table": "3",
+        "row": "Male gender framing",
+        "column": "M2: AI",
+        "model": "M2",
+        "value": "0.11",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.11381538581497079,
+        "method": "optimizer",
+        "mcse": 5.85164958489937e-05,
+        "se": 0.11381538581497079,
+        "p": 0.6319073051449964,
+        "df": 1238.849222624906,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00381538581497079,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.113754847391766,
+        "method": "iterative",
+        "mcse": 2.03946597603567e-05,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00208760654788794,
+          "riv": 0.000480077057827049,
+          "mc_replicates": 20,
+          "mc_mean": 0.113735566258972,
+          "mc_min": 0.113699143478389,
+          "mc_max": 0.113785455149053
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003754847391766,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m2_n_resp": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "15",
+        "claim": "C2",
+        "describes": "number of respondents in the AI-only model",
+        "table": "3",
+        "row": "Number of respondents",
+        "column": "M2: AI",
+        "model": "M2",
+        "value": "578",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 578,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 578,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "t3_m2_n_vignettes": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "15",
+        "claim": "C2",
+        "describes": "number of AI vignette judgments in the AI-only model",
+        "table": "3",
+        "row": "Number of vignettes",
+        "column": "M2: AI",
+        "model": "M2",
+        "value": "1262",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 1262,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 1262,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "t3_m2_orgstatus_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00043177466880849,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "15",
+        "claim": "C2",
+        "describes": "AI-only model coefficient for organizational status, top vs bottom ranking position",
+        "table": "3",
+        "row": "Organizational status",
+        "column": "M2: AI",
+        "model": "M2",
+        "value": "0.20",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.2004317746688085,
+        "method": "optimizer",
+        "mcse": 0.001064330944824049,
+        "se": 0.08841808500594409,
+        "p": 0.023570349808284652,
+        "df": 1238.593558913706,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00043177466880849,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.201165151356482,
+        "method": "iterative",
+        "mcse": 0.00099313301390491,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00272483571663421,
+          "riv": 0.00111810244337485,
+          "mc_replicates": 20,
+          "mc_mean": 0.200745071977532,
+          "mc_min": 0.198856563695443,
+          "mc_max": 0.202130087232375
+        },
+        "se": 0.0883919877319336,
+        "p": 0.0230262093250484
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001165151356482,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m2_orgstatus_p": {
+      "label": "Exact",
+      "reason": "reported inequality < 0.05",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "15",
+        "claim": "C2",
+        "describes": "two-tailed significance band of the AI-only model organizational status coefficient, from the printed stars and table legend",
+        "table": "3",
+        "row": "Organizational status",
+        "column": "M2: AI",
+        "model": "M2",
+        "method_detail": "band read from star marker using legend (dagger p<0.10, * p<0.05, ** p<0.01, *** p<0.001)",
+        "value": "< 0.05",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.023570349808284652,
+        "method": "optimizer",
+        "mcse": 0.0007354071149757583,
+        "se": 0.08841808500594409,
+        "p": 0.023570349808284652,
+        "df": 1238.593558913706,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < 0.05"
+      },
+      "recode": {
+        "value": 0.0230262093250484,
+        "method": "iterative",
+        "mcse": 0.00066911162168838,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00272483571663421,
+          "riv": 0.00111810244337485,
+          "mc_replicates": 20,
+          "mc_mean": 0.0232810801921584,
+          "mc_min": 0.0223669236235923,
+          "mc_max": 0.0245733108115775
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < 0.05"
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "t3_m2_orgstatus_se": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.001581914994055914,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "se",
+        "page": "15",
+        "claim": "C2",
+        "describes": "standard error of the AI-only model organizational status coefficient",
+        "table": "3",
+        "row": "Organizational status",
+        "column": "M2: AI",
+        "model": "M2",
+        "value": "0.09",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.08841808500594409,
+        "method": "optimizer",
+        "mcse": 4.2809927950856654e-05,
+        "se": 0.08841808500594409,
+        "p": 0.023570349808284652,
+        "df": 1238.593558913706,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001581914994055914,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.0883919877319336,
+        "method": "iterative",
+        "mcse": 2.14694087404657e-05,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00272483571663421,
+          "riv": 0.00111810244337485,
+          "mc_replicates": 20,
+          "mc_mean": 0.0883663249208203,
+          "mc_min": 0.0883229801191613,
+          "mc_max": 0.0884126681740818
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0016080122680664,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "txt_p12_n_judgments": {
+      "label": "Material discrepancy",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "12",
+        "claim": "C1",
+        "describes": "total number of vignette judgments stated in Data and Methods text",
+        "value": "3,648",
+        "decimals": "0",
+        "adjudicated": "Verified on PDF page 12 (journal p. 1000, final paragraph): printed verbatim as '3,648 vignette judgments' with a thousands comma."
+      },
+      "reproduced": {
+        "value": 3468,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "integer counts require exact agreement",
+        "attribution": {
+          "cause": "Unresolved origin of the Methods count. Both runs count the complete released panel, consistent with the stated design and Table 3. A transposition in the text is possible.",
+          "evidence": "results/repro_anchor.json and results/repro_recode.json (row_flow), intake/paper.pdf (Methods and Table 3)"
+        }
+      },
+      "recode": {
+        "value": 3468,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "integer counts require exact agreement",
+        "attribution": {
+          "cause": "Unresolved origin of the Methods count. Both runs count the complete released panel, consistent with the stated design and Table 3. A transposition in the text is possible.",
+          "evidence": "results/repro_anchor.json and results/repro_recode.json (row_flow), intake/paper.pdf (Methods and Table 3)"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "txt_p12_n_participants": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "12",
+        "claim": "C1",
+        "describes": "number of Prolific participants stated in Data and Methods",
+        "value": "578",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 578,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 578,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "txt_p14_framing_eq_f": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 4.589456388524e-05,
+      "tolerance": 5e-05,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "14",
+        "claim": "C4",
+        "describes": "F statistic of the post-hoc test of equal male-name and functional framing coefficients, reported in the AI-only model paragraph",
+        "method_detail": "post-hoc linear hypothesis test on equality of two coefficients; model not named explicitly, reported while discussing M2",
+        "value": "0.4674",
+        "decimals": "4"
+      },
+      "reproduced": {
+        "value": 0.46744589456388524,
+        "method": "optimizer",
+        "mcse": 0.0200040400109386,
+        "p": 0.4942924555323521,
+        "df_num": 1,
+        "df_den": 1238.1613502166938,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.589456388524e-05,
+        "tolerance": 5e-05
+      },
+      "recode": {
+        "value": 0.471887662897788,
+        "method": "iterative",
+        "mcse": 0.0145013475120629,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00160885706959283,
+          "riv": 0.00161144966177347,
+          "mc_replicates": 20,
+          "mc_mean": 0.466522459533031,
+          "mc_min": 0.436875767943497,
+          "mc_max": 0.487821230564975
+        },
+        "num_df": 1,
+        "den_df": 1239.68754227384,
+        "p": 0.492248512312152
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.004487662897788,
+        "tolerance": 5e-05,
+        "attribution": {
+          "cause": "The recode's independent imputations move the framing test outside the printed interval. Substituting the native imputations alone restores agreement. The contributions of individual imputation choices remain unresolved.",
+          "evidence": "results/tier2/T2-01.json (native_f_label and independent_f_label)"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "Different method identifiers block comparison. Matching them alone reveals a difference beyond the machine tolerance. Replacing only the recode's completed inputs with the native imputations recovers the native test within tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "txt_p14_framing_eq_p": {
+      "label": "Exact",
+      "reason": "reported inequality > 0.1",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "14",
+        "claim": "C4",
+        "describes": "p-value bound of the post-hoc test of equal male-name and functional framing coefficients",
+        "value": "> 0.1",
+        "decimals": "1"
+      },
+      "reproduced": {
+        "value": 0.4942924555323521,
+        "method": "optimizer",
+        "mcse": 0.00923582209375398,
+        "p": 0.4942924555323521,
+        "df_num": 1,
+        "df_den": 1238.1613502166938,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality > 0.1"
+      },
+      "recode": {
+        "value": 0.492248512312152,
+        "method": "iterative",
+        "mcse": 0.00673658921903477,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00160885706959283,
+          "riv": 0.00161144966177347,
+          "mc_replicates": 20,
+          "mc_mean": 0.494791963055195,
+          "mc_min": 0.485031741521169,
+          "mc_max": 0.508756941869726
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality > 0.1"
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "Different method identifiers block comparison. Matching them alone reveals a difference beyond the machine tolerance. Replacing only the recode's completed inputs with the native imputations recovers the native test within tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "txt_p14_human_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0040158796116794,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "14",
+        "claim": "C1",
+        "describes": "human agent coefficient quoted in Results text when compared with performance effects (pooled all-agent model)",
+        "model": "M1",
+        "value": "1.17",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 1.1659841203883206,
+        "method": "optimizer",
+        "mcse": 0.0007669901619778966,
+        "se": 0.06796229723530448,
+        "p": 2.2818011478247267e-63,
+        "df": 3437.5962307936225,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0040158796116794,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 1.16585435939462,
+        "method": "iterative",
+        "mcse": 0.000612734593297138,
+        "diagnostics": {
+          "converged": true,
+          "model": "M1",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 6.40122806144819e-09,
+          "fmi": 0.00178300648126671,
+          "riv": 0.00120408859945854,
+          "mc_replicates": 20,
+          "mc_mean": 1.166173044059,
+          "mc_min": 1.16523262520926,
+          "mc_max": 1.1673516332848
+        },
+        "se": 0.0679616462285225,
+        "p": 2.34054758188629e-63
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00414564060538,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    },
+    "txt_p17_m2_orgstatus_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00043177466880849,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "17",
+        "claim": "C2",
+        "describes": "organizational ranking coefficient for AI quoted in Results text when compared with AI performance effects (AI-only model)",
+        "model": "M2",
+        "value": "0.20",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.2004317746688085,
+        "method": "optimizer",
+        "mcse": 0.001064330944824049,
+        "se": 0.08841808500594409,
+        "p": 0.023570349808284652,
+        "df": 1238.593558913706,
+        "diagnostics": {
+          "converged": true,
+          "n_imputations": 10,
+          "singular_fits": 0,
+          "rank_deficient_fits": 0
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00043177466880849,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.201165151356482,
+        "method": "iterative",
+        "mcse": 0.00099313301390491,
+        "diagnostics": {
+          "converged": true,
+          "model": "M2",
+          "primary_seed": 20260401,
+          "imputations": 10,
+          "mi_maxit": 20,
+          "mi_max_rhat": 1.03490486793623,
+          "mi_logged_events": 0,
+          "lmer_converged_all": true,
+          "lmer_singular_count": 0,
+          "lmer_max_rel_gradient": 2.07008952629635e-08,
+          "fmi": 0.00272483571663421,
+          "riv": 0.00111810244337485,
+          "mc_replicates": 20,
+          "mc_mean": 0.200745071977532,
+          "mc_min": 0.198856563695443,
+          "mc_max": 0.202130087232375
+        },
+        "se": 0.0883919877319336,
+        "p": 0.0230262093250484
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001165151356482,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "inconsistent estimation methods across runs",
+        "attribution": {
+          "cause": "The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.",
+          "evidence": "results/tier2/T2-01.json (comparisons and paired refits)"
+        }
+      }
+    }
+  },
+  "summary": {
+    "paper_vs_anchor": {
+      "computable": 27,
+      "Exact": 26,
+      "Minor deviation": 0,
+      "Unquantified": 0,
+      "Material discrepancy": 1,
+      "Not reproducible": 0,
+      "unavailable_source_records": []
+    },
+    "paper_vs_recode": {
+      "computable": 27,
+      "Exact": 25,
+      "Minor deviation": 1,
+      "Unquantified": 0,
+      "Material discrepancy": 1,
+      "Not reproducible": 0,
+      "unavailable_source_records": []
+    },
+    "anchor_vs_recode": {
+      "computable": 27,
+      "Exact": 7,
+      "Minor deviation": 0,
+      "Unquantified": 0,
+      "Material discrepancy": 0,
+      "Not reproducible": 20,
+      "unavailable_source_records": []
+    }
+  },
+  "numerical_summary": {
+    "paper_vs_anchor": {
+      "computable": 27,
+      "numerical_exact_printed": 26,
+      "numerical_exact_tolerance": 26,
+      "numerical_minor": 0,
+      "numerical_unquantified": 0,
+      "numerical_material": 1,
+      "numerical_not_reproducible": 0,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    },
+    "paper_vs_recode": {
+      "computable": 27,
+      "numerical_exact_printed": 25,
+      "numerical_exact_tolerance": 25,
+      "numerical_minor": 1,
+      "numerical_unquantified": 0,
+      "numerical_material": 1,
+      "numerical_not_reproducible": 0,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    },
+    "anchor_vs_recode": {
+      "computable": 27,
+      "numerical_exact_printed": 7,
+      "numerical_exact_tolerance": 7,
+      "numerical_minor": 0,
+      "numerical_unquantified": 0,
+      "numerical_material": 0,
+      "numerical_not_reproducible": 20,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    }
+  },
+  "anchor_mode": "native",
+  "original_lang": "r",
+  "reproduction_scope": "full",
+  "unattributed": []
+}

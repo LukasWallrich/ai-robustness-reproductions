@@ -1,0 +1,69 @@
+txt_p12_n_judgments:
+  paper_vs_anchor: &count
+    cause: >-
+      Unresolved origin of the Methods count. Both runs count the complete
+      released panel, consistent with the stated design and Table 3.
+      A transposition in the text is possible.
+    evidence: results/repro_anchor.json and results/repro_recode.json (row_flow), intake/paper.pdf (Methods and Table 3)
+  paper_vs_recode: *count
+
+# T2-01 changes the method identifier on a copy, independently of the
+# controlled refit. The numerical comparison is distinct from the label.
+t3_m1_cp_b:
+  anchor_vs_recode: &methods
+    cause: >-
+      The engine rejects the differing optimizer and iterative identifiers
+      before evaluating numerical agreement. Matching only the identifier
+      enables the comparison. Substituting the native completed inputs
+      in the recode recovers the native estimate within numerical tolerance.
+    evidence: results/tier2/T2-01.json (comparisons and paired refits)
+t3_m1_cp_se:
+  anchor_vs_recode: *methods
+t3_m1_functional_b:
+  anchor_vs_recode: *methods
+t3_m1_functional_se:
+  anchor_vs_recode: *methods
+t3_m1_human_b:
+  anchor_vs_recode: *methods
+t3_m1_human_p:
+  anchor_vs_recode: *methods
+t3_m1_human_se:
+  anchor_vs_recode: *methods
+t3_m1_male_b:
+  anchor_vs_recode: *methods
+t3_m1_male_se:
+  anchor_vs_recode: *methods
+t3_m2_functional_b:
+  anchor_vs_recode: *methods
+t3_m2_functional_se:
+  anchor_vs_recode: *methods
+t3_m2_male_b:
+  anchor_vs_recode: *methods
+t3_m2_male_se:
+  anchor_vs_recode: *methods
+t3_m2_orgstatus_b:
+  anchor_vs_recode: *methods
+t3_m2_orgstatus_p:
+  anchor_vs_recode: *methods
+t3_m2_orgstatus_se:
+  anchor_vs_recode: *methods
+txt_p14_framing_eq_f:
+  anchor_vs_recode: &framing
+    cause: >-
+      Different method identifiers block comparison. Matching them alone
+      reveals a difference beyond the machine tolerance. Replacing only the
+      recode's completed inputs with the native imputations recovers the
+      native test within tolerance.
+    evidence: results/tier2/T2-01.json (comparisons and paired refits)
+  paper_vs_recode:
+    cause: >-
+      The recode's independent imputations move the framing test outside the
+      printed interval. Substituting the native imputations alone restores
+      agreement. The contributions of individual imputation choices remain unresolved.
+    evidence: results/tier2/T2-01.json (native_f_label and independent_f_label)
+txt_p14_framing_eq_p:
+  anchor_vs_recode: *framing
+txt_p14_human_b:
+  anchor_vs_recode: *methods
+txt_p17_m2_orgstatus_b:
+  anchor_vs_recode: *methods
