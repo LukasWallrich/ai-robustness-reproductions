@@ -8,7 +8,17 @@
       "page": 1,
       "logic": "holds if the human minus AI contrast in the pooled model M1 is positive",
       "availability": "open",
-      "statistic_ids": ["t3_m1_human_b", "t3_m1_human_se", "t3_m1_human_p", "txt_p14_human_b", "t3_m1_n_vignettes", "t3_m1_n_resp", "abs_n_participants", "txt_p12_n_participants", "txt_p12_n_judgments"],
+      "statistic_ids": [
+        "t3_m1_human_b",
+        "t3_m1_human_se",
+        "t3_m1_human_p",
+        "txt_p14_human_b",
+        "t3_m1_n_vignettes",
+        "t3_m1_n_resp",
+        "abs_n_participants",
+        "txt_p12_n_participants",
+        "txt_p12_n_judgments"
+      ],
       "unresolved_threats": [
         "Machine vignettes state 'without human supervision' while human vignettes do not and give the human a professional title and surname; no released variable separates agent type from supervision, title and personalisation."
       ],
@@ -21,7 +31,14 @@
       "page": 1,
       "logic": "holds if the top minus bottom ranking contrast in the AI-only model M2 is positive",
       "availability": "open",
-      "statistic_ids": ["t3_m2_orgstatus_b", "t3_m2_orgstatus_se", "t3_m2_orgstatus_p", "txt_p17_m2_orgstatus_b", "t3_m2_n_vignettes", "t3_m2_n_resp"],
+      "statistic_ids": [
+        "t3_m2_orgstatus_b",
+        "t3_m2_orgstatus_se",
+        "t3_m2_orgstatus_p",
+        "txt_p17_m2_orgstatus_b",
+        "t3_m2_n_vignettes",
+        "t3_m2_n_resp"
+      ],
       "unresolved_threats": [
         "No manipulation check shows that respondents read the ranking as organisational status and not as competence or resources, a reading the authors acknowledge."
       ],
@@ -32,26 +49,40 @@
       "text": "Employing a simple computer program is rated about the same as employing a self-learning AI (H2 not corroborated).",
       "quote": "No differences were found between computer programs and AI.",
       "page": 1,
-      "logic": "holds if the computer program minus AI contrast in M1 lies inside the equivalence margin",
+      "logic": "would hold if the computer program minus AI contrast in M1 lay inside a fixed margin for a meaningful difference; no such margin is defensible, so the claim is untested",
       "availability": "open",
-      "statistic_ids": ["t3_m1_cp_b", "t3_m1_cp_se"],
+      "statistic_ids": [
+        "t3_m1_cp_b",
+        "t3_m1_cp_se"
+      ],
       "unresolved_threats": [
         "No manipulation check shows that respondents distinguished a self-learning AI from a simple computer program, and similar ratings cannot show equal status value or a shared perceived category."
       ],
-      "untested_reason": null
+      "untested_reason": "the claim asserts the absence of an effect, which can be tested only against a fixed smallest effect of interest, and none is defensible for this rating contrast: the paper's f2 = 0.02 refers to a whole-model test, no cited source gives a margin for a single-item rating of moral acceptability, and the printed AI ranking effect is an estimate from this sample; estimates and intervals are reported in T1-02 and T1-07 without a verdict"
     },
     {
       "id": "C4",
       "text": "Giving the AI a serial number, a male name or a female name makes no difference to how morally acceptable its use is rated (H3 and H4 not confirmed).",
       "quote": "Neither anthropomorphic nor gender framing had an effect.",
       "page": 1,
-      "logic": "conjunction: holds if both the male minus female name contrast and the names minus serial-number contrast in M2 lie inside the equivalence margin",
+      "logic": "conjunction: would hold if both the male minus female name contrast and the names minus serial-number contrast in M2 lay inside a fixed margin for a meaningful difference; no such margin is defensible, so the claim is untested",
       "availability": "open",
-      "statistic_ids": ["t3_m2_male_b", "t3_m2_male_se", "t3_m2_functional_b", "t3_m2_functional_se", "txt_p14_framing_eq_f", "txt_p14_framing_eq_p", "t3_m1_male_b", "t3_m1_male_se", "t3_m1_functional_b", "t3_m1_functional_se"],
-      "unresolved_threats": [
-        "No manipulation check covers the perceived gender or human-likeness of the names, the German vignette texts are not released, the published example pairs the male name with a feminine pronoun, and one name represents each gender; a passed equivalence test cannot separate a true null from an unnoticed manipulation."
+      "statistic_ids": [
+        "t3_m2_male_b",
+        "t3_m2_male_se",
+        "t3_m2_functional_b",
+        "t3_m2_functional_se",
+        "txt_p14_framing_eq_f",
+        "txt_p14_framing_eq_p",
+        "t3_m1_male_b",
+        "t3_m1_male_se",
+        "t3_m1_functional_b",
+        "t3_m1_functional_se"
       ],
-      "untested_reason": null
+      "unresolved_threats": [
+        "No manipulation check covers the perceived gender or human-likeness of the names, the German vignette texts are not released, the published example pairs the male name with a feminine pronoun, and one name represents each gender; a contrast near zero cannot separate a true null from an unnoticed manipulation."
+      ],
+      "untested_reason": "the claim asserts the absence of an effect, which can be tested only against a fixed smallest effect of interest, and none is defensible for this rating contrast: the paper's f2 = 0.02 refers to a whole-model test, no cited source gives a margin for a single-item rating of moral acceptability, and the printed AI ranking effect is an estimate from this sample; estimates and intervals are reported in T1-02 and T1-07 without a verdict"
     }
   ],
   "secondary_claims": [
@@ -85,15 +116,23 @@
       "id": "B1",
       "statement": "respondent random intercept only, so ratings of the same vignette profile are treated as independent given the respondent",
       "alternative": "crossed random intercepts for profile and deck, or a deck-clustered variance",
-      "claims": ["C1", "C2", "C3", "C4"],
+      "claims": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
       "provisional_position": "Equally defensible",
       "would_change_if": "an authoritative source on factorial surveys with deck-shared profiles required a profile-level term (Inferior), or the claims were restricted to the 132 fielded texts (Original preferred)"
     },
     {
       "id": "B2",
       "statement": "absence of an effect inferred from p > 0.05 and a power statement",
-      "alternative": "equivalence test against a fixed margin",
-      "claims": ["C3", "C4"],
+      "alternative": "contrast-level intervals without an absence verdict; an equivalence test where a fixed margin exists",
+      "claims": [
+        "C3",
+        "C4"
+      ],
       "provisional_position": "Error",
       "would_change_if": "the paper were shown to report an equivalence bound or test for these contrasts"
     },
@@ -101,7 +140,9 @@
       "id": "B3",
       "statement": "H3 on anthropomorphic framing tested as serial number against the female name only",
       "alternative": "serial number against the mean of the two names",
-      "claims": ["C4"],
+      "claims": [
+        "C4"
+      ],
       "provisional_position": "Inferior",
       "would_change_if": "H3 were shown to concern the female name specifically"
     },
@@ -109,7 +150,9 @@
       "id": "B4",
       "statement": "models with different fixed effects compared by AIC from REML fits",
       "alternative": "maximum-likelihood refits for the comparison",
-      "claims": ["SC3"],
+      "claims": [
+        "SC3"
+      ],
       "provisional_position": "Error",
       "would_change_if": "the script were shown to have used maximum likelihood for the reported AICs"
     },
@@ -117,7 +160,10 @@
       "id": "B5",
       "statement": "additive pooled model used to support a human advantage 'irrespective' of performance",
       "alternative": "agent-specific slopes with contrasts inside each performance cell",
-      "claims": ["C1", "SC4"],
+      "claims": [
+        "C1",
+        "SC4"
+      ],
       "provisional_position": "Inferior",
       "would_change_if": "the claim were limited to the average contrast"
     },
@@ -125,7 +171,9 @@
       "id": "B6",
       "statement": "joint within-respondent evaluation of all agent types with a linear order control",
       "alternative": "contrast at first exposure",
-      "claims": ["C1"],
+      "claims": [
+        "C1"
+      ],
       "provisional_position": "Equally defensible",
       "would_change_if": "the paper's claim were explicitly about isolated judgments (Inferior)"
     },
@@ -133,7 +181,9 @@
       "id": "B7",
       "statement": "linear model for a bounded 7-point rating with large floor and ceiling shares",
       "alternative": "cumulative-link mixed model mapped back to the rating scale",
-      "claims": ["C2"],
+      "claims": [
+        "C2"
+      ],
       "provisional_position": "Equally defensible",
       "would_change_if": "the claim concerned a latent scale or a comparison of slopes between groups at different distances from the floor (Inferior)"
     },
@@ -141,7 +191,12 @@
       "id": "B8",
       "statement": "respondent-level income and schooling imputed separately for each vignette row",
       "alternative": "one draw per respondent, or no imputed controls",
-      "claims": ["C1", "C2", "C3", "C4"],
+      "claims": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
       "provisional_position": "Error",
       "would_change_if": "income and schooling were shown to have been asked once per vignette"
     },
@@ -149,7 +204,11 @@
       "id": "B9",
       "statement": "no response-quality screen",
       "alternative": "excluding speeders and straightliners",
-      "claims": ["C2", "C3", "C4"],
+      "claims": [
+        "C2",
+        "C3",
+        "C4"
+      ],
       "provisional_position": "Equally defensible",
       "would_change_if": "a screen had been preregistered or the instrument had contained attention checks"
     },
@@ -157,7 +216,11 @@
       "id": "B10",
       "statement": "relative importance read from the ordering of point estimates",
       "alternative": "linear contrasts with joint uncertainty",
-      "claims": ["SC4", "SC5", "SC6"],
+      "claims": [
+        "SC4",
+        "SC5",
+        "SC6"
+      ],
       "provisional_position": "Inferior",
       "would_change_if": "the ordering statements were explicitly descriptive of this sample only"
     }
@@ -165,21 +228,38 @@
   "checks": [
     {
       "id": "T1-01",
-      "origin": ["memo_a", "memo_b", "memo_c"],
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
       "blinding": "outcome_blind",
       "threat": "dependence among ratings of the same vignette profile and deck",
       "assumption": "ratings of the same vignette profile and deck are independent given the respondent",
       "change": "random part (1 | rowid) replaced by (1 | rowid) + (1 | deck_nr) + (1 | profile), with Satterthwaite degrees of freedom pooled at their mean across imputations",
       "choice": "B1",
       "gates": [
+        "all gates are evaluated on the completed crossed fits",
         "G-fit: optimiser code 0, no lme4 convergence message other than the singular-boundary note, full column rank, finite estimates and standard errors in every imputation",
-        "structure: exactly 132 profiles, each in one deck, each with 23 to 28 ratings",
-        "finite positive standard error and Satterthwaite df above 2 for the focal coefficient in every imputation"
+        "structure: the fitted profile factor has exactly 132 levels, each in one deck, each with 23 to 28 ratings",
+        "df: finite positive standard error and Satterthwaite df above 2 for the focal coefficient in every imputation"
       ],
       "fallbacks": [
-        {"id": "F-opt", "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)", "gate": "G-fit fails on a completed fit"},
-        {"id": "F-singular", "spec": "refit all ten imputations without (1 | deck_nr), the same model when the deck variance is at the boundary", "gate": "the df gate fails and the deck variance is below 1e-8 in every failing imputation"},
-        {"id": "F-cr2", "spec": "anchor fits with clubSandwich::vcovCR(type = 'CR2', cluster = deck_nr) and Satterthwaite df, pooled at the mean df", "gate": "the structure gate fails"}
+        {
+          "id": "F-opt",
+          "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)",
+          "gate": "G-fit fails on a completed fit"
+        },
+        {
+          "id": "F-singular",
+          "spec": "refit all ten imputations without (1 | deck_nr), the same model when the deck variance is at the boundary; if G-fit or the df gate still fails on the refit the cell is infeasible (failed_diagnostics); if the df gate fails in an imputation whose deck variance is not below 1e-8 the cell is infeasible (failed_diagnostics) without a refit",
+          "gate": "the completed crossed fits fail the df gate and the deck variance is below 1e-8 in every failing imputation"
+        },
+        {
+          "id": "F-cr2",
+          "spec": "anchor fits with clubSandwich::vcovCR(type = 'CR2', cluster = deck_nr) and Satterthwaite df, pooled at the mean df; needs a finite positive standard error and Satterthwaite df above 2 in every imputation, otherwise the cell is infeasible (failed_diagnostics)",
+          "gate": "the completed crossed fits fail the structure gate"
+        }
       ],
       "legs": [
         {
@@ -188,9 +268,19 @@
           "standing_basis": "Respondents were randomised individually to decks, so inference conditional on the 132 fixed profiles supports the respondent-only model (design-based reading of Abadie, Athey, Imbens & Wooldridge 2023); the paper generalises beyond these texts, which supports treating profiles as sampled stimuli (Judd, Westfall & Kenny 2012). Neither settles a designed fraction.",
           "estimand_relation": "same_estimand",
           "role": "core",
-          "cells": ["m1_human_crossed"],
+          "cells": [
+            "m1_human_crossed"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"
+            }
+          }
         },
         {
           "claim": "C2",
@@ -198,54 +288,90 @@
           "standing_basis": "Respondents were randomised individually to decks, so inference conditional on the 132 fixed profiles supports the respondent-only model (design-based reading of Abadie, Athey, Imbens & Wooldridge 2023); the paper generalises beyond these texts, which supports treating profiles as sampled stimuli (Judd, Westfall & Kenny 2012). Neither settles a designed fraction.",
           "estimand_relation": "same_estimand",
           "role": "core",
-          "cells": ["m2_status_crossed"],
+          "cells": [
+            "m2_status_crossed"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"
+            }
+          }
         }
       ]
     },
     {
       "id": "T1-02",
-      "origin": ["memo_a", "memo_b"],
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
       "blinding": "outcome_blind",
       "threat": "absence inferred from non-significance",
       "assumption": "a non-significant coefficient shows that there is no effect",
-      "change": "decision rule changed from p >= 0.05 to two one-sided tests (90% interval) against the paper's stated effect size f2 = 0.02, read as the partial f2 of one contrast; the H3 contrast is serial number against the mean of the two names",
+      "change": "non-significance is no longer read as absence: each contrast is reported with pooled 90% and 95% intervals and no equivalence verdict, because no fixed margin is defensible; the H3 contrast is serial number against the mean of the two names",
       "choice": "B2",
       "gates": [
         "G-fit on the anchor fits",
-        "fixed-effect cross-product matrix non-singular",
         "finite pooled degrees of freedom"
       ],
       "fallbacks": [
-        {"id": "F-opt", "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)", "gate": "G-fit fails on a completed fit"}
+        {
+          "id": "F-opt",
+          "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)",
+          "gate": "G-fit fails on a completed fit"
+        }
       ],
       "legs": [
         {
           "claim": "C3",
           "standing": "correction",
-          "standing_basis": "A non-significant test does not establish absence (Altman & Bland 1995); an equivalence test against a fixed margin is the established test of an absence claim (Lakens 2017; Lakens, Scheel & Isager 2018).",
-          "estimand_relation": "same_estimand",
-          "role": "core",
-          "cells": ["m1_cp_vs_ai"],
+          "standing_basis": "A non-significant test does not establish absence (Altman & Bland 1995), and an absence claim needs an equivalence test against a fixed margin (Lakens 2017; Lakens, Scheel & Isager 2018). The correction removes an unsupported inference; without a margin it cannot supply the missing test.",
+          "estimand_relation": "diagnostic",
+          "role": "separate",
+          "separate_reason": "No fixed smallest effect of interest is defensible for this contrast, so the leg cannot test the absence claim and carries no label weight (rubric 1, section 4).",
+          "cells": [
+            "m1_cp_vs_ai"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "equivalence", "interval_level": 90, "margin": {"basis": "paper", "value": 0.1414214, "source": "square root of f2 = 0.02, the effect size the paper says it can detect (journal p. 1001, PDF p. 13); cells report the contrast divided by the scale factor sqrt(mean over imputations of total variance x n x c'(X'X)^-1 c) from the anchor fit"}}
+          "rule": {
+            "type": "judgement",
+            "text": "does_not_hold if the pooled 95% interval of the contrast excludes zero. Otherwise indeterminate: the claim asserts the absence of an effect, and no fixed margin for a meaningful difference is available, so an interval that includes zero cannot support holds. The estimate, its 90% and 95% intervals and the two descriptive benchmark lines are reported with either label.",
+            "why_not_executable": "The executable equivalence rule needs a fixed margin from the paper or an external source and none is defensible; the directional rule tests a signed claim, not absence."
+          }
         },
         {
           "claim": "C4",
           "standing": "correction",
-          "standing_basis": "A non-significant test does not establish absence (Altman & Bland 1995); an equivalence test against a fixed margin is the established test of an absence claim (Lakens 2017; Lakens, Scheel & Isager 2018). H3 concerns any human name against a serial number, so the pooled-name contrast is the aligned test.",
-          "estimand_relation": "same_estimand",
-          "role": "core",
-          "cells": ["m2_male_vs_female", "m2_names_vs_serial"],
+          "standing_basis": "A non-significant test does not establish absence (Altman & Bland 1995), and an absence claim needs an equivalence test against a fixed margin (Lakens 2017; Lakens, Scheel & Isager 2018). The correction removes an unsupported inference; without a margin it cannot supply the missing test. H3 concerns any human name against a serial number, so the pooled-name contrast is the aligned contrast.",
+          "estimand_relation": "diagnostic",
+          "role": "separate",
+          "separate_reason": "No fixed smallest effect of interest is defensible for this contrast, so the leg cannot test the absence claim and carries no label weight (rubric 1, section 4).",
+          "cells": [
+            "m2_male_vs_female",
+            "m2_names_vs_serial"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "equivalence", "interval_level": 90, "margin": {"basis": "paper", "value": 0.1414214, "source": "square root of f2 = 0.02, the effect size the paper says it can detect (journal p. 1001, PDF p. 13); cells report the contrast divided by the scale factor sqrt(mean over imputations of total variance x n x c'(X'X)^-1 c) from the anchor fit"}}
+          "rule": {
+            "type": "judgement",
+            "text": "does_not_hold if the pooled 95% interval of the contrast excludes zero. Otherwise indeterminate: the claim asserts the absence of an effect, and no fixed margin for a meaningful difference is available, so an interval that includes zero cannot support holds. The estimate, its 90% and 95% intervals and the two descriptive benchmark lines are reported with either label.",
+            "why_not_executable": "The executable equivalence rule needs a fixed margin from the paper or an external source and none is defensible; the directional rule tests a signed claim, not absence."
+          }
         }
       ]
     },
     {
       "id": "T1-03",
-      "origin": ["memo_a", "memo_b", "memo_c"],
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
       "blinding": "outcome_blind",
       "threat": "vignette effects forced to be equal across agent types",
       "assumption": "every vignette dimension has the same effect for AI, computer programs and humans",
@@ -257,8 +383,16 @@
         "full column rank of the agent-specific model in every imputation"
       ],
       "fallbacks": [
-        {"id": "F-opt", "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)", "gate": "G-fit fails on a completed fit"},
-        {"id": "F-wald", "spec": "pooled Wald test of the two agent-by-status terms with carEx::linearHypothesis on the same fits", "gate": "mice::D1 returns an error or a non-finite statistic on completed fits"}
+        {
+          "id": "F-opt",
+          "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)",
+          "gate": "G-fit fails on a completed fit"
+        },
+        {
+          "id": "F-wald",
+          "spec": "pooled Wald test of the two agent-by-status terms with car::linearHypothesis(fit, c('ent_hum:status01 = 0', 'ent_cp:status01 = 0')) on the same fits, with carEx attached so that its linearHypothesis.mira method is dispatched",
+          "gate": "mice::D1 returns an error or a non-finite statistic on completed fits"
+        }
       ],
       "legs": [
         {
@@ -267,9 +401,26 @@
           "standing_basis": "The additive model is a reasonable summary of the average contrast; agent-specific slopes are the reasonable model for the wording that the advantage holds irrespective of outcome and ethical compliance.",
           "estimand_relation": "changed_estimand",
           "role": "separate",
-          "cells": ["pos_transp_unbiased", "pos_transp_biased", "pos_opaque_unbiased", "pos_opaque_biased", "neg_transp_unbiased", "neg_transp_biased", "neg_opaque_unbiased", "neg_opaque_biased"],
+          "cells": [
+            "pos_transp_unbiased",
+            "pos_transp_biased",
+            "pos_opaque_unbiased",
+            "pos_opaque_biased",
+            "neg_transp_unbiased",
+            "neg_transp_biased",
+            "neg_opaque_unbiased",
+            "neg_opaque_biased"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun M1 human coefficient, the constant difference the additive model implies; descriptive"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "half the rerun M1 human coefficient, the constant difference the additive model implies; descriptive"
+            }
+          }
         },
         {
           "claim": "SC3",
@@ -277,7 +428,9 @@
           "standing_basis": "Restricted likelihoods are not comparable across models with different fixed effects (Pinheiro & Bates 2000), and the interaction model leaves the other dimension effects common although the stratified models show they differ.",
           "estimand_relation": "same_estimand",
           "role": "separate",
-          "cells": ["status_slope_by_agent"],
+          "cells": [
+            "status_slope_by_agent"
+          ],
           "cell_logic": "all",
           "rule": {
             "type": "judgement",
@@ -289,7 +442,10 @@
     },
     {
       "id": "T1-04",
-      "origin": ["memo_a", "memo_b"],
+      "origin": [
+        "memo_a",
+        "memo_b"
+      ],
       "blinding": "outcome_blind",
       "threat": "side-by-side evaluation and carryover from earlier vignettes",
       "assumption": "the agent contrast does not depend on the vignettes a respondent has already rated",
@@ -297,13 +453,21 @@
       "choice": "B6",
       "gates": [
         "G-fit for the mixed model",
-        "full column rank of the position-1 design matrix",
-        "at least 100 AI rows and 100 human rows at position 1",
+        "rank, evaluated on the completed first_vignette lm fit of every imputation: full column rank and no aliased coefficient",
+        "count: at least 100 AI rows and 100 human rows at position 1, otherwise first_vignette is infeasible (insufficient_data)",
         "block: each respondent's situations occupy consecutive positions for at least 99% of respondents, otherwise first_in_block is infeasible (unavailable_inputs)"
       ],
       "fallbacks": [
-        {"id": "F-opt", "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)", "gate": "G-fit fails on a completed fit"},
-        {"id": "F-controls", "spec": "first_vignette model without the seven respondent controls", "gate": "the position-1 design matrix is rank-deficient"}
+        {
+          "id": "F-opt",
+          "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)",
+          "gate": "G-fit fails on a completed fit"
+        },
+        {
+          "id": "F-controls",
+          "spec": "refit the first_vignette model on all ten imputations without the seven respondent controls; the CR2 variance is computed only once the rank gate passes; if the refit still fails the rank gate the cell is infeasible (nonidentified)",
+          "gate": "a completed first_vignette lm fit fails the rank gate"
+        }
       ],
       "legs": [
         {
@@ -312,27 +476,44 @@
           "standing_basis": "Separate evaluation and joint evaluation are both defensible readings of the claim that using AI is judged less acceptable; within-respondent designs are standard in factorial surveys.",
           "estimand_relation": "changed_estimand",
           "role": "separate",
-          "cells": ["first_vignette", "first_in_block"],
+          "cells": [
+            "first_vignette",
+            "first_in_block"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun M1 human coefficient; descriptive"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "half the rerun M1 human coefficient; descriptive"
+            }
+          }
         }
       ]
     },
     {
       "id": "T1-05",
-      "origin": ["memo_a"],
+      "origin": [
+        "memo_a"
+      ],
       "blinding": "outcome_blind",
       "threat": "bounded 7-point rating with large floor and ceiling shares",
       "assumption": "the 1 to 7 rating can be analysed as an interval-scaled outcome with a linear model",
-      "change": "linear mixed model replaced by a cumulative-link mixed model (logit, flexible thresholds, nAGQ = 10), mapped back to the rating scale as the average difference in expected rating, with delta-method standard errors",
+      "change": "linear mixed model replaced by a cumulative-link mixed model (logit, flexible thresholds, nAGQ = 10, optimiser ucminf through ordinal::clmm.control(method = 'ucminf')), mapped back to the rating scale as the average difference in expected rating, with delta-method standard errors",
       "choice": "B7",
       "gates": [
-        "optimiser convergence, maximum absolute gradient below 1e-4 and Hessian condition number below 1e6 in every imputation",
+        "optimiser convergence (fit$optRes$convergence equal to 1, 2 or 4, the ucminf codes for a normal stop), maximum absolute gradient below 1e-4 and Hessian condition number below 1e6 (summary(fit)$info$max.grad and $cond.H converted with as.numeric) in every imputation",
         "strictly increasing thresholds and finite standard errors",
         "quadrature weights sum to 1 and return unit variance within 1e-8"
       ],
       "fallbacks": [
-        {"id": "F-laplace", "spec": "refit all ten imputations with nAGQ = 1 (Laplace), nothing else changed; if the gate still fails the cell is infeasible (failed_diagnostics)", "gate": "the convergence, gradient or Hessian gate fails on a completed fit in any imputation"}
+        {
+          "id": "F-laplace",
+          "spec": "refit all ten imputations with nAGQ = 1 (Laplace) and the same ucminf control, nothing else changed; if the gate still fails the cell is infeasible (failed_diagnostics)",
+          "gate": "the convergence, gradient or Hessian gate fails on a completed fit in any imputation"
+        }
       ],
       "legs": [
         {
@@ -341,15 +522,28 @@
           "standing_basis": "Treating a 7-point rating as metric is common practice in factorial surveys; a cumulative-link model is a standard alternative for a bounded ordinal item (Liddell & Kruschke 2018). Under randomisation the linear contrast remains consistent for the mean difference, so neither is clearly superior.",
           "estimand_relation": "same_estimand",
           "role": "core",
-          "cells": ["m2_status_clmm_ame"],
+          "cells": [
+            "m2_status_clmm_ame"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"
+            }
+          }
         }
       ]
     },
     {
       "id": "T1-06",
-      "origin": ["memo_a", "memo_c"],
+      "origin": [
+        "memo_a",
+        "memo_c"
+      ],
       "blinding": "outcome_blind",
       "threat": "respondent-level controls imputed separately for each vignette row",
       "assumption": "the row-wise imputed respondent controls do not affect the vignette contrasts",
@@ -360,7 +554,11 @@
         "exactly one row dropped (3,467 rows in M1) and no missing value in any model variable"
       ],
       "fallbacks": [
-        {"id": "F-opt", "spec": "refit the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)", "gate": "G-fit fails on a completed fit"}
+        {
+          "id": "F-opt",
+          "spec": "refit the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)",
+          "gate": "G-fit fails on a completed fit"
+        }
       ],
       "legs": [
         {
@@ -369,9 +567,19 @@
           "standing_basis": "A respondent-level scalar that differs across one respondent's rows within a completed data set contradicts its definition (schema: income in 559 and schooling in 17 of 5,780 respondent-imputation groups). Profiles are assigned by design, so the affected controls are not needed to identify the contrast.",
           "estimand_relation": "same_estimand",
           "role": "core",
-          "cells": ["m1_human_no_controls"],
+          "cells": [
+            "m1_human_no_controls"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"
+            }
+          }
         },
         {
           "claim": "C2",
@@ -379,28 +587,48 @@
           "standing_basis": "A respondent-level scalar that differs across one respondent's rows within a completed data set contradicts its definition (schema: income in 559 and schooling in 17 of 5,780 respondent-imputation groups). Profiles are assigned by design, so the affected controls are not needed to identify the contrast.",
           "estimand_relation": "same_estimand",
           "role": "core",
-          "cells": ["m2_status_no_controls"],
+          "cells": [
+            "m2_status_no_controls"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "half the rerun anchor estimate; descriptive, because no external smallest effect of interest exists for this rating contrast"
+            }
+          }
         }
       ]
     },
     {
       "id": "T1-07",
-      "origin": ["memo_b"],
+      "origin": [
+        "memo_b"
+      ],
       "blinding": "outcome_blind",
       "threat": "careless responding diluting the contrasts",
       "assumption": "all respondents read and rated the vignettes attentively",
-      "change": "respondents flagged as speeders (median relative speed of 2.0 or more) or straightliners (six identical ratings) removed with all their rows",
+      "change": "respondents flagged as speeders (median relative speed of 2.0 or more) or straightliners (six observed ratings, all identical) removed with all their rows; flags are computed once on the observed data",
       "choice": "B9",
       "gates": [
         "G-fit",
-        "timer: fewer than 90% of respondents have an identical page time on all six rows",
+        "timer, evaluated on the completed union-exclusion fits: fewer than 90% of respondents have an identical page time on all six rows",
         "counts flagged by each rule are recorded; a cell with fewer than six flagged respondents is still run and reported as unable to change anything"
       ],
       "fallbacks": [
-        {"id": "F-opt", "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)", "gate": "G-fit fails on a completed fit"},
-        {"id": "F-straightline", "spec": "label cells exclude straightliners only", "gate": "the timer gate fails"}
+        {
+          "id": "F-opt",
+          "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)",
+          "gate": "G-fit fails on a completed fit"
+        },
+        {
+          "id": "F-straightline",
+          "spec": "label cells exclude straightliners only; if the speeder flag could not be computed and the union-exclusion fits could not be completed, the label cells are infeasible (unavailable_inputs)",
+          "gate": "the completed union-exclusion fits fail the timer gate"
+        }
       ],
       "legs": [
         {
@@ -409,9 +637,19 @@
           "standing_basis": "Screening for speeding and straightlining is common but conditions on behaviour recorded after exposure, so it is never a correction.",
           "estimand_relation": "changed_estimand",
           "role": "separate",
-          "cells": ["m2_status_screened"],
+          "cells": [
+            "m2_status_screened"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "half the rerun full-sample M2 estimate; descriptive"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "half the rerun full-sample M2 estimate; descriptive"
+            }
+          }
         },
         {
           "claim": "C3",
@@ -419,9 +657,15 @@
           "standing_basis": "Screening for speeding and straightlining is common but conditions on behaviour recorded after exposure, so it is never a correction.",
           "estimand_relation": "changed_estimand",
           "role": "separate",
-          "cells": ["m1_cp_vs_ai_screened"],
+          "cells": [
+            "m1_cp_vs_ai_screened"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "equivalence", "interval_level": 90, "margin": {"basis": "paper", "value": 0.1414214, "source": "square root of f2 = 0.02 (journal p. 1001, PDF p. 13), with the scale factors fixed in T1-02 on the full-sample anchor"}}
+          "rule": {
+            "type": "judgement",
+            "text": "does_not_hold if the pooled 95% interval of the screened contrast excludes zero. Otherwise indeterminate: the claim asserts the absence of an effect, and no fixed margin for a meaningful difference is available, so an interval that includes zero cannot support holds. The estimate, its 90% and 95% intervals, the two descriptive benchmark lines and the counts of excluded respondents are reported with either label.",
+            "why_not_executable": "The executable equivalence rule needs a fixed margin from the paper or an external source and none is defensible; the directional rule tests a signed claim, not absence."
+          }
         },
         {
           "claim": "C4",
@@ -429,15 +673,24 @@
           "standing_basis": "Screening for speeding and straightlining is common but conditions on behaviour recorded after exposure, so it is never a correction.",
           "estimand_relation": "changed_estimand",
           "role": "separate",
-          "cells": ["m2_male_vs_female_screened", "m2_names_vs_serial_screened"],
+          "cells": [
+            "m2_male_vs_female_screened",
+            "m2_names_vs_serial_screened"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "equivalence", "interval_level": 90, "margin": {"basis": "paper", "value": 0.1414214, "source": "square root of f2 = 0.02 (journal p. 1001, PDF p. 13), with the scale factors fixed in T1-02 on the full-sample anchor"}}
+          "rule": {
+            "type": "judgement",
+            "text": "does_not_hold if the pooled 95% interval of the screened contrast excludes zero. Otherwise indeterminate: the claim asserts the absence of an effect, and no fixed margin for a meaningful difference is available, so an interval that includes zero cannot support holds. The estimate, its 90% and 95% intervals, the two descriptive benchmark lines and the counts of excluded respondents are reported with either label.",
+            "why_not_executable": "The executable equivalence rule needs a fixed margin from the paper or an external source and none is defensible; the directional rule tests a signed claim, not absence."
+          }
         }
       ]
     },
     {
       "id": "T1-08",
-      "origin": ["memo_c"],
+      "origin": [
+        "memo_c"
+      ],
       "blinding": "outcome_blind",
       "threat": "ordering of effects read from point estimates",
       "assumption": "the ordering of two point estimates shows which effect is larger",
@@ -449,7 +702,11 @@
         "every component coefficient has its claimed sign in the pooled anchor, otherwise the affected cells are infeasible (nonidentified)"
       ],
       "fallbacks": [
-        {"id": "F-opt", "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)", "gate": "G-fit fails on a completed fit"}
+        {
+          "id": "F-opt",
+          "spec": "refit all ten imputations of the cell with lmerControl(optimizer = 'bobyqa', optCtrl = list(maxfun = 2e5)), nothing else changed; if G-fit still fails the cell is infeasible (failed_diagnostics)",
+          "gate": "G-fit fails on a completed fit"
+        }
       ],
       "legs": [
         {
@@ -458,9 +715,21 @@
           "standing_basis": "A point comparison describes this sample; generalising an ordering needs the joint uncertainty of both terms. The authors themselves caution against false precision (journal p. 1008).",
           "estimand_relation": "diagnostic",
           "role": "separate",
-          "cells": ["human_minus_outcome", "human_minus_bias", "human_minus_twice_transparency"],
+          "cells": [
+            "human_minus_outcome",
+            "human_minus_bias",
+            "human_minus_twice_transparency"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "anchor and alternative share the point estimate, so the benchmark is inert and zero is the effective boundary of the ordering claim"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "anchor and alternative share the point estimate, so the benchmark is inert and zero is the effective boundary of the ordering claim"
+            }
+          }
         },
         {
           "claim": "SC5",
@@ -468,9 +737,21 @@
           "standing_basis": "A point comparison describes this sample; generalising an ordering needs the joint uncertainty of both terms. The authors themselves caution against false precision (journal p. 1008).",
           "estimand_relation": "diagnostic",
           "role": "separate",
-          "cells": ["outcome_minus_rank_ai", "bias_minus_rank_ai", "transparency_minus_rank_ai"],
+          "cells": [
+            "outcome_minus_rank_ai",
+            "bias_minus_rank_ai",
+            "transparency_minus_rank_ai"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "anchor and alternative share the point estimate, so the benchmark is inert and zero is the effective boundary of the ordering claim"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "anchor and alternative share the point estimate, so the benchmark is inert and zero is the effective boundary of the ordering claim"
+            }
+          }
         },
         {
           "claim": "SC6",
@@ -478,42 +759,137 @@
           "standing_basis": "A point comparison describes this sample; generalising an ordering needs the joint uncertainty of both terms. The authors themselves caution against false precision (journal p. 1008).",
           "estimand_relation": "diagnostic",
           "role": "separate",
-          "cells": ["performance_sum_minus_status_sum"],
+          "cells": [
+            "performance_sum_minus_status_sum"
+          ],
           "cell_logic": "all",
-          "rule": {"type": "directional", "direction": "positive", "margin": {"basis": "observed_benchmark", "fraction": 0.5, "source": "anchor and alternative share the point estimate, so the benchmark is inert and zero is the effective boundary of the ordering claim"}}
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "anchor and alternative share the point estimate, so the benchmark is inert and zero is the effective boundary of the ordering claim"
+            }
+          }
         }
       ]
     }
   ],
   "considered_not_run": [
-    {"proposal": "S5: Mundlak within-between model as a core leg for C1 and C2 (memo A)", "reason": "All respondents in a deck rate the same six profiles, so the within slope is a deck-fixed-effects estimate; for C2 its loss of precision is fixed by the design and would not show fragility, and respondents are randomised to decks so between-deck variation is experimental."},
-    {"proposal": "S7 as a respondent-level predictive-mean-matching re-imputation (memo C)", "reason": "Replaced by T1-06: a new imputation model adds analyst choices exceeding the fault it repairs, and removing the affected controls tests the same consequence with none."},
-    {"proposal": "S3 leg (c): human minus AI on common support under the interacted model as a core correction for C1 (memo A)", "reason": "A shift in a contrast of 1.17 with SE 0.07 cannot plausibly change C1's label, and inferior standing for the additive average is not defensible; the averaged contrast is reported inside T1-03."},
-    {"proposal": "Ordinal model for C1, probit duplicate, latent standardised effects and latent-scale agent-by-bias term (memo A)", "reason": "C1 cannot plausibly change under a link function; the other items repeat the test on another scale or interpret a mechanism no claim rests on."},
-    {"proposal": "Equivalence margin of 0.10 SD as the verdict-bearing rule (memo A)", "reason": "Its justification for this construct is the paper's own status estimate from the same sample, which the rubric treats as a benchmark; reported as a descriptive line in T1-02."},
-    {"proposal": "Bayes factors for the absence claims (memo A)", "reason": "Cut in the shortlist: the prior scale is no better justified than the margin it accompanies."},
-    {"proposal": "Four-contrast conjunction for C4 including serial number minus female and male minus serial number (memo B)", "reason": "They are linear combinations of the two construct contrasts that carry the label; both are reported in T1-02."},
-    {"proposal": "Deck-clustered CR2 variance as the only or a co-equal label cell for the dependence check (memos C and A)", "reason": "With 22 clusters the interval widens through the small-cluster degrees of freedom alone; reported beside the crossed model in T1-01."},
-    {"proposal": "Leave-one-deck-out leverage on the AI ranking effect (memo C)", "reason": "Cut in the shortlist: no non-arbitrary threshold, and the all-22-hold rule restates that C2 is borderline."},
-    {"proposal": "Lagged-attribute carryover model with second-in-pair interactions (memo A)", "reason": "Cut in the shortlist: many terms without a decision rule; T1-04's subsets answer the question directly."},
-    {"proposal": "Holm adjustment across H1 to H5", "reason": "H5 has one designated coefficient and the adjustment moves a threshold, not an estimate."},
-    {"proposal": "Respondent random slopes", "reason": "Negligible variance contribution with 578 respondents; covered by the deck-clustered variance reported in T1-01."},
-    {"proposal": "Moderation of the AI ranking effect by situation or performance", "reason": "A moderation test of an effect with t near 2.2 has little power and no memo supplies a rule."},
-    {"proposal": "Rerunning mice from seed 20 as the data route (memo B)", "reason": "The deposited imputations hold the published draws fixed and remove a dependence on random-number reproduction."},
-    {"proposal": "Splitting C1 into an average claim and a scope claim", "reason": "All three memos treat the scope wording as a separate leg and Step 1 defines C1 by the M1 coefficient; the scope is tested in T1-03."},
-    {"proposal": "X-07: agent-by-framing interaction test as a check", "reason": "The framing-consistency sentence is not a documented secondary claim and is an absence claim without a margin; the supported contrasts are reported inside T1-03."},
-    {"proposal": "X-01, X-03, X-05, X-06, X-09: construct and generalisation concerns", "reason": "Limits the released data cannot test; carried as unresolved threats or scope limits."},
-    {"proposal": "X-02, X-04, X-08, X-10: ordering, carryover, power statement and bias wording", "reason": "Testable parts are already covered by memo-derived checks T1-08, T1-04 and T1-02; X-10 was recorded by memo C and not promoted because no focal claim rests on the bias coefficient."}
+    {
+      "proposal": "S5: Mundlak within-between model as a core leg for C1 and C2 (memo A)",
+      "reason": "All respondents in a deck rate the same six profiles, so the within slope is a deck-fixed-effects estimate; for C2 its loss of precision is fixed by the design and would not show fragility, and respondents are randomised to decks so between-deck variation is experimental."
+    },
+    {
+      "proposal": "S7 as a respondent-level predictive-mean-matching re-imputation (memo C)",
+      "reason": "Replaced by T1-06: a new imputation model adds analyst choices exceeding the fault it repairs, and removing the affected controls tests the same consequence with none."
+    },
+    {
+      "proposal": "S3 leg (c): human minus AI on common support under the interacted model as a core correction for C1 (memo A)",
+      "reason": "A shift in a contrast of 1.17 with SE 0.07 cannot plausibly change C1's label, and inferior standing for the additive average is not defensible; the averaged contrast is reported inside T1-03."
+    },
+    {
+      "proposal": "Ordinal model for C1, probit duplicate, latent standardised effects and latent-scale agent-by-bias term (memo A)",
+      "reason": "C1 cannot plausibly change under a link function; the other items repeat the test on another scale or interpret a mechanism no claim rests on."
+    },
+    {
+      "proposal": "Equivalence margin of f2 = 0.02 read as the partial f2 of one contrast (memo B)",
+      "reason": "The paper's power figures match a joint test of all slopes (power 0.770 for 17 slopes and 0.850 for 11 at N = 945) and not a test of one contrast (0.991), so the paper states no margin for a single contrast; C3 and C4 are left untested."
+    },
+    {
+      "proposal": "Equivalence margin of 0.10 SD as the verdict-bearing rule (memo A)",
+      "reason": "Its justification for this construct is the paper's own status estimate from the same sample, which the rubric treats as a benchmark; reported as a descriptive line in T1-02."
+    },
+    {
+      "proposal": "Bayes factors for the absence claims (memo A)",
+      "reason": "Cut in the shortlist: the prior scale is no better justified than the margin it accompanies."
+    },
+    {
+      "proposal": "Four-contrast conjunction for C4 including serial number minus female and male minus serial number (memo B)",
+      "reason": "They are linear combinations of the two construct contrasts that form the leg; both are reported in T1-02."
+    },
+    {
+      "proposal": "Deck-clustered CR2 variance as the only or a co-equal label cell for the dependence check (memos C and A)",
+      "reason": "With 22 clusters the interval widens through the small-cluster degrees of freedom alone; reported beside the crossed model in T1-01."
+    },
+    {
+      "proposal": "Leave-one-deck-out leverage on the AI ranking effect (memo C)",
+      "reason": "Cut in the shortlist: no non-arbitrary threshold, and the all-22-hold rule restates that C2 is borderline."
+    },
+    {
+      "proposal": "Lagged-attribute carryover model with second-in-pair interactions (memo A)",
+      "reason": "Cut in the shortlist: many terms without a decision rule; T1-04's subsets answer the question directly."
+    },
+    {
+      "proposal": "Holm adjustment across H1 to H5",
+      "reason": "H5 has one designated coefficient and the adjustment moves a threshold, not an estimate."
+    },
+    {
+      "proposal": "Respondent random slopes",
+      "reason": "Negligible variance contribution with 578 respondents; covered by the deck-clustered variance reported in T1-01."
+    },
+    {
+      "proposal": "Moderation of the AI ranking effect by situation or performance",
+      "reason": "A moderation test of an effect with t near 2.2 has little power and no memo supplies a rule."
+    },
+    {
+      "proposal": "Rerunning mice from seed 20 as the data route (memo B)",
+      "reason": "The deposited imputations hold the published draws fixed and remove a dependence on random-number reproduction."
+    },
+    {
+      "proposal": "Splitting C1 into an average claim and a scope claim",
+      "reason": "All three memos treat the scope wording as a separate leg and Step 1 defines C1 by the M1 coefficient; the scope is tested in T1-03."
+    },
+    {
+      "proposal": "X-07: agent-by-framing interaction test as a check",
+      "reason": "The framing-consistency sentence is not a documented secondary claim and is an absence claim without a margin; the supported contrasts are reported inside T1-03."
+    },
+    {
+      "proposal": "X-01, X-03, X-05, X-06, X-09: construct and generalisation concerns",
+      "reason": "Limits the released data cannot test; carried as unresolved threats or scope limits."
+    },
+    {
+      "proposal": "X-02, X-04, X-08, X-10: ordering, carryover, power statement and bias wording",
+      "reason": "Testable parts are already covered by memo-derived checks T1-08, T1-04 and T1-02; X-08's omnibus power figures were recomputed and confirmed and support leaving C3 and C4 without an equivalence verdict, as memo C holds; X-10 was recorded by memo C and not promoted because no focal claim rests on the bias coefficient."
+    }
   ],
   "dissent": [
-    {"point": "Memos A and B class the dependence check (T1-01) as a correction.", "resolution": "Locked as equally defensible: with individual randomisation to decks, inference conditional on the fixed profiles is legitimate, so the argument for a correction is incomplete."},
-    {"point": "Memo C would use the deck-clustered CR2 variance alone; memo A would take the weaker of the crossed and CR2 cells.", "resolution": "The crossed model carries the label and CR2 is reported; if they disagree on whether the lower bound is above zero, both are reported and the label is unchanged."},
-    {"point": "Memo C holds that no equivalence margin is defensible for C3 and C4 and would leave them untested.", "resolution": "The paper's own stated effect size is used as a paper-stated fixed margin; the reading of holds is limited to that standard, and the plan states when the margin would be withdrawn."},
-    {"point": "Memo A would lock 0.10 SD as the margin.", "resolution": "Reported as a descriptive line; its construct-specific justification is a same-sample estimate."},
-    {"point": "Memo B holds that the ordinal model changes efficiency and scale, not validity, and would not run it.", "resolution": "Run for C2 only as equally defensible; memo B's argument is why it is not a correction and not run for C1."},
-    {"point": "Memo C wants a coherent re-imputation as the correction; memo B calls dropping controls uninformative in a randomised design.", "resolution": "T1-06 drops the controls because the schema proves a defect in exactly those variables; a changed label would open a re-imputation in Tier 2."},
-    {"point": "Memo A proposed the within-respondent model as a core leg.", "resolution": "Not run: the within estimate is a deck-fixed-effects estimate with design-determined imprecision for C2."},
-    {"point": "Memo C allows no statistical fallback.", "resolution": "One optimiser change is locked because it alters no part of the statistical specification."},
-    {"point": "Memo C would judge the ordering gaps with simultaneous intervals over all seven gaps and the scope contrasts from a cell-means model.", "resolution": "Each claim is a conjunction tested at each gap's own 95% level with Bonferroni intervals reported; the scope contrasts come from the two-way agent-specific model because a cell-means factor leaves about five profiles per cell."}
+    {
+      "point": "Memos A and B class the dependence check (T1-01) as a correction.",
+      "resolution": "Locked as equally defensible: with individual randomisation to decks, inference conditional on the fixed profiles is legitimate, so the argument for a correction is incomplete."
+    },
+    {
+      "point": "Memo C would use the deck-clustered CR2 variance alone; memo A would take the weaker of the crossed and CR2 cells.",
+      "resolution": "The crossed model carries the label and CR2 is reported; if they disagree on whether the lower bound is above zero, both are reported and the label is unchanged."
+    },
+    {
+      "point": "Memo B would test C3 and C4 against f2 = 0.02, read as the partial f2 of one contrast.",
+      "resolution": "Not used: the paper's power figures show a whole-model test, so the paper states no margin for one contrast; memo C's position is adopted and both claims read Untested."
+    },
+    {
+      "point": "Memo A would lock 0.10 SD as the margin.",
+      "resolution": "Reported as a descriptive line; its construct-specific justification is a same-sample estimate."
+    },
+    {
+      "point": "Memo B holds that the ordinal model changes efficiency and scale, not validity, and would not run it.",
+      "resolution": "Run for C2 only as equally defensible; memo B's argument is why it is not a correction and not run for C1."
+    },
+    {
+      "point": "Memo C wants a coherent re-imputation as the correction; memo B calls dropping controls uninformative in a randomised design.",
+      "resolution": "T1-06 drops the controls because the schema proves a defect in exactly those variables; a changed label would open a re-imputation in Tier 2."
+    },
+    {
+      "point": "Memo A proposed the within-respondent model as a core leg.",
+      "resolution": "Not run: the within estimate is a deck-fixed-effects estimate with design-determined imprecision for C2."
+    },
+    {
+      "point": "Memo C allows no statistical fallback.",
+      "resolution": "One optimiser change is locked because it alters no part of the statistical specification."
+    },
+    {
+      "point": "Memo C would judge the ordering gaps with simultaneous intervals over all seven gaps and the scope contrasts from a cell-means model.",
+      "resolution": "Each claim is a conjunction tested at each gap's own 95% level with Bonferroni intervals reported; the scope contrasts come from the two-way agent-specific model because a cell-means factor leaves about five profiles per cell."
+    }
   ]
 }
