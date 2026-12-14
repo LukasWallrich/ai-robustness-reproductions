@@ -1,39 +1,31 @@
-# Blueprint: Schenk, Müller & Keiser (2024)
+# Blueprint: Schenk et al. (2024)
 
 ## 1. Central Inference
-Respondents strongly prefer named humans over unsupervised AI in these vignettes, though bias sharply narrows that gap. AI ranking gains turn statistically uncertain once profile clustering is modelled, and claimed nulls for framing and simple programs remain unestablished.
+Respondents rated a named human as more acceptable than an unsupervised AI under every model, though far less so when agents were biased. The ranking benefit for AI is uncertain beyond the fielded vignettes, and reported null effects remain unestablished.
 
-## 2. Original Contribution & Update
-Schenk, Müller, and Keiser (2024) fielded an open, reproducible factorial survey showing German-speaking respondents prefer humans over AI or simple programs and weigh performance above organisational ranking for AI. Native R reproduction confirms all focal estimates (barring an inconsequential text typo) and human preference across models; however, bias sharply narrows that gap, profile/deck clustering renders AI ranking uncertain beyond these texts, and claimed nulls lack equivalence support. Joint contrasts leave human-versus-performance orderings unestablished, while bundled cues and absent manipulation checks bound attribution.
+## 2. Section Budgets
+Abstract ~190; Introduction ~280; Methods + Table 1 ~600; Computational Reproduction ~260 *(860 ≤ 1,000)*; Results + Table 2 ~1,600; Discussion ~480; Social Impact ~220. **Total ~3,630.**
 
-## 3. Indicative Section Budgets (≤ 3,800 Words)
-Abstract ~190; Introduction ~280; Methods + Table 1 ~620; Computational Reproduction ~220 *(840 ≤ 1,000)*; Results + Table 2 ~1,650; Discussion ~480; Social Impact & Responsibility ~220. **Total ~3,660** (excl. Statements, References).
+## 3. Supplement-Only Exclusion List
+- **Workflow:** planning memos, synthetic-data checks, blinding audit, tool-call tallies (A, E, F); E states the external review was incomplete.
+- **Non-events, bookkeeping:** untriggered fallbacks, full concordance, sub-print rounding, sample-flow tables (B, C).
+- **Mechanical scoring:** half-estimate and `1.5×` width benchmarks, ±0.20 lines, verdict labels (A, C).
+- **Vocabulary:** internal IDs (`C1`, `T1-xx`, `B1`, `X-xx`) and labels (`core`, `Core/Sensitivity`, `outcome-blind`, `same-estimand`, `anchor`, `native`, `recode`, `cells`, `verification layers`, `sample-flow bridge`); crosswalk in A.
 
-## 4. Supplement-Only Exclusion List
-Strictly Supplement A–F (forbidden in main prose):
-- Multi-agent memo synthesis, shortlist culling, synthetic-data checks, dissent (A, E, F).
-- ReviScope tool-call/quarantine tallies, candidate caps, zero post-lock candidates (E).
-- Non-triggered fallbacks, zero software-bug claims, zero-count diagnostic/schema categories, per-slice logs (B, C).
-- Target-table bookkeeping, sub-print rounding, method-tag mismatches, full concordance (B, D).
-- Arbitrary `0.5×`/`1.5×` mechanical thresholds (no SESOI) and verdict labels in prose (A, C).
-- Internal IDs (`C1`–`C4`, `SC3`–`SC6`, `T1-01`–`T1-08`, `T2-01`, `B1`–`B10`, `X-01`–`X-10`) and pipeline jargon (`core`, `separate`, `outcome-blind`, `same-estimand`, `anchor`, `legs`, `cells`, `gates`) in main prose/tables (A).
-- Redundant identical-column rows duplicating Figures 1–2 (C).
+## 4. Argument Sketch
+1. **Introduction.** Status claims and several "no effect" statements rest on one unreplicated, uncritiqued vignette experiment. Scope preview; no results.
+2. **Reproduction.** Unchanged author code and full data reproduce 26 of 27 focal values; Methods prints 3,648 judgements, data and Table 3 hold 3,468 (unresolved; estimates unaffected). Independent re-implementation agrees (Supp B, D). Two analysis errors, with page locators: respondent controls imputed per vignette row (immaterial); AIC compared across REML fits (bullet 4).
+3. **AI ranking effect secure?** Estimate barely moves; intervals include zero once shared vignette texts are modelled. Both models are defensible: secure for the fielded texts, uncertain for vignettes like them. Still positive without controls or careless respondents. Ordinal model missed its pre-registered convergence tolerance: uninformative, estimate in Supp C (**Figure 1**).
+4. **Absences established?** No: non-significance plus a whole-model power statement cannot show a contrast is negligible; no defensible margin exists. Program–AI difference: small, narrow interval. AI-only naming intervals admit effects as large as the ranking effect. Equal ranking effects across agents: printed AIC advantage vanishes under maximum likelihood; no difference detected, equality not shown (**Table 2**, Supp C).
+5. **Human advantage irrespective of performance?** In sign only: bias is penalised more in humans, so the gap stays positive in all eight combinations but shrinks from 1.8 to 0.5 (**Figure 2**).
+6. **Who versus how?** Joint tests cannot rank the human advantage above outcome, bias, or twice transparency; for AI, performance outweighs ranking; combined performance outweighs combined status (**Table 2**).
+7. **Human advantage robust?** 1.1–1.2 rating points with shared vignette texts and decks modelled, controls dropped, or first vignettes only (**Figure 1**, **Table 2**).
+8. **Discussion.** Interpretation first, no recap: a robust but conduct-dependent preference for human over unsupervised machine decision-makers; weaker support for prestige transferring to AI. Limits: only machine vignettes say "without human supervision", humans carry title and surname; no manipulation checks; authors' caveats; released-data dependence.
+9. **Social Impact.** (a) Organisations and regulators could wrongly infer that prestige legitimises AI, naming is harmless, or people reject AI whatever its conduct. (b) Automated reproduction: over-trusted verdicts, errors misread as misconduct, dependence on released data and pre-set rules, human sign-off.
 
-## 5. Argument Sketch & Exhibit Plan
-1. **Reproducibility:** Native R reproduces 26/27 focal values (Methods prints 3,648 vs. 3,468 in Table 3/data; no model effect); recode confirms estimates (Supp B, D).
-2. **AI ranking & scope:** Crossed profile/deck intercepts and deck-clustered errors move 95% CIs across zero, leaving ranking uncertain beyond these texts (**Figure 1**).
-3. **Ordinal & hygiene checks:** Removing flawed imputed controls and screening careless respondents keep AI ranking positive; the ordinal model failed convergence tolerance, leaving functional form unresolved despite a similar diagnostic marginal effect (**Figure 1**, **Table 2**, Supp C).
-4. **Absence claims:** Non-significance plus omnibus power cannot prove single-contrast equivalence; AI framing intervals (incl. pooled names vs. serial) span effects larger than AI ranking (**Table 2**).
-5. **Human advantage—stability:** Human preference stays large across clustering, control removal, and first-exposure subsets (**Figure 1**, **Table 2**).
-6. **Human advantage—scope:** Agent-specific slopes reveal steeper human bias penalties, narrowing the gap under negative biased outcomes yet remaining positive in all eight cells (**Figure 2**).
-7. **Importance orderings:** Joint contrasts confirm performance exceeds AI ranking and combined status, not human advantage over outcome, bias, or twice transparency (**Table 2**).
-8. **Ranking consistency:** ML refits erase the invalid REML AIC gap; Wald tests show no heterogeneity, yet consistency remains untested without an equivalence margin (Supp C).
-9. **Design limits:** Bundled unsupervised-machine/title cues, absent manipulation checks, and sample/task scope bound attribution (Discussion).
+**Exhibits**
+- **Table 1 (Methods):** *Shared vignette texts and decks*; *Respondent controls removed*; *Ordinal model*; *Intervals for claimed absences*; *Effects varying by agent*; *First vignette only*; *Careless respondents excluded*; *Joint tests of effect ordering*. Role: *Primary reanalysis* (first three) or *Sensitivity*.
+- **Figures 1–2:** `dependence.png`, `performance.png`.
+- **Table 2 (rating points, 95% CIs; no figure duplicates):** authors' versus shared-texts model for program minus AI, male minus female name, names minus serial number; first-vignette human minus AI; three human-advantage ordering gaps, smallest performance-minus-ranking gap, combined performance minus status. Rest: Supp C.
 
-**Exhibits:**
-- **Table 1 (Methods; plain English):** *Profile/deck clustering*; *Absence intervals & pooled naming*; *Agent-specific slopes & ML AIC*; *First-exposure isolation*; *Ordinal check*; *No-control observed-data model*; *Speeder/straightliner screen*; *Joint ordering contrasts* (Reanalysis, Assumption, Change, Role: *Primary*/*Sensitivity*).
-- **Figures 1–2 (`dependence.png`, `performance.png`):** Human vs. AI and AI ranking across models; human vs. AI across eight performance cells.
-- **Table 2 (Results; rating-point rows):** Original vs. Reanalysis 95% CIs for absence contrasts (original vs. crossed), first-exposure human vs. AI, screened/ordinal AI ranking, ordering gaps.
-- **Supplement A–F:** A (registration, rules, scorecard, crosswalk); B (sample flow, concordance); C (checks, diagnostics, ML AIC/Wald, fallbacks); D (imputation check); E (blinding audit, rejections, dissent); F (models, CRediT, runtime).
-
-**Terminology watch:** *Deployment acceptability* vs. *moral standing*; *ranking* vs. *status*; *bundled vignette* vs. *agent type*; *unestablished absence* vs. *null evidence*; *fixed-text* vs. *stimulus-generalised* inference.
+**Terminology:** *acceptability of using an agent*, not moral standing; *ranking* (manipulated) versus *status* (interpretation); *named human versus unsupervised AI*, not agent type; *not established*, never *no effect*; *these vignette texts* versus *vignettes like them*. Title: update is certainty and scope, not direction.
