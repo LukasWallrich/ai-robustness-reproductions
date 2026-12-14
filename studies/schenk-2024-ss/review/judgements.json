@@ -1,0 +1,125 @@
+{
+  "legs": {
+    "T1-02-C3": {
+      "cells": {
+        "m1_cp_vs_ai": "indeterminate"
+      },
+      "rationale": "The pooled ninety-five percent interval for the simple-computer-program minus AI contrast in M1 includes zero, so it does not contradict C3; because no fixed smallest effect of interest is defensible for this single-item rating, the locked judgement rule assigns indeterminate rather than holds."
+    },
+    "T1-02-C4": {
+      "cells": {
+        "m2_male_vs_female": "indeterminate",
+        "m2_names_vs_serial": "indeterminate"
+      },
+      "rationale": "In M2, the pooled ninety-five percent intervals for both the male-minus-female name contrast and the pooled-names-minus-serial-number contrast include zero. Neither contradicts C4, and without a fixed smallest effect of interest the locked judgement rule assigns indeterminate to both cells."
+    },
+    "T1-03-SC3": {
+      "cells": {
+        "status_slope_by_agent": "indeterminate"
+      },
+      "rationale": "In the agent-specific interaction model, the pooled two-degree-of-freedom Wald test of the agent-by-status terms does not reject at the five percent level. Under the locked judgement rule, consistency across agents is an absence claim without a fixed margin for a meaningful slope difference, so failure to reject yields indeterminate."
+    },
+    "T1-07-C3": {
+      "cells": {
+        "m1_cp_vs_ai_screened": "indeterminate"
+      },
+      "rationale": "After excluding flagged speeders and straightliners, the pooled ninety-five percent interval for the simple-computer-program minus AI contrast in M1 still includes zero. Under the locked judgement rule without a fixed equivalence margin, this yields indeterminate."
+    },
+    "T1-07-C4": {
+      "cells": {
+        "m2_male_vs_female_screened": "indeterminate",
+        "m2_names_vs_serial_screened": "indeterminate"
+      },
+      "rationale": "After excluding flagged speeders and straightliners, the pooled ninety-five percent intervals for both the male-minus-female name contrast and the pooled-names-minus-serial-number contrast in M2 include zero. Under the locked judgement rule without a fixed equivalence margin, both cells are indeterminate."
+    }
+  },
+  "claims": {
+    "C1": {
+      "takeaway": "In these hypothetical vignettes, respondents rated employing a named human substantially more morally acceptable than employing an unsupervised self-learning AI across every dependence, control-removal, first-exposure, and performance-cell specification tested, though the advantage narrows sharply when bias is present and cannot be separated from the vignette wording's bundled supervision, professional-title, and personalisation cues.",
+      "limits": [
+        "Machine vignettes specify without human supervision while human vignettes omit that clause and add a professional title and surname; because no released variable separates agent type from supervision, title, and personalisation, the contrast estimates the bundled vignette manipulation rather than agent type alone.",
+        "When vignette slopes are allowed to vary by agent, the human advantage remains positive in every performance cell but falls below half the additive anchor in the two negative-outcome biased cells because respondents penalise human bias much more steeply than AI bias.",
+        "Generalisation is bounded by the young, well-educated German-speaking Prolific sample and three hypothetical tasks (noted by the authors on journal pp. 1000 and 1009), a single-item rating with fixed dimension order, and hypothetical deployment ratings rather than observed downstream standards."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C2": {
+      "takeaway": "Among AI vignettes, top-ranked organisations received higher mean moral-acceptability ratings than bottom-ranked organisations under the respondent-only model, control removal, and response-quality screening, but the contrast loses statistical certainty once vignette-profile and deck dependence is modelled, the locked ordinal check failed its gradient gate, and no manipulation check separates organisational status from perceived competence or resources.",
+      "limits": [
+        "Treating vignette profiles and decks as crossed random effects (or clustering standard errors by deck) widens the confidence interval so that it includes zero while still spanning values above the anchor, showing that statistical certainty depends on whether inference conditions on the fixed vignette texts or generalises beyond them.",
+        "The locked cumulative-link mixed model check was infeasible because one primary quadrature slice and four Laplace fallback slices stopped slightly above the locked gradient ceiling, leaving the ordinal model ineligible for the registered verdict even though its diagnostic-only average marginal effect stays close to the linear anchor.",
+        "No manipulation check shows that respondents read the third-party ranking as organisational status rather than organisational competence or resources, a mechanism the authors acknowledge (journal p. 1006).",
+        "Generalisation is bounded by the German-speaking Prolific sample and three hypothetical situations (authors' caveats, journal pp. 1000 and 1009)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C3": {
+      "takeaway": "The difference in moral-acceptability ratings between a simple computer program and a self-learning AI is small and statistically indistinguishable from zero under both the respondent-only and crossed models, but the claim of no difference remains untested because no defensible fixed smallest effect of interest exists for this single-item rating and no manipulation check shows respondents distinguished the two technologies.",
+      "limits": [
+        "No defensible fixed equivalence margin exists for a single contrast on this single-item rating; the paper's stated f-squared power benchmark applies to a joint omnibus model test rather than an individual contrast.",
+        "Under crossed profile-and-deck random effects, the contrast interval widens beyond both descriptive benchmarks, so even moderately small differences cannot be ruled out when generalising beyond these texts.",
+        "No manipulation check shows that respondents distinguished a self-learning AI from a simple computer program, and similar mean ratings cannot establish equal status value or a shared perceived category (journal p. 1007)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C4": {
+      "takeaway": "Neither male-versus-female name framing nor pooled human-name versus serial-number framing showed a statistically significant effect on AI moral acceptability, but the claim of no framing effect remains untested because no defensible fixed equivalence margin exists, the AI-only intervals remain wide enough to include effects as large as the organisational-status estimate, and no manipulation check verifies that respondents noticed the single-name cues.",
+      "limits": [
+        "No defensible fixed equivalence margin exists for these single contrasts, and in the AI-only model both ninety percent intervals extend past the descriptive benchmarks under both respondent-only and crossed variance specifications.",
+        "No manipulation check measures perceived gender or anthropomorphism, the full German vignette texts are unreleased, the published example pairs the male name with a feminine pronoun, and only one exemplar represents each gender, so a near-zero contrast cannot separate a genuine null from an unnoticed manipulation.",
+        "Generalisation is bounded by the German-speaking Prolific sample and three hypothetical tasks (authors' caveats, journal pp. 1000 and 1009)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    }
+  },
+  "choices": {
+    "B1": {
+      "position": "Equally defensible",
+      "basis": "Respondents were randomised individually to decks, which supports respondent-only inference conditional on the fixed vignette texts (design-based reading of Abadie, Athey, Imbens, and Wooldridge 2023), whereas the paper's generalisation beyond these fielded profiles supports crossed profile-and-deck random effects (Judd, Westfall, and Kenny 2012). Neither standard settles a D-efficient fractional factorial design."
+    },
+    "B2": {
+      "position": "Error",
+      "basis": "Inferring the absence of an effect from a non-significant p-value is invalid (Altman and Bland 1995), and an absence claim requires an equivalence test against a fixed smallest effect of interest (Lakens, Scheel, and Isager 2018). The paper's power statement matches an omnibus multi-slope test rather than a single contrast."
+    },
+    "B3": {
+      "position": "Inferior",
+      "basis": "Hypothesis H3 concerns anthropomorphic naming versus functional serial-number framing in general rather than the female name specifically, so comparing the serial number against the mean of the male and female names aligns directly with the hypothesis."
+    },
+    "B4": {
+      "position": "Error",
+      "basis": "Restricted maximum likelihood log-likelihoods and AIC values are not comparable across linear mixed models with different fixed-effect structures (Pinheiro and Bates 2000); maximum-likelihood refits are required for AIC model comparison."
+    },
+    "B5": {
+      "position": "Inferior",
+      "basis": "An additive pooled model constrains all performance slopes to be equal across agent types and therefore assumes rather than tests whether the human advantage holds irrespective of outcome, transparency, and bias; an agent-by-dimension interaction model is required to evaluate that scope claim."
+    },
+    "B6": {
+      "position": "Equally defensible",
+      "basis": "Within-respondent joint evaluation across six vignettes is standard in factorial surveys, while between-respondent first-exposure evaluation isolates judgements before side-by-side comparison; both correspond to defensible readings of moral acceptability."
+    },
+    "B7": {
+      "position": "Equally defensible",
+      "basis": "Under randomised vignette assignment, a linear mixed model remains consistent for the average rating difference, while a cumulative-link mixed model respects the bounded ordinal scale and floor/ceiling clustering; mapping back to the expected-rating scale targets the same estimand without making either specification strictly superior."
+    },
+    "B8": {
+      "position": "Error",
+      "basis": "Imputing respondent-level household income and years of schooling independently for each vignette row produces conflicting values within the same respondent inside a completed dataset, contradicting the variables' definition as respondent-level constants."
+    },
+    "B9": {
+      "position": "Equally defensible",
+      "basis": "Screening for speeding and straightlining is a standard data-quality sensitivity check in online surveys, but it conditions on post-exposure behaviour and was not preregistered, so retaining all respondents and screening are both defensible."
+    },
+    "B10": {
+      "position": "Inferior",
+      "basis": "Inferring that one predictor's effect exceeds another's by comparing unadjusted point estimates ignores the joint sampling covariance of the two coefficients; formal linear contrasts with confidence intervals are required to substantiate ordering claims."
+    }
+  }
+}
