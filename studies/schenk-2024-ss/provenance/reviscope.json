@@ -1,0 +1,40 @@
+{
+  "attempts": 1,
+  "pid": 2170009,
+  "started": "2026-12-14T17:44:19.181531+00:00",
+  "run": "/home/lukas/.cache/ai-repro-packets/schenk-2024-ss-reviscope",
+  "inputs": {
+    "intake/paper.pdf": "87a84e2a657fbc907167fb152b65bf0a9d261c35bd753066dfc6fa3c5e35d0c4",
+    "intake/supplement.pdf": "206916753af4911378811cab7bcb425dc0cc0987848e5d94aada66870a20e6d6"
+  },
+  "title": "Social Status and the Moral Acceptance of Artificial Intelligence",
+  "blocked": [
+    "10.5281/zenodo.13850548",
+    "13850548",
+    "https://doi.org/10.5281/zenodo.13850548"
+  ],
+  "command": [
+    "/home/lukas/Documents/Coding/coarse-socpsy/.venv/bin/reviscope",
+    "review",
+    "in/paper.pdf",
+    "--profile",
+    "quantitative_social_science",
+    "--no-metacheck",
+    "--backend",
+    "codex",
+    "--model",
+    "gpt-6.2-sol",
+    "--effort",
+    "high",
+    "--verifier-backend",
+    "claude",
+    "--verifier-model",
+    "claude-opus-5-5",
+    "--verifier-effort",
+    "high",
+    "--out",
+    "out",
+    "--supplement",
+    "in/supplement.pdf"
+  ]
+}
