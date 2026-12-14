@@ -1,0 +1,228 @@
+# Targets for schenk-2024-ss. `page` = PDF page of intake/paper.pdf (journal page = PDF page + 988).
+# Table 3 is on PDF page 15 (journal p. 1003). Coefficients are unstandardized, multilevel random-intercept
+# models of the 1-7 moral acceptability rating, multiply imputed (10 imputations).
+values:
+  # ---- C1: human vs AI (M1) ----
+  t3_m1_human_b:
+    kind: coef
+    page: 15
+    claim: C1
+    describes: pooled all-agent model coefficient for agent human vs self-learning AI (reference) on moral acceptability
+    table: "3"
+    row: "Agent: Human"
+    column: "M1: All"
+    model: M1
+  t3_m1_human_se:
+    kind: se
+    page: 15
+    claim: C1
+    describes: standard error of the pooled all-agent model agent human vs AI coefficient
+    table: "3"
+    row: "Agent: Human"
+    column: "M1: All"
+    model: M1
+  t3_m1_human_p:
+    kind: p
+    page: 15
+    claim: C1
+    describes: two-tailed significance band of the pooled all-agent model agent human vs AI coefficient, from the printed stars and table legend
+    table: "3"
+    row: "Agent: Human"
+    column: "M1: All"
+    model: M1
+    method_detail: band read from star marker using legend (dagger p<0.10, * p<0.05, ** p<0.01, *** p<0.001)
+  txt_p14_human_b:
+    kind: coef
+    page: 14
+    claim: C1
+    describes: human agent coefficient quoted in Results text when compared with performance effects (pooled all-agent model)
+    model: M1
+  t3_m1_n_vignettes:
+    kind: count
+    page: 15
+    claim: C1
+    describes: number of vignette judgments in the pooled all-agent model (all agent types)
+    table: "3"
+    row: "Number of vignettes"
+    column: "M1: All"
+    model: M1
+  t3_m1_n_resp:
+    kind: count
+    page: 15
+    claim: C1
+    describes: number of respondents in the pooled all-agent model
+    table: "3"
+    row: "Number of respondents"
+    column: "M1: All"
+    model: M1
+  abs_n_participants:
+    kind: count
+    page: 1
+    claim: C1
+    describes: number of participants in the factorial survey experiment stated in the abstract
+  txt_p12_n_participants:
+    kind: count
+    page: 12
+    claim: C1
+    describes: number of Prolific participants stated in Data and Methods
+  txt_p12_n_judgments:
+    kind: count
+    page: 12
+    claim: C1
+    describes: total number of vignette judgments stated in Data and Methods text
+  # ---- C2: organizational status within AI (M2) ----
+  t3_m2_orgstatus_b:
+    kind: coef
+    page: 15
+    claim: C2
+    describes: AI-only model coefficient for organizational status, top vs bottom ranking position
+    table: "3"
+    row: "Organizational status"
+    column: "M2: AI"
+    model: M2
+  t3_m2_orgstatus_se:
+    kind: se
+    page: 15
+    claim: C2
+    describes: standard error of the AI-only model organizational status coefficient
+    table: "3"
+    row: "Organizational status"
+    column: "M2: AI"
+    model: M2
+  t3_m2_orgstatus_p:
+    kind: p
+    page: 15
+    claim: C2
+    describes: two-tailed significance band of the AI-only model organizational status coefficient, from the printed stars and table legend
+    table: "3"
+    row: "Organizational status"
+    column: "M2: AI"
+    model: M2
+    method_detail: band read from star marker using legend (dagger p<0.10, * p<0.05, ** p<0.01, *** p<0.001)
+  txt_p17_m2_orgstatus_b:
+    kind: coef
+    page: 17
+    claim: C2
+    describes: organizational ranking coefficient for AI quoted in Results text when compared with AI performance effects (AI-only model)
+    model: M2
+  t3_m2_n_vignettes:
+    kind: count
+    page: 15
+    claim: C2
+    describes: number of AI vignette judgments in the AI-only model
+    table: "3"
+    row: "Number of vignettes"
+    column: "M2: AI"
+    model: M2
+  t3_m2_n_resp:
+    kind: count
+    page: 15
+    claim: C2
+    describes: number of respondents in the AI-only model
+    table: "3"
+    row: "Number of respondents"
+    column: "M2: AI"
+    model: M2
+  # ---- C3: computer program vs AI (M1) ----
+  t3_m1_cp_b:
+    kind: coef
+    page: 15
+    claim: C3
+    describes: pooled all-agent model coefficient for agent simple computer program vs self-learning AI (reference)
+    table: "3"
+    row: "Agent: Simple computer program"
+    column: "M1: All"
+    model: M1
+  t3_m1_cp_se:
+    kind: se
+    page: 15
+    claim: C3
+    describes: standard error of the pooled all-agent model simple computer program vs AI coefficient
+    table: "3"
+    row: "Agent: Simple computer program"
+    column: "M1: All"
+    model: M1
+  # ---- C4: anthropomorphic and gender framing ----
+  t3_m2_male_b:
+    kind: coef
+    page: 15
+    claim: C4
+    describes: AI-only model coefficient for male-name framing vs female-name framing (reference)
+    table: "3"
+    row: "Male gender framing"
+    column: "M2: AI"
+    model: M2
+  t3_m2_male_se:
+    kind: se
+    page: 15
+    claim: C4
+    describes: standard error of the AI-only model male-name framing coefficient
+    table: "3"
+    row: "Male gender framing"
+    column: "M2: AI"
+    model: M2
+  t3_m2_functional_b:
+    kind: coef
+    page: 15
+    claim: C4
+    describes: AI-only model coefficient for functional serial-number framing vs female-name framing (reference)
+    table: "3"
+    row: "Functional framing"
+    column: "M2: AI"
+    model: M2
+  t3_m2_functional_se:
+    kind: se
+    page: 15
+    claim: C4
+    describes: standard error of the AI-only model functional framing coefficient
+    table: "3"
+    row: "Functional framing"
+    column: "M2: AI"
+    model: M2
+  txt_p14_framing_eq_f:
+    kind: stat
+    page: 14
+    claim: C4
+    describes: F statistic of the post-hoc test of equal male-name and functional framing coefficients, reported in the AI-only model paragraph
+    method_detail: post-hoc linear hypothesis test on equality of two coefficients; model not named explicitly, reported while discussing M2
+  txt_p14_framing_eq_p:
+    kind: p
+    page: 14
+    claim: C4
+    describes: p-value bound of the post-hoc test of equal male-name and functional framing coefficients
+  t3_m1_male_b:
+    kind: coef
+    page: 15
+    claim: C4
+    describes: pooled all-agent model coefficient for male-name framing vs female-name framing (reference)
+    table: "3"
+    row: "Male gender framing"
+    column: "M1: All"
+    model: M1
+  t3_m1_male_se:
+    kind: se
+    page: 15
+    claim: C4
+    describes: standard error of the pooled all-agent model male-name framing coefficient
+    table: "3"
+    row: "Male gender framing"
+    column: "M1: All"
+    model: M1
+  t3_m1_functional_b:
+    kind: coef
+    page: 15
+    claim: C4
+    describes: pooled all-agent model coefficient for functional serial-number framing vs female-name framing (reference)
+    table: "3"
+    row: "Functional framing"
+    column: "M1: All"
+    model: M1
+  t3_m1_functional_se:
+    kind: se
+    page: 15
+    claim: C4
+    describes: standard error of the pooled all-agent model functional framing coefficient
+    table: "3"
+    row: "Functional framing"
+    column: "M1: All"
+    model: M1
