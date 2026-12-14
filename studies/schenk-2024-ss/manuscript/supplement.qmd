@@ -51,7 +51,7 @@ Each check leg takes the weakest cell outcome required by its locked cell logic 
 
 ## Identifier Crosswalk and Formal Scorecard
 
-@stbl-crosswalk links every plain-English reanalysis name used in the main manuscript to its internal protocol identifier, targeted claims, formal role, standing, estimand relation, and blinding status. @stbl-summary gives the formal claim-level scorecard, @stbl-claims lists the focal and secondary claims in full, @stbl-checks reproduces the complete verbatim specification of all `r n_checks()` registered checks, and @stbl-choices documents the positions taken on all ten contested original choices before and after viewing results.
+@stbl-crosswalk links every plain-English reanalysis name used in the main manuscript to its internal protocol identifier, targeted claims, formal role, standing, estimand relation, and blinding status. @stbl-summary gives the formal claim-level scorecard, @stbl-claims lists the verbatim focal and secondary claims with their registered interpretations and combination rules, @stbl-checks summarises all `r n_checks()` registered checks (with full operational specifications in Section C), and @stbl-choices documents the positions taken on all ten contested original choices before and after viewing results.
 
 ::: {#stbl-crosswalk}
 ```{r}
@@ -71,10 +71,10 @@ Formal claim-level scorecard: computational reproduction within tolerance, regis
 
 ::: {#stbl-claims}
 ```{r}
-show_table(tbl_claims())
+show_table(tbl_claims_verbatim())
 ```
 
-Focal and secondary claims from Schenk et al. (2024), PDF page locations, and combination logic.
+Verbatim focal and secondary claims from Schenk et al. (2024), PDF page locations, registered interpretations, and combination logic.
 :::
 
 ::: {#stbl-checks}
@@ -82,7 +82,7 @@ Focal and secondary claims from Schenk et al. (2024), PDF page locations, and co
 show_table(tbl_checks_clean())
 ```
 
-Complete verbatim specification of registered checks, standing, estimand relation, and blinding status.
+Summary of registered checks, standing, estimand relation, and blinding status (full operational specifications appear in Section C).
 :::
 
 ::: {#stbl-choices}
@@ -91,6 +91,10 @@ show_table(tbl_choices_clean())
 ```
 
 Positions taken on contested original analytical choices before and after results, with articulated alternatives and methodological basis.
+:::
+
+::: {.exhibit-note}
+*Note.* For `B3`, @schenk2024 also reported a post-hoc test comparing the male name with the serial number (p. 1002); the omitted comparison is the pooled mean of both human names against the serial number. For `B9`, the original vignette experiment was unregistered (p. 1009), whereas the response-quality screen (`T1-07`) was pre-registered for this reproduction.
 :::
 
 ```{=typst}
@@ -143,7 +147,7 @@ Value-by-value concordance of all `r repro_count("computable")` focal reported t
 
 # C. Full Results, Diagnostics, and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
 
-@stbl-tier1 reports every decision-relevant comparison across all `r n_checks()` registered checks, and @stbl-aux reports every auxiliary comparison specified in the registered plan without decision weight (deck-clustered CR2 errors, Satterthwaite-df anchors, 90% confidence intervals and descriptive reference lines, pooled M1 and printed M2 framing contrasts, human-versus-program performance cells, agent-specific ranking slopes and maximum-likelihood AICs, HC2 and first-exposure auxiliary contrasts, diagnostic-only ordinal estimates, no-control absence contrasts, separate speeder and straightliner exclusions, and combined status and performance sums).
+@stbl-tier1 reports every decision-relevant comparison across all `r n_checks()` registered checks, and @stbl-aux reports every eligible auxiliary comparison specified in the registered plan without decision weight (deck-clustered CR2 and Satterthwaite-df anchors, crossed and respondent-only 90% confidence intervals and benchmark checks across M1 and M2 framing contrasts, all eight human-minus-AI Bonferroni intervals and human-minus-program performance cells, agent-specific ranking slopes and pairwise slope differences, original and recoded M5 agent terms, first-exposure HC2 and program/ranking contrasts, no-control absence contrasts with 90% intervals, separate speeder and straightliner exclusions across all four screened contrasts, and signed component coefficients plus Bonferroni intervals for effect orderings). For 90% benchmark checks, "within" indicates the entire 90% interval lies inside the reference band, whereas "extends past" indicates an interval straddling zero whose endpoints exceed the band. Ineligible diagnostic-only ordinal estimates from `T1-05` are reported separately in @stbl-t105-diag, with AI rating category shares by organisational ranking in @stbl-t105-shares.
 
 ```{=typst}
 #set page(flipped: true)
@@ -162,28 +166,44 @@ Complete results for every registered comparison across all eight locked checks 
 show_table(tbl_aux_results())
 ```
 
-Auxiliary comparisons reported without decision weight from the registered checks.
+Complete eligible auxiliary comparisons reported without decision weight from the registered checks (grouped by check; diagnostic-only ordinal estimates appear separately in Table S12).
 :::
 
 ```{=typst}
 #set page(flipped: false)
 ```
 
+::: {#stbl-t105-diag}
+```{r}
+show_table(tbl_t105_diagnostic())
+```
+
+Ineligible diagnostic-only ordinal estimates from check T1-05 (excluded from formal inference after exceeding the pre-registered gradient ceiling).
+:::
+
+::: {#stbl-t105-shares}
+```{r}
+show_table(tbl_t105_shares())
+```
+
+Mean AI acceptability category shares (%) by organisational ranking across the ten completed imputation slices (check T1-05).
+:::
+
 ## Operational Specifications, Diagnostics, and Fallbacks
 
-All registered checks read the deposited ten-imputation `mids` object (`data_social_status_AI_schenk_mueller_keiser_MI.rds`; observed slice `complete(x, 0)` for `T1-06` and for computing response-quality flags in `T1-07`) with `set.seed(` `r t1_root("T1-01", "seed")` `)` called once and zero stochastic draws. <!-- allow-num: 0 --> Multilevel linear models were fitted via `lme4::lmer` and `lmerTest::lmer` [@bates2015] using REML (except AIC model comparisons in `T1-03`, which used `REML = FALSE`) and pooled across slices via Rubin’s rules with Barnard–Rubin small-sample degrees of freedom [@rubin1987; @barnard1999]. Custom linear contrasts pooled slice-level estimates `L′β̂` and variances `L′V̂L` via `mice::pool.scalar` [@vanbuuren2011].
+All registered checks read the deposited ten-imputation `mids` object (`data_social_status_AI_schenk_mueller_keiser_MI.rds`; observed slice `complete(x, 0)` for `T1-06` and for computing response-quality flags in `T1-07`) with `set.seed(` `r t1_root("T1-01", "seed")` `)` called once and zero stochastic draws. <!-- allow-num: 0 1 2 --> The common anchor model `M1` regresses `acceptance` on `ent_hum + ent_cp + agent_male + serialnr + status_high + outcome_neg + transp_yes + bias_yes + sit_med + sit_job + gender_male + gender_other + education_years + age + hhincome + country_ger + country_swiaut + vignette_order + (1 | rowid)` across all `r fmt_int(t1_root("T1-01", "n_rows"))` rows, and `M2` fits the same specification without `ent_hum + ent_cp` on the `r fmt_int(t1_root("T1-01", "ai_rows"))` AI rows (`ent_ai == 1`). Reference levels are self-learning AI, female name (Claudia), newspaper fact-checking, female respondent, and other region; the four binary dimensions retain the deposit’s `1/2` coding except in `T1-03`, where they are recoded `0/1` (`x − 1`). Multilevel linear models were fitted via `lme4::lmer` and `lmerTest::lmer` [@bates2015] using REML (except AIC model comparisons in `T1-03`, which used `REML = FALSE`) and pooled across slices via Rubin’s rules with Barnard–Rubin small-sample degrees of freedom [@rubin1987; @barnard1999]. Custom linear contrasts pooled slice-level estimates `L′β̂` and variances `L′V̂L` via `mice::pool.scalar` [@vanbuuren2011]. Across checks using `lmer`, fit gate `G-fit` required optimiser code 0, no convergence warning beyond a singular-boundary note, full column rank, and finite estimates and standard errors; when `G-fit` failed on a completed fit, fallback `F-opt` refitted all ten slices with `bobyqa` (`maxfun = 2e5`). <!-- allow-num: 2e5 -->
 
-For `T1-01`, all `r fmt_int(n_profiles_m1())` unique profiles in M1 (`r fmt_int(t1_root("T1-01", "profiles", "ai"))` AI, `r fmt_int(t1_root("T1-01", "profiles", "program"))` simple program, `r fmt_int(t1_root("T1-01", "profiles", "human"))` human) passed the single-deck structure gate (`r fmt_int(ratings_per_profile_min())`–`r fmt_int(ratings_per_profile_max())` ratings per profile). Mean variance components across slices were `r fmt_num(t1_vc_mean("T1-01", "m1_human_crossed", "rowid"), 3L)` (respondent), `r fmt_num(t1_vc_mean("T1-01", "m1_human_crossed", "profile"), 3L)` (profile), `r fmt_num(t1_vc_mean("T1-01", "m1_human_crossed", "deck_nr"), 3L)` (deck boundary), and `r fmt_num(t1_vc_mean("T1-01", "m1_human_crossed", "Residual"), 3L)` (residual) in M1, and `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "rowid"), 3L)` (respondent), `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "profile"), 3L)` (profile), `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "deck_nr"), 3L)` (deck boundary), and `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "Residual"), 3L)` (residual) in M2. In M2, primary slice 3 emitted an `lme4` gradient convergence warning, triggering locked fallback `F-opt` (`bobyqa`, `maxfun = 2e5`) across all ten slices; `F-opt` passed every fit, structure, and degrees-of-freedom gate (Satterthwaite df `r fmt_num(t1_val("T1-01", "m2_status_crossed", "alternative", "df"), 1L)` in M2; `r fmt_num(t1_val("T1-01", "m1_human_crossed", "alternative", "df"), 1L)` in M1). Fallbacks `F-singular` and `F-cr2` were not triggered. <!-- allow-num: 3 2e5 -->
+For `T1-01`, all `r fmt_int(n_profiles_m1())` unique profiles in M1 (`r fmt_int(t1_root("T1-01", "profiles", "ai"))` AI, `r fmt_int(t1_root("T1-01", "profiles", "program"))` simple program, `r fmt_int(t1_root("T1-01", "profiles", "human"))` human) passed the single-deck structure gate (`r fmt_int(ratings_per_profile_min())`–`r fmt_int(ratings_per_profile_max())` ratings per profile). Across the ten slices, variance components (mean; min–max across imputations) were `r fmt_num(t1_vc_mean("T1-01", "m1_human_crossed", "rowid"), 3L)` (`r t1_vc_range("T1-01", "m1_human_crossed", "rowid")`) for respondent, `r fmt_num(t1_vc_mean("T1-01", "m1_human_crossed", "profile"), 3L)` (`r t1_vc_range("T1-01", "m1_human_crossed", "profile")`) for profile, `r fmt_num(t1_vc_mean("T1-01", "m1_human_crossed", "deck_nr"), 3L)` (boundary `0` in all slices) for deck, and `r fmt_num(t1_vc_mean("T1-01", "m1_human_crossed", "Residual"), 3L)` (`r t1_vc_range("T1-01", "m1_human_crossed", "Residual")`) residual in M1; and `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "rowid"), 3L)` (`r t1_vc_range("T1-01", "m2_status_crossed", "rowid")`) for respondent, `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "profile"), 3L)` (`r t1_vc_range("T1-01", "m2_status_crossed", "profile")`) for profile, `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "deck_nr"), 3L)` (boundary `0` in all slices) for deck, and `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "Residual"), 3L)` (`r t1_vc_range("T1-01", "m2_status_crossed", "Residual")`) residual in M2. In M2, primary slice 3 emitted an `lme4` gradient convergence warning, triggering locked fallback `F-opt` across all ten slices; `F-opt` passed every fit, structure, and degrees-of-freedom gate. Pooled Barnard–Rubin degrees of freedom were `r fmt_num(t1_val("T1-01", "m1_human_crossed", "alternative", "df"), 1L)` in M1 (per-fit Satterthwaite df range `r t1_df_range("T1-01", "m1_human_crossed")`) and `r fmt_num(t1_val("T1-01", "m2_status_crossed", "alternative", "df"), 1L)` in M2 (per-fit Satterthwaite df range `r t1_df_range("T1-01", "m2_status_crossed")`). Unused locked fallbacks in `T1-01` were `F-singular` (triggered if the df gate failed with deck variance below `10⁻⁸` in every failing slice; action: refit without `(1 | deck_nr)`) and `F-cr2` (triggered if the profile-structure gate failed; action: promote deck-clustered CR2 to the decision route). <!-- allow-num: 0 1 3 10 8 -->
 
-Turning to `T1-02`, `T1-03`, and `T1-04`, omnibus noncentral-F power verification at `α = 0.05`, `f² = 0.02`, and `n = ` `r fmt_int(n_human_vignettes())` gave `r fmt_num(t1_power_for(1), 3L)` (1 slope), `r fmt_num(t1_power_for(11), 3L)` (11 slopes), `r fmt_num(t1_power_for(15), 3L)` (15 slopes), and `r fmt_num(t1_power_for(17), 3L)` (17 slopes). <!-- allow-num: 0.05 0.02 1 11 15 17 2 0 18 90 --> In `T1-03`, recoding binary indicators from 1/2 to 0/1 reproduced all 18 anchor slopes within machine tolerance, and all 90 multilevel fits passed `G-fit`; the two-degree-of-freedom `mice::D1` Wald test completed cleanly without triggering `F-wald`. Agent-by-framing interaction contrasts in `T1-03` were non-significant: human-by-male `r fmt_est_ci(t1_root("T1-03", "framing", "ent_hum:agent_male", "estimate"), t1_root("T1-03", "framing", "ent_hum:agent_male", "ci"))`, program-by-male `r fmt_est_ci(t1_root("T1-03", "framing", "ent_cp:agent_male", "estimate"), t1_root("T1-03", "framing", "ent_cp:agent_male", "ci"))`, and program-by-serial `r fmt_est_ci(t1_root("T1-03", "framing", "ent_cp:serialnr", "estimate"), t1_root("T1-03", "framing", "ent_cp:serialnr", "ci"))`. In `T1-04`, position 1 OLS achieved full column rank across all slices (`r fmt_int(t1_root("T1-04", "first_vignette", "ai_rows"))` AI and `r fmt_int(t1_root("T1-04", "first_vignette", "human_rows"))` human rows), and `r fmt_pct(t1_val("T1-04", "first_in_block", "gate", "consecutive_share"), 0L)` of respondents rated situations in consecutive blocks; `F-controls` was not triggered.
+In `T1-02`, the H3 contrast compares the mean of the two human names against the serial number (`0.5 × agent_male − serialnr` in M2). Because the authors’ power script is unavailable, we reconstructed noncentral-F power benchmarks at `α = 0.05`, `f² = 0.02`, and `n = ` `r fmt_int(n_human_vignettes())` across candidate slope counts: `r fmt_num(t1_power_for(1), 3L)` (1 slope), `r fmt_num(t1_power_for(11), 3L)` (11 slopes), `r fmt_num(t1_power_for(15), 3L)` (15 slopes, matching Table 3’s human model), and `r fmt_num(t1_power_for(17), 3L)` (17 slopes). <!-- allow-num: 0.5 0.05 0.02 1 11 15 17 2 0 18 90 --> In `T1-03`, recoding binary indicators from `1/2` to `0/1` reproduced all 18 anchor slopes within machine tolerance, and the two-way agent-specific formula `(ent_hum + ent_cp) * (status01 + agent_male + outcome01 + transp01 + bias01 + sit_med + sit_job) + serialnr + ent_cp:serialnr` (plus the common respondent controls, `vignette_order`, and `(1 | rowid)`) excluded the structurally empty `ent_hum:serialnr` interaction because humans never received a serial number. For each binary performance triplet `(o, t, b)`, the equal-weight human-minus-AI contrast averaged over situations, names, and organisational rankings is `β(ent_hum) + (1/2)β(ent_hum:status01) + (1/2)β(ent_hum:agent_male) + (1/3)β(ent_hum:sit_med) + (1/3)β(ent_hum:sit_job) + o·β(ent_hum:outcome01) + t·β(ent_hum:transp01) + b·β(ent_hum:bias01)`. All 90 multilevel fits passed `G-fit`, and the two-degree-of-freedom `mice::D1` Wald test completed without triggering fallback `F-wald` (triggered if `mice::D1` errored or returned a non-finite statistic; action: pooled `car::linearHypothesis` with `carEx` attached). Agent-by-framing interaction contrasts in `T1-03` were non-significant: human-by-male `r fmt_est_ci(t1_root("T1-03", "framing", "ent_hum:agent_male", "estimate"), t1_root("T1-03", "framing", "ent_hum:agent_male", "ci"))`, program-by-male `r fmt_est_ci(t1_root("T1-03", "framing", "ent_cp:agent_male", "estimate"), t1_root("T1-03", "framing", "ent_cp:agent_male", "ci"))`, and program-by-serial `r fmt_est_ci(t1_root("T1-03", "framing", "ent_cp:serialnr", "estimate"), t1_root("T1-03", "framing", "ent_cp:serialnr", "ci"))`. In `T1-04`, position 1 OLS achieved full column rank across all slices (`r fmt_int(t1_root("T1-04", "first_vignette", "ai_rows"))` AI and `r fmt_int(t1_root("T1-04", "first_vignette", "human_rows"))` human rows), and `r fmt_pct(t1_val("T1-04", "first_in_block", "gate", "consecutive_share"), 0L)` of respondents rated situations in consecutive blocks; unused fallback `F-controls` (triggered if position-1 OLS failed full column rank; action: refit without the seven respondent controls) was not triggered. <!-- allow-num: 3 7 -->
 
-For `T1-05` through `T1-08`, `ordinal::clmm` (logit link, flexible thresholds, `ucminf` optimiser, centred age and schooling, centred income divided by 1,000, 21-point Gauss–Hermite quadrature with unit weight sum and variance, 23-parameter numerical Jacobian delta-method variance) failed the pre-registered `10⁻⁴` maximum-gradient ceiling on slice 2 under `nAGQ = 10` (maximum gradient `r fmt_sci(t1_clmm_max_grad("primary"))`), triggering locked fallback `F-laplace` (`nAGQ = 1`), which exceeded `10⁻⁴` on `r fmt_int(t1_clmm_failed_count("laplace"))` of 10 slices (maximum gradient `r fmt_sci(t1_clmm_max_grad("laplace"))`). <!-- allow-num: 1,000 21 23 10 4 2 1 6 2.6 2.7 --> All slices had Hessian condition numbers well below `10⁶` (`2.6 × 10⁴` to `2.7 × 10⁴`) and strictly increasing thresholds, so the failure reflects normal `ucminf` stopping tolerance rather than numerical pathology; per the locked plan, `T1-05-C2` is classified `infeasible` (`indeterminate`) and diagnostic-only estimates appear in @stbl-aux without decision weight. In `T1-06`, dropping the single missing observed rating yielded zero missing model values (`n = ` `r fmt_int(t1_root("T1-06", "n_rows"))` in M1; `r fmt_int(t1_root("T1-06", "ai_rows"))` in M2). In `T1-07`, zero respondents had identical page times across all six vignettes (`identical_timer_share = ` `r fmt_num(t1_root("T1-07", "identical_timer_share"), 2L)`), passing the timer gate without triggering `F-straightline`. In `T1-08`, all component estimates carried their expected signs and positive variances; Bonferroni-adjusted 95% intervals over the three `SC5` gaps remained strictly positive: outcome minus ranking `r fmt_ci(t1_val("T1-08", "outcome_minus_rank_ai", "alternative", "bonferroni_ci"))`, bias minus ranking `r fmt_ci(t1_val("T1-08", "bias_minus_rank_ai", "alternative", "bonferroni_ci"))`, and transparency minus ranking `r fmt_ci(t1_val("T1-08", "transparency_minus_rank_ai", "alternative", "bonferroni_ci"))`.
+For `T1-05`, `ordinal::clmm` (logit link, flexible thresholds, `ucminf` optimiser, centred age and schooling, centred income divided by 1,000) maps the latent model back to the 1–7 rating scale by averaging across all AI rows in each slice the model-implied expected rating at top ranking minus that at bottom ranking (holding other covariates as observed), integrating out the normal respondent random intercept via 21-point Gauss–Hermite quadrature (unit weight sum and variance within `10⁻⁸`) and computing delta-method standard errors via a 23-parameter numerical Jacobian (six thresholds, 16 slopes, and log respondent SD). Primary estimation (`nAGQ = 10`) failed the pre-registered `10⁻⁴` maximum-gradient ceiling on slice 2 (maximum gradient `r fmt_sci(t1_clmm_max_grad("primary"))`), triggering locked fallback `F-laplace` (`nAGQ = 1`), which exceeded `10⁻⁴` on `r fmt_int(t1_clmm_failed_count("laplace"))` of 10 slices (maximum gradient `r fmt_sci(t1_clmm_max_grad("laplace"))`). <!-- allow-num: 1,000 1 7 21 23 16 10 4 8 2 6 2.6 2.7 --> All slices had Hessian condition numbers well below `10⁶` (`2.6 × 10⁴` to `2.7 × 10⁴`) and strictly increasing thresholds, so the failure reflects normal `ucminf` stopping tolerance rather than numerical pathology; per the locked plan, `T1-05-C2` is classified `infeasible` (`indeterminate`) and diagnostic-only estimates appear separately in @stbl-t105-diag. In `T1-06`, dropping the single missing observed rating yielded zero missing model values (`n = ` `r fmt_int(t1_root("T1-06", "n_rows"))` in M1; `r fmt_int(t1_root("T1-06", "ai_rows"))` in M2); per-imputation within-person variation counts across the ten deposited slices were `r t1_within_person_slice_str("income_ppp")` for household income (`r fmt_int(t1_within_person_total("income_ppp"))` total) and `r t1_within_person_slice_str("education_years")` for schooling (`r fmt_int(t1_within_person_total("education_years"))` total). In `T1-07`, row-level relative speed equalled the median `timer_page_submit` across all ratings of the same vignette profile divided by that row’s time, flagging a respondent as a speeder if the median of their six relative speeds reached `2.0` or higher and as a straightliner if all six observed ratings were non-missing and identical. Zero respondents had identical page times across all six vignettes (`identical_timer_share = ` `r fmt_num(t1_root("T1-07", "identical_timer_share"), 2L)`), passing the timer gate without triggering unused fallback `F-straightline` (triggered if `90%` or more shared identical times across all six rows; action: straightliner-only exclusion). Flagged counts by deck were `r t1_deck_flags_summary()`. In `T1-08`, with `H = β(ent_hum)`, `R = β(status_high)`, `O = −β(outcome_neg)`, `B = −β(bias_yes)`, and `T = β(transp_yes)`, the signed linear contrasts tested `H − O`, `H − B`, and `H − 2T` in M1 (`SC4`), `O − R`, `B − R`, and `T − R` in M2 (`SC5`), and `(O + B + T) − (H + R)` in M1 (`SC6`); all component estimates carried their expected signs and positive variances, and both `SC4` and `SC5` Bonferroni-adjusted intervals appear in @stbl-aux. <!-- allow-num: 2.0 6 90% -->
 
 Across the portfolio, `T1-02` through `T1-08` (except `T1-04` first vignette) retain the respondent-only random-intercept variance structure challenged by `T1-01`, all checks except `T1-03` retain additive vignette slopes, and all checks except `T1-06` use the deposited ten imputations.
 
 # D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
 
-One retrospective diagnostic (`T2-01`) was opened after registration to investigate two concordance flags: the independent clean-room recode produced a minor deviation on the printed M2 framing equality F-statistic (`r fmt_num(t2_val("T2-01", "recode_inputs", "targets", "txt_p14_framing_eq_f"), 4L)` versus printed `r orig_val("txt_p14_framing_eq_f")`, both non-significant with `p = ` `r fmt_num(t2_val("T2-01", "recode_inputs", "targets", "txt_p14_framing_eq_p"), 3L)`), and `verdict_engine.py` marked all `r fmt_int(t2_val("T2-01", "model_count"))` model-based targets `Not reproducible` between the original code and recode because their method tags differed (`optimizer` versus `iterative`). Harmonising only the method identifier yielded `r fmt_int(t2_val("T2-01", "counts", "common_method_label", "Exact"))` of `r fmt_int(t2_val("T2-01", "model_count"))` `Exact` matches (with the framing equality F-statistic and p-value differing across imputation draws). Substituting only the authors’ completed imputations into the recode script (holding every recode model formula, pooling call, and test constant) recovered `r fmt_int(t2_val("T2-01", "counts", "native_refit_label", "Exact"))` of `r fmt_int(t2_val("T2-01", "model_count"))` `Exact` matches against the original code and reproduced the printed framing test exactly (`F = ` `r fmt_num(t2_val("T2-01", "native_inputs", "targets", "txt_p14_framing_eq_f"), 4L)`). Because the partial external review routed zero post-lock candidates (`PX-`), no additional post-lock diagnostics were opened.
+One retrospective diagnostic (`T2-01`) was opened after registration to investigate two concordance flags: the independent clean-room recode produced a minor deviation on the printed M2 framing equality F-statistic (`r fmt_num(t2_val("T2-01", "recode_inputs", "targets", "txt_p14_framing_eq_f"), 4L)`, *p* = `r fmt_num(t2_val("T2-01", "recode_inputs", "targets", "txt_p14_framing_eq_p"), 4L)`, versus printed `r orig_val("txt_p14_framing_eq_f")`, printed *p* `r orig_val("txt_p14_framing_eq_p")`; native imputations give *p* = `r fmt_num(t2_val("T2-01", "native_inputs", "targets", "txt_p14_framing_eq_p"), 4L)`, leaving the non-significant conclusion unchanged), and `verdict_engine.py` marked all `r fmt_int(t2_val("T2-01", "model_count"))` model-based targets `Not reproducible` between the original code and recode because their method tags differed (`optimizer` versus `iterative`). Harmonising only the method identifier yielded `r fmt_int(t2_val("T2-01", "counts", "common_method_label", "Exact"))` of `r fmt_int(t2_val("T2-01", "model_count"))` `Exact` matches (with the framing equality F-statistic and p-value differing across imputation draws). Substituting only the authors’ completed imputations into the recode script (holding every recode model formula, pooling call, and test constant) recovered `r fmt_int(t2_val("T2-01", "counts", "native_refit_label", "Exact"))` of `r fmt_int(t2_val("T2-01", "model_count"))` `Exact` matches against the original code and reproduced the printed framing test exactly (`F = ` `r fmt_num(t2_val("T2-01", "native_inputs", "targets", "txt_p14_framing_eq_f"), 4L)`, *p* = `r fmt_num(t2_val("T2-01", "native_inputs", "targets", "txt_p14_framing_eq_p"), 4L)`). Because the partial external review routed zero post-lock candidates (`PX-`), no additional post-lock diagnostics were opened.
 
 ::: {#stbl-tier2}
 ```{r}
@@ -193,13 +213,21 @@ show_table(tbl_tier2_clean())
 Retrospective diagnostic ticket opened after protocol registration.
 :::
 
+```{=typst}
+#set page(flipped: true)
+```
+
 ::: {#stbl-t2-detail}
 ```{r}
 show_table(tbl_t2_detail())
 ```
 
-Controlled imputation-input substitution in diagnostic T2-01 holding the independent recode pipeline constant.
+Controlled imputation-input substitution in diagnostic T2-01 holding the independent recode pipeline constant (pooled estimates and 95% confidence intervals for all regression terms and the male-minus-serial contrast; F-statistic and p-value on their native scales).
 :::
+
+```{=typst}
+#set page(flipped: false)
+```
 
 # E. External Review Blinding Audit, Proposals Considered and Not Run, and Dissent {.unnumbered #sec-supp-considered}
 
@@ -251,7 +279,7 @@ Recorded methodological disagreements during blinded planning and their pre-regi
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
-Computational analyses executed natively in pinned R 4.3.0 with OpenBLAS 0.3.26 and LAPACK 3.12.0 on Linux (`x86_64`), and manuscripts rendered via Quarto `r .b()$state$host$tools$quarto` and Typst `r .b()$state$host$tools$typst` using the separately pinned rendering library in `env/render/`. <!-- allow-num: 4.3.0 0.3.26 3.12.0 86 64 --> @stbl-models lists the AI models, providers, effort settings, and CRediT contributions assigned to each pipeline role, @stbl-credit aggregates CRediT contributions by model, and @stbl-packages lists the pinned R analysis packages restored from `env/renv.lock`. Human scholarly review and author sign-off remain pending as marked in the main manuscript Statements.
+Computational analyses executed natively in pinned R 4.3.0 with OpenBLAS 0.3.26 and LAPACK 3.12.0 on Linux (`x86_64`), and manuscripts rendered via Quarto `r .b()$state$host$tools$quarto` and Typst `r .b()$state$host$tools$typst` using the separately pinned rendering library in `env/render/`. <!-- allow-num: 4.3.0 0.3.26 3.12.0 86 64 --> @stbl-models lists the AI models, providers, effort settings, stage statuses derived from the current provenance record at rendering (distinguishing completed contributions from in-progress and scheduled later stages), and CRediT roles, @stbl-credit aggregates CRediT roles by model, and @stbl-packages lists the pinned R analysis packages restored from `env/renv.lock`. Human scholarly review and author sign-off remain pending as marked in the main manuscript Statements.
 
 ```{=typst}
 #set page(flipped: true)
@@ -259,10 +287,10 @@ Computational analyses executed natively in pinned R 4.3.0 with OpenBLAS 0.3.26 
 
 ::: {#stbl-models}
 ```{r}
-show_table(tbl_models())
+show_table(tbl_models_status())
 ```
 
-AI models, providers, effort settings, and CRediT contributions by pipeline role.
+AI models, providers, effort settings, live stage statuses from the provenance record, and CRediT contributions by pipeline role.
 :::
 
 ::: {#stbl-credit}
