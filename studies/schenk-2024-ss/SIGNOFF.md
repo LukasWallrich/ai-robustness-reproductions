@@ -1,7 +1,7 @@
 # Human sign-off: schenk-2024-ss
 
-Pipeline status: [[PENDING STEP 7]] (`ready_for_human_signoff` after a passing cold audit, otherwise `not_submission_ready`).
-Release tag: [[PENDING STEP 7]] (`schenk-2024-ss-release` or `schenk-2024-ss-release-<N>`, the tag whose cold audit passed). The audited commit is recorded in `review/final_audit.md`; `git rev-parse <release-tag>` prints it.
+Pipeline status: ready_for_human_signoff
+Release tag: schenk-2024-ss-release (`git rev-parse schenk-2024-ss-release` prints the audited release commit recorded in `review/final_audit.md`).
 Nothing below has been done on the authors' behalf. Agents never tick these boxes, contact anyone, deposit or submit.
 
 ## Read and decide
