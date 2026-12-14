@@ -1,33 +1,14 @@
 ---
-title: "[[TO DRAFT: concrete main finding and its scope, naming the original study once]]"
+title: "Named humans stay more acceptable than unsupervised AI in vignettes, whereas AI ranking certainty depends on clustering"
 author:
   - name: "AI Robustness Reproduction Team"
     affiliation: "Automated Multi-Model Robustness Reproduction Pipeline"
-keywords: [robustness reproduction, computational reproducibility, AI-authored research]
+keywords: [robustness reproduction, computational reproducibility, artificial intelligence, moral acceptability, social status, AI-authored research]
 format:
   html: default
   typst: default
   docx: default
 ---
-
-<!--
-Version 1.0 starter, opened against the saved outputs of Steps 1-4 (rubrics/result_contract.md).
-Follow rubrics/verdict_calibration.md and rubrics/style_and_editorial.md.
-Bind every empirical number, status and label through quarto_helpers.R (never regex-parse prose fields). Inline R:
-  fmt_est_ci(t1_val("T1-01", "cell", "alternative", "estimate"), t1_val("T1-01", "cell", "alternative", "ci"))
-  orig_val("target_id")   repro_numerical_printed()   repro_numerical_exact()   repro_diagnostic_flagged()
-Keep formal verdict categories (Robust, Qualified, Fragile, Not supported, Indeterminate, Untested)
-out of running prose (the full scorecard lives in Supplement Section A). Keep internal IDs
-(C1, T1-01, B1, X-01, F1) and scoring-engine labels (Core, changed estimand, outcome-blind, prior-informed)
-out of main-text prose, headings, AND main-text tables (keep the ID crosswalk in Supplement Section A).
-Use plain journal language ("planned reanalyses", "registered checks") and keep the main text to
-3,000-3,800 whitespace words including main tables (Methods + Computational Reproduction <= 1,000),
-with captions <= 65 words and exhibit notes <= 80 words. Follow APA 7 exhibit formatting: place short titles
-ABOVE both figures and tables (`fig-cap:`/`tbl-cap:`), and put concise explanatory notes in a
-`::: {.exhibit-note}` `*Note.* ...` block beneath. Draw 1-2 crisp headline figures directly from saved
-results/*.json (remove any stale unreferenced files from manuscript/figures/). Replace every TO DRAFT
-marker. Delete these comments before Step 6A.
--->
 
 ```{r}
 #| label: setup
@@ -37,89 +18,139 @@ source("setup.R")
 
 # Abstract {.unnumbered #abstract}
 
-<!-- Follow rubrics/style_and_editorial.md §1.2 (Style D).
-What should readers now believe about the phenomenon, and why?
-Write the answer in everyday language before adding any numbers.
-Can a reader explain the finding and its limits after reading the rendered abstract once? -->
-
-[[TO DRAFT: abstract]]
+When people judge whether an organisation may morally deploy artificial intelligence (AI), does the social status of the agent or organisation matter beyond actual performance? In a German-language vignette experiment, @schenk2024 asked `r orig_val("abs_n_participants")` participants to rate the acceptability of using a named human, a simple computer program, or an unsupervised self-learning AI for cancer diagnosis, hiring, or fact-checking. They reported a strong preference for humans over AI, higher acceptability for AI at top-ranked organisations, and no differences between AI and simple programs or across naming conditions. Running the authors’ R code unchanged on the open data reproduced every focal model estimate, leaving one unresolved printed count discrepancy. Across eight pre-registered reanalyses, named humans stayed more acceptable than unsupervised AI in every model, yet discriminatory bias shrank that lead from `r fmt_num(t1_val("T1-03", "pos_transp_unbiased", "alternative", "estimate"))` to `r fmt_num(t1_val("T1-03", "neg_opaque_biased", "alternative", "estimate"))` points on the 7-point acceptability scale. <!-- allow-num: 7 --> For AI, the ranking gain (`r fmt_num(t1_val("T1-01", "m2_status_crossed", "anchor", "estimate"))` points) held for these vignette texts, but became uncertain (`r fmt_est_ci(t1_val("T1-01", "m2_status_crossed", "alternative", "estimate"), t1_val("T1-01", "m2_status_crossed", "alternative", "ci"))`) once shared vignette texts were modelled as a sample. Reported null differences remain unestablished without an equivalence margin, and bundled supervision, title, and surname cues prevent isolating agent type alone.
 
 # Introduction {#sec-intro}
 
-<!-- 2-3 concise paragraphs (~250-350 words): the scientific question and concrete task/measures; why the study
-warrants a robustness reproduction (including relevant prior critiques); and a 1-2 sentence scope preview.
-Do NOT summarise the results here. -->
+Public and scholarly debates over artificial intelligence often treat ethical acceptability as a function of technical performance: accuracy, fairness, and explainability. @schenk2024 proposed a sociological alternative, arguing that the acceptability of using an AI system also depends on social status cues attached to the agent and its employing organisation. In their factorial survey experiment, participants evaluated hypothetical deployments of human professionals, simple computer programs, and unsupervised self-learning AI across oncology diagnosis, recruitment, and journalism. The authors drew four headline conclusions: using a human is far more acceptable than using an AI regardless of performance; employing AI in a top-ranked organisation raises acceptability; simple computer programs and AI are rated identically; and naming or gendering an AI makes no difference.
 
-[[TO DRAFT: introduction]]
+These conclusions carry clear theoretical and practical weight, yet they rest on a single, unpreregistered vignette experiment with no published replication, reanalysis, or critique. Several analytical features warrant independent scrutiny. First, every vignette profile was rated repeatedly by dozens of respondents within shared decks, creating stimulus-level dependence that a respondent-only random intercept omits [@judd2012]. Second, the authors interpreted non-significant coefficients and an omnibus power figure as evidence that technology type and naming had no effect [@altman1995; @lakens2018]. Third, the main model forced performance slopes to be identical across agent types and ranked relative effect sizes by inspecting point estimates without joint uncertainty.
+
+To test how securely the published conclusions hold, we reproduced the authors’ original analysis from the released data and code, independently re-implemented the pipeline, and executed eight pre-registered reanalyses targeting clustering, missing-data imputation, scale bounds, interaction structure, carryover, response quality, and effect-ordering tests.
 
 # Original Study and Registered Robustness Plan {#sec-methods}
 
-<!-- Concise (~500-650 words including Table 1): plain-English summary of the original design, key sample sizes,
-measures, models, and authors' stated caveats with page locators (noting edition pagination once if needed).
-Introduce AI authorship and pre-registration in 2-3 plain sentences (disclosing any actual external-review access
-breach in one plain sentence without tool-call tallies). Present the planned reanalyses once in @tbl-checks without
-repeating them in a preceding paragraph. Offload agent choreography, unused fallbacks, zero-count categories,
-arbitrary 0.5x/1.5x mechanical thresholds, ID crosswalks, and full operational specs to Supplement Sections A-F. -->
+Page citations to @schenk2024 refer to journal pagination (pp. 989–1016; PDF page equals journal page minus 988). <!-- allow-num: 988 --> @schenk2024 recruited `r orig_val("txt_p12_n_participants")` German-speaking Prolific participants to rate six hypothetical vignettes each, giving `r fmt_int(n_obs_vignettes())` released judgements (pp. 1000–1003). <!-- allow-num: 6 --> Vignettes varied seven factors: situation (cancer diagnosis, hiring, fact-checking), agent (self-learning AI, simple program, human), third-party organisational ranking (top versus bottom), naming (serial number, male name, female name; serial number excluded for humans), outcome, transparency, and bias against people with a migration background (pp. 998–999). <!-- allow-num: 7 --> From 384 possible profiles, `r fmt_int(n_profiles_m1())` were partitioned into 22 decks of six, with `r fmt_int(ratings_per_profile_min())` to `r fmt_int(ratings_per_profile_max())` respondents randomised to each deck (p. 1000). <!-- allow-num: 384 22 -->
 
-[[TO DRAFT: original study design and concise overview of the registered robustness plan]]
+Respondents rated acceptability of employing the agent on a single 7-point item from 1 (lowest) to 7 (highest; p. 1000). <!-- allow-num: 7 1 --> The authors fitted multilevel linear models with respondent random intercepts via restricted maximum likelihood (REML), pooling `r fmt_int(n_imputations())` multiple imputations across all vignettes (`r fmt_int(as.integer(orig_val("t3_m1_n_vignettes")))` rows) and AI vignettes (`r fmt_int(as.integer(orig_val("t3_m2_n_vignettes")))` rows; pp. 1001–1003). Models adjusted for respondent gender, age, schooling, household equivalence income, region, and vignette order. The authors noted that the study was not preregistered, used a young, well-educated Prolific sample with possible self-selection, and examined three hypothetical tasks (pp. 1000, 1009).
+
+An automated multi-model AI pipeline planned, executed, audited, and drafted this reproduction without viewing study data prior to registration on `r substr(lock_info("locked_at"), 1, 10)` (Supplement Sections A and F; human sign-off pending). @tbl-checks summarises the `r n_checks()` registered reanalyses. Two decision rules govern our Results. First, claiming an effect is negligible requires an equivalence test against a fixed smallest effect size of interest [@lakens2018]; lacking a defensible margin here, we report pooled confidence intervals without awarding equivalence. Second, the ordinal model required all `r fmt_int(n_imputations())` imputed fits to keep their maximum gradient below 10⁻⁴ before entering formal inference. <!-- allow-num: 10 4 --> Verbatim specifications, formal scorecards, and identifier crosswalks appear in Supplement Section A.
 
 ```{r}
 #| label: tbl-checks
-#| tbl-cap: "Planned reanalyses and the assumptions they test."
-show_table(tbl_registered_checks())
+#| tbl-cap: "Planned reanalyses of Schenk et al. (2024) and the assumptions they test."
+show_table(tbl_main_checks())
 ```
+
+::: {.exhibit-note}
+*Note.* Primary reanalyses estimate the same average contrasts as @schenk2024 under alternative clustering, missing-data, or response-scale models. Sensitivity analyses probe claimed absences, agent-specific slopes, carryover, respondent data quality, and joint effect orderings. Verbatim protocol specifications and identifier mappings appear in Supplement Section A.
+:::
 
 # Computational Reproduction {#sec-repro}
 
-<!-- Concise (~250-350 words): lead directly with focal-claim reproducibility, any software translation
-(anchor_mode() == "translated") or partial data coverage (repro_scope() == "partial"), consequential author-code
-errors, material reporting discrepancies, and convergence failures that affect substantive conclusions. Never call
-MCSE-toleranced matches "exact at printed precision". Offload target-by-target concordance arithmetic, zero-count
-categories, zero-bug declarations, target-table bookkeeping, and translation mappings to Supplement Section B. -->
+The authors’ deposited R script [@schenk2024data] ran unchanged in R 4.3.0 on the full open dataset, reproducing `r repro_numerical_printed()` of `r repro_count("computable")` focal reported values within printed rounding (Supplement Section B). <!-- allow-num: 4.3.0 --> Every focal regression coefficient, standard error, significance band, framing test, and Table 3 sample count reproduced exactly. The sole discrepancy concerns the total judgement count printed in Methods: page 1000 reports `r orig_val("txt_p12_n_judgments")` vignette judgements, whereas the released dataset, `r orig_val("txt_p12_n_participants")` participants times six vignettes, and Table 3 all contain `r fmt_int(as.integer(orig_val("t3_m1_n_vignettes")))` judgements. The cause remains unresolved and alters no model estimate. An independent re-implementation built from the raw observed data and published methods agreed closely across all focal estimates (Supplement Sections B and D).
 
-[[TO DRAFT: computational reproduction, substantive code-correctness assessment, and independent recode findings]]
+Code inspection identified two analysis errors in the original script. First, on page 1001, chained-equation imputation was run on the long vignette table rather than once per respondent. Imputed household income therefore varied within the same respondent across their six vignettes in `r fmt_int(t1_within_person_total("income_ppp"))` of `r fmt_int(n_obs_respondents() * n_imputations())` respondent–imputation groups, and schooling varied in `r fmt_int(t1_within_person_total("education_years"))`. Dropping all seven respondent controls on observed data confirmed that this error was immaterial to focal estimates. Second, on page 1005, the authors compared Akaike’s information criterion (AIC) between REML fits of the additive model (`r fmt_int(round(t1_val("T1-03", "status_slope_by_agent", "anchor", "reml_aic", "reduced")))`) and the agent-by-ranking interaction model (`r fmt_int(round(t1_val("T1-03", "status_slope_by_agent", "anchor", "reml_aic", "full")))`). Because REML likelihoods depend on the fixed-effect design matrix, comparing AIC across differing fixed effects is invalid [@pinheiro2000]; maximum-likelihood refits collapsed the printed five-point advantage to `r fmt_num(t1_val("T1-03", "status_slope_by_agent", "alternative", "ml_aic", "M1_vs_M5", "full_minus_reduced"))` points. <!-- allow-num: 6 7 -->
 
 # Results {#sec-results}
 
-<!-- Open directly with the headline figure (drawn from saved JSON using one consistent sign convention, enlarged and
-readable) and concrete plain-language findings ordered by how much they shift belief. Never lead with a mechanical
-verdict scorecard (that lives in Supplement Section A). Explain any software-bug mechanism once clearly before citing
-bug-fixed results, and note upstream fix status from an authoritative release note or issue tracker when verifiable
-(logged in review/reference_check.json). State why each check or diagnostic matters in plain English; keep captions
-<= 65 words and avoid repeating results already shown in tables. -->
+```{r}
+#| label: fig-dependence
+#| fig-cap: "Human advantage and AI organisational ranking contrast across clustering and control specifications."
+#| out-width: "96%"
+knitr::include_graphics("figures/dependence.png")
+```
 
-[[TO DRAFT: headline figure, concise results table where helpful, and plainly titled subsections ordered by consequence]]
+::: {.exhibit-note}
+*Note.* Point estimates and 95% confidence intervals on the 1–7 moral-acceptability scale (positive values favour named humans over unsupervised AI, or top-ranked over bottom-ranked organisations for AI). All-vignette models use `r fmt_int(t1_root("T1-01", "n_rows"))` ratings (`r fmt_int(t1_root("T1-06", "n_rows"))` without controls); AI-only models use `r fmt_int(t1_root("T1-01", "ai_rows"))` ratings (`r fmt_int(t1_root("T1-06", "ai_rows"))` without controls) from `r orig_val("t3_m1_n_resp")` respondents. Deck-clustered intervals use bias-reduced CR2 standard errors with Satterthwaite degrees of freedom. <!-- allow-num: 1 7 -->
+:::
+
+## Is the Organisational Ranking Effect for AI Secure?
+
+In the authors’ respondent-only model, placing an AI in a top-ranked rather than bottom-ranked organisation raised mean acceptability by `r fmt_num(t1_val("T1-01", "m2_status_crossed", "anchor", "estimate"))` rating points (*p* `r fmt_p(t1_val("T1-01", "m2_status_crossed", "anchor", "p"))`; @fig-dependence). Yet the experiment repeated `r fmt_int(t1_root("T1-01", "profiles", "ai"))` unique AI vignette profiles across 22 decks, so `r fmt_int(ratings_per_profile_min())` to `r fmt_int(ratings_per_profile_max())` respondents rated each exact text. <!-- allow-num: 22 --> The authors omitted deck clustering after observing a small deck-level intraclass correlation (p. 1001), but deck averages do not capture residual variation across individual profiles.
+
+Adding crossed random intercepts for vignette profile and deck barely moved the point estimate (`r fmt_num(t1_val("T1-01", "m2_status_crossed", "alternative", "estimate"))` points). However, non-zero profile variance (mean `r fmt_num(t1_vc_mean("T1-01", "m2_status_crossed", "profile"), 3L)` across imputations) widened the 95% interval to include zero (*p* `r fmt_p(t1_val("T1-01", "m2_status_crossed", "alternative", "p"))`; @fig-dependence). Computing deck-clustered CR2 standard errors [@pustejovsky2018] on the unchanged point estimate widened the interval further (*p* `r fmt_p(t1_val("T1-01", "m2_status_crossed", "deck_cr2", "p"))`). Both variance specifications are methodologically defensible. Individual randomisation to decks supports respondent-only errors conditional on the fielded texts [@abadie2023], whereas generalising beyond these texts calls for modelling profiles as random stimuli [@judd2012]. The AI ranking benefit is therefore secure for these vignette texts, yet statistically uncertain for vignettes like them.
+
+Removing the row-wise imputed respondent controls on observed data left the ranking estimate slightly larger and positive (*p* `r fmt_p(t1_val("T1-06", "m2_status_no_controls", "alternative", "p"))`; @fig-dependence). Excluding `r fmt_int(t1_root("T1-07", "counts", "either", "excluded"))` respondents flagged for speeding [@leiner2019] or straightlining likewise kept the estimate positive under respondent-only errors (`r fmt_est_ci(t1_val("T1-07", "m2_status_screened", "alternative", "estimate"), t1_val("T1-07", "m2_status_screened", "alternative", "ci"))`, *p* `r fmt_p(t1_val("T1-07", "m2_status_screened", "alternative", "p"))`; Supplement Section C).
+
+To test sensitivity to floor clustering (roughly one-fifth of AI ratings sat at the minimum rating of 1), we also fitted a pre-registered cumulative-link ordinal model [@liddell2018]. <!-- allow-num: 1 --> One imputed slice under quadrature and `r fmt_int(t1_clmm_failed_count("laplace"))` under the Laplace fallback exceeded our pre-registered 10⁻⁴ gradient ceiling. <!-- allow-num: 10 4 --> That check is therefore uninformative for formal inference, and its diagnostic-only estimates are relegated to Supplement Section C.
+
+## Are the Claimed Absences of Effects Established?
+
+@schenk2024 reported three null conclusions: simple computer programs did not differ from self-learning AI (p. 1007), neither male names nor serial numbers shifted AI acceptability (pp. 1007–1008), and organisational ranking operated identically across agent types (pp. 1005, 1009). None of these absences is established by the published tests. Non-significance cannot prove absence [@altman1995], and establishing practical equivalence requires bounding a contrast within a fixed smallest effect size of interest [@lakens2018]. Although the authors cited adequate power for *f*² = 0.02 with human-model power of 0.77 (p. 1001), our check shows that figure reflects an omnibus test of all 17 model slopes (`r fmt_num(t1_power_for(17), 3L)` at *n* = `r fmt_int(n_human_vignettes())`, versus `r fmt_num(t1_power_for(1), 3L)` for one contrast). <!-- allow-num: 0.02 0.77 17 --> No defensible equivalence margin exists for a single contrast on this rating item.
+
+```{r}
+#| label: tbl-results
+#| tbl-cap: "Key reanalysis contrasts for claimed absences, first exposure, and joint effect orderings."
+show_table(tbl_main_results(), align = "llrrr")
+```
+
+::: {.exhibit-note}
+*Note.* Estimates and two-sided 95% confidence intervals are in rating points on the 1–7 moral-acceptability scale, pooled across `r fmt_int(n_imputations())` imputations (`r fmt_int(as.integer(orig_val("t3_m1_n_vignettes")))` all-vignette rows; `r fmt_int(as.integer(orig_val("t3_m2_n_vignettes")))` AI rows; `r fmt_int(t1_root("T1-04", "first_vignette", "n_rows"))` first-vignette rows). Shared-texts models include crossed profile and deck random intercepts. Full auxiliary results, 90% intervals, and Bonferroni-adjusted intervals appear in Supplement Section C. <!-- allow-num: 1 7 -->
+:::
+
+@tbl-results shows what the data actually rule out. For simple computer programs minus unsupervised AI, the point difference is small and the respondent-only interval is narrow, though modelling shared vignette texts widens the 95% interval substantially. For AI framing, the authors compared serial numbers only against the female name (and the male name against serial numbers), never against the pooled human names. Neither male-versus-female naming nor pooled human names versus a serial number excludes zero in AI vignettes. Yet their 95% intervals remain wide enough to admit effects as large as the authors’ own AI ranking estimate (`r fmt_num(t1_val("T1-01", "m2_status_crossed", "anchor", "estimate"))` points), and widen further with shared vignette texts (@tbl-results). Screening out speeders and straightliners, or dropping respondent controls, leaves these intervals virtually unchanged (Supplement Section C).
+
+Nor do the data establish equal organisational ranking effects across agent types. Under valid maximum-likelihood fits, the printed five-point AIC advantage of the additive model vanishes to `r fmt_num(t1_val("T1-03", "status_slope_by_agent", "alternative", "ml_aic", "M1_vs_M5", "full_minus_reduced"))` points, and adding agent-by-ranking terms to the full agent-specific model raises AIC by `r fmt_num(t1_val("T1-03", "status_slope_by_agent", "alternative", "ml_aic", "agent_specific", "full_minus_reduced"))` points. A joint Wald test does not reject equal ranking slopes (*F* = `r fmt_num(t1_val("T1-03", "status_slope_by_agent", "alternative", "wald", "F"))`, *p* `r fmt_p(t1_val("T1-03", "status_slope_by_agent", "alternative", "wald", "p"))`), with point slopes ranging from `r fmt_num(t1_val("T1-03", "status_slope_by_agent", "alternative", "slopes", "ai", "estimate"))` for AI to `r fmt_num(t1_val("T1-03", "status_slope_by_agent", "alternative", "slopes", "human", "estimate"))` for humans (Supplement Section C). No difference across agents is detected, yet equality is not shown.
+
+## Does the Human Advantage Hold Irrespective of Performance?
+
+```{r}
+#| label: fig-performance
+#| fig-cap: "Human minus unsupervised AI acceptability advantage across all eight combinations of outcome, transparency, and bias."
+#| out-width: "96%"
+knitr::include_graphics("figures/performance.png")
+```
+
+::: {.exhibit-note}
+*Note.* Estimates and 95% confidence intervals (rating points, 1–7 scale) from the pooled model allowing every vignette dimension to vary by agent (`r fmt_int(as.integer(orig_val("t3_m1_n_vignettes")))` ratings from `r orig_val("t3_m1_n_resp")` respondents), averaged with equal weights across situations, names, and organisational rankings. Positive values favour named humans over unsupervised AI. All eight intervals remain above zero after Bonferroni adjustment (Supplement Section C). <!-- allow-num: 1 7 -->
+:::
+
+@schenk2024 concluded that employing a human is more acceptable than employing an AI "irrespective of the outcome and the compliance with ethical standards" (p. 1006). Their pooled model could not test that claim because it forced performance slopes to be equal across agent types. Allowing every vignette dimension to vary by agent reveals a pronounced asymmetry: respondents penalised bias nearly a full scale point more steeply in humans than in AI, shifting the human-minus-AI gap by `r fmt_num(t1_val("T1-03", "pos_transp_biased", "alternative", "estimate") - t1_val("T1-03", "pos_transp_unbiased", "alternative", "estimate"))` points.
+
+As @fig-performance illustrates, the acceptability advantage of named humans over unsupervised AI holds in sign across all eight performance combinations, and every interval stays above zero even after Bonferroni adjustment. In magnitude, however, the gap depends heavily on conduct. When an agent delivers a positive outcome transparently and without bias, named humans lead unsupervised AI by `r fmt_num(t1_val("T1-03", "pos_transp_unbiased", "alternative", "estimate"))` rating points. When an agent is biased and produces a negative, opaque outcome, that lead shrinks by nearly three-quarters to `r fmt_num(t1_val("T1-03", "neg_opaque_biased", "alternative", "estimate"))` points. Human-versus-program contrasts show the same steep contraction under bias (Supplement Section C).
+
+## Does Who Performs the Task Outweigh How They Perform It?
+
+From point estimates alone, @schenk2024 concluded that agent type outweighed outcome, bias, and twice transparency ("it is more important who does the task than how they do the task", pp. 1002, 1006). They also reported that performance outweighed organisational ranking for AI (p. 1005) and that combined performance outweighed combined status (p. 1008). Testing each ordering formally with the full coefficient covariance splits these claims (@tbl-results).
+
+First, the data do not establish that the human advantage exceeds outcome, bias, or twice transparency. All three signed differences are modest and their 95% intervals include zero (@tbl-results). Second, the two comparisons favouring performance over status survive joint uncertainty cleanly. Within AI vignettes, outcome, bias, and transparency each exceed organisational ranking by a clear margin; even the smallest gap (transparency minus ranking) remains well above zero (@tbl-results) and stays positive under Bonferroni adjustment (Supplement Section C). Across all vignettes, the combined performance shift (`r fmt_num(t1_root("T1-08", "performance_sum", "estimate"))` points) exceeds the combined human-plus-ranking shift (`r fmt_num(t1_root("T1-08", "status_sum", "estimate"))` points) by `r fmt_num(t1_val("T1-08", "performance_sum_minus_status_sum", "alternative", "estimate"))` points (@tbl-results). As the authors cautioned (p. 1008), these sums compare the specific vignette manipulations fielded rather than universal construct weights.
+
+## How Stable Is the Human Advantage Across Specifications?
+
+Across every clustering, missing-data, and carryover check we registered, respondents rated named humans `r fmt_num(t1_val("T1-04", "first_in_block", "alternative", "estimate"))` to `r fmt_num(t1_val("T1-06", "m1_human_no_controls", "alternative", "estimate"))` rating points more acceptable than unsupervised AI, with lower 95% bounds never falling below `r fmt_num(first_vig_ci_lo())` (@fig-dependence; @tbl-results). Modelling shared vignette texts and decks or clustering standard errors by deck leaves the estimate essentially unchanged while keeping the interval far above zero (@fig-dependence). Removing the seven row-wise imputed respondent controls produces virtually the same estimate.
+
+The preference is not an artefact of side-by-side comparison across six vignettes. Restricting the analysis to each respondent’s very first vignette (*n* = `r fmt_int(t1_root("T1-04", "first_vignette", "n_rows"))`, with deck-clustered standard errors) still yields a large human advantage (@tbl-results). Restricting to the first vignette of each situation block yields a similar estimate (`r fmt_est_ci(t1_val("T1-04", "first_in_block", "alternative", "estimate"), t1_val("T1-04", "first_in_block", "alternative", "ci"))`, *n* = `r fmt_int(t1_root("T1-04", "first_in_block", "n_rows"))`). Statistically, the preference for named humans over unsupervised AI is the most secure finding in the study; its primary qualification is conceptual rather than statistical.
 
 # Discussion {#sec-discussion}
 
-<!-- Open directly with theoretical and substantive interpretation (~400-550 words)—what the evidence changes
-relative to prior literature and why—NOT a fourth summary list of Results. State limitations of both the original
-study and this reproduction concisely. -->
+Our reanalyses shift the empirical picture from unconditional status advantages toward a bounded, conduct-dependent account of how people evaluate artificial decision-makers. Consistent with research on algorithm aversion [@bigman2018; @dietvorst2015], respondents strongly preferred named human professionals over unsupervised AI across every statistical model and even before seeing a second vignette. Yet that preference is not granted irrespective of behaviour. When a human discriminates against people with a migration background, respondents penalise the human far more harshly than a biased AI, collapsing the human advantage by almost three-quarters. Nor does agent category reliably outweigh task outcome or bias once joint sampling uncertainty is accounted for. People appear to hold humans to a stricter fairness standard than machines, complicating accounts of category membership as an invariant "moral surplus".
 
-[[TO DRAFT: discussion]]
+Evidence that organisational prestige transfers smoothly to AI [@podolny1993; @sauder2012] is also narrower than the headline suggests. For the fielded vignettes, top-ranked organisations raise AI acceptability by roughly one-fifth of a scale point, a modest shift dwarfed by accuracy, fairness, and transparency. Once vignette texts are treated as a sample from comparable scenarios, that advantage loses statistical certainty. Likewise, the absence of significant differences between self-learning AI and simple programs, or across human names and serial numbers, remains unestablished because AI-only naming intervals still admit effects matching the organisational ranking estimate.
+
+Several design features of the original experiment bound what any reanalysis can conclude. Most centrally, every AI and computer-program vignette stated that the system acted "without human supervision" (p. 999), whereas human vignettes omitted that clause and gave the agent a professional title and surname (p. 998). No released variable separates agent category from autonomy, title, or personalisation, so the contrast captures named humans versus unsupervised machines rather than agent type alone. In addition, the study lacked manipulation checks to verify whether respondents read third-party rankings as status rather than competence or resources (noted by the authors on p. 1006), distinguished self-learning AI from a simple program (p. 1007), or noticed single-exemplar gender cues. The full German texts are also unreleased, and the English example in Figure 1 pairs "Paul" with "She" (p. 998). Finally, as @schenk2024 noted (pp. 1000, 1009), the young, well-educated Prolific sample, three hypothetical tasks, and single-item retrospective rating cannot establish generalisation across populations or downstream institutional leeway.
+
+This reproduction carries its own limits. It depends strictly on the released analytic panel and cannot audit recruitment, screening, pretesting, or design generation. Several sensitivity checks retain the respondent-only variance or additive mean structure, our ordinal check did not meet its gradient tolerance, and formally testing the null claims would require a field-validated smallest effect size of interest in higher-precision, manipulation-checked designs.
 
 ## Social Impact and Responsibility {#sec-sir}
 
-<!-- Reflect on BOTH: (1) who might act on the target study's claims and how this evidence changes that use, AND
-(2) the social impact and risks of this AI-authored reproduction article itself (e.g., risk of AI-authored
-reproductions being over-trusted or misread as debunking when evidence is merely imprecise; impact on original authors
-and scientific norms; transparency about AI authorship and verification limits). -->
+Misreading the certainty or scope of @schenk2024 carries practical risks for organisations deploying automated systems and regulators designing oversight rules. Leaders who read the headline uncritically could infer that prestigious branding legitimises unsupervised AI, that humanising or gendering an AI interface is demonstrably harmless, or that citizens reject AI regardless of conduct. Our reanalyses warn against all three inferences. Organisational ranking offers at most a small, stimulus-uncertain cushion that poor outcomes or bias readily overwhelm; naming effects remain uncertain rather than disproven; and acceptability responds strongly to conduct, narrowing the human advantage sharply whenever humans exhibit bias. Because all machine vignettes were unsupervised, these data also do not speak to public views of human-in-the-loop AI governance.
 
-[[TO DRAFT: social impact and responsibility of both the target claims and this AI-authored reproduction]]
+Publishing an automated, AI-authored robustness reproduction brings distinct scholarly responsibilities. Readers may over-trust pre-registered pipelines as definitive arbitration, or mistake technical coding errors (such as row-wise imputation or invalid REML AIC comparisons) for scholarly misconduct rather than ordinary analytical mistakes. Every conclusion here depends on the released data, pre-specified rules, and our framing of methodological threats; automated checks cannot substitute for domain expertise or recover unreleased survey wording. Transparent provenance (Supplement Section F) and explicit human scholarly review and sign-off remain essential safeguards before any automated reproduction informs policy or scientific consensus.
 
 # Statements {.unnumbered}
 
 ## Transparency Statement {.unnumbered}
 
-This robustness reproduction of the original study follows the StaRT reporting guidance. [[TO DRAFT: concise statement of original materials, identifiers, and pointer to Supplement Section B for full sample-flow tables.]]
+This robustness reproduction of @schenk2024 follows the StaRT reporting guidance. All analyses used the publicly released data and R code deposited by Patrick Schenk, Vanessa A. Müller, Luca Keiser, and Gabriel Abend [@schenk2024data], licensed under CC-BY-NC-4.0 and used with permission of the corresponding author. <!-- allow-num: 4.0 --> No analytic dataset was restricted or exempted; recruitment logs, cognitive-pretest records, design-generation scripts, and the full German questionnaire were not part of the deposit. Supplement Section B provides the full sample-flow table and value-by-value reproduction record.
 
 ## Protocol Registration {.unnumbered}
 
-The analysis plan was registered prior to opening the raw data on `r substr(lock_info("locked_at"), 1, 10)` under Git tag `r lock_info("tag")` (with GitHub release registration where published; see Supplement Section A for the plan digest, release URL if applicable, and any dated amendments).
+The analysis plan was registered prior to opening the raw data on `r substr(lock_info("locked_at"), 1, 10)` under Git tag `r lock_info("tag")` (GitHub release: `r release_info("url")`; see Supplement Section A for the plan and checks digests and confirmation that no post-registration amendments were made).
 
 ## AI Authorship and Author Contributions (CRediT) {.unnumbered}
 
-AI models planned, conducted, audited, and wrote this article; Supplement Section F details their model-specific CRediT contributions, provider bindings, and provenance. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+AI models planned, executed, audited, and wrote this article; Supplement Section F details model-specific CRediT contributions, provider bindings, effort settings, and provenance. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
 
 ## Conflicts of Interest and Connection to Original Authors {.unnumbered}
 
@@ -131,11 +162,11 @@ AI models planned, conducted, audited, and wrote this article; Supplement Sectio
 
 ## Data, Code and Reproducibility {.unnumbered}
 
-Code, the registered plan, results and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original materials are available at [[TO DRAFT: identifier]]. The study README gives the pinned runtimes and the commands that restore the environment, check the deposit and reproduce every result.
+Code, the registered plan, saved results, and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original materials are available at https://doi.org/10.5281/zenodo.13850549 (concept DOI https://doi.org/10.5281/zenodo.13850548). <!-- allow-num: 10.5281 13850549 13850548 --> The study README gives the pinned runtimes and commands to restore the environment, verify the deposit, and reproduce every result.
 
 ## File-Drawer Statement {.unnumbered}
 
-Every registered check and every post-registration diagnostic is reported, whatever its result. Development runs are in the repository history and the provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+Every registered check and every post-registration diagnostic is reported, whatever its result. Development runs are preserved in the repository history and provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
 
 # References {.unnumbered}
 
