@@ -2806,7 +2806,7 @@ Table S6: Positions taken on contested original analytical choices before and af
 </section>
 <section id="sec-supp-concordance" class="level1 unnumbered">
 <h1 class="unnumbered">B. Sample Flow, Concordance Tolerances, and Value-by-Value Reproduction</h1>
-<p>All analyses ran the authors’ original R code in the study’s pinned R 4.3.0 runtime, with full reproduction scope, no script translation, no patches to the authors’ script, and no third-party software bugs. <!-- allow-num: 4.3.0 --> No analytic dataset was restricted or exempted from public release; all 27 focal targets in <code>intake/targets.yaml</code> were computable from the Zenodo version 1 deposit <span class="citation" data-cites="schenk2024data">(<a href="#ref-schenk2024data" role="doc-biblioref">Schenk, Müller, Keiser, &amp; Abend, 2024</a>)</span>. Recruitment and screening logs, cognitive-pretest records, design-generation scripts for the reported D-efficiency of 99, original currency conversion inputs for household income, the full German questionnaire, and scripts for the reported intraclass correlations and power statement were not included in the deposit. <!-- allow-num: 1 99 --> In Table 3 of <span class="citation" data-cites="schenk2024">Schenk, Müller, &amp; Keiser (<a href="#ref-schenk2024" role="doc-biblioref">2024</a>)</span> (p. 1003), the interaction model discussed in prose as M5 (p. 1005) is headed M6: All, while online-supplement Table A1 (p. S3) also labels the reduced human-agent model M6: Human.</p>
+<p>We ran the authors’ original R code in the study’s pinned R 4.3.0 runtime, with full reproduction scope, no script translation, no patches to the authors’ script, and no third-party software bugs. <!-- allow-num: 4.3.0 --> No analytic dataset was restricted or exempted from public release; all 27 focal targets in <code>intake/targets.yaml</code> were computable from the Zenodo version 1 deposit <span class="citation" data-cites="schenk2024data">(<a href="#ref-schenk2024data" role="doc-biblioref">Schenk, Müller, Keiser, &amp; Abend, 2024</a>)</span>. Recruitment and screening logs, cognitive-pretest records, design-generation scripts for the reported D-efficiency of 99, original currency conversion inputs for household income, the full German questionnaire, and scripts for the reported intraclass correlations and power statement were not included in the deposit. <!-- allow-num: 1 99 --> In Table 3 of <span class="citation" data-cites="schenk2024">Schenk, Müller, &amp; Keiser (<a href="#ref-schenk2024" role="doc-biblioref">2024</a>)</span> (p. 1003), the interaction model discussed in prose as M5 (p. 1005) is headed M6: All, while online-supplement Table A1 (p. S3) also labels the reduced human-agent model M6: Human.</p>
 <section id="concordance-tolerances" class="level2">
 <h2 class="anchored" data-anchor-id="concordance-tolerances">Concordance Tolerances</h2>
 <p>Integer counts require exact agreement. For continuous statistics compared against printed values, <code>Exact</code> requires the reproduced value to lie within the half-unit printed rounding interval <code>±0.5 × 10^(−d)</code> (where <code>d</code> is the number of printed decimals) or to satisfy a printed inequality bound (<code>&lt; 0.001</code>, <code>&lt; 0.05</code>, <code>&gt; 0.1</code>); stochastic runs add <code>3 × MCSE</code> to that half-unit bound where applicable. <!-- allow-num: 0.5 10 0.001 0.05 0.1 3 5% 0.01 --> Values outside the exact interval with the same sign and inferential conclusion within the larger of 5% or one printed unit are classed <code>Minor deviation</code>; larger differences, sign reversals, or changed inferential conclusions are classed <code>Material discrepancy</code>. Between two independent runs, iterative or optimisation estimators require agreement within <code>max(10⁻³ × |a|, 0.01 × SE)</code> and consistent method identifiers.</p>
@@ -4966,7 +4966,7 @@ Table S20: AI models, providers, effort settings, live stage statuses from the p
 <tr class="even">
 <td style="text-align: left;">6D</td>
 <td style="text-align: left;">S6</td>
-<td style="text-align: left;">Scheduled (not yet executed)</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
@@ -5011,7 +5011,7 @@ Table S20: AI models, providers, effort settings, live stage statuses from the p
 <tr class="odd">
 <td style="text-align: left;">6C</td>
 <td style="text-align: left;">S6</td>
-<td style="text-align: left;">In progress at rendering</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">claudeAgent</td>
 <td style="text-align: left;">claude-fable-5-2</td>
 <td style="text-align: left;">high</td>

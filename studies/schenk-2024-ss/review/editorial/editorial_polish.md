@@ -155,3 +155,26 @@ No file under `analysis/`, `protocol/`, or the packaging set was edited. `result
 | 6 | Conditional: row-wise imputation attributed to the deposited script, not page 1001; refit without the seven controls and the one missing rating shows contrasts survive omitting controls without isolating imputation repair | §3 ¶2 | Comparison kept; qualifier travels with it |
 | 7 | Conditional: human-over-performance orderings unestablished; AI performance-over-ranking and combined performance-over-status hold for the fielded manipulations, with combined status using the all-agent ranking effect; authors said "highly consistent", and valid maximum-likelihood comparisons and a joint Wald test neither detect a difference nor show equality | §4.2 with Table 2 and note; §4.4 ¶1 and ¶3; test statistics in Table S11 | Comparisons kept; qualifiers travel with them |
 | 8 | Conditional: authors' order and response-time checks credited, first exposure shows prior comparison unnecessary without excluding later carryover; authors' stratified bias slopes credited and common bias shift follows from the two-way model; power script unavailable with no claim about what the authors ran, multi-slope benchmarks in Section C | §4.1 ¶2–¶4; §4.4 ¶1 | Comparisons kept; qualifiers travel with them |
+
+## 7. Post-6D Micro-Fix
+
+Scope: the two attribution corrections in `review/editorial/final_gate.md`. No other prose, helper, analysis, or packaging edit.
+
+**Decision to review.** The Table 3 caption departs from the gate's exact wording. The gate's "Schenk et al.’s (2024)" printed in the PDF with an opening quotation mark (“al.‘s”), because Typst reads an apostrophe that follows a full stop as the start of a quotation. The caption now makes the same attribution without a possessive. The HTML and Word outputs were unaffected.
+
+| # | Location | Before | After |
+|---|---|---|---|
+| 1 | Table 3 caption, `manuscript/manuscript.qmd:119` | "Contrasts that Schenk et al. (2024) reported as absent, under two error structures." | "Reanalyses of claims by Schenk et al. (2024) about machine type and AI naming under two error structures." |
+| 2 | Supplement B opening, `manuscript/supplement.qmd:106` | "All analyses ran the authors’ original R code in the study’s pinned R 4.3.0 runtime, with …" | "We ran the authors’ original R code in the study’s pinned R 4.3.0 runtime, with …" (scope and patch details retained) |
+
+| Check | Result |
+|---|---|
+| `verify_render.py --study .` | Verified 6 outputs and 336 manuscript numeric tokens; receipt hashes match the files in `manuscript/rendered/` |
+| `audit_prose.py` (both rendered HTML files, with verdicts) | 0 hard failures; the same 2 soft findings in the supplement |
+| `verdict_engine.py verdicts --study . --check` | Passed (exit 0) |
+| Main-text whitespace words | 3,777 (was 3,772; target 3,000–3,800); Results 1,614 → 1,619 from the longer caption |
+| Page counts | Manuscript 8, supplement 32, combined 40 (unchanged) |
+| Changed pages | Page text differs on p. 6, S8 and S27 only. On S27 the change is the generated stage-status column of Table S20 (6C and 6D now "Completed"), which follows the provenance record. |
+| Visual inspection | p. 6, S8 and S27 viewed: the caption fits on one line, Table 3 and the Supplement B opening paragraph are set cleanly, and no clipping, overlap or page-break shift appears. The matching combined-PDF pages carry identical text. Temporary PNGs deleted. |
+
+`results/prose_audit.json` and `results/render_receipt.json` were rewritten by the verification tools. Nothing was committed.
