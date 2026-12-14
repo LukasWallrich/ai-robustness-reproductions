@@ -4797,11 +4797,11 @@ Table S19: Recorded methodological disagreements during blinded planning and the
 </section>
 <section id="sec-supp-environment" class="level1 unnumbered">
 <h1 class="unnumbered">F. Environment, AI Roles, and CRediT Contributions</h1>
-<p>Computational analyses executed natively in pinned R 4.3.0 with OpenBLAS 0.3.26 and LAPACK 3.12.0 on Linux (<code>x86_64</code>), and manuscripts rendered via Quarto 1.10.18 and Typst typst 0.15.1 (9dfd3a08) using the separately pinned rendering library in <code>env/render/</code>. <!-- allow-num: 4.3.0 0.3.26 3.12.0 86 64 --> <a href="#stbl-models" class="quarto-xref">Table S20</a> lists the AI models, providers, effort settings, stage statuses derived from the current provenance record at rendering (distinguishing completed contributions from in-progress and scheduled later stages), and CRediT roles, <a href="#stbl-credit" class="quarto-xref">Table S21</a> aggregates CRediT roles by model, and <a href="#stbl-packages" class="quarto-xref">Table S22</a> lists the pinned R analysis packages restored from <code>env/renv.lock</code>. Human scholarly review and author sign-off remain pending as marked in the main manuscript Statements.</p>
+<p>Computational analyses executed natively in pinned R 4.3.0 with OpenBLAS 0.3.26 and LAPACK 3.12.0 on Linux (<code>x86_64</code>), and manuscripts rendered via Quarto 1.10.18 and Typst typst 0.15.1 (9dfd3a08) using the separately pinned rendering library in <code>env/render/</code>. <!-- allow-num: 4.3.0 0.3.26 3.12.0 86 64 --> <a href="#stbl-models" class="quarto-xref">Table S20</a> lists the AI models, providers, effort settings, stage statuses at release packaging (distinguishing completed contributions from post-editorial packaging and the scheduled cold audit), and CRediT roles, <a href="#stbl-credit" class="quarto-xref">Table S21</a> aggregates CRediT roles by model, and <a href="#stbl-packages" class="quarto-xref">Table S22</a> lists the pinned R analysis packages restored from <code>env/renv.lock</code>. Human scholarly review and author sign-off remain pending as marked in the main manuscript Statements.</p>
 <div id="stbl-models" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S20: AI models, providers, effort settings, live stage statuses from the provenance record, and CRediT contributions by pipeline role.
+Table S20: AI models, providers, effort settings, stage statuses at release packaging, and CRediT contributions by pipeline role.
 </figcaption>
 <div aria-describedby="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -4810,11 +4810,11 @@ Table S20: AI models, providers, effort settings, live stage statuses from the p
 <colgroup>
 <col style="width: 10%">
 <col style="width: 3%">
-<col style="width: 30%">
+<col style="width: 27%">
 <col style="width: 6%">
 <col style="width: 9%">
-<col style="width: 3%">
-<col style="width: 36%">
+<col style="width: 4%">
+<col style="width: 37%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -4831,7 +4831,7 @@ Table S20: AI models, providers, effort settings, live stage statuses from the p
 <tr class="odd">
 <td style="text-align: left;">coordinator</td>
 <td style="text-align: left;">S1–S7</td>
-<td style="text-align: left;">Active (S1, S2, S3, S4, S5 completed; S6 in progress)</td>
+<td style="text-align: left;">Pipeline orchestration (S1–S7)</td>
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">xhigh</td>
@@ -4903,7 +4903,7 @@ Table S20: AI models, providers, effort settings, live stage statuses from the p
 <tr class="odd">
 <td style="text-align: left;">6E</td>
 <td style="text-align: left;">S6</td>
-<td style="text-align: left;">Scheduled (not yet executed)</td>
+<td style="text-align: left;">Release packaging (post-editorial)</td>
 <td style="text-align: left;">antigravity</td>
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
@@ -4930,7 +4930,7 @@ Table S20: AI models, providers, effort settings, live stage statuses from the p
 <tr class="even">
 <td style="text-align: left;">7</td>
 <td style="text-align: left;">S7</td>
-<td style="text-align: left;">Scheduled (not yet executed)</td>
+<td style="text-align: left;">Scheduled after release packaging (cold audit)</td>
 <td style="text-align: left;">codex</td>
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">medium</td>

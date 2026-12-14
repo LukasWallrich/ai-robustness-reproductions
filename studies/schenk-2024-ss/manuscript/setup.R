@@ -14,11 +14,6 @@ knitr::opts_chunk$set(echo = FALSE)
   .study_extra$reviscope <- read_req("provenance", "reviscope.json")
   .study_extra$anchor_full <- read_req("results", "repro_anchor.json")
   .study_extra$recode_full <- read_req("results", "repro_recode.json")
-  log_path <- file.path(study_root, "provenance", "log.jsonl")
-  if (!file.exists(log_path)) stop("Missing input ", log_path, call. = FALSE)
-  log_lines <- readLines(log_path, warn = FALSE)
-  log_lines <- log_lines[nzchar(trimws(log_lines))]
-  .study_extra$prov_log <- lapply(log_lines, jsonlite::fromJSON, simplifyVector = FALSE)
 }
 .load_extra("..")
 
@@ -771,8 +766,6 @@ tbl_t2_detail <- function() {
 }
 
 tbl_models_status <- function() {
-  stages <- .b()$state$stages
-  log_events <- .study_extra$prov_log
   role_stage <- function(role) {
     if (identical(role, "coordinator")) return("S1–S7")
     if (grepl("^reviscope-", role)) return("S2")
@@ -780,26 +773,19 @@ tbl_models_status <- function() {
     if (length(m) == 1L && nzchar(m)) paste0("S", m) else "—"
   }
   role_status <- function(role) {
-    st <- role_stage(role)
     if (identical(role, "coordinator")) {
-      done <- names(Filter(function(s) identical(s$status, "completed"), stages))
-      act <- names(Filter(function(s) identical(s$status, "in_progress"), stages))
-      return(paste0("Active (", paste(done, collapse = ", "), " completed",
-                    if (length(act)) paste0("; ", paste(act, collapse = ", "), " in progress") else "", ")"))
+      return("Pipeline orchestration (S1–S7)")
     }
     if (grepl("^reviscope-", role)) {
       return(paste0("Completed (", reviscope_info("status"), ")"))
     }
-    if (!is.null(stages[[st]]) && identical(stages[[st]]$status, "completed")) {
-      return("Completed")
+    if (identical(role, "6E")) {
+      return("Release packaging (post-editorial)")
     }
-    hits <- Filter(function(e) !is.null(e$role) && (identical(e$role, role) || startsWith(e$role, paste0(role, "-"))), log_events)
-    if (!length(hits)) return("Scheduled (not yet executed)")
-    decs <- vapply(hits, function(e) if (is.null(e$decision)) "" else as.character(e$decision), character(1))
-    if (any(grepl("^completed\\b|blinding_audit=pass|LOCK: PASS", decs, ignore.case = TRUE))) {
-      return("Completed")
+    if (identical(role, "7")) {
+      return("Scheduled after release packaging (cold audit)")
     }
-    "In progress at rendering"
+    "Completed"
   }
   .rows(.b()$state$models, function(x, n) {
     contrib <- unname(.credit_map[n])

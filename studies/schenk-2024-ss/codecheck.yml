@@ -3,19 +3,51 @@ version: https://codecheck.org.uk/spec/config/1.0/
 
 # Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
 paper:
-  title: "[[TO DRAFT: manuscript title]]"
+  title: "Named humans stay more acceptable than unsupervised AI in vignettes, but AI’s gain from top-ranked organisations is uncertain"
   authors:
     - name: "AI Robustness Reproduction Team"
   reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
 
 manifest:
+  - file: results/repro_anchor.json
+    comment: "Unchanged original R script rerun targets and diagnostics"
+  - file: results/repro_recode.json
+    comment: "Independent clean-room recode targets and Monte Carlo diagnostics"
   - file: results/concordance.json
     comment: "Reported values against the original code and the recode"
   - file: results/verdicts.json
     comment: "Check and claim verdicts"
+  - file: results/tier1/T1-01.json
+    comment: "Registered check T1-01: crossed profile and deck random intercepts and deck-clustered CR2"
+  - file: results/tier1/T1-02.json
+    comment: "Registered check T1-02: absence-claim intervals, pooled-names contrast, and power benchmarks"
+  - file: results/tier1/T1-03.json
+    comment: "Registered check T1-03: agent-specific vignette interactions, performance cells, and ML AIC/Wald tests"
+  - file: results/tier1/T1-04.json
+    comment: "Registered check T1-04: first-vignette and first-in-situation-block carryover checks"
+  - file: results/tier1/T1-05.json
+    comment: "Registered check T1-05: ordinal cumulative-link mixed model check and diagnostics"
+  - file: results/tier1/T1-06.json
+    comment: "Registered check T1-06: observed-data refit without respondent controls and within-person imputation audit"
+  - file: results/tier1/T1-07.json
+    comment: "Registered check T1-07: speeding and straightlining response-quality screening"
+  - file: results/tier1/T1-08.json
+    comment: "Registered check T1-08: joint linear contrasts for claimed effect orderings"
+  - file: results/tier2/T2-01.json
+    comment: "Retrospective diagnostic T2-01: imputation-input substitution and method-label harmonisation"
+  - file: manuscript/figures/dependence.png
+    comment: "Figure 1: Human advantage and AI organisational ranking effect across error structures and control removal"
+  - file: manuscript/figures/performance.png
+    comment: "Figure 2: Advantage of named humans over unsupervised AI across all eight performance combinations"
   - file: manuscript/rendered/manuscript.html
-    comment: "Manuscript"
+    comment: "Manuscript (HTML)"
+  - file: manuscript/rendered/manuscript.pdf
+    comment: "Manuscript (PDF)"
+  - file: manuscript/rendered/manuscript.docx
+    comment: "Manuscript (DOCX)"
   - file: manuscript/rendered/supplement.html
-    comment: "Supplement"
+    comment: "Supplement (HTML)"
+  - file: manuscript/rendered/supplement.pdf
+    comment: "Supplement (PDF)"
   - file: manuscript/rendered/manuscript_with_supplement.pdf
     comment: "Combined review PDF (manuscript + supplement)"

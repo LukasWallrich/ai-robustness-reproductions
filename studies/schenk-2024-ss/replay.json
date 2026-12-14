@@ -1,10 +1,33 @@
 {
-  "generated": ["results/repro_anchor.json", "results/repro_recode.json", "results/concordance.json",
-                "results/verdicts.json", "results/tier1/*.json", "results/tier2/*.json",
-                "manuscript/figures/*.png", "results/prose_audit.json",
-                "results/render_receipt.json", "manuscript/rendered/*"],
-  "retained": ["results/MANIFEST.sha256"],
+  "generated": [
+    "results/repro_anchor.json",
+    "results/repro_recode.json",
+    "results/concordance.json",
+    "results/verdicts.json",
+    "results/tier1/*.json",
+    "results/tier2/*.json",
+    "manuscript/figures/*.png",
+    "results/prose_audit.json",
+    "results/render_receipt.json",
+    "manuscript/rendered/*"
+  ],
+  "retained": [
+    "results/MANIFEST.sha256",
+    "protocol/tier1_plan.md",
+    "protocol/checks.json",
+    "protocol/lock_receipt.json",
+    "intake/original_values.yaml",
+    "intake/targets.yaml",
+    "intake/adjudications.yaml",
+    "review/judgements.json",
+    "analysis/04_tier2/concordance_causes.yaml"
+  ],
   "roles": [
-    {"path": "results/render_receipt.json", "leaf": "*", "role": "ignore", "reason": "timestamps and digests of files that embed build metadata; rendered text is compared instead"}
+    {
+      "path": "results/render_receipt.json",
+      "leaf": "*",
+      "role": "ignore",
+      "reason": "timestamps and digests of files that embed build metadata; rendered text is compared instead"
+    }
   ]
 }
