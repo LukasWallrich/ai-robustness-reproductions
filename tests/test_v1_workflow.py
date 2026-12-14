@@ -1904,6 +1904,116 @@ assert "Not computable from released records (1 restricted/unavailable)" in sc["
 """
         self.call(sys.executable, "-c", py_script, REPO / "templates", st)
 
+    def test_methods_recode_data_only_end_to_end(self):
+        # Init study with --original-lang none --lang r -> state records original_code=False, translated=False, anchor_mode='methods_recode'.
+        self.script("init_study", "data-only-recode", "--studies-dir", self.repo / "studies",
+                    "--pdf", self.base / "paper.pdf", "--repo", "https://osf.io/8u6bm/",
+                    "--lang", "r", "--original-lang", "none")
+        st = self.repo / "studies/data-only-recode"
+        state = read(st / "state/pipeline.json")
+        self.assertEqual((state["lang"], state["original_lang"], state["original_code"], state["translated"], state["anchor_mode"]),
+                         ("r", "none", False, False, "methods_recode"))
+
+        write(st / "intake/claims.md", "# Claims\n")
+        write(st / "intake/targets.yaml", yaml.safe_dump({"values": {
+            "b1": {"kind": "coef", "page": 2, "claim": "C1", "describes": "main effect from open data"},
+            "n1": {"kind": "count", "page": 3, "claim": "C1", "describes": "sample size"},
+        }}))
+        write(st / "intake/original_values.yaml", yaml.safe_dump({"values": {
+            "b1": {"kind": "coef", "page": 2, "claim": "C1", "describes": "main effect from open data", "value": "0.50", "decimals": 2},
+            "n1": {"kind": "count", "page": 3, "claim": "C1", "describes": "sample size", "value": "100", "decimals": 0},
+        }}))
+        write(st / "intake/reconcile_report.json", {"pass": True})
+        write(st / "intake/inventory.json", {"files": [{"path": "data/raw/open.csv", "sha256": "abc"}]})
+        write(st / "dossier/schema_summary.md", "Open data only; no original scripts released.\n")
+        write(st / "dossier/code_static/SCREENING.md", "Exhaustive check confirmed no original analysis code was released.\n")
+        write(st / "env/packages.json", {"packages": [{"name": "lme4", "version": "1.1-35"}]})
+        write(st / "protocol/proposals/memo_a.md", "a\n")
+        write(st / "protocol/shortlist.md", "keep\n")
+        write(st / "protocol/external_candidates.md", "# External candidates\n\n## X-01 (major)\n\n- **Concern:** x\n")
+        plan = make_plan()
+        plan["claims"] = [plan["claims"][0]]
+        plan["claims"][0]["statistic_ids"] = ["b1", "n1"]
+        plan["checks"] = [plan["checks"][0]]
+        plan["checks"][0]["legs"] = [plan["checks"][0]["legs"][0]]
+        plan["choices"][0]["claims"] = ["C1"]
+        write(st / "protocol/checks.json", plan)
+        write(st / "protocol/tier1_plan.md", "C1 B1 T1-01 X-01\n")
+        write(st / "review/step2_audit.md", "LOCK: PASS\n")
+        write(st / "data/raw/upstream/open.csv", "x,y\n1,2\n")
+        write(st / "data/raw/open.csv", "x,y\n1,2\n")
+        self.script("blind_seal", "seal", "--study", st, "--key", self.base / "keys/data-only-recode.key")
+        self.script("lock_plan", "receipt", "--study", st)
+        self.commit("data-only-recode-lock")
+        self.script("lock_plan", "tag", "--study", st)
+        self.script("blind_seal", "unseal", "--study", st, "--key", self.base / "keys/data-only-recode.key")
+        shutil.copytree(st / "data/raw/upstream", st / "original")
+
+        # Verify build_packet check --role 3A passes with paper/claims/original data and no original scripts.
+        self.script("build_packet", "check", "--study", st, "--role", "3A")
+
+        write(st / "results/repro_anchor.json", {
+            "anchor_mode": "methods_recode", "original_lang": "none",
+            "values": {"b1": {"value": 0.50}, "n1": {"value": 100}},
+        })
+        write(st / "results/repro_recode.json", {"values": {"b1": {"value": 0.50}, "n1": {"value": 100}}})
+        self.script("verdict_engine", "concordance", "--study", st)
+        conc = read(st / "results/concordance.json")
+        self.assertEqual((conc["anchor_mode"], conc["original_lang"], conc["reproduction_scope"]), ("methods_recode", "none", "full"))
+        self.assertIn("primary-recode", conc["paper_rule"])
+        self.assertEqual(conc["unattributed"], [])
+
+        cell = {"evidence_status": "eligible", "route": "primary", "gate": {"pass": True}}
+        base = {"execution_status": "complete", "checks_sha256": sha(st / "protocol/checks.json"), "seed": 1, "n_rows": 100}
+        write(st / "results/tier1/T1-01.json", {"id": "T1-01", **base, "cells": {"main": {**cell, "anchor": est(.5, .3, .7), "alternative": est(.45, .2, .7)}}})
+        write(st / "review/judgements.json", {
+            "legs": {},
+            "claims": {"C1": {"takeaway": "Takeaway C1"}},
+            "choices": {"B1": {"position": "Inferior", "basis": "cluster"}},
+        })
+        self.script("verdict_engine", "verdicts", "--study", st)
+        self.script("verdict_engine", "verdicts", "--study", st, "--check")
+        verdicts = read(st / "results/verdicts.json")
+        self.assertEqual((verdicts["anchor_mode"], verdicts["original_lang"]), ("methods_recode", "none"))
+
+        py_script = """
+import sys, types
+sys.modules.setdefault("IPython", types.ModuleType("IPython"))
+disp = types.ModuleType("IPython.display")
+disp.Markdown = lambda x: x
+sys.modules.setdefault("IPython.display", disp)
+sys.path.insert(0, sys.argv[1])
+import quarto_helpers as q
+q.load_repro_bundle(sys.argv[2])
+assert q.anchor_mode() == "methods_recode"
+tc = q.tbl_concordance()
+assert "Primary recode" in tc[0] and "Reported vs primary recode" in tc[0], tc[0]
+assert "Independent recode" in tc[0] and "Reported vs independent recode" in tc[0], tc[0]
+t1 = q.tbl_tier1()
+assert "Primary recode anchor" in t1[0], t1[0]
+tm = {r["Role"]: r["CRediT contribution"] for r in q.tbl_models()}
+assert "Methods-based recode" in tm["3A"], tm["3A"]
+"""
+        self.call(sys.executable, "-c", py_script, REPO / "templates", st)
+
+        r_lib = os.environ.get("R_LIBS", "").split(":")[0] or (
+            str(REPO / "templates/render_env/library") if (REPO / "templates/render_env/library").is_dir() else "")
+        if r_lib:
+            r_script = """
+args <- commandArgs(TRUE)
+.libPaths(c(args[3], .libPaths()))
+source(args[1])
+load_repro_bundle(args[2])
+stopifnot(anchor_mode() == "methods_recode")
+tc <- tbl_concordance()
+stopifnot(all(c("Primary recode", "Independent recode", "Reported vs primary recode", "Reported vs independent recode") %in% names(tc)))
+t1 <- tbl_tier1()
+stopifnot("Primary recode anchor" %in% names(t1))
+tm <- tbl_models()
+stopifnot(grepl("Methods-based recode", tm[["CRediT contribution"]][tm$Role == "3A"]))
+"""
+            self.call("Rscript", "--vanilla", "-e", r_script, REPO / "templates/quarto_helpers.R", st, r_lib)
+
 
 if __name__ == "__main__":
     unittest.main()

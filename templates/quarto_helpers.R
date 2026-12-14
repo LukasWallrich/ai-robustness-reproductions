@@ -279,9 +279,11 @@ tbl_choices <- function() .rows(.b()$verdicts$choices, function(x, n)
 }
 tbl_concordance <- function() {
   values <- .b()$concordance$values
-  translated <- identical(anchor_mode(), "translated")
-  col_anchor <- if (translated) "Translated code" else "Original code"
-  col_vs_anchor <- if (translated) "Reported vs translated code" else "Reported vs original code"
+  mode <- anchor_mode()
+  col_anchor <- if (identical(mode, "methods_recode")) "Primary recode" else if (identical(mode, "translated")) "Translated code" else "Original code"
+  col_vs_anchor <- if (identical(mode, "methods_recode")) "Reported vs primary recode" else if (identical(mode, "translated")) "Reported vs translated code" else "Reported vs original code"
+  col_recode <- if (identical(mode, "methods_recode")) "Independent recode" else "Recode"
+  col_vs_recode <- if (identical(mode, "methods_recode")) "Reported vs independent recode" else "Reported vs recode"
   .rows(values, function(x, n) {
     why <- function(pair) {
       if (isTRUE(x[[pair]]$unavailable)) {
@@ -291,9 +293,9 @@ tbl_concordance <- function() {
     cause <- unique(unlist(lapply(c("paper_vs_anchor", "paper_vs_recode", "anchor_vs_recode"), function(p) x[[p]]$attribution$cause)))
     row <- list(Value = paste0(n, if (!is.null(x$original$describes)) paste0(": ", x$original$describes) else ""), Reported = orig_val(n))
     row[[col_anchor]] <- .cell_value(x$reproduced$value)
-    row[["Recode"]] <- .cell_value(x$recode$value)
+    row[[col_recode]] <- .cell_value(x$recode$value)
     row[[col_vs_anchor]] <- why("paper_vs_anchor")
-    row[["Reported vs recode"]] <- why("paper_vs_recode")
+    row[[col_vs_recode]] <- why("paper_vs_recode")
     row[["Attributed cause"]] <- if (length(cause)) paste(cause, collapse = "; ") else "—"
     row
   }, "No values")
@@ -308,14 +310,20 @@ tbl_concordance <- function() {
 tbl_tier1 <- function() {
   legs <- .b()$verdicts$checks
   if (!length(legs)) return(data.frame(Entry = "No eligible check was locked."))
+  col_anchor <- if (identical(anchor_mode(), "methods_recode")) "Primary recode anchor" else "Original analysis rerun"
   do.call(rbind, lapply(names(legs), function(k) {
     leg <- legs[[k]]
     run <- .b()$tier1[[leg$check]]$cells
-    do.call(rbind, lapply(names(leg$cells), function(cell) data.frame(
-      Check = k, Comparison = .words(cell), `Original analysis rerun` = .estimate(run[[cell]]$anchor),
-      `Alternative` = .estimate(run[[cell]]$alternative),
-      `Evidence` = if (identical(leg$cells[[cell]]$evidence_status, "infeasible")) leg$cells[[cell]]$reason else leg$cells[[cell]]$route,
-      `Label` = leg$cells[[cell]]$label, `Basis` = leg$basis, check.names = FALSE, stringsAsFactors = FALSE)))
+    do.call(rbind, lapply(names(leg$cells), function(cell) {
+      df <- data.frame(
+        Check = k, Comparison = .words(cell),
+        `_anchor` = .estimate(run[[cell]]$anchor),
+        `Alternative` = .estimate(run[[cell]]$alternative),
+        `Evidence` = if (identical(leg$cells[[cell]]$evidence_status, "infeasible")) leg$cells[[cell]]$reason else leg$cells[[cell]]$route,
+        `Label` = leg$cells[[cell]]$label, `Basis` = leg$basis, check.names = FALSE, stringsAsFactors = FALSE)
+      names(df)[3] <- col_anchor
+      df
+    }))
   }))
 }
 
@@ -326,11 +334,18 @@ tbl_considered <- function() .rows(.b()$plan$considered_not_run, function(x, n)
   list(Proposal = x$proposal, `Reason not run` = x$reason), "None")
 tbl_dissent <- function() .rows(.b()$plan$dissent, function(x, n)
   if (is.list(x)) list(Disagreement = x$point, Resolution = x$resolution) else list(Disagreement = x, Resolution = ""), "None recorded")
+.credit_for_role <- function(role) {
+  if (identical(role, "3A")) {
+    mode <- anchor_mode()
+    if (identical(mode, "methods_recode")) return("Formal analysis (primary Methods-based recode)")
+    if (identical(mode, "translated")) return("Formal analysis (translated original-code rerun)")
+  }
+  contrib <- unname(.credit_map[role])
+  if (is.na(contrib)) paste("Pipeline role:", role) else contrib
+}
 tbl_models <- function() .rows(.b()$state$models, function(x, n) {
-  contrib <- unname(.credit_map[n])
-  if (is.na(contrib)) contrib <- paste("Pipeline role:", n)
   list(Role = n, Provider = x$provider, Model = x$model, Effort = paste(unlist(x$options), collapse = ", "),
-       `CRediT contribution` = contrib)
+       `CRediT contribution` = .credit_for_role(n))
 }, "None recorded")
 
 .credit_map <- c(
@@ -367,8 +382,7 @@ tbl_credit <- function() {
   by_model <- list()
   for (role in names(models)) {
     m <- models[[role]]$model
-    contrib <- unname(.credit_map[role])
-    if (is.na(contrib)) contrib <- paste("Pipeline role:", role)
+    contrib <- .credit_for_role(role)
     by_model[[m]] <- unique(c(by_model[[m]], paste0(contrib, " [", role, "]")))
   }
   .rows(by_model, function(contribs, name) list(Model = name, `CRediT contributions (pipeline roles)` = paste(contribs, collapse = "; ")), "None recorded")

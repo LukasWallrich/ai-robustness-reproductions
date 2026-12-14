@@ -14,7 +14,7 @@ Three questions are answered separately: do the reported values reproduce (A), w
 
 Counts need exact agreement. Two deterministic reruns agree within `max(1e-10, 1e-8 × max(|a|,|b|))` for closed-form estimators and `max(1e-3 × |a|, 0.01 × SE)` for iterative ones. Stochastic runs agree within `3 × sqrt(mcse₁² + mcse₂²)`, plus half a printed unit against the paper.
 
-In prose, report exact counts over **computable** targets, name the non-reproducing block, and give restricted/exempted data (`restricted_data`), unavailable source records and unquantified noise separately. Where `anchor_mode == "translated"`, state plainly that original scripts were faithfully translated into R or Python rather than run natively, and attribute any software-level estimator/DOF conventions in `concordance_causes.yaml`. The mechanical `paper_label` is for audit only.
+In prose, report exact counts over **computable** targets, name the non-reproducing block, and give restricted/exempted data (`restricted_data`), unavailable source records and unquantified noise separately. Where `anchor_mode == "translated"`, state plainly that original scripts were faithfully translated into R or Python rather than run natively, and attribute any software-level estimator/DOF conventions in `concordance_causes.yaml`. Where `anchor_mode == "methods_recode"`, state plainly that no original analysis code was released and that computational reproduction rests on two independent clean-room reconstructions from the published Methods and open data, attributing any Methods ambiguities or software-default differences in `concordance_causes.yaml`. The mechanical `paper_label` is for audit only.
 
 ## Axis B: contested original choices
 

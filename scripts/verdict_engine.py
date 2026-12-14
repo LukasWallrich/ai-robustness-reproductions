@@ -31,7 +31,7 @@ BF_KINDS = ("bf", "bf10", "bayes_factor")
 COUNT_KINDS = ("integer", "count", "n", "sample_size", "exclusions")
 UNAVAILABLE_CODES = ("external_record", "source_unavailable", "restricted_data")
 CAUSE_CODES = (*UNAVAILABLE_CODES, "nonidentified", "failed_diagnostics", "pending")
-ANCHOR_MODES = ("native", "translated")
+ANCHOR_MODES = ("native", "translated", "methods_recode")
 
 
 def normalise(value):
@@ -335,7 +335,11 @@ def concordance(root, reproduced, recode, causes=None):
     raw_meta = raw_primary if isinstance(raw_primary, dict) else {}
     if raw_meta.get("anchor_mode") is not None and raw_meta["anchor_mode"] not in ANCHOR_MODES:
         raise ValueError(f"anchor_mode must be one of {ANCHOR_MODES}, got {raw_meta['anchor_mode']!r}")
-    anchor_mode = raw_meta.get("anchor_mode") or ("translated" if state.get("translated") else "native")
+    default_anchor = state.get("anchor_mode") or (
+        "methods_recode" if (state.get("original_lang") == "none" or state.get("original_code") is False)
+        else ("translated" if state.get("translated") else "native")
+    )
+    anchor_mode = raw_meta.get("anchor_mode") or default_anchor
     original_lang = raw_meta.get("original_lang") or state.get("original_lang") or state.get("lang")
     v1 = (root / "protocol/checks.json").is_file()
     if v1:
@@ -375,8 +379,12 @@ def concordance(root, reproduced, recode, causes=None):
         comparisons[key] = item
     labels = [x["label"] for x in comparisons.values() if not (v1 and x["paper_vs_anchor"].get("unavailable"))]
     paper = max(labels, key=AXIS_A.index) if labels else NOT_REPRODUCIBLE
-    result = {"paper_label": paper, "paper_rule": "mechanical worst original-code label over computable targets" if v1
-              else "worst per-value original-code classification", "values": comparisons}
+    paper_rule = (
+        ("mechanical worst primary-recode label over computable targets" if anchor_mode == "methods_recode"
+         else "mechanical worst original-code label over computable targets")
+        if v1 else "worst per-value original-code classification"
+    )
+    result = {"paper_label": paper, "paper_rule": paper_rule, "values": comparisons}
     if v1:
         pairs = ("paper_vs_anchor", *(("paper_vs_recode", "anchor_vs_recode") if recode else ()))
         result["summary"] = {pair: tally(comparisons, pair) for pair in pairs}

@@ -42,7 +42,7 @@ MODELS = {"coordinator": {**NEON, "options": {"thought_level": "xhigh"}},
           "reviscope-verifier": {"provider": "claude", "model": "claude-opus-5-5", "options": {"effort": "high"}}}
 
 
-ORIGINAL_LANGS = ("r", "python", "stata", "sas", "spss", "matlab", "julia", "other")
+ORIGINAL_LANGS = ("r", "python", "stata", "sas", "spss", "matlab", "julia", "other", "none")
 
 
 def main():
@@ -55,7 +55,7 @@ def main():
     parser.add_argument("--lang", choices=("r", "python"), default="r",
                         help="Language of the pinned analysis and report runtime (r or python)")
     parser.add_argument("--original-lang", choices=ORIGINAL_LANGS, default=None,
-                        help="Language of the original authors' release when different from --lang (triggers faithful Step 3A translation)")
+                        help="Language of the original authors' release when different from --lang (triggers Step 3A translation, or dual Methods-based clean-room recode when 'none')")
     parser.add_argument("--profile", choices=PROFILES, default=PROFILES[0], help="ReviScope discipline profile")
     parser.add_argument("--repo", help="Upstream materials URL or archive path")
     parser.add_argument("--pipeline", choices=("1.0", "prototype"), default="1.0",
@@ -112,9 +112,13 @@ def main():
             state = {"slug": args.slug, "repo": args.repo, "pipeline": args.pipeline}
             if v1:
                 original_lang = args.original_lang or args.lang
+                original_code = original_lang != "none"
+                translated = original_code and (original_lang != args.lang)
+                anchor_mode = "methods_recode" if not original_code else ("translated" if translated else "native")
                 state.update(baseline_commit=head_commit(REPO), models=MODELS, host={}, lang=args.lang,
-                             original_lang=original_lang, translated=(original_lang != args.lang),
-                             blind_to_prior=bool(args.blind_to_prior), reviscope={"profile": args.profile})
+                             original_lang=original_lang, original_code=original_code, translated=translated,
+                             anchor_mode=anchor_mode, blind_to_prior=bool(args.blind_to_prior),
+                             reviscope={"profile": args.profile})
             else:
                 state["models"] = {}
             state["stages"] = {f"S{i}": {"name": name, "status": "pending", "attempts": 0, "receipts": {}} for i, name in stages}

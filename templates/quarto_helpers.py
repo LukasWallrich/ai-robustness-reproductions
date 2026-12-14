@@ -376,9 +376,11 @@ def _cell_value(value):
 
 def tbl_concordance():
     rows = []
-    translated = anchor_mode() == "translated"
-    col_anchor = "Translated code" if translated else "Original code"
-    col_vs_anchor = "Reported vs translated code" if translated else "Reported vs original code"
+    mode = anchor_mode()
+    col_anchor = "Primary recode" if mode == "methods_recode" else ("Translated code" if mode == "translated" else "Original code")
+    col_vs_anchor = "Reported vs primary recode" if mode == "methods_recode" else ("Reported vs translated code" if mode == "translated" else "Reported vs original code")
+    col_recode = "Independent recode" if mode == "methods_recode" else "Recode"
+    col_vs_recode = "Reported vs independent recode" if mode == "methods_recode" else "Reported vs recode"
     for n, x in _b()["concordance"]["values"].items():
         def why(pair):
             row = x.get(pair) or {}
@@ -390,8 +392,8 @@ def tbl_concordance():
         describes = (x.get("original") or {}).get("describes")
         rows.append({"Value": n + (f": {describes}" if describes else ""), "Reported": orig_val(n),
                      col_anchor: _cell_value((x.get("reproduced") or {}).get("value")),
-                     "Recode": _cell_value((x.get("recode") or {}).get("value")),
-                     col_vs_anchor: why("paper_vs_anchor"), "Reported vs recode": why("paper_vs_recode"),
+                     col_recode: _cell_value((x.get("recode") or {}).get("value")),
+                     col_vs_anchor: why("paper_vs_anchor"), col_vs_recode: why("paper_vs_recode"),
                      "Attributed cause": "; ".join(c for c in causes if c) or "—"})
     return rows or _empty("No values")
 
@@ -408,11 +410,12 @@ def _estimate(side):
 
 def tbl_tier1():
     rows = []
+    col_anchor = "Primary recode anchor" if anchor_mode() == "methods_recode" else "Original analysis rerun"
     for k, leg in _b()["verdicts"]["checks"].items():
         run = _dig(_b()["tier1"], leg["check"], "cells", what="Tier 1 result")
         for name, cell in leg["cells"].items():
             infeasible = cell.get("evidence_status") == "infeasible"
-            rows.append({"Check": k, "Comparison": _words(name), "Original analysis rerun": _estimate(run.get(name, {}).get("anchor")),
+            rows.append({"Check": k, "Comparison": _words(name), col_anchor: _estimate(run.get(name, {}).get("anchor")),
                          "Alternative": _estimate(run.get(name, {}).get("alternative")),
                          "Evidence": cell["reason"] if infeasible else cell["route"], "Label": cell["label"], "Basis": leg["basis"]})
     return rows or _empty("No eligible check was locked.")
@@ -432,9 +435,19 @@ def tbl_dissent():
             for x in _b()["plan"]["dissent"]] or _empty("None recorded")
 
 
+def _credit_for_role(role):
+    if role == "3A":
+        mode = anchor_mode()
+        if mode == "methods_recode":
+            return "Formal analysis (primary Methods-based recode)"
+        if mode == "translated":
+            return "Formal analysis (translated original-code rerun)"
+    return _CREDIT_MAP.get(role, f"Pipeline role: {role}")
+
+
 def tbl_models():
     return [{"Role": n, "Provider": x["provider"], "Model": x["model"], "Effort": ", ".join(map(str, x["options"].values())),
-             "CRediT contribution": _CREDIT_MAP.get(n, f"Pipeline role: {n}")}
+             "CRediT contribution": _credit_for_role(n)}
             for n, x in _b()["state"]["models"].items()] or _empty("None recorded")
 
 
@@ -471,7 +484,7 @@ def tbl_credit():
     by_model = {}
     for role, info in _b()["state"]["models"].items():
         model = info["model"]
-        contrib = _CREDIT_MAP.get(role, f"Pipeline role: {role}")
+        contrib = _credit_for_role(role)
         by_model.setdefault(model, []).append(f"{contrib} [{role}]")
     return [{"Model": m, "CRediT contributions (pipeline roles)": "; ".join(_distinct(cs))} for m, cs in by_model.items()] or _empty("None recorded")
 
