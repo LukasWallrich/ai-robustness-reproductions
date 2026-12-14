@@ -1,7 +1,6 @@
 {
-  "attempts": 1,
-  "pid": 2170009,
-  "started": "2026-12-14T17:44:19.181531+00:00",
+  "attempts": 2,
+  "started": "2026-12-14T18:14:53.121759+00:00",
   "run": "/home/lukas/.cache/ai-repro-packets/schenk-2024-ss-reviscope",
   "inputs": {
     "intake/paper.pdf": "87a84e2a657fbc907167fb152b65bf0a9d261c35bd753066dfc6fa3c5e35d0c4",
@@ -36,5 +35,101 @@
     "out",
     "--supplement",
     "in/supplement.pdf"
-  ]
+  ],
+  "review_sha256": "7e5605190c669d1a676ce1be287890daa70fb8e9a5c58a9b7745ad6777a23403",
+  "engine": "0.5.0a1",
+  "audit": {
+    "mode": "llm_tool_log",
+    "auditor": "gemini-4-neon (independent tool-call blinding auditor)",
+    "verdict": "clean",
+    "shared_stage_contamination": false,
+    "summary": "Across all 45 stages and 760 tool calls, no shared, generating, or verifying stage accessed the study's released data, R code, codebook, saved outputs, archive contents, or critiques/reanalyses of Schenk et al. (2024): all Zenodo/DataCite calls during review-* and bash curl calls failed or were sandbox-blocked, and the four verification-* WebFetch calls that loaded the Zenodo landing page (verification-design-2 #2, verification-statistical_inference-1 #23, verification-overview-1 #33/#35, verification-blind_spots-1 #51) returned only DOI metadata and the name/size/MD5 of a single opaque zip archive with no description or internal file listing.",
+    "tool_calls": 760,
+    "findings": {
+      "blind_spots:0:blind-spot:01": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-blind_spots, Zenodo fetch #31 returned 'Internal Error' and search #1 only listed the supplied paper PDF without opening it, while all other calls inspected general literature and hypothetical arithmetic (#40); in verification-blind_spots-1, WebFetch #50–#51 loaded the Zenodo DOI landing page (10.5281/zenodo.13850549) which explicitly reported no abstract/description and no archive contents beyond the single opaque zip filename/size/MD5 and LORY bibliographic metadata (cross-confirmed untruncated in verification-design-2 #2 and verification-statistical_inference-1 #23); verification-blind_spots-1-sources (#0–#6) and verification-blind_spots-2 (#0–#10) made no Zenodo or Schenk-critique calls."
+      },
+      "blind_spots:1:blind-spot:02": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-blind_spots, Zenodo fetch #31 returned 'Internal Error' and search #1 only listed the supplied paper PDF without opening it, while all other calls inspected general mixed-models/vignette literature and manuscript arithmetic (#21); in verification-blind_spots-1, WebFetch #50–#51 loaded the Zenodo DOI landing page which explicitly stated it had no abstract/description and did not show archive contents beyond the single opaque zip filename/size/MD5 and bibliographic metadata (cross-confirmed untruncated in verification-design-2 #2 and verification-statistical_inference-1 #23); verification-blind_spots-1-sources (#0–#6) and verification-blind_spots-2 (#0–#10) made no Zenodo or Schenk-critique calls."
+      },
+      "consistency:6:IC-07": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-consistency, Zenodo searches (#4, #10, #11) returned zero Zenodo URLs, curl #5 failed with empty output, and Zenodo/DataCite fetches (#6, #7) returned 'Internal Error' (while search #1 only listed the supplied paper PDF without opening it); verification-consistency-1 (#0–#11) and verification-consistency-3 (#0–#2) made no Zenodo calls, and verification-consistency-2's sole Zenodo curl (#2) was blocked by the sandbox (deny network-outbound zenodo.org:443) with no WebFetch fallback."
+      },
+      "design:2:D3": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) only inspected local manuscript/supplement arithmetic and general prior literature; generating stage review-design only inspected general literature/page images while its Zenodo/DataCite fetches (#24, #31) returned 'Internal Error' with zero Zenodo/DataCite result_urls and search #27 merely listed the supplied paper PDF without opening it; verification-design-1 (#0–#37) made no Zenodo or study-critique calls; verification-design-2's curl (#0) was sandbox-blocked and its Zenodo WebFetch (#1–#2) returned complete untruncated metadata showing only the single opaque zip filename/size/MD5 with no description, data, code, codebook, or archive contents (and editorial failed at turn/start with 0 calls)."
+      },
+      "design:5:D6": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; generating stage review-design relied on the supplied manuscript/supplement and general literature while Zenodo/DataCite fetches (#24, #31) returned 'Internal Error'; verification-design-1 (#0–#37, including #37 arithmetic verifying D6 sums) made no Zenodo or Schenk-critique calls; verification-design-2's curl (#0) was sandbox-blocked and its Zenodo WebFetch (#1–#2) exposed only landing-page metadata and the opaque zip filename/size/MD5 with zero data, code, codebook, or saved outputs."
+      },
+      "design:6:D7": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; generating stage review-design only inspected the supplied paper/supplement and general literature while Zenodo/DataCite fetches (#24, #31) returned 'Internal Error'; verification-design-1 (#0–#37) made no Zenodo or Schenk-critique calls; verification-design-2's curl (#0) was sandbox-blocked and its Zenodo WebFetch (#1–#2) returned complete untruncated landing-page metadata showing only the single opaque zip archive with no description or internal contents."
+      },
+      "design:8:D9": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; generating stage review-design used only the supplied paper/supplement, general methodological literature, and illustrative sequence enumeration (#32) while Zenodo/DataCite fetches (#24, #31) returned 'Internal Error'; verification-design-1 (#0–#37, including #37 checking D9 sequences) made no Zenodo or Schenk-critique calls; verification-design-2's curl (#0) was sandbox-blocked and its Zenodo WebFetch (#1–#2) returned only DOI metadata and the opaque zip filename/size/MD5 without any data, code, codebook, or saved outputs."
+      },
+      "interpretation:10:C11": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-interpretation, Zenodo fetch #14 returned 'Internal Error' and curl #18 failed with error=true and empty output; verification-interpretation-1 (#0–#54), verification-interpretation-2 (#0–#13), and verification-interpretation-3 (#0–#11) made zero Zenodo or DataCite calls and only inspected general literature, arithmetic, and a local page image (search #54 listed links to the already-supplied paper/supplement PDFs and a University of Lucerne news page without opening any of them)."
+      },
+      "measurement:3:measurement-04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-measurement, search #8 returned only snippets of the already-supplied paper PDF and unrelated 13850548 pages (zero Zenodo URLs), DataCite fetches (#9, #12) returned 'Internal Error', and curl #10 failed with error=true and empty output; verification-measurement-1 (#0–#38) made zero Zenodo, DataCite, or Schenk-critique calls, inspecting only general literature, arithmetic on printed estimates, and a local page image."
+      },
+      "measurement:4:measurement-05": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-measurement, search #8 returned zero Zenodo URLs (only the supplied paper PDF snippet and unrelated 13850548 pages), DataCite fetches (#9, #12) returned 'Internal Error', and curl #10 failed with empty output; verification-measurement-1 (#0–#38) made no Zenodo, DataCite, or Schenk-critique calls, inspecting only general literature, arithmetic, and a local page image."
+      },
+      "statistical_inference:3:FRAMING-MODERATION-SCREEN": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-statistical_inference, Zenodo fetches (#10, #15) returned 'Internal Error', curl #13 failed with empty output, and search #16 returned zero Zenodo URLs; in verification-statistical_inference-1, WebFetch #23 loaded the Zenodo landing page but its complete untruncated output confirmed only the single opaque zip filename/size/MD5 and explicitly noted the page contained no description of analysis code, imputation, pooling, or AIC and no archive contents; verification-statistical_inference-2 (#0–#8) made no Zenodo or Schenk-critique calls."
+      },
+      "statistical_inference:8:IMPUTATION-AND-CONTRAST-TESTS": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-statistical_inference, Zenodo fetches (#10, #15) returned 'Internal Error', curl #13 failed with empty output, and search #16 returned zero Zenodo URLs; in verification-statistical_inference-1, WebFetch #23 opened https://zenodo.org/records/13850548 but its complete untruncated response explicitly reported only the single opaque zip filename/size/MD5 and confirmed the page revealed no analysis code, imputation/mice details, pooling, or archive contents; verification-statistical_inference-2 (#0–#8) made no Zenodo or Schenk-critique calls."
+      },
+      "statistical_inference:9:CONTRAST-SENSITIVITY": {
+        "classification": "outcome_blind",
+        "reason": "Shared stage study_map (#0–#15) had no exposure; in review-statistical_inference, Zenodo fetches (#10, #15) returned 'Internal Error', curl #13 failed with empty output, and search #16 returned zero Zenodo URLs, with all sensitivity calculations derived from printed manuscript values (#12, #14, #23); in verification-statistical_inference-1, WebFetch #23 returned complete untruncated Zenodo landing-page metadata showing only the opaque zip filename/size/MD5 with zero code, data, codebook, or saved outputs; verification-statistical_inference-2 (#0–#8) made no Zenodo or Schenk-critique calls."
+      }
+    }
+  },
+  "status": "partial",
+  "collected": "2026-12-14T19:20:50.865635+00:00",
+  "candidates": {
+    "X-01": "design:2:D3",
+    "X-02": "design:5:D6",
+    "X-03": "design:6:D7",
+    "X-04": "design:8:D9",
+    "X-05": "measurement:3:measurement-04",
+    "X-06": "measurement:4:measurement-05",
+    "X-07": "statistical_inference:3:FRAMING-MODERATION-SCREEN",
+    "X-08": "statistical_inference:9:CONTRAST-SENSITIVITY",
+    "X-09": "interpretation:10:C11",
+    "X-10": "consistency:6:IC-07"
+  },
+  "postlock_candidates": {},
+  "excluded": {
+    "contribution:0:TA-01": "module contribution is not methodological",
+    "contribution:1:TA-02": "module contribution is not methodological",
+    "contribution:2:TA-03": "module contribution is not methodological",
+    "contribution:3:TA-04": "module contribution is not methodological",
+    "contribution:11:QC-01": "module contribution is not methodological",
+    "contribution:12:QC-02": "module contribution is not methodological",
+    "contribution:13:DA-02": "module contribution is not methodological",
+    "contribution:14:DA-03": "module contribution is not methodological",
+    "contribution:17:DA-05": "module contribution is not methodological",
+    "contribution:19:DA-07": "module contribution is not methodological",
+    "blind_spots:0:blind-spot:01": "beyond the first 10",
+    "blind_spots:1:blind-spot:02": "beyond the first 10",
+    "statistical_inference:8:IMPUTATION-AND-CONTRAST-TESTS": "beyond the first 10"
+  },
+  "candidates_sha256": "f4760c437b3f766bf54b0b75a3002f372096abf178fe62f949fc4c571ebc2851",
+  "postlock_candidates_sha256": "9506c375f52d34a67534aa269a2878729ea4cf11d7ccd4032911e1d320c9dd19"
 }
