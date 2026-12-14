@@ -27,7 +27,7 @@ FORBIDDEN = ("original/", "data/raw/upstream/", "protocol/proposals/raw_", "revi
 
 
 # Restored environments are rebuilt from lockfiles and never travel.
-RESTORED = ("env/render/library/", "env/render/.venv/", "env/renv/library/", "env/.venv/")
+RESTORED = ("env/render/library/", "env/render/.venv/", "env/renv/", "env/.venv/")
 
 
 def packet_root():
