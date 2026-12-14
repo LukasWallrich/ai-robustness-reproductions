@@ -1,0 +1,3322 @@
+Supplement: Named humans stay more acceptable than unsupervised AI in vignettes, whereas AI ranking certainty depends on clustering
+
+ 
+ 
+ 
+ 
+
+ 
+
+A. Registered Plan, Decision Rules, ID Crosswalk, and Formal Scorecard
+
+The pre-registered analysis plan (protocol/tier1_plan.md) and machine-readable check specification (protocol/checks.json) were locked prior to opening the raw dataset. Table S1 records the registration tag, commit hash, timestamp, SHA-256 digests, and public GitHub release URL. Zero post-registration amendments were made to the locked plan or its verification scripts, and no third-party software bug workaround was needed.
+
+Table S1: Registration record and cryptographic digests.
+
+Field
+
+Value
+
+Tag
+
+schenk-2024-ss-tier1-lock
+
+Commit
+
+fa5b2768c4930e7a3dad6bbc56ca991869f2762d
+
+Locked (UTC)
+
+2026-12-14T20:17:20.492184+00:00
+
+Plan digest
+
+a29650caf2b2336772b9634b6f114650287bb21e0471c9f76556f3a181e65252
+
+Checks digest
+
+8abfd334bfb517e05a2c93b0f2b062fbc21ad9d16d504ee09406e5b7acb755cf
+
+GitHub release URL
+
+https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/schenk-2024-ss-tier1-lock
+
+Decision-Rule Hierarchy
+
+Every registered comparison is evaluated against a pre-specified decision rule. For directional checks (C1, C2, and the directional secondary comparisons in T1-03, T1-04, and T1-08), estimates are aligned so that the claimed direction is positive, with alternative estimate b, two-sided 95% confidence interval [lo, hi], rerun original-model interval width w₀, and descriptive benchmark δ set to half the rerun original-model estimate (0.5× anchor; δ = 0.583 for C1 and δ = 0.100 for C2). Because neither the original article nor prior literature defines a smallest effect size of interest for this single-item rating, δ is a descriptive within-sample benchmark rather than a substantive threshold. Cell evaluations follow five mutually exclusive conditions: holds when lo > 0 and b ≥ δ; weakened_smaller when lo > 0 and b < δ; weakened_uncertain when the interval includes zero, reaches δ, and has width at most 1.5 × w₀; indeterminate when the interval includes zero, reaches δ, and exceeds 1.5 × w₀ (or when the cell is infeasible); and does_not_hold when hi < 0 or the interval includes zero and excludes δ. 
+
+For absence assertions (C3, C4, and secondary item SC3), no fixed equivalence margin is defensible for a single contrast on this 7-point rating item. Accordingly, the registered judgement rules assign does_not_hold if the pooled 95% confidence interval (or two-degree-of-freedom Wald test for SC3) excludes zero at the 5% level, and indeterminate otherwise; neither rule can award holds. Two descriptive reference lines are reported alongside T1-02 and T1-07 without decision weight: ±0.20 rating points (the printed AI ranking estimate) and ±0.10 SD (± 0.192 rating points from the observed standard deviation of 1.921 points; Funder & Ozer (2019)).
+
+Each check leg takes the weakest cell outcome required by its locked cell logic (all throughout this study). Overall aggregation considers only core (same-estimand focal) legs in strict precedence order: (1) Untested when no core leg exists or every core leg is infeasible; (2) Not supported when a correction leg reads does_not_hold; (3) Fragile when an equally defensible core leg reads does_not_hold; (4) Indeterminate when a correction leg or every core leg reads indeterminate; (5) Qualified when any core leg reads other than holds or an unresolved design threat remains; and (6) Robust when all core legs hold with no unresolved threat. In this study, C1 (Qualified) and C2 (Qualified) each carry an unresolved design threat untestable from the released data, while C3 (Untested) and C4 (Untested) have no core leg.
+
+Identifier Crosswalk and Formal Scorecard
+
+Table S2 links every plain-English reanalysis name used in the main manuscript to its internal protocol identifier, targeted claims, formal role, standing, estimand relation, and blinding status. Table S3 gives the formal claim-level scorecard, Table S4 lists the focal and secondary claims in full, Table S5 reproduces the complete verbatim specification of all 8 registered checks, and Table S6 documents the positions taken on all ten contested original choices before and after viewing results.
+
+Table S2: Crosswalk linking main-text reanalysis names to internal protocol identifiers, claims, roles, standing, estimand relations, and blinding status.
+
+Main-text name
+
+Check ID
+
+Claims
+
+Main-text role (formal role)
+
+Standing
+
+Estimand relation
+
+Blinding
+
+Shared vignette texts and decks
+
+T1-01
+
+C1, C2
+
+Primary reanalysis (core)
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+Intervals for claimed absences
+
+T1-02
+
+C3, C4
+
+Sensitivity (separate)
+
+correction
+
+diagnostic
+
+outcome blind
+
+Effects varying by agent
+
+T1-03
+
+C1, SC3
+
+Sensitivity (separate)
+
+equally defensible; correction
+
+changed estimand; same estimand
+
+outcome blind
+
+First vignette only
+
+T1-04
+
+C1
+
+Sensitivity (separate)
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+Ordinal model
+
+T1-05
+
+C2
+
+Primary reanalysis (core)
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+Respondent controls removed
+
+T1-06
+
+C1, C2
+
+Primary reanalysis (core)
+
+correction
+
+same estimand
+
+outcome blind
+
+Careless respondents excluded
+
+T1-07
+
+C2, C3, C4
+
+Sensitivity (separate)
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+Joint tests of effect ordering
+
+T1-08
+
+SC4, SC5, SC6
+
+Sensitivity (separate)
+
+equally defensible
+
+diagnostic
+
+outcome blind
+
+Table S3: Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
+
+Claim
+
+Original claim
+
+Reproduced
+
+Verdict
+
+What was tested
+
+C1
+
+Holding described performance, situation, ranking and framing constant, employing a human is rated more morally acceptable than employing a self-learning AI (H1).
+
+8 / 9
+
+Qualified
+
+Withstood 2 of 2 core checks: dependence among ratings of the same vignette profile and deck; respondent-level controls imputed separately for each vignette row. Not testable here: Machine vignettes state ‘without human supervision’ while human vignettes do not and give the human a professional title and surname; no released variable separates agent type from supervision, title and personalisation. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2
+
+Among AI vignettes, use by an organisation near the top of a third-party ranking is rated more morally acceptable than use by one near the bottom (H5).
+
+6 / 6
+
+Qualified
+
+Withstood 1 of 3 core checks: respondent-level controls imputed separately for each vignette row. Others: dependence among ratings of the same vignette profile and deck (less certain estimate); bounded 7-point rating with large floor and ceiling shares (unresolved). Not testable here: No manipulation check shows that respondents read the ranking as organisational status and not as competence or resources, a reading the authors acknowledge. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C3
+
+Employing a simple computer program is rated about the same as employing a self-learning AI (H2 not corroborated).
+
+2 / 2
+
+Untested
+
+No eligible check tested this claim: the claim asserts the absence of an effect, which can be tested only against a fixed smallest effect of interest, and none is defensible for this rating contrast: the paper’s f2 = 0.02 refers to a whole-model test, no cited source gives a margin for a single-item rating of moral acceptability, and the printed AI ranking effect is an estimate from this sample; estimates and intervals are reported in T1-02 and T1-07 without a verdict.
+
+C4
+
+Giving the AI a serial number, a male name or a female name makes no difference to how morally acceptable its use is rated (H3 and H4 not confirmed).
+
+10 / 10
+
+Untested
+
+No eligible check tested this claim: the claim asserts the absence of an effect, which can be tested only against a fixed smallest effect of interest, and none is defensible for this rating contrast: the paper’s f2 = 0.02 refers to a whole-model test, no cited source gives a margin for a single-item rating of moral acceptability, and the printed AI ranking effect is an estimate from this sample; estimates and intervals are reported in T1-02 and T1-07 without a verdict.
+
+Table S4: Focal and secondary claims from Schenk et al. (2024), PDF page locations, and combination logic.
+
+Claim
+
+What was claimed
+
+Location
+
+How its parts combine
+
+C1
+
+Holding described performance, situation, ranking and framing constant, employing a human is rated more morally acceptable than employing a self-learning AI (H1).
+
+p. 1
+
+holds if the human minus AI contrast in the pooled model M1 is positive
+
+C2
+
+Among AI vignettes, use by an organisation near the top of a third-party ranking is rated more morally acceptable than use by one near the bottom (H5).
+
+p. 1
+
+holds if the top minus bottom ranking contrast in the AI-only model M2 is positive
+
+C3
+
+Employing a simple computer program is rated about the same as employing a self-learning AI (H2 not corroborated).
+
+p. 1
+
+would hold if the computer program minus AI contrast in M1 lay inside a fixed margin for a meaningful difference; no such margin is defensible, so the claim is untested
+
+C4
+
+Giving the AI a serial number, a male name or a female name makes no difference to how morally acceptable its use is rated (H3 and H4 not confirmed).
+
+p. 1
+
+conjunction: would hold if both the male minus female name contrast and the names minus serial-number contrast in M2 lay inside a fixed margin for a meaningful difference; no such margin is defensible, so the claim is untested
+
+SC3
+
+The effect of organisational ranking is consistent across AI, computer programs and humans.
+
+p. 21
+
+Secondary claim; diagnostic only, no verdict
+
+SC4
+
+The human advantage exceeds the outcome and bias effects and is more than twice the transparency effect.
+
+p. 14
+
+Secondary claim; diagnostic only, no verdict
+
+SC5
+
+For AI, the outcome, bias and transparency effects each exceed the ranking effect.
+
+p. 17
+
+Secondary claim; diagnostic only, no verdict
+
+SC6
+
+The combined performance effects exceed the combined effect of agent type and ranking.
+
+p. 20
+
+Secondary claim; diagnostic only, no verdict
+
+Table S5: Complete verbatim specification of registered checks, standing, estimand relation, and blinding status.
+
+Check
+
+Claims
+
+Threat
+
+Change
+
+Standing
+
+Estimand
+
+Blinding
+
+T1-01
+
+C1, C2
+
+dependence among ratings of the same vignette profile and deck
+
+random part (1 | rowid) replaced by (1 | rowid) + (1 | deck_nr) + (1 | profile), with Satterthwaite degrees of freedom pooled at their mean across imputations
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-02
+
+C3, C4
+
+absence inferred from non-significance
+
+non-significance is no longer read as absence: each contrast is reported with pooled 90% and 95% intervals and no equivalence verdict, because no fixed margin is defensible; the H3 contrast is serial number against the mean of the two names
+
+correction
+
+diagnostic
+
+outcome blind
+
+T1-03
+
+C1, SC3
+
+vignette effects forced to be equal across agent types
+
+binary dimensions recoded to 0/1 and one pooled model fitted in which every vignette dimension may differ by agent; AIC comparisons use maximum-likelihood refits
+
+equally defensible; correction
+
+changed estimand; same estimand
+
+outcome blind
+
+T1-04
+
+C1
+
+side-by-side evaluation and carryover from earlier vignettes
+
+analysis restricted to first exposures: the first vignette of each respondent (OLS, deck-clustered CR2 variance) and the first vignette of each situation block (anchor model)
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+T1-05
+
+C2
+
+bounded 7-point rating with large floor and ceiling shares
+
+linear mixed model replaced by a cumulative-link mixed model (logit, flexible thresholds, nAGQ = 10, optimiser ucminf through ordinal::clmm.control(method = ‘ucminf’)), mapped back to the rating scale as the average difference in expected rating, with delta-method standard errors
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-06
+
+C1, C2
+
+respondent-level controls imputed separately for each vignette row
+
+the seven respondent controls removed and the models fitted once on the observed data, dropping the one row with a missing rating
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-07
+
+C2, C3, C4
+
+careless responding diluting the contrasts
+
+respondents flagged as speeders (median relative speed of 2.0 or more) or straightliners (six observed ratings, all identical) removed with all their rows; flags are computed once on the observed data
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+T1-08
+
+SC4, SC5, SC6
+
+ordering of effects read from point estimates
+
+each ordering tested as a signed linear contrast with its pooled interval from the full coefficient covariance of the unchanged M1 and M2 fits
+
+equally defensible
+
+diagnostic
+
+outcome blind
+
+Table S6: Positions taken on contested original analytical choices before and after results, with articulated alternatives and methodological basis.
+
+Choice
+
+Original choice
+
+Alternative
+
+Claims
+
+Position before results
+
+Final position
+
+Basis
+
+B1
+
+respondent random intercept only, so ratings of the same vignette profile are treated as independent given the respondent
+
+random part (1 | rowid) replaced by (1 | rowid) + (1 | deck_nr) + (1 | profile), with Satterthwaite degrees of freedom pooled at their mean across imputations
+
+C1, C2, C3, C4
+
+Equally defensible
+
+Equally defensible
+
+Respondents were randomised individually to decks, which supports respondent-only inference conditional on the fixed vignette texts (design-based reading of Abadie, Athey, Imbens, and Wooldridge 2023), whereas the paper’s generalisation beyond these fielded profiles supports crossed profile-and-deck random effects (Judd, Westfall, and Kenny 2012). Neither standard settles a D-efficient fractional factorial design.
+
+B2
+
+absence of an effect inferred from p > 0.05 and a power statement
+
+non-significance is no longer read as absence: each contrast is reported with pooled 90% and 95% intervals and no equivalence verdict, because no fixed margin is defensible; the H3 contrast is serial number against the mean of the two names
+
+C3, C4
+
+Error
+
+Error
+
+Inferring the absence of an effect from a non-significant p-value is invalid (Altman and Bland 1995), and an absence claim requires an equivalence test against a fixed smallest effect of interest (Lakens, Scheel, and Isager 2018). The paper’s power statement matches an omnibus multi-slope test rather than a single contrast.
+
+B3
+
+H3 on anthropomorphic framing tested as serial number against the female name only
+
+—
+
+C4
+
+Inferior
+
+Inferior
+
+Hypothesis H3 concerns anthropomorphic naming versus functional serial-number framing in general rather than the female name specifically, so comparing the serial number against the mean of the male and female names aligns directly with the hypothesis.
+
+B4
+
+models with different fixed effects compared by AIC from REML fits
+
+—
+
+SC3
+
+Error
+
+Error
+
+Restricted maximum likelihood log-likelihoods and AIC values are not comparable across linear mixed models with different fixed-effect structures (Pinheiro and Bates 2000); maximum-likelihood refits are required for AIC model comparison.
+
+B5
+
+additive pooled model used to support a human advantage ‘irrespective’ of performance
+
+binary dimensions recoded to 0/1 and one pooled model fitted in which every vignette dimension may differ by agent; AIC comparisons use maximum-likelihood refits
+
+C1, SC4
+
+Inferior
+
+Inferior
+
+An additive pooled model constrains all performance slopes to be equal across agent types and therefore assumes rather than tests whether the human advantage holds irrespective of outcome, transparency, and bias; an agent-by-dimension interaction model is required to evaluate that scope claim.
+
+B6
+
+joint within-respondent evaluation of all agent types with a linear order control
+
+analysis restricted to first exposures: the first vignette of each respondent (OLS, deck-clustered CR2 variance) and the first vignette of each situation block (anchor model)
+
+C1
+
+Equally defensible
+
+Equally defensible
+
+Within-respondent joint evaluation across six vignettes is standard in factorial surveys, while between-respondent first-exposure evaluation isolates judgements before side-by-side comparison; both correspond to defensible readings of moral acceptability.
+
+B7
+
+linear model for a bounded 7-point rating with large floor and ceiling shares
+
+linear mixed model replaced by a cumulative-link mixed model (logit, flexible thresholds, nAGQ = 10, optimiser ucminf through ordinal::clmm.control(method = ‘ucminf’)), mapped back to the rating scale as the average difference in expected rating, with delta-method standard errors
+
+C2
+
+Equally defensible
+
+Equally defensible
+
+Under randomised vignette assignment, a linear mixed model remains consistent for the average rating difference, while a cumulative-link mixed model respects the bounded ordinal scale and floor/ceiling clustering; mapping back to the expected-rating scale targets the same estimand without making either specification strictly superior.
+
+B8
+
+respondent-level income and schooling imputed separately for each vignette row
+
+the seven respondent controls removed and the models fitted once on the observed data, dropping the one row with a missing rating
+
+C1, C2, C3, C4
+
+Error
+
+Error
+
+Imputing respondent-level household income and years of schooling independently for each vignette row produces conflicting values within the same respondent inside a completed dataset, contradicting the variables’ definition as respondent-level constants.
+
+B9
+
+no response-quality screen
+
+respondents flagged as speeders (median relative speed of 2.0 or more) or straightliners (six observed ratings, all identical) removed with all their rows; flags are computed once on the observed data
+
+C2, C3, C4
+
+Equally defensible
+
+Equally defensible
+
+Screening for speeding and straightlining is a standard data-quality sensitivity check in online surveys, but it conditions on post-exposure behaviour and was not preregistered, so retaining all respondents and screening are both defensible.
+
+B10
+
+relative importance read from the ordering of point estimates
+
+each ordering tested as a signed linear contrast with its pooled interval from the full coefficient covariance of the unchanged M1 and M2 fits
+
+SC4, SC5, SC6
+
+Inferior
+
+Inferior
+
+Inferring that one predictor’s effect exceeds another’s by comparing unadjusted point estimates ignores the joint sampling covariance of the two coefficients; formal linear contrasts with confidence intervals are required to substantiate ordering claims.
+
+B. Sample Flow, Concordance Tolerances, and Value-by-Value Reproduction
+
+All analyses executed natively in the study’s pinned R 4.3.0 runtime (anchor_mode: native, original_lang: r, reproduction_scope: full, zero script translation, zero author-script patches, and zero third-party software bugs). No analytic dataset was restricted or exempted from public release; all 27 focal targets in intake/targets.yaml were computable from the Zenodo version 1 deposit (Schenk, Müller, Keiser, & Abend, 2024). Recruitment and screening logs, cognitive-pretest records, design-generation scripts for the reported D-efficiency of 99, original currency conversion inputs for household income, the full German questionnaire, and scripts for the reported intraclass correlations and power statement were not included in the deposit. In Table 3 of Schenk, Müller, & Keiser (2024) (p. 1003), the interaction model discussed in prose as M5 (p. 1005) is headed M6: All, while online-supplement Table A1 (p. S3) also labels the reduced human-agent model M6: Human.
+
+Concordance Tolerances
+
+Integer counts require exact agreement. For continuous statistics compared against printed values, Exact requires the reproduced value to lie within the half-unit printed rounding interval ±0.5 × 10^(−d) (where d is the number of printed decimals) or to satisfy a printed inequality bound (< 0.001, < 0.05, > 0.1); stochastic runs add 3 × MCSE to that half-unit bound where applicable. Values outside the exact interval with the same sign and inferential conclusion within the larger of 5% or one printed unit are classed Minor deviation; larger differences, sign reversals, or changed inferential conclusions are classed Material discrepancy. Between two independent runs, iterative or optimisation estimators require agreement within max(10⁻³ × |a|, 0.01 × SE) and consistent method identifiers.
+
+Sample Flow and Concordance Record
+
+Table S7 traces observation and respondent counts from the printed Methods statement through the released panel, missing-data structure, deposited imputations, and all registered analysis subsets. Table S8 separates numerical agreement from diagnostic eligibility flags across all three comparison pairs. Across all 27 computable targets, zero targets triggered convergence or diagnostic failure flags (diagnostic_flagged = 0). The mechanical Not reproducible count of 20 in the original-code versus independent-recode comparison reflects differing method-label metadata (optimizer versus iterative), resolved in retrospective diagnostic T2-01 (Section D). Table S9 presents the full value-by-value concordance across every focal target.
+
+Table S7: Sample flow across the released vignette dataset, missing values, original models, and registered reanalysis subsets.
+
+Stage
+
+Vignette rows
+
+Respondents
+
+Notes
+
+Methods text printed total (p. 1000)
+
+3,648
+
+578
+
+Unresolved discrepancy against released data and Table 3; no separate source record exists
+
+Released observed panel (CSV and RDS)
+
+3,468
+
+578
+
+578 respondents across 22 decks (23–28 per deck) and 132 unique profiles
+
+Observed rows with missing acceptability rating
+
+1
+
+1
+
+Imputed in M1–M5; dropped in observed-data no-controls check
+
+Observed rows with missing respondent schooling (2 respondents)
+
+12
+
+2
+
+Imputed row-wise in deposited slices (varies within 17 of 5,780 respondent–slice groups)
+
+Observed rows with missing respondent household income (56 respondents)
+
+336
+
+56
+
+Imputed row-wise in deposited slices (varies within 559 of 5,780 respondent–slice groups)
+
+Deposited multiple-imputation slices (10 slices, each)
+
+3,468
+
+578
+
+Ten completed slices stored in deposited imputation object; zero missing cells
+
+Model M1 (all agents, pooled)
+
+3,468
+
+578
+
+48 AI, 48 simple-program, and 36 human profiles
+
+Model M2 (AI vignettes only)
+
+1,262
+
+578
+
+48 AI profiles; all 578 respondents rated at least one AI vignette
+
+Model M3 (simple computer program vignettes only)
+
+1,261
+
+578
+
+48 simple-program profiles
+
+Model M4 (human vignettes only)
+
+945
+
+578
+
+36 human profiles (no serial-number framing)
+
+No-controls observed-data check: M1 / M2
+
+3,467 / 1,261
+
+578
+
+Observed slice only after dropping the single missing rating
+
+First-exposure subsets: first vignette / first in block
+
+578 / 1,734
+
+578
+
+Position 1 OLS (203 AI, 167 human rows); block-entry mixed model (639 AI rows)
+
+Screened sample (excluding 17 speeders and 1 straightliner): M1 / M2
+
+3,360 / 1,223
+
+560
+
+18 respondents removed across all six of their rows (108 rows dropped)
+
+Table S8: Numerical agreement and diagnostic eligibility summary across reported values, original R code, and independent recode.
+
+Comparison
+
+Computable
+
+Exact (printed)
+
+Exact (within tolerance)
+
+Minor deviation
+
+Material discrepancy
+
+Not reproducible
+
+Diagnostic flagged
+
+Reported vs. original R code
+
+27
+
+26
+
+26
+
+0
+
+1
+
+0
+
+0
+
+Reported vs. independent recode
+
+27
+
+25
+
+25
+
+1
+
+1
+
+0
+
+0
+
+Original R code vs. independent recode
+
+27
+
+7
+
+7
+
+0
+
+0
+
+20
+
+0
+
+Table S9: Value-by-value concordance of all 27 focal reported targets against the unchanged original R script and independent clean-room recode.
+
+Target ID
+
+Description
+
+Reported
+
+Original code
+
+Recode
+
+vs. original
+
+vs. recode
+
+Attributed cause
+
+abs_n_participants
+
+number of participants in the factorial survey experiment stated in the abstract
+
+578
+
+578
+
+578
+
+Exact
+
+Exact
+
+—
+
+t3_m1_cp_b
+
+pooled all-agent model coefficient for agent simple computer program vs self-learning AI (reference)
+
+−0.06
+
+−0.062
+
+−0.062
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_cp_se
+
+standard error of the pooled all-agent model simple computer program vs AI coefficient
+
+0.06
+
+0.059
+
+0.059
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_functional_b
+
+pooled all-agent model coefficient for functional serial-number framing vs female-name framing (reference)
+
+−0.01
+
+−0.014
+
+−0.014
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_functional_se
+
+standard error of the pooled all-agent model functional framing coefficient
+
+0.07
+
+0.068
+
+0.068
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_human_b
+
+pooled all-agent model coefficient for agent human vs self-learning AI (reference) on moral acceptability
+
+1.17
+
+1.166
+
+1.166
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_human_p
+
+two-tailed significance band of the pooled all-agent model agent human vs AI coefficient, from the printed stars and table legend
+
+< 0.001
+
+2.28e-63
+
+2.34e-63
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_human_se
+
+standard error of the pooled all-agent model agent human vs AI coefficient
+
+0.07
+
+0.068
+
+0.068
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_male_b
+
+pooled all-agent model coefficient for male-name framing vs female-name framing (reference)
+
+0.00
+
+5.81e-04
+
+8.56e-04
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_male_se
+
+standard error of the pooled all-agent model male-name framing coefficient
+
+0.06
+
+0.059
+
+0.059
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m1_n_resp
+
+number of respondents in the pooled all-agent model
+
+578
+
+578
+
+578
+
+Exact
+
+Exact
+
+—
+
+t3_m1_n_vignettes
+
+number of vignette judgments in the pooled all-agent model (all agent types)
+
+3468
+
+3468
+
+3468
+
+Exact
+
+Exact
+
+—
+
+t3_m2_functional_b
+
+AI-only model coefficient for functional serial-number framing vs female-name framing (reference)
+
+−0.13
+
+−0.126
+
+−0.127
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m2_functional_se
+
+standard error of the AI-only model functional framing coefficient
+
+0.11
+
+0.106
+
+0.106
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m2_male_b
+
+AI-only model coefficient for male-name framing vs female-name framing (reference)
+
+−0.05
+
+−0.055
+
+−0.055
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m2_male_se
+
+standard error of the AI-only model male-name framing coefficient
+
+0.11
+
+0.114
+
+0.114
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m2_n_resp
+
+number of respondents in the AI-only model
+
+578
+
+578
+
+578
+
+Exact
+
+Exact
+
+—
+
+t3_m2_n_vignettes
+
+number of AI vignette judgments in the AI-only model
+
+1262
+
+1262
+
+1262
+
+Exact
+
+Exact
+
+—
+
+t3_m2_orgstatus_b
+
+AI-only model coefficient for organizational status, top vs bottom ranking position
+
+0.20
+
+0.200
+
+0.201
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m2_orgstatus_p
+
+two-tailed significance band of the AI-only model organizational status coefficient, from the printed stars and table legend
+
+< 0.05
+
+0.024
+
+0.023
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+t3_m2_orgstatus_se
+
+standard error of the AI-only model organizational status coefficient
+
+0.09
+
+0.088
+
+0.088
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+txt_p12_n_judgments
+
+total number of vignette judgments stated in Data and Methods text
+
+3,648
+
+3468
+
+3468
+
+Material discrepancy
+
+Material discrepancy
+
+Unresolved origin of the Methods count. Both runs count the complete released panel, consistent with the stated design and Table 3. A transposition in the text is possible.
+
+txt_p12_n_participants
+
+number of Prolific participants stated in Data and Methods
+
+578
+
+578
+
+578
+
+Exact
+
+Exact
+
+—
+
+txt_p14_framing_eq_f
+
+F statistic of the post-hoc test of equal male-name and functional framing coefficients, reported in the AI-only model paragraph
+
+0.4674
+
+0.467
+
+0.472
+
+Exact
+
+Minor deviation
+
+The recode’s independent imputations move the framing test outside the printed interval. Substituting the native imputations alone restores agreement. The contributions of individual imputation choices remain unresolved.; Different method identifiers block comparison. Matching them alone reveals a difference beyond the machine tolerance. Replacing only the recode’s completed inputs with the native imputations recovers the native test within tolerance.
+
+txt_p14_framing_eq_p
+
+p-value bound of the post-hoc test of equal male-name and functional framing coefficients
+
+> 0.1
+
+0.494
+
+0.492
+
+Exact
+
+Exact
+
+Different method identifiers block comparison. Matching them alone reveals a difference beyond the machine tolerance. Replacing only the recode’s completed inputs with the native imputations recovers the native test within tolerance.
+
+txt_p14_human_b
+
+human agent coefficient quoted in Results text when compared with performance effects (pooled all-agent model)
+
+1.17
+
+1.166
+
+1.166
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+txt_p17_m2_orgstatus_b
+
+organizational ranking coefficient for AI quoted in Results text when compared with AI performance effects (AI-only model)
+
+0.20
+
+0.200
+
+0.201
+
+Exact
+
+Exact
+
+The engine rejects the differing optimizer and iterative identifiers before evaluating numerical agreement. Matching only the identifier enables the comparison. Substituting the native completed inputs in the recode recovers the native estimate within numerical tolerance.
+
+C. Full Results, Diagnostics, and Operational Specifications of Registered Checks
+
+Table S10 reports every decision-relevant comparison across all 8 registered checks, and Table S11 reports every auxiliary comparison specified in the registered plan without decision weight (deck-clustered CR2 errors, Satterthwaite-df anchors, 90% confidence intervals and descriptive reference lines, pooled M1 and printed M2 framing contrasts, human-versus-program performance cells, agent-specific ranking slopes and maximum-likelihood AICs, HC2 and first-exposure auxiliary contrasts, diagnostic-only ordinal estimates, no-control absence contrasts, separate speeder and straightliner exclusions, and combined status and performance sums).
+
+Table S10: Complete results for every registered comparison across all eight locked checks (rating points on the 1–7 scale, 95% confidence intervals). 
+
+Check
+
+Comparison
+
+Original analysis rerun
+
+Alternative
+
+Evidence
+
+Label
+
+Basis
+
+T1-01-C1
+
+m1 human crossed
+
+1.17 [1.03, 1.30]
+
+1.16 [0.97, 1.36]
+
+primary
+
+holds
+
+computed
+
+T1-01-C2
+
+m2 status crossed
+
+0.20 [0.03, 0.37]
+
+0.19 [−0.05, 0.42]
+
+F-opt
+
+weakened_uncertain
+
+computed
+
+T1-02-C3
+
+m1 cp vs ai
+
+−0.06 [−0.18, 0.05]
+
+−0.06 [−0.18, 0.05]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-02-C4
+
+m2 male vs female
+
+−0.05 [−0.28, 0.17]
+
+−0.05 [−0.28, 0.17]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-02-C4
+
+m2 names vs serial
+
+0.10 [−0.08, 0.27]
+
+0.10 [−0.08, 0.27]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-03-C1
+
+pos transp unbiased
+
+1.17 [1.03, 1.30]
+
+1.81 [1.54, 2.08]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1
+
+pos transp biased
+
+1.17 [1.03, 1.30]
+
+0.84 [0.57, 1.12]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1
+
+pos opaque unbiased
+
+1.17 [1.03, 1.30]
+
+1.70 [1.43, 1.98]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1
+
+pos opaque biased
+
+1.17 [1.03, 1.30]
+
+0.74 [0.46, 1.01]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1
+
+neg transp unbiased
+
+1.17 [1.03, 1.30]
+
+1.54 [1.26, 1.81]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1
+
+neg transp biased
+
+1.17 [1.03, 1.30]
+
+0.57 [0.31, 0.84]
+
+primary
+
+weakened_smaller
+
+computed
+
+T1-03-C1
+
+neg opaque unbiased
+
+1.17 [1.03, 1.30]
+
+1.43 [1.16, 1.70]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1
+
+neg opaque biased
+
+1.17 [1.03, 1.30]
+
+0.46 [0.21, 0.72]
+
+primary
+
+weakened_smaller
+
+computed
+
+T1-03-SC3
+
+status slope by agent
+
+—
+
+—
+
+primary
+
+indeterminate
+
+judgement
+
+T1-04-C1
+
+first vignette
+
+1.17 [1.03, 1.30]
+
+1.14 [0.79, 1.49]
+
+primary
+
+holds
+
+computed
+
+T1-04-C1
+
+first in block
+
+1.17 [1.03, 1.30]
+
+1.10 [0.90, 1.29]
+
+primary
+
+holds
+
+computed
+
+T1-05-C2
+
+m2 status clmm ame
+
+0.20 [0.03, 0.37]
+
+—
+
+The ordinal gradient exceeded the locked limit under both quadrature and Laplace estimation.
+
+indeterminate
+
+computed
+
+T1-06-C1
+
+m1 human no controls
+
+1.17 [1.03, 1.30]
+
+1.17 [1.03, 1.30]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2
+
+m2 status no controls
+
+0.20 [0.03, 0.37]
+
+0.22 [0.05, 0.39]
+
+primary
+
+holds
+
+computed
+
+T1-07-C2
+
+m2 status screened
+
+0.20 [0.03, 0.37]
+
+0.21 [0.04, 0.39]
+
+primary
+
+holds
+
+computed
+
+T1-07-C3
+
+m1 cp vs ai screened
+
+−0.06 [−0.18, 0.05]
+
+−0.08 [−0.19, 0.04]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C4
+
+m2 male vs female screened
+
+−0.05 [−0.28, 0.17]
+
+−0.06 [−0.29, 0.16]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C4
+
+m2 names vs serial screened
+
+0.10 [−0.08, 0.27]
+
+0.10 [−0.08, 0.28]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-SC4
+
+human minus outcome
+
+0.06 [−0.10, 0.23]
+
+0.06 [−0.10, 0.23]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-08-SC4
+
+human minus bias
+
+0.11 [−0.05, 0.28]
+
+0.11 [−0.05, 0.28]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-08-SC4
+
+human minus twice transparency
+
+0.11 [−0.13, 0.35]
+
+0.11 [−0.13, 0.35]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-08-SC5
+
+outcome minus rank ai
+
+0.92 [0.69, 1.16]
+
+0.92 [0.69, 1.16]
+
+primary
+
+holds
+
+computed
+
+T1-08-SC5
+
+bias minus rank ai
+
+0.57 [0.36, 0.79]
+
+0.57 [0.36, 0.79]
+
+primary
+
+holds
+
+computed
+
+T1-08-SC5
+
+transparency minus rank ai
+
+0.32 [0.09, 0.55]
+
+0.32 [0.09, 0.55]
+
+primary
+
+holds
+
+computed
+
+T1-08-SC6
+
+performance sum minus status sum
+
+1.21 [0.98, 1.45]
+
+1.21 [0.98, 1.45]
+
+primary
+
+holds
+
+computed
+
+Table S11: Auxiliary comparisons reported without decision weight from the registered checks.
+
+Check
+
+Auxiliary comparison
+
+Estimate [95% CI]
+
+p
+
+Additional detail
+
+T1-01
+
+Human minus AI (deck-clustered CR2)
+
+1.17 [0.92, 1.41]
+
+< .001
+
+Satterthwaite df = 18.3
+
+T1-01
+
+AI ranking (deck-clustered CR2)
+
+0.20 [−0.10, 0.50]
+
+.174
+
+Satterthwaite df = 13.0
+
+T1-01
+
+Human minus AI (anchor, Satterthwaite df)
+
+1.17 [1.03, 1.30]
+
+< .001
+
+df = 2945.8
+
+T1-01
+
+AI ranking (anchor, Satterthwaite df)
+
+0.20 [0.03, 0.37]
+
+.024
+
+df = 1173.9
+
+T1-02
+
+Simple program minus AI (M1, 90% CI)
+
+−0.06 [−0.18, 0.05]
+
+.296
+
+90% CI [−0.16, 0.04]; inside ±0.20 and ±0.10 SD
+
+T1-02
+
+Male minus female name (M2, 90% CI)
+
+−0.05 [−0.28, 0.17]
+
+.632
+
+90% CI [−0.24, 0.13]; outside ±0.20 and ±0.10 SD
+
+T1-02
+
+Pooled names minus serial number (M2, 90% CI)
+
+0.10 [−0.08, 0.27]
+
+.265
+
+90% CI [−0.05, 0.25]; outside ±0.20 and ±0.10 SD
+
+T1-02
+
+Male minus female name (M1 pooled)
+
+0.00 [−0.12, 0.12]
+
+.992
+
+90% CI [−0.10, 0.10]; inside ±0.20 and ±0.10 SD
+
+T1-02
+
+Pooled names minus serial number (M1 pooled)
+
+0.01 [−0.11, 0.13]
+
+.813
+
+90% CI [−0.09, 0.12]; inside ±0.20 and ±0.10 SD
+
+T1-02
+
+Serial number minus female name (M2 printed)
+
+−0.13 [−0.33, 0.08]
+
+.233
+
+90% CI [−0.30, 0.05]
+
+T1-02
+
+Male name minus serial number (M2 printed)
+
+0.07 [−0.13, 0.28]
+
+.494
+
+90% CI [−0.10, 0.24]
+
+T1-03
+
+Average human minus AI across eight cells
+
+1.14 [1.00, 1.28]
+
+< .001
+
+Equal weight over all 8 performance combinations
+
+T1-03
+
+Human minus program: positive, transparent, unbiased
+
+2.00 [1.73, 2.27]
+
+< .001
+
+Largest cell gap
+
+T1-03
+
+Human minus program: negative, opaque, biased
+
+0.49 [0.21, 0.77]
+
+< .001
+
+Smallest cell gap
+
+T1-03
+
+Ranking slope in agent-specific model: AI
+
+0.18 [0.00, 0.35]
+
+.044
+
+Joint Wald F(2, 3429.7) = 0.49, p = .610
+
+T1-03
+
+Ranking slope in agent-specific model: program
+
+0.27 [0.10, 0.44]
+
+.002
+
+ML AIC M5 minus M1 = +0.32; full minus reduced = +3.01
+
+T1-03
+
+Ranking slope in agent-specific model: human
+
+0.31 [0.11, 0.51]
+
+.003
+
+REML AIC printed gap (+5.00) invalid across fixed effects
+
+T1-04
+
+First vignette human minus AI (HC2 errors)
+
+1.14 [0.78, 1.49]
+
+< .001
+
+n = 578
+
+T1-04
+
+First vignette AI ranking (deck-clustered CR2)
+
+0.38 [0.02, 0.73]
+
+.039
+
+n = 203 AI rows
+
+T1-04
+
+First in situation block AI ranking
+
+0.27 [0.02, 0.52]
+
+.034
+
+n = 639 AI rows
+
+T1-05
+
+Diagnostic-only ordinal AME (nAGQ = 10)
+
+0.22 [0.06, 0.39]
+
+.009
+
+Ineligible: 1 of 10 slices exceeded limit (max gradient 1.13 × 10−⁴)
+
+T1-05
+
+Diagnostic-only ordinal AME (Laplace, nAGQ = 1)
+
+0.22 [0.05, 0.39]
+
+.012
+
+Ineligible: 4 of 10 slices exceeded limit (max gradient 1.74 × 10−⁴)
+
+T1-05
+
+Diagnostic-only ordinal latent log-odds (nAGQ = 10)
+
+0.32 [0.08, 0.57]
+
+.010
+
+Latent logit scale; same quadrature gradient failure
+
+T1-06
+
+Simple program minus AI (no respondent controls)
+
+−0.06 [−0.18, 0.05]
+
+.292
+
+Observed data, n = 3,467
+
+T1-06
+
+Male minus female name (M2, no controls)
+
+−0.08 [−0.30, 0.15]
+
+.501
+
+Observed data, n = 1,261
+
+T1-06
+
+Pooled names minus serial (M2, no controls)
+
+0.10 [−0.07, 0.28]
+
+.255
+
+Observed data, n = 1,261
+
+T1-07
+
+AI ranking excluding speeders only
+
+0.21 [0.04, 0.39]
+
+.018
+
+17 respondents removed; n = 1,226 AI rows
+
+T1-07
+
+AI ranking excluding straightliners only
+
+0.20 [0.03, 0.37]
+
+.024
+
+1 respondent removed; n = 1,259 AI rows
+
+T1-08
+
+Combined performance sum (outcome + bias + transparency)
+
+2.68 [2.51, 2.85]
+
+< .001
+
+M1 pooled linear combination
+
+T1-08
+
+Combined status sum (human + organisational ranking)
+
+1.47 [1.30, 1.64]
+
+< .001
+
+M1 pooled linear combination
+
+Operational Specifications, Diagnostics, and Fallbacks
+
+All registered checks read the deposited ten-imputation mids object (data_social_status_AI_schenk_mueller_keiser_MI.rds; observed slice complete(x, 0) for T1-06 and for computing response-quality flags in T1-07) with set.seed( 20240927 ) called once and zero stochastic draws. Multilevel linear models were fitted via lme4::lmer and lmerTest::lmer (Bates et al., 2015) using REML (except AIC model comparisons in T1-03, which used REML = FALSE) and pooled across slices via Rubin’s rules with Barnard–Rubin small-sample degrees of freedom (Barnard & Rubin, 1999; Rubin, 1987). Custom linear contrasts pooled slice-level estimates L′β̂ and variances L′V̂L via mice::pool.scalar (Buuren & Groothuis-Oudshoorn, 2011).
+
+For T1-01, all 132 unique profiles in M1 (48 AI, 48 simple program, 36 human) passed the single-deck structure gate (23–28 ratings per profile). Mean variance components across slices were 0.482 (respondent), 0.099 (profile), 0.000 (deck boundary), and 2.075 (residual) in M1, and 0.721 (respondent), 0.065 (profile), 0.000 (deck boundary), and 1.788 (residual) in M2. In M2, primary slice 3 emitted an lme4 gradient convergence warning, triggering locked fallback F-opt (bobyqa, maxfun = 2e5) across all ten slices; F-opt passed every fit, structure, and degrees-of-freedom gate (Satterthwaite df 37.8 in M2; 109.1 in M1). Fallbacks F-singular and F-cr2 were not triggered. 
+
+Turning to T1-02, T1-03, and T1-04, omnibus noncentral-F power verification at α = 0.05, f² = 0.02, and n = 945 gave 0.991 (1 slope), 0.850 (11 slopes), 0.796 (15 slopes), and 0.770 (17 slopes). In T1-03, recoding binary indicators from 1/2 to 0/1 reproduced all 18 anchor slopes within machine tolerance, and all 90 multilevel fits passed G-fit; the two-degree-of-freedom mice::D1 Wald test completed cleanly without triggering F-wald. Agent-by-framing interaction contrasts in T1-03 were non-significant: human-by-male 0.16, 95% CI [−0.14, 0.47], program-by-male 0.08, 95% CI [−0.25, 0.40], and program-by-serial 0.14, 95% CI [−0.16, 0.45]. In T1-04, position 1 OLS achieved full column rank across all slices (203 AI and 167 human rows), and 100% of respondents rated situations in consecutive blocks; F-controls was not triggered.
+
+For T1-05 through T1-08, ordinal::clmm (logit link, flexible thresholds, ucminf optimiser, centred age and schooling, centred income divided by 1,000, 21-point Gauss–Hermite quadrature with unit weight sum and variance, 23-parameter numerical Jacobian delta-method variance) failed the pre-registered 10⁻⁴ maximum-gradient ceiling on slice 2 under nAGQ = 10 (maximum gradient 1.13 × 10−⁴), triggering locked fallback F-laplace (nAGQ = 1), which exceeded 10⁻⁴ on 4 of 10 slices (maximum gradient 1.74 × 10−⁴). All slices had Hessian condition numbers well below 10⁶ (2.6 × 10⁴ to 2.7 × 10⁴) and strictly increasing thresholds, so the failure reflects normal ucminf stopping tolerance rather than numerical pathology; per the locked plan, T1-05-C2 is classified infeasible (indeterminate) and diagnostic-only estimates appear in Table S11 without decision weight. In T1-06, dropping the single missing observed rating yielded zero missing model values (n = 3,467 in M1; 1,261 in M2). In T1-07, zero respondents had identical page times across all six vignettes (identical_timer_share = 0.00), passing the timer gate without triggering F-straightline. In T1-08, all component estimates carried their expected signs and positive variances; Bonferroni-adjusted 95% intervals over the three SC5 gaps remained strictly positive: outcome minus ranking [0.63, 1.21], bias minus ranking [0.31, 0.83], and transparency minus ranking [0.04, 0.60].
+
+Across the portfolio, T1-02 through T1-08 (except T1-04 first vignette) retain the respondent-only random-intercept variance structure challenged by T1-01, all checks except T1-03 retain additive vignette slopes, and all checks except T1-06 use the deposited ten imputations.
+
+D. Retrospective Diagnostics
+
+One retrospective diagnostic (T2-01) was opened after registration to investigate two concordance flags: the independent clean-room recode produced a minor deviation on the printed M2 framing equality F-statistic (0.4719 versus printed 0.4674, both non-significant with p = 0.492), and verdict_engine.py marked all 20 model-based targets Not reproducible between the original code and recode because their method tags differed (optimizer versus iterative). Harmonising only the method identifier yielded 18 of 20 Exact matches (with the framing equality F-statistic and p-value differing across imputation draws). Substituting only the authors’ completed imputations into the recode script (holding every recode model formula, pooling call, and test constant) recovered 20 of 20 Exact matches against the original code and reproduced the printed framing test exactly (F = 0.4674). Because the partial external review routed zero post-lock candidates (PX-), no additional post-lock diagnostics were opened.
+
+Table S12: Retrospective diagnostic ticket opened after protocol registration.
+
+Ticket
+
+Trigger
+
+Question
+
+Status
+
+Finding
+
+T2-01
+
+Framing test outside its printed interval and incompatible method identifiers
+
+Does changing only the completed inputs recover the framing test?
+
+confirmed
+
+The native imputations recover the printed framing test under the recode, and matching method identifiers permits numerical comparisons.
+
+Table S13: Controlled imputation-input substitution in diagnostic T2-01 holding the independent recode pipeline constant.
+
+Target
+
+Reported
+
+Recode with native imputations
+
+Recode with fresh multilevel imputations
+
+M1 human minus AI coefficient
+
+1.17
+
+1.1660
+
+1.1659
+
+M1 simple program minus AI coefficient
+
+−0.06
+
+−0.0616
+
+−0.0618
+
+M2 AI organisational ranking coefficient
+
+0.20
+
+0.2004
+
+0.2012
+
+M2 male minus female name coefficient
+
+−0.05
+
+−0.0545
+
+−0.0546
+
+M2 serial number minus female name coefficient
+
+−0.13
+
+−0.1264
+
+−0.1268
+
+M2 male versus serial framing equality F-statistic
+
+0.4674
+
+0.4674
+
+0.4719
+
+M2 male versus serial framing equality p-value
+
+> 0.1
+
+0.4943
+
+0.4922
+
+E. External Review Blinding Audit, Proposals Considered and Not Run, and Dissent
+
+An independent paper-only external review (ReviScope engine 0.5.0a1, profile quantitative_social_science, reviewer gpt-6.2-sol, verifier claude-opus-5-5) ran online on intake/paper.pdf and intake/supplement.pdf with the study’s Zenodo deposit URL and identifier on the blocklist. The external review completed with status partial because some review stages did not finish; consequently, the absence of a topic from the external candidate list does not certify that topic as free of issues.
+
+An independent tool-call blinding auditor (gemini-4-neon) audited all 45 stages and 760 logged tool calls and returned verdict clean with zero shared-stage contamination. Every attempt during review stages to fetch Zenodo or DataCite URLs failed or was blocked by the sandbox, and four verification WebFetch calls loaded only opaque Zenodo landing-page DOI metadata and a single zip filename, byte size, and MD5 checksum with no description, codebook, code, or archive contents. All 13 methodological findings were classified as outcome-blind: 10 were routed pre-lock as candidates X-01 through X-10, three exceeded the 10-candidate cap, ten non-methodological contribution items were excluded, and 0 were routed post-lock (PX-). Prior-knowledge screening (intake/prior_knowledge.md) was available pre-lock (blind_to_prior: false) and identified zero published critiques, corrections, replications, or reanalyses of Schenk, Müller, & Keiser (2024); accordingly, every registered check is outcome-blind.
+
+Table S14 summarises the ten pre-lock external candidates and their dispositions (none was adopted as an additional check because every testable item was already covered by a memo-derived check and the remainder named design limits untestable from released data). Table S15 attributes each registered check to its proposing blinded memos (with revealed models and analytical focuses), Table S16 lists proposals considered and not run, and Table S17 records methodological disagreements resolved prior to registration.
+
+Table S14: Pre-lock external review candidates (ReviScope), blinding classifications, and protocol dispositions.
+
+ID
+
+Topic
+
+Blinding status
+
+Disposition
+
+X-01
+
+Perceived gender/human-likeness of single name cues and Figure 1 pronoun mismatch
+
+outcome blind
+
+Untestable design limit (carried in C4 unresolved threats)
+
+X-02
+
+Range-dependence of status versus performance importance comparisons
+
+outcome blind
+
+Testable ordering covered by T1-08; range dependence carried as scope limit
+
+X-03
+
+Hypothetical ratings do not measure downstream standards or resource accumulation
+
+outcome blind
+
+Untestable design limit (carried as scope limit)
+
+X-04
+
+Order and same-situation carryover beyond linear vignette-position terms
+
+outcome blind
+
+Covered by T1-04 (first vignette and first-in-block contrasts)
+
+X-05
+
+Similar ratings do not prove equal status value or shared category for AI vs. program
+
+outcome blind
+
+Untestable design limit (carried in C3 unresolved threats)
+
+X-06
+
+Single deployment-acceptability item does not measure agent moral standing
+
+outcome blind
+
+Untestable design limit (carried as scope limit)
+
+X-07
+
+Cross-agent framing consistency asserted without interaction tests
+
+outcome blind
+
+Not adopted as check; supported agent-by-framing contrasts reported in T1-03
+
+X-08
+
+Generic regression power statement does not establish single-contrast sensitivity
+
+outcome blind
+
+Covered by T1-02; omnibus power figures verified and reported
+
+X-09
+
+Supervision clause bundled with artificial agents; supervised AI untested
+
+outcome blind
+
+Untestable design limit (carried in C1 unresolved threats)
+
+X-10
+
+Situation-specific operationalisation of bias across vignettes
+
+outcome blind
+
+Recorded as scope note for T1-03 and T1-08; no focal claim rests on bias slope
+
+Table S15: Source of each registered check across blinded planning memos (revealed models and focuses) and blinding status.
+
+Check
+
+Proposed in
+
+Blinding
+
+T1-01
+
+Memo A (gemini-4-neon, design); Memo B (claude-opus-5-5, inference); Memo C (gpt-6.3-astra, data)
+
+outcome blind
+
+T1-02
+
+Memo A (gemini-4-neon, design); Memo B (claude-opus-5-5, inference); Memo C (gpt-6.3-astra, data)
+
+outcome blind
+
+T1-03
+
+Memo A (gemini-4-neon, design); Memo B (claude-opus-5-5, inference); Memo C (gpt-6.3-astra, data)
+
+outcome blind
+
+T1-04
+
+Memo A (gemini-4-neon, design); Memo B (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-05
+
+Memo A (gemini-4-neon, design)
+
+outcome blind
+
+T1-06
+
+Memo A (gemini-4-neon, design); Memo C (gpt-6.3-astra, data)
+
+outcome blind
+
+T1-07
+
+Memo B (claude-opus-5-5, inference)
+
+outcome blind
+
+T1-08
+
+Memo C (gpt-6.3-astra, data)
+
+outcome blind
+
+Table S16: Analytical proposals considered during blinded planning and not run.
+
+Proposal
+
+Reason not run
+
+S5: Mundlak within-between model as a core leg for C1 and C2 (memo A)
+
+All respondents in a deck rate the same six profiles, so the within slope is a deck-fixed-effects estimate; for C2 its loss of precision is fixed by the design and would not show fragility, and respondents are randomised to decks so between-deck variation is experimental.
+
+S7 as a respondent-level predictive-mean-matching re-imputation (memo C)
+
+Replaced by T1-06: a new imputation model adds analyst choices exceeding the fault it repairs, and removing the affected controls tests the same consequence with none.
+
+S3 leg (c): human minus AI on common support under the interacted model as a core correction for C1 (memo A)
+
+A shift in a contrast of 1.17 with SE 0.07 cannot plausibly change C1’s label, and inferior standing for the additive average is not defensible; the averaged contrast is reported inside T1-03.
+
+Ordinal model for C1, probit duplicate, latent standardised effects and latent-scale agent-by-bias term (memo A)
+
+C1 cannot plausibly change under a link function; the other items repeat the test on another scale or interpret a mechanism no claim rests on.
+
+Equivalence margin of f2 = 0.02 read as the partial f2 of one contrast (memo B)
+
+The paper’s power figures match a joint test of all slopes (power 0.770 for 17 slopes and 0.850 for 11 at N = 945) and not a test of one contrast (0.991), so the paper states no margin for a single contrast; C3 and C4 are left untested.
+
+Equivalence margin of 0.10 SD as the verdict-bearing rule (memo A)
+
+Its justification for this construct is the paper’s own status estimate from the same sample, which the rubric treats as a benchmark; reported as a descriptive line in T1-02.
+
+Bayes factors for the absence claims (memo A)
+
+Cut in the shortlist: the prior scale is no better justified than the margin it accompanies.
+
+Four-contrast conjunction for C4 including serial number minus female and male minus serial number (memo B)
+
+They are linear combinations of the two construct contrasts that form the leg; both are reported in T1-02.
+
+Deck-clustered CR2 variance as the only or a co-equal label cell for the dependence check (memos C and A)
+
+With 22 clusters the interval widens through the small-cluster degrees of freedom alone; reported beside the crossed model in T1-01.
+
+Leave-one-deck-out leverage on the AI ranking effect (memo C)
+
+Cut in the shortlist: no non-arbitrary threshold, and the all-22-hold rule restates that C2 is borderline.
+
+Lagged-attribute carryover model with second-in-pair interactions (memo A)
+
+Cut in the shortlist: many terms without a decision rule; T1-04’s subsets answer the question directly.
+
+Holm adjustment across H1 to H5
+
+H5 has one designated coefficient and the adjustment moves a threshold, not an estimate.
+
+Respondent random slopes
+
+Negligible variance contribution with 578 respondents; covered by the deck-clustered variance reported in T1-01.
+
+Moderation of the AI ranking effect by situation or performance
+
+A moderation test of an effect with t near 2.2 has little power and no memo supplies a rule.
+
+Rerunning mice from seed 20 as the data route (memo B)
+
+The deposited imputations hold the published draws fixed and remove a dependence on random-number reproduction.
+
+Splitting C1 into an average claim and a scope claim
+
+All three memos treat the scope wording as a separate leg and Step 1 defines C1 by the M1 coefficient; the scope is tested in T1-03.
+
+X-07: agent-by-framing interaction test as a check
+
+The framing-consistency sentence is not a documented secondary claim and is an absence claim without a margin; the supported contrasts are reported inside T1-03.
+
+X-01, X-03, X-05, X-06, X-09: construct and generalisation concerns
+
+Limits the released data cannot test; carried as unresolved threats or scope limits.
+
+X-02, X-04, X-08, X-10: ordering, carryover, power statement and bias wording
+
+Testable parts are already covered by memo-derived checks T1-08, T1-04 and T1-02; X-08’s omnibus power figures were recomputed and confirmed and support leaving C3 and C4 without an equivalence verdict, as memo C holds; X-10 was recorded by memo C and not promoted because no focal claim rests on the bias coefficient.
+
+Table S17: Recorded methodological disagreements during blinded planning and their pre-registration resolutions.
+
+Disagreement
+
+Resolution
+
+Memos A and B class the dependence check (T1-01) as a correction.
+
+Locked as equally defensible: with individual randomisation to decks, inference conditional on the fixed profiles is legitimate, so the argument for a correction is incomplete.
+
+Memo C would use the deck-clustered CR2 variance alone; memo A would take the weaker of the crossed and CR2 cells.
+
+The crossed model carries the label and CR2 is reported; if they disagree on whether the lower bound is above zero, both are reported and the label is unchanged.
+
+Memo B would test C3 and C4 against f2 = 0.02, read as the partial f2 of one contrast.
+
+Not used: the paper’s power figures show a whole-model test, so the paper states no margin for one contrast; memo C’s position is adopted and both claims read Untested.
+
+Memo A would lock 0.10 SD as the margin.
+
+Reported as a descriptive line; its construct-specific justification is a same-sample estimate.
+
+Memo B holds that the ordinal model changes efficiency and scale, not validity, and would not run it.
+
+Run for C2 only as equally defensible; memo B’s argument is why it is not a correction and not run for C1.
+
+Memo C wants a coherent re-imputation as the correction; memo B calls dropping controls uninformative in a randomised design.
+
+T1-06 drops the controls because the schema proves a defect in exactly those variables; a changed label would open a re-imputation in Tier 2.
+
+Memo A proposed the within-respondent model as a core leg.
+
+Not run: the within estimate is a deck-fixed-effects estimate with design-determined imprecision for C2.
+
+Memo C allows no statistical fallback.
+
+One optimiser change is locked because it alters no part of the statistical specification.
+
+Memo C would judge the ordering gaps with simultaneous intervals over all seven gaps and the scope contrasts from a cell-means model.
+
+Each claim is a conjunction tested at each gap’s own 95% level with Bonferroni intervals reported; the scope contrasts come from the two-way agent-specific model because a cell-means factor leaves about five profiles per cell.
+
+F. Environment, AI Roles, and CRediT Contributions
+
+Computational analyses executed natively in pinned R 4.3.0 with OpenBLAS 0.3.26 and LAPACK 3.12.0 on Linux (x86_64), and manuscripts rendered via Quarto 1.10.18 and Typst typst 0.15.1 (9dfd3a08) using the separately pinned rendering library in env/render/. Table S18 lists the AI models, providers, effort settings, and CRediT contributions assigned to each pipeline role, Table S19 aggregates CRediT contributions by model, and Table S20 lists the pinned R analysis packages restored from env/renv.lock. Human scholarly review and author sign-off remain pending as marked in the main manuscript Statements.
+
+Table S18: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+
+Role
+
+Provider
+
+Model
+
+Effort
+
+CRediT contribution
+
+coordinator
+
+antigravity
+
+gemini-4-neon
+
+xhigh
+
+Project administration, Supervision
+
+2A-design
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Methodology (design and theory threats)
+
+2C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Validation (pre-registration audit)
+
+3B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Software, Validation (independent recode)
+
+4B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Validation (independent analysis audit)
+
+5A
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – original draft (pre-draft blueprint)
+
+5C
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – original draft
+
+6B
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Writing – review & editing (accuracy revision & Claims Ledger)
+
+6E
+
+antigravity
+
+gemini-4-neon
+
+high
+
+Data curation (release packaging)
+
+1A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Data curation, Software (environment)
+
+3A
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Formal analysis (original-code rerun)
+
+7
+
+codex
+
+gpt-6.2-sol
+
+medium
+
+Validation (cold clean-room replay)
+
+2A-data
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Methodology (data-processing threats)
+
+4A
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Formal analysis, Software, Visualization
+
+6A
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Writing – review & editing (accuracy & spine audit)
+
+6D
+
+codex
+
+gpt-6.3-astra
+
+high
+
+Validation (diff-scoped accuracy & Claims-Ledger gate)
+
+1B
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Conceptualization (claims and targets)
+
+2A-inference
+
+claudeAgent
+
+claude-opus-5-5
+
+high
+
+Methodology (inference threats)
+
+2B
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Methodology (plan synthesis and registration)
+
+5B
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Writing – review & editing (blueprint gate)
+
+6C
+
+claudeAgent
+
+claude-fable-5-2
+
+high
+
+Writing – review & editing (direct subtractive editorial polish)
+
+reviscope-reviewer
+
+codex
+
+gpt-6.2-sol
+
+high
+
+Methodology (independent paper-only review)
+
+reviscope-verifier
+
+claude
+
+claude-opus-5-5
+
+high
+
+Validation (external review verification)
+
+Table S19: Aggregated CRediT contributions by AI model across pipeline roles.
+
+Model
+
+CRediT contributions (pipeline roles)
+
+gemini-4-neon
+
+Project administration, Supervision [coordinator]; Methodology (design and theory threats) [2A-design]; Validation (pre-registration audit) [2C]; Software, Validation (independent recode) [3B]; Validation (independent analysis audit) [4B]; Writing – original draft (pre-draft blueprint) [5A]; Writing – original draft [5C]; Writing – review & editing (accuracy revision & Claims Ledger) [6B]; Data curation (release packaging) [6E]
+
+gpt-6.2-sol
+
+Data curation, Software (environment) [1A]; Formal analysis (original-code rerun) [3A]; Validation (cold clean-room replay) [7]; Methodology (independent paper-only review) [reviscope-reviewer]
+
+gpt-6.3-astra
+
+Methodology (data-processing threats) [2A-data]; Formal analysis, Software, Visualization [4A]; Writing – review & editing (accuracy & spine audit) [6A]; Validation (diff-scoped accuracy & Claims-Ledger gate) [6D]
+
+claude-opus-5-5
+
+Conceptualization (claims and targets) [1B]; Methodology (inference threats) [2A-inference]; Validation (external review verification) [reviscope-verifier]
+
+claude-fable-5-2
+
+Methodology (plan synthesis and registration) [2B]; Writing – review & editing (blueprint gate) [5B]; Writing – review & editing (direct subtractive editorial polish) [6C]
+
+Table S20: Pinned R analysis packages and versions used for computational reproduction and registered reanalyses.
+
+Package
+
+Version
+
+abind
+
+1.4-8
+
+askpass
+
+1.2.0
+
+backports
+
+1.5.0
+
+base64enc
+
+0.1-3
+
+bayestestR
+
+0.14.0
+
+bit
+
+4.5.0
+
+bit64
+
+4.5.2
+
+blob
+
+1.2.4
+
+boot
+
+1.3-28.1
+
+broom
+
+1.0.7
+
+broom.mixed
+
+0.2.9.5
+
+bslib
+
+0.8.0
+
+cachem
+
+1.1.0
+
+callr
+
+3.7.6
+
+car
+
+3.1-2
+
+carData
+
+3.0-5
+
+carEx
+
+0.2-0
+
+cellranger
+
+1.1.0
+
+cli
+
+3.6.3
+
+clipr
+
+0.8.0
+
+clubSandwich
+
+0.5.11
+
+coda
+
+0.19-4.1
+
+codetools
+
+0.2-19
+
+colorspace
+
+2.1-1
+
+conflicted
+
+1.2.0
+
+cowplot
+
+1.1.3
+
+cpp11
+
+0.5.0
+
+crayon
+
+1.5.3
+
+curl
+
+5.2.3
+
+data.table
+
+1.16.0
+
+datawizard
+
+0.12.3
+
+DBI
+
+1.2.3
+
+dbplyr
+
+2.5.0
+
+deldir
+
+2.0-4
+
+Deriv
+
+4.1.6
+
+digest
+
+0.6.37
+
+doBy
+
+4.6.22
+
+dplyr
+
+1.1.4
+
+dtplyr
+
+1.3.1
+
+emmeans
+
+1.10.4
+
+estimability
+
+1.5.1
+
+evaluate
+
+1.0.0
+
+fansi
+
+1.0.6
+
+farver
+
+2.1.2
+
+fastmap
+
+1.2.0
+
+fontawesome
+
+0.5.2
+
+forcats
+
+1.0.0
+
+foreach
+
+1.5.2
+
+fs
+
+1.6.4
+
+furrr
+
+0.3.1
+
+future
+
+1.34.0
+
+gargle
+
+1.5.2
+
+generics
+
+0.1.3
+
+ggplot2
+
+3.5.1
+
+glmnet
+
+4.1-8
+
+globals
+
+0.16.3
+
+glue
+
+1.7.0
+
+googledrive
+
+2.1.1
+
+googlesheets4
+
+1.1.1
+
+gtable
+
+0.3.5
+
+haven
+
+2.5.4
+
+here
+
+1.0.1
+
+highr
+
+0.11
+
+hms
+
+1.1.3
+
+htmltools
+
+0.5.8.1
+
+httr
+
+1.4.7
+
+ids
+
+1.0.1
+
+insight
+
+0.20.4
+
+interp
+
+1.1-6
+
+isoband
+
+0.2.7
+
+iterators
+
+1.0.14
+
+jomo
+
+2.7-6
+
+jpeg
+
+0.1-10
+
+jquerylib
+
+0.1.4
+
+jsonlite
+
+1.8.9
+
+knitr
+
+1.48
+
+labeling
+
+0.4.3
+
+lattice
+
+0.21-8
+
+latticeExtra
+
+0.6-30
+
+lifecycle
+
+1.0.4
+
+listenv
+
+0.9.1
+
+lme4
+
+1.1-35.5
+
+lmerTest
+
+3.1-3
+
+lubridate
+
+1.9.3
+
+magrittr
+
+2.0.3
+
+MASS
+
+7.3-58.4
+
+Matrix
+
+1.6-5
+
+MatrixModels
+
+0.5-3
+
+memoise
+
+2.0.1
+
+mgcv
+
+1.8-42
+
+mice
+
+3.16.0
+
+microbenchmark
+
+1.5.0
+
+mime
+
+0.12
+
+minqa
+
+1.2.8
+
+mitml
+
+0.4-5
+
+modelr
+
+0.1.11
+
+munsell
+
+0.5.1
+
+mvtnorm
+
+1.3-1
+
+nlme
+
+3.1-162
+
+nloptr
+
+2.1.1
+
+nnet
+
+7.3-18
+
+numDeriv
+
+2016.8-1.1
+
+openssl
+
+2.2.2
+
+ordinal
+
+2023.12-4.1
+
+pan
+
+1.9
+
+parallelly
+
+1.38.0
+
+parameters
+
+0.22.2
+
+pbkrtest
+
+0.5.3
+
+pillar
+
+1.9.0
+
+pkgconfig
+
+2.0.3
+
+png
+
+0.1-8
+
+prettyunits
+
+1.2.0
+
+processx
+
+3.8.4
+
+progress
+
+1.2.3
+
+ps
+
+1.8.0
+
+purrr
+
+1.0.2
+
+quantreg
+
+5.98
+
+R6
+
+2.5.1
+
+ragg
+
+1.3.3
+
+rappdirs
+
+0.3.3
+
+RColorBrewer
+
+1.1-3
+
+Rcpp
+
+1.0.13
+
+RcppEigen
+
+0.3.4.0.2
+
+readr
+
+2.1.5
+
+readxl
+
+1.4.3
+
+rematch
+
+2.0.0
+
+rematch2
+
+2.1.2
+
+renv
+
+1.0.9
+
+reprex
+
+2.1.1
+
+rlang
+
+1.1.4
+
+rmarkdown
+
+2.28
+
+rpart
+
+4.1.19
+
+rprojroot
+
+2.0.4
+
+rstudioapi
+
+0.16.0
+
+rvest
+
+1.0.4
+
+sandwich
+
+3.1-1
+
+sass
+
+0.4.9
+
+scales
+
+1.3.0
+
+selectr
+
+0.4-2
+
+shape
+
+1.4.6.1
+
+SparseM
+
+1.84-2
+
+stringi
+
+1.8.4
+
+stringr
+
+1.5.1
+
+survival
+
+3.5-5
+
+sys
+
+3.4.2
+
+systemfonts
+
+1.1.0
+
+textshaping
+
+0.4.0
+
+tibble
+
+3.2.1
+
+tidyr
+
+1.3.1
+
+tidyselect
+
+1.2.1
+
+tidyverse
+
+2.0.0
+
+timechange
+
+0.3.0
+
+tinytex
+
+0.53
+
+tzdb
+
+0.4.0
+
+ucminf
+
+1.2.2
+
+utf8
+
+1.2.4
+
+uuid
+
+1.2-1
+
+vctrs
+
+0.6.5
+
+viridisLite
+
+0.4.2
+
+vroom
+
+1.6.5
+
+withr
+
+3.0.1
+
+xfun
+
+0.47
+
+xml2
+
+1.3.6
+
+yaml
+
+2.3.10
+
+zoo
+
+1.8-12
+
+References
+
+Barnard, J., & Rubin, D. B. (1999). Small-sample degrees of freedom with multiple imputation. Biometrika, 86(4), 948–955. https://doi.org/10.1093/biomet/86.4.948
+
+Bates, D., Mächler, M., Bolker, B., & Walker, S. (2015). Fitting linear mixed-effects models using lme4. Journal of Statistical Software, 67(1), 1–48. https://doi.org/10.18637/jss.v067.i01
+
+Buuren, S. van, & Groothuis-Oudshoorn, K. (2011). mice: Multivariate imputation by chained equations in R. Journal of Statistical Software, 45(3), 1–67. https://doi.org/10.18637/jss.v045.i03
+
+Funder, D. C., & Ozer, D. J. (2019). Evaluating effect size in psychological research: Sense and nonsense. Advances in Methods and Practices in Psychological Science, 2(2), 156–168. https://doi.org/10.1177/2515245919847202
+
+Rubin, D. B. (1987). Multiple imputation for nonresponse in surveys. John Wiley & Sons. https://doi.org/10.1002/9780470316696
+
+Schenk, P., Müller, V. A., & Keiser, L. (2024). Social status and the moral acceptance of artificial intelligence. Sociological Science, 11, 989–1016. https://doi.org/10.15195/v11.a36
+
+Schenk, P., Müller, V. A., Keiser, L., & Abend, G. (2024). Repository social status and the moral acceptance of artificial intelligence (Version 1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.13850549
