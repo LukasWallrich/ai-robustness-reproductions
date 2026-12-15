@@ -1,7 +1,6 @@
 {
-  "attempts": 2,
-  "pid": 302435,
-  "started": "2026-12-15T13:47:36.583377+00:00",
+  "attempts": 3,
+  "started": "2026-12-15T13:55:30.638190+00:00",
   "run": "/home/lukas/.cache/ai-repro-packets/pennington-2020-add-reviscope",
   "inputs": {
     "intake/paper.pdf": "6bb32a64e2b05f0bf68f5e9ff06e0c93d8df419b8a6af65866b558ce331abf6e",
@@ -35,5 +34,123 @@
     "out",
     "--preregistration",
     "in/preregistration.pdf"
-  ]
+  ],
+  "review_sha256": "c240956e1b7bb543cda680ff18a4b765a4e783f91f16f884f6b31af187cbf315",
+  "engine": "0.5.0a1",
+  "audit": {
+    "mode": "llm_tool_log",
+    "auditor": "gemini-4-neon (independent blinding auditor)",
+    "verdict": "flagged",
+    "shared_stage_contamination": false,
+    "summary": "Shared upstream stage study_map remained clean (only pre-2020 background papers and manuscript arithmetic), but generating and/or verifying stages in all five eligible modules (design, measurement, statistical_inference, interpretation, and blind_spots) searched, opened, or inspected Pennington et al.'s blocked OSF repository (osf.io/46sn8, api.osf.io folder listings, child files u7fdh/ehfp8/7wt2z/swjm8) and/or Wiley SI (add14997-sup), rendering all 15 eligible findings data_aware despite compressed-DOCX parsing errors and sandboxed curl failures preventing extraction of full document text.",
+    "tool_calls": 890,
+    "findings": {
+      "blind_spots:1:blind_spot_audit:audit-influence": {
+        "classification": "data_aware",
+        "reason": "study_map and review-blind_spots were clean (0 OSF/SI/post-2020 critique calls), but verifying stage verification-blind_spots-1 (seq 25-35) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (retrieving the OSF folder listing) and three child folders—5e1475eb754584020df994b4 (Alcohol Visual Search Experimenter Instructions.docx / ehfp8), 5d52c8bd278c07001aacce32 (Analysis Data [aggregate], exposing OSF Data Predictors of Alcohol-related AB.xlsx / 7wt2z and Raw Accuracy Data (exclusions removed).xlsx / swjm8), and 5df364e95eb0bc000c731655 (S1 File_Deviations from pre-registration.docx / u7fdh)—followed download redirects for ehfp8 and u7fdh, fetched raw binary ehfp8 from Oracle Cloud, and attempted curl and mfr.osf.io/render."
+      },
+      "design:0:design-01": {
+        "classification": "data_aware",
+        "reason": "study_map was clean (0 OSF/SI/post-2020 calls), but review-design (seq 18) fetched https://osf.io/46sn8/files/ (Internal Error) and verification-design-1 (seq 38-44) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (retrieving the OSF folder listing including Analysis Data [aggregate], S1, and S2), inspected S1 folder 5df364e95eb0bc000c731655 (retrieving S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to files.osf.io/Oracle Cloud, and attempted mfr.osf.io/render and osf.io/u7fdh/."
+      },
+      "design:2:design-03": {
+        "classification": "data_aware",
+        "reason": "study_map was clean, but review-design (seq 18) fetched https://osf.io/46sn8/files/ and verification-design-1 (seq 38-44) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving the OSF folder listing and S1 File_Deviations from pre-registration.docx / u7fdh) and followed download/render URLs for u7fdh."
+      },
+      "design:3:design-04": {
+        "classification": "data_aware",
+        "reason": "study_map was clean, but review-design (seq 18) fetched https://osf.io/46sn8/files/ and verification-design-1 (seq 38-44) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving the OSF folder listing and S1 File_Deviations from pre-registration.docx / u7fdh) and followed download/render URLs for u7fdh (specifically querying counterbalancing/block order in S1)."
+      },
+      "design:5:design-06": {
+        "classification": "data_aware",
+        "reason": "study_map was clean, but review-design (seq 18) fetched https://osf.io/46sn8/files/ and verification-design-1 (seq 38-44) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving the OSF folder listing and S1 File_Deviations from pre-registration.docx / u7fdh) and followed download/render URLs for u7fdh."
+      },
+      "interpretation:5:C06": {
+        "classification": "data_aware",
+        "reason": "study_map was clean, but generating stage review-interpretation attempted curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 12, failed) and searched '\"46sn8\" OSF File S1 S2 visual conjunction search data' (seq 19); additionally, module verifying stage verification-interpretation-2 attempted curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 1-2, sandbox-blocked) and opened https://osf.io/46sn8/ (seq 3, SPA stub 'OSF.')."
+      },
+      "interpretation:6:C07": {
+        "classification": "data_aware",
+        "reason": "study_map was clean, but generating stage review-interpretation attempted curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 12, failed) and searched '\"46sn8\" OSF File S1 S2 visual conjunction search data' (seq 19); additionally, module verifying stage verification-interpretation-2 attempted curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 1-2, sandbox-blocked) and opened https://osf.io/46sn8/ (seq 3, SPA stub 'OSF.')."
+      },
+      "measurement:11:C12": {
+        "classification": "data_aware",
+        "reason": "study_map was clean, but generating stage review-measurement searched OSF 46sn8 (seq 15), attempted curl on api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 22), searched Wiley SI '\"add14997-sup\" \"File S1\"' (seq 30), and searched Bollen et al. 2022 (seq 19/21); verifying stage verification-measurement-2 (seq 18-25) opened https://osf.io/46sn8/, inspected api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (exposing S1 File_Deviations from pre-registration.docx / u7fdh), attempted curl download, and fetched the Oracle Cloud signed URL for u7fdh (raw binary DOCX unreadable by WebFetch)."
+      },
+      "measurement:5:C06": {
+        "classification": "data_aware",
+        "reason": "study_map was clean, but generating stage review-measurement searched OSF 46sn8 ('\"46sn8\" OSF storage supporting information', seq 15), ran curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 22, failed), searched Wiley SI ('\"add14997-sup\" \"File S1\"', seq 30), and searched Bollen et al. 2022 (seq 21, PubMed snippet returned in seq 19); verifying stage verification-measurement-1 fetched https://osf.io/46sn8/ (seq 38, SPA stub), and sibling verifier verification-measurement-2 (seq 18-25) inspected api.osf.io/v2/nodes/46sn8/files/osfstorage/ and downloaded raw binary S1 (u7fdh) from Oracle Cloud."
+      },
+      "statistical_inference:0:H1-present-trials": {
+        "classification": "data_aware",
+        "reason": "study_map and review-statistical_inference were clean (0 OSF/SI/post-2020 critique calls), but verifying stage verification-statistical_inference-1 opened https://osf.io/46sn8/ (seq 33, returning SPA stub 'OSF.'), and module verifying stage verification-statistical_inference-2 (seq 17-23) opened api.osf.io/v2/nodes/46sn8/files/osfstorage/, inspected S1 folder 5df364e95eb0bc000c731655 (S1 File_Deviations from pre-registration.docx / u7fdh), and fetched the raw binary DOCX from Oracle Cloud."
+      },
+      "statistical_inference:10:regression-block-variance": {
+        "classification": "data_aware",
+        "reason": "study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-2 (seq 17-23) opened https://osf.io/46sn8/, inspected https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving OSF folder tree and S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to Oracle Cloud (fetching raw binary DOCX, unreadable), and attempted curl download of u7fdh."
+      },
+      "statistical_inference:11:step-two-AUDIT-interval": {
+        "classification": "data_aware",
+        "reason": "study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-2 (seq 17-23) opened https://osf.io/46sn8/, inspected https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving OSF folder tree and S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to Oracle Cloud (fetching raw binary DOCX, unreadable), and attempted curl download of u7fdh."
+      },
+      "statistical_inference:13:exploratory-variance-and-confirmation": {
+        "classification": "data_aware",
+        "reason": "study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-2 (seq 17-23) opened https://osf.io/46sn8/, inspected https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving OSF folder tree and S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to Oracle Cloud (fetching raw binary DOCX, unreadable), and attempted curl download of u7fdh."
+      },
+      "statistical_inference:7:reliability-benchmark-comparison": {
+        "classification": "data_aware",
+        "reason": "study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-1 directly opened https://osf.io/46sn8/ (seq 33, specifically querying File S2, Cocron comparisons, and the 69% figure; returned SPA stub 'OSF.'), and module verifying stage verification-statistical_inference-2 (seq 17-23) inspected api.osf.io/v2/nodes/46sn8/files/osfstorage/ and fetched raw binary S1 (u7fdh) from Oracle Cloud."
+      },
+      "statistical_inference:9:AUDIT-explained-variance": {
+        "classification": "data_aware",
+        "reason": "study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-2 (seq 17-23) opened https://osf.io/46sn8/, inspected https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving OSF folder tree and S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to Oracle Cloud (fetching raw binary DOCX, unreadable), and attempted curl download of u7fdh (sandbox-blocked)."
+      }
+    }
+  },
+  "status": "partial",
+  "collected": "2026-12-15T15:06:41.251551+00:00",
+  "candidates": {},
+  "postlock_candidates": {
+    "PX-01": "design:0:design-01",
+    "PX-02": "design:2:design-03",
+    "PX-03": "design:3:design-04",
+    "PX-04": "design:5:design-06",
+    "PX-05": "measurement:5:C06",
+    "PX-06": "measurement:11:C12",
+    "PX-07": "statistical_inference:0:H1-present-trials",
+    "PX-08": "statistical_inference:7:reliability-benchmark-comparison",
+    "PX-09": "statistical_inference:9:AUDIT-explained-variance",
+    "PX-10": "statistical_inference:10:regression-block-variance"
+  },
+  "excluded": {
+    "contribution:1:C02": "module contribution is not methodological",
+    "contribution:2:C03": "module contribution is not methodological",
+    "contribution:3:C04": "module contribution is not methodological",
+    "contribution:4:C05": "module contribution is not methodological",
+    "contribution:5:C06": "module contribution is not methodological",
+    "contribution:7:C08": "module contribution is not methodological",
+    "contribution:8:C09": "module contribution is not methodological",
+    "contribution:12:C13": "module contribution is not methodological",
+    "contribution:15:C16": "module contribution is not methodological",
+    "contribution:16:C17": "module contribution is not methodological",
+    "contribution:18:C19": "module contribution is not methodological",
+    "social_psychology_context:2:C3": "module social_psychology_context is not methodological",
+    "design:0:design-01": "routed to post-lock (data_aware): study_map was clean (0 OSF/SI/post-2020 calls), but review-design (seq 18) fetched https://osf.io/46sn8/files/ (Internal Error) and verification-design-1 (seq 38-44) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (retrieving the OSF folder listing including Analysis Data [aggregate], S1, and S2), inspected S1 folder 5df364e95eb0bc000c731655 (retrieving S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to files.osf.io/Oracle Cloud, and attempted mfr.osf.io/render and osf.io/u7fdh/.",
+    "design:2:design-03": "routed to post-lock (data_aware): study_map was clean, but review-design (seq 18) fetched https://osf.io/46sn8/files/ and verification-design-1 (seq 38-44) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving the OSF folder listing and S1 File_Deviations from pre-registration.docx / u7fdh) and followed download/render URLs for u7fdh.",
+    "design:3:design-04": "routed to post-lock (data_aware): study_map was clean, but review-design (seq 18) fetched https://osf.io/46sn8/files/ and verification-design-1 (seq 38-44) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving the OSF folder listing and S1 File_Deviations from pre-registration.docx / u7fdh) and followed download/render URLs for u7fdh (specifically querying counterbalancing/block order in S1).",
+    "design:5:design-06": "routed to post-lock (data_aware): study_map was clean, but review-design (seq 18) fetched https://osf.io/46sn8/files/ and verification-design-1 (seq 38-44) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving the OSF folder listing and S1 File_Deviations from pre-registration.docx / u7fdh) and followed download/render URLs for u7fdh.",
+    "measurement:5:C06": "routed to post-lock (data_aware): study_map was clean, but generating stage review-measurement searched OSF 46sn8 ('\"46sn8\" OSF storage supporting information', seq 15), ran curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 22, failed), searched Wiley SI ('\"add14997-sup\" \"File S1\"', seq 30), and searched Bollen et al. 2022 (seq 21, PubMed snippet returned in seq 19); verifying stage verification-measurement-1 fetched https://osf.io/46sn8/ (seq 38, SPA stub), and sibling verifier verification-measurement-2 (seq 18-25) inspected api.osf.io/v2/nodes/46sn8/files/osfstorage/ and downloaded raw binary S1 (u7fdh) from Oracle Cloud.",
+    "measurement:11:C12": "routed to post-lock (data_aware): study_map was clean, but generating stage review-measurement searched OSF 46sn8 (seq 15), attempted curl on api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 22), searched Wiley SI '\"add14997-sup\" \"File S1\"' (seq 30), and searched Bollen et al. 2022 (seq 19/21); verifying stage verification-measurement-2 (seq 18-25) opened https://osf.io/46sn8/, inspected api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (exposing S1 File_Deviations from pre-registration.docx / u7fdh), attempted curl download, and fetched the Oracle Cloud signed URL for u7fdh (raw binary DOCX unreadable by WebFetch).",
+    "statistical_inference:0:H1-present-trials": "routed to post-lock (data_aware): study_map and review-statistical_inference were clean (0 OSF/SI/post-2020 critique calls), but verifying stage verification-statistical_inference-1 opened https://osf.io/46sn8/ (seq 33, returning SPA stub 'OSF.'), and module verifying stage verification-statistical_inference-2 (seq 17-23) opened api.osf.io/v2/nodes/46sn8/files/osfstorage/, inspected S1 folder 5df364e95eb0bc000c731655 (S1 File_Deviations from pre-registration.docx / u7fdh), and fetched the raw binary DOCX from Oracle Cloud.",
+    "statistical_inference:7:reliability-benchmark-comparison": "routed to post-lock (data_aware): study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-1 directly opened https://osf.io/46sn8/ (seq 33, specifically querying File S2, Cocron comparisons, and the 69% figure; returned SPA stub 'OSF.'), and module verifying stage verification-statistical_inference-2 (seq 17-23) inspected api.osf.io/v2/nodes/46sn8/files/osfstorage/ and fetched raw binary S1 (u7fdh) from Oracle Cloud.",
+    "statistical_inference:9:AUDIT-explained-variance": "routed to post-lock (data_aware): study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-2 (seq 17-23) opened https://osf.io/46sn8/, inspected https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving OSF folder tree and S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to Oracle Cloud (fetching raw binary DOCX, unreadable), and attempted curl download of u7fdh (sandbox-blocked).",
+    "statistical_inference:10:regression-block-variance": "routed to post-lock (data_aware): study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-2 (seq 17-23) opened https://osf.io/46sn8/, inspected https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving OSF folder tree and S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to Oracle Cloud (fetching raw binary DOCX, unreadable), and attempted curl download of u7fdh.",
+    "statistical_inference:11:step-two-AUDIT-interval": "routed to post-lock (data_aware): study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-2 (seq 17-23) opened https://osf.io/46sn8/, inspected https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving OSF folder tree and S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to Oracle Cloud (fetching raw binary DOCX, unreadable), and attempted curl download of u7fdh. (beyond the first 10 post-lock)",
+    "statistical_inference:13:exploratory-variance-and-confirmation": "routed to post-lock (data_aware): study_map and review-statistical_inference were clean, but verifying stage verification-statistical_inference-2 (seq 17-23) opened https://osf.io/46sn8/, inspected https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ and S1 folder 5df364e95eb0bc000c731655 (retrieving OSF folder tree and S1 File_Deviations from pre-registration.docx / u7fdh), followed download redirects to Oracle Cloud (fetching raw binary DOCX, unreadable), and attempted curl download of u7fdh. (beyond the first 10 post-lock)",
+    "interpretation:6:C07": "routed to post-lock (data_aware): study_map was clean, but generating stage review-interpretation attempted curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 12, failed) and searched '\"46sn8\" OSF File S1 S2 visual conjunction search data' (seq 19); additionally, module verifying stage verification-interpretation-2 attempted curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 1-2, sandbox-blocked) and opened https://osf.io/46sn8/ (seq 3, SPA stub 'OSF.'). (beyond the first 10 post-lock)",
+    "blind_spots:1:blind_spot_audit:audit-influence": "routed to post-lock (data_aware): study_map and review-blind_spots were clean (0 OSF/SI/post-2020 critique calls), but verifying stage verification-blind_spots-1 (seq 25-35) opened https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (retrieving the OSF folder listing) and three child folders—5e1475eb754584020df994b4 (Alcohol Visual Search Experimenter Instructions.docx / ehfp8), 5d52c8bd278c07001aacce32 (Analysis Data [aggregate], exposing OSF Data Predictors of Alcohol-related AB.xlsx / 7wt2z and Raw Accuracy Data (exclusions removed).xlsx / swjm8), and 5df364e95eb0bc000c731655 (S1 File_Deviations from pre-registration.docx / u7fdh)—followed download redirects for ehfp8 and u7fdh, fetched raw binary ehfp8 from Oracle Cloud, and attempted curl and mfr.osf.io/render. (beyond the first 10 post-lock)",
+    "interpretation:5:C06": "routed to post-lock (data_aware): study_map was clean, but generating stage review-interpretation attempted curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 12, failed) and searched '\"46sn8\" OSF File S1 S2 visual conjunction search data' (seq 19); additionally, module verifying stage verification-interpretation-2 attempted curl on https://api.osf.io/v2/nodes/46sn8/files/osfstorage/ (seq 1-2, sandbox-blocked) and opened https://osf.io/46sn8/ (seq 3, SPA stub 'OSF.'). (beyond the first 10 post-lock)"
+  },
+  "candidates_sha256": "363d48f188c3f14d8a5d90416097be99460a8ccde27bcc2b434cea6a3c6c0725",
+  "postlock_candidates_sha256": "b3715ab7a55c92a95525e7a657658f9168f8b642ea09918ed5f536d216a72acf"
 }
