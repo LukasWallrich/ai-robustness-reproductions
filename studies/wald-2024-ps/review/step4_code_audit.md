@@ -127,3 +127,15 @@ Every directional cell was evaluated by hand from the saved numbers using `delta
   - Shared Study 2 upstream exclusion, repeat-participation, and hypothetical-vignette limits; absence of an indirect effect via others' expectations remains untested without an equivalence margin.
 
 AUDIT: PASS
+
+---
+
+## Step 7 Attempt 1 Recheck
+
+Targeted recheck of the Step 4A-repair fix (`5a63130`) addressing the `results/tier1/T1-03.json:/pre_workaround` JSON key-set mismatch reported in `review/final_audit_attempt1.md`:
+
+- **Diff scope (`git diff 60a835b 5a63130 -- analysis/ results/`):** Confirmed that ONLY lines 122–128 of `analysis/03_tier1/probabilities.R` changed (building `args` conditionally and calling `do.call(save_check, args)`). All data loading, statistical models, contrasts, gates, fallbacks, seeds, and `T2-04` workaround logic are strictly unchanged, and `results/tier1/T1-03.json` (`sha256: 42245a4c124ffbfd57b20999b6e0b8c26ae7df5680f1ba524d10a1efa286e303`), `results/tier2/T2-04.json` (`sha256: c1a5d434b00be29897ece8249281a614b841094d9ac65a38e29107a35f5878c3`), and `results/verdicts.json` (`sha256: af5bdb9de304bf766a1ef4c6bb17cfe68ff6e7ace6d61d68cbc683d361e82d74`) are byte-identical to release commit `60a835b`.
+- **Key-emission verification (`probabilities.R` / `common.R` / `derivative.R`):** Confirmed by code inspection and isolated R 4.5.3 execution that on a clean initial `T1-03` run (`pre_workaround = NULL`, invoked from `analysis/03_tier1/field.R`), `args` omits `pre_workaround`, `workaround`, and `requires_step4b_audit` so only the 9 base keys (`id`, `execution_status`, `checks_sha256`, `seed`, `n_rows`, `cells`, `atmeans`, `models`, `primary_spline`) are written. On the post-workaround `T2-04` run (`analysis/04_tier2/derivative.R`), `pre_workaround`, `workaround: "T2-04"`, and `requires_step4b_audit: true` are written cleanly at top level while `pre_workaround` retains exactly those 9 base keys without pollution, matching deposited `results/tier1/T1-03.json`.
+- **Contract and verdict checks:** `verdict_engine.py check-results --study .` passed (`Valid: T1-01, T1-02, T1-03, T1-04, T1-05, T1-06, T1-07, T1-08, T1-09`) and `verdict_engine.py verdicts --study . --check` passed (`Computed verdicts for wald-2024-ps`). Because all numbers and labels are identical, `review/judgements.json`, `review/verdicts.md`, and `results/verdicts.json` were left unchanged.
+
+AUDIT: PASS
