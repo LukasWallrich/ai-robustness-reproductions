@@ -1,0 +1,662 @@
+values:
+  p2_tcga_n_samples:
+    kind: count
+    page: 2
+    claim: C1
+    describes: number of TCGA primary cancer samples with RNA-seq analysed for stemness
+  p2_tcga_n_cancer_types:
+    kind: count
+    page: 2
+    claim: C1
+    describes: number of TCGA solid cancer types analysed
+  p2_surv_across_rho:
+    kind: coef
+    page: 2
+    claim: C3
+    describes: Spearman correlation between median stemness and median overall survival across cancer types
+    table: Fig. 1B
+    unit: Spearman rho
+  p2_surv_across_p:
+    kind: p
+    page: 2
+    claim: C3
+    describes: P value for the across-cancer correlation of median stemness with median overall survival
+    table: Fig. 1B
+  p2_surv_across_n:
+    kind: count
+    page: 2
+    claim: C3
+    describes: number of cancer types in the across-cancer stemness-survival correlation
+    unit: cancer types
+  p2_hazard_trend_rho:
+    kind: coef
+    page: 2
+    claim: C3
+    describes: Spearman correlation between per-cancer stemness log hazard ratio and median stemness
+    table: Fig. 1C
+    unit: Spearman rho
+  p2_hazard_trend_p:
+    kind: p
+    page: 2
+    claim: C3
+    describes: P value for the correlation between per-cancer stemness log hazard ratio and median stemness (text)
+    table: Fig. 1C
+  p2_pancancer_cox_loghr:
+    kind: coef
+    page: 2
+    claim: C3
+    describes: pan-cancer Cox log hazard ratio for ssGSEA stemness on overall survival, stratified by cancer type
+    model: Cox proportional hazards stratified by cancer type
+  p2_pancancer_cox_se:
+    kind: se
+    page: 2
+    claim: C3
+    describes: standard error of the pan-cancer stratified Cox log hazard ratio for stemness
+    model: Cox proportional hazards stratified by cancer type
+  p2_pancancer_cox_p:
+    kind: p
+    page: 2
+    claim: C3
+    describes: P value of the pan-cancer stratified Cox stemness coefficient
+    model: Cox proportional hazards stratified by cancer type
+  f1b_panel_surv_across_rho:
+    kind: coef
+    page: 2
+    claim: C3
+    describes: Spearman correlation printed in Fig. 1B panel between median stemness and median survival rank
+    table: Fig. 1B
+    unit: Spearman rho
+  f1b_cap_surv_across_p:
+    kind: p
+    page: 2
+    claim: C3
+    describes: P value in Fig. 1 caption for median survival versus median stemness
+    table: Fig. 1 caption
+  f1c_panel_hazard_trend_rho:
+    kind: coef
+    page: 2
+    claim: C3
+    describes: Spearman correlation printed in Fig. 1C panel between log hazard ratio and median stemness
+    table: Fig. 1C
+    unit: Spearman rho
+  f1c_cap_hazard_trend_p:
+    kind: p
+    page: 2
+    claim: C3
+    describes: P value in Fig. 1 caption for decreasing hazard with increasing average stemness
+    table: Fig. 1 caption
+  p3_cibersort_lm_p:
+    kind: p
+    page: 3
+    claim: C1
+    describes: P value for stemness association with CIBERSORT macrophage and CD8+ T cell fractions in linear models controlling for cancer type
+    model: linear model with cancer type fixed effect
+  f2c_cap_subtype_padj:
+    kind: p
+    page: 3
+    claim: C1
+    describes: adjusted P value in Fig. 2 caption for stemness-immune signature association within UCEC and BRCA subtypes and SKCM sample types
+    table: Fig. 2 caption
+  p4_across_immune_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for association between median immune signature and median stemness across cancers
+  p4_subtype_lm_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for stemness-immune signature association controlling for subtype and purity in BRCA, UCEC and SKCM linear models
+    model: linear models controlling for subtype and tumor purity
+  p4_purity_stemness_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for association between tumor purity and stemness in pan-cancer linear model controlling for cancer type
+    model: linear model with cancer type fixed effect
+  p4_crc_ihc_n:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of colorectal cancer patients with IHC T cell scores
+  p4_crc_cd3_rho:
+    kind: coef
+    page: 4
+    claim: C1
+    describes: Spearman correlation between stemness and IHC CD3+ T cell density, colorectal cohort (text)
+    table: Fig. 3A
+    unit: Spearman rho
+  p4_crc_cd3_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for stemness versus CD3+ density, colorectal cohort (text)
+    table: Fig. 3A
+  p4_crc_immsig_cd3_rho:
+    kind: coef
+    page: 4
+    claim: C1
+    describes: Spearman correlation between xCell immune signature and IHC CD3+ density, colorectal cohort
+    unit: Spearman rho
+  p4_crc_immsig_cd3_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for immune signature versus CD3+ density, colorectal cohort
+  p4_crc_full_n:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of colorectal patients with microarray data in the full-cohort stemness-immune signature analysis
+  p4_crc_full_rho:
+    kind: coef
+    page: 4
+    claim: C1
+    describes: Spearman correlation between stemness and immune signature, full colorectal microarray cohort
+    unit: Spearman rho
+  p4_crc_full_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for stemness versus immune signature, full colorectal microarray cohort
+  p4_lung_ihc_n:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of lung cancer patients with matched RNA-seq and IHC
+  p4_lung_tcell_rho:
+    kind: coef
+    page: 4
+    claim: C1
+    describes: Spearman correlation between stemness and percent infiltrating CD4+ plus CD8+ T cells, lung cohort (text)
+    table: Fig. 3B
+    unit: Spearman rho
+  p4_lung_tcell_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for stemness versus percent T cells, lung cohort (text)
+    table: Fig. 3B
+  p4_lung_rnaseq_n:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of lung tumor samples with RNA-seq in the stemness-immune signature analysis
+  p4_lung_rnaseq_rho:
+    kind: coef
+    page: 4
+    claim: C1
+    describes: Spearman correlation between stemness and immune signature, lung RNA-seq samples
+    unit: Spearman rho
+  p4_lung_rnaseq_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for stemness versus immune signature, lung RNA-seq samples
+  p4_ov_n_samples:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of ovarian tumor samples in the multisite IHC analysis (CD3+)
+  p4_ov_n_patients:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of ovarian patients in the multisite IHC analysis (CD3+)
+  p4_ov_cd3_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for stemness versus CD3+ T cells in negative binomial mixed effects model, ovarian cohort (text)
+    table: Fig. 3C
+    model: negative binomial mixed effects model, patient random effect
+  p4_ov_hotspot_p:
+    kind: p
+    page: 4
+    claim: C1
+    describes: P value for stemness versus hotspot metrics in mixed-effects models, ovarian cohort (text)
+    table: Fig. 3D
+    model: mixed-effects models
+  p4_ov_hotspot_n_samples:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of ovarian samples in the hotspot analysis (text)
+  p4_ov_hotspot_n_patients:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of ovarian patients in the hotspot analysis (text)
+  f3a_panel_crc_rho:
+    kind: coef
+    page: 5
+    claim: C1
+    describes: Spearman correlation printed in Fig. 3A panel, stemness versus CD3+ density, colorectal
+    table: Fig. 3A
+    unit: Spearman rho
+  f3a_panel_crc_p:
+    kind: p
+    page: 5
+    claim: C1
+    describes: P value printed in Fig. 3A panel, colorectal
+    table: Fig. 3A
+  f3a_cap_crc_p:
+    kind: p
+    page: 5
+    claim: C1
+    describes: P value in Fig. 3 caption for colorectal panel A
+    table: Fig. 3 caption
+  f3a_cap_crc_n:
+    kind: count
+    page: 5
+    claim: C1
+    describes: sample size in Fig. 3 caption for colorectal panel A
+    table: Fig. 3 caption
+  f3b_panel_lung_rho:
+    kind: coef
+    page: 5
+    claim: C1
+    describes: Spearman correlation printed in Fig. 3B panel, stemness versus percent T cells, lung
+    table: Fig. 3B
+    unit: Spearman rho
+  f3b_panel_lung_p:
+    kind: p
+    page: 5
+    claim: C1
+    describes: P value printed in Fig. 3B panel, lung
+    table: Fig. 3B
+  f3b_cap_lung_p:
+    kind: p
+    page: 5
+    claim: C1
+    describes: P value in Fig. 3 caption for lung panel B
+    table: Fig. 3 caption
+  f3b_cap_lung_n:
+    kind: count
+    page: 5
+    claim: C1
+    describes: sample size in Fig. 3 caption for lung panel B
+    table: Fig. 3 caption
+  f3c_panel_ov_cd3_p:
+    kind: p
+    page: 5
+    claim: C1
+    describes: P value printed in Fig. 3C panel, mixed effects model, ovarian CD3+
+    table: Fig. 3C
+  f3c_cap_ov_cd3_p:
+    kind: p
+    page: 5
+    claim: C1
+    describes: P value in Fig. 3 caption for ovarian CD3+ panel C
+    table: Fig. 3 caption
+  f3c_cap_ov_n_samples:
+    kind: count
+    page: 5
+    claim: C1
+    describes: number of samples in Fig. 3 caption for ovarian panel C
+    table: Fig. 3 caption
+  f3c_cap_ov_n_patients:
+    kind: count
+    page: 5
+    claim: C1
+    describes: number of patients in Fig. 3 caption for ovarian panel C
+    table: Fig. 3 caption
+  f3d_panel_ov_fci_p:
+    kind: p
+    page: 5
+    claim: C1
+    describes: P value printed in Fig. 3D panel, mixed effects model, FCI hotspot metric
+    table: Fig. 3D
+  f3d_cap_ov_fci_p:
+    kind: p
+    page: 5
+    claim: C1
+    describes: P value in Fig. 3 caption for FCI hotspot panel D
+    table: Fig. 3 caption
+  f3d_cap_ov_n_samples:
+    kind: count
+    page: 5
+    claim: C1
+    describes: number of samples in Fig. 3 caption for panel D
+    table: Fig. 3 caption
+  f3d_cap_ov_n_patients:
+    kind: count
+    page: 5
+    claim: C1
+    describes: number of patients in Fig. 3 caption for panel D
+    table: Fig. 3 caption
+  p4_ith_andor_n_patients:
+    kind: count
+    page: 4
+    claim: C2
+    describes: number of patients in the Andor et al. clonality analysis
+  p4_ith_andor_n_cancers:
+    kind: count
+    page: 4
+    claim: C2
+    describes: number of cancer types in the Andor et al. clonality analysis
+  p4_ith_andor_across_rho:
+    kind: coef
+    page: 4
+    claim: C2
+    describes: Spearman correlation between median stemness and median number of clones across cancers (text)
+    table: Fig. 4A
+    unit: Spearman rho
+  p4_ith_andor_across_p:
+    kind: p
+    page: 4
+    claim: C2
+    describes: P value for median stemness versus median clone number across cancers (text)
+    table: Fig. 4A
+  p4_ith_andor_lm_p:
+    kind: p
+    page: 4
+    claim: C2
+    describes: P value for stemness versus clone count in linear model controlling for cancer site and tumor purity
+    table: Fig. 4B
+    model: linear model with cancer site fixed effect and purity covariate
+  p4_ith_thorsson_across_rho:
+    kind: coef
+    page: 4
+    claim: C2
+    describes: Spearman correlation between median stemness and median Thorsson ITH score across cancers (text)
+    table: Fig. 4C
+    unit: Spearman rho
+  p4_ith_thorsson_across_p:
+    kind: p
+    page: 4
+    claim: C2
+    describes: P value for median stemness versus median ITH score across cancers (text)
+    table: Fig. 4C
+  p4_ith_thorsson_n_samples:
+    kind: count
+    page: 4
+    claim: C2
+    describes: number of samples with Thorsson et al. ITH predictions (text)
+  p4_ith_thorsson_n_cancers:
+    kind: count
+    page: 4
+    claim: C2
+    describes: number of cancer types with Thorsson et al. ITH predictions (text)
+  p4_ith_thorsson_lm_p:
+    kind: p
+    page: 4
+    claim: C2
+    describes: P value for stemness versus ITH score in linear model controlling for cancer site and tumor purity
+    table: Fig. 4D
+    model: linear model with cancer site fixed effect and purity covariate
+  f4a_panel_rho:
+    kind: coef
+    page: 6
+    claim: C2
+    describes: Spearman correlation printed in Fig. 4A panel, median stemness versus median clone number
+    table: Fig. 4A
+    unit: Spearman rho
+  f4a_panel_p:
+    kind: p
+    page: 6
+    claim: C2
+    describes: P value printed in Fig. 4A panel
+    table: Fig. 4A
+  f4a_cap_n:
+    kind: count
+    page: 6
+    claim: C2
+    describes: number of cancers in Fig. 4 caption for panel A
+    table: Fig. 4 caption
+  f4a_cap_p:
+    kind: p
+    page: 6
+    claim: C2
+    describes: P value in Fig. 4 caption for panel A
+    table: Fig. 4 caption
+  f4b_panel_rho:
+    kind: coef
+    page: 6
+    claim: C2
+    describes: Spearman correlation printed in Fig. 4B panel, stemness versus number of clones across patients
+    table: Fig. 4B
+    unit: Spearman rho
+  f4b_panel_p:
+    kind: p
+    page: 6
+    claim: C2
+    describes: P value printed in Fig. 4B panel
+    table: Fig. 4B
+  f4b_cap_n:
+    kind: count
+    page: 6
+    claim: C2
+    describes: number of patients in Fig. 4 caption for panel B
+    table: Fig. 4 caption
+  f4b_cap_p:
+    kind: p
+    page: 6
+    claim: C2
+    describes: P value in Fig. 4 caption for panel B, controlling for cancer type
+    table: Fig. 4 caption
+  f4c_panel_rho:
+    kind: coef
+    page: 6
+    claim: C2
+    describes: Spearman correlation printed in Fig. 4C panel, median stemness versus median ITH
+    table: Fig. 4C
+    unit: Spearman rho
+  f4c_panel_p:
+    kind: p
+    page: 6
+    claim: C2
+    describes: P value printed in Fig. 4C panel
+    table: Fig. 4C
+  f4c_cap_n:
+    kind: count
+    page: 6
+    claim: C2
+    describes: number of cancers in Fig. 4 caption for panel C
+    table: Fig. 4 caption
+  f4c_cap_p:
+    kind: p
+    page: 6
+    claim: C2
+    describes: P value in Fig. 4 caption for panel C
+    table: Fig. 4 caption
+  f4d_panel_rho:
+    kind: coef
+    page: 6
+    claim: C2
+    describes: Spearman correlation printed in Fig. 4D panel, stemness versus ITH across patients
+    table: Fig. 4D
+    unit: Spearman rho
+  f4d_panel_p:
+    kind: p
+    page: 6
+    claim: C2
+    describes: P value printed in Fig. 4D panel
+    table: Fig. 4D
+  f4d_cap_n:
+    kind: count
+    page: 6
+    claim: C2
+    describes: number of samples in Fig. 4 caption for panel D
+    table: Fig. 4 caption
+  f4d_cap_p:
+    kind: p
+    page: 6
+    claim: C2
+    describes: P value in Fig. 4 caption for panel D, controlling for cancer type
+    table: Fig. 4 caption
+  p5_erv_n_samples:
+    kind: count
+    page: 5
+    claim: C4
+    describes: number of TCGA samples with ERV read mappings in the ERV analysis (text)
+  p5_erv_rda_p:
+    kind: p
+    page: 5
+    claim: C4
+    describes: P value for the stemness term in redundancy analysis of multivariate ERV expression (text)
+    table: Fig. 5D
+    method_detail: partial redundancy analysis conditioned on cancer type; permutation test with 1,000 permutations (Methods)
+  f5d_panel_erv_p:
+    kind: p
+    page: 7
+    claim: C4
+    describes: P value printed in Fig. 5D redundancy analysis panel
+    table: Fig. 5D
+  f5d_cap_erv_p:
+    kind: p
+    page: 7
+    claim: C4
+    describes: P value in Fig. 5 caption for redundancy analysis of ERV expression
+    table: Fig. 5 caption
+  f5d_cap_n_ervs:
+    kind: count
+    page: 7
+    claim: C4
+    describes: number of ERVs evaluated in Fig. 5D redundancy analysis
+    table: Fig. 5 caption
+  f5d_cap_n_samples:
+    kind: count
+    page: 7
+    claim: C4
+    describes: number of samples in Fig. 5D redundancy analysis
+    table: Fig. 5 caption
+  p5_ccle_n_lines:
+    kind: count
+    page: 5
+    claim: C4
+    describes: number of CCLE cancer cell lines scored for stemness
+  p6_ccle_n_ervs:
+    kind: count
+    page: 6
+    claim: C4
+    describes: number of mapped ERVs assessed in CCLE transcriptomes
+  p6_ccle_erv_n_neg_sig:
+    kind: count
+    page: 6
+    claim: C4
+    describes: number of ERVs with nonnegligible expression significantly negatively associated with stemness in CCLE
+  p6_ccle_erv_n_expressed:
+    kind: count
+    page: 6
+    claim: C4
+    describes: number of ERVs with nonnegligible expression across CCLE cell lines
+  p6_ccle_erv_n_sig_tissue:
+    kind: count
+    page: 6
+    claim: C4
+    describes: number of those ERVs remaining significant when controlling for tissue of origin
+    model: linear models, Padj
+  p6_ccle_ifn_rho:
+    kind: coef
+    page: 6
+    claim: C4
+    describes: Spearman correlation between stemness and type I IFN ssGSEA signature in CCLE
+    unit: Spearman rho
+  p6_ccle_ifn_p:
+    kind: p
+    page: 6
+    claim: C4
+    describes: P value for stemness versus type I IFN signature in CCLE
+  p6_ccle_ifn_tissue_p:
+    kind: p
+    page: 6
+    claim: C4
+    describes: P value for stemness versus IFN signature in CCLE linear model controlling for tissue of origin
+    model: linear model with tissue of origin
+  p6_ccle_ifn_nonheme_p:
+    kind: p
+    page: 6
+    claim: C4
+    describes: P value for stemness versus IFN signature in CCLE linear model omitting hematopoietic cell lines
+    model: linear model excluding hematopoietic lineages
+  p6_sc_n_patients_neg:
+    kind: count
+    page: 6
+    claim: C4
+    describes: number of lung cancer patients (scRNA-seq) showing the reported negative stemness-IFN association
+  p6_sc_n_patients:
+    kind: count
+    page: 6
+    claim: C4
+    describes: number of lung cancer patients in the scRNA-seq stemness-IFN analysis
+  p6_esc_ifn_rho:
+    kind: coef
+    page: 6
+    claim: C4
+    describes: Spearman correlation between stemness and type I IFN signaling in GSE30652 stem cell dataset
+    unit: Spearman rho
+  p6_esc_ifn_p:
+    kind: p
+    page: 6
+    claim: C4
+    describes: P value for stemness versus type I IFN signaling in GSE30652
+  f6b_pt1_rho:
+    kind: coef
+    page: 8
+    claim: C4
+    describes: Spearman correlation between stemness and IFN alpha/beta ssGSEA in tumor cells of scRNA-seq patient 1 (Fig. 6B table)
+    table: Fig. 6B
+    unit: Spearman rho
+  f6b_pt1_p:
+    kind: p
+    page: 8
+    claim: C4
+    describes: P value for stemness versus IFN alpha/beta signaling in scRNA-seq patient 1 (Fig. 6B table)
+    table: Fig. 6B
+    method_detail: the figure prints this bound with a superscript exponent and no base-10 multiplier sign
+  f6b_pt2_rho:
+    kind: coef
+    page: 8
+    claim: C4
+    describes: Spearman correlation between stemness and IFN alpha/beta ssGSEA in tumor cells of scRNA-seq patient 2 (Fig. 6B table)
+    table: Fig. 6B
+    unit: Spearman rho
+  f6b_pt2_p:
+    kind: p
+    page: 8
+    claim: C4
+    describes: P value for stemness versus IFN alpha/beta signaling in scRNA-seq patient 2 (Fig. 6B table)
+    table: Fig. 6B
+    method_detail: the figure prints this bound with a superscript exponent and no base-10 multiplier sign
+  f6b_pt3_rho:
+    kind: coef
+    page: 8
+    claim: C4
+    describes: Spearman correlation between stemness and IFN alpha/beta ssGSEA in tumor cells of scRNA-seq patient 3 (Fig. 6B table)
+    table: Fig. 6B
+    unit: Spearman rho
+  f6b_pt3_p:
+    kind: p
+    page: 8
+    claim: C4
+    describes: P value for stemness versus IFN alpha/beta signaling in scRNA-seq patient 3 (Fig. 6B table)
+    table: Fig. 6B
+  f6b_pt4_rho:
+    kind: coef
+    page: 8
+    claim: C4
+    describes: Spearman correlation between stemness and IFN alpha/beta ssGSEA in tumor cells of scRNA-seq patient 4 (Fig. 6B table)
+    table: Fig. 6B
+    unit: Spearman rho
+  f6b_pt4_p:
+    kind: p
+    page: 8
+    claim: C4
+    describes: P value for stemness versus IFN alpha/beta signaling in scRNA-seq patient 4 (Fig. 6B table)
+    table: Fig. 6B
+    method_detail: the figure prints this bound with a superscript exponent and no base-10 multiplier sign
+  f6b_pt5_rho:
+    kind: coef
+    page: 8
+    claim: C4
+    describes: Spearman correlation between stemness and IFN alpha/beta ssGSEA in tumor cells of scRNA-seq patient 5 (Fig. 6B table)
+    table: Fig. 6B
+    unit: Spearman rho
+  f6b_pt5_p:
+    kind: p
+    page: 8
+    claim: C4
+    describes: P value for stemness versus IFN alpha/beta signaling in scRNA-seq patient 5 (Fig. 6B table)
+    table: Fig. 6B
+    method_detail: the figure prints this bound with a superscript exponent and no base-10 multiplier sign
