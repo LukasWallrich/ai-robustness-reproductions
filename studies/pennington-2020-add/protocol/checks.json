@@ -1,0 +1,813 @@
+{
+  "contract": "1.0",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Social drinkers correctly detect alcoholic targets faster than matched non-alcoholic appetitive targets.",
+      "quote": "Participants were significantly quicker to detect alcoholic relative to non-alcoholic appetitive targets (p < .001, dz = .41)",
+      "page": 2,
+      "logic": "Holds if the mean of non-alcoholic minus alcoholic correct-trial reaction time, averaged over target-present and target-absent trials, is positive.",
+      "availability": "open",
+      "statistic_ids": [
+        "abs_n_final",
+        "abs_audit_m",
+        "abs_audit_sd",
+        "abs_harmful_pct",
+        "txt7_n_collected",
+        "txt7_n_excl_accuracy",
+        "txt7_n_excl_nondrinker",
+        "txt7_n_excl_inconsistent",
+        "txt7_n_final",
+        "txt7_audit_m",
+        "txt7_audit_sd",
+        "txt7_harmful_pct",
+        "txt11_n_winsorized",
+        "abs_target_p",
+        "abs_target_dz",
+        "txt11_target_f_df1",
+        "txt11_target_f_df2",
+        "txt11_target_f",
+        "txt11_target_f_p",
+        "txt11_target_pes",
+        "txt11_alc_m",
+        "txt11_alc_sd",
+        "txt11_nonalc_m",
+        "txt11_nonalc_sd",
+        "txt11_target_cidiff_lo",
+        "txt11_target_cidiff_hi",
+        "txt11_target_pairwise_p",
+        "txt11_target_dz",
+        "txt11_interaction_p",
+        "txt11_simple_target_ps",
+        "txt12_onesample_ps",
+        "t2_alc_present_m",
+        "t2_alc_present_sd",
+        "t2_alc_absent_m",
+        "t2_alc_absent_sd",
+        "t2_alc_total_m",
+        "t2_alc_total_sd",
+        "t2_nonalc_present_m",
+        "t2_nonalc_present_sd",
+        "t2_nonalc_absent_m",
+        "t2_nonalc_absent_sd",
+        "t2_nonalc_total_m",
+        "t2_nonalc_total_sd",
+        "txt15_harmful_pct_bound",
+        "txt15_audit_m"
+      ],
+      "unresolved_threats": [
+        "Alcoholic cues are one beer-lemonade and one wine-cola bottle pair, so variance between stimuli cannot be estimated and low-level image features cannot be separated from alcohol content.",
+        "One overall index cannot separate faster engagement with alcoholic targets from slower rejection of distractors."
+      ],
+      "untested_reason": null
+    },
+    {
+      "id": "C2",
+      "text": "Higher AUDIT scores predict a larger attentional-bias score.",
+      "quote": "which was predicted positively by AUDIT scores (p = .013, R2 = .06%)",
+      "page": 2,
+      "logic": "Holds if the slope of the attentional-bias difference score on the AUDIT total score is positive.",
+      "availability": "open",
+      "statistic_ids": [
+        "abs_audit_ab_p",
+        "abs_audit_ab_r2",
+        "txt12_audit_beta",
+        "txt12_audit_f_df1",
+        "txt12_audit_f_df2",
+        "txt12_audit_f",
+        "txt12_audit_p",
+        "txt12_audit_r2",
+        "t3_s1_p",
+        "t3_s1_delta_r2",
+        "t3_s1_audit_b",
+        "t3_s1_audit_ci_lo",
+        "t3_s1_audit_ci_hi",
+        "t3_s1_audit_se",
+        "t3_s1_audit_beta",
+        "fig2_r2"
+      ],
+      "unresolved_threats": [
+        "All questionnaires preceded the task, so an influence of completing the alcohol questionnaires on task performance cannot be tested (the authors' limitation, p. 16)."
+      ],
+      "untested_reason": null
+    },
+    {
+      "id": "C3-A",
+      "text": "Trial reaction times within each Target x Presence condition are internally consistent above .79, and more so than in most earlier visual-probe and addiction-Stroop studies.",
+      "quote": "The VCS task achieved excellent reliability (α > .79), superior to other paradigms.",
+      "page": 2,
+      "logic": "Holds if the internal consistency of the condition reaction time is at least .79 in all four Target x Presence conditions; the superiority component is not tested.",
+      "availability": "partial",
+      "statistic_ids": [
+        "abs_vcs_alpha_bound",
+        "txt11_cocron_pct",
+        "t1_alc_present_omega",
+        "t1_alc_present_alpha",
+        "t1_alc_absent_omega",
+        "t1_alc_absent_alpha",
+        "t1_nonalc_present_omega",
+        "t1_nonalc_present_alpha",
+        "t1_nonalc_absent_omega",
+        "t1_nonalc_absent_alpha"
+      ],
+      "unresolved_threats": [
+        "The comparison with earlier paradigms (outperformed 69% of former studies) rests on comparator coefficients in File S2 and on comparator participant data and a Cocron run that are not in the release; the unit counted, the comparator scores and the multiplicity of the tests cannot be checked.",
+        "The original item definition, error-trial handling and input matrices behind Table 1 are not released, so the reconstruction of the published coefficients rests on stated Methods assumptions."
+      ],
+      "untested_reason": null
+    },
+    {
+      "id": "C3-B",
+      "text": "The task's index of alcohol-related attentional bias, the difference score used in C1 and C2, is highly reliable.",
+      "quote": "The Visual Conjunction Search task presents as a highly reliable method for assessing alcohol-related attentional bias",
+      "page": 2,
+      "logic": "Holds if the internal reliability of the attentional-bias difference score reaches the paper's own bound of .79.",
+      "availability": "open",
+      "statistic_ids": [
+        "abs_vcs_alpha_bound",
+        "t1_alc_present_omega",
+        "t1_alc_present_alpha",
+        "t1_alc_absent_omega",
+        "t1_alc_absent_alpha",
+        "t1_nonalc_present_omega",
+        "t1_nonalc_present_alpha",
+        "t1_nonalc_absent_omega",
+        "t1_nonalc_absent_alpha"
+      ],
+      "unresolved_threats": [
+        "Whether a person's bias score carries across the two bottle pairs cannot be tested, because each pair is tied to fixed block positions and cross-pair consistency is confounded with practice."
+      ],
+      "untested_reason": null
+    }
+  ],
+  "secondary_claims": [
+    {
+      "id": "SC5",
+      "text": "Excluding participants for low task accuracy, abstinence and inconsistent responding does not change the reported findings.",
+      "quote": "Importantly, these exclusions do not alter the reported findings (see File S1).",
+      "page": 7
+    }
+  ],
+  "choices": [
+    {
+      "id": "B1",
+      "statement": "Counterbalanced block order is left out of the ANOVA and the regression.",
+      "alternative": "Include the two-level order factor and weight the two orders equally.",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "A clearly unbalanced retained sample across the two orders, a fact of the row flow and not of the estimate, would make the unadjusted mean biased under any practice effect (Inferior)."
+    },
+    {
+      "id": "B2",
+      "statement": "Ordinary least squares for the AUDIT slope with a sparse upper AUDIT tail.",
+      "alternative": "MM-type robust regression that bounds the influence of outlying and high-leverage observations.",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Hat values showing that a few AUDIT scores dominate the design (Inferior)."
+    },
+    {
+      "id": "B3",
+      "statement": "Participant reaction-time means beyond 3 SD are replaced by the next most extreme value.",
+      "alternative": "Keep the recorded values, or remove participants by the registered multivariate rule.",
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "The audit showing that the replacement was not applied as stated, or flagged participants meeting the registered removal rule (Inferior)."
+    },
+    {
+      "id": "B4",
+      "statement": "The Step 1 zero-order AUDIT slope of a hierarchical model is read as the test of AUDIT's prediction.",
+      "alternative": "The registered simultaneous regression on AUDIT, the craving mean and the 12-item motives mean.",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Judging the registered hypothesis of independent prediction (p. 6) instead of the zero-order claim in the abstract (Inferior)."
+    },
+    {
+      "id": "B5",
+      "statement": "Cronbach's alpha of the condition reaction times is offered as the reliability of the attentional-bias measure.",
+      "alternative": "Estimate the reliability of the attentional-bias difference score itself.",
+      "claims": [
+        "C3-B"
+      ],
+      "provisional_position": "Inferior",
+      "would_change_if": "Reading 'method for assessing attentional bias' as the condition reaction time (p. 8), which is claim C3-A (Equally defensible)."
+    },
+    {
+      "id": "B6",
+      "statement": "Alpha and omega over 32 trial reaction times treated as items, with unreported item definition and error handling.",
+      "alternative": "Permutation split-half reliability, which needs no item alignment.",
+      "claims": [
+        "C3-A"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Documentation of the original item definition and error-trial handling (Original preferred)."
+    },
+    {
+      "id": "B7",
+      "statement": "Trials are collapsed into four participant means and the 128 recurring displays are treated as fixed.",
+      "alternative": "A trial-level mixed model with a random intercept for each display.",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Evidence that the display arrangements were sampled to generalise beyond the set shown (Inferior)."
+    },
+    {
+      "id": "B8",
+      "statement": "Attentional bias is scored as a raw difference in seconds.",
+      "alternative": "A proportional (log-ratio) index.",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "A methodological consensus that reaction-time differences must be scored proportionally when overall latency varies several-fold between people (Inferior)."
+    },
+    {
+      "id": "B9",
+      "statement": "Participants below 50% task accuracy are excluded, a floor that is not in the registration.",
+      "alternative": "Analyse all drinkers with measurable reaction times, or apply a prespecified floor.",
+      "claims": [
+        "C1",
+        "C2",
+        "SC5"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Membership not following the stated rule (Error in the description), or excluded records with almost no correct target-present responses (Original preferred)."
+    }
+  ],
+  "checks": [
+    {
+      "id": "T1-01",
+      "origin": [
+        "memo_a",
+        "memo_b"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Block-order practice and post-exclusion order imbalance",
+      "assumption": "Block order can be left out of the models",
+      "change": "Add the two-level counterbalanced block order, sum-coded, to the Target model (equal weights over orders) and to the AUDIT regression",
+      "choice": "B1",
+      "gates": [
+        "G-ID: each of the 99 analysed rows maps to exactly one participant in each MAT series by full text ID; the one unmatched workbook ID is linked to the one unmatched MAT key only if the pair is unique and agrees on age, sex and all ten AUDIT items",
+        "the block vector is 1,2,3,4 or 4,3,2,1 for every participant; where it disagrees with CB the block vector governs and the count is reported",
+        "finite estimates and positive residual degrees of freedom",
+        "if G-ID fails for the exceptional participant only, each model is fitted with that participant assigned to each order and the fit with the weaker label is the reported cell (primary specification, N stays 99)"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "equally_defensible",
+          "standing_basis": "Including the counterbalancing factor is recommended (Pollatsek & Well, 1995), but omitting it is unbiased under balance and costs only power; no consensus calls the omission invalid for this design.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "order_adjusted_mean"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        },
+        {
+          "claim": "C2",
+          "standing": "equally_defensible",
+          "standing_basis": "Order was assigned by the experimenter and is independent of AUDIT by design, so the unadjusted slope is unbiased; adjusting for a design factor is an equally standard choice.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "order_adjusted_slope"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-02",
+      "origin": [
+        "memo_a",
+        "memo_b"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Influential and high-leverage observations in a slope at p = .013",
+      "assumption": "No small set of observations carries the OLS slope",
+      "change": "Replace OLS with MM-type robust regression, robustbase::lmrob(AB ~ AUDIT_TOTAL, setting = 'KS2014'), seed 20200131, Wald t interval on 97 df",
+      "choice": "B2",
+      "gates": [
+        "fit$converged is TRUE, no warning is raised, and the slope and its standard error are finite"
+      ],
+      "fallbacks": [
+        {
+          "id": "F1",
+          "spec": "The same lmrob call with max.it, k.max and maxit.scale at ten times their KS2014 control values and nResample = 5000, seed 20200131, same interval",
+          "gate": "the convergence gate fails on the completed primary KS2014 fit"
+        },
+        {
+          "id": "F2",
+          "spec": "robustbase::lmrob(AB ~ AUDIT_TOTAL) with the default MM control (bisquare psi, 95% efficiency), seed 20200131, same interval",
+          "gate": "the convergence gate fails on the completed F1 fit"
+        }
+      ],
+      "legs": [
+        {
+          "claim": "C2",
+          "standing": "equally_defensible",
+          "standing_basis": "MM regression is a standard guard against influential observations; OLS is not invalid for these data.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "mm_ks2014"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-03",
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Next-value replacement of extreme participant reaction times",
+      "assumption": "Replacing extreme participant RT means with the next value leaves the mean and the slope unchanged",
+      "change": "Restore every verified replacement to its recorded pre-replacement value for the same 99 participants and refit both anchors",
+      "choice": "B3",
+      "gates": [
+        "unique full-text ID join of the 99 analysed rows to VisSearch_Raw",
+        "collapsed raw means equal the equal-weighted mean of their two beverage means",
+        "raw and processed cells of rows without a replacement note agree at stored precision, or under a two-decimal rounding map that reconciles every such row",
+        "every changed cell belongs to a participant with a replacement note, and the reported replacements are identifiable from the workbook",
+        "G-DEC: decoded trial data (rt = response_time + onset; correct = response_box equals the expected box) are finite and positive, give 128 distinct displays with 16 present and 16 absent per beverage for every participant, match the released number correct exactly and the released mean correct RT within 0.005 s in at least 99% of the 792 participant x beverage x presence cells, and leave no participant with more than two mismatching cells (for the unlabelled trial-median cell only)"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "equally_defensible",
+          "standing_basis": "Replacement is the registered guard against lapses; keeping recorded responses protects real slow searches and within-person differences. Neither reading of the extreme values is verified.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "restored_mean"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        },
+        {
+          "claim": "C2",
+          "standing": "equally_defensible",
+          "standing_basis": "Replacement is the registered guard against lapses; keeping recorded responses protects real slow searches and within-person differences. Neither reading of the extreme values is verified.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "restored_slope"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-04",
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Independent prediction was hypothesised and registered, but the zero-order slope was tested",
+      "assumption": "The zero-order AUDIT slope stands for AUDIT's independent prediction",
+      "change": "Replace the Step 1 model with the registered simultaneous regression, lm(AB ~ AUDIT_TOTAL + ACQ_mean + DMQ_mean)",
+      "choice": "B4",
+      "gates": [
+        "ACQ items within 1-7 and DMQ items within 1-5, complete and uniquely matched for the 99 rows",
+        "item sums equal the Analysis Data totals for all 99 rows",
+        "full column rank and finite estimates"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C2",
+          "standing": "equally_defensible",
+          "standing_basis": "Hierarchical entry with AUDIT first is a defensible order; the unflagged departure from the registration makes the check eligible without making the original invalid.",
+          "estimand_relation": "changed_estimand",
+          "role": "separate",
+          "cells": [
+            "registered_partial_slope"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-05",
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Reliability reported for condition RTs under undocumented settings, not for the attentional-bias index",
+      "assumption": "Cronbach's alpha of the condition RTs establishes the reliability of the task's measure",
+      "change": "Estimate internal consistency by permutation split-half with Spearman-Brown correction and a participant bootstrap interval, for the four condition RTs and for the attentional-bias difference score",
+      "choice": "B5",
+      "gates": [
+        "G-ID: each of the 99 analysed rows maps to exactly one participant in each MAT series by full text ID; the one unmatched workbook ID is linked to the one unmatched MAT key only if the pair is unique and agrees on age, sex and all ten AUDIT items",
+        "G-DEC: decoded trial data (rt = response_time + onset; correct = response_box equals the expected box) are finite and positive, give 128 distinct displays with 16 present and 16 absent per beverage for every participant, match the released number correct exactly and the released mean correct RT within 0.005 s in at least 99% of the 792 participant x beverage x presence cells, and leave no participant with more than two mismatching cells",
+        "every participant has at least two correct trials in each of the eight beverage x presence cells",
+        "anchor alpha: at least 30 participants per item pair and positive item and total variances",
+        "at least 99% of split and bootstrap coefficients are finite",
+        "Monte Carlo standard error of the point estimate (50 batches of 100 splits) at most 0.005; otherwise rerun with 20,000 splits (locked rule)"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C3-A",
+          "standing": "equally_defensible",
+          "standing_basis": "Alpha over an assumed item alignment and permutation split-half are both standard estimators of internal consistency (Parsons, Kruijt & Fox, 2019); the second needs no item alignment.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "rt_alc_present",
+            "rt_alc_absent",
+            "rt_nonalc_present",
+            "rt_nonalc_absent"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "paper",
+              "value": 0.09,
+              "source": "The paper's reliability bound of .79 (abstract, p. 2: 'excellent reliability (alpha > .79)') minus .70, the conventional minimum for acceptable reliability (Nunnally & Bernstein, 1994, Psychometric Theory). Each cell is entered as the coefficient minus .70, so the margin places .79 at delta."
+            }
+          }
+        },
+        {
+          "claim": "C3-B",
+          "standing": "correction",
+          "standing_basis": "By the classical difference-score formula the reliability of a difference between positively correlated scores is not the reliability of its components and cannot exceed the larger of them. The methodological consensus (Hedge, Powell & Sumner, 2018; Parsons, Kruijt & Fox, 2019) requires the reliability of the bias score itself and covers this design, a within-person difference between two RT conditions.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "ab_index"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "paper",
+              "value": 0.09,
+              "source": "The paper's reliability bound of .79 (abstract, p. 2: 'excellent reliability (alpha > .79)') minus .70, the conventional minimum for acceptable reliability (Nunnally & Bernstein, 1994, Psychometric Theory). Each cell is entered as the coefficient minus .70, so the margin places .79 at delta."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-06",
+      "origin": [
+        "memo_a",
+        "memo_b"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Recurring displays treated as fixed in the Target effect",
+      "assumption": "The recurring displays add no variance to the Target effect",
+      "change": "Fit a trial-level mixed model of correct-trial RT with by-participant random slopes and a random intercept for each of the 128 displays",
+      "choice": "B7",
+      "gates": [
+        "G-ID: each of the 99 analysed rows maps to exactly one participant in each MAT series by full text ID; the one unmatched workbook ID is linked to the one unmatched MAT key only if the pair is unique and agrees on age, sex and all ten AUDIT items",
+        "G-DEC: decoded trial data (rt = response_time + onset; correct = response_box equals the expected box) are finite and positive, give 128 distinct displays with 16 present and 16 absent per beverage for every participant, match the released number correct exactly and the released mean correct RT within 0.005 s in at least 99% of the 792 participant x beverage x presence cells, and leave no participant with more than two mismatching cells",
+        "128 display levels, each within one beverage and one presence level",
+        "the fit raises no lme4 convergence message and isSingular(fit, tol = 1e-4) is FALSE"
+      ],
+      "fallbacks": [
+        {
+          "id": "F1",
+          "spec": "lmer(rt ~ target_c * presence_c + (1 + target_c + presence_c | id) + (1 | display)), REML, bobyqa",
+          "gate": "the fit gate fails on the completed primary fit"
+        },
+        {
+          "id": "F2",
+          "spec": "lmer(rt ~ target_c * presence_c + (1 + target_c + presence_c || id) + (1 | display)), REML, bobyqa",
+          "gate": "the fit gate fails on the completed F1 fit"
+        },
+        {
+          "id": "F3",
+          "spec": "lmer(rt ~ target_c * presence_c + (1 + target_c | id) + (1 | display)), REML, bobyqa",
+          "gate": "the fit gate fails on the completed F2 fit"
+        },
+        {
+          "id": "F4",
+          "spec": "lmer(rt ~ target_c * presence_c + (1 + target_c || id) + (1 | display)), REML, bobyqa; accepted when the optimiser converges even if the fit is singular",
+          "gate": "the fit gate fails on the completed F3 fit"
+        }
+      ],
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "equally_defensible",
+          "standing_basis": "The registered analysis is a repeated-measures ANOVA on participant means; treating recurring stimuli as random is an equally standard choice (Judd, Westfall & Kenny, 2012).",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "display_random_target"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-07",
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "A raw difference in seconds scales with overall response speed",
+      "assumption": "The slope does not depend on measuring bias as an absolute difference in seconds",
+      "change": "Replace the raw-seconds index with the log-ratio index ln(NonAlc_Stimuli) - ln(Alc_Stimuli) and compare standardised slopes",
+      "choice": "B8",
+      "gates": [
+        "all collapsed participant means are positive and finite"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "C2",
+          "standing": "equally_defensible",
+          "standing_basis": "Absolute and proportional scales are both used for RT bias indices, with no consensus winner.",
+          "estimand_relation": "changed_estimand",
+          "role": "separate",
+          "cells": [
+            "log_ratio_beta"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-08",
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "An unregistered accuracy floor that conditions on task performance",
+      "assumption": "The findings do not depend on the accuracy floor",
+      "change": "Refit both anchors on unreplaced raw scores for drinkers with at least 64 correct responses and for drinkers with no accuracy floor, against the same raw fit for the original 99",
+      "choice": "B9",
+      "gates": [
+        "eight accuracy fractions per raw row on the 1/16 grid",
+        "the inconsistent responder is identified uniquely from the raw notes; otherwise the expansion is withheld",
+        "every included participant has all eight beverage RT means, with any break between raw and processed scores beyond replacement or recording precision identified before the comparison"
+      ],
+      "fallbacks": [],
+      "legs": [
+        {
+          "claim": "SC5",
+          "standing": "stress_test",
+          "standing_basis": "The floor is discretionary, but very low accuracy can indicate misunderstood instructions; the wider samples admit that risk deliberately.",
+          "estimand_relation": "changed_estimand",
+          "role": "separate",
+          "cells": [
+            "mean_floor64",
+            "slope_floor64",
+            "mean_nofloor",
+            "slope_nofloor"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        },
+        {
+          "claim": "C1",
+          "standing": "stress_test",
+          "standing_basis": "The floor is discretionary, but very low accuracy can indicate misunderstood instructions; the wider samples admit that risk deliberately.",
+          "estimand_relation": "changed_estimand",
+          "role": "separate",
+          "cells": [
+            "mean_floor64",
+            "mean_nofloor"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        },
+        {
+          "claim": "C2",
+          "standing": "stress_test",
+          "standing_basis": "The floor is discretionary, but very low accuracy can indicate misunderstood instructions; the wider samples admit that risk deliberately.",
+          "estimand_relation": "changed_estimand",
+          "role": "separate",
+          "cells": [
+            "slope_floor64",
+            "slope_nofloor"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "positive",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the rerun anchor estimate. No external smallest effect of interest exists for an attentional-bias effect in seconds or for the AUDIT slope on this task, so the margin is a descriptive benchmark for this sample."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "considered_not_run": [
+    {
+      "proposal": "Equivalence test against +/-.19 and a Bayes factor for SC1 (memo B)",
+      "reason": "The bound is a meta-analytic zero-order correlation across tasks, not a smallest effect of interest for unique variance beyond AUDIT; no defended margin or prior exists, so SC1 stays untested for absence."
+    },
+    {
+      "proposal": "Refit with unswapped Coping and Conformity subscales (memo B)",
+      "reason": "The swap is real but its consequence is algebraically fixed: two table rows exchange places and no focal claim can move. It goes to the reproduction record."
+    },
+    {
+      "proposal": "Cross-pair consistency of the bias (memo C, prior-informed)",
+      "reason": "Imprecise at N = 99 and confounded with pair-specific practice; T1-05 addresses the shared concern with more data per person."
+    },
+    {
+      "proposal": "Participant uncertainty of the four alpha values as a standalone check with a judgement rule on .79 (memo C)",
+      "reason": "A rule on .79 alone is indeterminate almost by construction because the lowest printed alpha equals the bound; its jackknife is reported inside T1-05 and its rule is replaced by the executable cell rule."
+    },
+    {
+      "proposal": "Block-position mixed model as a second labelled cell (memo B)",
+      "reason": "With two mirror orders any additive position effect cancels in the equal-weighted contrast, so it repeats T1-01's adjustment through a second model."
+    },
+    {
+      "proposal": "AUDIT regression adjusted for age and sex (memo B)",
+      "reason": "A second, bundled change with no documented confounding route; the authors' caveat on p. 16 stays a stated limit."
+    },
+    {
+      "proposal": "HC3 standard errors for the AUDIT slope (memo B)",
+      "reason": "Heteroskedasticity is not the threat the scans document."
+    },
+    {
+      "proposal": "Pair-specific Target effects as labelled cells with weakest-cell logic (memo B)",
+      "reason": "A pair-specific contrast is not the pooled contrast C1 states, and requiring each pair to clear the benchmark tests a conjunction the paper does not assert; they are diagnostics in T1-06."
+    },
+    {
+      "proposal": "Search over alternative clock transformations after a failed decode gate (memo B)",
+      "reason": "A search after a failed gate; a failed decode makes the trial-level cells infeasible."
+    },
+    {
+      "proposal": "MASS::rlm with a bootstrap interval as a further fallback for T1-02 (memo B)",
+      "reason": "A third estimator with a different interval type is not needed after two lmrob fallbacks."
+    },
+    {
+      "proposal": "Like-for-like Cocron comparison of the attentional-bias index with earlier paradigms (memo A)",
+      "reason": "File S2 holds the comparator inputs and is not in the design packet, so the unit, item counts and test family could not be locked; the superiority component is an unresolved threat of C3-A."
+    },
+    {
+      "proposal": "Bonferroni family, the mismatch between the printed F and dz, and the exploratory bivariate tests (scan items)",
+      "reason": "No focal claim depends on the correction family; the F-dz mismatch is a reproduction task; the bivariate tests are presented as exploratory."
+    },
+    {
+      "proposal": "External candidates",
+      "reason": "protocol/external_candidates.md contains no X- candidate: none passed the filter and the review was partial. Ten candidates were routed to post-lock review and are not part of this step."
+    }
+  ],
+  "dissent": [
+    {
+      "point": "Role of T1-05 and the C3 split: core correction for C3 undivided (memo B), core correction after a split (memo A), or a separate diagnostic because the .79 bound does not extend to the bias score (memo C).",
+      "resolution": "C3 is split along the paper's wording; T1-05 is core for C3-A (equally defensible) and C3-B (correction). Memo C's position stands as dissent for C3-B."
+    },
+    {
+      "point": "Blinding of T1-05: memo C treated the reliability concern as also present in the prior-knowledge record; memos A and B declared it outcome-blind.",
+      "resolution": "Outcome-blind: the record names measurement reliability as a theme of a methods review and reports no result or critique about this study's difference-score reliability; the threat is stated in intake/claims.md."
+    },
+    {
+      "point": "Rule for T1-05: the paper's .79 alone (memo A) or .70 with a .09 margin (memo B).",
+      "resolution": "Memo B's rule, against the shortlist's provisional position: it is executable and does not label the paper's own lowest coefficient indeterminate."
+    },
+    {
+      "point": "Replacement within split halves: applied (memo A) or not (memo B).",
+      "resolution": "Applied in the labelled cell, since C3-B concerns the index as analysed; the version without replacement is reported beside it."
+    },
+    {
+      "point": "Standing of T1-01: correction (memo B) or equally defensible (memo A).",
+      "resolution": "Equally defensible: omission is unbiased under balance and no cited consensus calls it invalid."
+    },
+    {
+      "point": "SC1: test absence against +/-.19 and a Bayes factor (memo B) or leave untested (memos A and C).",
+      "resolution": "Left untested; memo B's dissent stands."
+    },
+    {
+      "point": "Pair-specific Target effects: labelled with weakest-cell logic (memo B) or diagnostic (memo A).",
+      "resolution": "Diagnostic, reported in T1-06."
+    },
+    {
+      "point": "Fallbacks: none allowed (memo C) or locked fallback estimators (memos A and B).",
+      "resolution": "Statistical fallbacks only for T1-02 and T1-06, each triggered by a fit gate on a completed fit; failed data gates make a cell infeasible."
+    },
+    {
+      "point": "Crosswalk failure: fit twice (memo A), reduce to N = 98 (memo B), or fail the cell (memo C).",
+      "resolution": "Memo A's rule for T1-01; trial-level cells are infeasible if the link cannot be verified."
+    },
+    {
+      "point": "Standing of T1-08: the registered analysis had no accuracy floor, which argues for equally defensible against memo C's stress test.",
+      "resolution": "Stress test; the role is separate either way because the population changes."
+    }
+  ]
+}
