@@ -13,3 +13,7 @@ The engine flags different method labels for the two indirect point estimates an
 ## Candidate review
 
 PX-01 asks for both single-mediator models and the joint factorial model with binary choice. The independently locked T1-08 already reports all three. No extra diagnostic is needed. The prior reanalysis was available at lock, and T1-03 explicitly reconstructs its even-year exception. The prior report adds no distinct anomaly to investigate.
+
+## T2-03 · Sensitivity to discrepant panel keys
+
+The locked T1-04 reconstruction returned the expected row and name counts, but three keys did not match the released panel. The original punctuation rule drops a nonbreaking space present in the source and cleaned name. Do the focal estimates and their sensitivity to the service-start rule survive restoring the released spelling for these records? Require one-to-one agreement on all keys and model fields after the targeted correction. Compare the original and corrected fits and both clocks, with name-clustered intervals. This tests sensitivity to a specific discrepancy. It cannot resolve other identities, date appointments or replace the locked rebuild gate.
