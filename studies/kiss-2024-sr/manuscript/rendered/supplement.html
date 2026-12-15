@@ -4279,7 +4279,7 @@ Table S 9: Value-by-value concordance of reported statistics against both Metho
 <p>Diagnostic qualification gates govern eligibility across every check. Mixed models (<code>G-MM</code>) require optimiser return code 0, no <code>lme4</code> convergence warning beyond a singular-fit message, finite coefficients, a positive finite SE, and (for Gaussian models) positive finite Satterthwaite df, attempted in locked sequence <code>bobyqa</code> (<code>maxfun = 2e5</code>), <code>nloptwrap</code>, and <code>Nelder_Mead</code> (<code>maxfun = 5e5</code>); singular fits are valid and reported with variance components, whereas failing all three optimisers triggers uncorrelated-slope fallback <code>F1</code> in <code>T1-01</code> or marks the cell infeasible (<code>failed_diagnostics</code>). Path models (<code>G-PATH</code>) require both <code>X</code> levels, both binary outcome classes, full rank, converged logistic fits, no fitted probability numerically 0 or 1, and finite coefficients in the full sample and per draw; invalid bootstrap draws are dropped and counted (never redrawn), and more than 1% invalid renders a cell infeasible. <!-- allow-num: 0, 1, 1%, 2, 5 --></p>
 <p>All analyses executed in R 4.6.1 with pinned packages (<code>env/packages.json</code>). Bootstrap resampling used <code>Mersenne-Twister</code>, <code>Inversion</code>, and <code>Rejection</code>, with index matrices pre-generated serially before parallel fitting (participant seeds 20260601 and 20260602; row seeds 20260611–20260613 and 20260621–20260623; 5,000 draws; 95% type-7 percentile limits). Every mixed model in <code>T1-01</code>, <code>T1-02</code>, and <code>T1-06</code> passed <code>G-MM</code> on the first optimiser (<code>bobyqa</code>); fallback <code>F1</code> was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept <code>(1 | order)</code> in <code>e2_mw</code>, <code>e1_ed</code>, <code>e1_mood</code>, <code>e1_arousal</code>, and baseline <code>e2_rt</code>. Every path model in <code>T1-03</code>, <code>T1-04</code>, <code>T1-05</code>, and <code>T1-09</code> recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via <code>seed + 100</code> whenever a voting cell’s nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in <code>T1-09</code> triggered extension (<code>e2_arousal_rt</code> initial 5,000-draw lower limit 0.0878 versus 0.2570), yielding 7.10, 95% CI [0.32, 15.96] ms at 20,000 draws. Under the sparse-level count rule in <code>T1-09</code>, only <code>e2_arousal_mwed</code> required merging (rating level 5 merged into level 4). <!-- allow-num: 5,000, 7, 20,000, 100, 1, 2, 5, 4 --></p>
 <p>Across non-voting cross-checks, <code>T1-01</code> leave-one-participant-out jackknives confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction ([0.057, 0.824]). In <code>T1-03</code>, leave-one-participant-out jackknife intervals agreed with participant-bootstrap zero exclusion on 17 of 18 path cells; the sole exception was Experiment 1 alertness to reaction time, where the jackknife interval crossed zero ([−0.76, 11.36] ms) whereas the participant-bootstrap interval excluded zero ([0.53, 12.53] ms). In <code>T1-02</code>, non-voting companion models combining by-participant random music slopes with the fixed period term yielded point estimates close to <code>T1-01</code> across all twelve outcomes and matched its zero-exclusion pattern on 11 of twelve; the sole boundary shift occurred for Experiment 1 external distraction (0.356, 95% CI [0.008, 0.704] versus 0.348, 95% CI [−0.0002, 0.697] in <code>T1-01</code>), reinforcing how borderline that contrast is without overriding the primary analysis. <!-- allow-num: 1, 2 --></p>
-<p><a href="#stbl-tier1" class="quarto-xref">Table S 10</a> presents every scored comparison across <code>T1-01</code> through <code>T1-09</code> with explicit units, interval levels, family-matched comparators (distinguishing the row-bootstrap scoring benchmark from the participant-pooled comparator in <code>T1-04</code> and <code>T1-09</code>, showing matched total external distraction for <code>T1-07</code>, and showing the paired participant-scale crossover contrast for <code>T1-08</code>), companion diagnostics, and labels. <a href="#stbl-order-contrasts" class="quarto-xref">Table S 11</a> reports the paired serial-order contrasts beside the arousal-first serial indirect effects (<code>T1-05</code> Family a), <a href="#stbl-ed-alertness" class="quarto-xref">Table S 12</a> reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (<code>T1-07</code>), <a href="#stbl-t102-companions" class="quarto-xref">Table S 13</a> reports the full period, sequence-specific, and combined slope-plus-period companion fits (<code>T1-02</code>), and <a href="#stbl-companion-index" class="quarto-xref">Table S 14</a> indexes all registered companion and descriptive arrays stored in the saved JSON outputs. <!-- allow-num: 1, 5 --></p>
+<p>Main-text Table 2 reproduces the <code>T1-06</code> reaction-time rows and main-text Table 3 the <code>T1-05</code> lagged rows for mood and alertness. The first-session contrasts (<code>T1-08</code>) and the low-alertness distraction differences (<code>T1-07</code>) that the main text summarises in prose appear in full in <a href="#stbl-tier1" class="quarto-xref">Table S 10</a> and <a href="#stbl-ed-alertness" class="quarto-xref">Table S 12</a>. <a href="#stbl-tier1" class="quarto-xref">Table S 10</a> presents every scored comparison across <code>T1-01</code> through <code>T1-09</code> with explicit units, interval levels, family-matched comparators (distinguishing the row-bootstrap scoring benchmark from the participant-pooled comparator in <code>T1-04</code> and <code>T1-09</code>, showing matched total external distraction for <code>T1-07</code>, and showing the paired participant-scale crossover contrast for <code>T1-08</code>), companion diagnostics, and labels. <a href="#stbl-order-contrasts" class="quarto-xref">Table S 11</a> reports the paired serial-order contrasts beside the arousal-first serial indirect effects (<code>T1-05</code> Family a), <a href="#stbl-ed-alertness" class="quarto-xref">Table S 12</a> reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (<code>T1-07</code>), <a href="#stbl-t102-companions" class="quarto-xref">Table S 13</a> reports the full period, sequence-specific, and combined slope-plus-period companion fits (<code>T1-02</code>), and <a href="#stbl-companion-index" class="quarto-xref">Table S 14</a> indexes all registered companion and descriptive arrays stored in the saved JSON outputs. <!-- allow-num: 1, 5 --></p>
 <div id="stbl-tier1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5559,6 +5559,9 @@ Table S 10: Complete comparison table for every scored cell in every registered
 </div>
 </figure>
 </div>
+<div class="exhibit-note">
+<p><em>Note.</em> In the comparison column, e1 and e2 denote Experiments 1 and 2; mw, tf, and ed denote mind-wandering, task-focus, and external distraction; rt denotes reaction time; mwtf and mwed denote the mind-wandering versus task-focus and mind-wandering versus external-distraction outcomes; ser ma denotes the mood-first serial path; p1 denotes the first-session contrast. JK CI is the leave-one-participant-out interval. <!-- allow-num: 1, 2 --></p>
+</div>
 <div id="stbl-order-contrasts" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-order-contrasts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -5669,35 +5672,35 @@ Table S 12: Paired participant differences in external distraction by alertness
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Alertness &lt;= 1</td>
+<td style="text-align: left;">Alertness ≤ 1</td>
 <td style="text-align: left;">0.008 [−0.022, 0.038]</td>
 <td style="text-align: left;">0.008</td>
 <td style="text-align: left;">−0.005 [−0.024, 0.014]</td>
 <td style="text-align: left;">−0.005</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Alertness &lt;= 2</td>
+<td style="text-align: left;">Alertness ≤ 2</td>
 <td style="text-align: left;">0.010 [−0.034, 0.054]</td>
 <td style="text-align: left;">0.002</td>
 <td style="text-align: left;">−0.004 [−0.062, 0.054]</td>
 <td style="text-align: left;">0.001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Alertness &lt;= 3</td>
+<td style="text-align: left;">Alertness ≤ 3</td>
 <td style="text-align: left;">0.031 [−0.023, 0.086]</td>
 <td style="text-align: left;">0.022</td>
 <td style="text-align: left;">0.028 [−0.044, 0.099]</td>
 <td style="text-align: left;">0.032</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Alertness &lt;= 4</td>
+<td style="text-align: left;">Alertness ≤ 4</td>
 <td style="text-align: left;">0.043 [−0.015, 0.101]</td>
 <td style="text-align: left;">0.011</td>
 <td style="text-align: left;">0.035 [−0.040, 0.109]</td>
 <td style="text-align: left;">0.007</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Total ED (&lt;= 5)</td>
+<td style="text-align: left;">All ratings (≤ 5)</td>
 <td style="text-align: left;">0.047 [−0.012, 0.107]</td>
 <td style="text-align: left;">0.005</td>
 <td style="text-align: left;">0.035 [−0.041, 0.112]</td>

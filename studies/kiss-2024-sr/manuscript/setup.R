@@ -92,26 +92,26 @@ tbl_main_plan <- function() {
     `Assumption tested` = c(
       "Music's effect is uniform across participants",
       "Repeated probes from one person are independent",
-      "Period fatigue or carryover does not bias the crossover contrast",
+      "Fatigue or carryover does not bias the crossover contrast",
       "Pooled paths reflect within-person change; 1–5 ratings have equal steps",
       "Concurrent ratings establish mood-before-alertness order",
       "Arithmetic means in 100–5,000 ms represent response speed",
-      "Additional external distraction occurs at low alertness"
+      "Added external distraction occurs at low alertness"
     ),
     `Analytical change` = c(
-      "Add a by-participant random music slope (and jackknife cross-check)",
-      "Resample whole participants rather than single probe rows",
+      "Add a by-participant random music slope; leave-one-participant-out cross-check",
+      "Resample whole participants, not single probes",
       "Add a fixed session-period term; compare groups in the first session only",
       "Separate participant means from deviations; model rating levels as categories",
       "Test paired serial-order differences and lag-one within-block regressions",
-      "Cap pauses at 5,000 ms, tighten cutoffs, use log time or speed, or add no-go times",
+      "Cap pauses at 5,000 ms, tighten cut-offs, use log time or speed, or add no-go times",
       "Compare paired participant proportions of distraction at or below each rating"
     ),
     Role = c(
-      "Primary reanalysis",
-      "Primary reanalysis",
-      "Primary reanalysis / Diagnostic",
-      "Primary reanalysis",
+      "Primary",
+      "Primary",
+      "Primary; diagnostic",
+      "Primary",
       "Diagnostic",
       "Sensitivity",
       "Diagnostic"
@@ -121,83 +121,49 @@ tbl_main_plan <- function() {
   )
 }
 
-# ---- Main-text Table 2: comparisons not shown in Figures 1-2 ----
-tbl_main_comparisons <- function() {
+# ---- Main-text Table 2: reaction-time advantage under alternative summaries (ms) ----
+tbl_main_rt <- function() {
   r6 <- function(cell) fmt_est_brackets(t1_val("T1-06", cell, "alternative", "estimate"),
                                         t1_val("T1-06", cell, "alternative", "ci"), 2L)
   r6_anc <- function(cell) fmt_est_brackets(t1_val("T1-06", cell, "anchor", "estimate"),
                                             t1_val("T1-06", cell, "anchor", "ci"), 2L)
-  r8_p1 <- function(cell) fmt_est_brackets(t1_val("T1-08", cell, "alternative", "estimate"),
-                                           t1_val("T1-08", cell, "alternative", "ci"), 3L)
-  r8_cr <- function(cell) fmt_est_brackets(t1_val("T1-08", cell, "crossover", "estimate"),
-                                           t1_val("T1-08", cell, "crossover", "ci"), 3L)
+  cells <- c("rt_cap5000", "rt_cut3000", "rt_cut2000", "rt_log", "rt_speed", "rt_allresp")
+  data.frame(
+    `Reaction-time summary` = c(
+      "Mean, 100–5,000 ms (published rule)",
+      "Pauses above 5,000 ms kept, counted as 5,000 ms",
+      "Upper cut-off 3,000 ms",
+      "Upper cut-off 2,000 ms",
+      "Log-transformed times",
+      "Response speed (1,000/RT)",
+      "Timed no-go responses included"
+    ),
+    `Experiment 1` = c(r6_anc("e1_rt_cap5000"), vapply(paste0("e1_", cells), r6, character(1))),
+    `Experiment 2` = c(r6_anc("e2_rt_cap5000"), vapply(paste0("e2_", cells), r6, character(1))),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+}
+
+# ---- Main-text Table 3: lagged relationships between consecutive probes ----
+tbl_main_lagged <- function() {
   r5_cl <- function(exp_id, part) fmt_est_brackets(t1_val("T1-05", paste0(exp_id, "_crosslag"), part, "estimate"),
                                                    t1_val("T1-05", paste0(exp_id, "_crosslag"), part, "ci"), 3L)
   r5_lag <- function(exp_id, part) fmt_est_brackets(t1_val("T1-05", paste0(exp_id, "_lag_arousal_mwtf"), part, "estimate"),
                                                     t1_val("T1-05", paste0(exp_id, "_lag_arousal_mwtf"), part, "ci"), 3L)
-
+  one_exp <- function(e) c(r5_cl(e, "ma"), r5_cl(e, "am"), r5_cl(e, "alternative"),
+                           r5_lag(e, "alternative"), r5_lag(e, "reverse"))
   data.frame(
-    Comparison = c(
-      "Reaction time: original-style mean (100–5,000 ms)",
-      "Reaction time: pauses above 5,000 ms capped",
-      "Reaction time: upper cutoff 3,000 ms",
-      "Reaction time: upper cutoff 2,000 ms",
-      "Reaction time: log-transformed (ms equivalent)",
-      "Reaction time: response speed (1,000/RT, ms equivalent)",
-      "Reaction time: including timed no-go responses",
-      "Task-focus: first session only (between-participant)",
-      "Task-focus: full crossover (paired participant scale)",
-      "External distraction: first session only (between-participant)",
-      "External distraction: full crossover (paired participant scale)",
-      "Lagged ratings: prior mood predicting alertness",
-      "Lagged ratings: prior alertness predicting mood",
-      "Lagged ratings: asymmetry (mood-first minus alertness-first)",
-      "Forward lag: prior alertness predicting task-focus vs wandering",
-      "Reverse lag: prior task-focus vs wandering predicting alertness"
+    `Earlier probe predicting the next probe` = c(
+      "Mood predicting alertness",
+      "Alertness predicting mood",
+      "Difference between the two slopes above",
+      "Alertness predicting task-focus rather than mind-wandering",
+      "Task-focus rather than mind-wandering predicting alertness"
     ),
-    Unit = c(
-      rep("ms", 7),
-      rep("Proportion", 4),
-      rep("Std. slope", 3),
-      "Log-odds",
-      "Rating pts"
-    ),
-    `Experiment 1` = c(
-      r6_anc("e1_rt_cap5000"),
-      r6("e1_rt_cap5000"),
-      r6("e1_rt_cut3000"),
-      r6("e1_rt_cut2000"),
-      r6("e1_rt_log"),
-      r6("e1_rt_speed"),
-      r6("e1_rt_allresp"),
-      r8_p1("e1_p1_tf"),
-      r8_cr("e1_p1_tf"),
-      r8_p1("e1_p1_ed"),
-      r8_cr("e1_p1_ed"),
-      r5_cl("e1", "ma"),
-      r5_cl("e1", "am"),
-      r5_cl("e1", "alternative"),
-      r5_lag("e1", "alternative"),
-      r5_lag("e1", "reverse")
-    ),
-    `Experiment 2` = c(
-      r6_anc("e2_rt_cap5000"),
-      r6("e2_rt_cap5000"),
-      r6("e2_rt_cut3000"),
-      r6("e2_rt_cut2000"),
-      r6("e2_rt_log"),
-      r6("e2_rt_speed"),
-      r6("e2_rt_allresp"),
-      r8_p1("e2_p1_tf"),
-      r8_cr("e2_p1_tf"),
-      r8_p1("e2_p1_ed"),
-      r8_cr("e2_p1_ed"),
-      r5_cl("e2", "ma"),
-      r5_cl("e2", "am"),
-      r5_cl("e2", "alternative"),
-      r5_lag("e2", "alternative"),
-      r5_lag("e2", "reverse")
-    ),
+    Scale = c(rep("Standardised slope", 3), "Log-odds", "Rating points"),
+    `Experiment 1` = one_exp("e1"),
+    `Experiment 2` = one_exp("e2"),
     check.names = FALSE,
     stringsAsFactors = FALSE
   )
@@ -620,7 +586,7 @@ tbl_s_order_contrasts <- function() {
 
 tbl_s_ed_alertness <- function() {
   cuts <- 1:5
-  labels <- c("Alertness <= 1", "Alertness <= 2", "Alertness <= 3", "Alertness <= 4", "Total ED (<= 5)")
+  labels <- c("Alertness ≤ 1", "Alertness ≤ 2", "Alertness ≤ 3", "Alertness ≤ 4", "All ratings (≤ 5)")
   d1 <- unlist(t1_top("T1-07", "disjoint_by_rating", "e1"))
   d2 <- unlist(t1_top("T1-07", "disjoint_by_rating", "e2"))
   get_ci <- function(exp_id, k) {
