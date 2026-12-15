@@ -47,7 +47,7 @@ Registration record for the pre-registered robustness plan.
 
 ## Identifier Crosswalk and Formal Scorecard
 
-@stbl-crosswalk maps every plain-English reanalysis name used in the main manuscript (Table 1) to its internal check identifier, target claims, role, methodological standing, estimand relation, and blinding status. @stbl-summary gives the formal claim-level scorecard, @stbl-claims lists the focal claims and combination logic, @stbl-checks lists the full registered check specifications, and @stbl-choices records the Axis B position on each contested original choice before and after viewing results.
+@stbl-crosswalk maps every plain-English reanalysis name used in the main manuscript (Table 1) to its internal check identifier, target claims, role, methodological standing, estimand relation, and blinding status. @stbl-summary gives the formal claim-level scorecard, @stbl-claims restores the three verbatim claim extracts with locators alongside their scorecard summaries and combination logic, @stbl-checks summarises the registered checks (full operational specifications appear in Section C), and @stbl-choices records the Axis B position and registered alternative on each contested original choice before and after viewing results.
 
 ```{=typst}
 #set page(flipped: true)
@@ -71,10 +71,10 @@ Formal claim-level scorecard: computational reproduction of focal targets, regis
 
 ::: {#stbl-claims}
 ```{r}
-show_table(tbl_claims())
+show_table(tbl_claims_supp())
 ```
 
-Focal claims, source locations (PDF page of the published article; journal page equals PDF page plus 1,286), and combination logic. <!-- allow-num: 1,286 -->
+Focal claims: verbatim extracts with journal and PDF locators (journal page equals PDF page plus 1,286), scorecard summaries, and combination logic. <!-- allow-num: 1,286 -->
 :::
 
 ::: {#stbl-checks}
@@ -82,15 +82,15 @@ Focal claims, source locations (PDF page of the published article; journal page 
 show_table(tbl_checks())
 ```
 
-Full specification of registered checks, standing, estimand relation, and blinding status.
+Summary of registered checks, standing, estimand relation, and blinding status (full operational specifications appear in Section C).
 :::
 
 ::: {#stbl-choices}
 ```{r}
-show_table(tbl_choices())
+show_table(tbl_choices_supp())
 ```
 
-Positions on contested original choices before and after results (Axis B).
+Positions and registered alternatives for contested original choices before and after results (Axis B).
 :::
 
 ```{=typst}
@@ -103,7 +103,7 @@ Positions on contested original choices before and after results (Axis B).
 
 Both primary analysis notebooks ran in R (`r .b()$state$original_lang` anchor mode: `r anchor_mode()`; reproduction scope: `r repro_scope()`), with `r fmt_int(repro_unavailable("paper_vs_anchor"))` restricted or unavailable targets out of `r fmt_int(repro_count("computable", "paper_vs_anchor"))` reported values extracted from @wald2024gender. Against the published article, the original-code rerun matched `r fmt_int(repro_count("Exact", "paper_vs_anchor"))` of `r fmt_int(repro_count("computable", "paper_vs_anchor"))` targets within tolerance (`r fmt_int(repro_numerical_printed("paper_vs_anchor"))` exact to printed precision and `r fmt_int(repro_exact_mcse("paper_vs_anchor"))` unseeded bootstrap mediation statistics within Monte Carlo tolerance; `r fmt_int(repro_diagnostic_flagged("paper_vs_anchor"))` diagnostic-flagged), with `r fmt_int(repro_count("Material discrepancy", "paper_vs_anchor"))` non-focal material discrepancy (the descriptive Figure 2 lower boundary: printed `r orig_val("s1_fig2_close_exp_lo")` vs. reproduced `r fmt_int(anchor_val("s1_fig2_close_exp_lo"))`; see Ticket T2-01 in Section D). The independent clean-room recode likewise matched `r fmt_int(repro_count("Exact", "paper_vs_recode"))` of `r fmt_int(repro_count("computable", "paper_vs_recode"))` targets within tolerance (`r fmt_int(repro_numerical_printed("paper_vs_recode"))` printed-exact, `r fmt_int(repro_exact_mcse("paper_vs_recode"))` within Monte Carlo tolerance, and the same `r fmt_int(repro_count("Material discrepancy", "paper_vs_recode"))` Figure 2 discrepancy). Across focal-claim targets specifically, `r fmt_int(claim_field("C1", "axis_a", "Exact"))` of `r fmt_int(claim_field("C1", "axis_a", "computable"))` targets for C1, `r fmt_int(claim_field("C2", "axis_a", "Exact"))` of `r fmt_int(claim_field("C2", "axis_a", "computable"))` for C2, and `r fmt_int(claim_field("C3", "axis_a", "Exact"))` of `r fmt_int(claim_field("C3", "axis_a", "computable"))` for C3 reproduced within tolerance.
 
-Between the original-code rerun and the independent recode, `r fmt_int(repro_count("Exact", "anchor_vs_recode"))` of `r fmt_int(repro_count("computable", "anchor_vs_recode"))` targets agreed within tolerance; the `r fmt_int(repro_count("Not reproducible", "anchor_vs_recode"))` method-tag flags on the mediation point estimates (`r fmt_num(t2_val("T2-02", "self", "method_only", "difference"), 9)` maximum difference) and `r fmt_int(repro_count("Material discrepancy", "anchor_vs_recode"))` bootstrap-endpoint discrepancies (`norm` vs. `perc` interval type) were resolved by Ticket T2-02.
+Between the original-code rerun and the independent recode, `r fmt_int(repro_count("Exact", "anchor_vs_recode"))` of `r fmt_int(repro_count("computable", "anchor_vs_recode"))` targets agreed within tolerance; the `r fmt_int(repro_count("Not reproducible", "anchor_vs_recode"))` method-tag flags on the mediation point estimates (`r fmt_num(t2_val("T2-02", "self", "method_only", "difference"), 9)` maximum difference) and `r fmt_int(repro_count("Material discrepancy", "anchor_vs_recode"))` bootstrap-endpoint discrepancies (`norm` vs. `perc` interval type) were resolved by Ticket T2-02. @stbl-concordance displays all three comparison columns, distinguishes printed-precision matches (`Exact`) from Monte Carlo simulation-toleranced matches (`Exact (MCSE)`), and ties each attributed cause to its triggering comparison and retrospective ticket (T2-01 or T2-02) while retaining the original classifications.
 
 Concordance rules follow `rubrics/verdict_calibration.md`. Counts require exact equality. Printed deterministic values match as `Exact` when within half a printed unit ($\pm 0.5 \times 10^{-d}$ for $d$ printed decimals) or satisfying a printed inequality. Two deterministic implementations agree within $\max(10^{-10}, 10^{-8}\max(|a|, |b|))$ for closed-form estimators and $\max(10^{-3}|a|, 0.01 \times \text{SE})$ for iterative estimators. Stochastic bootstrap values agree within $3\sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}$ between runs, plus half a printed unit against the published article. <!-- allow-num: 0.5 10 -10 -8 -3 0.01 1 2 3 -->
 
@@ -138,7 +138,7 @@ Line-by-line mapping of the released Study 1 Figure 3 Stata script to R.
 show_table(tbl_concordance_clean())
 ```
 
-Value-by-value concordance of all reported targets against the original-code rerun and the independent clean-room recode.
+Value-by-value concordance of all reported targets across paper-versus-original, paper-versus-recode, and original-versus-recode comparisons.
 :::
 
 ```{=typst}
@@ -147,7 +147,9 @@ Value-by-value concordance of all reported targets against the original-code rer
 
 # C. Full Results, Diagnostics, and Operational Specifications {.unnumbered #sec-supp-results}
 
-@stbl-tier1 presents every comparison cell across all nine registered checks alongside its evidence route and computed mechanical label. @stbl-extra compiles the supplementary reported cells and diagnostics defined in `protocol/tier1_plan.md`, including the House-only decomposition of Supplement Table S4 (showing that the attenuation of the experience interaction in Table S4 is driven by restricting the sample to House members rather than adding the race control), alternative clustering covariances, alternative mediation scales, single-mediator and gender-specific factorial pathways, and question-order splits.
+@stbl-tier1 presents every scored comparison cell across all nine registered checks with labelled units, zero-crossing precision, evidence route, and computed mechanical label. All scored cells in @stbl-tier1 are oriented so that the originally claimed direction is positive (Study 1 `female_gap` is sign-reversed `−Female`, Study 2 `ind_self` and `imm_self` are sign-reversed negative self-expectations indirect effects, and `diff` / `imm_diff` are colleagues minus self), whereas @stbl-concordance and main-text Figure 1 display unreversed signs. For pathway-difference scoring cells (`T1-07` `diff_norm` and `T1-08` `imm_diff_norm`/`imm_diff_perc`), the reference interval width $w_0$ comes from the sign-reversed self indirect effect per the registered plan and is separated from inferential confidence intervals; `T1-08` factorial rows reference the pooled-contrast model solely as a descriptive scoring benchmark. Both `T1-04` cells failed the registered exact-key rebuild gate and are labelled unmistakably as diagnostic fits only (the repaired sensitivity appears in Section D, Ticket T2-03).
+
+@stbl-extra compiles all scalar supplementary cells and diagnostics specified in `protocol/tier1_plan.md`, including year-1 gaps, the House-only decomposition of Supplement Table S4 (showing attenuation stems from restricting to House members rather than adding the race control), alternative clustering covariances, link-scale coefficients for years 1–20 and even-year fixed effects (where the even-year link interaction remains positive, $p$ `r fmt_p(t1_root("T1-03", "models", "evenfe", "fxe", "p"))`, despite uncertain probability narrowing), diagnostic `T1-04` contrasts, `T1-05` broader-screen and choice outcomes, `T1-07` component intervals and scale sensitivities (noting that @wald2024gender already reported a four-item colleagues check excluding the voting item on p. 1304, note 12, to which this reproduction adds a direct pathway contrast, and that the skills sensitivity removes the parallel skills-and-experience item from both composites), `T1-08` colleagues' conditional paths and single-mediator models, and `T1-09` binary-choice and expectation-order contrasts. Structured registered blocks appear in @stbl-office-support (office support and `T1-04` movements), @stbl-cov-df (`T1-02` contrast-specific Satterthwaite degrees of freedom and covariance standard errors), @stbl-yearly-gaps (`T1-03` yearly probability gaps across years 1–20 and `T1-01` later derivatives), @stbl-s2-cells (`T1-05` coding counts and `T1-09` order-arm cell counts), and @stbl-ops (full operational specifications, interval families, gates, and fallback triggers). <!-- allow-num: 1 12 20 -->
 
 ```{=typst}
 #set page(flipped: true)
@@ -158,7 +160,7 @@ Value-by-value concordance of all reported targets against the original-code rer
 show_table(tbl_tier1_clean())
 ```
 
-Complete cell-level results for all nine registered checks.
+Complete cell-level scored results for all nine registered checks (oriented positive in the claimed direction; units and scoring benchmarks labelled).
 :::
 
 ::: {#stbl-extra}
@@ -166,7 +168,47 @@ Complete cell-level results for all nine registered checks.
 show_table(tbl_extra_diagnostics())
 ```
 
-Supplementary reported estimates and diagnostics across registered checks.
+Supplementary scalar estimates and diagnostics across registered checks.
+:::
+
+::: {#stbl-office-support}
+```{r}
+show_table(tbl_s1_office_support())
+```
+
+Sample support by office, gender, and experience period in Study 1 (T1-01) alongside diagnostic opportunity and shift movements under cleared early-bird flags (T1-04).
+:::
+
+::: {#stbl-cov-df}
+```{r}
+show_table(tbl_s1_cov_df())
+```
+
+Contrast-specific Satterthwaite degrees of freedom and Table A1 derivative standard errors across all six clustering covariances in Study 1 (T1-02).
+:::
+
+::: {#stbl-yearly-gaps}
+```{r}
+show_table(tbl_s1_yearly_gaps())
+```
+
+Yearly probability-scale gaps across years 1–20 (T1-03) and later-career link-scale slope differences across years 10–20 (T1-01) in Study 1. <!-- allow-num: 1 10 20 -->
+:::
+
+::: {#stbl-s2-cells}
+```{r}
+show_table(tbl_s2_cell_counts())
+```
+
+Cell counts for blinded free-response coding categories (T1-05) and randomised choice-order arms (T1-09) in Study 2.
+:::
+
+::: {#stbl-ops}
+```{r}
+show_table(tbl_ops_specs())
+```
+
+Operational specifications, interval families, selection gates, and fallback triggers across all nine registered checks.
 :::
 
 ```{=typst}
@@ -175,11 +217,11 @@ Supplementary reported estimates and diagnostics across registered checks.
 
 ## Diagnostics, Operational Specifications, and Unused Fallbacks
 
-All deterministic checks (T1-01, T1-02, T1-03, T1-06) converged without aliasing or boundary failures except two planned diagnostics. In T1-03, the primary four-degree-of-freedom natural cubic spline produced a tail interaction standard error of `r fmt_num(max(unlist(t1_root("T1-03", "primary_spline", "se"))), 2)` (exceeding the registered threshold of 10), triggering the registered fallback F1 (`splines::ns` with 3 degrees of freedom; maximum standard error `r fmt_num(t1_root("T1-03", "models", "spline", "max_se"), 2)`, joint Wald $\chi^2(3) =$ `r fmt_num(t1_root("T1-03", "models", "spline", "joint_wald", "chisq"), 2)`, $p$ `r fmt_p(t1_root("T1-03", "models", "spline", "joint_wald", "p"))`). In T1-04, rebuilding the panel from the four source tables matched the expected row count (`r fmt_int(t1_root("T1-04", "n_rows"))`) and name count (`r fmt_int(anchor_val("s1_n_riskpool"))`) but failed the strict exact-key gate on `r fmt_int(t1_root("T1-04", "unmatched_released"))` rows from `r fmt_int(t1_root("T1-04", "unmatched_names"))` officeholder whose name contained a UTF-8 nonbreaking space stripped by R 4.5.3 punctuation handling; with no registered fallback, both T1-04 cells were marked infeasible (`failed_diagnostics`) and investigated separately in Ticket T2-03. <!-- allow-num: 10 2 3 8 4.5.3 -->
+All deterministic checks (T1-01, T1-02, T1-03, T1-06) converged without aliasing or boundary failures except two planned diagnostics. In T1-03, the primary four-degree-of-freedom natural cubic spline converged but produced a tail interaction standard error of `r fmt_num(max(unlist(t1_root("T1-03", "primary_spline", "se"))), 2)` (exceeding the registered threshold of 10), triggering the registered fallback F1 (`splines::ns` with 3 degrees of freedom; maximum standard error `r fmt_num(t1_root("T1-03", "models", "spline", "max_se"), 2)`, joint Wald $\chi^2(3) =$ `r fmt_num(t1_root("T1-03", "models", "spline", "joint_wald", "chisq"), 2)`, $p$ `r fmt_p(t1_root("T1-03", "models", "spline", "joint_wald", "p"))`). In T1-04, rebuilding the panel from the four source tables matched the expected row count (`r fmt_int(t1_root("T1-04", "n_rows"))`) and name count (`r fmt_int(anchor_val("s1_n_riskpool"))`) but failed the strict exact-key gate on `r fmt_int(t1_root("T1-04", "unmatched_released"))` rows from `r fmt_int(t1_root("T1-04", "unmatched_names"))` officeholder whose name contained a UTF-8 nonbreaking space stripped by R 4.5.3 punctuation handling; with no registered fallback, both T1-04 cells were marked infeasible (`failed_diagnostics`) and investigated separately in Ticket T2-03. <!-- allow-num: 10 2 3 8 4.5.3 -->
 
 In T1-02, state-level CR2 clustering with Satterthwaite degrees of freedom [@pustejovsky2018small] produced effective degrees of freedom ranging from `r fmt_num(t1_val("T1-02", "deriv_y09_state_cr2", "alternative", "df"), 2)` (year 9 derivative) to `r fmt_num(t1_val("T1-02", "fxe_state_cr2", "alternative", "df"), 2)` (linear interaction), while leaving point estimates identical to Model 1 (`max_abs_difference` = `r fmt_num(t1_root("T1-02", "max_abs_difference"), 1)`). Leave-one-runner-out refits across all `r fmt_int(t1_root("T1-02", "leave_one_runner_out", "n"))` female candidates changed the linear slope difference by at most `r fmt_num(t1_root("T1-02", "leave_one_runner_out", "largest_absolute_change"), 3)` (maximum p-value shift `r fmt_num(t1_root("T1-02", "leave_one_runner_out", "largest_absolute_p_change"), 4)`). <!-- allow-num: 9 1 -->
 
-In Study 2, all bootstrap checks (T1-05, T1-07, T1-08, T1-09) used `lavaan` 0.6-19 [@rosseel2012lavaan] with serial execution, `set.seed(89126)`, 5,000 draws, and zero failed or inadmissible draws across every fit. In T1-05, two independent blind coders classified all `r fmt_int(t1_root("T1-05", "n_rows"))` free responses in distinct random orders (hashes recorded before analysis) with complete agreement (`r fmt_int(t1_root("T1-05", "excluded_A"))` Category A nonsensical/bot-like, `r fmt_int(t1_root("T1-05", "excluded_A_or_B"))` Category B missing reason, and `r fmt_int(t1_root("T1-05", "n_rows") - t1_root("T1-05", "excluded_A_or_B"))` Category C compliant). In T1-06, bisection via `mvtnorm::pmvnorm` (`TVPACK`) calibrated the two-measure critical value $c =$ `r fmt_num(t1_root("T1-06", "critical"), 4)` at empirical paired-influence correlation $\rho =$ `r fmt_num(t1_root("T1-06", "rho"), 4)` with final probability error `r format(t1_root("T1-06", "probability_error"), digits = 3, scientific = TRUE)`. In T1-07, a 5,000-draw replicate under seed `r fmt_int(t1_root("T1-07", "replicate_seed"))` passed both seed-agreement and 20-block jackknife Monte Carlo resolution gates without triggering fallback F2 (50,000 draws). In T1-08, second-stage gender interactions were near zero for self-expectations (`r fmt_compact(t1_root("T1-08", "second_stage_moderation", "norm", "b1f", "estimate"), t1_root("T1-08", "second_stage_moderation", "norm", "b1f", "ci"), 3)`) and colleagues' expectations (`r fmt_compact(t1_root("T1-08", "second_stage_moderation", "norm", "b2f", "estimate"), t1_root("T1-08", "second_stage_moderation", "norm", "b2f", "ci"), 3)`), and the within-cell-slope bridging check reproduced the pooled contrast pathway (`r fmt_compact_pp(t1_root("T1-08", "bridging_contrast_times_within_cell_slope", "perc", "diff", "estimate"), t1_root("T1-08", "bridging_contrast_times_within_cell_slope", "perc", "diff", "ci"), 1)` percentage points). Unused fallbacks (T1-01 F1, T1-02 F1, T1-05 F1–F2, T1-06 F1, T1-07 F1–F2, T1-08 F1, T1-09 F1) were never triggered. As noted in the Step 4B audit (`review/step4_code_audit.md`), internal cross-checks verify coding and differentiation consistency rather than independent upstream estimator implementations. <!-- allow-num: 0.6-19 89126 5,000 20 50,000 -->
+In Study 2, all bootstrap checks (T1-05, T1-07, T1-08, T1-09) used `lavaan` 0.6-19 [@rosseel2012lavaan] with serial execution, `set.seed(89126)`, 5,000 draws, and zero failed or inadmissible draws across every fit. In T1-05, two independent blind language-model coders classified all `r fmt_int(t1_root("T1-05", "n_rows"))` free responses in distinct random orders (hashes recorded before analysis) with complete agreement (`r fmt_int(t1_root("T1-05", "excluded_A"))` Category A nonsensical/bot-like, `r fmt_int(t1_root("T1-05", "excluded_A_or_B"))` Category B missing reason, and `r fmt_int(t1_root("T1-05", "n_rows") - t1_root("T1-05", "excluded_A_or_B"))` Category C compliant); because neither coder assigned Category A, Cohen's $\kappa$ for Category A is undefined and no adjudication was needed. In T1-06, bisection via `mvtnorm::pmvnorm` (`TVPACK`) calibrated the two-measure normal critical value $c =$ `r fmt_num(t1_root("T1-06", "critical"), 4)` (and rating $t(409)$ equivalent `r fmt_num(qt(pnorm(t1_root("T1-06", "critical")), 409), 4)`) at empirical paired-influence correlation $\rho =$ `r fmt_num(t1_root("T1-06", "rho"), 4)` with final probability error `r format(t1_root("T1-06", "probability_error"), digits = 3, scientific = TRUE)`. In T1-07, a 5,000-draw replicate under seed `r fmt_int(t1_root("T1-07", "replicate_seed"))` passed both seed-agreement and 20-block jackknife Monte Carlo resolution gates without triggering fallback F2 (50,000 draws). In T1-08, second-stage gender interactions were near zero for self-expectations (`r fmt_compact(t1_root("T1-08", "second_stage_moderation", "norm", "b1f", "estimate"), t1_root("T1-08", "second_stage_moderation", "norm", "b1f", "ci"), 3)`) and colleagues' expectations (`r fmt_compact(t1_root("T1-08", "second_stage_moderation", "norm", "b2f", "estimate"), t1_root("T1-08", "second_stage_moderation", "norm", "b2f", "ci"), 3)`), and the within-cell-slope bridging check (95% percentile bootstrap intervals) reproduced both the pooled self-expectations pathway (`r fmt_compact_pp(t1_root("T1-08", "bridging_contrast_times_within_cell_slope", "perc", "self", "estimate"), t1_root("T1-08", "bridging_contrast_times_within_cell_slope", "perc", "self", "ci"), 1)` percentage points) and the colleagues-minus-self pathway difference (`r fmt_compact_pp(t1_root("T1-08", "bridging_contrast_times_within_cell_slope", "perc", "diff", "estimate"), t1_root("T1-08", "bridging_contrast_times_within_cell_slope", "perc", "diff", "ci"), 1)` percentage points). Unused fallbacks (T1-01 F1, T1-02 F1, T1-05 F1–F2, T1-06 F1, T1-07 F1–F2, T1-08 F1, T1-09 F1) were never triggered. As noted in the Step 4B audit (`review/step4_code_audit.md`), internal cross-checks verify coding and differentiation consistency rather than independent upstream estimator implementations. <!-- allow-num: 0.6-19 89126 5,000 100 409 20 50,000 -->
 
 # D. Retrospective Diagnostics and Post-Lock Triage {.unnumbered #sec-supp-tier2}
 
@@ -201,7 +243,7 @@ Retrospective diagnostic tickets opened after plan registration.
 #set page(flipped: false)
 ```
 
-Ticket T2-01 confirmed that the authors' `cut` specification places year 5 inside quintile 2 (years 3–5, `n` = `r fmt_int(t2_group_n(2))`) and starts quintile 3 at year 6 (years 6–8, `n` = `r fmt_int(t2_group_n(3))`), matching the released quintile variable on all rows; including year 5 in quintile 3 shifts the men-minus-women rate difference by `r fmt_pp(t2_val("T2-01", "expanded_minus_original", "estimate"), 2)` percentage points ($p$ `r fmt_p(t2_val("T2-01", "expanded_minus_original", "p"))`). Ticket T2-02 confirmed that matching the method tag (`iterative`) reclassifies both mediation point estimates as `Exact` (maximum difference `r format(max(t2_val("T2-02", "self", "method_only", "difference"), t2_val("T2-02", "other", "method_only", "difference")), digits = 3, scientific = TRUE)`) and computing normal intervals on the saved recode draws brings both flagged endpoints within tolerance. Ticket T2-03 restored the single nonbreaking-space name across `r fmt_int(t2_val("T2-03", "affected_keys"))` rows, passing every rebuild gate (maximum anchor difference `r format(t2_val("T2-03", "fits", "anchor", "max_change_in_estimate_or_limits"), digits = 3, scientific = TRUE)`): retaining flagged early-bird years yields an early gap of `r fmt_est_ci(t2_val("T2-03", "fits", "eb0", "corrected", "female_gap", "estimate"), t2_val("T2-03", "fits", "eb0", "corrected", "female_gap", "ci"))` and slope difference of `r fmt_est_ci(t2_val("T2-03", "fits", "eb0", "corrected", "fxe", "estimate"), t2_val("T2-03", "fits", "eb0", "corrected", "fxe", "ci"))`, and counting all service years yields an early gap of `r fmt_est_ci(t2_val("T2-03", "fits", "clock_all_service", "corrected", "female_gap", "estimate"), t2_val("T2-03", "fits", "clock_all_service", "corrected", "female_gap", "ci"))` and slope difference of `r fmt_est_ci(t2_val("T2-03", "fits", "clock_all_service", "corrected", "fxe", "estimate"), t2_val("T2-03", "fits", "clock_all_service", "corrected", "fxe", "ci"))`. Ticket T2-04 confirmed the `marginaleffects` 0.23.0 `avg_predictions` argument-forwarding bug: restoring `numderiv` lowered the maximum relative cross-check error from `r format(t2_val("T2-04", "pre_workaround", "max_relative_error"), digits = 3, scientific = TRUE)` (`r fmt_int(t2_val("T2-04", "pre_workaround", "failed_cells"))` failing cells) to `r format(t2_val("T2-04", "post_workaround", "max_relative_error"), digits = 3, scientific = TRUE)` (`r fmt_int(t2_val("T2-04", "post_workaround", "failed_cells"))` failing cells) with zero change to any evaluated estimate, standard error, or confidence interval. <!-- allow-num: 2 3 5 6 8 0.23.0 -->
+Ticket T2-01 investigated the non-focal descriptive discrepancy in Study 1's unadjusted Figure 2 prose (p. 1294), which describes women's and men's candidacy rates roughly crossing in a 5–8 experience-year bin without dating continuous parity from year 5. The authors' `cut` specification uses right-closed intervals that place year `r orig_val("s1_fig2_close_exp_lo")` inside quintile 2 (years 3–5, `n` = `r fmt_int(t2_group_n(2))`) and start quintile 3 at year `r fmt_int(anchor_val("s1_fig2_close_exp_lo"))` (years 6–8, `n` = `r fmt_int(t2_group_n(3))`), matching the released quintile variable on all rows. Retrospectively including year 5 in quintile 3 (years 5–8) shifts the unadjusted men-minus-women candidacy rate difference by `r fmt_pp(t2_val("T2-01", "expanded_minus_original", "estimate"), 2)` percentage points ($p$ `r fmt_p(t2_val("T2-01", "expanded_minus_original", "p"))`). Ticket T2-02 confirmed that matching the method tag (`iterative`) reclassifies both mediation point estimates as `Exact` (maximum difference `r format(max(t2_val("T2-02", "self", "method_only", "difference"), t2_val("T2-02", "other", "method_only", "difference")), digits = 3, scientific = TRUE)`) and computing normal intervals on the saved recode draws brings both flagged endpoints within tolerance. Ticket T2-03 restored the single nonbreaking-space name across `r fmt_int(t2_val("T2-03", "affected_keys"))` rows, passing every rebuild gate (maximum anchor difference `r format(t2_val("T2-03", "fits", "anchor", "max_change_in_estimate_or_limits"), digits = 3, scientific = TRUE)`): retaining flagged early-bird years yields a zero-service gender coefficient of `r fmt_est_ci(t2_val("T2-03", "fits", "eb0", "corrected", "female_gap", "estimate"), t2_val("T2-03", "fits", "eb0", "corrected", "female_gap", "ci"))` and linear interaction of `r fmt_est_ci(t2_val("T2-03", "fits", "eb0", "corrected", "fxe", "estimate"), t2_val("T2-03", "fits", "eb0", "corrected", "fxe", "ci"))`, and counting all service years yields a zero-service gender coefficient of `r fmt_est_ci(t2_val("T2-03", "fits", "clock_all_service", "corrected", "female_gap", "estimate"), t2_val("T2-03", "fits", "clock_all_service", "corrected", "female_gap", "ci"))` and linear interaction of `r fmt_est_ci(t2_val("T2-03", "fits", "clock_all_service", "corrected", "fxe", "estimate"), t2_val("T2-03", "fits", "clock_all_service", "corrected", "fxe", "ci"))`. Ticket T2-04 confirmed the `marginaleffects` 0.23.0 `avg_predictions` argument-forwarding bug: restoring `numderiv` lowered the maximum relative cross-check error from `r format(t2_val("T2-04", "pre_workaround", "max_relative_error"), digits = 3, scientific = TRUE)` (`r fmt_int(t2_val("T2-04", "pre_workaround", "failed_cells"))` failing cells) to `r format(t2_val("T2-04", "post_workaround", "max_relative_error"), digits = 3, scientific = TRUE)` (`r fmt_int(t2_val("T2-04", "post_workaround", "failed_cells"))` failing cells) with zero change to any evaluated estimate, standard error, or confidence interval. <!-- allow-num: 2 3 5 6 8 0.23.0 -->
 
 Post-lock external candidate triage reviewed `PX-01` (factorial and single-mediator models on binary choice) and confirmed that independently registered check T1-08 already executed and reported all three requested models, so no separate retrospective ticket was required. <!-- allow-num: 01 -->
 
@@ -209,7 +251,7 @@ Post-lock external candidate triage reviewed `PX-01` (factorial and single-media
 
 Prior to registration, an independent paper-only external review (ReviScope engine `r reviscope_val("engine")`) was executed against the published article, online supplement, and preregistration. The review finished with status `r reviscope_val("status")` because the editorial synthesis stage failed at start with zero tool calls. An independent blinding auditor (`r reviscope_val("audit", "auditor")`) inspected all `r fmt_int(reviscope_val("audit", "tool_calls"))` recorded tool calls across 50 stages: zero stages accessed prior published critiques or retrieved Open Science Framework data or code files, leaving 16 of 17 eligible methodological findings classified as outcome-blind (10 admitted to pre-lock planning as `X-01` through `X-10`, 6 excluded beyond the candidate cap) and `r fmt_int(length(reviscope_val("postlock_candidates")))` finding (`PX-01`, regarding the preregistered factorial mediation) classified as ambiguous and excluded from pre-lock planning because one web-search query returned the Open Science Framework project URL with a truncated preview snippet. `intake/prior_knowledge.md` (summarising @akhtar2026comment) was available pre-lock (`blind_to_prior` = `r as.character(.b()$state$blind_to_prior)`) and informed T1-03, which is accordingly marked prior-informed and kept separate from claim verdicts. <!-- allow-num: 50 16 17 10 6 01 -->
 
-@stbl-origin attributes every registered check to its planning memos and external candidates, @stbl-considered lists proposals considered and not run, and @stbl-dissent records planning disagreements and their resolutions.
+@stbl-origin attributes every registered check to its planning memos and external candidates, @stbl-considered preserves the pre-registration rationales for proposals considered and not run (adding clarifying notes where a planning rationale goes beyond what was tested or stated verbatim in AsPredicted #89126), and @stbl-dissent records planning disagreements and their resolutions. <!-- allow-num: 89126 -->
 
 ::: {#stbl-origin}
 ```{r}
@@ -245,7 +287,7 @@ Recorded planning disagreements and resolutions.
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
-All statistical analyses ran under R 4.5.3 on Ubuntu 24.04.4 LTS (x86_64, OpenBLAS 0.3.26, `r fmt_int(.b()$state$host$cores)` CPU cores, `r fmt_num(.b()$state$host$ram_gib, 1)` GiB RAM) using a pinned `renv` library of 271 locked namespaces (`env/renv.lock`). <!-- allow-num: 4.5.3 24.04.4 0.3.26 271 --> Report rendering used Quarto `r .b()$state$host$tools$quarto`, Typst `r .b()$state$host$tools$typst`, and the separate pinned report library (`env/render`). @stbl-models details every AI model, provider, effort setting, and CRediT contribution by pipeline role; @stbl-credit aggregates CRediT contributions by model; and @stbl-packages lists the pinned analysis packages.
+All statistical analyses ran under R 4.5.3 on Ubuntu 24.04.4 LTS (x86_64, OpenBLAS 0.3.26, `r fmt_int(.b()$state$host$cores)` CPU cores, `r fmt_num(.b()$state$host$ram_gib, 1)` GiB RAM) using a pinned `renv` library of 271 locked namespaces (`env/renv.lock`). <!-- allow-num: 4.5.3 24.04.4 0.3.26 271 --> Report rendering used Quarto `r .b()$state$host$tools$quarto`, Typst `r .b()$state$host$tools$typst`, and the separate pinned report library (`env/render`). @stbl-models details every AI model, provider, effort setting, completion status, and CRediT contribution by pipeline role, distinguishing completed work (including the two blinded language-model coding instances documented in `analysis/03_tier1/coding/README.md`) from planned subsequent editing, packaging, and cold-replay roles; @stbl-credit aggregates completed and planned CRediT contributions by model (human scholarly review and sign-off remain separate); and @stbl-packages lists the pinned analysis packages.
 
 ```{=typst}
 #set page(flipped: true)
@@ -253,18 +295,18 @@ All statistical analyses ran under R 4.5.3 on Ubuntu 24.04.4 LTS (x86_64, OpenBL
 
 ::: {#stbl-models}
 ```{r}
-show_table(tbl_models())
+show_table(tbl_models_supp())
 ```
 
-AI models, providers, effort settings, and CRediT contributions by pipeline role.
+AI models, providers, effort settings, completion status, and CRediT contributions by pipeline role (including blinded T1-05 coders).
 :::
 
 ::: {#stbl-credit}
 ```{r}
-show_table(tbl_credit())
+show_table(tbl_credit_supp())
 ```
 
-CRediT contributions aggregated by AI model.
+Completed CRediT contributions and planned subsequent roles aggregated by AI model.
 :::
 
 ```{=typst}

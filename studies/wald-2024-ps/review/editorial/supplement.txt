@@ -78,7 +78,7 @@ Release published (UTC)
 
 Identifier Crosswalk and Formal Scorecard
 
-Table S2 maps every plain-English reanalysis name used in the main manuscript (Table 1) to its internal check identifier, target claims, role, methodological standing, estimand relation, and blinding status. Table S3 gives the formal claim-level scorecard, Table S4 lists the focal claims and combination logic, Table S5 lists the full registered check specifications, and Table S6 records the Axis B position on each contested original choice before and after viewing results.
+Table S2 maps every plain-English reanalysis name used in the main manuscript (Table 1) to its internal check identifier, target claims, role, methodological standing, estimand relation, and blinding status. Table S3 gives the formal claim-level scorecard, Table S4 restores the three verbatim claim extracts with locators alongside their scorecard summaries and combination logic, Table S5 summarises the registered checks (full operational specifications appear in Section C), and Table S6 records the Axis B position and registered alternative on each contested original choice before and after viewing results.
 
 Table S2: Crosswalk mapping plain main-text reanalysis names to internal check identifiers, claims, roles, standing, estimand relations, and blinding status.
 
@@ -264,41 +264,41 @@ Qualified
 
 Withstood 1 of 1 core check: the claim that self-expectations mattered more rests on one significant and one non-significant indirect effect, with no test of their difference. Not testable here: Expectations were measured, not manipulated, so no design feature rules out a common cause of expectations and choice; That others’ expectations carried no indirect effect is an absence statement, and no informed smallest effect of interest or defended prior exists for the indirect effect; Exclusions before the 430-row export and repeat participation cannot be checked, because no recruitment log is released, IP addresses and coordinates are redacted and platform IDs are empty. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
 
-Table S4: Focal claims, source locations (PDF page of the published article; journal page equals PDF page plus 1,286), and combination logic. 
+Table S4: Focal claims: verbatim extracts with journal and PDF locators (journal page equals PDF page plus 1,286), scorecard summaries, and combination logic. 
 
 Claim
 
-What was claimed
+Verbatim extract
 
-Location
+Scorecard summary
 
 How its parts combine
 
 C1
 
-Among sitting officeholders eligible to run for U.S. senator or governor, women early in their careers were less likely than men to run for the first time, and each year of experience raised the chance of running more for women, so the gap closed.
+“As predicted, among those with little political experience, women were less likely than men to run for higher office, but experience closed this gender gap.” (p. 1287; PDF p. 1)
 
-p. 1
+Among sitting officeholders eligible to run for U.S. senator or governor, women early in their careers were less likely than men to run for the first time, and each year of experience raised the chance of running more for women, so the gap closed.
 
 Holds if, in the cloglog model, the Female coefficient is negative, the Female x Experience coefficient is positive, and the women-minus-men derivative difference is positive in each of years 1 to 9. All parts are required. Closure at higher experience is an absence statement and is not tested.
 
 C2
 
-In a vignette experiment with employed U.S. adults, low stated experience reduced women’s but not men’s willingness to run for a department-head role, and women and men did not differ at high experience.
+“More importantly—and replicating our findings from Study 1—there was a significant Experience Condition × Participant Gender interaction, F(1, 409) = 4.64, p = .032, ηp2 = .01 (see Fig. 4).” (p. 1300; PDF p. 14)
 
-p. 14
+In a vignette experiment with employed U.S. adults, low stated experience reduced women’s but not men’s willingness to run for a department-head role, and women and men did not differ at high experience.
 
 Holds if the experience x gender interaction on the 1 to 5 likelihood rating is in the predicted direction. The pooled contrast of low-experience women against the other three cells cannot carry the claim alone, because two main effects produce it without an interaction. Parity at high experience is an absence statement and is not tested.
 
 C3
 
-Low-experience women were less willing to run because they expected less success for themselves, and this pathway mattered more than what they believed colleagues expected.
+“Study 2 found that women’s self-expectations—more than their beliefs about others’ expectations of their abilities—drove their decisions in our experiment.” (p. 1301; PDF p. 15)
 
-p. 15
+Low-experience women were less willing to run because they expected less success for themselves, and this pathway mattered more than what they believed colleagues expected.
 
 Holds if the contrast-code indirect effect through self-expectations is negative and the difference, others minus self, is positive. The label covers the contrast-code reading in the Results; the abstract’s moderated reading is reported separately by T1-08. That others’ expectations is not a mediator is an absence statement and is not tested.
 
-Table S5: Full specification of registered checks, standing, estimand relation, and blinding status.
+Table S5: Summary of registered checks, standing, estimand relation, and blinding status (full operational specifications appear in Section C).
 
 Check
 
@@ -440,13 +440,13 @@ diagnostic
 
 outcome blind
 
-Table S6: Positions on contested original choices before and after results (Axis B).
+Table S6: Positions and registered alternatives for contested original choices before and after results (Axis B).
 
 Choice
 
 Original choice
 
-Alternative
+Registered alternative
 
 Claims
 
@@ -460,7 +460,7 @@ B1
 
 One experience curve shared by all four risk-pool offices, with offices differing only in level
 
-add the three non-House office indicators multiplied by experience and by experience squared to Model 1 on the same 25,646 rows with Name clustering
+Office-specific linear and quadratic experience terms
 
 C1
 
@@ -474,7 +474,7 @@ B2
 
 Standard errors clustered on the person only
 
-replace the Name-clustered covariance with state clustering under CR2 and Satterthwaite degrees of freedom for the two coefficients and the nine derivative contrasts, leaving the fit and point estimates unchanged
+Clustering on state with a small-sample correction
 
 C1
 
@@ -488,7 +488,7 @@ B3
 
 A single quadratic in experience for both genders over 1 to 60 years
 
-evaluate the low-experience gap and its yearly narrowing on the probability scale from Model 1, from a natural spline, from the window with female events, and from the prior reanalysis’s failing specification
+A natural spline in experience, or the window in which women have events
 
 C1
 
@@ -502,7 +502,7 @@ B4
 
 Closure of the gap read from link-scale derivative differences and overlapping at-means intervals
 
-—
+A test of the probability difference itself
 
 C1
 
@@ -516,7 +516,7 @@ B5
 
 Imputed early-bird and lame-duck years dropped from eligibility and from the experience clock
 
-rebuild the panel from the source tables, set the remaining early-bird flags to zero, recompute service and refit Model 1
+Counting flagged executive starts as service and as opportunities
 
 C1
 
@@ -530,7 +530,7 @@ B6
 
 No free-response quality screen in the released Study 2 filter
 
-exclude responses that two blind coders and an adjudicator class as nonsensical or bot-like, then rerun every Study 2 analysis unchanged
+Applying the screen stated in the Methods and the preregistration
 
 C2, C3
 
@@ -544,7 +544,7 @@ B7
 
 Two registered decision measures each tested at its own 5% level
 
-replace the marginal 95% interval for the rating interaction with a simultaneous 95% interval for the pair of interaction tests, calibrated to their estimated correlation
+Simultaneous inference for the pair of interaction tests
 
 C2
 
@@ -558,7 +558,7 @@ B8
 
 A larger role for self-expectations inferred from one significant and one non-significant indirect effect
 
-add one defined parameter, the indirect effect through others’ expectations minus that through self-expectations, to the unchanged mediation model, read with the anchor’s normal-theory bootstrap interval
+A test of the difference between the two indirect effects
 
 C3
 
@@ -572,7 +572,7 @@ B9
 
 A contrast code (low-experience women against the other three cells) as the mediation predictor
 
-replace the contrast-code predictor with experience, gender and their product in every equation and estimate the index of moderated mediation for each mediator
+The registered factorial model with experience as predictor and gender as moderator
 
 C3
 
@@ -586,7 +586,7 @@ B10
 
 Study 2 estimates pooled over counterbalanced page orders
 
-estimate the mediation in the arm where expectations preceded the choice and the rating interaction in the arm where the choice preceded the expectation items
+Arm-specific estimates by measurement order
 
 C2, C3
 
@@ -600,7 +600,7 @@ B11
 
 Normal-theory bootstrap intervals for products of coefficients
 
-—
+Percentile bootstrap intervals
 
 C3
 
@@ -616,7 +616,7 @@ Concordance Summary and Tolerances
 
 Both primary analysis notebooks ran in R (r anchor mode: native; reproduction scope: full), with 0 restricted or unavailable targets out of 250 reported values extracted from Wald et al. (2024). Against the published article, the original-code rerun matched 249 of 250 targets within tolerance (245 exact to printed precision and 4 unseeded bootstrap mediation statistics within Monte Carlo tolerance; 0 diagnostic-flagged), with 1 non-focal material discrepancy (the descriptive Figure 2 lower boundary: printed 5 vs. reproduced 6; see Ticket T2-01 in Section D). The independent clean-room recode likewise matched 249 of 250 targets within tolerance (246 printed-exact, 3 within Monte Carlo tolerance, and the same 1 Figure 2 discrepancy). Across focal-claim targets specifically, 50 of 50 targets for C1, 25 of 25 for C2, and 21 of 21 for C3 reproduced within tolerance.
 
-Between the original-code rerun and the independent recode, 246 of 250 targets agreed within tolerance; the 2 method-tag flags on the mediation point estimates (0.000000002 maximum difference) and 2 bootstrap-endpoint discrepancies (norm vs. perc interval type) were resolved by Ticket T2-02.
+Between the original-code rerun and the independent recode, 246 of 250 targets agreed within tolerance; the 2 method-tag flags on the mediation point estimates (0.000000002 maximum difference) and 2 bootstrap-endpoint discrepancies (norm vs. perc interval type) were resolved by Ticket T2-02. Table S9 displays all three comparison columns, distinguishes printed-precision matches (Exact) from Monte Carlo simulation-toleranced matches (Exact (MCSE)), and ties each attributed cause to its triggering comparison and retrospective ticket (T2-01 or T2-02) while retaining the original classifications.
 
 Concordance rules follow rubrics/verdict_calibration.md. Counts require exact equality. Printed deterministic values match as Exact when within half a printed unit (\(\pm 0.5 \times 10^{-d}\) for \(d\) printed decimals) or satisfying a printed inequality. Two deterministic implementations agree within \(\max(10^{-10}, 10^{-8}\max(|a|, |b|))\) for closed-form estimators and \(\max(10^{-3}|a|, 0.01 \times \text{SE})\) for iterative estimators. Stochastic bootstrap values agree within \(3\sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}\) between runs, plus half a printed unit against the published article. 
 
@@ -658,6 +658,12 @@ Current U.S. House members subset (Table S4 decomposition)
 
 19,587 person-years
 
+Study 1
+
+Diagnostic rebuilt panel (T1-04 early-bird flags cleared; failed exact-key gate)
+
+25,859 person-years (213 restored opportunities)
+
 Study 2
 
 Raw Qualtrics export
@@ -666,19 +672,19 @@ Raw Qualtrics export
 
 Study 2
 
-Excluded before assignment (unassigned)
+Unassigned (no condition recorded)
 
 12 responses
 
 Study 2
 
-Excluded after assignment (failed both comprehension tries)
+High-experience arm: failed both comprehension tries
 
 4 responses
 
 Study 2
 
-Excluded on gender (non-binary / other gender)
+Low-experience arm: non-binary / other gender
 
 1 response
 
@@ -687,6 +693,18 @@ Study 2
 Analysed Study 2 sample (exact ID match with cleaned export)
 
 413 participants (211 low, 202 high)
+
+Study 2
+
+Broader free-response screen (T1-05 excluding Categories A and B)
+
+402 participants (0 Cat. A, 11 Cat. B excluded)
+
+Study 2
+
+Question-order arms (T1-09 choice order)
+
+210 choice-first, 203 expectations-first
 
 Table S8: Line-by-line mapping of the released Study 1 Figure 3 Stata script to R.
 
@@ -732,7 +750,7 @@ marginsplot
 
 Summary extraction across years 1–20 for the seven Figure 3 targets
 
-Table S9: Value-by-value concordance of all reported targets against the original-code rerun and the independent clean-room recode.
+Table S9: Value-by-value concordance of all reported targets across paper-versus-original, paper-versus-recode, and original-versus-recode comparisons.
 
 Target ID
 
@@ -748,6 +766,8 @@ Vs. original
 
 Vs. recode
 
+Orig. vs. recode
+
 Attributed cause
 
 s1_fig2_close_exp_hi
@@ -759,6 +779,8 @@ Upper experience-year bound of the quintile where the unadjusted gap roughly clo
 8
 
 8
+
+Exact
 
 Exact
 
@@ -780,7 +802,9 @@ Material discrepancy
 
 Material discrepancy
 
-The prose gives the lower cut point. The notebook uses right-closed intervals, so that year belongs to the preceding quintile. The released group assignments agree exactly with the reconstructed bins. Why the prose used the cut point remains unresolved.
+Exact
+
+[Vs. paper (T2-01)] The prose gives the lower cut point. The notebook uses right-closed intervals, so that year belongs to the preceding quintile. The released group assignments agree exactly with the reconstructed bins. Why the prose used the cut point remains unresolved.
 
 s1_fig3_caption_gap_last_year
 
@@ -791,6 +815,8 @@ Last experience year with a reported significant gap in adjusted predicted runni
 5
 
 5
+
+Exact
 
 Exact
 
@@ -812,6 +838,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s1_fig3_close_exp_hi
@@ -823,6 +851,8 @@ Upper bound of the approximate experience range where adjusted running probabili
 9
 
 9
+
+Exact
 
 Exact
 
@@ -844,6 +874,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s1_fig3_text_gap_last_year
@@ -855,6 +887,8 @@ Last experience year with a reported significant gap in adjusted predicted runni
 5
 
 5
+
+Exact
 
 Exact
 
@@ -876,6 +910,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s1_n_opps_female
@@ -887,6 +923,8 @@ Study 1 person-year opportunities to run, female risk-pool members
 1787
 
 1787
+
+Exact
 
 Exact
 
@@ -908,6 +946,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s1_n_riskpool
@@ -919,6 +959,8 @@ Study 1 risk-pool members analysed (all genders)
 6439
 
 6439
+
+Exact
 
 Exact
 
@@ -940,6 +982,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s1_n_riskpool_male
@@ -951,6 +995,8 @@ Study 1 male risk-pool members
 5900
 
 5900
+
+Exact
 
 Exact
 
@@ -972,6 +1018,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s1_recap_substantive_gap_exp_cutoff
@@ -983,6 +1031,8 @@ Exclusive upper experience-year cutoff for the substantively lower running likel
 9
 
 9
+
+Exact
 
 Exact
 
@@ -1004,6 +1054,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s1_text_deriv_sig_last_year
@@ -1015,6 +1067,8 @@ Last experience year with a reported significant gender difference in the effect
 9
 
 9
+
+Exact
 
 Exact
 
@@ -1036,6 +1090,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s1_text_fxe_p
@@ -1047,6 +1103,8 @@ p value in text for the linear Female x Experience interaction, Study 1 main mod
 0.012
 
 0.012
+
+Exact
 
 Exact
 
@@ -1068,6 +1126,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2_alpha_self
@@ -1079,6 +1139,8 @@ Cronbach’s alpha, self-expectations composite (four items)
 0.937
 
 0.937
+
+Exact
 
 Exact
 
@@ -1100,6 +1162,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2_pct_female
@@ -1111,6 +1175,8 @@ Study 2 percentage of final sample identifying as female
 42.857
 
 42.857
+
+Exact
 
 Exact
 
@@ -1132,6 +1198,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_con_p
@@ -1143,6 +1211,8 @@ Study 2 binary decision to run (logistic regression): p for low-experience women
 0.001
 
 0.001
+
+Exact
 
 Exact
 
@@ -1164,6 +1234,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_expF_p
@@ -1175,6 +1247,8 @@ Study 2 binary decision to run (logistic regression): p, experience effect among
 0.002
 
 0.002
+
+Exact
 
 Exact
 
@@ -1196,6 +1270,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_expM_p
@@ -1207,6 +1283,8 @@ Study 2 binary decision to run (logistic regression): p, experience effect among
 0.438
 
 0.438
+
+Exact
 
 Exact
 
@@ -1228,6 +1306,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_exp_b
@@ -1239,6 +1319,8 @@ Study 2 binary decision to run (logistic regression): coefficient for experience
 −0.209
 
 −0.209
+
+Exact
 
 Exact
 
@@ -1260,6 +1342,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_exp_z
@@ -1271,6 +1355,8 @@ Study 2 binary decision to run (logistic regression): z for experience condition
 −0.776
 
 −0.776
+
+Exact
 
 Exact
 
@@ -1292,6 +1378,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_gender_p
@@ -1303,6 +1391,8 @@ Study 2 binary decision to run (logistic regression): p for participant gender
 0.575
 
 0.575
+
+Exact
 
 Exact
 
@@ -1324,6 +1414,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_highF_pct
@@ -1335,6 +1427,8 @@ Study 2 binary decision to run (logistic regression): percentage choosing to run
 68.966
 
 68.966
+
+Exact
 
 Exact
 
@@ -1356,6 +1450,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_high_gdiff_p
@@ -1367,6 +1463,8 @@ Study 2 binary decision to run (logistic regression): p, women vs men within hig
 0.575
 
 0.575
+
+Exact
 
 Exact
 
@@ -1388,6 +1486,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_int_b
@@ -1399,6 +1499,8 @@ Study 2 binary decision to run (logistic regression): coefficient for Experience
 −0.767
 
 −0.767
+
+Exact
 
 Exact
 
@@ -1420,6 +1522,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_int_z
@@ -1431,6 +1535,8 @@ Study 2 binary decision to run (logistic regression): z for Experience x Gender 
 −1.854
 
 −1.854
+
+Exact
 
 Exact
 
@@ -1452,6 +1558,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_lowM_pct
@@ -1463,6 +1571,8 @@ Study 2 binary decision to run (logistic regression): percentage choosing to run
 60.331
 
 60.331
+
+Exact
 
 Exact
 
@@ -1484,6 +1594,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2b_low_gdiff_z
@@ -1495,6 +1607,8 @@ Study 2 binary decision to run (logistic regression): z, women vs men within low
 2.121
 
 2.121
+
+Exact
 
 Exact
 
@@ -1516,6 +1630,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_con_df
@@ -1527,6 +1643,8 @@ Study 2 continuous likelihood-to-run measure (1-5): Welch-type df of t test, low
 159.697
 
 159.697
+
+Exact
 
 Exact
 
@@ -1548,6 +1666,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_con_lowF_sd
@@ -1559,6 +1679,8 @@ Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience women (fo
 1.070
 
 1.070
+
+Exact
 
 Exact
 
@@ -1580,6 +1702,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_con_rest_m
@@ -1591,6 +1715,8 @@ Study 2 continuous likelihood-to-run measure (1-5): mean, other three cells pool
 3.170
 
 3.170
+
+Exact
 
 Exact
 
@@ -1612,6 +1738,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_con_t
@@ -1623,6 +1751,8 @@ Study 2 continuous likelihood-to-run measure (1-5): t, low-experience women vs o
 4.497
 
 4.497
+
+Exact
 
 Exact
 
@@ -1644,6 +1774,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_expF_df
@@ -1655,6 +1787,8 @@ Degrees of freedom of the continuous likelihood-to-run t test for the experience
 409
 
 409
+
+Exact
 
 Exact
 
@@ -1676,6 +1810,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_expF_t
@@ -1687,6 +1823,8 @@ Study 2 continuous likelihood-to-run measure (1-5): t, experience effect among w
 4.164
 
 4.164
+
+Exact
 
 Exact
 
@@ -1708,6 +1846,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_expM_df
@@ -1719,6 +1859,8 @@ Degrees of freedom of the continuous likelihood-to-run t test for the experience
 409
 
 409
+
+Exact
 
 Exact
 
@@ -1740,6 +1882,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_expM_t
@@ -1751,6 +1895,8 @@ Study 2 continuous likelihood-to-run measure (1-5): t, experience effect among m
 1.517
 
 1.517
+
+Exact
 
 Exact
 
@@ -1772,6 +1918,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_exp_f
@@ -1783,6 +1931,8 @@ Study 2 continuous likelihood-to-run measure (1-5): two-way ANOVA F for experien
 17.148
 
 17.148
+
+Exact
 
 Exact
 
@@ -1804,6 +1954,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_gender_eta
@@ -1815,6 +1967,8 @@ Study 2 continuous likelihood-to-run measure (1-5): partial eta squared for gend
 0.005
 
 0.005
+
+Exact
 
 Exact
 
@@ -1836,6 +1990,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_gender_p
@@ -1847,6 +2003,8 @@ Study 2 continuous likelihood-to-run measure (1-5): p for gender main effect
 0.157
 
 0.157
+
+Exact
 
 Exact
 
@@ -1868,6 +2026,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_highF_sd
@@ -1879,6 +2039,8 @@ Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience women
 1.176
 
 1.176
+
+Exact
 
 Exact
 
@@ -1900,6 +2062,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_highM_sd
@@ -1911,6 +2075,8 @@ Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience men
 1.259
 
 1.259
+
+Exact
 
 Exact
 
@@ -1932,6 +2098,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_high_gdiff_df
@@ -1943,6 +2111,8 @@ Study 2 continuous likelihood-to-run measure (1-5): df of t test, women vs men w
 409
 
 409
+
+Exact
 
 Exact
 
@@ -1964,6 +2134,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_high_gdiff_t
@@ -1975,6 +2147,8 @@ Study 2 continuous likelihood-to-run measure (1-5): t, women vs men within high 
 −0.516
 
 −0.516
+
+Exact
 
 Exact
 
@@ -1996,6 +2170,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_high_sd
@@ -2007,6 +2183,8 @@ Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience conditio
 1.222
 
 1.222
+
+Exact
 
 Exact
 
@@ -2028,6 +2206,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_int_df2
@@ -2039,6 +2219,8 @@ Study 2 continuous likelihood-to-run measure (1-5): denominator df for Experienc
 409
 
 409
+
+Exact
 
 Exact
 
@@ -2060,6 +2242,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_int_f
@@ -2071,6 +2255,8 @@ Study 2 continuous likelihood-to-run measure (1-5): F for Experience Condition x
 4.642
 
 4.642
+
+Exact
 
 Exact
 
@@ -2092,6 +2278,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_lowF_m
@@ -2103,6 +2291,8 @@ Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience women (
 2.578
 
 2.578
+
+Exact
 
 Exact
 
@@ -2124,6 +2314,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_lowM_m
@@ -2135,6 +2327,8 @@ Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience men
 3
 
 3
+
+Exact
 
 Exact
 
@@ -2156,6 +2350,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_low_gdiff_d
@@ -2167,6 +2363,8 @@ Study 2 continuous likelihood-to-run measure (1-5): Cohen’s d, women vs men wi
 0.355
 
 0.355
+
+Exact
 
 Exact
 
@@ -2188,6 +2386,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_low_gdiff_p
@@ -2199,6 +2399,8 @@ Study 2 continuous likelihood-to-run measure (1-5): p, women vs men within low e
 0.011
 
 0.011
+
+Exact
 
 Exact
 
@@ -2220,6 +2422,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2c_low_m
@@ -2231,6 +2435,8 @@ Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience conditi
 2.820
 
 2.820
+
+Exact
 
 Exact
 
@@ -2252,6 +2458,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2m_nboot
@@ -2263,6 +2471,8 @@ number of bootstrap resamples for the simultaneous mediation model
 5000
 
 5000
+
+Exact
 
 Exact
 
@@ -2284,7 +2494,9 @@ Exact
 
 Exact
 
-The anchor tags the indirect point estimate as bootstrap and the recode tags it as iterative. Changing only the anchor method tag to iterative in memory makes the engine classify the same values as exact.
+Not reproducible
+
+[Orig. vs. recode (T2-02)] The anchor tags the indirect point estimate as bootstrap and the recode tags it as iterative. Changing only the anchor method tag to iterative in memory makes the engine classify the same values as exact.
 
 s2m_other_ci_hi
 
@@ -2295,6 +2507,8 @@ upper bound of 95% CI for indirect effect via others’-expectations
 0.011
 
 0.010
+
+Exact
 
 Exact
 
@@ -2314,9 +2528,11 @@ lower bound of 95% CI for indirect effect via others’-expectations
 
 Exact
 
-Exact
+Exact (MCSE)
 
-The anchor uses normal bootstrap intervals and the recode uses percentile intervals. Changing only the interval type on the saved recode draws brings the endpoint within both the original tolerance and the tolerance for matched normal intervals. The origin of the residual numerical difference remains unresolved.
+Material discrepancy
+
+[Orig. vs. recode (T2-02)] The anchor uses normal bootstrap intervals and the recode uses percentile intervals. Changing only the interval type on the saved recode draws brings the endpoint within both the original tolerance and the tolerance for matched normal intervals. The origin of the residual numerical difference remains unresolved.
 
 s2m_other_p
 
@@ -2328,7 +2544,9 @@ p for indirect effect via others’-expectations
 
 0.185
 
-Exact
+Exact (MCSE)
+
+Exact (MCSE)
 
 Exact
 
@@ -2344,7 +2562,9 @@ z for indirect effect via others’-expectations
 
 −1.326
 
-Exact
+Exact (MCSE)
+
+Exact (MCSE)
 
 Exact
 
@@ -2364,7 +2584,9 @@ Exact
 
 Exact
 
-The anchor tags the indirect point estimate as bootstrap and the recode tags it as iterative. Changing only the anchor method tag to iterative in memory makes the engine classify the same values as exact.
+Not reproducible
+
+[Orig. vs. recode (T2-02)] The anchor tags the indirect point estimate as bootstrap and the recode tags it as iterative. Changing only the anchor method tag to iterative in memory makes the engine classify the same values as exact.
 
 s2m_self_ci_hi
 
@@ -2376,11 +2598,13 @@ upper bound of 95% CI for indirect effect via self-expectations
 
 −0.088
 
-Exact
+Exact (MCSE)
 
 Exact
 
-The anchor uses normal bootstrap intervals and the recode uses percentile intervals. Changing only the interval type on the saved recode draws brings the endpoint within both the original tolerance and the tolerance for matched normal intervals. The origin of the residual numerical difference remains unresolved.
+Material discrepancy
+
+[Orig. vs. recode (T2-02)] The anchor uses normal bootstrap intervals and the recode uses percentile intervals. Changing only the interval type on the saved recode draws brings the endpoint within both the original tolerance and the tolerance for matched normal intervals. The origin of the residual numerical difference remains unresolved.
 
 s2m_self_ci_lo
 
@@ -2391,6 +2615,8 @@ lower bound of 95% CI for indirect effect via self-expectations
 −0.226
 
 −0.228
+
+Exact
 
 Exact
 
@@ -2412,6 +2638,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2m_self_z
@@ -2423,6 +2651,8 @@ z for indirect effect via self-expectations
 −4.259
 
 −4.326
+
+Exact (MCSE)
 
 Exact
 
@@ -2444,6 +2674,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_con_df
@@ -2455,6 +2687,8 @@ Study 2 others’-expectations composite: Welch-type df, low-experience women vs
 131.700
 
 131.700
+
+Exact
 
 Exact
 
@@ -2476,6 +2710,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_con_lowF_sd
@@ -2487,6 +2723,8 @@ Study 2 others’-expectations composite: SD, low-experience women
 0.981
 
 0.981
+
+Exact
 
 Exact
 
@@ -2508,6 +2746,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_con_rest_m
@@ -2519,6 +2759,8 @@ Study 2 others’-expectations composite: mean, other three cells pooled
 3.410
 
 3.410
+
+Exact
 
 Exact
 
@@ -2540,6 +2782,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_con_t
@@ -2551,6 +2795,8 @@ Study 2 others’-expectations composite: t, low-experience women vs other three
 4.728
 
 4.728
+
+Exact
 
 Exact
 
@@ -2572,6 +2818,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_exp_f
@@ -2583,6 +2831,8 @@ Study 2 others’-expectations composite: two-way ANOVA F for experience main ef
 66.785
 
 66.785
+
+Exact
 
 Exact
 
@@ -2604,6 +2854,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_gender_f
@@ -2615,6 +2867,8 @@ Study 2 others’-expectations composite: F for gender main effect
 1.088
 
 1.088
+
+Exact
 
 Exact
 
@@ -2636,6 +2890,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_high_gdiff_d
@@ -2647,6 +2903,8 @@ Study 2 others’-expectations composite: Cohen’s d, women vs men within high 
 0.039
 
 0.039
+
+Exact
 
 Exact
 
@@ -2668,6 +2926,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_high_gdiff_p
@@ -2679,6 +2939,8 @@ Study 2 others’-expectations composite: p, women vs men within high experience
 0.786
 
 0.786
+
+Exact
 
 Exact
 
@@ -2700,6 +2962,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_int_df1
@@ -2711,6 +2975,8 @@ Numerator degrees of freedom of the experience-by-gender interaction F test for 
 1
 
 1
+
+Exact
 
 Exact
 
@@ -2732,6 +2998,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_int_eta
@@ -2743,6 +3011,8 @@ Study 2 others’-expectations composite: partial eta squared for Experience x G
 0.001
 
 0.001
+
+Exact
 
 Exact
 
@@ -2764,6 +3034,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_int_p
@@ -2775,6 +3047,8 @@ Study 2 others’-expectations composite: p for Experience x Gender interaction
 0.512
 
 0.512
+
+Exact
 
 Exact
 
@@ -2796,6 +3070,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_low_gdiff_df
@@ -2807,6 +3083,8 @@ Degrees of freedom of the gender-gap t test within the low-experience condition 
 409
 
 409
+
+Exact
 
 Exact
 
@@ -2828,6 +3106,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2o_low_gdiff_t
@@ -2839,6 +3119,8 @@ Study 2 others’-expectations composite: t, women vs men within low experience
 1.214
 
 1.214
+
+Exact
 
 Exact
 
@@ -2860,6 +3142,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_con_df
@@ -2871,6 +3155,8 @@ Study 2 self-expectations composite: Welch-type df, low-experience women vs othe
 132.831
 
 132.831
+
+Exact
 
 Exact
 
@@ -2892,6 +3178,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_con_lowF_sd
@@ -2903,6 +3191,8 @@ Study 2 self-expectations composite: SD, low-experience women (focal-contrast te
 1.037
 
 1.037
+
+Exact
 
 Exact
 
@@ -2924,6 +3214,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_con_rest_m
@@ -2935,6 +3227,8 @@ Study 2 self-expectations composite: mean, other three cells pooled
 3.623
 
 3.623
+
+Exact
 
 Exact
 
@@ -2956,6 +3250,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_con_t
@@ -2967,6 +3263,8 @@ Study 2 self-expectations composite: t, low-experience women vs other three cell
 4.865
 
 4.865
+
+Exact
 
 Exact
 
@@ -2988,6 +3286,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_exp_f
@@ -2999,6 +3299,8 @@ Study 2 self-expectations composite: two-way ANOVA F for experience main effect
 39.855
 
 39.855
+
+Exact
 
 Exact
 
@@ -3020,6 +3322,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_gender_f
@@ -3031,6 +3335,8 @@ Study 2 self-expectations composite: F for gender main effect
 2.980
 
 2.980
+
+Exact
 
 Exact
 
@@ -3052,6 +3358,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_highF_m
@@ -3063,6 +3371,8 @@ Study 2 self-expectations composite: mean, high-experience women
 3.782
 
 3.782
+
+Exact
 
 Exact
 
@@ -3084,6 +3394,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_highM_m
@@ -3095,6 +3407,8 @@ Study 2 self-expectations composite: mean, high-experience men
 3.791
 
 3.791
+
+Exact
 
 Exact
 
@@ -3116,6 +3430,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_high_gdiff_d
@@ -3127,6 +3443,8 @@ Study 2 self-expectations composite: Cohen’s d, women vs men within high exper
 0.010
 
 0.010
+
+Exact
 
 Exact
 
@@ -3148,6 +3466,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_high_gdiff_p
@@ -3159,6 +3479,8 @@ Study 2 self-expectations composite: p, women vs men within high experience
 0.943
 
 0.943
+
+Exact
 
 Exact
 
@@ -3180,6 +3502,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_int_df1
@@ -3191,6 +3515,8 @@ Numerator degrees of freedom of the experience-by-gender interaction F test for 
 1
 
 1
+
+Exact
 
 Exact
 
@@ -3212,6 +3538,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_int_eta
@@ -3223,6 +3551,8 @@ Study 2 self-expectations composite: partial eta squared for Experience x Gender
 0.006
 
 0.006
+
+Exact
 
 Exact
 
@@ -3244,6 +3574,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_int_p
@@ -3255,6 +3587,8 @@ Study 2 self-expectations composite: p for Experience x Gender interaction
 0.105
 
 0.105
+
+Exact
 
 Exact
 
@@ -3276,6 +3610,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_lowF_sd
@@ -3287,6 +3623,8 @@ Study 2 self-expectations composite: SD, low-experience women (simple-effects te
 1.037
 
 1.037
+
+Exact
 
 Exact
 
@@ -3308,6 +3646,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_lowM_sd
@@ -3319,6 +3659,8 @@ Study 2 self-expectations composite: SD, low-experience men
 0.975
 
 0.975
+
+Exact
 
 Exact
 
@@ -3340,6 +3682,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_low_gdiff_df
@@ -3351,6 +3695,8 @@ Degrees of freedom of the gender-gap t test within the low-experience condition 
 409
 
 409
+
+Exact
 
 Exact
 
@@ -3372,6 +3718,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 s2s_low_gdiff_t
@@ -3383,6 +3731,8 @@ Study 2 self-expectations composite: t, women vs men within low experience
 2.394
 
 2.394
+
+Exact
 
 Exact
 
@@ -3404,6 +3754,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 t2_m1_exp2_se
@@ -3415,6 +3767,8 @@ individual-clustered standard error for Experience squared, Study 1 main model
 0.002
 
 0.002
+
+Exact
 
 Exact
 
@@ -3436,6 +3790,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 t2_m1_exp_se
@@ -3447,6 +3803,8 @@ individual-clustered standard error for Experience, Study 1 main model
 0.034
 
 0.034
+
+Exact
 
 Exact
 
@@ -3468,6 +3826,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 t2_m1_female_pstar
@@ -3479,6 +3839,8 @@ significance threshold indicated by the star(s) on the Female coefficient, Study
 5.81e-04
 
 5.81e-04
+
+Exact
 
 Exact
 
@@ -3500,6 +3862,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 t2_m1_fxe2_b
@@ -3511,6 +3875,8 @@ cloglog coefficient for Female x Experience Squared, Study 1 main model with ful
 −0.010
 
 −0.010
+
+Exact
 
 Exact
 
@@ -3532,6 +3898,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 t2_m1_fxe_b
@@ -3543,6 +3911,8 @@ cloglog coefficient for Female x Experience, Study 1 main model with full contro
 0.264
 
 0.264
+
+Exact
 
 Exact
 
@@ -3564,6 +3934,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 t2_m1_fxe_se
@@ -3575,6 +3947,8 @@ individual-clustered standard error for Female x Experience, Study 1 main model
 0.105
 
 0.105
+
+Exact
 
 Exact
 
@@ -3596,6 +3970,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 t2_m1_nobs
@@ -3607,6 +3983,8 @@ number of person-year observations, Study 1 main model
 25646
 
 25646
+
+Exact
 
 Exact
 
@@ -3628,6 +4006,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y01_fem_deriv
@@ -3639,6 +4019,8 @@ derivative of the Study 1 main model with respect to experience for women at 1 y
 0.396
 
 0.396
+
+Exact
 
 Exact
 
@@ -3660,6 +4042,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y01_pstar
@@ -3671,6 +4055,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.010
 
 0.010
+
+Exact
 
 Exact
 
@@ -3692,6 +4078,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y02_fem_deriv
@@ -3703,6 +4091,8 @@ derivative of the Study 1 main model with respect to experience for women at 2 y
 0.359
 
 0.359
+
+Exact
 
 Exact
 
@@ -3724,6 +4114,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y02_pstar
@@ -3735,6 +4127,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.008
 
 0.008
+
+Exact
 
 Exact
 
@@ -3756,6 +4150,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y03_fem_deriv
@@ -3767,6 +4163,8 @@ derivative of the Study 1 main model with respect to experience for women at 3 y
 0.322
 
 0.322
+
+Exact
 
 Exact
 
@@ -3788,6 +4186,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y03_pstar
@@ -3799,6 +4199,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.006
 
 0.006
+
+Exact
 
 Exact
 
@@ -3820,6 +4222,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y04_fem_deriv
@@ -3831,6 +4235,8 @@ derivative of the Study 1 main model with respect to experience for women at 4 y
 0.286
 
 0.286
+
+Exact
 
 Exact
 
@@ -3852,6 +4258,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y04_pstar
@@ -3863,6 +4271,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.004
 
 0.004
+
+Exact
 
 Exact
 
@@ -3884,6 +4294,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y05_fem_deriv
@@ -3895,6 +4307,8 @@ derivative of the Study 1 main model with respect to experience for women at 5 y
 0.249
 
 0.249
+
+Exact
 
 Exact
 
@@ -3916,6 +4330,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y05_pstar
@@ -3927,6 +4343,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.003
 
 0.003
+
+Exact
 
 Exact
 
@@ -3948,6 +4366,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y06_fem_deriv
@@ -3959,6 +4379,8 @@ derivative of the Study 1 main model with respect to experience for women at 6 y
 0.213
 
 0.213
+
+Exact
 
 Exact
 
@@ -3980,6 +4402,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y06_pstar
@@ -3991,6 +4415,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.002
 
 0.002
+
+Exact
 
 Exact
 
@@ -4012,6 +4438,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y07_fem_deriv
@@ -4023,6 +4451,8 @@ derivative of the Study 1 main model with respect to experience for women at 7 y
 0.176
 
 0.176
+
+Exact
 
 Exact
 
@@ -4044,6 +4474,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y07_pstar
@@ -4055,6 +4487,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.001
 
 0.001
+
+Exact
 
 Exact
 
@@ -4076,6 +4510,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y08_fem_deriv
@@ -4087,6 +4523,8 @@ derivative of the Study 1 main model with respect to experience for women at 8 y
 0.139
 
 0.139
+
+Exact
 
 Exact
 
@@ -4108,6 +4546,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y08_pstar
@@ -4119,6 +4559,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.002
 
 0.002
+
+Exact
 
 Exact
 
@@ -4140,6 +4582,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y09_fem_deriv
@@ -4151,6 +4595,8 @@ derivative of the Study 1 main model with respect to experience for women at 9 y
 0.103
 
 0.103
+
+Exact
 
 Exact
 
@@ -4172,6 +4618,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y09_pstar
@@ -4183,6 +4631,8 @@ two-sided significance threshold indicated by star(s) on the derivative-differen
 0.008
 
 0.008
+
+Exact
 
 Exact
 
@@ -4204,6 +4654,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y10_fem_deriv
@@ -4215,6 +4667,8 @@ derivative of the Study 1 main model with respect to experience for women at 10 
 0.066
 
 0.066
+
+Exact
 
 Exact
 
@@ -4236,6 +4690,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y11_diff_se
@@ -4247,6 +4703,8 @@ standard error of the female-minus-male derivative difference at 11 year(s) of e
 0.038
 
 0.038
+
+Exact
 
 Exact
 
@@ -4268,6 +4726,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y11_male_deriv
@@ -4279,6 +4739,8 @@ derivative of the Study 1 main model with respect to experience for men at 11 ye
 −0.010
 
 −0.010
+
+Exact
 
 Exact
 
@@ -4300,6 +4762,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y12_fem_deriv
@@ -4311,6 +4775,8 @@ derivative of the Study 1 main model with respect to experience for women at 12 
 −0.007
 
 −0.007
+
+Exact
 
 Exact
 
@@ -4332,6 +4798,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y13_diff_se
@@ -4343,6 +4811,8 @@ standard error of the female-minus-male derivative difference at 13 year(s) of e
 0.055
 
 0.055
+
+Exact
 
 Exact
 
@@ -4364,6 +4834,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y13_male_deriv
@@ -4375,6 +4847,8 @@ derivative of the Study 1 main model with respect to experience for men at 13 ye
 −0.042
 
 −0.042
+
+Exact
 
 Exact
 
@@ -4396,6 +4870,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y14_fem_deriv
@@ -4407,6 +4883,8 @@ derivative of the Study 1 main model with respect to experience for women at 14 
 −0.080
 
 −0.080
+
+Exact
 
 Exact
 
@@ -4428,6 +4906,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y15_diff_se
@@ -4439,6 +4919,8 @@ standard error of the female-minus-male derivative difference at 15 year(s) of e
 0.075
 
 0.075
+
+Exact
 
 Exact
 
@@ -4460,6 +4942,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y15_male_deriv
@@ -4471,6 +4955,8 @@ derivative of the Study 1 main model with respect to experience for men at 15 ye
 −0.074
 
 −0.074
+
+Exact
 
 Exact
 
@@ -4492,6 +4978,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y16_fem_deriv
@@ -4503,6 +4991,8 @@ derivative of the Study 1 main model with respect to experience for women at 16 
 −0.153
 
 −0.153
+
+Exact
 
 Exact
 
@@ -4524,6 +5014,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y17_diff_se
@@ -4535,6 +5027,8 @@ standard error of the female-minus-male derivative difference at 17 year(s) of e
 0.096
 
 0.096
+
+Exact
 
 Exact
 
@@ -4556,6 +5050,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y17_male_deriv
@@ -4567,6 +5063,8 @@ derivative of the Study 1 main model with respect to experience for men at 17 ye
 −0.107
 
 −0.107
+
+Exact
 
 Exact
 
@@ -4588,6 +5086,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y18_fem_deriv
@@ -4599,6 +5099,8 @@ derivative of the Study 1 main model with respect to experience for women at 18 
 −0.226
 
 −0.226
+
+Exact
 
 Exact
 
@@ -4620,6 +5122,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y19_diff_se
@@ -4631,6 +5135,8 @@ standard error of the female-minus-male derivative difference at 19 year(s) of e
 0.118
 
 0.118
+
+Exact
 
 Exact
 
@@ -4652,6 +5158,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y19_male_deriv
@@ -4663,6 +5171,8 @@ derivative of the Study 1 main model with respect to experience for men at 19 ye
 −0.139
 
 −0.139
+
+Exact
 
 Exact
 
@@ -4684,6 +5194,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta1_y20_fem_deriv
@@ -4695,6 +5207,8 @@ derivative of the Study 1 main model with respect to experience for women at 20 
 −0.300
 
 −0.300
+
+Exact
 
 Exact
 
@@ -4716,6 +5230,8 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 ta3_n_high
@@ -4727,6 +5243,8 @@ Study 2 participants in high-experience condition
 202
 
 202
+
+Exact
 
 Exact
 
@@ -4748,21 +5266,25 @@ Exact
 
 Exact
 
+Exact
+
 —
 
 C. Full Results, Diagnostics, and Operational Specifications
 
-Table S10 presents every comparison cell across all nine registered checks alongside its evidence route and computed mechanical label. Table S11 compiles the supplementary reported cells and diagnostics defined in protocol/tier1_plan.md, including the House-only decomposition of Supplement Table S4 (showing that the attenuation of the experience interaction in Table S4 is driven by restricting the sample to House members rather than adding the race control), alternative clustering covariances, alternative mediation scales, single-mediator and gender-specific factorial pathways, and question-order splits.
+Table S10 presents every scored comparison cell across all nine registered checks with labelled units, zero-crossing precision, evidence route, and computed mechanical label. All scored cells in Table S10 are oriented so that the originally claimed direction is positive (Study 1 female_gap is sign-reversed −Female, Study 2 ind_self and imm_self are sign-reversed negative self-expectations indirect effects, and diff / imm_diff are colleagues minus self), whereas Table S9 and main-text Figure 1 display unreversed signs. For pathway-difference scoring cells (T1-07 diff_norm and T1-08 imm_diff_norm/imm_diff_perc), the reference interval width \(w_0\) comes from the sign-reversed self indirect effect per the registered plan and is separated from inferential confidence intervals; T1-08 factorial rows reference the pooled-contrast model solely as a descriptive scoring benchmark. Both T1-04 cells failed the registered exact-key rebuild gate and are labelled unmistakably as diagnostic fits only (the repaired sensitivity appears in Section D, Ticket T2-03).
 
-Table S10: Complete cell-level results for all nine registered checks.
+Table S11 compiles all scalar supplementary cells and diagnostics specified in protocol/tier1_plan.md, including year-1 gaps, the House-only decomposition of Supplement Table S4 (showing attenuation stems from restricting to House members rather than adding the race control), alternative clustering covariances, link-scale coefficients for years 1–20 and even-year fixed effects (where the even-year link interaction remains positive, \(p\) = .029, despite uncertain probability narrowing), diagnostic T1-04 contrasts, T1-05 broader-screen and choice outcomes, T1-07 component intervals and scale sensitivities (noting that Wald et al. (2024) already reported a four-item colleagues check excluding the voting item on p. 1304, note 12, to which this reproduction adds a direct pathway contrast, and that the skills sensitivity removes the parallel skills-and-experience item from both composites), T1-08 colleagues’ conditional paths and single-mediator models, and T1-09 binary-choice and expectation-order contrasts. Structured registered blocks appear in Table S12 (office support and T1-04 movements), Table S13 (T1-02 contrast-specific Satterthwaite degrees of freedom and covariance standard errors), Table S14 (T1-03 yearly probability gaps across years 1–20 and T1-01 later derivatives), Table S15 (T1-05 coding counts and T1-09 order-arm cell counts), and Table S16 (full operational specifications, interval families, gates, and fallback triggers). 
+
+Table S10: Complete cell-level scored results for all nine registered checks (oriented positive in the claimed direction; units and scoring benchmarks labelled).
 
 Check
 
-Comparison
+Comparison (unit)
 
-Original analysis rerun
+Scoring reference (95% CI or width)
 
-Alternative
+Alternative (95% CI)
 
 Evidence
 
@@ -4772,25 +5294,11 @@ Basis
 
 T1-01-C1
 
-female gap
+female gap (cloglog)
 
-1.48 [0.64, 2.32]
+1.480 [0.637, 2.323]
 
-1.60 [0.74, 2.46]
-
-primary
-
-holds
-
-computed
-
-T1-01-C1
-
-fxe
-
-0.26 [0.06, 0.47]
-
-0.28 [0.08, 0.49]
+1.599 [0.741, 2.457]
 
 primary
 
@@ -4800,25 +5308,11 @@ computed
 
 T1-01-C1
 
-deriv y01
+fxe (cloglog)
 
-0.24 [0.06, 0.43]
+0.264 [0.057, 0.470]
 
-0.26 [0.08, 0.45]
-
-primary
-
-holds
-
-computed
-
-T1-01-C1
-
-deriv y02
-
-0.22 [0.06, 0.39]
-
-0.24 [0.08, 0.40]
+0.284 [0.081, 0.488]
 
 primary
 
@@ -4828,25 +5322,11 @@ computed
 
 T1-01-C1
 
-deriv y03
+deriv y01 (cloglog)
 
-0.20 [0.06, 0.35]
+0.243 [0.058, 0.429]
 
-0.22 [0.08, 0.36]
-
-primary
-
-holds
-
-computed
-
-T1-01-C1
-
-deriv y04
-
-0.18 [0.06, 0.31]
-
-0.20 [0.07, 0.32]
+0.263 [0.080, 0.446]
 
 primary
 
@@ -4856,25 +5336,11 @@ computed
 
 T1-01-C1
 
-deriv y05
+deriv y02 (cloglog)
 
-0.16 [0.06, 0.27]
+0.223 [0.058, 0.387]
 
-0.18 [0.07, 0.28]
-
-primary
-
-holds
-
-computed
-
-T1-01-C1
-
-deriv y06
-
-0.14 [0.05, 0.23]
-
-0.16 [0.07, 0.25]
+0.241 [0.078, 0.405]
 
 primary
 
@@ -4884,25 +5350,11 @@ computed
 
 T1-01-C1
 
-deriv y07
+deriv y03 (cloglog)
 
-0.12 [0.05, 0.19]
+0.202 [0.058, 0.347]
 
-0.13 [0.06, 0.21]
-
-primary
-
-holds
-
-computed
-
-T1-01-C1
-
-deriv y08
-
-0.10 [0.04, 0.16]
-
-0.11 [0.05, 0.18]
+0.220 [0.076, 0.364]
 
 primary
 
@@ -4912,11 +5364,81 @@ computed
 
 T1-01-C1
 
-deriv y09
+deriv y04 (cloglog)
 
-0.08 [0.02, 0.14]
+0.182 [0.058, 0.306]
 
-0.09 [0.03, 0.15]
+0.198 [0.073, 0.323]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1
+
+deriv y05 (cloglog)
+
+0.162 [0.056, 0.267]
+
+0.177 [0.070, 0.284]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1
+
+deriv y06 (cloglog)
+
+0.141 [0.053, 0.229]
+
+0.155 [0.065, 0.245]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1
+
+deriv y07 (cloglog)
+
+0.121 [0.048, 0.194]
+
+0.134 [0.058, 0.209]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1
+
+deriv y08 (cloglog)
+
+0.100 [0.038, 0.163]
+
+0.112 [0.048, 0.177]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1
+
+deriv y09 (cloglog)
+
+0.080 [0.021, 0.139]
+
+0.091 [0.031, 0.151]
 
 primary
 
@@ -4926,25 +5448,11 @@ computed
 
 T1-02-C1
 
-female gap state cr2
+female gap state cr2 (cloglog)
 
-1.48 [0.64, 2.32]
+1.480 [0.637, 2.323]
 
-1.48 [−0.44, 3.40]
-
-primary
-
-indeterminate
-
-computed
-
-T1-02-C1
-
-fxe state cr2
-
-0.26 [0.06, 0.47]
-
-0.26 [−0.08, 0.61]
+1.480 [−0.442, 3.401]
 
 primary
 
@@ -4954,25 +5462,11 @@ computed
 
 T1-02-C1
 
-deriv y01 state cr2
+fxe state cr2 (cloglog)
 
-0.24 [0.06, 0.43]
+0.264 [0.057, 0.470]
 
-0.24 [−0.07, 0.56]
-
-primary
-
-indeterminate
-
-computed
-
-T1-02-C1
-
-deriv y02 state cr2
-
-0.22 [0.06, 0.39]
-
-0.22 [−0.07, 0.51]
+0.264 [−0.083, 0.610]
 
 primary
 
@@ -4982,25 +5476,11 @@ computed
 
 T1-02-C1
 
-deriv y03 state cr2
+deriv y01 state cr2 (cloglog)
 
-0.20 [0.06, 0.35]
+0.243 [0.058, 0.429]
 
-0.20 [−0.06, 0.47]
-
-primary
-
-indeterminate
-
-computed
-
-T1-02-C1
-
-deriv y04 state cr2
-
-0.18 [0.06, 0.31]
-
-0.18 [−0.06, 0.42]
+0.243 [−0.074, 0.560]
 
 primary
 
@@ -5010,25 +5490,11 @@ computed
 
 T1-02-C1
 
-deriv y05 state cr2
+deriv y02 state cr2 (cloglog)
 
-0.16 [0.06, 0.27]
+0.223 [0.058, 0.387]
 
-0.16 [−0.06, 0.38]
-
-primary
-
-indeterminate
-
-computed
-
-T1-02-C1
-
-deriv y06 state cr2
-
-0.14 [0.05, 0.23]
-
-0.14 [−0.06, 0.34]
+0.223 [−0.066, 0.512]
 
 primary
 
@@ -5038,25 +5504,11 @@ computed
 
 T1-02-C1
 
-deriv y07 state cr2
+deriv y03 state cr2 (cloglog)
 
-0.12 [0.05, 0.19]
+0.202 [0.058, 0.347]
 
-0.12 [−0.08, 0.32]
-
-primary
-
-indeterminate
-
-computed
-
-T1-02-C1
-
-deriv y08 state cr2
-
-0.10 [0.04, 0.16]
-
-0.10 [−0.12, 0.33]
+0.202 [−0.060, 0.465]
 
 primary
 
@@ -5066,11 +5518,81 @@ computed
 
 T1-02-C1
 
-deriv y09 state cr2
+deriv y04 state cr2 (cloglog)
 
-0.08 [0.02, 0.14]
+0.182 [0.058, 0.306]
 
-0.08 [−0.20, 0.36]
+0.182 [−0.056, 0.420]
+
+primary
+
+indeterminate
+
+computed
+
+T1-02-C1
+
+deriv y05 state cr2 (cloglog)
+
+0.162 [0.056, 0.267]
+
+0.162 [−0.056, 0.379]
+
+primary
+
+indeterminate
+
+computed
+
+T1-02-C1
+
+deriv y06 state cr2 (cloglog)
+
+0.141 [0.053, 0.229]
+
+0.141 [−0.062, 0.345]
+
+primary
+
+indeterminate
+
+computed
+
+T1-02-C1
+
+deriv y07 state cr2 (cloglog)
+
+0.121 [0.048, 0.194]
+
+0.121 [−0.081, 0.322]
+
+primary
+
+indeterminate
+
+computed
+
+T1-02-C1
+
+deriv y08 state cr2 (cloglog)
+
+0.100 [0.038, 0.163]
+
+0.100 [−0.124, 0.325]
+
+primary
+
+indeterminate
+
+computed
+
+T1-02-C1
+
+deriv y09 state cr2 (cloglog)
+
+0.080 [0.021, 0.139]
+
+0.080 [−0.204, 0.364]
 
 primary
 
@@ -5080,25 +5602,11 @@ computed
 
 T1-03-C1
 
-gap m1 ame
+gap m1 ame (pp)
 
-0.01 [0.01, 0.01]
+0.92 [0.53, 1.30]
 
-0.01 [0.01, 0.02]
-
-primary
-
-holds
-
-computed
-
-T1-03-C1
-
-slope m1 ame
-
-0.00 [0.00, 0.00]
-
-0.00 [0.00, 0.00]
+1.41 [0.81, 2.00]
 
 primary
 
@@ -5108,11 +5616,25 @@ computed
 
 T1-03-C1
 
-gap spline
+slope m1 ame (pp/yr)
 
-0.01 [0.01, 0.02]
+0.152 [0.001, 0.304]
 
-0.01 [0.01, 0.02]
+0.233 [0.014, 0.451]
+
+primary
+
+holds
+
+computed
+
+T1-03-C1
+
+gap spline (pp)
+
+1.41 [0.81, 2.00]
+
+1.35 [0.75, 1.95]
 
 F1
 
@@ -5122,11 +5644,11 @@ computed
 
 T1-03-C1
 
-slope spline
+slope spline (pp/yr)
 
-0.00 [0.00, 0.00]
+0.233 [0.014, 0.451]
 
-0.00 [0.00, 0.00]
+0.139 [−0.048, 0.327]
 
 F1
 
@@ -5136,11 +5658,11 @@ computed
 
 T1-03-C1
 
-gap le20
+gap le20 (pp)
 
-0.01 [0.01, 0.02]
+1.41 [0.81, 2.00]
 
-0.01 [0.01, 0.02]
+1.32 [0.72, 1.93]
 
 primary
 
@@ -5150,11 +5672,11 @@ computed
 
 T1-03-C1
 
-slope le20
+slope le20 (pp/yr)
 
-0.00 [0.00, 0.00]
+0.233 [0.014, 0.451]
 
-0.00 [0.00, 0.00]
+0.122 [−0.108, 0.352]
 
 primary
 
@@ -5164,11 +5686,11 @@ computed
 
 T1-03-C1
 
-gap evenfe
+gap evenfe (pp)
 
-0.01 [0.01, 0.02]
+1.41 [0.81, 2.00]
 
-0.01 [0.00, 0.02]
+1.10 [0.45, 1.75]
 
 primary
 
@@ -5178,11 +5700,11 @@ computed
 
 T1-03-C1
 
-slope evenfe
+slope evenfe (pp/yr)
 
-0.00 [0.00, 0.00]
+0.233 [0.014, 0.451]
 
-0.00 [0.00, 0.00]
+0.075 [−0.111, 0.262]
 
 primary
 
@@ -5192,13 +5714,13 @@ computed
 
 T1-04-C1
 
-female gap eb0
+female gap eb0 (cloglog)
 
-1.48 [0.64, 2.32]
+1.480 [0.637, 2.323]
 
-1.54 [0.70, 2.39]
+Diagnostic fit (failed gate): 1.544 [0.699, 2.389]
 
-The source and released panels have different name-state-year keys under the notebook punctuation rule.
+Infeasible: The source and released panels have different name-state-year keys under the notebook punctuation rule.
 
 indeterminate
 
@@ -5206,13 +5728,13 @@ computed
 
 T1-04-C1
 
-fxe eb0
+fxe eb0 (cloglog)
 
-0.26 [0.06, 0.47]
+0.264 [0.057, 0.470]
 
-0.28 [0.07, 0.48]
+Diagnostic fit (failed gate): 0.276 [0.068, 0.483]
 
-The source and released panels have different name-state-year keys under the notebook punctuation rule.
+Infeasible: The source and released panels have different name-state-year keys under the notebook punctuation rule.
 
 indeterminate
 
@@ -5220,11 +5742,11 @@ computed
 
 T1-05-C2
 
-int rating exA
+int rating exA (1–5 rating)
 
-0.51 [0.04, 0.97]
+0.509 [0.045, 0.974]
 
-0.51 [0.04, 0.97]
+0.509 [0.045, 0.974]
 
 primary
 
@@ -5234,11 +5756,11 @@ computed
 
 T1-05-C2
 
-contrast rating exA
+contrast rating exA (1–5 rating)
 
-0.59 [0.33, 0.85]
+0.593 [0.332, 0.853]
 
-0.59 [0.33, 0.85]
+0.593 [0.332, 0.853]
 
 primary
 
@@ -5248,11 +5770,11 @@ computed
 
 T1-05-C3
 
-ind self exA
+ind self exA (pp)
 
-0.16 [0.08, 0.23]
+15.5 [8.3, 22.7]
 
-0.16 [0.08, 0.23]
+15.5 [8.3, 22.7]
 
 primary
 
@@ -5262,11 +5784,11 @@ computed
 
 T1-06-C2
 
-int rating simul
+int rating simul (1–5 rating)
 
-0.51 [0.04, 0.97]
+0.509 [0.045, 0.974]
 
-0.51 [0.00, 1.02]
+0.509 [−0.001, 1.020]
 
 primary
 
@@ -5276,11 +5798,11 @@ computed
 
 T1-07-C3
 
-diff norm
+diff norm (pp)
 
-0.13 [0.08, 0.23]
+Rerun diff 13.0; ref w0 = 14.4 (−self)
 
-0.13 [0.04, 0.22]
+13.0 [4.2, 21.8]
 
 primary
 
@@ -5290,25 +5812,11 @@ computed
 
 T1-08-C3
 
-imm self norm
+imm self norm (pp)
 
-0.16 [0.08, 0.23]
+Pooled −self: 15.5 [8.3, 22.7]
 
-0.08 [−0.02, 0.18]
-
-primary
-
-weakened_uncertain
-
-computed
-
-T1-08-C3
-
-imm self perc
-
-0.16 [0.08, 0.23]
-
-0.08 [−0.02, 0.18]
+7.9 [−2.2, 18.0]
 
 primary
 
@@ -5318,11 +5826,11 @@ computed
 
 T1-08-C3
 
-imm diff norm
+imm self perc (pp)
 
-0.13 [0.08, 0.23]
+Pooled −self: 15.5 [8.3, 22.7]
 
-0.07 [−0.02, 0.16]
+7.9 [−1.9, 18.3]
 
 primary
 
@@ -5332,11 +5840,25 @@ computed
 
 T1-08-C3
 
-imm diff perc
+imm diff norm (pp)
 
-0.13 [0.08, 0.23]
+Pooled diff 13.0; ref w0 = 14.4 (−self)
 
-0.07 [−0.01, 0.17]
+7.2 [−1.7, 16.1]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-08-C3
+
+imm diff perc (pp)
+
+Pooled diff 13.0; ref w0 = 14.4 (−self)
+
+7.2 [−0.9, 17.1]
 
 primary
 
@@ -5346,11 +5868,11 @@ computed
 
 T1-09-C2
 
-int rating choice first
+int rating choice first (1–5 rating)
 
-0.51 [0.04, 0.97]
+0.509 [0.045, 0.974]
 
-0.34 [−0.30, 0.99]
+0.342 [−0.304, 0.989]
 
 primary
 
@@ -5360,11 +5882,11 @@ computed
 
 T1-09-C3
 
-ind self choice last
+ind self choice last (pp)
 
-0.16 [0.08, 0.23]
+15.5 [8.3, 22.7]
 
-0.18 [0.07, 0.29]
+18.1 [6.9, 29.4]
 
 primary
 
@@ -5372,7 +5894,7 @@ holds
 
 computed
 
-Table S11: Supplementary reported estimates and diagnostics across registered checks.
+Table S11: Supplementary scalar estimates and diagnostics across registered checks.
 
 Check
 
@@ -5382,155 +5904,1261 @@ Estimate (95% CI)
 
 T1-01
 
-Slope difference with gender-by-year trend (cloglog)
+Observed year-1 gender gap, original model (cloglog, men minus women)
+
+1.227 [0.551, 1.902]
+
+T1-01
+
+Observed year-1 gender gap, office-specific curves (cloglog, men minus women)
+
+1.325 [0.634, 2.017]
+
+T1-01
+
+Linear interaction with gender-by-year trend (cloglog)
 
 0.267 [0.058, 0.475]
 
 T1-01
 
-Slope difference with year-by-experience curves (cloglog)
+Linear interaction with year-by-experience curves (cloglog)
 
 0.220 [−0.001, 0.441]
 
 T1-01
 
-House-only slope difference without race control (cloglog)
+House-only linear interaction without race control (cloglog)
 
 0.171 [−0.104, 0.445]
 
 T1-01
 
-House-only slope difference with race control (cloglog)
+House-only linear interaction with race control (cloglog)
 
 0.163 [−0.111, 0.436]
 
 T1-02
 
-Slope difference, asymptotic state clustering (cloglog)
+Zero-service gender coefficient, asymptotic state clustering (cloglog)
+
+1.480 [0.656, 2.304]
+
+T1-02
+
+Linear interaction, asymptotic state clustering (cloglog)
 
 0.264 [0.076, 0.451]
 
 T1-02
 
-Slope difference, two-way person and state-year clustering (cloglog)
+Zero-service gender coefficient, two-way person and state-year clustering (cloglog)
+
+1.480 [0.645, 2.315]
+
+T1-02
+
+Linear interaction, two-way person and state-year clustering (cloglog)
 
 0.264 [0.063, 0.464]
 
 T1-02
 
-Slope difference, state-qualified person clustering (cloglog)
+Zero-service gender coefficient, state-qualified person clustering (cloglog)
+
+1.480 [0.637, 2.323]
+
+T1-02
+
+Linear interaction, state-qualified person clustering (cloglog)
 
 0.264 [0.057, 0.470]
 
 T1-02
 
-Slope difference, person jackknife covariance (cloglog)
+Zero-service gender coefficient, person jackknife covariance (cloglog)
+
+1.480 [0.630, 2.330]
+
+T1-02
+
+Linear interaction, person jackknife covariance (cloglog)
 
 0.264 [0.055, 0.472]
 
 T1-03
 
-Link-scale slope difference on years 1–20 (cloglog)
+Link-scale zero-service gender coefficient on years 1–20 (cloglog)
+
+1.071 [0.168, 1.974]
+
+T1-03
+
+Link-scale linear interaction on years 1–20 (cloglog)
 
 0.119 [−0.120, 0.358]
 
+T1-03
+
+Link-scale zero-service gender coefficient, even-year FE (cloglog)
+
+1.309 [0.433, 2.185]
+
+T1-03
+
+Link-scale linear interaction, even-year FE (cloglog, p = .029)
+
+0.205 [0.021, 0.389]
+
+T1-04
+
+Diagnostic only (failed gate): year-1 gap with early-bird flags cleared (cloglog)
+
+1.279 [0.602, 1.956]
+
+T1-04
+
+Diagnostic only (failed gate): zero-service gender coeff., all-service clock (cloglog)
+
+1.538 [0.673, 2.403]
+
+T1-04
+
+Diagnostic only (failed gate): linear interaction, all-service clock (cloglog)
+
+0.276 [0.067, 0.485]
+
+T1-04
+
+Diagnostic only (failed gate): year-1 gap, all-service clock (cloglog)
+
+1.273 [0.580, 1.966]
+
 T1-05
 
-Rating interaction excluding Categories A and B (n = 402)
+Blinded free-response coding Cohen’s kappa for Category A
+
+Undefined (0 Cat. A in both coders; 100% agreement)
+
+T1-05
+
+Binary-choice interaction excluding Category A (identical to anchor, logit)
+
+0.767 [−0.044, 1.579]
+
+T1-05
+
+Binary-choice focal contrast excluding Category A (identical to anchor, logit)
+
+0.771 [0.298, 1.244]
+
+T1-05
+
+Rating interaction excluding Categories A and B (n = 402, 1–5)
 
 0.476 [0.003, 0.948]
 
+T1-05
+
+Rating focal contrast excluding Categories A and B (n = 402, 1–5)
+
+0.599 [0.335, 0.863]
+
+T1-05
+
+Binary-choice interaction excluding Categories A and B (n = 402, logit)
+
+0.655 [−0.165, 1.474]
+
+T1-05
+
+Binary-choice focal contrast excluding Categories A and B (n = 402, logit)
+
+0.744 [0.266, 1.223]
+
+T1-05
+
+Pooled self-expectations indirect path excluding Categories A and B (n = 402, pp)
+
+−15.8 [−22.9, −8.5]
+
 T1-06
 
-Binary-choice interaction, simultaneous 95% family CI (logit)
+Binary-choice interaction, simultaneous 95% family CI (logit, 96.9% individual)
 
 0.767 [−0.123, 1.658]
 
 T1-07
 
-Pooled pathway difference, percentile bootstrap (pp)
+Pooled self-expectations indirect effect, normal bootstrap (pp)
+
+−15.5 [−22.7, −8.3]
+
+T1-07
+
+Pooled colleagues’-expectations indirect effect, normal bootstrap (pp)
+
+−2.5 [−6.3, 1.2]
+
+T1-07
+
+Pooled self-expectations indirect effect, percentile bootstrap (pp)
+
+−15.5 [−23.2, −8.7]
+
+T1-07
+
+Pooled colleagues’-expectations indirect effect, percentile bootstrap (pp)
+
+−2.5 [−6.5, 0.9]
+
+T1-07
+
+Pooled pathway difference (others minus self), percentile bootstrap (pp)
 
 13.0 [5.1, 22.4]
 
 T1-07
 
-Pooled pathway difference, 4-item colleague scale (pp)
+Pooled pathway difference, 4-item colleague scale excluding vote item (pp)
 
 15.7 [6.2, 25.3]
 
 T1-07
 
-Pooled pathway difference, skills item removed (pp)
+Pooled pathway difference, parallel skills item removed from both composites (pp)
 
 10.7 [2.6, 18.9]
 
+T1-07
+
+Pooled sign-reversed self indirect path, parallel skills item removed from both (pp)
+
+13.6 [6.7, 20.5]
+
 T1-08
 
-Factorial self-expectations indirect effect, men (pp)
+Factorial self-expectations indirect effect, men (normal bootstrap, pp)
 
 −11.5 [−18.0, −5.0]
 
 T1-08
 
-Factorial self-expectations indirect effect, women (pp)
+Factorial self-expectations indirect effect, women (normal bootstrap, pp)
 
 −19.4 [−28.2, −10.5]
 
 T1-08
 
-Single-mediator factorial IMM, self-expectations (pp)
+Factorial colleagues’-expectations indirect effect, men (normal bootstrap, pp)
+
+−4.1 [−8.7, 0.5]
+
+T1-08
+
+Factorial colleagues’-expectations indirect effect, women (normal bootstrap, pp)
+
+−4.8 [−10.1, 0.6]
+
+T1-08
+
+Factorial colleagues’-expectations IMM (normal bootstrap, pp)
+
+−0.7 [−3.3, 1.9]
+
+T1-08
+
+Single-mediator factorial IMM, self-expectations (normal bootstrap, pp)
 
 −9.3 [−20.8, 2.3]
 
 T1-08
 
-Single-mediator factorial IMM, colleagues’ expectations (pp)
+Single-mediator self-expectations indirect effect, men (normal bootstrap, pp)
+
+−13.4 [−20.6, −6.2]
+
+T1-08
+
+Single-mediator self-expectations indirect effect, women (normal bootstrap, pp)
+
+−22.7 [−31.7, −13.5]
+
+T1-08
+
+Single-mediator factorial IMM, colleagues’ expectations (normal bootstrap, pp)
 
 −3.2 [−12.8, 6.6]
 
+T1-08
+
+Single-mediator colleagues’-expectations indirect effect, men (normal bootstrap, pp)
+
+−18.2 [−24.6, −11.7]
+
+T1-08
+
+Single-mediator colleagues’-expectations indirect effect, women (normal bootstrap, pp)
+
+−21.3 [−29.1, −13.5]
+
+T1-08
+
+Within-cell-slope bridging: pooled self-expectations pathway (percentile, pp)
+
+−15.3 [−22.8, −8.5]
+
+T1-08
+
+Within-cell-slope bridging: pooled colleagues’-expectations pathway (percentile, pp)
+
+−3.4 [−7.6, 0.2]
+
+T1-08
+
+Within-cell-slope bridging: pathway difference, others minus self (percentile, pp)
+
+11.9 [4.2, 21.1]
+
 T1-09
 
-Rating interaction, expectations-first arm (n = 203)
+Rating interaction, expectations-first arm (n = 203, 1–5)
 
 0.743 [0.069, 1.417]
 
 T1-09
 
-Three-way order interaction on rating (first minus last)
+Three-way choice-order interaction on rating (choice-first minus expectations-first)
 
 −0.401 [−1.332, 0.530]
 
 T1-09
 
-Pooled self-expectations indirect effect, choice-first arm (pp)
+Binary-choice interaction, choice-first arm (n = 210, logit)
+
+0.602 [−0.518, 1.722]
+
+T1-09
+
+Binary-choice interaction, expectations-first arm (n = 203, logit)
+
+1.059 [−0.150, 2.268]
+
+T1-09
+
+Three-way choice-order interaction on binary choice (logit)
+
+−0.457 [−2.105, 1.192]
+
+T1-09
+
+Pooled self-expectations indirect effect, choice-first arm (normal bootstrap, pp)
 
 −11.9 [−21.7, −2.4]
 
 T1-09
 
-Pooled self-expectations indirect effect, expectations-first arm (pp)
+Pooled self-expectations indirect effect, expectations-first arm (normal bootstrap, pp)
 
 −18.1 [−29.4, −6.9]
 
 T1-09
 
-Difference in self-expectations indirect effect by choice order (pp)
+Pooled colleagues’-expectations indirect effect, choice-first arm (normal, pp)
+
+−1.2 [−4.1, 1.7]
+
+T1-09
+
+Pooled colleagues’-expectations indirect effect, expectations-first arm (normal, pp)
+
+−4.6 [−14.3, 5.4]
+
+T1-09
+
+Difference in self indirect effect by choice order (first minus last, percentile, pp)
 
 6.2 [−8.1, 21.7]
 
+T1-09
+
+Pathway difference (others minus self), self-items-first order (normal, pp)
+
+15.9 [3.5, 28.4]
+
+T1-09
+
+Pathway difference (others minus self), colleagues-items-first order (normal, pp)
+
+9.3 [−2.9, 22.0]
+
+T1-09
+
+Between-arm difference in pathway contrast by expectation order (normal, pp)
+
+6.6 [−11.3, 24.1]
+
+Table S12: Sample support by office, gender, and experience period in Study 1 (T1-01) alongside diagnostic opportunity and shift movements under cleared early-bird flags (T1-04).
+
+Gender
+
+Office
+
+Years 1–9 (opps / names / events)
+
+Years 10+ (opps / names / events)
+
+T1-04 restored opps (events)
+
+T1-04 shifted rows (events)
+
+T1-04 moves across yr 1 / 5 / 9
+
+Men
+
+U.S. House
+
+10,270 / 3,703 / 231
+
+8,227 / 1,865 / 151
+
+0 (0)
+
+13 (0)
+
+0 / 0 / 1
+
+Men
+
+Lt. Governor
+
+1,406 / 741 / 164
+
+112 / 48 / 6
+
+64 (0)
+
+124 (13)
+
+14 / 0 / 1
+
+Men
+
+Attorney General
+
+1,804 / 844 / 112
+
+291 / 105 / 24
+
+86 (0)
+
+238 (14)
+
+3 / 5 / 2
+
+Men
+
+Secretary of State
+
+1,243 / 548 / 37
+
+506 / 118 / 7
+
+45 (0)
+
+200 (2)
+
+2 / 2 / 1
+
+Women
+
+U.S. House
+
+671 / 255 / 11
+
+419 / 108 / 13
+
+0 (0)
+
+0 (0)
+
+0 / 0 / 0
+
+Women
+
+Lt. Governor
+
+173 / 76 / 16
+
+9 / 4 / 0
+
+9 (0)
+
+24 (3)
+
+1 / 0 / 0
+
+Women
+
+Attorney General
+
+86 / 37 / 7
+
+6 / 3 / 1
+
+5 (0)
+
+6 (0)
+
+0 / 0 / 0
+
+Women
+
+Secretary of State
+
+383 / 176 / 7
+
+40 / 17 / 2
+
+4 (0)
+
+9 (1)
+
+0 / 0 / 0
+
+Table S13: Contrast-specific Satterthwaite degrees of freedom and Table A1 derivative standard errors across all six clustering covariances in Study 1 (T1-02).
+
+Contrast
+
+Estimate
+
+CR2 Satterthwaite df
+
+Anchor SE
+
+State CR2 SE
+
+State asymp. SE
+
+Two-way SE
+
+Name-State SE
+
+Jackknife SE
+
+Gender coeff. at 0 yrs (−Female)
+
+1.480
+
+1.90
+
+0.430
+
+0.424
+
+0.420
+
+0.426
+
+0.430
+
+0.434
+
+Linear interaction at 0 yrs (F×E)
+
+0.264
+
+2.50
+
+0.105
+
+0.097
+
+0.096
+
+0.102
+
+0.105
+
+0.106
+
+Slope diff., year 1
+
+0.243
+
+2.44
+
+0.095
+
+0.087
+
+0.086
+
+0.092
+
+0.095
+
+0.095
+
+Slope diff., year 2
+
+0.223
+
+2.36
+
+0.084
+
+0.078
+
+0.077
+
+0.082
+
+0.084
+
+0.085
+
+Slope diff., year 3
+
+0.202
+
+2.27
+
+0.074
+
+0.068
+
+0.068
+
+0.072
+
+0.074
+
+0.074
+
+Slope diff., year 4
+
+0.182
+
+2.15
+
+0.063
+
+0.059
+
+0.059
+
+0.062
+
+0.063
+
+0.064
+
+Slope diff., year 5
+
+0.162
+
+2.01
+
+0.054
+
+0.051
+
+0.051
+
+0.053
+
+0.054
+
+0.054
+
+Slope diff., year 6
+
+0.141
+
+1.83
+
+0.045
+
+0.043
+
+0.043
+
+0.044
+
+0.045
+
+0.045
+
+Slope diff., year 7
+
+0.121
+
+1.61
+
+0.037
+
+0.037
+
+0.037
+
+0.037
+
+0.037
+
+0.037
+
+Slope diff., year 8
+
+0.100
+
+1.37
+
+0.032
+
+0.033
+
+0.033
+
+0.031
+
+0.032
+
+0.032
+
+Slope diff., year 9
+
+0.080
+
+1.17
+
+0.030
+
+0.031
+
+0.031
+
+0.029
+
+0.030
+
+0.031
+
+Table S14: Yearly probability-scale gaps across years 1–20 (T1-03) and later-career link-scale slope differences across years 10–20 (T1-01) in Study 1. 
+
+Year
+
+At-means gap (pp)
+
+Row-avg. quad. gap (pp)
+
+Natural spline gap (pp)
+
+Years 1–20 gap (pp)
+
+Even-year FE gap (pp)
+
+T1-01 anchor slope (cloglog)
+
+T1-01 office slope (cloglog)
+
+1
+
+0.97 [0.60, 1.34]
+
+1.52 [0.95, 2.08]
+
+0.91 [0.47, 1.34]
+
+1.09 [0.52, 1.66]
+
+0.28 [−0.12, 0.68]
+
+See Fig. 2
+
+See Fig. 2
+
+2
+
+1.00 [0.62, 1.38]
+
+1.54 [0.96, 2.13]
+
+1.23 [0.69, 1.77]
+
+1.26 [0.66, 1.86]
+
+1.08 [0.56, 1.59]
+
+See Fig. 2
+
+See Fig. 2
+
+3
+
+0.97 [0.57, 1.37]
+
+1.49 [0.88, 2.11]
+
+1.52 [0.88, 2.16]
+
+1.39 [0.76, 2.02]
+
+1.06 [0.10, 2.02]
+
+See Fig. 2
+
+See Fig. 2
+
+4
+
+0.89 [0.45, 1.33]
+
+1.35 [0.67, 2.04]
+
+1.63 [0.80, 2.47]
+
+1.45 [0.76, 2.15]
+
+1.72 [0.77, 2.67]
+
+See Fig. 2
+
+See Fig. 2
+
+5
+
+0.75 [0.22, 1.27]
+
+1.13 [0.33, 1.93]
+
+1.48 [0.31, 2.64]
+
+1.43 [0.61, 2.26]
+
+1.37 [−0.23, 2.98]
+
+See Fig. 2
+
+See Fig. 2
+
+6
+
+0.55 [−0.10, 1.20]
+
+0.82 [−0.15, 1.80]
+
+1.11 [−0.33, 2.56]
+
+1.31 [0.28, 2.34]
+
+0.98 [0.00, 1.97]
+
+See Fig. 2
+
+See Fig. 2
+
+7
+
+0.32 [−0.49, 1.12]
+
+0.47 [−0.72, 1.66]
+
+0.67 [−0.89, 2.22]
+
+1.10 [−0.18, 2.37]
+
+0.24 [−0.28, 0.77]
+
+See Fig. 2
+
+See Fig. 2
+
+8
+
+0.06 [−0.90, 1.03]
+
+0.09 [−1.32, 1.50]
+
+0.24 [−1.29, 1.77]
+
+0.79 [−0.72, 2.30]
+
+0.33 [−1.21, 1.87]
+
+See Fig. 2
+
+See Fig. 2
+
+9
+
+−0.19 [−1.29, 0.92]
+
+−0.27 [−1.87, 1.33]
+
+−0.10 [−1.61, 1.42]
+
+0.41 [−1.29, 2.11]
+
+−0.11 [−2.00, 1.78]
+
+See Fig. 2
+
+See Fig. 2
+
+10
+
+−0.40 [−1.61, 0.81]
+
+−0.58 [−2.32, 1.16]
+
+−0.35 [−1.95, 1.26]
+
+−0.01 [−1.83, 1.81]
+
+−0.40 [−2.00, 1.20]
+
+0.060 [−0.004, 0.123]
+
+0.069 [0.007, 0.131]
+
+11
+
+−0.56 [−1.84, 0.72]
+
+−0.81 [−2.62, 1.01]
+
+−0.52 [−2.27, 1.23]
+
+−0.44 [−2.31, 1.43]
+
+0.00 [0.00, 0.00]
+
+0.039 [−0.035, 0.114]
+
+0.048 [−0.023, 0.119]
+
+12
+
+−0.65 [−1.96, 0.66]
+
+−0.93 [−2.79, 0.94]
+
+−0.62 [−2.50, 1.25]
+
+−0.85 [−2.75, 1.04]
+
+−0.90 [−2.74, 0.93]
+
+0.019 [−0.071, 0.109]
+
+0.026 [−0.058, 0.111]
+
+13
+
+−0.65 [−1.99, 0.69]
+
+−0.94 [−2.85, 0.97]
+
+−0.68 [−2.63, 1.27]
+
+−1.20 [−3.17, 0.76]
+
+−1.31 [−4.07, 1.46]
+
+−0.002 [−0.109, 0.106]
+
+0.005 [−0.095, 0.105]
+
+14
+
+−0.59 [−1.97, 0.80]
+
+−0.85 [−2.84, 1.14]
+
+−0.68 [−2.66, 1.29]
+
+−1.48 [−3.63, 0.68]
+
+−1.13 [−3.15, 0.89]
+
+−0.022 [−0.149, 0.105]
+
+−0.017 [−0.134, 0.101]
+
+15
+
+−0.46 [−1.91, 1.00]
+
+−0.67 [−2.78, 1.44]
+
+−0.65 [−2.60, 1.30]
+
+−1.65 [−4.10, 0.80]
+
+0.00 [0.00, 0.00]
+
+−0.042 [−0.189, 0.104]
+
+−0.038 [−0.175, 0.098]
+
+16
+
+−0.29 [−1.82, 1.24]
+
+−0.43 [−2.68, 1.82]
+
+−0.59 [−2.49, 1.31]
+
+−1.72 [−4.52, 1.07]
+
+−1.05 [−3.04, 0.95]
+
+−0.063 [−0.230, 0.104]
+
+−0.060 [−0.215, 0.096]
+
+17
+
+−0.11 [−1.68, 1.47]
+
+−0.16 [−2.51, 2.19]
+
+−0.50 [−2.34, 1.33]
+
+−1.70 [−4.80, 1.41]
+
+0.00 [0.00, 0.00]
+
+−0.083 [−0.271, 0.105]
+
+−0.081 [−0.257, 0.094]
+
+18
+
+0.07 [−1.50, 1.64]
+
+0.10 [−2.27, 2.48]
+
+−0.40 [−2.17, 1.37]
+
+−1.59 [−4.90, 1.73]
+
+−0.74 [−2.63, 1.15]
+
+−0.104 [−0.313, 0.105]
+
+−0.103 [−0.298, 0.093]
+
+19
+
+0.22 [−1.29, 1.72]
+
+0.33 [−1.97, 2.64]
+
+−0.30 [−2.01, 1.42]
+
+−1.41 [−4.80, 1.97]
+
+0.00 [0.00, 0.00]
+
+−0.124 [−0.354, 0.106]
+
+−0.124 [−0.340, 0.092]
+
+20
+
+0.33 [−1.05, 1.71]
+
+0.51 [−1.63, 2.66]
+
+−0.18 [−1.87, 1.50]
+
+−1.21 [−4.49, 2.08]
+
+−0.48 [−2.57, 1.62]
+
+−0.144 [−0.396, 0.107]
+
+−0.146 [−0.382, 0.091]
+
+Table S15: Cell counts for blinded free-response coding categories (T1-05) and randomised choice-order arms (T1-09) in Study 2.
+
+Tenure condition
+
+Gender
+
+Total n
+
+T1-05 Cat. A
+
+T1-05 Cat. B
+
+T1-05 Cat. C
+
+T1-09 Choice first
+
+T1-09 Expectations first
+
+Low (3 yrs)
+
+Women
+
+90
+
+0
+
+2
+
+88
+
+49
+
+41
+
+Low (3 yrs)
+
+Men
+
+121
+
+0
+
+5
+
+116
+
+72
+
+49
+
+High (12 yrs)
+
+Women
+
+87
+
+0
+
+2
+
+85
+
+40
+
+47
+
+High (12 yrs)
+
+Men
+
+115
+
+0
+
+2
+
+113
+
+49
+
+66
+
+Table S16: Operational specifications, interval families, selection gates, and fallback triggers across all nine registered checks.
+
+Check
+
+Exact transformation and estimand
+
+Interval family
+
+Selection gates and fallback triggers
+
+T1-01
+
+Model 1 + (LtGov, AG, SecState) × (E, E²); −f, g, and g + 2e·h for e = 1–9.
+
+95% Name-clustered normal Wald (−f, g) and t(25,645) (derivs).
+
+Converged, 1 office/row, |b| < 15, SE < 10, PD cov. F1 (maxit = 100 GLM) if non-converged at 25 iters (unused).
+
+T1-02
+
+Unchanged Model 1 fit; state-clustered CR2 covariance on −f, g, and g + 2e·h (e = 1–9).
+
+95% state CR2 Satterthwaite t intervals (50 state clusters).
+
+Exact point match (<= 1e−10), finite positive CR2 var & df. F1 (CR1, t(49)) on CR2 error (unused).
+
+T1-03
+
+Probability gap G = mean(men − women, e = 1–5) and narrowing S = (year-1 gap − year-10 gap)/9 across at-means, row-averaged quadratic, natural spline, E <= 20, and even-year FE.
+
+95% Name-clustered analytic delta-method normal CIs (cross-checked via marginaleffects).
+
+Converged, SE < 10, delta/marginaleffects rel. diff <= 1e−6. F1 (ns df = 3) triggered when df = 4 tail SE > 10.
+
+T1-04
+
+Rebuild from 4 source tables, set remaining early-bird flags to 0, recompute service, refit Model 1 (−f, g).
+
+95% Name-clustered normal Wald (−f, g).
+
+Exact key & field match with released 25,646-row panel. No fallback; key failure -> infeasible.
+
+T1-05
+
+Double-code 413 free responses blind to outcomes (Cat. A nonsensical, B no reason, C compliant); drop Cat. A and refit Study 2.
+
+95% t(N − 4) rating, Welch t contrast, normal bootstrap (5,000 draws, seed 89126).
+
+Pre-analysis coding hashes; holds by identity if 0 Cat. A. F1 (adjudicator) if kappa < .70; F2 (10,000 draws) if >1% fail (unused).
+
+T1-06
+
+Paired-influence correlation ρ between rating L and logit interaction; solve Pr(max(|Z1|, |Z2|) <= c) = .95 via mvtnorm TVPACK.
+
+95% simultaneous family CI (c = 2.1518 logit; t(409) = 2.1592 rating).
+
+Converged, t² = F, valid ρ, prob. error < 1e−6. F1 (Bonferroni 97.5%) on solver error (unused).
+
+T1-07
+
+Add pathway difference (a2·b2 − a1·b1, others minus self) to unchanged lavaan mediation on binary choice (linear probability).
+
+95% normal bootstrap primary (5,000 draws, seed 89126; seed 2024 replicate); percentile reported.
+
+Converged, self < 0, <=1% failed draws, seed agreement & 3-MCSE resolution. F1 (10k) / F2 (50k) unused.
+
+T1-08
+
+Four-cell factorial mediation (low tenure, female, and interaction) with common second-stage slopes; self and difference moderated-mediation indices.
+
+95% normal and percentile bootstrap (5,000 draws, seed 89126); bridging uses percentile.
+
+Converged, a3 = DiD, t² = F, OLS match, <=1% failed draws. F1 (10,000 draws) unused.
+
+T1-09
+
+Split Study 2 by randomised choice order (2-group lavaan mediation; within-arm ANOVA/logit) and expectation-item order.
+
+95% t(n − 4) rating and normal/percentile bootstrap (5,000 draws, seed 89126).
+
+Each of 8 cells >= 15 rows, converged, <=1% failed draws. F1 (10,000 draws) unused.
+
 Diagnostics, Operational Specifications, and Unused Fallbacks
 
-All deterministic checks (T1-01, T1-02, T1-03, T1-06) converged without aliasing or boundary failures except two planned diagnostics. In T1-03, the primary four-degree-of-freedom natural cubic spline produced a tail interaction standard error of 13.60 (exceeding the registered threshold of 10), triggering the registered fallback F1 (splines::ns with 3 degrees of freedom; maximum standard error 8.63, joint Wald \(\chi^2(3) =\) 8.46, \(p\) = .037). In T1-04, rebuilding the panel from the four source tables matched the expected row count (25,646) and name count (6,439) but failed the strict exact-key gate on 3 rows from 1 officeholder whose name contained a UTF-8 nonbreaking space stripped by R 4.5.3 punctuation handling; with no registered fallback, both T1-04 cells were marked infeasible (failed_diagnostics) and investigated separately in Ticket T2-03. 
+All deterministic checks (T1-01, T1-02, T1-03, T1-06) converged without aliasing or boundary failures except two planned diagnostics. In T1-03, the primary four-degree-of-freedom natural cubic spline converged but produced a tail interaction standard error of 13.60 (exceeding the registered threshold of 10), triggering the registered fallback F1 (splines::ns with 3 degrees of freedom; maximum standard error 8.63, joint Wald \(\chi^2(3) =\) 8.46, \(p\) = .037). In T1-04, rebuilding the panel from the four source tables matched the expected row count (25,646) and name count (6,439) but failed the strict exact-key gate on 3 rows from 1 officeholder whose name contained a UTF-8 nonbreaking space stripped by R 4.5.3 punctuation handling; with no registered fallback, both T1-04 cells were marked infeasible (failed_diagnostics) and investigated separately in Ticket T2-03. 
 
 In T1-02, state-level CR2 clustering with Satterthwaite degrees of freedom (Pustejovsky & Tipton, 2018) produced effective degrees of freedom ranging from 1.17 (year 9 derivative) to 2.50 (linear interaction), while leaving point estimates identical to Model 1 (max_abs_difference = 0.0). Leave-one-runner-out refits across all 57 female candidates changed the linear slope difference by at most 0.050 (maximum p-value shift 0.0065). 
 
-In Study 2, all bootstrap checks (T1-05, T1-07, T1-08, T1-09) used lavaan 0.6-19 (Rosseel, 2012) with serial execution, set.seed(89126), 5,000 draws, and zero failed or inadmissible draws across every fit. In T1-05, two independent blind coders classified all 413 free responses in distinct random orders (hashes recorded before analysis) with complete agreement (0 Category A nonsensical/bot-like, 11 Category B missing reason, and 402 Category C compliant). In T1-06, bisection via mvtnorm::pmvnorm (TVPACK) calibrated the two-measure critical value \(c =\) 2.1518 at empirical paired-influence correlation \(\rho =\) 0.8020 with final probability error 3.6e-10. In T1-07, a 5,000-draw replicate under seed 2,024 passed both seed-agreement and 20-block jackknife Monte Carlo resolution gates without triggering fallback F2 (50,000 draws). In T1-08, second-stage gender interactions were near zero for self-expectations (0.010 [−0.111, 0.128]) and colleagues’ expectations (0.014 [−0.121, 0.151]), and the within-cell-slope bridging check reproduced the pooled contrast pathway (11.9 [4.2, 21.1] percentage points). Unused fallbacks (T1-01 F1, T1-02 F1, T1-05 F1–F2, T1-06 F1, T1-07 F1–F2, T1-08 F1, T1-09 F1) were never triggered. As noted in the Step 4B audit (review/step4_code_audit.md), internal cross-checks verify coding and differentiation consistency rather than independent upstream estimator implementations. 
+In Study 2, all bootstrap checks (T1-05, T1-07, T1-08, T1-09) used lavaan 0.6-19 (Rosseel, 2012) with serial execution, set.seed(89126), 5,000 draws, and zero failed or inadmissible draws across every fit. In T1-05, two independent blind language-model coders classified all 413 free responses in distinct random orders (hashes recorded before analysis) with complete agreement (0 Category A nonsensical/bot-like, 11 Category B missing reason, and 402 Category C compliant); because neither coder assigned Category A, Cohen’s \(\kappa\) for Category A is undefined and no adjudication was needed. In T1-06, bisection via mvtnorm::pmvnorm (TVPACK) calibrated the two-measure normal critical value \(c =\) 2.1518 (and rating \(t(409)\) equivalent 2.1592) at empirical paired-influence correlation \(\rho =\) 0.8020 with final probability error 3.6e-10. In T1-07, a 5,000-draw replicate under seed 2,024 passed both seed-agreement and 20-block jackknife Monte Carlo resolution gates without triggering fallback F2 (50,000 draws). In T1-08, second-stage gender interactions were near zero for self-expectations (0.010 [−0.111, 0.128]) and colleagues’ expectations (0.014 [−0.121, 0.151]), and the within-cell-slope bridging check (95% percentile bootstrap intervals) reproduced both the pooled self-expectations pathway (−15.3 [−22.8, −8.5] percentage points) and the colleagues-minus-self pathway difference (11.9 [4.2, 21.1] percentage points). Unused fallbacks (T1-01 F1, T1-02 F1, T1-05 F1–F2, T1-06 F1, T1-07 F1–F2, T1-08 F1, T1-09 F1) were never triggered. As noted in the Step 4B audit (review/step4_code_audit.md), internal cross-checks verify coding and differentiation consistency rather than independent upstream estimator implementations. 
 
 D. Retrospective Diagnostics and Post-Lock Triage
 
-Four post-registration diagnostic tickets were opened and registered in Git prior to execution (Table S12). None alters any registered claim verdict.
+Four post-registration diagnostic tickets were opened and registered in Git prior to execution (Table S17). None alters any registered claim verdict.
 
-Table S12: Retrospective diagnostic tickets opened after plan registration.
+Table S17: Retrospective diagnostic tickets opened after plan registration.
 
 Ticket
 
@@ -5582,7 +7210,7 @@ confirmed
 
 The wrapper used forward differences and forwarding the requested argument restored centred differences without changing the fitted contrasts.
 
-Ticket T2-01 confirmed that the authors’ cut specification places year 5 inside quintile 2 (years 3–5, n = 4,885) and starts quintile 3 at year 6 (years 6–8, n = 5,617), matching the released quintile variable on all rows; including year 5 in quintile 3 shifts the men-minus-women rate difference by 0.13 percentage points (\(p\) = .085). Ticket T2-02 confirmed that matching the method tag (iterative) reclassifies both mediation point estimates as Exact (maximum difference 2.18e-09) and computing normal intervals on the saved recode draws brings both flagged endpoints within tolerance. Ticket T2-03 restored the single nonbreaking-space name across 3 rows, passing every rebuild gate (maximum anchor difference 5e-15): retaining flagged early-bird years yields an early gap of 1.54, 95% CI [0.70, 2.39] and slope difference of 0.28, 95% CI [0.07, 0.48], and counting all service years yields an early gap of 1.54, 95% CI [0.67, 2.40] and slope difference of 0.28, 95% CI [0.07, 0.48]. Ticket T2-04 confirmed the marginaleffects 0.23.0 avg_predictions argument-forwarding bug: restoring numderiv lowered the maximum relative cross-check error from 4.09e-05 (8 failing cells) to 7.38e-09 (0 failing cells) with zero change to any evaluated estimate, standard error, or confidence interval. 
+Ticket T2-01 investigated the non-focal descriptive discrepancy in Study 1’s unadjusted Figure 2 prose (p. 1294), which describes women’s and men’s candidacy rates roughly crossing in a 5–8 experience-year bin without dating continuous parity from year 5. The authors’ cut specification uses right-closed intervals that place year 5 inside quintile 2 (years 3–5, n = 4,885) and start quintile 3 at year 6 (years 6–8, n = 5,617), matching the released quintile variable on all rows. Retrospectively including year 5 in quintile 3 (years 5–8) shifts the unadjusted men-minus-women candidacy rate difference by 0.13 percentage points (\(p\) = .085). Ticket T2-02 confirmed that matching the method tag (iterative) reclassifies both mediation point estimates as Exact (maximum difference 2.18e-09) and computing normal intervals on the saved recode draws brings both flagged endpoints within tolerance. Ticket T2-03 restored the single nonbreaking-space name across 3 rows, passing every rebuild gate (maximum anchor difference 5e-15): retaining flagged early-bird years yields a zero-service gender coefficient of 1.54, 95% CI [0.70, 2.39] and linear interaction of 0.28, 95% CI [0.07, 0.48], and counting all service years yields a zero-service gender coefficient of 1.54, 95% CI [0.67, 2.40] and linear interaction of 0.28, 95% CI [0.07, 0.48]. Ticket T2-04 confirmed the marginaleffects 0.23.0 avg_predictions argument-forwarding bug: restoring numderiv lowered the maximum relative cross-check error from 4.09e-05 (8 failing cells) to 7.38e-09 (0 failing cells) with zero change to any evaluated estimate, standard error, or confidence interval. 
 
 Post-lock external candidate triage reviewed PX-01 (factorial and single-mediator models on binary choice) and confirmed that independently registered check T1-08 already executed and reported all three requested models, so no separate retrospective ticket was required. 
 
@@ -5590,9 +7218,9 @@ E. External Paper-Only Review, Proposals Not Run, and Dissent
 
 Prior to registration, an independent paper-only external review (ReviScope engine 0.5.0a1) was executed against the published article, online supplement, and preregistration. The review finished with status partial because the editorial synthesis stage failed at start with zero tool calls. An independent blinding auditor (gemini-4-neon (independent ReviScope blinding audit)) inspected all 773 recorded tool calls across 50 stages: zero stages accessed prior published critiques or retrieved Open Science Framework data or code files, leaving 16 of 17 eligible methodological findings classified as outcome-blind (10 admitted to pre-lock planning as X-01 through X-10, 6 excluded beyond the candidate cap) and 1 finding (PX-01, regarding the preregistered factorial mediation) classified as ambiguous and excluded from pre-lock planning because one web-search query returned the Open Science Framework project URL with a truncated preview snippet. intake/prior_knowledge.md (summarising Akhtar & Seri (2026)) was available pre-lock (blind_to_prior = FALSE) and informed T1-03, which is accordingly marked prior-informed and kept separate from claim verdicts. 
 
-Table S13 attributes every registered check to its planning memos and external candidates, Table S14 lists proposals considered and not run, and Table S15 records planning disagreements and their resolutions.
+Table S18 attributes every registered check to its planning memos and external candidates, Table S19 preserves the pre-registration rationales for proposals considered and not run (adding clarifying notes where a planning rationale goes beyond what was tested or stated verbatim in AsPredicted #89126), and Table S20 records planning disagreements and their resolutions. 
 
-Table S13: Source proposals and blinding status of each registered check, with blinded planning memos attributed to their revealed models.
+Table S18: Source proposals and blinding status of each registered check, with blinded planning memos attributed to their revealed models.
 
 Check
 
@@ -5654,11 +7282,11 @@ Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
 
 outcome blind
 
-Table S14: Proposals considered during pre-registration planning and not run.
+Table S19: Proposals considered during pre-registration planning and not run.
 
 Proposal
 
-Reason not run
+Pre-registration rationale (with post-hoc clarifications)
 
 Bound for the four comprehension failures (memo A, check 3)
 
@@ -5674,7 +7302,7 @@ A linear probability outcome with a two-level contrast is defensible, so the swa
 
 Mediation on the likelihood rating (memo C, check 4)
 
-The registered mediation outcome is the binary choice.
+Pre-registration planning judgement: “The registered mediation outcome is the binary choice.” (Note: AsPredicted #89126 names “choice to run” without expressly excluding the rating; the binary outcome reflects Wald et al., 2024, p. 1301 and this reproduction plan’s reading.)
 
 Core roles for the order restriction (memo C, check 5)
 
@@ -5698,7 +7326,7 @@ Replaced by T1-06, which uses the dependence the data give.
 
 Ordinal model for the rating (memo B scan T12; memo C scan 9)
 
-Men show no experience effect while women rise, so no monotone transformation removes the interaction.
+Pre-registration planning judgement: “Men show no experience effect while women rise, so no monotone transformation removes the interaction.” (Note: men’s observed rating change was positive and uncertain, p. 1300; a non-significant simple effect cannot establish zero or rule out scale dependence under every monotone recoding, and no ordinal model was tested.)
 
 Open-seat coding and the multi-election collapse (memo C scan 2)
 
@@ -5764,7 +7392,7 @@ Percentile interval as a required label cell of T1-07, or a separate check on th
 
 The interval type is an equally defensible choice and cannot share the correction standing argued for the contrast. A separate check would add nothing to the reported diff_perc cell: when the two interval types disagree on excluding zero, the estimate sits at the boundary under either, and the report says so beside the label.
 
-Table S15: Recorded planning disagreements and resolutions.
+Table S20: Recorded planning disagreements and resolutions.
 
 Disagreement
 
@@ -5812,9 +7440,9 @@ Kept in both T1-01 and T1-02, because the paper states the nine-year range and C
 
 F. Environment, AI Roles, and CRediT Contributions
 
-All statistical analyses ran under R 4.5.3 on Ubuntu 24.04.4 LTS (x86_64, OpenBLAS 0.3.26, 4 CPU cores, 15.5 GiB RAM) using a pinned renv library of 271 locked namespaces (env/renv.lock). Report rendering used Quarto 1.10.18, Typst typst 0.15.1 (9dfd3a08), and the separate pinned report library (env/render). Table S16 details every AI model, provider, effort setting, and CRediT contribution by pipeline role; Table S17 aggregates CRediT contributions by model; and Table S18 lists the pinned analysis packages.
+All statistical analyses ran under R 4.5.3 on Ubuntu 24.04.4 LTS (x86_64, OpenBLAS 0.3.26, 4 CPU cores, 15.5 GiB RAM) using a pinned renv library of 271 locked namespaces (env/renv.lock). Report rendering used Quarto 1.10.18, Typst typst 0.15.1 (9dfd3a08), and the separate pinned report library (env/render). Table S21 details every AI model, provider, effort setting, completion status, and CRediT contribution by pipeline role, distinguishing completed work (including the two blinded language-model coding instances documented in analysis/03_tier1/coding/README.md) from planned subsequent editing, packaging, and cold-replay roles; Table S22 aggregates completed and planned CRediT contributions by model (human scholarly review and sign-off remain separate); and Table S23 lists the pinned analysis packages.
 
-Table S16: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+Table S21: AI models, providers, effort settings, completion status, and CRediT contributions by pipeline role (including blinded T1-05 coders).
 
 Role
 
@@ -5826,6 +7454,8 @@ Effort
 
 CRediT contribution
 
+Status
+
 coordinator
 
 antigravity
@@ -5835,6 +7465,8 @@ gemini-4-neon
 xhigh
 
 Project administration, Supervision
+
+Completed
 
 2A-design
 
@@ -5846,6 +7478,8 @@ high
 
 Methodology (design and theory threats)
 
+Completed
+
 2C
 
 antigravity
@@ -5855,6 +7489,8 @@ gemini-4-neon
 high
 
 Validation (pre-registration audit)
+
+Completed
 
 3B
 
@@ -5866,6 +7502,8 @@ high
 
 Software, Validation (independent recode)
 
+Completed
+
 4B
 
 antigravity
@@ -5875,6 +7513,8 @@ gemini-4-neon
 high
 
 Validation (independent analysis audit)
+
+Completed
 
 5A
 
@@ -5886,6 +7526,8 @@ high
 
 Writing – original draft (pre-draft blueprint)
 
+Completed
+
 5C
 
 antigravity
@@ -5895,6 +7537,8 @@ gemini-4-neon
 high
 
 Writing – original draft
+
+Completed
 
 6B
 
@@ -5906,6 +7550,8 @@ high
 
 Writing – review & editing (accuracy revision & Claims Ledger)
 
+Completed
+
 6E
 
 antigravity
@@ -5915,6 +7561,8 @@ gemini-4-neon
 high
 
 Data curation (release packaging)
+
+Planned (subsequent stage)
 
 1A
 
@@ -5926,6 +7574,8 @@ medium
 
 Data curation, Software (environment)
 
+Completed
+
 3A
 
 codex
@@ -5935,6 +7585,8 @@ gpt-6.2-sol
 medium
 
 Formal analysis (original-code rerun)
+
+Completed
 
 7
 
@@ -5946,6 +7598,8 @@ medium
 
 Validation (cold clean-room replay)
 
+Planned (subsequent stage)
+
 2A-data
 
 codex
@@ -5955,6 +7609,8 @@ gpt-6.3-astra
 high
 
 Methodology (data-processing threats)
+
+Completed
 
 4A
 
@@ -5966,6 +7622,8 @@ high
 
 Formal analysis, Software, Visualization
 
+Completed
+
 6A
 
 codex
@@ -5975,6 +7633,8 @@ gpt-6.3-astra
 high
 
 Writing – review & editing (accuracy & spine audit)
+
+Completed
 
 6D
 
@@ -5986,6 +7646,8 @@ high
 
 Validation (diff-scoped accuracy & Claims-Ledger gate)
 
+Planned (subsequent stage)
+
 1B
 
 claudeAgent
@@ -5995,6 +7657,8 @@ claude-opus-5-5
 high
 
 Conceptualization (claims and targets)
+
+Completed
 
 2A-inference
 
@@ -6006,6 +7670,8 @@ high
 
 Methodology (inference threats)
 
+Completed
+
 2B
 
 claudeAgent
@@ -6015,6 +7681,8 @@ claude-fable-5-2
 high
 
 Methodology (plan synthesis and registration)
+
+Completed
 
 5B
 
@@ -6026,6 +7694,8 @@ high
 
 Writing – review & editing (blueprint gate)
 
+Completed
+
 6C
 
 claudeAgent
@@ -6035,6 +7705,8 @@ claude-fable-5-2
 high
 
 Writing – review & editing (direct subtractive editorial polish)
+
+Planned (subsequent stage)
 
 reviscope-reviewer
 
@@ -6046,6 +7718,8 @@ high
 
 Methodology (independent paper-only review)
 
+Completed
+
 reviscope-verifier
 
 claude
@@ -6056,33 +7730,71 @@ high
 
 Validation (external review verification)
 
-Table S17: CRediT contributions aggregated by AI model.
+Completed
 
-Model
+T1-05 coder 1
 
-CRediT contributions (pipeline roles)
-
-gemini-4-neon
-
-Project administration, Supervision [coordinator]; Methodology (design and theory threats) [2A-design]; Validation (pre-registration audit) [2C]; Software, Validation (independent recode) [3B]; Validation (independent analysis audit) [4B]; Writing – original draft (pre-draft blueprint) [5A]; Writing – original draft [5C]; Writing – review & editing (accuracy revision & Claims Ledger) [6B]; Data curation (release packaging) [6E]
-
-gpt-6.2-sol
-
-Data curation, Software (environment) [1A]; Formal analysis (original-code rerun) [3A]; Validation (cold clean-room replay) [7]; Methodology (independent paper-only review) [reviscope-reviewer]
+codex
 
 gpt-6.3-astra
 
-Methodology (data-processing threats) [2A-data]; Formal analysis, Software, Visualization [4A]; Writing – review & editing (accuracy & spine audit) [6A]; Validation (diff-scoped accuracy & Claims-Ledger gate) [6D]
+blinded free-text instance
+
+Data curation, Investigation (blinded Study 2 free-response coding)
+
+Completed
+
+T1-05 coder 2
+
+claudeAgent
 
 claude-opus-5-5
 
-Conceptualization (claims and targets) [1B]; Methodology (inference threats) [2A-inference]; Validation (external review verification) [reviscope-verifier]
+blinded free-text instance
+
+Data curation, Investigation (blinded Study 2 free-response coding)
+
+Completed
+
+Table S22: Completed CRediT contributions and planned subsequent roles aggregated by AI model.
+
+Model
+
+Completed CRediT contributions
+
+Planned subsequent roles
+
+gemini-4-neon
+
+Project administration, Supervision [coordinator]; Methodology (design and theory threats) [2A-design]; Validation (pre-registration audit) [2C]; Software, Validation (independent recode) [3B]; Validation (independent analysis audit) [4B]; Writing – original draft (pre-draft blueprint) [5A]; Writing – original draft [5C]; Writing – review & editing (accuracy revision & Claims Ledger) [6B]
+
+Data curation (release packaging) [6E]
+
+gpt-6.2-sol
+
+Data curation, Software (environment) [1A]; Formal analysis (original-code rerun) [3A]; Methodology (independent paper-only review) [reviscope-reviewer]
+
+Validation (cold clean-room replay) [7]
+
+gpt-6.3-astra
+
+Methodology (data-processing threats) [2A-data]; Formal analysis, Software, Visualization [4A]; Writing – review & editing (accuracy & spine audit) [6A]; Data curation, Investigation (blinded Study 2 free-response coding) [T1-05 coder 1]
+
+Validation (diff-scoped accuracy & Claims-Ledger gate) [6D]
+
+claude-opus-5-5
+
+Conceptualization (claims and targets) [1B]; Methodology (inference threats) [2A-inference]; Validation (external review verification) [reviscope-verifier]; Data curation, Investigation (blinded Study 2 free-response coding) [T1-05 coder 2]
+
+—
 
 claude-fable-5-2
 
-Methodology (plan synthesis and registration) [2B]; Writing – review & editing (blueprint gate) [5B]; Writing – review & editing (direct subtractive editorial polish) [6C]
+Methodology (plan synthesis and registration) [2B]; Writing – review & editing (blueprint gate) [5B]
 
-Table S18: Pinned analysis packages recorded in env/packages.json.
+Writing – review & editing (direct subtractive editorial polish) [6C]
+
+Table S23: Pinned analysis packages recorded in env/packages.json.
 
 Package
 
