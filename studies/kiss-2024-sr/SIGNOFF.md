@@ -1,7 +1,7 @@
 # Human sign-off: kiss-2024-sr
 
-Pipeline status: [[PENDING STEP 7]] (`ready_for_human_signoff` after a passing cold audit, otherwise `not_submission_ready`).
-Release tag: [[PENDING STEP 7]] (`kiss-2024-sr-release` or `kiss-2024-sr-release-<N>`, the tag whose cold audit passed). The audited commit is recorded in `review/final_audit.md`; `git rev-parse <release-tag>` prints it.
+Pipeline status: ready_for_human_signoff (`ready_for_human_signoff` after a passing cold audit, otherwise `not_submission_ready`).
+Release tag: kiss-2024-sr-release (`kiss-2024-sr-release` or `kiss-2024-sr-release-<N>`, the tag whose cold audit passed). The audited commit is recorded in `review/final_audit.md`; `git rev-parse <release-tag>` prints it.
 Nothing below has been done on the authors' behalf. Agents never tick these boxes, contact anyone, deposit or submit.
 
 ## Read and decide
