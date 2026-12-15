@@ -1,0 +1,305 @@
+{
+  "id": "T2-03",
+  "status": "confirmed",
+  "trigger": "The reliability estimates depend on undocumented settings and the comparison tally differs.",
+  "question": "Do covariance and extraction account for the discrepancy between implementations?",
+  "finding": "Changing covariance handling and then extraction reproduces both sets of coefficients.",
+  "reconstruction": {
+    "alc_present": {
+      "n_complete": 33,
+      "n_available": 99,
+      "min_pair": 72,
+      "alpha_complete": 0.79826177930712949,
+      "alpha_pairwise": 0.68731405422872327,
+      "complete_minres": {
+        "omega": 0.63977441956823067,
+        "minimum_uniqueness": 0.087119431162958352,
+        "admissible": true,
+        "rank": 32
+      },
+      "pairwise_minres": {
+        "omega": 0.57155245778318842,
+        "minimum_uniqueness": 0.16961339931483779,
+        "admissible": true,
+        "rank": 32
+      },
+      "pairwise_ml": {
+        "omega": 0.66077263274586506,
+        "converged": true,
+        "admissible": true,
+        "minimum_uniqueness": 0.54776931637254223
+      }
+    },
+    "alc_absent": {
+      "n_complete": 53,
+      "n_available": 99,
+      "min_pair": 87,
+      "alpha_complete": 0.96694940135486918,
+      "alpha_pairwise": 0.96303139783603886,
+      "complete_minres": {
+        "omega": 0.97284126573331164,
+        "minimum_uniqueness": 0.22931925468765679,
+        "admissible": true,
+        "rank": 32
+      },
+      "pairwise_minres": {
+        "omega": 0.96624494316467957,
+        "minimum_uniqueness": 0.35795835158478062,
+        "admissible": true,
+        "rank": 32
+      },
+      "pairwise_ml": {
+        "omega": 0.9647247834265561,
+        "converged": true,
+        "admissible": true,
+        "minimum_uniqueness": 0.27490430995348764
+      }
+    },
+    "nonalc_present": {
+      "n_complete": 7,
+      "n_available": 99,
+      "min_pair": 56,
+      "alpha_complete": 0.82754726683044033,
+      "alpha_pairwise": 0.73583149025060723,
+      "complete_minres": {
+        "omega": 0.8477383917176381,
+        "minimum_uniqueness": -0.004230898696919061,
+        "admissible": false,
+        "rank": 6
+      },
+      "pairwise_minres": {
+        "omega": 0.39208182974064143,
+        "minimum_uniqueness": 0.22940863977148604,
+        "admissible": true,
+        "rank": 32
+      },
+      "pairwise_ml": {
+        "omega": 0.73621629647837084,
+        "converged": true,
+        "admissible": true,
+        "minimum_uniqueness": 0.554374384435532
+      }
+    },
+    "nonalc_absent": {
+      "n_complete": 51,
+      "n_available": 99,
+      "min_pair": 87,
+      "alpha_complete": 0.96477911749379675,
+      "alpha_pairwise": 0.96220111077673476,
+      "complete_minres": {
+        "omega": 0.97293173676968936,
+        "minimum_uniqueness": 0.19787045639105183,
+        "admissible": true,
+        "rank": 32
+      },
+      "pairwise_minres": {
+        "omega": 0.96764190394908911,
+        "minimum_uniqueness": 0.25123444723901867,
+        "admissible": true,
+        "rank": 32
+      },
+      "pairwise_ml": {
+        "omega": 0.96599422116530231,
+        "converged": true,
+        "admissible": true,
+        "minimum_uniqueness": 0.29387844332832641
+      }
+    }
+  },
+  "comparison": {
+    "s2_counts": [4, 3, 2],
+    "s2": {
+      "count": 9,
+      "n": 13,
+      "percent": 69.230769230769226
+    },
+    "individual": {
+      "count": 10,
+      "n": 13,
+      "percent": 76.92307692307692
+    },
+    "individual_by_group": {
+      "jones": 2,
+      "probe": 4,
+      "stroop": 4
+    },
+    "holm": {
+      "count": 8,
+      "n": 13,
+      "percent": 61.53846153846154
+    },
+    "ratio_definition": "Comparator error fraction divided by VCS error fraction",
+    "ci_level": 95,
+    "rows": [
+      {
+        "comparison": "Ataya: 1",
+        "n": 72,
+        "items": 192,
+        "alpha": 0.029999999999999999,
+        "p": 8.2141431434479273e-08,
+        "vcs_higher_significant": true,
+        "error_ratio": 4.6190476190476195,
+        "ratio_lower": 2.626568018377105,
+        "ratio_upper": 8.6974466526522622,
+        "holm_p": 6.5713145147583418e-07,
+        "holm_higher": true
+      },
+      {
+        "comparison": "Ataya: 2",
+        "n": 72,
+        "items": 192,
+        "alpha": 0,
+        "p": 4.5338405474382171e-08,
+        "vcs_higher_significant": true,
+        "error_ratio": 4.7619047619047628,
+        "ratio_lower": 2.7078020808011392,
+        "ratio_upper": 8.9664398480951153,
+        "holm_p": 5.4406086569258605e-07,
+        "holm_higher": true
+      },
+      {
+        "comparison": "Ataya: 3a",
+        "n": 72,
+        "items": 544,
+        "alpha": 0,
+        "p": 4.5338405474382171e-08,
+        "vcs_higher_significant": true,
+        "error_ratio": 4.7619047619047628,
+        "ratio_lower": 2.7078020808011392,
+        "ratio_upper": 8.9664398480951153,
+        "holm_p": 5.4406086569258605e-07,
+        "holm_higher": true
+      },
+      {
+        "comparison": "Ataya: 3b",
+        "n": 72,
+        "items": 160,
+        "alpha": 0.089999999999999997,
+        "p": 2.7633861421350048e-07,
+        "vcs_higher_significant": true,
+        "error_ratio": 4.3333333333333339,
+        "ratio_lower": 2.4640998935290366,
+        "ratio_upper": 8.1594602617665561,
+        "holm_p": 1.9343702994945033e-06,
+        "holm_higher": true
+      },
+      {
+        "comparison": "Ataya: 1a",
+        "n": 72,
+        "items": 80,
+        "alpha": 0.63,
+        "p": 0.049236731473754958,
+        "vcs_higher_significant": true,
+        "error_ratio": 1.7619047619047621,
+        "ratio_lower": 1.0018867698964213,
+        "ratio_upper": 3.3175827437951928,
+        "holm_p": 0.14771019442126487,
+        "holm_higher": false
+      },
+      {
+        "comparison": "Ataya: 1b",
+        "n": 72,
+        "items": 80,
+        "alpha": 0,
+        "p": 4.5338405474382171e-08,
+        "vcs_higher_significant": true,
+        "error_ratio": 4.7619047619047628,
+        "ratio_lower": 2.7078020808011392,
+        "ratio_upper": 8.9664398480951153,
+        "holm_p": 5.4406086569258605e-07,
+        "holm_higher": true
+      },
+      {
+        "comparison": "Ataya: 2a",
+        "n": 72,
+        "items": 80,
+        "alpha": 0.53000000000000003,
+        "p": 0.0050182783310273038,
+        "vcs_higher_significant": true,
+        "error_ratio": 2.2380952380952381,
+        "ratio_lower": 1.2726669779765352,
+        "ratio_upper": 4.2142267286047037,
+        "holm_p": 0.030109669986163823,
+        "holm_higher": true
+      },
+      {
+        "comparison": "Ataya: 2b",
+        "n": 72,
+        "items": 80,
+        "alpha": 0,
+        "p": 4.5338405474382171e-08,
+        "vcs_higher_significant": true,
+        "error_ratio": 4.7619047619047628,
+        "ratio_lower": 2.7078020808011392,
+        "ratio_upper": 8.9664398480951153,
+        "holm_p": 5.4406086569258605e-07,
+        "holm_higher": true
+      },
+      {
+        "comparison": "Ataya: 4a",
+        "n": 72,
+        "items": 544,
+        "alpha": 0.97999999999999998,
+        "p": 2.0715429371875871e-10,
+        "vcs_higher_significant": false,
+        "error_ratio": 0.095238095238095344,
+        "ratio_lower": 0.054156041616022832,
+        "ratio_upper": 0.17932879696190249,
+        "holm_p": 2.6930058183438632e-09,
+        "holm_higher": false
+      },
+      {
+        "comparison": "Ataya: 4b",
+        "n": 72,
+        "items": 160,
+        "alpha": 0.67000000000000004,
+        "p": 0.11661540260933445,
+        "vcs_higher_significant": false,
+        "error_ratio": 1.5714285714285714,
+        "ratio_lower": 0.89357468666437578,
+        "ratio_upper": 2.9589251498713875,
+        "holm_p": 0.16631145017745297,
+        "holm_higher": false
+      },
+      {
+        "comparison": "Field: 2SD",
+        "n": 60,
+        "items": 30,
+        "alpha": 0.54000000000000004,
+        "p": 0.0090491608580793859,
+        "vcs_higher_significant": true,
+        "error_ratio": 2.1904761904761907,
+        "ratio_lower": 1.215439772777972,
+        "ratio_upper": 4.1792847890343943,
+        "holm_p": 0.045245804290396929,
+        "holm_higher": true
+      },
+      {
+        "comparison": "Schoenmakers: placebo 2SD",
+        "n": 23,
+        "items": 14,
+        "alpha": 0.56999999999999995,
+        "p": 0.083155725088726484,
+        "vcs_higher_significant": false,
+        "error_ratio": 2.0476190476190483,
+        "ratio_lower": 0.90741201403378591,
+        "ratio_upper": 4.3627829577767194,
+        "holm_p": 0.16631145017745297,
+        "holm_higher": false
+      },
+      {
+        "comparison": "Schoenmakers: alcohol 2SD",
+        "n": 23,
+        "items": 8,
+        "alpha": 0.41999999999999998,
+        "p": 0.015402445869975745,
+        "vcs_higher_significant": true,
+        "error_ratio": 2.7619047619047628,
+        "ratio_lower": 1.2239510886967344,
+        "ratio_upper": 5.8846839895592957,
+        "holm_p": 0.06160978347990298,
+        "holm_higher": false
+      }
+    ]
+  }
+}

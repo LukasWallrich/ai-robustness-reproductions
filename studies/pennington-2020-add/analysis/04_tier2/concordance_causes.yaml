@@ -1,0 +1,273 @@
+abs_audit_ab_p:
+  paper_vs_anchor:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+  paper_vs_recode:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+abs_audit_ab_r2:
+  paper_vs_anchor:
+    cause: The printed number agrees with the proportion after rounding, whereas the appended percent
+      sign implies a different unit. The printed F also implies the proportion. The origin of the notation
+      is unresolved.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode:
+    cause: The anchor expresses explained variance in percent and the independent recode in proportions.
+      Unit conversion reconciles them.
+    evidence: results/tier2/T2-02.json
+abs_harmful_pct:
+  paper_vs_anchor:
+    cause: Including participants exactly at the AUDIT cut-off reproduces the reported percentage and
+      bound. Both reconstructions follow the strict inequality in the Methods.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode:
+    cause: Including participants exactly at the AUDIT cut-off reproduces the reported percentage and
+      bound. Both reconstructions follow the strict inequality in the Methods.
+    evidence: results/tier2/T2-01.json
+abs_target_dz:
+  paper_vs_anchor:
+    cause: Unresolved. The paired standardisation implied by the printed Target F and sample size agrees
+      with both reconstructions. Neither full precision nor processed scores give the printed effect size.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode:
+    cause: Unresolved. The paired standardisation implied by the printed Target F and sample size agrees
+      with both reconstructions. Neither full precision nor processed scores give the printed effect size.
+    evidence: results/tier2/T2-01.json
+abs_vcs_alpha_bound:
+  paper_vs_recode:
+    cause: Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives
+      a correct-response sample size for alcoholic-present trials but does not document the full scoring
+      procedure.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: Changing only complete-case to pairwise covariance reproduces the independent alpha values
+      and their minimum.
+    evidence: results/tier2/T2-03.json
+fig2_r2:
+  paper_vs_anchor:
+    cause: Unresolved. The full-precision, stored and rounded-cell fits all differ from the plot. The
+      plotted proportion implies a different F from the printed regression.
+    evidence: results/tier2/T2-02.json
+  paper_vs_recode:
+    cause: Unresolved. The full-precision, stored and rounded-cell fits all differ from the plot. The
+      plotted proportion implies a different F from the printed regression.
+    evidence: results/tier2/T2-02.json
+t1_alc_absent_alpha:
+  paper_vs_recode:
+    cause: Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives
+      a correct-response sample size for alcoholic-present trials but does not document the full scoring
+      procedure.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: Changing only complete-case to pairwise covariance reproduces the independent alpha values
+      and their minimum.
+    evidence: results/tier2/T2-03.json
+t1_alc_absent_omega:
+  paper_vs_recode:
+    cause: Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance
+      and extraction choices give different omega estimates.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: Holding minimum residual extraction fixed isolates the covariance change from complete cases
+      to pairwise deletion. Switching to maximum likelihood on that pairwise matrix then reproduces the
+      independent omega.
+    evidence: results/tier2/T2-03.json
+t1_alc_present_alpha:
+  paper_vs_anchor:
+    cause: Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives
+      a correct-response sample size for alcoholic-present trials but does not document the full scoring
+      procedure.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode:
+    cause: Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives
+      a correct-response sample size for alcoholic-present trials but does not document the full scoring
+      procedure.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: Changing only complete-case to pairwise covariance reproduces the independent alpha values
+      and their minimum.
+    evidence: results/tier2/T2-03.json
+t1_alc_present_omega:
+  paper_vs_anchor:
+    cause: Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance
+      and extraction choices give different omega estimates.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode:
+    cause: Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance
+      and extraction choices give different omega estimates.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: Holding minimum residual extraction fixed isolates the covariance change from complete cases
+      to pairwise deletion. Switching to maximum likelihood on that pairwise matrix then reproduces the
+      independent omega.
+    evidence: results/tier2/T2-03.json
+t1_nonalc_absent_alpha:
+  paper_vs_anchor:
+    cause: Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives
+      a correct-response sample size for alcoholic-present trials but does not document the full scoring
+      procedure.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode:
+    cause: Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives
+      a correct-response sample size for alcoholic-present trials but does not document the full scoring
+      procedure.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: Changing only complete-case to pairwise covariance reproduces the independent alpha values
+      and their minimum.
+    evidence: results/tier2/T2-03.json
+t1_nonalc_absent_omega:
+  anchor_vs_recode:
+    cause: Holding minimum residual extraction fixed isolates the covariance change from complete cases
+      to pairwise deletion. Switching to maximum likelihood on that pairwise matrix then reproduces the
+      independent omega.
+    evidence: results/tier2/T2-03.json
+t1_nonalc_present_alpha:
+  paper_vs_anchor:
+    cause: Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives
+      a correct-response sample size for alcoholic-present trials but does not document the full scoring
+      procedure.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode:
+    cause: Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives
+      a correct-response sample size for alcoholic-present trials but does not document the full scoring
+      procedure.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: Changing only complete-case to pairwise covariance reproduces the independent alpha values
+      and their minimum.
+    evidence: results/tier2/T2-03.json
+t1_nonalc_present_omega:
+  paper_vs_anchor:
+    cause: Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance
+      and extraction choices give different omega estimates. The complete-case matrix is rank deficient
+      and its minimum residual fit has a negative residual variance.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode:
+    cause: Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance
+      and extraction choices give different omega estimates. The complete-case matrix is rank deficient
+      and its minimum residual fit has a negative residual variance.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: Holding minimum residual extraction fixed isolates the covariance change from complete cases
+      to pairwise deletion. Switching to maximum likelihood on that pairwise matrix then reproduces the
+      independent omega. The complete-case matrix is rank deficient and its minimum residual fit has a
+      negative residual variance.
+    evidence: results/tier2/T2-03.json
+t3_s1_audit_ci_lo:
+  paper_vs_anchor:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+  paper_vs_recode:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+t3_s1_p:
+  paper_vs_anchor:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+  paper_vs_recode:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+txt11_cocron_pct:
+  paper_vs_anchor:
+    cause: File S2's prose counts reproduce the printed proportion. Applying the independent two-sided
+      Cocron tests row by row yields an extra modified Stroop comparison. The original test settings and
+      counting convention remain unresolved.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode:
+    cause: The independent recode packet lacked File S2. The anchor used the upstream supplement's comparator
+      table.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode:
+    cause: The independent recode packet lacked File S2. The anchor used the upstream supplement's comparator
+      table.
+    evidence: results/tier2/T2-03.json
+txt11_simple_target_ps:
+  paper_vs_anchor:
+    cause: Unresolved. The absent-target comparison exceeds the printed bound even before adjustment,
+      with either scoring precision. The authors' comparison family is unknown.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode:
+    cause: Unresolved. The absent-target comparison exceeds the printed bound even before adjustment,
+      with either scoring precision. The authors' comparison family is unknown.
+    evidence: results/tier2/T2-01.json
+txt11_target_dz:
+  paper_vs_anchor:
+    cause: Unresolved. The paired standardisation implied by the printed Target F and sample size agrees
+      with both reconstructions. Neither full precision nor processed scores give the printed effect size.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode:
+    cause: Unresolved. The paired standardisation implied by the printed Target F and sample size agrees
+      with both reconstructions. Neither full precision nor processed scores give the printed effect size.
+    evidence: results/tier2/T2-01.json
+txt12_audit_f:
+  paper_vs_anchor:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+  paper_vs_recode:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+txt12_audit_p:
+  paper_vs_anchor:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+  paper_vs_recode:
+    cause: Changing only the outcome from the full-precision reconstruction to the deposited bias score
+      reproduces the printed regression entry at its reported precision. The exact original input file
+      remains unknown.
+    evidence: results/tier2/T2-02.json
+txt12_audit_r2:
+  paper_vs_anchor:
+    cause: The printed number agrees with the proportion after rounding, whereas the appended percent
+      sign implies a different unit. The printed F also implies the proportion. The origin of the notation
+      is unresolved.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode:
+    cause: The anchor expresses explained variance in percent and the independent recode in proportions.
+      Unit conversion reconciles them.
+    evidence: results/tier2/T2-02.json
+txt12_onesample_ps:
+  paper_vs_anchor:
+    cause: Unresolved. The overall and present contrasts meet the bound, while the absent contrast does
+      not. It is unclear which scores the paper included in this collective statement.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode:
+    cause: Unresolved. The overall and present contrasts meet the bound, while the absent contrast does
+      not. It is unclear which scores the paper included in this collective statement.
+    evidence: results/tier2/T2-01.json
+txt15_harmful_pct_bound:
+  paper_vs_anchor:
+    cause: Including participants exactly at the AUDIT cut-off reproduces the reported percentage and
+      bound. Both reconstructions follow the strict inequality in the Methods.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode:
+    cause: Including participants exactly at the AUDIT cut-off reproduces the reported percentage and
+      bound. Both reconstructions follow the strict inequality in the Methods.
+    evidence: results/tier2/T2-01.json
+txt7_harmful_pct:
+  paper_vs_anchor:
+    cause: Including participants exactly at the AUDIT cut-off reproduces the reported percentage and
+      bound. Both reconstructions follow the strict inequality in the Methods.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode:
+    cause: Including participants exactly at the AUDIT cut-off reproduces the reported percentage and
+      bound. Both reconstructions follow the strict inequality in the Methods.
+    evidence: results/tier2/T2-01.json

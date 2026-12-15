@@ -1,0 +1,3375 @@
+{
+  "paper_label": "Material discrepancy",
+  "paper_rule": "mechanical worst primary-recode label over computable targets",
+  "values": {
+    "abs_audit_ab_p": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance",
+      "difference": 0.000918520387713928,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "2",
+        "claim": "C2",
+        "describes": "p-value for AUDIT scores predicting alcohol-related AB, abstract",
+        "alpha": ".05",
+        "value": ".013",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.012081479612286072,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance",
+        "difference": 0.000918520387713928,
+        "tolerance": 0.0005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "recode": {
+        "value": 0.012081479612,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance",
+        "difference": 0.000918520388,
+        "tolerance": 0.0005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.86072e-13,
+        "tolerance": 1.2081479612286072e-10
+      }
+    },
+    "abs_audit_ab_r2": {
+      "label": "Material discrepancy",
+      "reason": "outside minor-deviation allowance",
+      "difference": 6.258604855403604,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "2",
+        "claim": "C2",
+        "describes": "R squared for AUDIT predicting alcohol-related AB, abstract (printed with a percent sign)",
+        "method_detail": "R squared of the Step 1 model",
+        "value": ".06%",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 6.318604855403604,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 6.258604855403604,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "The printed number agrees with the proportion after rounding, whereas the appended percent sign implies a different unit. The printed F also implies the proportion. The origin of the notation is unresolved.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "recode": {
+        "value": 0.063186048554,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003186048554,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance",
+        "difference": 6.255418806849604,
+        "tolerance": 6.318604855403604e-08,
+        "attribution": {
+          "cause": "The anchor expresses explained variance in percent and the independent recode in proportions. Unit conversion reconciles them.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      }
+    },
+    "abs_audit_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.001111111111111,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "2",
+        "claim": "C1",
+        "describes": "mean AUDIT total score of the analysed sample, abstract",
+        "unit": "AUDIT points (0-40)",
+        "value": "12.89",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 12.88888888888889,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001111111111111,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 12.8888888889,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0011111111,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.1111e-11,
+        "tolerance": 1.28888888889e-07
+      }
+    },
+    "abs_audit_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0003665403151994,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "2",
+        "claim": "C1",
+        "describes": "standard deviation of AUDIT total score of the analysed sample, abstract",
+        "unit": "AUDIT points (0-40)",
+        "value": "5.79",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 5.790366540315199,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0003665403151994,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 5.7903665403,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0003665403,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.51994e-11,
+        "tolerance": 5.790366540315199e-08
+      }
+    },
+    "abs_harmful_pct": {
+      "label": "Material discrepancy",
+      "reason": "outside minor-deviation allowance",
+      "difference": 6.042424242424249,
+      "tolerance": 0.05,
+      "cause": null,
+      "original": {
+        "kind": "pct",
+        "page": "2",
+        "claim": "C1",
+        "describes": "percentage of analysed sample meeting the threshold for harmful alcohol consumption, abstract",
+        "unit": "percent",
+        "value": "81.8%",
+        "decimals": "1"
+      },
+      "reproduced": {
+        "value": 75.75757575757575,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 6.042424242424249,
+        "tolerance": 0.05,
+        "attribution": {
+          "cause": "Including participants exactly at the AUDIT cut-off reproduces the reported percentage and bound. Both reconstructions follow the strict inequality in the Methods.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "recode": {
+        "value": 75.7575757576,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 6.0424242424,
+        "tolerance": 0.05,
+        "attribution": {
+          "cause": "Including participants exactly at the AUDIT cut-off reproduces the reported percentage and bound. Both reconstructions follow the strict inequality in the Methods.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.4249e-11,
+        "tolerance": 7.57575757576e-07
+      }
+    },
+    "abs_n_final": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "2",
+        "claim": "C1",
+        "describes": "number of participants whose data were analysed, abstract",
+        "unit": "participants",
+        "value": "99",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 99,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 99,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "abs_target_dz": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.01634331541737508,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "2",
+        "claim": "C1",
+        "describes": "Cohen's dz for the alcoholic vs non-alcoholic target RT difference, abstract",
+        "method_detail": "Cohen's dz, within-participant standardised mean difference",
+        "value": ".41",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.4263433154173751,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.01634331541737508,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The paired standardisation implied by the printed Target F and sample size agrees with both reconstructions. Neither full precision nor processed scores give the printed effect size.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "recode": {
+        "value": 0.42634331542,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.01634331542,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The paired standardisation implied by the printed Target F and sample size agrees with both reconstructions. Neither full precision nor processed scores give the printed effect size.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.62492e-12,
+        "tolerance": 4.2634331542e-09
+      }
+    },
+    "abs_target_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "2",
+        "claim": "C1",
+        "describes": "p-value for faster detection of alcoholic than non-alcoholic targets, abstract",
+        "alpha": ".05",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 5.026762906600284e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 5.0267629066e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.839e-18,
+        "tolerance": 1e-10
+      }
+    },
+    "abs_vcs_alpha_bound": {
+      "label": "Exact",
+      "reason": "reported inequality > .79",
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "2",
+        "claim": "C3",
+        "describes": "lower bound on Cronbach's alpha for the VCS task cited in the abstract",
+        "method_detail": "Cronbach's alpha",
+        "value": "> .79",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.7982617793071295,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality > .79"
+      },
+      "recode": {
+        "value": 0.68731405423,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "reported inequality > .79",
+        "attribution": {
+          "cause": "Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives a correct-response sample size for alcoholic-present trials but does not document the full scoring procedure.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance",
+        "difference": 0.1109477250771295,
+        "tolerance": 7.982617793071295e-09,
+        "attribution": {
+          "cause": "Changing only complete-case to pairwise covariance reproduces the independent alpha values and their minimum.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "fig2_r2": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.001086048554036034,
+      "tolerance": 5e-05,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "31",
+        "claim": "C2",
+        "describes": "R squared of the linear fit of the AB difference score on AUDIT total score shown in the scatterplot",
+        "table": "Figure 2",
+        "method_detail": "spreadsheet-style trendline R squared",
+        "value": "0.0621",
+        "decimals": "4"
+      },
+      "reproduced": {
+        "value": 0.06318604855403603,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.001086048554036034,
+        "tolerance": 5e-05,
+        "attribution": {
+          "cause": "Unresolved. The full-precision, stored and rounded-cell fits all differ from the plot. The plotted proportion implies a different F from the printed regression.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "recode": {
+        "value": 0.063186048554,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.001086048554,
+        "tolerance": 5e-05,
+        "attribution": {
+          "cause": "Unresolved. The full-precision, stored and rounded-cell fits all differ from the plot. The plotted proportion implies a different F from the printed regression.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.6034e-14,
+        "tolerance": 6.318604855403603e-10
+      }
+    },
+    "t1_alc_absent_alpha": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00305059864513082,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "26",
+        "claim": "C3",
+        "describes": "Cronbach's alpha for RT, alcoholic target, target absent",
+        "table": "1",
+        "row": "Alcoholic",
+        "column": "Absent alpha",
+        "method_detail": "Cronbach's alpha over the trial RTs of the cell",
+        "value": "0.97",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.9669494013548692,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00305059864513082,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.96303139784,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.00696860216,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives a correct-response sample size for alcoholic-present trials but does not document the full scoring procedure.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance",
+        "difference": 0.00391800351486918,
+        "tolerance": 9.669494013548691e-09,
+        "attribution": {
+          "cause": "Changing only complete-case to pairwise covariance reproduces the independent alpha values and their minimum.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "t1_alc_absent_omega": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00284126573331164,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "26",
+        "claim": "C3",
+        "describes": "McDonald's omega for RT, alcoholic target, target absent",
+        "table": "1",
+        "row": "Alcoholic",
+        "column": "Absent omega",
+        "method_detail": "McDonald's omega over the trial RTs of the cell",
+        "value": "0.97",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.9728412657333116,
+        "method": "optimizer",
+        "diagnostics": {
+          "admissible": true,
+          "convergence_code_available": false,
+          "n_complete": 53,
+          "n_available": 99,
+          "n_items": 32,
+          "covariance_rank": 32,
+          "min_covariance_eigenvalue": 0.01559217975217585,
+          "rmsr": 0.18193005879403715,
+          "minimum_uniqueness": 0.2293192546876568
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00284126573331164,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.96472478343,
+        "method": "optimizer",
+        "diagnostics": {
+          "converged": true,
+          "fa_method": "ml",
+          "cov_positive_definite": true,
+          "min_eigenvalue": 0.041395687959,
+          "heywood_case": false,
+          "n_participants": 99,
+          "n_items": 32,
+          "prop_observed_trials": 0.97474747475
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.00527521657,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance and extraction choices give different omega estimates.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance; no SE recorded, absolute floor used",
+        "difference": 0.00811648230331164,
+        "tolerance": 0.0009728412657333117,
+        "attribution": {
+          "cause": "Holding minimum residual extraction fixed isolates the covariance change from complete cases to pairwise deletion. Switching to maximum likelihood on that pairwise matrix then reproduces the independent omega.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "t1_alc_present_alpha": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.00826177930712949,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "26",
+        "claim": "C3",
+        "describes": "Cronbach's alpha for RT, alcoholic target, target present",
+        "table": "1",
+        "row": "Alcoholic",
+        "column": "Present alpha",
+        "method_detail": "Cronbach's alpha over the trial RTs of the cell",
+        "value": "0.79",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.7982617793071295,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.00826177930712949,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives a correct-response sample size for alcoholic-present trials but does not document the full scoring procedure.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "recode": {
+        "value": 0.68731405423,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 0.10268594577,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives a correct-response sample size for alcoholic-present trials but does not document the full scoring procedure.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance",
+        "difference": 0.1109477250771295,
+        "tolerance": 7.982617793071295e-09,
+        "attribution": {
+          "cause": "Changing only complete-case to pairwise covariance reproduces the independent alpha values and their minimum.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "t1_alc_present_omega": {
+      "label": "Material discrepancy",
+      "reason": "outside minor-deviation allowance",
+      "difference": 0.19022558043176932,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "26",
+        "claim": "C3",
+        "describes": "McDonald's omega for RT, alcoholic target, target present",
+        "table": "1",
+        "row": "Alcoholic",
+        "column": "Present omega",
+        "method_detail": "McDonald's omega over the trial RTs of the cell",
+        "value": "0.83",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.6397744195682307,
+        "method": "optimizer",
+        "diagnostics": {
+          "admissible": true,
+          "convergence_code_available": false,
+          "n_complete": 33,
+          "n_available": 99,
+          "n_items": 32,
+          "covariance_rank": 32,
+          "min_covariance_eigenvalue": 1.547671761472771e-05,
+          "rmsr": 0.066784484261671,
+          "minimum_uniqueness": 0.08711943116295835
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 0.19022558043176932,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance and extraction choices give different omega estimates.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "recode": {
+        "value": 0.66077263275,
+        "method": "optimizer",
+        "diagnostics": {
+          "converged": true,
+          "fa_method": "ml",
+          "cov_positive_definite": true,
+          "min_eigenvalue": 0.03629551453,
+          "heywood_case": false,
+          "n_participants": 99,
+          "n_items": 32,
+          "prop_observed_trials": 0.95044191919
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 0.16922736725,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance and extraction choices give different omega estimates.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance; no SE recorded, absolute floor used",
+        "difference": 0.02099821318176933,
+        "tolerance": 0.0006397744195682307,
+        "attribution": {
+          "cause": "Holding minimum residual extraction fixed isolates the covariance change from complete cases to pairwise deletion. Switching to maximum likelihood on that pairwise matrix then reproduces the independent omega.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "t1_nonalc_absent_alpha": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.00522088250620325,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "26",
+        "claim": "C3",
+        "describes": "Cronbach's alpha for RT, non-alcoholic target, target absent",
+        "table": "1",
+        "row": "Non-alcoholic",
+        "column": "Absent alpha",
+        "method_detail": "Cronbach's alpha over the trial RTs of the cell",
+        "value": "0.97",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.9647791174937967,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.00522088250620325,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives a correct-response sample size for alcoholic-present trials but does not document the full scoring procedure.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "recode": {
+        "value": 0.96220111078,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.00779888922,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives a correct-response sample size for alcoholic-present trials but does not document the full scoring procedure.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance",
+        "difference": 0.00257800671379675,
+        "tolerance": 9.647791174937967e-09,
+        "attribution": {
+          "cause": "Changing only complete-case to pairwise covariance reproduces the independent alpha values and their minimum.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "t1_nonalc_absent_omega": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00293173676968936,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "26",
+        "claim": "C3",
+        "describes": "McDonald's omega for RT, non-alcoholic target, target absent",
+        "table": "1",
+        "row": "Non-alcoholic",
+        "column": "Absent omega",
+        "method_detail": "McDonald's omega over the trial RTs of the cell",
+        "value": "0.97",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.9729317367696894,
+        "method": "optimizer",
+        "diagnostics": {
+          "admissible": true,
+          "convergence_code_available": false,
+          "n_complete": 51,
+          "n_available": 99,
+          "n_items": 32,
+          "covariance_rank": 32,
+          "min_covariance_eigenvalue": 0.011874996680736367,
+          "rmsr": 0.25116604857131253,
+          "minimum_uniqueness": 0.19787045639105183
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00293173676968936,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.96599422117,
+        "method": "optimizer",
+        "diagnostics": {
+          "converged": true,
+          "fa_method": "ml",
+          "cov_positive_definite": true,
+          "min_eigenvalue": 0.030119257166,
+          "heywood_case": false,
+          "n_participants": 99,
+          "n_items": 32,
+          "prop_observed_trials": 0.97316919192
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00400577883,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance; no SE recorded, absolute floor used",
+        "difference": 0.00693751559968936,
+        "tolerance": 0.0009729317367696893,
+        "attribution": {
+          "cause": "Holding minimum residual extraction fixed isolates the covariance change from complete cases to pairwise deletion. Switching to maximum likelihood on that pairwise matrix then reproduces the independent omega.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "t1_nonalc_present_alpha": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.00754726683044033,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "26",
+        "claim": "C3",
+        "describes": "Cronbach's alpha for RT, non-alcoholic target, target present",
+        "table": "1",
+        "row": "Non-alcoholic",
+        "column": "Present alpha",
+        "method_detail": "Cronbach's alpha over the trial RTs of the cell",
+        "value": "0.82",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.8275472668304403,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.00754726683044033,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives a correct-response sample size for alcoholic-present trials but does not document the full scoring procedure.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "recode": {
+        "value": 0.73583149025,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 0.08416850975,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. Complete-case and pairwise covariance yield different alpha values. File S2 gives a correct-response sample size for alcoholic-present trials but does not document the full scoring procedure.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance",
+        "difference": 0.09171577658044033,
+        "tolerance": 8.275472668304404e-09,
+        "attribution": {
+          "cause": "Changing only complete-case to pairwise covariance reproduces the independent alpha values and their minimum.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "t1_nonalc_present_omega": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.0422616082823619,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "26",
+        "claim": "C3",
+        "describes": "McDonald's omega for RT, non-alcoholic target, target present",
+        "table": "1",
+        "row": "Non-alcoholic",
+        "column": "Present omega",
+        "method_detail": "McDonald's omega over the trial RTs of the cell",
+        "value": "0.89",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.8477383917176381,
+        "method": "optimizer",
+        "diagnostics": {
+          "admissible": false,
+          "convergence_code_available": false,
+          "n_complete": 7,
+          "n_available": 99,
+          "n_items": 32,
+          "covariance_rank": 6,
+          "min_covariance_eigenvalue": -6.104179146637981e-16,
+          "rmsr": 0.12731428680850426,
+          "minimum_uniqueness": -0.004230898696919061
+        }
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.0422616082823619,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance and extraction choices give different omega estimates. The complete-case matrix is rank deficient and its minimum residual fit has a negative residual variance.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "recode": {
+        "value": 0.73621629648,
+        "method": "optimizer",
+        "diagnostics": {
+          "converged": true,
+          "fa_method": "ml",
+          "cov_positive_definite": true,
+          "min_eigenvalue": 0.0062736866065,
+          "heywood_case": false,
+          "n_participants": 99,
+          "n_items": 32,
+          "prop_observed_trials": 0.89930555556
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 0.15378370352,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The original extraction and missing-trial settings are unknown. The tested covariance and extraction choices give different omega estimates. The complete-case matrix is rank deficient and its minimum residual fit has a negative residual variance.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance; no SE recorded, absolute floor used",
+        "difference": 0.1115220952376381,
+        "tolerance": 0.0008477383917176382,
+        "attribution": {
+          "cause": "Holding minimum residual extraction fixed isolates the covariance change from complete cases to pairwise deletion. Switching to maximum likelihood on that pairwise matrix then reproduces the independent omega. The complete-case matrix is rank deficient and its minimum residual fit has a negative residual variance.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "t2_alc_absent_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0007357864607697,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "27",
+        "claim": "C1",
+        "describes": "mean RT, alcoholic target, target absent",
+        "table": "2",
+        "row": "Alcoholic",
+        "column": "Absent M",
+        "unit": "seconds",
+        "value": "3.03",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 3.0292642135392303,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0007357864607697,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 3.0292642135,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0007357865,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.92303e-11,
+        "tolerance": 3.0292642135392304e-08
+      }
+    },
+    "t2_alc_absent_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00386058919898012,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "27",
+        "claim": "C1",
+        "describes": "SD of RT, alcoholic target, target absent",
+        "table": "2",
+        "row": "Alcoholic",
+        "column": "Absent SD",
+        "unit": "seconds",
+        "value": "0.77",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.7661394108010199,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00386058919898012,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.7661394108,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0038605892,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.01988e-12,
+        "tolerance": 7.661394108010198e-09
+      }
+    },
+    "t2_alc_present_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0039808887621207,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "27",
+        "claim": "C1",
+        "describes": "mean RT, alcoholic target, target present",
+        "table": "2",
+        "row": "Alcoholic",
+        "column": "Present M",
+        "unit": "seconds",
+        "value": "2.02",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 2.0239808887621207,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0039808887621207,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 2.0239808888,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0039808888,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.78793e-11,
+        "tolerance": 2.0239808888e-08
+      }
+    },
+    "t2_alc_present_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00158214264278767,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "27",
+        "claim": "C1",
+        "describes": "SD of RT, alcoholic target, target present",
+        "table": "2",
+        "row": "Alcoholic",
+        "column": "Present SD",
+        "unit": "seconds",
+        "value": "0.31",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.30841785735721233,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00158214264278767,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.30841785736,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00158214264,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.78767e-12,
+        "tolerance": 3.0841785736e-09
+      }
+    },
+    "t2_alc_total_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0033774488493245,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "27",
+        "claim": "C1",
+        "describes": "mean RT, alcoholic target, collapsed over Presence",
+        "table": "2",
+        "row": "Alcoholic",
+        "column": "Total M",
+        "unit": "seconds",
+        "value": "2.53",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 2.5266225511506755,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0033774488493245,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 2.5266225512,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0033774488,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.93245e-11,
+        "tolerance": 2.5266225512e-08
+      }
+    },
+    "t2_alc_total_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00106695863340411,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "27",
+        "claim": "C1",
+        "describes": "SD of RT, alcoholic target, collapsed over Presence",
+        "table": "2",
+        "row": "Alcoholic",
+        "column": "Total SD",
+        "unit": "seconds",
+        "value": "0.50",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.4989330413665959,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00106695863340411,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.49893304137,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00106695863,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.40411e-12,
+        "tolerance": 4.9893304137e-09
+      }
+    },
+    "t2_nonalc_absent_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.004099367754541,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "27",
+        "claim": "C1",
+        "describes": "mean RT, non-alcoholic target, target absent",
+        "table": "2",
+        "row": "Non-alcoholic",
+        "column": "Absent M",
+        "unit": "seconds",
+        "value": "3.15",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 3.154099367754541,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004099367754541,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 3.1540993678,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0040993678,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.5459e-11,
+        "tolerance": 3.1540993678e-08
+      }
+    },
+    "t2_nonalc_absent_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00310162983734851,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "27",
+        "claim": "C1",
+        "describes": "SD of RT, non-alcoholic target, target absent",
+        "table": "2",
+        "row": "Non-alcoholic",
+        "column": "Absent SD",
+        "unit": "seconds",
+        "value": "0.89",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.8868983701626515,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00310162983734851,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.88689837016,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00310162984,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.65149e-12,
+        "tolerance": 8.868983701626515e-09
+      }
+    },
+    "t2_nonalc_present_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.002451720240002,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "27",
+        "claim": "C1",
+        "describes": "mean RT, non-alcoholic target, target present",
+        "table": "2",
+        "row": "Non-alcoholic",
+        "column": "Present M",
+        "unit": "seconds",
+        "value": "2.21",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 2.212451720240002,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.002451720240002,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 2.2124517202,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0024517202,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.0002e-11,
+        "tolerance": 2.212451720240002e-08
+      }
+    },
+    "t2_nonalc_present_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00091124414140116,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "27",
+        "claim": "C1",
+        "describes": "SD of RT, non-alcoholic target, target present",
+        "table": "2",
+        "row": "Non-alcoholic",
+        "column": "Present SD",
+        "unit": "seconds",
+        "value": "0.39",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.39091124414140116,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00091124414140116,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.39091124414,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00091124414,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.40116e-12,
+        "tolerance": 3.9091124414140116e-09
+      }
+    },
+    "t2_nonalc_total_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0032755439972713,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "27",
+        "claim": "C1",
+        "describes": "mean RT, non-alcoholic target, collapsed over Presence",
+        "table": "2",
+        "row": "Non-alcoholic",
+        "column": "Total M",
+        "unit": "seconds",
+        "value": "2.68",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 2.6832755439972713,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0032755439972713,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 2.683275544,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003275544,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.7287e-12,
+        "tolerance": 2.683275544e-08
+      }
+    },
+    "t2_nonalc_total_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00159329979297853,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "27",
+        "claim": "C1",
+        "describes": "SD of RT, non-alcoholic target, collapsed over Presence",
+        "table": "2",
+        "row": "Non-alcoholic",
+        "column": "Total SD",
+        "unit": "seconds",
+        "value": "0.60",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.5984067002070215,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00159329979297853,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.59840670021,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00159329979,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.97853e-12,
+        "tolerance": 5.9840670021e-09
+      }
+    },
+    "t3_s1_audit_b": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.004049151851519664,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "28",
+        "claim": "C2",
+        "describes": "unstandardised coefficient b of AUDIT, first step",
+        "table": "3",
+        "row": "AUDIT Alcohol consumption",
+        "column": "Step 1 b",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "unit": "seconds of AB per AUDIT point",
+        "value": ".02",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.015950848148480336,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004049151851519664,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.015950848148,
+        "method": "closed_form",
+        "se": 0.0062361131982,
+        "p": 0.012081479612
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004049151852,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.80336e-13,
+        "tolerance": 1.5950848148480337e-10
+      }
+    },
+    "t3_s1_audit_beta": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00136835233186389,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "28",
+        "claim": "C2",
+        "describes": "standardised coefficient (beta) for AUDIT, first step (significance asterisk not transcribed)",
+        "table": "3",
+        "row": "AUDIT Alcohol consumption",
+        "column": "Step 1 beta",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "value": ".25",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.2513683523318639,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00136835233186389,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.25136835233,
+        "method": "closed_form",
+        "p": 0.012081479612
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00136835233,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.86389e-12,
+        "tolerance": 2.513683523318639e-09
+      }
+    },
+    "t3_s1_audit_ci_hi": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.001672193396397543,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "28",
+        "claim": "C2",
+        "describes": "upper bound of the confidence interval of b for AUDIT, first step",
+        "table": "3",
+        "row": "AUDIT Alcohol consumption",
+        "column": "Step 1 95% CI",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "method_detail": "95% CI of b",
+        "value": ".03",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.028327806603602457,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001672193396397543,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.028327806604,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001672193396,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.97543e-13,
+        "tolerance": 2.8327806604e-10
+      }
+    },
+    "t3_s1_audit_ci_lo": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.0005738896933582148,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "28",
+        "claim": "C2",
+        "describes": "lower bound of the confidence interval of b for AUDIT, first step",
+        "table": "3",
+        "row": "AUDIT Alcohol consumption",
+        "column": "Step 1 95% CI",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "method_detail": "95% CI of b",
+        "value": ".003",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.003573889693358215,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.0005738896933582148,
+        "tolerance": 0.0005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "recode": {
+        "value": 0.0035738896934,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.0005738896934,
+        "tolerance": 0.0005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.17852e-14,
+        "tolerance": 1e-10
+      }
+    },
+    "t3_s1_audit_se": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0002361131982235597,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "se",
+        "page": "28",
+        "claim": "C2",
+        "describes": "standard error of b for AUDIT, first step",
+        "table": "3",
+        "row": "AUDIT Alcohol consumption",
+        "column": "Step 1 SE",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "value": ".006",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.00623611319822356,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0002361131982235597,
+        "tolerance": 0.0005
+      },
+      "recode": {
+        "value": 0.0062361131982,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0002361131982,
+        "tolerance": 0.0005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.35597e-14,
+        "tolerance": 1e-10
+      }
+    },
+    "t3_s1_delta_r2": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.003186048554036034,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "28",
+        "claim": "C2",
+        "describes": "change in R squared at the first step (header label printed as delta R without the square superscript)",
+        "table": "3",
+        "row": "Step 1 header",
+        "column": "Step 1",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "method_detail": "R squared change",
+        "value": ".06",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.06318604855403603,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003186048554036034,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.063186048554,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003186048554,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.6034e-14,
+        "tolerance": 6.318604855403603e-10
+      }
+    },
+    "t3_s1_p": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance",
+      "difference": 0.000918520387713928,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "28",
+        "claim": "C2",
+        "describes": "p-value for the first-step model change (AUDIT entered)",
+        "table": "3",
+        "row": "Step 1 header",
+        "column": "Step 1",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "alpha": ".05",
+        "value": ".013",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.012081479612286072,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance",
+        "difference": 0.000918520387713928,
+        "tolerance": 0.0005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "recode": {
+        "value": 0.012081479612,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance",
+        "difference": 0.000918520388,
+        "tolerance": 0.0005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.86072e-13,
+        "tolerance": 1.2081479612286072e-10
+      }
+    },
+    "txt11_alc_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0033774488493245,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "11",
+        "claim": "C1",
+        "describes": "mean RT for alcoholic targets, collapsed over Presence, results text",
+        "unit": "seconds",
+        "value": "2.53",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 2.5266225511506755,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0033774488493245,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 2.5266225512,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0033774488,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.93245e-11,
+        "tolerance": 2.5266225512e-08
+      }
+    },
+    "txt11_alc_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00106695863340411,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "11",
+        "claim": "C1",
+        "describes": "SD of RT for alcoholic targets, collapsed over Presence, results text (printed with a plus-minus sign)",
+        "unit": "seconds",
+        "value": ".50",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.4989330413665959,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00106695863340411,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.49893304137,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00106695863,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 3.40411e-12,
+        "tolerance": 4.9893304137e-09
+      }
+    },
+    "txt11_cocron_pct": {
+      "label": "Material discrepancy",
+      "reason": "outside minor-deviation allowance",
+      "difference": 7.923076923076934,
+      "tolerance": 0.5,
+      "cause": null,
+      "original": {
+        "kind": "pct",
+        "page": "11",
+        "claim": "C3",
+        "describes": "percentage of prior visual probe and addiction Stroop studies whose reliability the VCS task significantly outperformed",
+        "unit": "percent",
+        "method_detail": "Cocron comparisons of alpha coefficients (File S2)",
+        "value": "69%",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 76.92307692307693,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 7.923076923076934,
+        "tolerance": 0.5,
+        "attribution": {
+          "cause": "File S2's prose counts reproduce the printed proportion. Applying the independent two-sided Cocron tests row by row yields an extra modified Stroop comparison. The original test settings and counting convention remain unresolved.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "recode": {
+        "value": null,
+        "cause_code": "source_unavailable",
+        "cause": "Supporting Information File S2 and the prior visual-probe and addiction-Stroop alpha/N/item tables from Ataya et al. (2012) and Jones et al. (2018) are not present in the packet inputs."
+      },
+      "paper_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "Supporting Information File S2 and the prior visual-probe and addiction-Stroop alpha/N/item tables from Ataya et al. (2012) and Jones et al. (2018) are not present in the packet inputs.",
+        "unavailable": true,
+        "cause_code": "source_unavailable",
+        "attribution": {
+          "cause": "The independent recode packet lacked File S2. The anchor used the upstream supplement's comparator table.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Not reproducible",
+        "reason": "Supporting Information File S2 and the prior visual-probe and addiction-Stroop alpha/N/item tables from Ataya et al. (2012) and Jones et al. (2018) are not present in the packet inputs.",
+        "unavailable": true,
+        "cause_code": "source_unavailable",
+        "attribution": {
+          "cause": "The independent recode packet lacked File S2. The anchor used the upstream supplement's comparator table.",
+          "evidence": "results/tier2/T2-03.json"
+        }
+      }
+    },
+    "txt11_interaction_p": {
+      "label": "Exact",
+      "reason": "reported inequality > .05",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "11",
+        "claim": "C1",
+        "describes": "p-value bound for the Target x Presence interaction",
+        "model": "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT",
+        "alpha": ".05",
+        "value": "> .05",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.16355956269917946,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality > .05"
+      },
+      "recode": {
+        "value": 0.1635595627,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality > .05"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 8.2054e-13,
+        "tolerance": 1.635595627e-09
+      }
+    },
+    "txt11_n_winsorized": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "11",
+        "claim": "C1",
+        "describes": "participants whose VCS task data lay beyond the stated SD cut-off from the sample mean and were replaced by the next lowest or highest score; spelled out in the text",
+        "unit": "participants",
+        "value": "2",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 2,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 2,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "txt11_nonalc_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0032755439972713,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "11",
+        "claim": "C1",
+        "describes": "mean RT for non-alcoholic targets, collapsed over Presence, results text",
+        "unit": "seconds",
+        "value": "2.68",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 2.6832755439972713,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0032755439972713,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 2.683275544,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003275544,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.7287e-12,
+        "tolerance": 2.683275544e-08
+      }
+    },
+    "txt11_nonalc_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00159329979297853,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "11",
+        "claim": "C1",
+        "describes": "SD of RT for non-alcoholic targets, collapsed over Presence, results text (printed with a plus-minus sign)",
+        "unit": "seconds",
+        "value": ".60",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.5984067002070215,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00159329979297853,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.59840670021,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00159329979,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.97853e-12,
+        "tolerance": 5.9840670021e-09
+      }
+    },
+    "txt11_simple_target_ps": {
+      "label": "Material discrepancy",
+      "reason": "reported inequality < .01",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "11",
+        "claim": "C1",
+        "describes": "common p-value bound for the alcoholic vs non-alcoholic RT comparisons within present and within absent trials",
+        "alpha": ".05",
+        "method_detail": "simple-effects comparisons, Bonferroni correction stated",
+        "value": "< .01",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.022197456213056164,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "reported inequality < .01",
+        "attribution": {
+          "cause": "Unresolved. The absent-target comparison exceeds the printed bound even before adjustment, with either scoring precision. The authors' comparison family is unknown.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "recode": {
+        "value": 0.022197456213,
+        "method": "closed_form",
+        "components": {
+          "present_bonf2": 5.3527814705e-06,
+          "absent_bonf2": 0.022197456213,
+          "present_raw": 2.6763907352e-06,
+          "absent_raw": 0.011098728107
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "reported inequality < .01",
+        "attribution": {
+          "cause": "Unresolved. The absent-target comparison exceeds the printed bound even before adjustment, with either scoring precision. The authors' comparison family is unknown.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 5.6164e-14,
+        "tolerance": 2.2197456213056164e-10
+      }
+    },
+    "txt11_target_cidiff_hi": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.003369590897732951,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "ci_hi",
+        "page": "11",
+        "claim": "C1",
+        "describes": "upper bound of the confidence interval (CIdiff) for the alcoholic minus non-alcoholic RT mean difference",
+        "unit": "seconds",
+        "method_detail": "CIdiff, 95% CI for the mean difference; Bonferroni correction stated for main effects",
+        "value": "-.08",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.08336959089773295,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003369590897732951,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -0.083369590898,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003369590898,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.67049e-13,
+        "tolerance": 8.3369590898e-10
+      }
+    },
+    "txt11_target_cidiff_lo": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 6.360520454145e-05,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "ci_lo",
+        "page": "11",
+        "claim": "C1",
+        "describes": "lower bound of the confidence interval (CIdiff) for the alcoholic minus non-alcoholic RT mean difference",
+        "unit": "seconds",
+        "method_detail": "CIdiff, 95% CI for the mean difference; Bonferroni correction stated for main effects",
+        "value": "-.23",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": -0.22993639479545855,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 6.360520454145e-05,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": -0.2299363948,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 6.36052e-05,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.54145e-12,
+        "tolerance": 2.299363948e-09
+      }
+    },
+    "txt11_target_dz": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.01634331541737508,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "11",
+        "claim": "C1",
+        "describes": "Cohen's dz for the alcoholic vs non-alcoholic RT difference, results text",
+        "method_detail": "Cohen's dz",
+        "value": ".41",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.4263433154173751,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.01634331541737508,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The paired standardisation implied by the printed Target F and sample size agrees with both reconstructions. Neither full precision nor processed scores give the printed effect size.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "recode": {
+        "value": 0.42634331542,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.01634331542,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Unresolved. The paired standardisation implied by the printed Target F and sample size agrees with both reconstructions. Neither full precision nor processed scores give the printed effect size.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.62492e-12,
+        "tolerance": 4.2634331542e-09
+      }
+    },
+    "txt11_target_f": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.004906362493145,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "11",
+        "claim": "C1",
+        "describes": "F statistic for the main effect of Target",
+        "model": "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT",
+        "value": "18.00",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 17.995093637506855,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.004906362493145,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 17.9950936375,
+        "method": "closed_form",
+        "p": 5.0267629066e-05
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0049063625,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 6.855e-12,
+        "tolerance": 1.7995093637506855e-07
+      }
+    },
+    "txt11_target_f_df1": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0,
+      "tolerance": 0.5,
+      "cause": null,
+      "original": {
+        "kind": "df",
+        "page": "11",
+        "claim": "C1",
+        "describes": "numerator degrees of freedom of the F test for the main effect of Target",
+        "model": "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT",
+        "value": "1",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 1,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 0.5
+      },
+      "recode": {
+        "value": 1,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 0.5
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 1e-08
+      }
+    },
+    "txt11_target_f_df2": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0,
+      "tolerance": 0.5,
+      "cause": null,
+      "original": {
+        "kind": "df",
+        "page": "11",
+        "claim": "C1",
+        "describes": "denominator degrees of freedom of the F test for the main effect of Target",
+        "model": "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT",
+        "value": "98",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 98,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 0.5
+      },
+      "recode": {
+        "value": 98,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 0.5
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 9.8e-07
+      }
+    },
+    "txt11_target_f_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "11",
+        "claim": "C1",
+        "describes": "p-value of the F test for the main effect of Target",
+        "model": "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT",
+        "alpha": ".05",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 5.026762906600284e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 5.0267629066e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.839e-18,
+        "tolerance": 1e-10
+      }
+    },
+    "txt11_target_pairwise_p": {
+      "label": "Exact",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "11",
+        "claim": "C1",
+        "describes": "p-value of the pairwise comparison of alcoholic vs non-alcoholic RT, reported with CIdiff and dz",
+        "alpha": ".05",
+        "method_detail": "Bonferroni-corrected pairwise comparison",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 5.026762906600284e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "recode": {
+        "value": 5.0267629066e-05,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "reported inequality < .001"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.839e-18,
+        "tolerance": 1e-10
+      }
+    },
+    "txt11_target_pes": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00486332073886816,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "11",
+        "claim": "C1",
+        "describes": "partial eta squared for the main effect of Target",
+        "model": "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT",
+        "method_detail": "partial eta squared",
+        "value": ".16",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.15513667926113184,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00486332073886816,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.15513667926,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00486332074,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.13184e-12,
+        "tolerance": 1.5513667926113184e-09
+      }
+    },
+    "txt12_audit_beta": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.00136835233186389,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "coef",
+        "page": "12",
+        "claim": "C2",
+        "describes": "standardised coefficient (beta) of AUDIT predicting alcohol-related AB, results text",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "value": ".25",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 0.2513683523318639,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00136835233186389,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 0.25136835233,
+        "method": "closed_form",
+        "p": 0.012081479612
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.00136835233,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.86389e-12,
+        "tolerance": 2.513683523318639e-09
+      }
+    },
+    "txt12_audit_f": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+      "difference": 0.0724374821503957,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "stat",
+        "page": "12",
+        "claim": "C2",
+        "describes": "F statistic for AUDIT predicting AB",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "value": "6.47",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 6.542437482150396,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.0724374821503957,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "recode": {
+        "value": 6.5424374822,
+        "method": "closed_form",
+        "p": 0.012081479612
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance; inferential conclusion not checked (no companion p value)",
+        "difference": 0.0724374822,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.96043e-11,
+        "tolerance": 6.5424374822e-08
+      }
+    },
+    "txt12_audit_f_df1": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0,
+      "tolerance": 0.5,
+      "cause": null,
+      "original": {
+        "kind": "df",
+        "page": "12",
+        "claim": "C2",
+        "describes": "numerator degrees of freedom of the F test for AUDIT predicting AB",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "value": "1",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 1,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 0.5
+      },
+      "recode": {
+        "value": 1,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 0.5
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 1e-08
+      }
+    },
+    "txt12_audit_f_df2": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0,
+      "tolerance": 0.5,
+      "cause": null,
+      "original": {
+        "kind": "df",
+        "page": "12",
+        "claim": "C2",
+        "describes": "denominator degrees of freedom of the F test for AUDIT predicting AB",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "value": "97",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 97,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 0.5
+      },
+      "recode": {
+        "value": 97,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 0.5
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0,
+        "tolerance": 9.7e-07
+      }
+    },
+    "txt12_audit_p": {
+      "label": "Minor deviation",
+      "reason": "outside printed interval; within relative or printed-unit allowance",
+      "difference": 0.000918520387713928,
+      "tolerance": 0.0005,
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "12",
+        "claim": "C2",
+        "describes": "p-value of the F test for AUDIT predicting AB, results text",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "alpha": ".05",
+        "value": ".013",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.012081479612286072,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance",
+        "difference": 0.000918520387713928,
+        "tolerance": 0.0005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "recode": {
+        "value": 0.012081479612,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Minor deviation",
+        "reason": "outside printed interval; within relative or printed-unit allowance",
+        "difference": 0.000918520388,
+        "tolerance": 0.0005,
+        "attribution": {
+          "cause": "Changing only the outcome from the full-precision reconstruction to the deposited bias score reproduces the printed regression entry at its reported precision. The exact original input file remains unknown.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.86072e-13,
+        "tolerance": 1.2081479612286072e-10
+      }
+    },
+    "txt12_audit_r2": {
+      "label": "Material discrepancy",
+      "reason": "outside minor-deviation allowance",
+      "difference": 6.258604855403604,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "other",
+        "page": "12",
+        "claim": "C2",
+        "describes": "R squared for AUDIT predicting AB, results text (printed with a percent sign)",
+        "model": "hierarchical OLS regression, Step 1 (AUDIT only)",
+        "method_detail": "R squared of the Step 1 model",
+        "value": ".06%",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 6.318604855403604,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 6.258604855403604,
+        "tolerance": 0.005,
+        "attribution": {
+          "cause": "The printed number agrees with the proportion after rounding, whereas the appended percent sign implies a different unit. The printed F also implies the proportion. The origin of the notation is unresolved.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      },
+      "recode": {
+        "value": 0.063186048554,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.003186048554,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "exceeds rerun tolerance",
+        "difference": 6.255418806849604,
+        "tolerance": 6.318604855403604e-08,
+        "attribution": {
+          "cause": "The anchor expresses explained variance in percent and the independent recode in proportions. Unit conversion reconciles them.",
+          "evidence": "results/tier2/T2-02.json"
+        }
+      }
+    },
+    "txt12_onesample_ps": {
+      "label": "Material discrepancy",
+      "reason": "reported inequality < .001",
+      "cause": null,
+      "original": {
+        "kind": "p",
+        "page": "12",
+        "claim": "C1",
+        "describes": "common p-value bound for one-sample t-tests of all AB difference scores against zero",
+        "method_detail": "one-sample t-tests against zero",
+        "value": "< .001",
+        "decimals": "3"
+      },
+      "reproduced": {
+        "value": 0.011098728106528082,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "reported inequality < .001",
+        "attribution": {
+          "cause": "Unresolved. The overall and present contrasts meet the bound, while the absent contrast does not. It is unclear which scores the paper included in this collective statement.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "recode": {
+        "value": 0.011098728107,
+        "method": "closed_form",
+        "components": {
+          "ab_total_p": 5.0267629066e-05,
+          "ab_present_p": 2.6763907352e-06,
+          "ab_absent_p": 0.011098728107
+        }
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "reported inequality < .001",
+        "attribution": {
+          "cause": "Unresolved. The overall and present contrasts meet the bound, while the absent contrast does not. It is unclear which scores the paper included in this collective statement.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 4.71918e-13,
+        "tolerance": 1.1098728107e-10
+      }
+    },
+    "txt15_audit_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.011111111111111,
+      "tolerance": 0.05,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "15",
+        "claim": "C1",
+        "describes": "mean AUDIT total score of the current sample, Discussion",
+        "unit": "AUDIT points (0-40)",
+        "value": "12.9",
+        "decimals": "1"
+      },
+      "reproduced": {
+        "value": 12.88888888888889,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.011111111111111,
+        "tolerance": 0.05
+      },
+      "recode": {
+        "value": 12.8888888889,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0111111111,
+        "tolerance": 0.05
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.1111e-11,
+        "tolerance": 1.28888888889e-07
+      }
+    },
+    "txt15_harmful_pct_bound": {
+      "label": "Material discrepancy",
+      "reason": "reported inequality > 80",
+      "cause": null,
+      "original": {
+        "kind": "pct",
+        "page": "15",
+        "claim": "C1",
+        "describes": "lower bound on the percentage of the current sample exceeding the harmful alcohol use threshold, Discussion (printed as a verbal inequality)",
+        "unit": "percent",
+        "value": "> 80%",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 75.75757575757575,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "reported inequality > 80",
+        "attribution": {
+          "cause": "Including participants exactly at the AUDIT cut-off reproduces the reported percentage and bound. Both reconstructions follow the strict inequality in the Methods.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "recode": {
+        "value": 75.7575757576,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "reported inequality > 80",
+        "attribution": {
+          "cause": "Including participants exactly at the AUDIT cut-off reproduces the reported percentage and bound. Both reconstructions follow the strict inequality in the Methods.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.4249e-11,
+        "tolerance": 7.57575757576e-07
+      }
+    },
+    "txt7_audit_m": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.001111111111111,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "mean",
+        "page": "7",
+        "claim": "C1",
+        "describes": "mean AUDIT total score of the final sample, Participants section",
+        "unit": "AUDIT points (0-40)",
+        "value": "12.89",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 12.88888888888889,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.001111111111111,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 12.8888888889,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0011111111,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.1111e-11,
+        "tolerance": 1.28888888889e-07
+      }
+    },
+    "txt7_audit_sd": {
+      "label": "Exact",
+      "reason": "within tolerance",
+      "difference": 0.0003665403151994,
+      "tolerance": 0.005,
+      "cause": null,
+      "original": {
+        "kind": "sd",
+        "page": "7",
+        "claim": "C1",
+        "describes": "standard deviation of AUDIT total score of the final sample, Participants section",
+        "unit": "AUDIT points (0-40)",
+        "value": "5.79",
+        "decimals": "2"
+      },
+      "reproduced": {
+        "value": 5.790366540315199,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0003665403151994,
+        "tolerance": 0.005
+      },
+      "recode": {
+        "value": 5.7903665403,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 0.0003665403,
+        "tolerance": 0.005
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 1.51994e-11,
+        "tolerance": 5.790366540315199e-08
+      }
+    },
+    "txt7_harmful_pct": {
+      "label": "Material discrepancy",
+      "reason": "outside minor-deviation allowance",
+      "difference": 6.042424242424249,
+      "tolerance": 0.05,
+      "cause": null,
+      "original": {
+        "kind": "pct",
+        "page": "7",
+        "claim": "C1",
+        "describes": "percentage of final sample meeting the harmful alcohol use threshold (AUDIT above the cut-off), Participants section",
+        "unit": "percent",
+        "value": "81.8%",
+        "decimals": "1"
+      },
+      "reproduced": {
+        "value": 75.75757575757575,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 6.042424242424249,
+        "tolerance": 0.05,
+        "attribution": {
+          "cause": "Including participants exactly at the AUDIT cut-off reproduces the reported percentage and bound. Both reconstructions follow the strict inequality in the Methods.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "recode": {
+        "value": 75.7575757576,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Material discrepancy",
+        "reason": "outside minor-deviation allowance",
+        "difference": 6.0424242424,
+        "tolerance": 0.05,
+        "attribution": {
+          "cause": "Including participants exactly at the AUDIT cut-off reproduces the reported percentage and bound. Both reconstructions follow the strict inequality in the Methods.",
+          "evidence": "results/tier2/T2-01.json"
+        }
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "within tolerance",
+        "difference": 2.4249e-11,
+        "tolerance": 7.57575757576e-07
+      }
+    },
+    "txt7_n_collected": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "7",
+        "claim": "C1",
+        "describes": "total number of participants from whom data were collected",
+        "unit": "participants",
+        "value": "129",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 129,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 129,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "txt7_n_excl_accuracy": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "7",
+        "claim": "C1",
+        "describes": "participants excluded for task accuracy below the stated accuracy cut-off",
+        "unit": "participants",
+        "value": "27",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 27,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 27,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "txt7_n_excl_inconsistent": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "7",
+        "claim": "C1",
+        "describes": "participants excluded for responding inconsistently; spelled out in the text",
+        "unit": "participants",
+        "value": "1",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 1,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 1,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "txt7_n_excl_nondrinker": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "7",
+        "claim": "C1",
+        "describes": "participants excluded for reporting not drinking alcohol (AUDIT score of zero); spelled out in the text",
+        "unit": "participants",
+        "value": "2",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 2,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 2,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    },
+    "txt7_n_final": {
+      "label": "Exact",
+      "reason": "integer counts require exact agreement",
+      "cause": null,
+      "original": {
+        "kind": "count",
+        "page": "7",
+        "claim": "C1",
+        "describes": "number of participants in the final analysed sample, Participants section",
+        "unit": "participants",
+        "value": "99",
+        "decimals": "0"
+      },
+      "reproduced": {
+        "value": 99,
+        "method": "closed_form"
+      },
+      "paper_vs_anchor": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "recode": {
+        "value": 99,
+        "method": "closed_form"
+      },
+      "paper_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      },
+      "anchor_vs_recode": {
+        "label": "Exact",
+        "reason": "integer counts require exact agreement"
+      }
+    }
+  },
+  "summary": {
+    "paper_vs_anchor": {
+      "computable": 71,
+      "Exact": 50,
+      "Minor deviation": 12,
+      "Unquantified": 0,
+      "Material discrepancy": 9,
+      "Not reproducible": 0,
+      "unavailable_source_records": []
+    },
+    "paper_vs_recode": {
+      "computable": 70,
+      "Exact": 49,
+      "Minor deviation": 11,
+      "Unquantified": 0,
+      "Material discrepancy": 10,
+      "Not reproducible": 0,
+      "unavailable_source_records": [
+        "txt11_cocron_pct"
+      ]
+    },
+    "anchor_vs_recode": {
+      "computable": 70,
+      "Exact": 59,
+      "Minor deviation": 0,
+      "Unquantified": 0,
+      "Material discrepancy": 11,
+      "Not reproducible": 0,
+      "unavailable_source_records": [
+        "txt11_cocron_pct"
+      ]
+    }
+  },
+  "numerical_summary": {
+    "paper_vs_anchor": {
+      "computable": 71,
+      "numerical_exact_printed": 50,
+      "numerical_exact_tolerance": 50,
+      "numerical_minor": 12,
+      "numerical_unquantified": 0,
+      "numerical_material": 9,
+      "numerical_not_reproducible": 0,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    },
+    "paper_vs_recode": {
+      "computable": 70,
+      "numerical_exact_printed": 49,
+      "numerical_exact_tolerance": 49,
+      "numerical_minor": 11,
+      "numerical_unquantified": 0,
+      "numerical_material": 10,
+      "numerical_not_reproducible": 0,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    },
+    "anchor_vs_recode": {
+      "computable": 70,
+      "numerical_exact_printed": 59,
+      "numerical_exact_tolerance": 59,
+      "numerical_minor": 0,
+      "numerical_unquantified": 0,
+      "numerical_material": 11,
+      "numerical_not_reproducible": 0,
+      "diagnostic_flagged": 0,
+      "diagnostic_flagged_matching_numerical": 0
+    }
+  },
+  "anchor_mode": "methods_recode",
+  "original_lang": "none",
+  "reproduction_scope": "full",
+  "unattributed": []
+}

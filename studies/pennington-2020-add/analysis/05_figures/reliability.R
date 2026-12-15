@@ -1,0 +1,32 @@
+# Run with bash analysis/run.sh figures. Use uncentred, corrected coefficients.
+r <- jsonlite::read_json("results/tier1/T1-05.json",simplifyVector=TRUE)
+stopifnot(r$execution_status=="complete")
+keys <- c("rt_alc_present","rt_nonalc_present","rt_alc_absent","rt_nonalc_absent","ab_index")
+data <- t(vapply(r$cells[keys],function(x)
+  c(x$alternative$coefficient,x$alternative$coefficient_ci),numeric(3)))
+labels <- c("Alcoholic","Non-alcoholic","Alcoholic","Non-alcoholic","Bias index","Within order (exploratory)")
+exploratory <- jsonlite::read_json("results/tier2/T2-05.json",simplifyVector=TRUE)$estimates$centred
+data <- rbind(data,c(exploratory$estimate,exploratory$ci))
+y <- c(8.4,7.5,5.7,4.8,3,2)
+cuts <- c(r$centre,r$centre+r$margin)
+ticks <- pretty(range(data),n=6)
+level <- r$cells$ab_index$alternative$ci_level
+dir.create("manuscript/figures",showWarnings=FALSE,recursive=TRUE)
+png("manuscript/figures/reliability.png",width=7.2,height=4.5,units="in",res=300,
+    type="cairo",pointsize=10)
+par(mar=rep(0,4),xaxs="i",yaxs="i",family="sans",fg="grey10",col="grey10")
+plot.new()
+plot.window(xlim=c(-.10,1.425),ylim=c(0,10.6))
+segments(ticks,1.3,ticks,9.35,col="grey89",lwd=.7)
+segments(cuts,1.3,cuts,9.45,col="grey32",lty=c(3,2),lwd=1.15)
+text(cuts,9.83,sprintf("%.2f",cuts),cex=.87,font=2)
+text(-.07,c(9.23,6.53,3.83),c("Target present","Target absent","Across conditions"),
+     adj=0,font=2)
+text(-.07,y,labels,adj=0,cex=c(rep(1,5),.88))
+text(1.22,9.83,sprintf("Estimate (%g%% CI)",level),font=2,cex=.89)
+segments(data[,2],y,data[,3],y,lwd=1.55)
+points(data[,1],y,pch=c(rep(16,4),18,5),cex=c(rep(1.3,4),1.55,1.2))
+text(1.22,y,sprintf("%.2f (%.2f, %.2f)",data[,1],data[,2],data[,3]),cex=.91)
+text(ticks,.98,sprintf("%.1f",ticks),cex=.88)
+text(mean(range(ticks)),.35,"Split-half reliability",font=2)
+invisible(dev.off())

@@ -1,0 +1,192 @@
+{
+  "id": "T1-03",
+  "checks_sha256": "5dcaf066b46c0ccc5a07a26d8b0debc8c665fad59d8c5fa5ddf4a62d66ccf2b0",
+  "n_rows": 99,
+  "execution_status": "complete",
+  "score_verification": {
+    "max_cell_gap": 0.010000000000000453,
+    "max_stimuli_gap": 0
+  },
+  "cells": {
+    "restored_mean": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.15686868686868685,
+        "se": 0.036935651495046948,
+        "df": 98,
+        "ci": [0.083571088565698629, 0.23016628517167506],
+        "ci_level": 95,
+        "p": 4.9327121532636423e-05
+      },
+      "alternative": {
+        "estimate": 0.15515151515151512,
+        "se": 0.036551616780485137,
+        "df": 98,
+        "ci": [0.082616021240976265, 0.22768700906205397],
+        "ci_level": 95,
+        "p": 4.9766712654824487e-05
+      }
+    },
+    "restored_slope": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.015865514676044901,
+        "se": 0.0062396460157332226,
+        "df": 97,
+        "ci": [0.0034815445560993936, 0.028249484795990407],
+        "ci_level": 95,
+        "p": 0.01258205445618191
+      },
+      "alternative": {
+        "estimate": 0.015631509536047611,
+        "se": 0.0061765755832492953,
+        "df": 97,
+        "ci": [0.0033727167658048826, 0.027890302306290339],
+        "ci_level": 95,
+        "p": 0.012989697892480761
+      }
+    }
+  },
+  "diagnostics": {
+    "verification": {
+      "equal_weights": true,
+      "grid": true,
+      "unflagged_match": true,
+      "identified": true
+    },
+    "rounded": true,
+    "stored": {
+      "estimate": 0.015864331124036252,
+      "se": 0.0062383221505689489,
+      "df": 97,
+      "ci": [0.0034829885099774346, 0.02824567373809507],
+      "ci_level": 95,
+      "p": 0.012570266863795835
+    },
+    "affected": [
+      {
+        "id": "086MR",
+        "cell": "Alc_Absent",
+        "processed": 4.8499999999999996,
+        "restored": 7.7800000000000002,
+        "raw": 7.7814382204087451,
+        "next_in_range": 4.8499999999999996,
+        "matches_next": true
+      },
+      {
+        "id": "084SP",
+        "cell": "NonAlc_Present",
+        "processed": 3.3599999999999999,
+        "restored": 3.4300000000000002,
+        "raw": 3.4273132455544935,
+        "next_in_range": 3.3599999999999999,
+        "matches_next": true
+      },
+      {
+        "id": "086MR",
+        "cell": "NonAlc_Present",
+        "processed": 3.3599999999999999,
+        "restored": 3.3999999999999999,
+        "raw": 3.4046021241057174,
+        "next_in_range": 3.3599999999999999,
+        "matches_next": true
+      },
+      {
+        "id": "086MR",
+        "cell": "NonAlc_Absent",
+        "processed": 6.0300000000000002,
+        "restored": 8.5099999999999998,
+        "raw": 8.5126004610701784,
+        "next_in_range": 6.0300000000000002,
+        "matches_next": true
+      }
+    ],
+    "contributions": [
+      {
+        "id": "086MR",
+        "delta_d": -0.20500000000000052,
+        "delta_slope": -0.00025649262816177529,
+        "_row": "086MR"
+      },
+      {
+        "id": "084SP",
+        "delta_d": 0.035000000000000142,
+        "delta_slope": 2.248748816448e-05,
+        "_row": "084SP"
+      }
+    ],
+    "max_abs_z_gap": 0.011180427710907104,
+    "z_flag_disagreements": 0,
+    "removed": [
+      "086MR"
+    ],
+    "removed_count": 1,
+    "wide_removed_count": 1,
+    "removal": {
+      "n": 98,
+      "mean": {
+        "estimate": 0.14826530612244895,
+        "se": 0.036288107580032876,
+        "df": 97,
+        "ci": [0.076243457631787873, 0.22028715461311002],
+        "ci_level": 95,
+        "p": 9.0506103356115093e-05
+      },
+      "slope": {
+        "estimate": 0.014877143472573845,
+        "se": 0.0061307353659066114,
+        "df": 96,
+        "ci": [0.0027077299531533278, 0.027046556991994361],
+        "ci_level": 95,
+        "p": 0.017105243269974105
+      }
+    },
+    "median": {
+      "n": 99,
+      "mean": {
+        "estimate": 0.14414290864857837,
+        "se": 0.027275963487601963,
+        "df": 98,
+        "ci": [0.090014646817070609, 0.19827117048008613],
+        "ci_level": 95,
+        "p": 7.6275595067462829e-07
+      },
+      "slope": {
+        "estimate": 0.0086706409138174248,
+        "se": 0.0046767503257325749,
+        "df": 97,
+        "ci": [-0.00061141389286247308, 0.017952695720497319],
+        "ci_level": 95,
+        "p": 0.066779504530151662
+      }
+    },
+    "decode": {
+      "pass": true,
+      "layout": true,
+      "matches": 792,
+      "total": 792,
+      "max_mismatches": 0,
+      "mismatches": [],
+      "min_correct": 9,
+      "max_rt_error": 0,
+      "max_raw_error": 0
+    },
+    "id": {
+      "pass": true,
+      "unique_sets": true,
+      "workbook_key": "81",
+      "mat_key": "081",
+      "demographics_and_items": true,
+      "series": ["AUDIT", "ACQ", "DMQ", "VisualSearch"],
+      "keys": 129
+    }
+  }
+}

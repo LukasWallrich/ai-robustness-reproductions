@@ -1,0 +1,511 @@
+{
+  "id": "T1-06",
+  "checks_sha256": "5dcaf066b46c0ccc5a07a26d8b0debc8c665fad59d8c5fa5ddf4a62d66ccf2b0",
+  "n_rows": 99,
+  "execution_status": "complete",
+  "score_verification": {
+    "max_cell_gap": 0.010000000000000453,
+    "max_stimuli_gap": 0
+  },
+  "cells": {
+    "display_random_target": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.15686868686868685,
+        "se": 0.036935651495046948,
+        "df": 98,
+        "ci": [0.083571088565698629, 0.23016628517167506],
+        "ci_level": 95,
+        "p": 4.9327121532636423e-05
+      },
+      "alternative": {
+        "estimate": 0.1569752837038606,
+        "se": 0.076869877849505039,
+        "df": 163.82626714905979,
+        "ci": [0.0051918556207132815, 0.30875871178700787],
+        "ci_level": 95,
+        "p": 0.042745915365113629
+      }
+    }
+  },
+  "diagnostics": {
+    "id": {
+      "pass": true,
+      "unique_sets": true,
+      "workbook_key": "81",
+      "mat_key": "081",
+      "demographics_and_items": true,
+      "series": ["AUDIT", "ACQ", "DMQ", "VisualSearch"],
+      "keys": 129
+    },
+    "decode": {
+      "pass": true,
+      "layout": true,
+      "matches": 792,
+      "total": 792,
+      "max_mismatches": 0,
+      "mismatches": [],
+      "min_correct": 9,
+      "max_rt_error": 0,
+      "max_raw_error": 0
+    },
+    "n_trials": 12031,
+    "displays": 128,
+    "attempts": {
+      "primary": {
+        "gate": {
+          "fit_completed": true,
+          "optimizer": 0,
+          "singular": false,
+          "convergence_messages": 0,
+          "other_messages": 0,
+          "pass": true
+        },
+        "target": {
+          "estimate": 0.1569752837038606,
+          "se": 0.076869877849505039,
+          "df": 163.82626714905979,
+          "ci": [0.0051918556207132815, 0.30875871178700787],
+          "ci_level": 95,
+          "p": 0.042745915365113629
+        },
+        "variance": [
+          {
+            "grp": "display",
+            "var1": "(Intercept)",
+            "var2": null,
+            "vcov": 0.14545406312125145,
+            "sdcor": 0.38138440335342955
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": null,
+            "vcov": 0.32340876221056852,
+            "sdcor": 0.56869039222635764
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": null,
+            "vcov": 0.099980667641355089,
+            "sdcor": 0.3161971973964271
+          },
+          {
+            "grp": "id",
+            "var1": "presence_c",
+            "var2": null,
+            "vcov": 0.48065602506385563,
+            "sdcor": 0.69329360668035567
+          },
+          {
+            "grp": "id",
+            "var1": "target_c:presence_c",
+            "var2": null,
+            "vcov": 0.052426032232334538,
+            "sdcor": 0.22896731695229897
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "target_c",
+            "vcov": 0.060070598688234986,
+            "sdcor": 0.33406275082216158
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "presence_c",
+            "vcov": 0.37433383396899106,
+            "sdcor": 0.94943665808417643
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "target_c:presence_c",
+            "vcov": 0.0028842404235460127,
+            "sdcor": 0.022150425494568721
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": "presence_c",
+            "vcov": 0.070899556339505648,
+            "sdcor": 0.32342106732156067
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": "target_c:presence_c",
+            "vcov": 0.043278535224390749,
+            "sdcor": 0.59777953402648831
+          },
+          {
+            "grp": "id",
+            "var1": "presence_c",
+            "var2": "target_c:presence_c",
+            "vcov": 0.022519792558340319,
+            "sdcor": 0.14186448809768717
+          },
+          {
+            "grp": "Residual",
+            "var1": null,
+            "var2": null,
+            "vcov": 1.0586524148548753,
+            "sdcor": 1.0289083607663392
+          }
+        ]
+      }
+    },
+    "variants": {
+      "no_display": {
+        "gate": {
+          "fit_completed": true,
+          "optimizer": 0,
+          "singular": false,
+          "convergence_messages": 0,
+          "other_messages": 0,
+          "pass": true
+        },
+        "target": {
+          "estimate": 0.15366911344227308,
+          "se": 0.03643927217018484,
+          "df": 97.779870901244692,
+          "ci": [0.081354529004702719, 0.2259836978798434],
+          "ci_level": 95,
+          "p": 5.5291914143422766e-05
+        },
+        "variance": [
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": null,
+            "vcov": 0.3220086984243235,
+            "sdcor": 0.56745810279202424
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": null,
+            "vcov": 0.091754861468414245,
+            "sdcor": 0.30291064931496586
+          },
+          {
+            "grp": "id",
+            "var1": "presence_c",
+            "var2": null,
+            "vcov": 0.47311596264169226,
+            "sdcor": 0.68783425521101538
+          },
+          {
+            "grp": "id",
+            "var1": "target_c:presence_c",
+            "var2": null,
+            "vcov": 0.035451978596641218,
+            "sdcor": 0.1882869581161723
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "target_c",
+            "vcov": 0.059778030135659729,
+            "sdcor": 0.34777091339378574
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "presence_c",
+            "vcov": 0.37277699627026178,
+            "sdcor": 0.95506186057159037
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "target_c:presence_c",
+            "vcov": 0.0022837538042453976,
+            "sdcor": 0.021374464490774622
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": "presence_c",
+            "vcov": 0.070529720722323178,
+            "sdcor": 0.33851180744624459
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": "target_c:presence_c",
+            "vcov": 0.044475536906886132,
+            "sdcor": 0.77980572348989807
+          },
+          {
+            "grp": "id",
+            "var1": "presence_c",
+            "var2": "target_c:presence_c",
+            "vcov": 0.022039512233570372,
+            "sdcor": 0.17017585408577754
+          },
+          {
+            "grp": "Residual",
+            "var1": null,
+            "var2": null,
+            "vcov": 1.2028288782330965,
+            "sdcor": 1.0967355552880997
+          }
+        ]
+      },
+      "position": {
+        "gate": {
+          "fit_completed": true,
+          "optimizer": 0,
+          "singular": false,
+          "convergence_messages": 0,
+          "other_messages": 0,
+          "pass": true
+        },
+        "target": {
+          "estimate": 0.15686542902542733,
+          "se": 0.068544661269185195,
+          "df": 145.01074505393507,
+          "ci": [0.021389762264649448, 0.29234109578620515],
+          "ci_level": 95,
+          "p": 0.023552596334295128
+        },
+        "variance": [
+          {
+            "grp": "display",
+            "var1": "(Intercept)",
+            "var2": null,
+            "vcov": 0.10673015537934086,
+            "sdcor": 0.32669581475638904
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": null,
+            "vcov": 0.32332946735107415,
+            "sdcor": 0.56862067087916712
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": null,
+            "vcov": 0.099933260483930975,
+            "sdcor": 0.31612222396397721
+          },
+          {
+            "grp": "id",
+            "var1": "presence_c",
+            "var2": null,
+            "vcov": 0.48074984804732335,
+            "sdcor": 0.69336126806111931
+          },
+          {
+            "grp": "id",
+            "var1": "target_c:presence_c",
+            "var2": null,
+            "vcov": 0.052350055978583991,
+            "sdcor": 0.22880134610308567
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "target_c",
+            "vcov": 0.060041916277192596,
+            "sdcor": 0.33402338478347882
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "presence_c",
+            "vcov": 0.37433143867965946,
+            "sdcor": 0.94945433596502393
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "target_c:presence_c",
+            "vcov": 0.0028999823886815454,
+            "sdcor": 0.022290209066003812
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": "presence_c",
+            "vcov": 0.07089945360999389,
+            "sdcor": 0.32346573470662893
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": "target_c:presence_c",
+            "vcov": 0.043294975119806067,
+            "sdcor": 0.59858232747668993
+          },
+          {
+            "grp": "id",
+            "var1": "presence_c",
+            "var2": "target_c:presence_c",
+            "vcov": 0.022505008911835794,
+            "sdcor": 0.14186035300973499
+          },
+          {
+            "grp": "expected_box",
+            "var1": "(Intercept)",
+            "var2": null,
+            "vcov": 0.096913225684648024,
+            "sdcor": 0.31130889111081944
+          },
+          {
+            "grp": "Residual",
+            "var1": null,
+            "var2": null,
+            "vcov": 1.0586560384707313,
+            "sdcor": 1.0289101216679382
+          }
+        ]
+      },
+      "log_rt": {
+        "gate": {
+          "fit_completed": true,
+          "optimizer": 0,
+          "singular": false,
+          "convergence_messages": 0,
+          "other_messages": 0,
+          "pass": true
+        },
+        "target": {
+          "estimate": 0.056277840836636291,
+          "se": 0.028503742434568966,
+          "df": 153.66479060114216,
+          "ci": [-3.1934733212571342e-05, 0.11258761640648515],
+          "ci_level": 95,
+          "p": 0.050128453358407599
+        },
+        "variance": [
+          {
+            "grp": "display",
+            "var1": "(Intercept)",
+            "var2": null,
+            "vcov": 0.022070202433355512,
+            "sdcor": 0.14856043360651419
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": null,
+            "vcov": 0.031988745425529666,
+            "sdcor": 0.17885397794158694
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": null,
+            "vcov": 0.0095107848227588242,
+            "sdcor": 0.09752325272856123
+          },
+          {
+            "grp": "id",
+            "var1": "presence_c",
+            "var2": null,
+            "vcov": 0.027981551251337708,
+            "sdcor": 0.16727687004286548
+          },
+          {
+            "grp": "id",
+            "var1": "target_c:presence_c",
+            "var2": null,
+            "vcov": 0.0055466312274434241,
+            "sdcor": 0.074475708975768898
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "target_c",
+            "vcov": 0.0035059052685366509,
+            "sdcor": 0.20099876785361492
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "presence_c",
+            "vcov": 0.023829298110654245,
+            "sdcor": 0.79648344410474547
+          },
+          {
+            "grp": "id",
+            "var1": "(Intercept)",
+            "var2": "target_c:presence_c",
+            "vcov": -0.0022576039897134552,
+            "sdcor": -0.1694862668290503
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": "presence_c",
+            "vcov": 0.0034866416247869804,
+            "sdcor": 0.2137288942459083
+          },
+          {
+            "grp": "id",
+            "var1": "target_c",
+            "var2": "target_c:presence_c",
+            "vcov": 0.0024978578274402899,
+            "sdcor": 0.34391006911262317
+          },
+          {
+            "grp": "id",
+            "var1": "presence_c",
+            "var2": "target_c:presence_c",
+            "vcov": -0.001195477020188813,
+            "sdcor": -0.095960100138054741
+          },
+          {
+            "grp": "Residual",
+            "var1": null,
+            "var2": null,
+            "vcov": 0.079888712768697759,
+            "sdcor": 0.28264591411994222
+          }
+        ]
+      }
+    },
+    "paired": {
+      "estimate": 0.15496396931965137,
+      "se": 0.036548161802862841,
+      "df": 98,
+      "ci": [0.082435331699760014, 0.22749260693954271],
+      "ci_level": 95,
+      "p": 5.0660391152494163e-05
+    },
+    "lemonade_minus_beer": {
+      "estimate": 0.15984526446509936,
+      "se": 0.051332037629727482,
+      "df": 97,
+      "ci": [0.057965379196036879, 0.26172514973416183],
+      "ci_level": 95,
+      "p": 0.002426876004474911
+    },
+    "cola_minus_wine": {
+      "estimate": 0.12097370767221735,
+      "se": 0.039588591973681489,
+      "df": 97,
+      "ci": [0.042401311280404558, 0.19954610406403012],
+      "ci_level": 95,
+      "p": 0.0028993992676327488
+    },
+    "pair_interaction": {
+      "estimate": 0.038871556792882019,
+      "se": 0.068749141425201707,
+      "df": 97,
+      "ci": [-0.097576458212270345, 0.17531957179803434],
+      "ci_level": 95,
+      "p": 0.57309940297708728
+    }
+  }
+}

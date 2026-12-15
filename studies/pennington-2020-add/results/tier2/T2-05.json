@@ -1,0 +1,30 @@
+{
+  "id": "T2-05",
+  "status": "confirmed",
+  "trigger": "The Target contrast reverses sign across the orders shared by both halves.",
+  "question": "Does removing order means lower the split-half reliability of the bias index?",
+  "finding": "The bias score has lower split-half reliability after removing the order means.",
+  "seed": 20261215,
+  "bootstrap_seed": 20261216,
+  "splits": 5000,
+  "resamples": 2000,
+  "inner": 200,
+  "n": 99,
+  "estimates": {
+    "original": {
+      "estimate": 0.7504093561178744,
+      "ci": [0.67281530322896765, 0.81223813328232541],
+      "ci_level": 95
+    },
+    "centred": {
+      "estimate": 0.63483544297530814,
+      "ci": [0.49724944303656221, 0.73607652892511533],
+      "ci_level": 95
+    },
+    "difference": {
+      "estimate": -0.11557391314256626,
+      "ci": [-0.22305130126867473, -0.048345851277490991],
+      "ci_level": 95
+    }
+  }
+}
