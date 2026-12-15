@@ -119,7 +119,11 @@ probability_check <- function(d,pre_workaround=NULL) {
     if(k=="m1_ame") obj$anchor_mode <- "translated"
     cells[[paste(metric,k,sep="_")]] <- obj
   }
-  save_check(3,nrow(d),cells,atmeans=ref,models=results,primary_spline=first,
-    pre_workaround=pre_workaround,workaround=if(!is.null(pre_workaround)) "T2-04",
-    requires_step4b_audit=!is.null(pre_workaround))
+  args <- list(3,nrow(d),cells,atmeans=ref,models=results,primary_spline=first)
+  if(!is.null(pre_workaround)) {
+    args$pre_workaround <- pre_workaround
+    args$workaround <- "T2-04"
+    args$requires_step4b_audit <- TRUE
+  }
+  do.call(save_check,args)
 }
