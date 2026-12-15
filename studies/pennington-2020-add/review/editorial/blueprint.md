@@ -2,40 +2,40 @@
 
 ## 1. Central Inference
 
-Heavy social drinkers responded faster to tested alcoholic bottles than matched soft drinks, and drinking severity modestly tracked this advantage. Yet the task lacks high reliability for individual bias: target-present trials are noisy and order practice inflates consistency.
+Mostly heavy-drinking students responded faster to tested alcoholic bottles than matched soft drinks, with a small unadjusted link to drinking severity. High bias-score reliability remains unestablished: target-present responses are less consistent than reported, and block order may inflate consistency.
 
 ## 2. Original Contribution & Precise Update
 
-Pennington et al. (2020) paired alcoholic bottles with matched soft-drink controls in visual search, shared trial data, showed faster alcoholic responses and a small AUDIT slope, and noted questionnaire-first and sample limits (p. 16). Dual Methods reconstructions (no original scripts) reproduce core ANOVA/OLS outputs and confirm the speed advantage, while exposing weak target-present reliability, order-inflated bias consistency (exploratory), imprecise AUDIT slopes under covariates/medians/expanded sampling, and reporting errors.
+Pennington et al. (2020) matched alcoholic bottles with soft-drink controls in visual search, shared trial data, printed the covariate-adjusted AUDIT slope (Table 3) and noted questionnaire-first and student-sample limits (p. 16). Scripts were not released, so we rebuilt the analyses twice, independently, from the Methods. The update concerns measurement.
+
+**Strongest counter-evidence (keep):** consistent target-absent responses, a registered bias-score interval reaching .79, and the exploratory status of order inflation.
 
 ## 3. Section Budgets
 
-Abstract ~190; Intro ~280; Methods/Table 1 ~520; Comp. Repro. ~310 *(~830 ≤ 1,000)*; Results/Fig. 1/Table 2 ~1,600; Discussion ~470; Social Impact ~230. **Total ~3,600 words** (excl. Statements/References).
+Abstract ~190; Introduction ~280; Methods/Table 1 ~500; Computational Reproduction ~320 *(820 ≤ 1,000)*; Results/exhibits ~1,500; Discussion ~480; Social Impact ~230. **Total ~3,500** (excl. Statements/References).
 
 ## 4. Supplement-Only Exclusion List
 
-Forbidden in main prose/tables (Supplement A–F):
-- Multi-agent memo synthesis choreography, dissent, synthetic checks (A/E/F); ReviScope tool-call/quarantine tallies and breach logs (state the OSF breach in one Methods sentence; E).
-- Non-triggered fallbacks, zero-bug declarations, zero failed bootstraps, zero-count concordance/diagnostic categories, target-table bookkeeping, full concordance, tolerance partitions, sub-print rounding, raw paths, variable codes (B–D).
-- Arbitrary `0.5×`/`1.5×` thresholds without an author SESOI—interpret CIs directly (scorecard in A/C).
-- Internal IDs (`C1`–`C3-B`, `SC5`, `T1/T2/PX-xx`, `B1`–`B9`), pipeline/verdict terms (`core`/`separate`, `outcome-blind`, `Robust`/`Qualified`/`Fragile`, `anchor`, `legs`, `cells`, `gates`; crosswalk in A), and redundant Table 2 rows (near-identical checks, duplicate `floor64`/`nofloor`, Fig. 1 repeats).
+- Workflow (A, E, F): agent planning, memos, dissent, synthetic checks, tool-call tallies. The external reviewer's access to the blocked OSF archive gets one plain Methods sentence.
+- Bookkeeping (B–C): unused fallbacks, zero-failure declarations, full concordance, tolerances, raw paths; `0.5×`/`1.5×` benchmarks (interpret intervals directly).
+- Internal labels (crosswalk, A): IDs (`C1`, `SC5`, `T1/T2/PX-xx`, `B1`); `Qualified`, `Fragile`, `core`, `outcome-blind`, `anchor`, `clean-room`.
+- Inconsequential detail (B–D): ω diagnostics, comparator-test tallies, rounding gaps, tipping bounds, the participant meeting the preregistered removal rule, judgements on the authors' choices.
 
 ## 5. Argument Sketch & Exhibit Plan
 
 **Argument (by belief shift):**
-1. *Condition reliability:* Absent trials exceed .79, but split-half/pairwise α miss .79 on present trials (alcoholic-present CI excludes .79); 69% superiority rests on unverifiable File S2 summaries (**Fig. 1**, Supp. B–C).
-2. *Bias reliability:* Registered split-half is moderate (CI spans .70); exploratory within-order centring shows order-inflated consistency, and present-only reliability is weak (**Fig. 1**, Supp. C–D).
-3. *Speed advantage:* Faster alcoholic responding holds across order, outlier, display-intercept (with target position), median, and expanded-sample checks, plus higher accuracy (**Table 2**, Supp. C).
-4. *Task structure:* Mirror orders invert the contrast via late-block speedup; display variance doubles the Target SE (**Table 2**, Supp. C).
-5. *AUDIT slope:* Zero-order slopes hold across order, robust, outlier, and log-ratio checks, but CIs cross zero under covariates, expanded sampling, and medians, with stronger absent slopes (**Table 2**, Supp. C).
-6. *Exclusions & outliers:* Filtering ran per beverage × presence cell (19 unscorable, 8 scorable excluded); one winsorised case met preregistered removal without shifting estimates (**Table 2**, Supp. B–C).
-7. *Reproduction errors:* Dual reconstructions match ANOVA/OLS while correcting `AUDIT ≥ 8`, `.06%` vs `6.3%`, Table 3 `ΔR²`/adjusted $R^2$, swapped Coping/Conformity, absent $p = .011$, and complete-case Heywood ω (Supp. B/D).
-8. *Scope & stakes:* Two bottle pairs, pooled engagement/disengagement, and questionnaire-first order (p. 16) cap inference; Discussion covers redesign; Social Impact pairs alcohol stakes with AI-reproduction limits.
+1. *Reproduction (Computational Reproduction):* sample flow, descriptives, ANOVA and unadjusted regression recovered. Partial coverage: Table 1 settings unreleased; the "outperformed 69%" claim uncheckable beyond the authors' summary file. Four corrections, none reversing a headline: `.06%` explained variance is about 6%; the harmful-drinking share needs AUDIT ≥ 8, not > 8; Table 3's Step 2–3 ΔR² are adjusted $R^2$; Coping and Conformity data columns are exchanged (Supp. B).
+2. *Condition consistency:* target-absent trials exceed .79 under every estimator; target-present split-half and pairwise α fall short (only the alcoholic split-half interval wholly); complete-case α nears printed values using 33 and 7 of 99 participants (**Fig. 1**).
+3. *Bias-score reliability:* the registered split-half interval spans .70 and reaches .79 (uncertain, not refuted); exploratory within-order centring puts it below .79; the present-trial bias score is weak (**Fig. 1**, Supp. D).
+4. *Speed advantage:* holds across order adjustment, outlier handling, medians, random display effects and the wider sample, with higher accuracy; the log-time interval touches zero (**Table 2**).
+5. *Task structure:* the advantage appears in one block order only (practice), so the pooled estimate relies on counterbalancing; display variation doubles its standard error (**Table 2**).
+6. *AUDIT slope:* the unadjusted slope survives order adjustment, robust regression, outlier handling and log-ratio rescaling; intervals include zero after adjusting for craving and motives (as the authors' Table 3 shows), with medians and in the wider sample (**Table 2**).
+7. *Discussion:* opens with interpretation (a robust group difference is not a reliable individual measure), then redesign; limits once: two bottle pairs, pooled engagement and disengagement, authors' caveats, Methods-based reconstruction.
+8. *Social Impact:* stakes for using the task to assess individuals or evaluate interventions; AI-reproduction responsibility (human sign-off, errors are not misconduct, dependence on released materials, the reviewer access breach).
 
 **Exhibits:**
-- **Table 1 (Methods):** Plain checks (*Block-order adjustment*, *Robust regression*, *Outlier restoration & medians*, *Preregistered simultaneous regression*, *Condition & bias split-half reliability*, *Display random-effects*, *Proportional log-ratio bias*, *Expanded accuracy sample*), threat, change, role (*Primary reanalysis*, *Sensitivity*, *Stress test*).
-- **Fig. 1 (Results):** `reliability.png`—split-half reliabilities (4 conditions, bias index, exploratory within-order) vs .70 and .79.
-- **Table 2 (Results):** Informative *Original vs Reanalysis* rows: Target contrast (order-adjusted, display random-effects, expanded sample) and AUDIT slope (order-adjusted, simultaneous, log-ratio β, medians, expanded sample); note stable checks in prose.
-- **Supplement A–F:** A: registration, rules, scorecard, crosswalk; B: flow, tolerances, concordance; C: registered outputs, diagnostics, fallbacks; D: exploratory diagnostics, post-lock triage; E: ReviScope audit, excluded proposals, dissent; F: models, CRediT, runtime.
+- **Table 1:** plain name, assumption tested, change, role (*Primary reanalysis*/*Sensitivity analysis*): block order; robust regression; outliers and medians; craving-and-motives adjustment; split-half reliability; random display effects; log-ratio score; wider sample.
+- **Fig. 1 (opens Results):** split-half reliabilities against .70 and .79.
+- **Table 2:** one unit per panel, rows against matching baselines. Speed advantage: by block order; random display effects; wider sample. AUDIT slope: craving-and-motives adjustment; medians; wider sample. Stable checks stay in prose.
 
-**Guardrails:** State dual Methods reconstructions (no scripts); reserve "detection" for present trials; separate condition-RT from bias reliability; keep two-pair scope explicit; define .70 (minimum) and .79 (abstract bound) before Results; label post-registration checks exploratory; never read zero-spanning CIs as absence.
+**Guardrails:** define .70 (conventional minimum) and .79 (abstract's bound) before Results; "detection" only for target-present trials; separate condition consistency from bias-score reliability; label post-registration analyses exploratory; never read zero-spanning intervals as absence.
