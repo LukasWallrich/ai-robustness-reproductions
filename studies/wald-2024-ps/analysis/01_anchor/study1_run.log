@@ -1,0 +1,316 @@
+
+
+processing file: study1_code.Rmd
+1/83                   
+2/83 [setup]           
+3/83                   
+4/83 [unnamed-chunk-1] 
+5/83                   
+6/83 [unnamed-chunk-2] 
+7/83                   
+8/83 [unnamed-chunk-3] 
+unnamed-chunk-3: ## Warning: NAs introduced by coercion
+9/83                   
+10/83 [unnamed-chunk-4] 
+11/83                   
+12/83 [unnamed-chunk-5] 
+unnamed-chunk-5: ## Warning in riskpool.df$isMinority[c] <-
+## unique(riskpoolraw.df$isMinority[riskpoolraw.df$CandOneState == : number of
+## items to replace is not a multiple of replacement length
+13/83                   
+14/83 [unnamed-chunk-6] 
+15/83                   
+16/83 [unnamed-chunk-7] 
+unnamed-chunk-7: ## Warning: NAs introduced by coercion
+17/83                   
+18/83 [unnamed-chunk-8] 
+unnamed-chunk-8: ## Warning: NAs introduced by coercion
+19/83                   
+20/83 [unnamed-chunk-9] 
+21/83                   
+22/83 [unnamed-chunk-10]
+23/83                   
+24/83 [unnamed-chunk-11]
+25/83                   
+26/83 [unnamed-chunk-12]
+27/83                   
+28/83 [unnamed-chunk-13]
+29/83                   
+30/83 [unnamed-chunk-14]
+31/83                   
+32/83 [unnamed-chunk-15]
+33/83                   
+34/83 [unnamed-chunk-16]
+35/83                   
+36/83 [unnamed-chunk-17]
+37/83                   
+38/83 [unnamed-chunk-18]
+39/83                   
+40/83 [unnamed-chunk-19]
+41/83                   
+42/83 [unnamed-chunk-20]
+43/83                   
+44/83 [unnamed-chunk-21]
+45/83                   
+46/83 [unnamed-chunk-22]
+47/83                   
+48/83 [unnamed-chunk-23]
+49/83                   
+50/83 [unnamed-chunk-24]
+51/83                   
+52/83 [unnamed-chunk-25]
+53/83                   
+54/83 [unnamed-chunk-26]
+55/83                   
+56/83 [unnamed-chunk-27]
+57/83                   
+58/83 [unnamed-chunk-28]
+59/83                   
+60/83 [unnamed-chunk-29]
+61/83                   
+62/83 [unnamed-chunk-30]
+63/83                   
+64/83 [unnamed-chunk-31]
+unnamed-chunk-31: ## Warning: Removed 2 rows containing missing values or values outside the scale range
+## (`geom_step()`).
+unnamed-chunk-31: ## Warning: Removed 2 rows containing missing values or values outside the scale range
+## (`geom_step()`).
+65/83                   
+66/83 [unnamed-chunk-32]
+unnamed-chunk-32: ## Warning: Removed 2 rows containing missing values or values outside the scale range
+## (`geom_step()`).
+67/83                   
+68/83 [unnamed-chunk-33]
+unnamed-chunk-33: ## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+## ℹ Please use `linewidth` instead.
+## This warning is displayed once every 8 hours.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.
+unnamed-chunk-33: ## Warning: The `size` argument of `element_line()` is deprecated as of ggplot2 3.4.0.
+## ℹ Please use the `linewidth` argument instead.
+## This warning is displayed once every 8 hours.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.
+unnamed-chunk-33: ## Warning: The `guide` argument in `scale_*()` cannot be `FALSE`. This was deprecated in
+## ggplot2 3.3.4.
+## ℹ Please use "none" instead.
+## This warning is displayed once every 8 hours.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.
+69/83                   
+70/83 [unnamed-chunk-34]
+71/83                   
+72/83 [unnamed-chunk-35]
+73/83                   
+74/83 [unnamed-chunk-36]
+75/83                   
+76/83 [unnamed-chunk-37]
+77/83                   
+78/83 [unnamed-chunk-38]
+79/83                   
+80/83 [unnamed-chunk-39]
+81/83                   
+82/83 [unnamed-chunk-40]
+83/83                   
+output file: study1_code.knit.md
+
+/usr/bin/pandoc +RTS -K512m -RTS study1_code.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output study1_code.html --lua-filter /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --table-of-contents --toc-depth 3 --template /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmd/h/default.html --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /tmp/Rtmp3vpPCX/rmarkdown-str34da28690d8c1.html 
+
+Output created: study1_code.html
+                                       Estimate  Std. Error     z value
+(Intercept)                       -30.035968649 2.715208308 -11.0621231
+Gender                             -1.479921244 0.430194326  -3.4401226
+TotalYearsServiceNoEBLD_sq         -0.008096032 0.001760526  -4.5986441
+TotalYearsServiceNoEBLD             0.168609967 0.034153925   4.9367669
+isLtGov                             1.485567098 0.110488997  13.4453849
+isAG                                0.824047257 0.119523508   6.8944367
+isSecState                         -0.121566174 0.163113854  -0.7452842
+WasHouse                            0.439762924 0.500031789   0.8794699
+WasLtGov                            0.882111959 0.356984350   2.4710102
+WasAG                               0.658170724 0.312818883   2.1039993
+WasSecState                         0.336604098 0.269674033   1.2481888
+SenEvent                            0.056052470 0.106211282   0.5277450
+TotalIncumbents                    -0.766733548 0.059730982 -12.8364464
+NumberOpportunities                 0.879818363 0.073796047  11.9222966
+Year                                0.012279765 0.001359812   9.0304848
+as.factor(State)Alaska              0.102155901 0.747174403   0.1367230
+as.factor(State)Arizona             1.196963655 0.480584395   2.4906420
+as.factor(State)Arkansas            0.634728872 0.467160489   1.3586955
+as.factor(State)California          0.048900075 0.410458765   0.1191352
+as.factor(State)Colorado            1.412239643 0.407952570   3.4617741
+as.factor(State)Connecticut         1.478363215 0.408582033   3.6182776
+as.factor(State)Delaware            1.696817285 0.438014043   3.8738879
+as.factor(State)Florida             0.254198498 0.445607368   0.5704540
+as.factor(State)Georgia             0.272873829 0.444153435   0.6143684
+as.factor(State)Hawai'i             1.427364832 0.463806442   3.0775011
+as.factor(State)Idaho               1.476018332 0.423924439   3.4817958
+as.factor(State)Illinois            0.587903370 0.398086367   1.4768237
+as.factor(State)Indiana             0.994958670 0.398908885   2.4942003
+as.factor(State)Iowa                1.318536595 0.406633694   3.2425660
+as.factor(State)Kansas              0.844882228 0.438267908   1.9277757
+as.factor(State)Kentucky            0.971462377 0.420277546   2.3114782
+as.factor(State)Louisiana           0.395542595 0.446382699   0.8861065
+as.factor(State)Maine               2.062699096 0.411024569   5.0184326
+as.factor(State)Maryland            0.948801865 0.444685809   2.1336455
+as.factor(State)Massachusetts       1.013151450 0.405566675   2.4981132
+as.factor(State)Michigan            1.001694859 0.414009744   2.4194959
+as.factor(State)Minnesota           0.390450657 0.463319397   0.8427246
+as.factor(State)Mississippi         0.852215749 0.443562311   1.9212988
+as.factor(State)Missouri            0.950559268 0.401028359   2.3703044
+as.factor(State)Montana             1.911091871 0.415178067   4.6030656
+as.factor(State)Nebraska            0.285301044 0.479343638   0.5951911
+as.factor(State)Nevada              1.212096422 0.481924107   2.5151189
+as.factor(State)NewHampshire        1.133437800 0.477121837   2.3755731
+as.factor(State)NewJersey           0.412438232 0.444752247   0.9273438
+as.factor(State)NewMexico           0.969670236 0.453492916   2.1382258
+as.factor(State)NewYork             0.252281672 0.408124604   0.6181486
+as.factor(State)NorthCarolina       0.367917180 0.426419432   0.8628058
+as.factor(State)NorthDakota         1.112641431 0.475213826   2.3413490
+as.factor(State)Ohio                0.329035941 0.416492171   0.7900171
+as.factor(State)Oklahoma            0.870035042 0.415877033   2.0920488
+as.factor(State)Oregon              1.259366956 0.457930086   2.7501293
+as.factor(State)Pennsylvania        0.381993784 0.397608396   0.9607287
+as.factor(State)RhodeIsland         1.187422267 0.429702092   2.7633616
+as.factor(State)SouthCarolina       0.648190385 0.451140256   1.4367824
+as.factor(State)SouthDakota         1.486776211 0.419349005   3.5454388
+as.factor(State)Tennessee           0.792111780 0.435769219   1.8177323
+as.factor(State)Texas               0.175145630 0.421505567   0.4155239
+as.factor(State)Utah                0.932736178 0.550806591   1.6934005
+as.factor(State)Vermont             1.749739825 0.402541965   4.3467265
+as.factor(State)Virginia            0.964454505 0.398355251   2.4210915
+as.factor(State)Washington          0.956142921 0.442304748   2.1617288
+as.factor(State)WestVirginia        1.195072441 0.460020659   2.5978669
+as.factor(State)Wisconsin           0.855749204 0.438791017   1.9502432
+as.factor(State)Wyoming             1.939122394 0.503294281   3.8528600
+Gender:TotalYearsServiceNoEBLD_sq  -0.010199244 0.005646313  -1.8063546
+Gender:TotalYearsServiceNoEBLD      0.263596492 0.105351065   2.5020772
+                                      Pr(>|z|)
+(Intercept)                       1.915098e-28
+Gender                            5.814506e-04
+TotalYearsServiceNoEBLD_sq        4.252496e-06
+TotalYearsServiceNoEBLD           7.942831e-07
+isLtGov                           3.276962e-41
+isAG                              5.407867e-12
+isSecState                        4.560999e-01
+WasHouse                          3.791465e-01
+WasLtGov                          1.347320e-02
+WasAG                             3.537850e-02
+WasSecState                       2.119619e-01
+SenEvent                          5.976764e-01
+TotalIncumbents                   1.024711e-37
+NumberOpportunities               9.057672e-33
+Year                              1.709129e-19
+as.factor(State)Alaska            8.912498e-01
+as.factor(State)Arizona           1.275125e-02
+as.factor(State)Arkansas          1.742431e-01
+as.factor(State)California        9.051683e-01
+as.factor(State)Colorado          5.366274e-04
+as.factor(State)Connecticut       2.965702e-04
+as.factor(State)Delaware          1.071127e-04
+as.factor(State)Florida           5.683698e-01
+as.factor(State)Georgia           5.389719e-01
+as.factor(State)Hawai'i           2.087441e-03
+as.factor(State)Idaho             4.980634e-04
+as.factor(State)Illinois          1.397229e-01
+as.factor(State)Indiana           1.262413e-02
+as.factor(State)Iowa              1.184585e-03
+as.factor(State)Kansas            5.388303e-02
+as.factor(State)Kentucky          2.080646e-02
+as.factor(State)Louisiana         3.755602e-01
+as.factor(State)Maine             5.209476e-07
+as.factor(State)Maryland          3.287181e-02
+as.factor(State)Massachusetts     1.248563e-02
+as.factor(State)Michigan          1.554204e-02
+as.factor(State)Minnesota         3.993825e-01
+as.factor(State)Mississippi       5.469404e-02
+as.factor(State)Missouri          1.777345e-02
+as.factor(State)Montana           4.163171e-06
+as.factor(State)Nebraska          5.517158e-01
+as.factor(State)Nevada            1.189923e-02
+as.factor(State)NewHampshire      1.752172e-02
+as.factor(State)NewJersey         3.537481e-01
+as.factor(State)NewMexico         3.249842e-02
+as.factor(State)NewYork           5.364774e-01
+as.factor(State)NorthCarolina     3.882442e-01
+as.factor(State)NorthDakota       1.921420e-02
+as.factor(State)Ohio              4.295178e-01
+as.factor(State)Oklahoma          3.643415e-02
+as.factor(State)Oregon            5.957175e-03
+as.factor(State)Pennsylvania      3.366886e-01
+as.factor(State)RhodeIsland       5.720935e-03
+as.factor(State)SouthCarolina     1.507798e-01
+as.factor(State)SouthDakota       3.919601e-04
+as.factor(State)Tennessee         6.910506e-02
+as.factor(State)Texas             6.777584e-01
+as.factor(State)Utah              9.037925e-02
+as.factor(State)Vermont           1.381844e-05
+as.factor(State)Virginia          1.547398e-02
+as.factor(State)Washington        3.063908e-02
+as.factor(State)WestVirginia      9.380485e-03
+as.factor(State)Wisconsin         5.114714e-02
+as.factor(State)Wyoming           1.167462e-04
+Gender:TotalYearsServiceNoEBLD_sq 7.086297e-02
+Gender:TotalYearsServiceNoEBLD    1.234670e-02
+R version 4.5.3 (2026-03-11)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Europe/London
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] performance_0.12.3 survminer_0.4.9    ggpubr_0.6.0       ggsurvfit_1.1.0   
+ [5] survival_3.8-6     plm_2.6-4          miceadds_3.17-44   mice_3.16.0       
+ [9] here_1.0.1         lubridate_1.9.3    forcats_1.0.0      dplyr_1.1.4       
+[13] purrr_1.0.2        readr_2.1.5        tidyr_1.3.1        tibble_3.2.1      
+[17] tidyverse_2.0.0    ggplot2_3.5.1      car_3.1-3          carData_3.0-5     
+[21] psych_2.4.6.26     plyr_1.8.4         stringr_1.5.1     
+
+loaded via a namespace (and not attached):
+  [1] Rdpack_2.6.1        DBI_1.2.3           mnormt_2.1.1       
+  [4] gridExtra_2.3       sandwich_3.1-1      rlang_1.1.4        
+  [7] magrittr_2.0.3      multcomp_1.4-26     dreamerr_1.4.0     
+ [10] compiler_4.5.3      vctrs_0.6.5         crayon_1.5.3       
+ [13] pkgconfig_2.0.3     shape_1.4.6.1       fastmap_1.2.0      
+ [16] backports_1.5.0     labeling_0.4.3      KMsurv_0.1-5       
+ [19] utf8_1.2.4          rmarkdown_2.28      tzdb_0.4.0         
+ [22] nloptr_2.1.1        miscTools_0.6-28    bit_4.5.0          
+ [25] xfun_0.48           glmnet_4.1-8        jomo_2.7-6         
+ [28] cachem_1.1.0        jsonlite_1.8.9      stringmagic_1.1.2  
+ [31] collapse_2.0.16     highr_0.11          pan_1.9            
+ [34] broom_1.0.7         parallel_4.5.3      R6_2.5.1           
+ [37] bslib_0.8.0         stringi_1.8.4       boot_1.3-32        
+ [40] rpart_4.1.24        lmtest_0.9-40       jquerylib_0.1.4    
+ [43] numDeriv_2016.8-1.1 estimability_1.5.1  Rcpp_1.0.13        
+ [46] iterators_1.0.14    knitr_1.48          zoo_1.8-12         
+ [49] Matrix_1.7-4        splines_4.5.3       nnet_7.3-20        
+ [52] timechange_0.3.0    tidyselect_1.2.1    abind_1.4-8        
+ [55] yaml_2.3.10         maxLik_1.5-2.1      codetools_0.2-20   
+ [58] lattice_0.22-9      withr_3.0.1         coda_0.19-4.1      
+ [61] evaluate_1.0.1      fixest_0.12.1       survMisc_0.5.6     
+ [64] pillar_1.9.0        foreach_1.5.2       insight_0.20.5     
+ [67] generics_0.1.3      vroom_1.6.5         rprojroot_2.0.4    
+ [70] hms_1.1.3           munsell_0.5.1       scales_1.3.0       
+ [73] minqa_1.2.8         xtable_1.8-4        glue_1.8.0         
+ [76] emmeans_1.10.4      tools_4.5.3         data.table_1.16.2  
+ [79] lme4_1.1-35.5       ggsignif_0.6.4      mvtnorm_1.3-1      
+ [82] grid_4.5.3          mitools_2.4         rbibutils_2.3      
+ [85] bdsmatrix_1.3-7     colorspace_2.1-1    nlme_3.1-168       
+ [88] Formula_1.2-5       cli_3.6.3           km.ci_0.5-6        
+ [91] fansi_1.0.6         gtable_0.3.5        rstatix_0.7.2      
+ [94] sass_0.4.9          digest_0.6.37       TH.data_1.1-2      
+ [97] farver_2.1.2        htmltools_0.5.8.1   lifecycle_1.0.4    
+[100] mitml_0.4-5         bit64_4.5.2         MASS_7.3-65        

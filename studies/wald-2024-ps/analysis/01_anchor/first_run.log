@@ -1,0 +1,185 @@
++ for study in 'Study 1' 'Study 2'
++ n=1
++ mkdir -p '/tmp/tmp.VScqJTHbaa/Study 1/data'
++ touch '/tmp/tmp.VScqJTHbaa/Study 1/.here'
++ cp '/home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/original/Study 1/study1_code.Rmd' '/tmp/tmp.VScqJTHbaa/Study 1/'
++ for raw in "$root/data/raw/upstream/$study/data/"*.csv
++ ln -s /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/data/raw/CandidateData.csv '/tmp/tmp.VScqJTHbaa/Study 1/data/'
++ for raw in "$root/data/raw/upstream/$study/data/"*.csv
++ ln -s /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/data/raw/Polls.csv '/tmp/tmp.VScqJTHbaa/Study 1/data/'
++ for raw in "$root/data/raw/upstream/$study/data/"*.csv
++ ln -s /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/data/raw/RiskPoolData.csv '/tmp/tmp.VScqJTHbaa/Study 1/data/'
++ for raw in "$root/data/raw/upstream/$study/data/"*.csv
++ ln -s /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/data/raw/RoleNames.csv '/tmp/tmp.VScqJTHbaa/Study 1/data/'
++ for raw in "$root/data/raw/upstream/$study/data/"*.csv
++ ln -s /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/data/raw/gender_study1_cleaned_data.csv '/tmp/tmp.VScqJTHbaa/Study 1/data/'
++ cd '/tmp/tmp.VScqJTHbaa/Study 1'
++ /opt/R/4.5.3/bin/Rscript --vanilla -e 'options(warn=1); rmarkdown::render(commandArgs(TRUE)[1], quiet=FALSE, envir=new.env())' study1_code.Rmd
+
+
+processing file: study1_code.Rmd
+1/83                   
+2/83 [setup]           
+3/83                   
+4/83 [unnamed-chunk-1] 
+5/83                   
+6/83 [unnamed-chunk-2] 
+7/83                   
+8/83 [unnamed-chunk-3] 
+9/83                   
+10/83 [unnamed-chunk-4] 
+11/83                   
+12/83 [unnamed-chunk-5] 
+13/83                   
+14/83 [unnamed-chunk-6] 
+15/83                   
+16/83 [unnamed-chunk-7] 
+17/83                   
+18/83 [unnamed-chunk-8] 
+19/83                   
+20/83 [unnamed-chunk-9] 
+21/83                   
+22/83 [unnamed-chunk-10]
+23/83                   
+24/83 [unnamed-chunk-11]
+25/83                   
+26/83 [unnamed-chunk-12]
+27/83                   
+28/83 [unnamed-chunk-13]
+29/83                   
+30/83 [unnamed-chunk-14]
+31/83                   
+32/83 [unnamed-chunk-15]
+33/83                   
+34/83 [unnamed-chunk-16]
+35/83                   
+36/83 [unnamed-chunk-17]
+37/83                   
+38/83 [unnamed-chunk-18]
+39/83                   
+40/83 [unnamed-chunk-19]
+41/83                   
+42/83 [unnamed-chunk-20]
+43/83                   
+44/83 [unnamed-chunk-21]
+45/83                   
+46/83 [unnamed-chunk-22]
+47/83                   
+48/83 [unnamed-chunk-23]
+49/83                   
+50/83 [unnamed-chunk-24]
+51/83                   
+52/83 [unnamed-chunk-25]
+53/83                   
+54/83 [unnamed-chunk-26]
+55/83                   
+56/83 [unnamed-chunk-27]
+57/83                   
+58/83 [unnamed-chunk-28]
+59/83                   
+60/83 [unnamed-chunk-29]
+61/83                   
+62/83 [unnamed-chunk-30]
+63/83                   
+64/83 [unnamed-chunk-31]
+65/83                   
+66/83 [unnamed-chunk-32]
+67/83                   
+68/83 [unnamed-chunk-33]
+69/83                   
+70/83 [unnamed-chunk-34]
+71/83                   
+72/83 [unnamed-chunk-35]
+73/83                   
+74/83 [unnamed-chunk-36]
+75/83                   
+76/83 [unnamed-chunk-37]
+77/83                   
+78/83 [unnamed-chunk-38]
+79/83                   
+80/83 [unnamed-chunk-39]
+81/83                   
+82/83 [unnamed-chunk-40]
+83/83                   
+output file: study1_code.knit.md
+
+/usr/bin/pandoc +RTS -K512m -RTS study1_code.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output study1_code.html --lua-filter /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --table-of-contents --toc-depth 3 --template /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmd/h/default.html --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /tmp/RtmpWlLTTs/rmarkdown-str3391a0625f8307.html 
+
+Output created: study1_code.html
++ printf 'Study %s exit code: %s\n' 1 0
+Study 1 exit code: 0
++ for study in 'Study 1' 'Study 2'
++ n=2
++ mkdir -p '/tmp/tmp.VScqJTHbaa/Study 2/data'
++ touch '/tmp/tmp.VScqJTHbaa/Study 2/.here'
++ cp '/home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/original/Study 2/study2_code.Rmd' '/tmp/tmp.VScqJTHbaa/Study 2/'
++ for raw in "$root/data/raw/upstream/$study/data/"*.csv
++ ln -s /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/data/raw/gender_study2_cleaned_data.csv '/tmp/tmp.VScqJTHbaa/Study 2/data/'
++ for raw in "$root/data/raw/upstream/$study/data/"*.csv
++ ln -s /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/data/raw/gender_study2_raw_data.csv '/tmp/tmp.VScqJTHbaa/Study 2/data/'
++ cd '/tmp/tmp.VScqJTHbaa/Study 2'
++ /opt/R/4.5.3/bin/Rscript --vanilla -e 'options(warn=1); rmarkdown::render(commandArgs(TRUE)[1], quiet=FALSE, envir=new.env())' study2_code.Rmd
+
+
+processing file: study2_code.Rmd
+1/113                   
+2/113 [setup]           
+3/113                   
+4/113 [unnamed-chunk-1] 
+5/113                   
+6/113 [unnamed-chunk-2] 
+7/113                   
+8/113 [unnamed-chunk-3] 
+9/113                   
+10/113 [unnamed-chunk-4] 
+11/113                   
+12/113 [unnamed-chunk-5] 
+13/113                   
+14/113 [unnamed-chunk-6] 
+15/113                   
+16/113 [unnamed-chunk-7] 
+17/113                   
+18/113 [unnamed-chunk-8] 
+19/113                   
+20/113 [unnamed-chunk-9] 
+21/113                   
+22/113 [unnamed-chunk-10]
+23/113                   
+24/113 [unnamed-chunk-11]
+25/113                   
+26/113 [unnamed-chunk-12]
+27/113                   
+28/113 [unnamed-chunk-13]
+29/113                   
+30/113 [unnamed-chunk-14]
+31/113                   
+32/113 [unnamed-chunk-15]
+33/113                   
+34/113 [unnamed-chunk-16]
+Error:
+! Clipboard on X11 requires 'xclip' (recommended) or 'xsel'; Clipboard on Wayland requires 'wl-copy' and 'wl-paste'.
+Backtrace:
+  1. rmarkdown::render(commandArgs(TRUE)[1], quiet = FALSE, envir = new.env())
+  2. knitr::knit(knit_input, knit_output, envir = envir, quiet = quiet)
+  3. knitr:::process_file(text, output)
+  6. knitr:::process_group(group)
+  7. knitr:::call_block(x)
+     ...
+ 14. base::withRestarts(...)
+ 15. base (local) withRestartList(expr, restarts)
+ 16. base (local) withOneRestart(withRestartList(expr, restarts[-nr]), restarts[[nr]])
+ 17. base (local) docall(restart$handler, restartArgs)
+ 19. evaluate (local) fun(base::quote(`<smplErrr>`))
+
+Quitting from lines 219-220 [unnamed-chunk-16] (study2_code.Rmd)
+Execution halted
++ printf 'Study %s exit code: %s\n' 2 1
+Study 2 exit code: 1
++ ln -s /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/data/raw/gender_study1_cleaned_data.dta /tmp/tmp.VScqJTHbaa/gender_study1_cleaned_data.dta
++ cd /tmp/tmp.VScqJTHbaa
++ stata -b do '/home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/original/Study 1/study1_marginsplot_stata_code.do'
+/bin/bash: line 23: stata: command not found
++ status=127
++ '[' -f study1_marginsplot_stata_code.log ']'
++ printf 'Stata exit code: %s\n' 127
+Stata exit code: 127

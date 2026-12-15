@@ -1,0 +1,187 @@
+
+
+processing file: study2_code.Rmd
+1/113                   
+2/113 [setup]           
+3/113                   
+4/113 [unnamed-chunk-1] 
+5/113                   
+6/113 [unnamed-chunk-2] 
+7/113                   
+8/113 [unnamed-chunk-3] 
+9/113                   
+10/113 [unnamed-chunk-4] 
+11/113                   
+12/113 [unnamed-chunk-5] 
+13/113                   
+14/113 [unnamed-chunk-6] 
+15/113                   
+16/113 [unnamed-chunk-7] 
+17/113                   
+18/113 [unnamed-chunk-8] 
+19/113                   
+20/113 [unnamed-chunk-9] 
+21/113                   
+22/113 [unnamed-chunk-10]
+23/113                   
+24/113 [unnamed-chunk-11]
+25/113                   
+26/113 [unnamed-chunk-12]
+27/113                   
+28/113 [unnamed-chunk-13]
+29/113                   
+30/113 [unnamed-chunk-14]
+31/113                   
+32/113 [unnamed-chunk-15]
+33/113                   
+34/113 [unnamed-chunk-16]
+35/113                   
+36/113 [unnamed-chunk-17]
+37/113                   
+38/113 [unnamed-chunk-18]
+39/113                   
+40/113 [unnamed-chunk-19]
+41/113                   
+42/113 [unnamed-chunk-20]
+43/113                   
+44/113 [unnamed-chunk-21]
+45/113                   
+46/113 [unnamed-chunk-22]
+47/113                   
+48/113 [unnamed-chunk-23]
+49/113                   
+50/113 [unnamed-chunk-24]
+51/113                   
+52/113 [unnamed-chunk-25]
+53/113                   
+54/113 [unnamed-chunk-26]
+55/113                   
+56/113 [unnamed-chunk-27]
+57/113                   
+58/113 [unnamed-chunk-28]
+59/113                   
+60/113 [unnamed-chunk-29]
+61/113                   
+62/113 [unnamed-chunk-30]
+63/113                   
+64/113 [unnamed-chunk-31]
+65/113                   
+66/113 [unnamed-chunk-32]
+67/113                   
+68/113 [unnamed-chunk-33]
+69/113                   
+70/113 [unnamed-chunk-34]
+71/113                   
+72/113 [unnamed-chunk-35]
+73/113                   
+74/113 [unnamed-chunk-36]
+75/113                   
+76/113 [unnamed-chunk-37]
+77/113                   
+78/113 [unnamed-chunk-38]
+79/113                   
+80/113 [unnamed-chunk-39]
+81/113                   
+82/113 [unnamed-chunk-40]
+83/113                   
+84/113 [unnamed-chunk-41]
+85/113                   
+86/113 [unnamed-chunk-42]
+87/113                   
+88/113 [unnamed-chunk-43]
+89/113                   
+90/113 [unnamed-chunk-44]
+91/113                   
+92/113 [unnamed-chunk-45]
+93/113                   
+94/113 [unnamed-chunk-46]
+95/113                   
+96/113 [unnamed-chunk-47]
+97/113                   
+98/113 [unnamed-chunk-48]
+99/113                   
+100/113 [unnamed-chunk-49]
+101/113                   
+102/113 [unnamed-chunk-50]
+103/113                   
+104/113 [unnamed-chunk-51]
+105/113                   
+106/113 [unnamed-chunk-52]
+107/113                   
+108/113 [unnamed-chunk-53]
+109/113                   
+110/113 [unnamed-chunk-54]
+111/113                   
+112/113 [unnamed-chunk-55]
+113/113                   
+output file: study2_code.knit.md
+
+/usr/bin/pandoc +RTS -K512m -RTS study2_code.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output study2_code.html --lua-filter /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --table-of-contents --toc-depth 3 --template /home/lukas/.t3/worktrees/ai-repro-trial/study-wald-2024-ps-570d2f1e7630c475/studies/wald-2024-ps/env/renv/library/rmarkdown/rmd/h/default.html --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /tmp/RtmpUXJeZ0/rmarkdown-str34c8f218ba14f6.html 
+
+Output created: study2_code.html
+R version 4.5.3 (2026-03-11)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Europe/London
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] bwrappers_0.0.0.9000 lavaan_0.6-19        gtools_3.9.5        
+ [4] multcomp_1.4-26      TH.data_1.1-2        survival_3.8-6      
+ [7] apa_0.3.4            mediation_4.5.0      sandwich_3.1-1      
+[10] mvtnorm_1.3-1        MASS_7.3-65          emmeans_1.10.4      
+[13] effsize_0.8.1        plotrix_3.8-4        nFactors_2.4.1.1    
+[16] lattice_0.22-9       afex_1.4-1           lme4_1.1-35.5       
+[19] Matrix_1.7-4         broom_1.0.7          knitr_1.48          
+[22] here_1.0.1           lubridate_1.9.3      forcats_1.0.0       
+[25] stringr_1.5.1        dplyr_1.1.4          purrr_1.0.2         
+[28] readr_2.1.5          tidyr_1.3.1          tibble_3.2.1        
+[31] ggplot2_3.5.1        tidyverse_2.0.0     
+
+loaded via a namespace (and not attached):
+ [1] Rdpack_2.6.1        mnormt_2.1.1        gridExtra_2.3      
+ [4] rlang_1.1.4         magrittr_2.0.3      compiler_4.5.3     
+ [7] mgcv_1.9-4          vctrs_0.6.5         reshape2_1.4.4     
+[10] quadprog_1.5-8      crayon_1.5.3        pkgconfig_2.0.3    
+[13] fastmap_1.2.0       backports_1.5.0     labeling_0.4.3     
+[16] pbivnorm_0.6.0      utf8_1.2.4          rmarkdown_2.28     
+[19] tzdb_0.4.0          nloptr_2.1.1        bit_4.5.0          
+[22] xfun_0.48           MBESS_4.9.3         cachem_1.1.0       
+[25] jsonlite_1.8.9      highr_0.11          psych_2.4.6.26     
+[28] lawstat_3.6         parallel_4.5.3      cluster_2.1.8.2    
+[31] R6_2.5.1            bslib_0.8.0         stringi_1.8.4      
+[34] car_3.1-3           boot_1.3-32         rpart_4.1.24       
+[37] jquerylib_0.1.4     numDeriv_2016.8-1.1 estimability_1.5.1 
+[40] Rcpp_1.0.13         zoo_1.8-12          base64enc_0.1-3    
+[43] splines_4.5.3       nnet_7.3-20         timechange_0.3.0   
+[46] tidyselect_1.2.1    rstudioapi_0.16.0   abind_1.4-8        
+[49] yaml_2.3.10         codetools_0.2-20    lmerTest_3.1-3     
+[52] plyr_1.8.4          withr_3.0.1         coda_0.19-4.1      
+[55] evaluate_1.0.1      foreign_0.8-91      lpSolve_5.6.21     
+[58] pillar_1.9.0        carData_3.0-5       checkmate_2.3.2    
+[61] stats4_4.5.3        generics_0.1.3      vroom_1.6.5        
+[64] rprojroot_2.0.4     hms_1.1.3           munsell_0.5.1      
+[67] scales_1.3.0        minqa_1.2.8         xtable_1.8-4       
+[70] glue_1.8.0          clipr_0.8.0         ez_4.4-0           
+[73] Hmisc_5.1-3         tools_4.5.3         lm.beta_1.7-2      
+[76] data.table_1.16.2   ggsignif_0.6.4      grid_4.5.3         
+[79] rbibutils_2.3       colorspace_2.1-1    nlme_3.1-168       
+[82] htmlTable_2.4.3     Formula_1.2-5       cli_3.6.3          
+[85] fansi_1.0.6         Kendall_2.2.1       gtable_0.3.5       
+[88] sass_0.4.9          digest_0.6.37       farver_2.1.2       
+[91] htmlwidgets_1.6.4   htmltools_0.5.8.1   lifecycle_1.0.4    
+[94] bit64_4.5.2        
