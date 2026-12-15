@@ -161,3 +161,16 @@ Supplement prose: the raw "r anchor mode" label, code-style field names in Secti
 - The author affiliation line reads "Automated Multi-Model Robustness Reproduction Pipeline". It is front matter and I left it.
 
 STATUS: ok
+
+## 3. Post-6D micro-fix (1 item)
+
+**Introduction, paragraph 2, `manuscript/manuscript.qmd:27`.** In the list of assumptions that neither the article nor Akhtar & Seri (2026) tested, "moderation on either of two equally preregistered outcomes" now reads "whether moderation survives simultaneous inference across the two equally preregistered outcomes". Wald et al. tested both interactions (p. 1300; rating *p* = .032, choice *p* = .064), so the untested step is the joint inference, as Results 4.4 and Table S9 report. No other sentence or file was edited.
+
+Verification after the fix:
+
+- `verify_render.py --study .`: all six outputs verified, 364 manuscript numeric tokens.
+- `audit_prose.py`: 0 hard failures; the same two dense-number advisories.
+- `verdict_engine.py verdicts --study . --check`: passed.
+- Visual check of manuscript PDF page 1, standalone and in the combined PDF: the sentence reflows by a few words within its paragraph, with no clipping or overlap. Page 1 ends at the same point, Table 1 still fits on page 2, and the extracted text of pages 2–8 is identical to the 6C render. Temporary PNGs deleted.
+
+STATUS: ok
