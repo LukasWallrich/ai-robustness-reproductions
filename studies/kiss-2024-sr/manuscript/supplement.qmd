@@ -1,8 +1,16 @@
 ---
-title: "Supplement: [[TO DRAFT: manuscript title]]"
+title: "Supplement: Background Music Reliably Lifts Mood and Curbs Mind-Wandering in Habitual Listeners, Whereas Speed and Distraction Remain Uncertain"
 format:
   html: default
-  typst: default
+  typst:
+    page-numbering: "S1"
+crossref:
+  custom:
+    - kind: float
+      key: stbl
+      latex-env: stbl
+      reference-prefix: "Table S"
+      caption-location: top
 ---
 
 ```{r}
@@ -13,98 +21,252 @@ source("setup.R")
 
 # A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
 
-The registered plan is `protocol/tier1_plan.md`; @tbl-s-lock identifies the registered tag and digest (plus GitHub release URL where published). [[TO DRAFT: amendments with dates (or a sentence stating there were none), an ID crosswalk linking main-text plain check names to internal check/claim IDs, and the complete registered decision-rule hierarchy including cell-level labels (`holds`, `weakened_smaller`, `weakened_uncertain`, `does_not_hold`, `indeterminate`), any descriptive benchmark thresholds, and how claim-level categories aggregate.]] @tbl-s-summary gives the formal claim-level scorecard, @tbl-s-claims lists the focal and secondary claims in full, @tbl-s-checks lists every registered check specification, and @tbl-s-choices gives the position taken on each contested original choice before and after the results.
+The pre-registered analysis plan (`protocol/tier1_plan.md`) and machine-readable handoff (`protocol/checks.json`) were locked before opening the raw trial data. @stbl-lock gives the registration tag, commit hash, timestamp, digests, and GitHub release URL. No post-lock amendments were made to the registered plan or check specifications.
 
+Every directional check orients the claimed direction as positive and evaluates each cell against the rerun Methods-based baseline estimate $b_0$, baseline 95% interval width $w_0$, and descriptive sample benchmark $\delta = 0.5 \times b_0$ (the original article stated no smallest effect size of interest). A directional cell is labelled `holds` when the alternative 95% interval excludes zero and its point estimate is at least $\delta$; `weakened_smaller` when the interval excludes zero with a smaller estimate; `does_not_hold` when the interval lies wholly below zero or includes zero while excluding $\delta$; `weakened_uncertain` when the interval includes zero and $\delta$ with width at most $1.5 \times w_0$; and `indeterminate` when wider or infeasible. For within-person and categorical mediation checks, exclusion of $\delta$ is evaluated via a paired participant-bootstrap interval of the alternative minus half the baseline. Separate diagnostic checks (`T1-05`, `T1-07`, `T1-08`) apply pre-registered judgement rules evaluated in Step 4B because their outcomes sit on scales with no counterpart in the original model. <!-- allow-num: 0.5, 1.5 -->
+
+Each check leg requires all constituent cells (`cell_logic: all`), taking its weakest cell rating. Only core legs drive overall focal ratings, using the first matching rule: no feasible core leg yields Untested; any correction rated `does_not_hold` yields Not supported; any equally defensible core leg rated `does_not_hold` yields Fragile; any correction rated `indeterminate` (or every core leg `indeterminate`) yields Indeterminate; any remaining non-holding core leg or any unresolved threat yields Qualified; otherwise Robust. Because every focal hypothesis carries untestable design threats, none could exceed Qualified.
+
+@stbl-crosswalk links the plain-English check names used in main-text Table 1 to internal check, claim, and choice identifiers alongside standing, estimand relation, role, and blinding status. @stbl-summary gives the formal claim-level scorecard, @stbl-claims lists the focal claims verbatim with source pages and combination logic, @stbl-checks gives full check specifications, and @stbl-choices records methodological positions on contested original choices before and after viewing results.
+
+::: {#stbl-lock}
 ```{r}
-#| label: tbl-s-lock
-#| tbl-cap: "Registration record."
-show_table(tbl_lock())
+show_table(tbl_s_lock())
 ```
 
+Registration record and immutable digests.
+:::
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-crosswalk}
 ```{r}
-#| label: tbl-s-summary
-#| tbl-cap: "Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope."
+show_table(tbl_s_crosswalk())
+```
+
+Crosswalk from main-text plain check names to internal identifiers and scoring taxonomies.
+:::
+
+::: {#stbl-summary}
+```{r}
 show_table(tbl_summary())
 ```
 
+Formal claim-level scorecard: computational reproduction within tolerance, registered verdicts, and scope.
+:::
+
+::: {#stbl-claims}
 ```{r}
-#| label: tbl-s-claims
-#| tbl-cap: "Focal and secondary claims, source locations and combination logic."
-show_table(tbl_claims())
+show_table(clean_supp_prose_df(tbl_claims()))
 ```
 
+Focal claims, verbatim source locations, and combination logic.
+:::
+
+::: {#stbl-checks}
 ```{r}
-#| label: tbl-s-checks
-#| tbl-cap: "Full specification of locked checks, standing and estimand relation."
-show_table(tbl_checks())
+show_table(clean_supp_prose_df(tbl_checks()))
 ```
 
+Full specification of registered checks, standing, estimand relation, and blinding.
+:::
+
+::: {#stbl-choices}
 ```{r}
-#| label: tbl-s-choices
-#| tbl-cap: "Positions on contested original choices and articulated alternatives."
-show_table(tbl_choices())
+show_table(clean_supp_prose_df(tbl_choices()))
 ```
 
-# B. Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
+Positions on contested original choices before and after results.
+:::
 
-<!-- Define the concordance tolerances (printed rounding vs. rounding plus 3 × MCSE for stochastic values) so readers can distinguish exact printed matches from within-tolerance matches. Where original scripts were translated from an unavailable runtime (e.g., Stata to R), include the software/estimator mapping table here; where datasets were restricted/exempted, list the uncomputable targets and exemption citations. -->
-
-```{r}
-#| label: tbl-s-concordance
-#| tbl-cap: "Reported values against the original code and the recode."
-show_table(tbl_concordance())
+```{=typst}
+#set page(flipped: false)
 ```
 
-# C. Full Results of the Locked Checks {.unnumbered #sec-supp-results}
+# B. Sample Flow and Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
 
+No original analysis scripts were released by @kiss2024, so computational reproduction operated in Methods-based reconstruction mode (`anchor_mode: methods_recode`; `original_lang: none`). All `r fmt_int(repro_count("computable", "paper_vs_anchor"))` focal targets across both experiments were computable from the two public trial workbooks (`Raw data.xlsx` for Experiments 1 and 2); zero targets depended on restricted or exempted datasets (`reproduction_scope: full`). Two independent clean-room reconstructions were developed from the Methods prose and schema before inspecting target values: the primary recode used Gaussian restricted maximum likelihood for all mixed models and row-level bootstrap PROCESS equivalents, whereas the independent recode used logit penalised quasi-likelihood (`MASS::glmmPQL`) for binary attentional-state models and the same Gaussian mixed and PROCESS models for continuous and mediation outcomes. Both included the within-condition time-on-task covariate mentioned on pages 3 and 8. <!-- allow-num: 1, 2, 3, 8 -->
+
+Concordance against the printed article separates exact matches at printed precision (within $\pm 0.5$ of the last printed decimal place) from exact matches within stochastic tolerance (printed rounding plus $3 \times \text{MCSE}$ for 5,000-draw bootstrap limits). A minor deviation lies outside that allowance with matching sign and inferential conclusion within the larger of 5% or one printed unit; larger shifts or sign conflicts are classified as material discrepancies. Between the two reconstructions, deterministic closed-form estimators agree within $\max(10^{-10}, 10^{-8}\max(|a|, |b|))$, iterative or optimiser fits within $\max(10^{-3}|a|, 0.01\,\text{SE})$, and stochastic limits within $3\sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}$. Convergence diagnostics are tracked separately from numerical closeness; zero targets failed convergence diagnostics (`r fmt_int(repro_diagnostic_flagged("paper_vs_anchor"))` diagnostic flags in both reconstructions). @stbl-sample-flow details sample counts from raw rows to fitted mediation subsets, @stbl-concordance-summary summarises agreement counts, and @stbl-concordance lists every target value against both reconstructions. <!-- allow-num: 0.5, 3, 5,000, 5%, 5, 10, -10, -8, -3, 8, 1, 0.01, 2 -->
+
+::: {#stbl-sample-flow}
 ```{r}
-#| label: tbl-s-tier1
-#| tbl-cap: "Every comparison in every locked check. Computed labels follow from the saved estimates and the locked rule; judged labels are marked."
-show_table(tbl_tier1())
+show_table(tbl_s_sample_flow())
 ```
 
-[[TO DRAFT: fit limitations, diagnostics and exact operational specifications needed to reproduce each check (sampling pools, interval functions, contrast anchor definitions, missing-item scoring rules, reliability/transformation formulas), bound to saved status fields]]
+Sample flow from released trial workbooks to fitted mixed-model and mediation subsets.
+:::
+
+::: {#stbl-concordance-summary}
+```{r}
+show_table(tbl_s_concordance_summary())
+```
+
+Summary of computational concordance across all computable focal targets.
+:::
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-concordance}
+```{r}
+show_table(tbl_s_concordance_clean())
+```
+
+Value-by-value concordance of reported statistics against both Methods-based reconstructions.
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+# C. Full Results and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
+
+@stbl-tier1 presents every comparison in every registered check (`T1-01` through `T1-09`), alongside the computed or pre-registered judgement label. @stbl-order-contrasts reports the paired mood-first minus alertness-first serial contrasts (row bootstrap, pooled participant bootstrap, and within-person participant bootstrap) beside the arousal-first serial indirect effects (`T1-05` Family a). @stbl-ed-alertness reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (`T1-07`). <!-- allow-num: 1, 5 -->
+
+All analyses executed in R `r .b()$state$host$tools$R` with pinned packages (`env/packages.json`). Bootstrap resampling used `Mersenne-Twister`, `Inversion`, and `Rejection`, with index matrices pre-generated serially before parallel fitting (participant seeds `r t1_top("T1-03", "seeds", "e1", "initial", "participants")` and `r t1_top("T1-03", "seeds", "e2", "initial", "participants")`; row seeds `r t1_top("T1-03", "seeds", "e1", "initial", "rows", "mwtf")`–`r t1_top("T1-03", "seeds", "e1", "initial", "rows", "rt")` and `r t1_top("T1-03", "seeds", "e2", "initial", "rows", "mwtf")`–`r t1_top("T1-03", "seeds", "e2", "initial", "rows", "rt")`; 5,000 draws; 95% type-7 percentile limits). Every mixed model in `T1-01`, `T1-02`, and `T1-06` passed its convergence gate on the first optimiser (`bobyqa`); the uncorrelated-slope fallback `F1` in `T1-01` was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept `(1 | order)` in `e2_mw`, `e1_ed`, `e1_mood`, `e1_arousal`, and baseline `e2_rt`. Every path model in `T1-03`, `T1-04`, `T1-05`, and `T1-09` recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via `seed + 100` whenever a voting cell’s nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in `T1-09` triggered extension (`e2_arousal_rt` initial 5,000-draw lower limit `r fmt_num(at_idx(t1_top("T1-09", "precision", "e2", "initial", "e2_arousal_rt", "ci"), 1), 4)` versus `r fmt_num(2 * at_idx(t1_top("T1-09", "precision", "e2", "initial", "e2_arousal_rt", "mcse"), 1), 4)`), yielding `r fmt_est_ci(t1_val("T1-09", "e2_arousal_rt", "alternative", "estimate"), t1_val("T1-09", "e2_arousal_rt", "alternative", "ci"), digits = 2)` ms at 20,000 draws. Under the sparse-level count rule in `T1-09`, only `e2_arousal_mwed` required merging (rating level 5 merged into level 4). In `T1-06`, log reaction time and response speed (`1,000/RT`) were mapped onto milliseconds using exact monotone transforms anchored at each experiment’s music-absent geometric mean (`r fmt_num(t1_top("T1-06", "rt", "e1", "geometric"), 2)` and `r fmt_num(t1_top("T1-06", "rt", "e2", "geometric"), 2)` ms) and harmonic mean (`r fmt_num(t1_top("T1-06", "rt", "e1", "harmonic"), 2)` and `r fmt_num(t1_top("T1-06", "rt", "e2", "harmonic"), 2)` ms). In `T1-01`, the non-voting leave-one-participant-out jackknife confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction (`r fmt_ci(t1_top("T1-01", "jackknife", "e1_ed", "summary", "ci"), 3)`). In `T1-02`, companion models combining by-participant random music slopes with the fixed period term matched `T1-01` across every outcome (e.g., Experiment 1 task-focus `r fmt_est_ci(t1_val("T1-02", "e1_tf", "slope_and_period", "estimate"), t1_val("T1-02", "e1_tf", "slope_and_period", "ci"), digits = 3)`). <!-- allow-num: 5,000, 7, 20,000, 100, 2, 5, 4, 1,000, 1 -->
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-tier1}
+```{r}
+show_table(tbl_s_tier1_clean())
+```
+
+Complete comparison table for every cell in every registered check (T1-01 through T1-09).
+:::
+
+::: {#stbl-order-contrasts}
+```{r}
+show_table(tbl_s_order_contrasts())
+```
+
+Paired serial-order contrasts (mood-first minus alertness-first) and arousal-first serial indirect effects (T1-05).
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+::: {#stbl-ed-alertness}
+```{r}
+show_table(tbl_s_ed_alertness())
+```
+
+Paired participant differences in external distraction by alertness cutpoint (T1-07, 99.5% simultaneous Bonferroni intervals). <!-- allow-num: 99.5% -->
+:::
 
 # D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
 
+Two post-registration diagnostics (`T2-01` and `T2-02`) were registered after baseline concordance and before executing Tier 1 checks (`protocol/tier2_tickets.md`). Neither diagnostic alters any registered verdict. @stbl-tier2 summarises both tickets. @stbl-t2-01 isolates the effect of adding centred within-condition time-on-task and compares Laplace logit, Gaussian restricted maximum likelihood, and logit penalised quasi-likelihood on the six binary attentional-state outcomes (`T2-01`), confirming that adding time-on-task changes log-odds estimates by at most `r fmt_num(max(abs(t2_val("T2-01", "fits", "e1_mw", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_mw", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e1_tf", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_tf", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e1_ed", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_ed", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_mw", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_mw", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_tf", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_tf", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_ed", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_ed", "without_time", "estimate"))), 3)` and that the `r fmt_int(repro_count("Not reproducible", "anchor_vs_recode"))` differences between our two reconstructions reflect solely the Gaussian versus PQL estimation family. @stbl-t2-02 reports the retrospective decomposition of probe-row reaction times prompted by post-lock external candidate `PX-03` (`T2-02`): direct and indirect point estimates carry opposite signs only in Experiment 1, and every direct 95% interval spans zero widely. <!-- allow-num: 03, 1 -->
+
+::: {#stbl-tier2}
 ```{r}
-#| label: tbl-s-tier2
-#| tbl-cap: "Diagnostics opened after the lock (including any data-aware post-lock external candidates triaged in Step 4A). None was pre-specified."
 show_table(tbl_tier2())
 ```
 
-# E. Considered, Not Run, and Dissent {.unnumbered #sec-supp-considered}
+Retrospective diagnostic tickets opened after registration.
+:::
 
-[[TO DRAFT: how the external paper-only reviewer (ReviScope) was run online and audited via its recorded tool-call log, how many eligible findings were classified as outcome-blind vs. prior-informed (`X-`, pre-lock) vs. data-aware/ambiguous (`PX-`, routed post-lock), whether `intake/prior_knowledge.md` was available pre-lock or withheld (`--blind-to-prior`), and what became of each candidate; or the recorded reason ReviScope gave none]] @tbl-s-origin gives the source and blinding status of each locked check.
+```{=typst}
+#set page(flipped: true)
+```
 
+::: {#stbl-t2-01}
 ```{r}
-#| label: tbl-s-origin
-#| tbl-cap: "Where each registered check was proposed and its blinding status, attributing blinded planning memos to their revealed models and focuses."
+show_table(tbl_s_t2_01())
+```
+
+Sensitivity of binary attentional-state contrasts to time-on-task and estimation family (T2-01, retrospective).
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+::: {#stbl-t2-02}
+```{r}
+show_table(tbl_s_t2_02())
+```
+
+Probe-row decomposition of direct and indirect reaction-time effects on eligible go trials (T2-02, retrospective, from PX-03). <!-- allow-num: 03 -->
+:::
+
+# E. External Review Audit, Proposals Not Run, and Dissent {.unnumbered #sec-supp-considered}
+
+An independent paper-only external review (ReviScope `r reviscope_val("engine")`, social psychology profile, status `r reviscope_val("status")`) was run online before registration and audited via its complete tool-call log (`r fmt_int(reviscope_val("audit", "tool_calls"))` recorded calls, zero incomplete). The independent blinding auditor verified that shared upstream stages had zero exposure to the Open Science Framework deposit, study data, or prior critiques, whereas verification batches for three methodological findings retrieved the public Open Science Framework API folder and file listings (names and byte sizes) without downloading any workbook contents or inspecting critiques. Accordingly, six findings audited as outcome-blind (`X-01` through `X-06`) entered the pre-lock planning packet, while the three data-aware findings (`PX-01` through `PX-03`) were quarantined from registration and triaged post-lock in Step 4A (where `PX-01` and `PX-02` were already covered by registered checks and `PX-03` opened `T2-02`). Pre-registration literature screening (`intake/prior_knowledge.md`, available pre-lock; `blind_to_prior` disabled) identified only an author correction to a URL and acknowledgements [@kiss2024corr] and no empirical critique or replication, so all nine registered checks are outcome-blind. <!-- allow-num: 01, 02, 03 -->
+
+@stbl-reviscope summarises the routing and disposition of all nine external candidates. @stbl-origin attributes each registered check to its revealed blinded planning memos and external candidates, @stbl-considered lists proposals considered and not run, and @stbl-dissent records planning disagreements and their resolutions.
+
+::: {#stbl-reviscope}
+```{r}
+show_table(tbl_s_reviscope_candidates())
+```
+
+External paper-only review (ReviScope) blinding audit routing and candidate dispositions.
+:::
+
+::: {#stbl-origin}
+```{r}
 show_table(tbl_origin())
 ```
 
+Provenance and blinding status of each registered check, revealing blinded memo models.
+:::
+
+::: {#stbl-considered}
 ```{r}
-#| label: tbl-s-considered
-#| tbl-cap: "Proposals not run."
-show_table(tbl_considered())
+show_table(clean_supp_prose_df(tbl_considered()))
 ```
 
+Proposals considered during planning and not run.
+:::
+
+::: {#stbl-dissent}
 ```{r}
-#| label: tbl-s-dissent
-#| tbl-cap: "Recorded disagreements."
-show_table(tbl_dissent())
+show_table(clean_supp_prose_df(tbl_dissent()))
 ```
+
+Recorded methodological disagreements during plan synthesis and their resolutions.
+:::
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
+Computations ran on `r .b()$state$host$system` (`r fmt_int(.b()$state$host$cores)` CPU cores, `r fmt_num(.b()$state$host$ram_gib, 1)` GiB RAM) using R `r .b()$state$host$tools$R`, Python `r .b()$state$host$tools$python`, Quarto `r .b()$state$host$tools$quarto`, and Typst `r sub(" .*", "", .b()$state$host$tools$typst)`. @stbl-stages records pipeline stage progress as of manuscript drafting, @stbl-models lists every AI model, provider, effort setting, and CRediT role across the pipeline, @stbl-credit aggregates CRediT contributions by model, and @stbl-packages lists the pinned R packages.
+
+::: {#stbl-stages}
 ```{r}
-#| label: tbl-s-models
-#| tbl-cap: "AI models, providers, effort settings, and CRediT contributions by pipeline role."
-show_table(tbl_models())
+show_table(tbl_s_stages())
 ```
 
+Pipeline stage statuses at manuscript drafting.
+:::
+
+::: {#stbl-models}
 ```{r}
-#| label: tbl-s-packages
-#| tbl-cap: "Pinned analysis packages."
+show_table(tbl_s_models_clean())
+```
+
+AI models, providers, effort settings, and CRediT contributions by pipeline role.
+:::
+
+::: {#stbl-credit}
+```{r}
+show_table(tbl_credit())
+```
+
+Aggregated CRediT contributions by AI model.
+:::
+
+::: {#stbl-packages}
+```{r}
 show_table(tbl_packages())
 ```
+
+Pinned analysis packages in the study environment.
+:::
