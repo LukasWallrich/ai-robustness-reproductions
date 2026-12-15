@@ -1,0 +1,407 @@
+Background Music Reliably Lifts Mood and Curbs Mind-Wandering in Habitual Listeners, Whereas Speed and Distraction Remain Uncertain
+
+ 
+Author
+
+ 
+Affiliation
+
+ 
+ 
+
+ 
+AI Robustness Reproduction Team 
+
+ 
+
+ 
+
+ 
+
+ Automated Multi-Model Robustness Reproduction Pipeline
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+Keywords
+
+ 
+robustness reproduction, computational reproducibility, background music, sustained attention, AI-authored research
+
+ 
+
+Abstract
+
+Listening to preferred background music during monotonous work is widely assumed to sharpen focus and speed performance. Across two online experiments with habitual background-music listeners performing a vigilance task at home, Kiss & Linnell (2024b) compared self-selected music against relative silence (Experiment 1) and against continuous office noise alone (Experiment 2). They reported less mind-wandering, more task-focus, faster responding, more external distraction, higher mood and alertness, and mood-before-alertness mediation. Because no analysis scripts were released, we rebuilt the published analyses from the Methods and public trial records, then ran pre-registered participant-level reanalyses. Published directions and most indirect effects reproduced, though fewer than half of printed values matched within tolerance. Once individual differences in music’s effect across participants were modelled, gains in self-rated mood, self-rated alertness, and reduced mind-wandering held reliably in both experiments. Faster responding and higher external distraction became uncertain: reaction-time point estimates stayed near 7.3 ms in Experiment 1 and 7.5 ms in Experiment 2, yet 95% intervals widened four- to five-fold across zero (e.g., [−23.0, 37.7] ms in Experiment 1). Task-focus held against office noise but became uncertain against silence. Most mood-first statistical indirect effects survived participant-level resampling, yet concurrent self-reports and unverified playback leave causal mediation and carryover untested. 
+
+1 Introduction
+
+Many students and office workers listen to personal playlists during repetitive screen tasks, hoping that background music will sustain concentration and speed performance. Earlier laboratory studies suggested that self-selected music reduces mind-wandering and raises task engagement during vigilance tasks, while effects on reaction time have varied (Homann et al., 2023; Kiss & Linnell, 2021). Extending that work to home settings, Kiss & Linnell (2024b) ran two within-participant online experiments with habitual background-music listeners. They reported that self-selected music reduced mind-wandering, increased task-focus, quickened go-trial reaction times, and increased low-arousal external distraction against both relative silence and continuous office noise. They further concluded that mood and alertness mediated these effects separately and serially, with mood preceding alertness in line with the mood–arousal account (Thompson et al., 2001).
+
+Three features of Kiss & Linnell (2024b) warrant a formal robustness reproduction. First, each participant supplied sixty thought-probes and over three hundred go trials across two continuous listening sessions. Yet the published mixed models omitted by-participant random slopes for music, and the mediation models resampled individual probes rather than participants. In within-participant designs, ignoring person-to-person variation in a treatment effect can sharply understate uncertainty (Barr et al., 2013; Field & Welsh, 2007; Schielzeth & Forstmeier, 2009). Second, mediator order was inferred from concurrent ratings taken at the same probe, after reaction time and attentional state had already been recorded. Third, no analysis code was deposited alongside the open data (Kiss, 2024). Literature searches also found no published direct replication or critique beyond a brief author correction to a link and acknowledgements (Kiss & Linnell, 2024a).
+
+Here we independently reconstruct the published results from the Methods and released trial workbooks. We then evaluate how the focal claims hold under pre-registered participant-level mixed-model, resampling, crossover, reaction-time, and lagged-rating reanalyses across both experiments.
+
+2 Original Study and Registered Robustness Plan
+
+Kiss & Linnell (2024b) recruited psychology undergraduates who habitually listened to background music during attention-demanding tasks: 106 participants completed Experiment 1 and 77 different participants completed Experiment 2 (p. 4). Both experiments used a two-period within-participant crossover on a go/no-go Psychomotor Vigilance Task comprising five blocks of 34 trials per condition (pp. 3, 6–8). A compulsory ten-minute break separated the two conditions in counterbalanced order, and participants started and stopped their own Spotify playlist at home. Experiment 1 compared music against relative silence; Experiment 2 played continuous office noise throughout both conditions. Six thought-probes per block asked participants to classify their preceding state as mind-wandering, task-focus, external distraction, or mind-blanking (Unsworth & Robison, 2016). Each probe was followed by single-item 1–5 ratings of alertness (termed subjective arousal in the original article and self-rated alertness here; p. 6) and mood valence (pp. 6–7). 
+
+The authors analysed binary probe states (each state versus all others), go-trial reaction times within 100–5,000 ms, mood, and alertness using mixed models with random intercepts for participant and presentation order (pp. 8–12). Simple and serial mediation models were fitted with PROCESS 4.0 (Hayes, 2022) using 5,000 bootstrap samples for unstandardised indirect effects on three outcomes: mind-wandering versus task-focus, mind-wandering versus external distraction, and reaction time (pp. 12–14). In the original article, Kiss & Linnell (2024b) noted that findings generalise only to habitual background-music listeners (p. 16) and that playback adherence was not checked during the task (p. 7). They also described self-rated alertness as an exploratory measure whose correlation with physiological arousal varies (p. 6), and noted that Experiment 2 participants may have habituated to the office noise (p. 15). 
+
+An automated multi-model AI team planned, executed, audited, and drafted this reproduction under a protocol registered on 2026-12-15 before opening the raw trial data (Supplement Section A; AI roles and CRediT contributions in Supplement Section F). Parts of an independent paper-only external review accessed the public Open Science Framework file listing without downloading any data contents; the three suggestions from those stages were excluded from registration and examined only afterwards (Supplement Section E). Table 1 summarises the seven planned reanalyses. Complete operational specifications, formal decision rules, and the identifier crosswalk appear in Supplement Section A, and full numerical results appear in Supplement Section C.
+
+Table 1: Planned reanalyses of Kiss and Linnell (2024) and the assumptions they test.
+
+Planned reanalysis
+
+Assumption tested
+
+Analytical change
+
+Role
+
+Participant-varying music effect
+
+Music’s effect is uniform across participants
+
+Add a by-participant random music slope (and jackknife cross-check)
+
+Primary reanalysis
+
+Resampling participants, not probes
+
+Repeated probes from one person are independent
+
+Resample whole participants rather than single probe rows
+
+Primary reanalysis
+
+Session order and first-session contrast
+
+Period fatigue or carryover does not bias the crossover contrast
+
+Add a fixed session-period term; compare groups in the first session only
+
+Primary reanalysis / Diagnostic
+
+Within-person separation and rating categories
+
+Pooled paths reflect within-person change; 1–5 ratings have equal steps
+
+Separate participant means from deviations; model rating levels as categories
+
+Primary reanalysis
+
+Mediator order and lagged ratings
+
+Concurrent ratings establish mood-before-alertness order
+
+Test paired serial-order differences and lag-one within-block regressions
+
+Diagnostic
+
+Alternative reaction-time summaries
+
+Arithmetic means in 100–5,000 ms represent response speed
+
+Cap pauses at 5,000 ms, tighten cutoffs, use log time or speed, or add no-go times
+
+Sensitivity
+
+Distraction at low alertness
+
+Additional external distraction occurs at low alertness
+
+Compare paired participant proportions of distraction at or below each rating
+
+Diagnostic
+
+Note. All planned reanalyses were pre-registered before opening the raw data on 2026-12-15. Roles distinguish primary participant-level reanalyses of the original estimands from sensitivity checks on alternative reaction-time definitions and diagnostic checks on carryover, temporal ordering, and alertness cutpoints. Full specifications and the identifier crosswalk appear in Supplement Section A.
+
+3 Computational Reproduction
+
+Because Kiss & Linnell (2024b) released trial workbooks without analysis scripts, exclusion flags, or response-event logs, two independent reconstructions were built directly from the published Methods and public data (Supplement Section B). All 130 focal reported values across both experiments were computable from the open files. Both reconstructions recovered the published direction of every focal music contrast and nearly all indirect effects, yet fewer than half of printed values matched within tolerance. Specifically, 32 and 35 matched at printed precision, rising to 59 and 60 of 130 when allowing Monte Carlo error on bootstrap limits. The two reconstructions agreed closely on all 100 continuous and mediation targets. They diverged solely on the six binary attentional-state models, where the paper named no link function (Gaussian linear probability versus logit penalised quasi-likelihood; Supplement Section D).
+
+Five unresolved gaps separate both reconstructions from the published figures. First, the paper reported 1084 excluded reaction-time values below 100 ms or above 5,000 ms across both experiments (p. 10), whereas the workbooks contain 333 go-trial values (345 across all trials) outside those bounds. Second, printed degrees of freedom and standard errors for reaction time, mood, and alertness differ from random-intercept restricted maximum-likelihood fits (e.g., 7531.235 printed versus 32,492 reconstructed for Experiment 1 reaction time). Printed degrees of freedom nonetheless remain far above participant-level random-slope values, confirming that by-participant music slopes were omitted. 
+
+Third, the binary link function for attentional states was unstated. Fourth, both reconstructions gave larger Experiment 1 mind-wandering versus task-focus indirect effects than printed (e.g., mood-first serial 0.319 versus 0.229). Fifth, Experiment 1’s simple alertness indirect effect on reaction time is printed as 0.153 despite its own negative 95% interval [−7.738, −3.230] (p. 13). Both reconstructions return −5.297 ms, leaving conclusions unaffected. All reanalyses below compare against our Methods-based logit and linear baseline refitted on the identical observations without time-on-task; adding time-on-task alters binary log-odds by at most 0.013 (Supplement Section D). 
+
+4 Results
+
+Figure 1: Within-person effects of self-selected music on attentional states, ratings, and reaction times across both experiments.
+
+Note. Positive values indicate the claimed direction with music (less mind-wandering, more task-focus, more external distraction, higher mood and self-rated alertness, and faster reaction times) for habitual listeners in Experiment 1 (N = 106) and Experiment 2 (N = 77). Horizontal bars show 95% intervals (Wald for log-odds; Satterthwaite t for ratings and milliseconds). Jackknife triangles show leave-one-participant-out 95% intervals centred on the random-intercept estimate rather than the participant-varying estimate. 
+
+4.1 Does self-selected music speed responding or increase low-alertness distraction?
+
+Allowing music’s effect to vary across participants leaves reaction-time point estimates essentially unchanged (7.3 ms in Experiment 1 and 7.5 ms in Experiment 2, matching the random-intercept baselines in Figure 1). Precision, however, drops sharply: 95% intervals widen 4.9-fold and 3.8-fold across zero (Figure 1). Leave-one-participant-out intervals agree closely, and removing a single Experiment 1 participant reverses the random-intercept estimate to −3.71 ms. Because person-to-person heterogeneity is large relative to an average difference of roughly 7 ms, neither faster responding nor absence of a speed effect is established. 
+
+Even inside the original-style random-intercept model, Experiment 1’s reaction-time advantage depends strongly on how multi-second pauses are handled (Table 2). Capping pauses above 5,000 ms nearly doubles that advantage (15 participants contributed pauses above 5,000 ms, one supplying 48.5% of them). Tightening the ceiling to 3,000 ms or 2,000 ms pulls Experiment 1’s interval across zero, log-transformed times straddle zero, and response speed (1,000/RT; Basner & Dinges (2011)) falls near zero (Table 2). Adding timed no-go responses barely shifts the contrast. By contrast, Experiment 2’s advantage survives all six summaries in the original-style model (Table 2), showing that tail dependence is specific to Experiment 1 even though both experiments become uncertain under participant-varying slopes. 
+
+External distraction likewise becomes uncertain once individual differences in music’s effect enter the model (Figure 1). In Experiment 1, the participant-varying 95% interval barely crosses zero (lower limit −0.0002 log-odds), while the leave-one-participant-out interval stays above zero. In Experiment 2, both the participant-varying interval and the jackknife interval span zero broadly (Figure 1; Supplement Section C). 
+
+Furthermore, the specific claim that music increased low-alertness external distraction is not established. Across all four low-alertness cutpoints (ratings 1 to 4) and total external distraction, every simultaneous Bonferroni-adjusted paired participant interval includes zero in both experiments (Supplement Section C). Descriptively, the largest excess in external distraction occurred at midpoint alertness (0.022 in Experiment 1 and 0.032 in Experiment 2) rather than at ratings 1 or 2. Because the probe option covered surrounding sounds and bodily sensations (p. 6), participants may also have endorsed external distraction when noticing the music itself. 
+
+4.2 Which effects of music hold reliably across participants?
+
+Three experiential and attentional findings withstand participant-level modelling across both experiments (Figure 1). With by-participant random slopes for music, self-selected playlists consistently raised self-rated mood (0.48 rating points in Experiment 1 and 0.42 in Experiment 2) and self-rated alertness (0.19 and 0.20 points), with every 95% interval well above zero (Figure 1; Supplement Section C). 
+
+Mind-wandering reports also dropped reliably with music in both experiments (0.80 log-odds in Experiment 1 and 0.86 in Experiment 2; Figure 1). Leave-one-participant-out intervals and session-period-adjusted models confirm all six contrasts across mood, self-rated alertness, and mind-wandering (Supplement Section C). Because these measures come from the same participants within each experiment, they provide converging within-sample evidence rather than independent replications. 
+
+4.3 Does task-focus hold, and could session order or carryover explain the contrast?
+
+Task-focus splits across the two listening settings once participant-varying music effects are modelled (Figure 1). Against continuous office noise (Experiment 2), music still reliably increased task-focus (0.42, 95% CI [0.02, 0.83] log-odds), and the leave-one-participant-out interval agreed. Against relative silence (Experiment 1), however, the 95% interval widened 3.1-fold across zero (0.28, 95% CI [−0.07, 0.64] log-odds), matching the jackknife interval (Figure 1). 
+
+Session-order reanalyses separate vigilance fatigue from possible carryover or withdrawal. Participants slowed in the second half by 12.5 ms in Experiment 1 and 23.8 ms in Experiment 2, producing opposite raw reaction-time contrasts in the two sequence orders (Supplement Section C). Because sequences were nearly balanced (51 versus 55; 38 versus 39), adding a fixed period term balanced out this slowing and left all twelve music contrasts virtually unchanged, including alongside random slopes (Supplement Section C). 
+
+Between-participant comparisons restricted to the first session avoid second-session carryover or withdrawal, at the expected cost of lower precision (Senn, 2002). Across twelve first-session comparisons, only Experiment 1 mood (0.45, 95% CI [0.13, 0.77] rating points) and Experiment 2 external distraction (Table 2) excluded zero (full results in Supplement Section C). For task-focus, first-session point estimates were negative in both experiments, and Experiment 2’s first-session interval excluded its own paired crossover gain (Table 2). Although a two-period crossover cannot identify differential carryover or music withdrawal, these negative first-session task-focus estimates leave open a period-specific reaction when habitual listeners lose their playlist in the second half. 
+
+Table 2: Reaction-time sensitivity summaries, first-session contrasts, and lagged rating relationships across both experiments.
+
+Comparison
+
+Unit
+
+Experiment 1
+
+Experiment 2
+
+Reaction time: original-style mean (100–5,000 ms)
+
+ms
+
+7.57 [1.40, 13.74]
+
+7.45 [1.29, 13.62]
+
+Reaction time: pauses above 5,000 ms capped
+
+ms
+
+13.64 [6.11, 21.17]
+
+7.10 [0.42, 13.79]
+
+Reaction time: upper cutoff 3,000 ms
+
+ms
+
+3.65 [−1.09, 8.39]
+
+7.28 [2.15, 12.42]
+
+Reaction time: upper cutoff 2,000 ms
+
+ms
+
+1.33 [−2.42, 5.08]
+
+6.50 [2.00, 11.00]
+
+Reaction time: log-transformed (ms equivalent)
+
+ms
+
+3.18 [−0.04, 6.39]
+
+5.66 [1.99, 9.29]
+
+Reaction time: response speed (1,000/RT, ms equivalent)
+
+ms
+
+0.64 [−2.11, 3.37]
+
+4.04 [0.94, 7.08]
+
+Reaction time: including timed no-go responses
+
+ms
+
+8.77 [2.77, 14.78]
+
+8.11 [2.19, 14.03]
+
+Task-focus: first session only (between-participant)
+
+Proportion
+
+−0.038 [−0.142, 0.065]
+
+−0.053 [−0.179, 0.072]
+
+Task-focus: full crossover (paired participant scale)
+
+Proportion
+
+0.036 [−0.019, 0.091]
+
+0.073 [0.006, 0.140]
+
+External distraction: first session only (between-participant)
+
+Proportion
+
+0.060 [−0.004, 0.125]
+
+0.130 [0.048, 0.213]
+
+External distraction: full crossover (paired participant scale)
+
+Proportion
+
+0.047 [0.006, 0.089]
+
+0.035 [−0.017, 0.088]
+
+Lagged ratings: prior mood predicting alertness
+
+Std. slope
+
+0.103 [0.051, 0.158]
+
+0.152 [0.107, 0.192]
+
+Lagged ratings: prior alertness predicting mood
+
+Std. slope
+
+0.046 [0.003, 0.091]
+
+0.084 [0.034, 0.137]
+
+Lagged ratings: asymmetry (mood-first minus alertness-first)
+
+Std. slope
+
+0.057 [0.014, 0.100]
+
+0.068 [0.005, 0.123]
+
+Forward lag: prior alertness predicting task-focus vs wandering
+
+Log-odds
+
+−0.012 [−0.137, 0.108]
+
+−0.011 [−0.228, 0.201]
+
+Reverse lag: prior task-focus vs wandering predicting alertness
+
+Rating pts
+
+0.068 [0.018, 0.120]
+
+0.091 [0.034, 0.149]
+
+Note. Values are point estimates with 95% intervals (Experiment 1 N = 106; Experiment 2 N = 77). Reaction-time rows use the random-intercept model; positive values indicate faster responses with music. First-session rows compare music-first versus absent-first groups (Welch t) beside paired crossover differences on participant proportions. Lagged rows use consecutive within-block probes (5,300 and 3,850 pairs) with participant-bootstrap intervals. 
+
+4.4 Do the statistical indirect effects survive resampling participants?
+
+Figure 2: Statistical indirect effects of self-selected music through mood and self-rated alertness under four estimation approaches.
+
+Note. Positive values indicate the claimed indirect direction (more task-focus or external distraction relative to mind-wandering, or faster reaction times) with 95% percentile bootstrap intervals (5,000 draws; 20,000 draws for Experiment 2 rating categories). Serial models enter mood first and alertness second; rating-category coding applies to single-mediator models only. Complete estimates, including alertness-first serial products, appear in Supplement Section C. 
+
+Replacing probe-level resampling with participant-level resampling (Davison & Hinkley, 1997; Field & Welsh, 2007) preserves every indirect point estimate while widening 95% intervals roughly threefold (Figure 2). Even after that correction, 8 of twelve single-mediator indirect effects and 5 of six mood-first serial indirect effects still exclude zero. Every simple and mood-first serial path for mind-wandering versus task-focus holds in both experiments, along with every Experiment 2 path except simple mood mediation of external distraction. By contrast, four single-mediator paths (both Experiment 1 distraction paths, Experiment 1 mood to reaction time, and Experiment 2 mood to distraction) and one mood-first serial path (Experiment 1 distraction) cross zero under participant resampling. 
+
+Separating momentary within-person deviations from stable between-person differences (Preacher et al., 2010; Zhang et al., 2009) strengthens the mediation pattern (Figure 2): 11 of twelve single-mediator paths (all except Experiment 1 mood to distraction) and all 6 mood-first serial paths exclude zero. Modelling the five rating levels as separate categories instead of equally spaced scores leaves 7 of twelve single-mediator paths excluding zero. Under categorical scoring, Experiment 1 alertness to reaction time crosses zero alongside the four paths already uncertain under linear participant resampling, while Experiment 2 alertness to reaction time stays positive after extending to 20,000 draws under the precision rule (Supplement Section C). The core statistical indirect associations are therefore not artefacts of between-person confounding or linear rating steps, though they remain conditional on concurrent measurement and post-treatment subsetting by reported state. A post-registration decomposition of probe-row reaction times into direct and indirect parts appears in Supplement Section D. 
+
+4.5 Does the evidence order mood, alertness, and attention causally?
+
+Kiss & Linnell (2024b) inferred that mood precedes alertness because mood-first serial models excluded zero in all six outcomes whereas alertness-first models excluded zero in only one (pp. 15–16). Comparing counts of significant versus non-significant models does not test the difference between orders (Gelman & Stern, 2006), and five of the six alertness-first estimates were omitted from the article. Directly contrasting mood-first minus alertness-first products on paired participant resamples favours mood-first in 5 of six outcomes (all except Experiment 1 distraction; Supplement Section C), and in all six under within-person separation. Moreover, the sole printed alertness-first serial estimate (Experiment 1 mind-wandering versus task-focus, −0.029, p. 13) carries the opposite sign to the mood-first product (−0.028, 95% CI [−0.064, −0.003] under participant resampling), even though the text described it as similarly supporting serial mediation. 
+
+Lagged regressions across consecutive probes within a block (roughly fifty seconds apart) distinguish rating order from causal mediation. Prior mood predicted subsequent self-rated alertness more strongly than prior alertness predicted subsequent mood in both experiments, with positive asymmetry intervals throughout (Table 2). Yet lagged ratings rarely predicted subsequent behavioural or attentional outcomes: only 3 of twelve forward slopes excluded zero (Experiment 2 mood to task-focus, mood to reaction time, and alertness to reaction time; Supplement Section C). In the reverse direction, reporting task-focus rather than mind-wandering at the prior probe predicted higher alertness at the next probe in both experiments, whereas prior alertness showed near-zero forward prediction of task-focus (Table 2). Together with the within-probe recording order (reaction time and attentional state preceded alertness and mood on every probe; pp. 6–7), outcome-selected mediation subsets, and the untestable claim that alertness-first effects are absent, the data establish statistical indirect associations rather than causal mediation. 
+
+5 Discussion
+
+At the participant level, Kiss & Linnell (2024b) establish a clearer effect of background music on subjective task experience than on behavioural performance. Among habitual listeners completing a monotonous vigilance task at home, self-selected music dependably raised mood and self-rated alertness and reduced mind-wandering against both silence and office noise. Faster reaction times and external distraction did not survive participant-level modelling, and task-focus held reliably only against office noise. This pattern fits earlier laboratory vigilance studies in which preferred music curbed mind-wandering and raised engagement more consistently than it sped responding (Homann et al., 2023; Kiss & Linnell, 2021), as well as recent work linking self-selected music to energetic arousal and engagement (Oe et al., 2026).
+
+For the mood–arousal account (Thompson et al., 2001), our reanalyses confirm that the statistical mood-before-alertness pathway withstands participant resampling, within-person separation, and categorical rating coding across most outcomes, while lagged ratings favour mood predicting later alertness over the reverse. Yet those associations remain descriptive rather than causal. Participants rated alertness and mood after responding and reporting attentional state, prior task-focus predicted later alertness in both experiments, and attentional-state path models conditioned on post-treatment outcomes. Reverse causation and shared self-report variance therefore remain plausible until affect, alertness, and performance are experimentally or temporally separated.
+
+Several limitations qualify both the original study and this reproduction. Originally, recruitment covered only habitual background-music listeners among psychology undergraduates (Kiss & Linnell (2024b), p. 16), playback compliance was unverified (p. 7), participants were unblinded, the distraction option could capture the music itself (p. 6), and differential carryover or withdrawal cannot be identified in a two-period crossover. Here, the absence of author code, exclusion masks, and event logs prevented exact recovery of the printed 1084 reaction-time exclusions and original covariance settings; our reanalyses therefore evaluate transparent Methods-based reconstructions rather than original scripts.
+
+5.1 Social Impact and Responsibility
+
+Findings on background music and vigilance reach well beyond cognitive psychology into everyday study habits, workplace advice, and commercial focus-music products. Our results guard against two opposite misreadings of Kiss & Linnell (2024b). First, educators, employers, and productivity platforms should not cite these experiments as proof that preferred music speeds reaction times or reliably boosts task-focus in quiet environments, nor extend those claims to people who do not habitually listen while working. Second, wide reaction-time intervals reflect participant-level uncertainty rather than evidence of no effect. For habitual listeners performing repetitive or noisy tasks, self-selected playlists still show dependable benefits for mood, self-rated alertness, and curbing mind-wandering.
+
+Automated multi-model reproductions also carry distinct scholarly and reputational risks. Readers may over-trust automated summary classifications or misread unresolved numerical discrepancies as author misconduct rather than predictable consequences of reconstructing unpublished scripts and missing exclusion masks. Automated pipelines remain bounded by publicly deposited records and pre-registered rules, and cannot replace original author clarification or independent domain judgement. To limit these risks, all code, data diagnostics, provenance logs, and model contributions are archived openly (Supplement Sections A–F), and final scholarly accountability awaits human review and sign-off.
+
+Statements
+
+Transparency Statement
+
+This robustness reproduction of Kiss & Linnell (2024b) follows the StaRT reporting guidance. All reanalyses used the publicly deposited trial workbooks for Experiments 1 and 2 on the Open Science Framework (https://doi.org/10.17605/OSF.IO/8U6BM; Kiss (2024)); no analysis code, screening logs, or exclusion masks were released. Supplement Section B provides the full sample-flow table, concordance tolerances, and value-by-value reproduction record. 
+
+Protocol Registration
+
+The analysis plan was registered prior to opening the raw data on 2026-12-15 under Git tag kiss-2024-sr-tier1-lock (published as a GitHub release; see Supplement Section A for the plan digest, release URL, and confirmation that no post-lock amendments were made).
+
+AI Authorship and Author Contributions (CRediT)
+
+AI models planned, conducted, audited, and wrote this article; Supplement Section F details their model-specific CRediT contributions, provider bindings, and provenance. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+
+Conflicts of Interest and Connection to Original Authors
+
+[[HUMAN SIGN-OFF: competing interests of the human sponsor/operator, any connection to the original authors, and any contact with them.]]
+
+Funding
+
+[[HUMAN SIGN-OFF: funding sources or compute sponsorship, or none.]]
+
+Data, Code and Reproducibility
+
+Code, the registered plan, results and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original materials are available at https://doi.org/10.17605/OSF.IO/8U6BM (Kiss, 2024). The study README gives the pinned runtimes and the commands that restore the environment, check the deposit and reproduce every result. 
+
+File-Drawer Statement
+
+Every registered check and every post-registration diagnostic is reported, whatever its result. Development runs are in the repository history and the provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+
+References
+
+Barr, D. J., Levy, R., Scheepers, C., & Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. Journal of Memory and Language, 68(3), 255–278. https://doi.org/10.1016/j.jml.2012.11.001
+
+Basner, M., & Dinges, D. F. (2011). Maximizing sensitivity of the psychomotor vigilance test (PVT) to sleep loss. Sleep, 34(5), 581–591. https://doi.org/10.1093/sleep/34.5.581
+
+Davison, A. C., & Hinkley, D. V. (1997). Bootstrap methods and their application. Cambridge University Press. https://doi.org/10.1017/CBO9780511802843
+
+Field, C. A., & Welsh, A. H. (2007). Bootstrapping clustered data. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 69(3), 369–390. https://doi.org/10.1111/j.1467-9868.2007.00593.x
+
+Gelman, A., & Stern, H. (2006). The difference between ‘significant’ and ‘not significant’ is not itself statistically significant. The American Statistician, 60(4), 328–331. https://doi.org/10.1198/000313006X152649
+
+Hayes, A. F. (2022). Introduction to mediation, moderation, and conditional process analysis: A regression-based approach (3rd edn). Guilford Press.
+
+Homann, L. A., Drody, A. C., & Smilek, D. (2023). The effects of self-selected background music and task difficulty on task engagement and performance in a visual vigilance task. Psychological Research, 87(8), 2460–2476. https://doi.org/10.1007/s00426-023-01836-6
+
+Kiss, L. (2024). The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. OSF. https://doi.org/10.17605/OSF.IO/8U6BM
+
+Kiss, L., & Linnell, K. J. (2021). The effect of preferred background music on task-focus in sustained attention. Psychological Research, 85(6), 2313–2325. https://doi.org/10.1007/s00426-020-01400-6
+
+Kiss, L., & Linnell, K. J. (2024a). Author correction: The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. Scientific Reports, 14(1), 10892. https://doi.org/10.1038/s41598-024-61470-z
+
+Kiss, L., & Linnell, K. J. (2024b). The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. Scientific Reports, 14(1), 9485. https://doi.org/10.1038/s41598-024-60218-z
+
+Oe, R., Kimura, T., & Shinohara, K. (2026). The impact of self-selected background music on sustained attention: Examining the roles of arousal and task engagement. Psychology of Music. https://doi.org/10.1177/03057356261436409
+
+Preacher, K. J., Zyphur, M. J., & Zhang, Z. (2010). A general multilevel SEM framework for assessing multilevel mediation. Psychological Methods, 15(3), 209–233. https://doi.org/10.1037/a0020141
+
+Schielzeth, H., & Forstmeier, W. (2009). Conclusions beyond support: Overconfident estimates in mixed models. Behavioral Ecology, 20(2), 416–420. https://doi.org/10.1093/beheco/arn145
+
+Senn, S. (2002). Cross-over trials in clinical research (2nd edn). Wiley. https://doi.org/10.1002/0470854596
+
+Thompson, W. F., Schellenberg, E. G., & Husain, G. (2001). Arousal, mood, and the Mozart effect. Psychological Science, 12(3), 248–251. https://doi.org/10.1111/1467-9280.00345
+
+Unsworth, N., & Robison, M. K. (2016). Pupillary correlates of lapses of sustained attention. Cognitive, Affective, & Behavioral Neuroscience, 16(4), 601–615. https://doi.org/10.3758/s13415-016-0417-4
+
+Zhang, Z., Zyphur, M. J., & Preacher, K. J. (2009). Testing multilevel mediation using hierarchical linear models: Problems and solutions. Organizational Research Methods, 12(4), 695–719. https://doi.org/10.1177/1094428108327450

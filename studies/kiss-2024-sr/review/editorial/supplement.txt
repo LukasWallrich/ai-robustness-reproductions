@@ -1,0 +1,5596 @@
+Supplement: Background Music Reliably Lifts Mood and Curbs Mind-Wandering in Habitual Listeners, Whereas Speed and Distraction Remain Uncertain
+
+ 
+ 
+ 
+ 
+
+ 
+
+A. Registered Plan and Formal Scorecard
+
+The pre-registered analysis plan (protocol/tier1_plan.md) and machine-readable handoff (protocol/checks.json) were locked before opening the raw trial data. Table S 1 gives the registration tag, commit hash, timestamp, digests, and GitHub release URL. No post-lock amendments were made to the registered plan or check specifications.
+
+Every directional check orients the claimed direction as positive and evaluates each cell against the rerun Methods-based baseline estimate \(b_0\), baseline 95% interval width \(w_0\), and descriptive sample benchmark \(\delta = 0.5 \times b_0\) (the original article stated no smallest effect size of interest). A directional cell is labelled holds when the alternative 95% interval excludes zero and its point estimate is at least \(\delta\); weakened_smaller when the interval excludes zero with a smaller estimate; does_not_hold when the interval lies wholly below zero or includes zero while excluding \(\delta\); weakened_uncertain when the interval includes zero and \(\delta\) with width at most \(1.5 \times w_0\); and indeterminate when wider or infeasible. For within-person and categorical mediation checks, exclusion of \(\delta\) is evaluated via a paired participant-bootstrap interval of the alternative minus half the baseline. Separate diagnostic checks (T1-05, T1-07, T1-08) apply pre-registered judgement rules evaluated in Step 4B because their outcomes sit on scales with no counterpart in the original model. 
+
+Each check leg requires all constituent cells (cell_logic: all), taking its weakest cell rating. Only core legs drive overall focal ratings, using the first matching rule: no feasible core leg yields Untested; any correction rated does_not_hold yields Not supported; any equally defensible core leg rated does_not_hold yields Fragile; any correction rated indeterminate (or every core leg indeterminate) yields Indeterminate; any remaining non-holding core leg or any unresolved threat yields Qualified; otherwise Robust. Because every focal hypothesis carries untestable design threats, none could exceed Qualified.
+
+Table S 2 links the plain-English check names used in main-text Table 1 to internal check, claim, and choice identifiers alongside standing, estimand relation, role, and blinding status. Table S 3 gives the formal claim-level scorecard, Table S 4 lists the focal claims verbatim with source pages and combination logic, Table S 5 gives full check specifications, and Table S 6 records methodological positions on contested original choices before and after viewing results.
+
+Table S 1: Registration record and immutable digests.
+
+Field
+
+Value
+
+Tag
+
+kiss-2024-sr-tier1-lock
+
+Commit
+
+eb0a62ddc9bb1699801a5f2fd374c37bce3ed244
+
+Locked (UTC)
+
+2026-12-15T09:54:13.758188+00:00
+
+Plan digest
+
+a43c724879f4b035bca87bfbd10774ad3f017fba291548ecf044d5c9605e3566
+
+Checks digest
+
+42dde770f617ef3f7ed5839e5dbd87bd5a10967a29d7199d17445181f56028f0
+
+GitHub release URL
+
+https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/kiss-2024-sr-tier1-lock
+
+Table S 2: Crosswalk from main-text plain check names to internal identifiers and scoring taxonomies.
+
+Main-text name
+
+Check ID
+
+Claims
+
+Choice
+
+Standing
+
+Estimand
+
+Role
+
+Blinding
+
+Participant-varying music effect
+
+T1-01
+
+C1, C2, C3
+
+B1
+
+correction
+
+same estimand
+
+core
+
+outcome blind
+
+Session order and first-session contrast (period term)
+
+T1-02
+
+C1, C2, C3
+
+B2
+
+equally defensible
+
+same estimand
+
+core
+
+outcome blind
+
+Resampling participants, not probes
+
+T1-03
+
+C3, C4
+
+B3
+
+correction
+
+same estimand
+
+core
+
+outcome blind
+
+Within-person separation and rating categories (within-person split)
+
+T1-04
+
+C3, C4
+
+B4
+
+equally defensible
+
+same estimand
+
+core
+
+outcome blind
+
+Mediator order and lagged ratings
+
+T1-05
+
+C4, C3
+
+B5
+
+equally defensible
+
+diagnostic
+
+separate
+
+outcome blind
+
+Alternative reaction-time summaries
+
+T1-06
+
+C2
+
+B6
+
+equally defensible
+
+changed estimand
+
+separate
+
+outcome blind
+
+Distraction at low alertness
+
+T1-07
+
+C2
+
+None
+
+equally defensible
+
+diagnostic
+
+separate
+
+outcome blind
+
+Session order and first-session contrast (first session only)
+
+T1-08
+
+C1, C2, C3
+
+B2
+
+equally defensible
+
+diagnostic
+
+separate
+
+outcome blind
+
+Within-person separation and rating categories (rating categories)
+
+T1-09
+
+C3
+
+B7
+
+equally defensible
+
+same estimand
+
+core
+
+outcome blind
+
+Table S 3: Formal claim-level scorecard: computational reproduction within tolerance, registered verdicts, and scope.
+
+Claim
+
+Original claim
+
+Reproduced
+
+Verdict
+
+What was tested
+
+C1
+
+Listening to self-selected music during the vigilance task reduced mind-wandering reports and increased task-focus reports, in both experiments.
+
+5 / 22
+
+Indeterminate
+
+Withstood 1 of 2 core checks: a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term. Others: person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications (unresolved). Not testable here: Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them; No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C2
+
+With music, go-trial reaction times were faster and external-distraction reports more frequent, in both experiments, and external-distraction states were linked to lower self-rated alertness than task-focus states.
+
+4 / 31
+
+Indeterminate
+
+Withstood 1 of 2 core checks: a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term. Others: person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications (unresolved). Not testable here: Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them; No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance; The external-distraction probe option covers sounds and bodily sensations, possibly the music itself, and no released item separates hearing the music from being distracted by the surroundings; The analysed reaction-time sample cannot be reconstructed: the paper reports 1,084 exclusions while the stated cutoffs flag 345 recorded times, and no exclusion flag, unit guide or response-event log was released. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C3
+
+Music raised mood and self-rated alertness, and each separately mediated music’s effects on the balance of mind-wandering versus task-focus, the balance of mind-wandering versus external distraction, and reaction time, in both experiments.
+
+34 / 56
+
+Indeterminate
+
+Withstood 2 of 5 core checks: person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications; a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term. Others: bootstrap intervals for the indirect effects treat up to 60 probes per person as independent rows (unresolved); pooled path coefficients mix momentary within-person association with stable differences between people (unresolved); the indirect effects depend on scoring the 1-5 ratings as equally spaced, with one linear slope, where the paper’s own account makes the arousal relation non-linear (unresolved). Not testable here: Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them; No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance; Mediators and outcome are concurrent self-reports, with reaction time and the state report preceding both ratings within a probe, so reverse causation and shared method variance cannot be separated from mediation with the released records; The path models are fitted on rows selected by the outcome (mind-wandering or task-focus; mind-wandering or external distraction; valid reaction time), a post-treatment selection that no proposed analysis of the released data repairs. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+C4
+
+Mood and alertness together serially mediated music’s effects, with the serial effects mostly confined to models in which mood was entered first and alertness second.
+
+16 / 21
+
+Indeterminate
+
+Withstood 1 of 2 core checks: pooled path coefficients mix momentary within-person association with stable differences between people. Others: bootstrap intervals for the indirect effects treat up to 60 probes per person as independent rows (unresolved). Not testable here: Mediators and outcome are concurrent self-reports, with reaction time and the state report preceding both ratings within a probe, so reverse causation and shared method variance cannot be separated from mediation with the released records; The path models are fitted on rows selected by the outcome (mind-wandering or task-focus; mind-wandering or external distraction; valid reaction time), a post-treatment selection that no proposed analysis of the released data repairs; The statement that arousal-first serial effects are mostly absent, and that mood precedes arousal, cannot be tested: no informed smallest effect or defended prior exists on these scales, five of the six arousal-first estimates are not printed, and the order of two ratings given at the same probe is not identified; The serial products keep the 1-5 ratings as equally spaced scores; T1-09 relaxes this for the simple products only, and no single defensible serial product with categorical mediators was proposed. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
+
+Table S 4: Focal claims, verbatim source locations, and combination logic.
+
+Claim
+
+What was claimed
+
+Location
+
+How its parts combine
+
+C1
+
+Listening to self-selected music during the vigilance task reduced mind-wandering reports and increased task-focus reports, in both experiments.
+
+p. 1
+
+Holds if all four cells {mind-wandering, task-focus} x {Experiment 1, Experiment 2} show the stated direction (fewer mind-wandering and more task-focus reports with music).
+
+C2
+
+With music, go-trial reaction times were faster and external-distraction reports more frequent, in both experiments, and external-distraction states were linked to lower self-rated alertness than task-focus states.
+
+p. 1
+
+Holds if reaction time is lower and external distraction more frequent with music in both experiments (four cells, under core checks), and external-distraction probes carry lower alertness ratings than task-focus probes in each experiment (two qualifier cells, under no core check: no memo found a threat that could plausibly move contrasts with |t| of 23 to 26; the wording is examined by the separate check T1-07).
+
+C3
+
+Music raised mood and self-rated alertness, and each separately mediated music’s effects on the balance of mind-wandering versus task-focus, the balance of mind-wandering versus external distraction, and reaction time, in both experiments.
+
+p. 1
+
+Holds if mood and alertness are higher with music in both experiments (four cells) and all 12 simple indirect effects (2 mediators x 3 outcomes x 2 experiments) lie in the claimed direction with a 95% interval excluding zero.
+
+C4
+
+Mood and alertness together serially mediated music’s effects, with the serial effects mostly confined to models in which mood was entered first and alertness second.
+
+p. 1
+
+Holds if all six mood-first serial indirect effects (3 outcomes x 2 experiments) lie in the claimed direction with a 95% interval excluding zero (under core checks), and the arousal-first serial effects are mostly not distinguishable from zero (an absence statement with no defensible margin: untested, examined only by the separate check T1-05).
+
+Table S 5: Full specification of registered checks, standing, estimand relation, and blinding.
+
+Check
+
+Claims
+
+Threat
+
+Change
+
+Standing
+
+Estimand
+
+Blinding
+
+T1-01
+
+C1, C2, C3
+
+person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications
+
+random effects (1 | ID) + (1 | order) become (1 + absent | ID) + (1 | order), a correlated by-participant intercept and music slope; everything else as the anchor
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-02
+
+C1, C2, C3
+
+a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term
+
+fixed part absent becomes absent + period_c (first half -0.5, second half +0.5); everything else as the anchor
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-03
+
+C3, C4
+
+bootstrap intervals for the indirect effects treat up to 60 probes per person as independent rows
+
+bootstrap resampling unit changes from row to participant (5,000 draws, percentile limits); point estimator, equations, coding and rows unchanged
+
+correction
+
+same estimand
+
+outcome blind
+
+T1-04
+
+C3, C4
+
+pooled path coefficients mix momentary within-person association with stable differences between people
+
+X and each mediator are split into participant mean and deviation within the analysed rows, and the product uses the within-person coefficients; intervals from the participant bootstrap of T1-03 (inherited correction, declared)
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+T1-05
+
+C4, C3
+
+the order of mood, alertness and outcome is read from concurrent ratings and from a difference in significance between two equivalent serial models
+
+three diagnostic families on the participant bootstrap: paired contrast of mood-first minus arousal-first serial products; lag-1 within-block cross-lagged mood and alertness coefficients; lag-1 forward and reverse coefficients between each rating and each outcome
+
+equally defensible
+
+diagnostic
+
+outcome blind
+
+T1-06
+
+C2
+
+an 8 ms difference in arithmetic means may sit in a few long lapses, in the deleted tail, in the choice of scale or in no-go responses
+
+one change per cell under the anchor model: cap at 5,000 ms instead of deletion; upper cutoff 3,000 ms; upper cutoff 2,000 ms; log RT; response speed 1000/RT; timed no-go responses added; log and speed estimates converted to ms by exact monotone transforms at the music-absent geometric and harmonic mean
+
+equally defensible
+
+changed estimand
+
+outcome blind
+
+T1-07
+
+C2
+
+a total increase in external distraction and a pooled alertness contrast between states do not show that the additional external distraction occurred at low alertness
+
+outcome becomes the joint report ‘external distraction and alertness at or below k’ (k = 1..5) as paired participant proportions over all 30 probes per condition, with Bonferroni limits across five cutpoints and two experiments
+
+equally defensible
+
+diagnostic
+
+outcome blind
+
+T1-08
+
+C1, C2, C3
+
+the within-person contrast may include carryover, withdrawal in the second half or demand from experiencing both conditions
+
+first-period-only comparison of participant means or proportions between the music-first and absent-first groups (Welch t), read beside the crossover estimate on the participant scale
+
+equally defensible
+
+diagnostic
+
+outcome blind
+
+T1-09
+
+C3
+
+the indirect effects depend on scoring the 1-5 ratings as equally spaced, with one linear slope, where the paper’s own account makes the arousal relation non-linear
+
+the mediator enters each simple path model as its observed categories (music effect on the probability of each level; level indicators in the outcome equation; product summed over levels), with sparse levels merged by a count rule; intervals from the participant bootstrap of T1-03 (inherited correction, declared)
+
+equally defensible
+
+same estimand
+
+outcome blind
+
+Table S 6: Positions on contested original choices before and after results.
+
+Choice
+
+Original choice
+
+Alternative
+
+Claims
+
+Position before results
+
+Final position
+
+Basis
+
+B1
+
+Participant and presentation-order random intercepts only, for a treatment applied within participants.
+
+random effects (1 | ID) + (1 | order) become (1 + absent | ID) + (1 | order), a correlated by-participant intercept and music slope; everything else as the anchor
+
+C1, C2, C3
+
+Inferior
+
+Inferior
+
+Because music is manipulated within participants across repeated probes and trials, omitting a by-participant random slope for music treats repeated observations from one exposure as independent replications and inflates false-positive rates whenever treatment effects vary across people (Barr et al., 2013; Schielzeth & Forstmeier, 2009). Reproduction confirms that the printed binary degrees of freedom and standard errors match random-intercept-only fits, and although the printed Gaussian degrees of freedom and standard errors differ modestly from REML intercept-only fits, they remain an order of magnitude above random-slope degrees of freedom and far below random-slope standard errors, confirming that by-participant treatment slopes were not modelled.
+
+B2
+
+Presentation order entered as a two-level random intercept, with no period term in a two-period crossover.
+
+fixed part absent becomes absent + period_c (first half -0.5, second half +0.5); everything else as the anchor; first-period-only comparison of participant means or proportions between the music-first and absent-first groups (Welch t), read beside the crossover estimate on the participant scale
+
+C1, C2, C3
+
+Equally defensible
+
+Equally defensible
+
+Standard two-period crossover analysis includes a fixed period term, and modelling a two-level sequence indicator as a random intercept often hits a zero variance boundary. However, the released design has near-balanced sequence counts and identical block structure in both periods, so no design asymmetry forces period adjustment by construction.
+
+B3
+
+Bootstrap intervals for the indirect effects from resampling probes as independent rows.
+
+bootstrap resampling unit changes from row to participant (5,000 draws, percentile limits); point estimator, equations, coding and rows unchanged
+
+C3, C4
+
+Error
+
+Error
+
+A nonparametric bootstrap must resample independent sampling units, which in a repeated-measures crossover are participants rather than individual probes (Davison & Hinkley, 1997; Field & Welsh, 2007). Across the mediation models whose point estimates reproduce the paper, row-level bootstrap interval widths closely match the printed PROCESS intervals while participant resampling widens them substantially, providing no evidence that the original analysis preserved within-person clustering.
+
+B4
+
+Single-level path models that pool within-person and between-person association.
+
+X and each mediator are split into participant mean and deviation within the analysed rows, and the product uses the within-person coefficients; intervals from the participant bootstrap of T1-03 (inherited correction, declared)
+
+C3, C4
+
+Equally defensible
+
+Equally defensible
+
+Pooled single-level paths conflate within-person and between-person associations when exposure varies strictly within person, which motivates within-person decomposition (Zhang et al., 2009; Preacher et al., 2010). Nonetheless, the paper does not commit formally to a multilevel estimand, participant means in small outcome-selected subsets are noisy, and splitting predictors inside a pooled logistic regression is only an approximation for binary outcomes.
+
+B5
+
+Order of mood and alertness read from which of two equivalent concurrent serial models gives an interval excluding zero.
+
+three diagnostic families on the participant bootstrap: paired contrast of mood-first minus arousal-first serial products; lag-1 within-block cross-lagged mood and alertness coefficients; lag-1 forward and reverse coefficients between each rating and each outcome
+
+C4, C3
+
+Inferior
+
+Inferior
+
+Inferring mediator order by counting which of two algebraically equivalent concurrent serial models yields intervals excluding zero relies on a difference in statistical significance without testing the contrast between orders (Gelman & Stern, 2006) and leaves five of six reverse-order estimates unprinted. No measured temporal order between mood and alertness exists in the design, where alertness was actually rated before mood at each probe.
+
+B6
+
+Reaction time summarised as the arithmetic mean of go responses within 100-5,000 ms, with longer responses deleted.
+
+one change per cell under the anchor model: cap at 5,000 ms instead of deletion; upper cutoff 3,000 ms; upper cutoff 2,000 ms; log RT; response speed 1000/RT; timed no-go responses added; log and speed estimates converted to ms by exact monotone transforms at the music-absent geometric and harmonic mean
+
+C2
+
+Equally defensible
+
+Equally defensible
+
+Using the arithmetic mean of go-trial reaction times within fixed bounds is a standard summary if multi-second pauses represent genuine lapses, whereas capping, tighter ceilings, log reaction time, and response speed (Basner & Dinges, 2011) are equally defensible summaries of typical speed. No released event log clarifies whether responses above five seconds are recording artefacts or genuine lapses.
+
+B7
+
+The 1-5 mood and alertness ratings entered in the path models as equally spaced scores with one linear slope.
+
+the mediator enters each simple path model as its observed categories (music effect on the probability of each level; level indicators in the outcome equation; product summed over levels), with sparse levels merged by a count rule; intervals from the participant bootstrap of T1-03 (inherited correction, declared)
+
+C3
+
+Equally defensible
+
+Equally defensible
+
+Treating five-point single-item mood and alertness ratings as equally spaced interval scores is conventional, while modelling the observed categories as parallel indicator mediators makes weaker linearity assumptions and directly accommodates non-monotone arousal relations. Neither psychometric equal-interval evidence nor a design commitment to a specific non-linear functional form is present.
+
+B. Sample Flow and Value-by-Value Concordance
+
+No original analysis scripts were released by Kiss & Linnell (2024b), so computational reproduction operated in Methods-based reconstruction mode (anchor_mode: methods_recode; original_lang: none). All 130 focal targets across both experiments were computable from the two public trial workbooks (Raw data.xlsx for Experiments 1 and 2); zero targets depended on restricted or exempted datasets (reproduction_scope: full). Two independent clean-room reconstructions were developed from the Methods prose and schema before inspecting target values: the primary recode used Gaussian restricted maximum likelihood for all mixed models and row-level bootstrap PROCESS equivalents, whereas the independent recode used logit penalised quasi-likelihood (MASS::glmmPQL) for binary attentional-state models and the same Gaussian mixed and PROCESS models for continuous and mediation outcomes. Both included the within-condition time-on-task covariate mentioned on pages 3 and 8. 
+
+Concordance against the printed article separates exact matches at printed precision (within \(\pm 0.5\) of the last printed decimal place) from exact matches within stochastic tolerance (printed rounding plus \(3 \times \text{MCSE}\) for 5,000-draw bootstrap limits). A minor deviation lies outside that allowance with matching sign and inferential conclusion within the larger of 5% or one printed unit; larger shifts or sign conflicts are classified as material discrepancies. Between the two reconstructions, deterministic closed-form estimators agree within \(\max(10^{-10}, 10^{-8}\max(|a|, |b|))\), iterative or optimiser fits within \(\max(10^{-3}|a|, 0.01\,\text{SE})\), and stochastic limits within \(3\sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}\). Convergence diagnostics are tracked separately from numerical closeness; zero targets failed convergence diagnostics (0 diagnostic flags in both reconstructions). Table S 7 details sample counts from raw rows to fitted mediation subsets, Table S 8 summarises agreement counts, and Table S 9 lists every target value against both reconstructions. 
+
+Table S 7: Sample flow from released trial workbooks to fitted mixed-model and mediation subsets.
+
+Sample stage
+
+Experiment 1
+
+Experiment 2
+
+Participants with both conditions
+
+106
+
+77
+
+Total trial rows (5 blocks x 34 trials x 2 conditions)
+
+36,040
+
+26,180
+
+Scheduled thought-probe rows (all complete)
+
+6,360
+
+4,620
+
+Scheduled go-trial rows (zero missing RT)
+
+32,860
+
+23,870
+
+Go trials excluded: RT < 100 ms
+
+159
+
+60
+
+Go trials excluded: RT > 5,000 ms
+
+101
+
+13
+
+Retained go-trial RT sample (100–5,000 ms)
+
+32,600
+
+23,797
+
+Scheduled no-go trial rows
+
+3,180
+
+2,310
+
+No-go trials with RT < 100 ms (not in go RT sample)
+
+8
+
+4
+
+Mediation subset: mind-wandering vs task-focus (rows / participants)
+
+5,064 / 106
+
+3,475 / 77
+
+Mediation subset: mind-wandering vs external distraction (rows / participants)
+
+2,842 / 104
+
+2,036 / 74
+
+Mediation subset: valid go-trial probes for RT (rows / participants)
+
+5,724 / 106
+
+4,184 / 77
+
+Table S 8: Summary of computational concordance across all computable focal targets.
+
+Comparison
+
+Computable
+
+Exact (printed)
+
+Exact (MCSE tol.)
+
+Total exact
+
+Minor deviation
+
+Material discrepancy
+
+Not reproducible
+
+Diagnostic flags
+
+Reported vs primary recode
+
+130
+
+32
+
+27
+
+59
+
+16
+
+55
+
+0
+
+0
+
+Reported vs independent recode
+
+130
+
+35
+
+25
+
+60
+
+16
+
+54
+
+0
+
+0
+
+Primary recode vs independent recode
+
+130
+
+70
+
+30
+
+100
+
+0
+
+0
+
+30
+
+0
+
+Table S 9: Value-by-value concordance of reported statistics against both Methods-based reconstructions.
+
+Value
+
+Reported
+
+Primary recode
+
+Independent recode
+
+Reported vs primary recode
+
+Reported vs independent recode
+
+Attributed cause
+
+e1_arousal_music_b: unstandardised coefficient for effect of music P/A on subjective arousal (1-5 scale), Experiment 1
+
+−0.174
+
+−0.185
+
+−0.185
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e1_arousal_music_df: denominator degrees of freedom of the t test for effect of music P/A on subjective arousal (1-5 scale), Experiment 1
+
+1768.765
+
+6252.000
+
+6252.000
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e1_arousal_music_p: p value for effect of music P/A on subjective arousal (1-5 scale), Experiment 1
+
+< 0.001
+
+1.84e-20
+
+1.84e-20
+
+Exact
+
+Exact
+
+—
+
+e1_arousal_music_se: standard error of the coefficient for effect of music P/A on subjective arousal (1-5 scale), Experiment 1
+
+0.026
+
+0.020
+
+0.020
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e1_arousal_music_t: t statistic for effect of music P/A on subjective arousal (1-5 scale), Experiment 1
+
+−6.615
+
+−9.304
+
+−9.304
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e1_arousal_tf_vs_ed_b: unstandardised coefficient for subjective arousal contrast between task-focus and external-distraction states, Experiment 1
+
+−0.962
+
+−0.691
+
+−0.691
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both reconstructions fit a participant intercept and a four-level state factor. The original covariance and contrast implementation are unavailable.
+
+e1_arousal_tf_vs_ed_df: denominator degrees of freedom of the t test for subjective arousal contrast between task-focus and external-distraction states, Experiment 1
+
+6356
+
+6296.344
+
+6296.344
+
+Minor deviation
+
+Minor deviation
+
+unresolved: both reconstructions fit a participant intercept and a four-level state factor. The original covariance and contrast implementation are unavailable.
+
+e1_arousal_tf_vs_ed_p: p value for subjective arousal contrast between task-focus and external-distraction states, Experiment 1
+
+< 0.001
+
+1.48e-115
+
+1.48e-115
+
+Exact
+
+Exact
+
+—
+
+e1_arousal_tf_vs_ed_se: standard error of the coefficient for subjective arousal contrast between task-focus and external-distraction states, Experiment 1
+
+0.037
+
+0.030
+
+0.030
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both reconstructions fit a participant intercept and a four-level state factor. The original covariance and contrast implementation are unavailable.
+
+e1_arousal_tf_vs_ed_t: t statistic for subjective arousal contrast between task-focus and external-distraction states, Experiment 1
+
+−26.108
+
+−23.332
+
+−23.332
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both reconstructions fit a participant intercept and a four-level state factor. The original covariance and contrast implementation are unavailable.
+
+e1_ed_music_b: unstandardised coefficient for effect of music P/A on reporting external-distraction (vs all other states), Experiment 1
+
+−0.454
+
+−0.047
+
+−0.436
+
+Material discrepancy
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_ed_music_df: denominator degrees of freedom of the t test for effect of music P/A on reporting external-distraction (vs all other states), Experiment 1
+
+6358
+
+6252.000
+
+6252
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_ed_music_p: p value for effect of music P/A on reporting external-distraction (vs all other states), Experiment 1
+
+< 0.001
+
+9.3e-09
+
+8.85e-10
+
+Exact
+
+Exact
+
+The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_ed_music_se: standard error of the coefficient for effect of music P/A on reporting external-distraction (vs all other states), Experiment 1
+
+0.077
+
+0.008
+
+0.071
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_ed_music_t: t statistic for effect of music P/A on reporting external-distraction (vs all other states), Experiment 1
+
+−5.910
+
+−5.751
+
+−6.138
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_med_arousal_mwed_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.035
+
+0.034
+
+0.035
+
+Exact
+
+Exact
+
+—
+
+e1_med_arousal_mwed_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.006
+
+0.006
+
+0.005
+
+Exact
+
+Exact
+
+—
+
+e1_med_arousal_mwed_ie: bootstrapped unstandardised indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.018
+
+0.018
+
+0.018
+
+Exact
+
+Exact
+
+—
+
+e1_med_arousal_mwtf_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.167
+
+0.263
+
+0.261
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the underlying product also differs. Neither the original path inputs nor the bootstrap stream is available.
+
+e1_med_arousal_mwtf_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.087
+
+0.124
+
+0.126
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the underlying product also differs. Neither the original path inputs nor the bootstrap stream is available.
+
+e1_med_arousal_mwtf_ie: bootstrapped unstandardised indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.126
+
+0.192
+
+0.192
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the independent point estimates agree on the reconstructed outcome subsets. The original path inputs and settings are unavailable.
+
+e1_med_arousal_rt_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on reaction time, Experiment 1
+
+−3.230
+
+−3.202
+
+−3.156
+
+Exact
+
+Exact
+
+—
+
+e1_med_arousal_rt_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on reaction time, Experiment 1
+
+−7.738
+
+−7.798
+
+−7.714
+
+Exact
+
+Exact
+
+—
+
+e1_med_arousal_rt_ie: bootstrapped unstandardised indirect effect, subjective arousal as single mediator of music P/A on reaction time, Experiment 1
+
+0.153
+
+−5.297
+
+−5.297
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed positive product conflicts with its negative interval. Both reconstructions give a negative product. A reporting error is possible.
+
+e1_med_mood_mwed_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.111
+
+0.109
+
+0.110
+
+Exact
+
+Exact
+
+—
+
+e1_med_mood_mwed_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.019
+
+0.017
+
+0.019
+
+Exact
+
+Exact
+
+—
+
+e1_med_mood_mwed_ie: bootstrapped unstandardised indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.064
+
+0.063
+
+0.063
+
+Minor deviation
+
+Exact
+
+unresolved: the product falls just outside the printed rounding interval. The independent reconstructions agree numerically but use different Monte Carlo error conventions.
+
+e1_med_mood_mwtf_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.184
+
+0.214
+
+0.214
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the underlying product also differs. Neither the original path inputs nor the bootstrap stream is available.
+
+e1_med_mood_mwtf_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.125
+
+0.145
+
+0.146
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the underlying product also differs. Neither the original path inputs nor the bootstrap stream is available.
+
+e1_med_mood_mwtf_ie: bootstrapped unstandardised indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.153
+
+0.178
+
+0.178
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the independent point estimates agree on the reconstructed outcome subsets. The original path inputs and settings are unavailable.
+
+e1_med_mood_rt_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on reaction time, Experiment 1
+
+−5.283
+
+−5.421
+
+−5.570
+
+Exact
+
+Material discrepancy
+
+unresolved: independent row bootstraps differ in their limits and error estimates. The original seed and probe mask are unknown.
+
+e1_med_mood_rt_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on reaction time, Experiment 1
+
+−15.445
+
+−15.420
+
+−15.488
+
+Exact
+
+Exact
+
+—
+
+e1_med_mood_rt_ie: bootstrapped unstandardised indirect effect, mood valence as single mediator of music P/A on reaction time, Experiment 1
+
+−10.297
+
+−10.297
+
+−10.297
+
+Exact
+
+Exact
+
+—
+
+e1_mood_music_b: unstandardised coefficient for effect of music P/A on mood valence (1-5 scale), Experiment 1
+
+−0.476
+
+−0.476
+
+−0.476
+
+Exact
+
+Exact
+
+—
+
+e1_mood_music_df: denominator degrees of freedom of the t test for effect of music P/A on mood valence (1-5 scale), Experiment 1
+
+1366.863
+
+6252.000
+
+6252.000
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e1_mood_music_p: p value for effect of music P/A on mood valence (1-5 scale), Experiment 1
+
+< 0.001
+
+2.64e-142
+
+2.64e-142
+
+Exact
+
+Exact
+
+—
+
+e1_mood_music_se: standard error of the coefficient for effect of music P/A on mood valence (1-5 scale), Experiment 1
+
+0.028
+
+0.018
+
+0.018
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e1_mood_music_t: t statistic for effect of music P/A on mood valence (1-5 scale), Experiment 1
+
+−17.129
+
+−26.069
+
+−26.069
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e1_mw_music_b: unstandardised coefficient for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 1
+
+0.437
+
+0.064
+
+0.415
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_mw_music_df: denominator degrees of freedom of the t test for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 1
+
+6358
+
+6252.004
+
+6252
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_mw_music_p: p value for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 1
+
+< 0.001
+
+8.58e-11
+
+9.29e-12
+
+Exact
+
+Exact
+
+The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_mw_music_se: standard error of the coefficient for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 1
+
+0.066
+
+0.010
+
+0.061
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_mw_music_t: t statistic for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 1
+
+6.634
+
+6.501
+
+6.830
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_n_participants: number of participants who completed Experiment 1; sample size shared by all focal claims
+
+106
+
+106
+
+106
+
+Exact
+
+Exact
+
+—
+
+e1_rt_music_b: unstandardised coefficient for effect of music P/A on reaction time in ms, Experiment 1
+
+7.785
+
+7.557
+
+7.557
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e1_rt_music_df: denominator degrees of freedom of the t test for effect of music P/A on reaction time in ms, Experiment 1
+
+7531.235
+
+32492.074
+
+32492.074
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e1_rt_music_p: p value for effect of music P/A on reaction time in ms, Experiment 1
+
+0.047
+
+0.016
+
+0.016
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e1_rt_music_se: standard error of the coefficient for effect of music P/A on reaction time in ms, Experiment 1
+
+3.928
+
+3.142
+
+3.142
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e1_rt_music_t: t statistic for effect of music P/A on reaction time in ms, Experiment 1
+
+1.982
+
+2.405
+
+2.405
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e1_ser_am_mwtf_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (subjective arousal first, mood valence second) of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+−0.016
+
+−0.016
+
+−0.017
+
+Exact
+
+Exact
+
+—
+
+e1_ser_am_mwtf_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (subjective arousal first, mood valence second) of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+−0.043
+
+−0.042
+
+−0.042
+
+Exact
+
+Exact
+
+—
+
+e1_ser_am_mwtf_ie: bootstrapped unstandardised indirect effect, serial indirect effect (subjective arousal first, mood valence second) of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+−0.029
+
+−0.028
+
+−0.028
+
+Minor deviation
+
+Exact
+
+unresolved: the product falls just outside the printed rounding interval. The independent reconstructions agree numerically but use different Monte Carlo error conventions.
+
+e1_ser_ma_mwed_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.070
+
+0.070
+
+0.071
+
+Exact
+
+Exact
+
+—
+
+e1_ser_ma_mwed_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.013
+
+0.012
+
+0.013
+
+Exact
+
+Exact
+
+—
+
+e1_ser_ma_mwed_ie: bootstrapped unstandardised indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus external-distraction balance, Experiment 1
+
+0.041
+
+0.041
+
+0.041
+
+Exact
+
+Exact
+
+—
+
+e1_ser_ma_mwtf_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.262
+
+0.374
+
+0.376
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the underlying product also differs. Neither the original path inputs nor the bootstrap stream is available.
+
+e1_ser_ma_mwtf_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.199
+
+0.268
+
+0.267
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the underlying product also differs. Neither the original path inputs nor the bootstrap stream is available.
+
+e1_ser_ma_mwtf_ie: bootstrapped unstandardised indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus task-focus balance, Experiment 1
+
+0.229
+
+0.319
+
+0.319
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the independent point estimates agree on the reconstructed outcome subsets. The original path inputs and settings are unavailable.
+
+e1_ser_ma_rt_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on reaction time, Experiment 1
+
+−5.594
+
+−5.650
+
+−5.594
+
+Exact
+
+Exact
+
+—
+
+e1_ser_ma_rt_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on reaction time, Experiment 1
+
+−11.467
+
+−11.433
+
+−11.377
+
+Exact
+
+Exact
+
+—
+
+e1_ser_ma_rt_ie: bootstrapped unstandardised indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on reaction time, Experiment 1
+
+−8.420
+
+−8.420
+
+−8.420
+
+Exact
+
+Exact
+
+—
+
+e1_tf_music_b: unstandardised coefficient for effect of music P/A on reporting task-focus (vs all other states), Experiment 1
+
+−0.181
+
+−0.036
+
+−0.198
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_tf_music_df: denominator degrees of freedom of the t test for effect of music P/A on reporting task-focus (vs all other states), Experiment 1
+
+6358
+
+6252.000
+
+6252
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_tf_music_p: p value for effect of music P/A on reporting task-focus (vs all other states), Experiment 1
+
+0.005
+
+7.19e-04
+
+5.59e-04
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_tf_music_se: standard error of the coefficient for effect of music P/A on reporting task-focus (vs all other states), Experiment 1
+
+0.064
+
+0.011
+
+0.057
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e1_tf_music_t: t statistic for effect of music P/A on reporting task-focus (vs all other states), Experiment 1
+
+−2.804
+
+−3.384
+
+−3.453
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_arousal_music_b: unstandardised coefficient for effect of music P/A on subjective arousal (1-5 scale), Experiment 2
+
+−0.200
+
+−0.200
+
+−0.200
+
+Exact
+
+Exact
+
+—
+
+e2_arousal_music_df: denominator degrees of freedom of the t test for effect of music P/A on subjective arousal (1-5 scale), Experiment 2
+
+1114.258
+
+4541.000
+
+4541.000
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e2_arousal_music_p: p value for effect of music P/A on subjective arousal (1-5 scale), Experiment 2
+
+< 0.001
+
+3.35e-19
+
+3.35e-19
+
+Exact
+
+Exact
+
+—
+
+e2_arousal_music_se: standard error of the coefficient for effect of music P/A on subjective arousal (1-5 scale), Experiment 2
+
+0.032
+
+0.022
+
+0.022
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e2_arousal_music_t: t statistic for effect of music P/A on subjective arousal (1-5 scale), Experiment 2
+
+−6.227
+
+−8.997
+
+−8.997
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e2_arousal_tf_vs_ed_b: unstandardised coefficient for subjective arousal contrast between task-focus and external-distraction states, Experiment 2
+
+−0.818
+
+−0.530
+
+−0.530
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both reconstructions fit a participant intercept and a four-level state factor. The original covariance and contrast implementation are unavailable.
+
+e2_arousal_tf_vs_ed_df: denominator degrees of freedom of the t test for subjective arousal contrast between task-focus and external-distraction states, Experiment 2
+
+4616
+
+4584.118
+
+4584.118
+
+Minor deviation
+
+Minor deviation
+
+unresolved: both reconstructions fit a participant intercept and a four-level state factor. The original covariance and contrast implementation are unavailable.
+
+e2_arousal_tf_vs_ed_p: p value for subjective arousal contrast between task-focus and external-distraction states, Experiment 2
+
+< 0.001
+
+2.09e-67
+
+2.09e-67
+
+Exact
+
+Exact
+
+—
+
+e2_arousal_tf_vs_ed_se: standard error of the coefficient for subjective arousal contrast between task-focus and external-distraction states, Experiment 2
+
+0.035
+
+0.030
+
+0.030
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both reconstructions fit a participant intercept and a four-level state factor. The original covariance and contrast implementation are unavailable.
+
+e2_arousal_tf_vs_ed_t: t statistic for subjective arousal contrast between task-focus and external-distraction states, Experiment 2
+
+−23.281
+
+−17.636
+
+−17.636
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both reconstructions fit a participant intercept and a four-level state factor. The original covariance and contrast implementation are unavailable.
+
+e2_ed_music_b: unstandardised coefficient for effect of music P/A on reporting external-distraction (vs all other states), Experiment 2
+
+−0.278
+
+−0.036
+
+−0.270
+
+Material discrepancy
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_ed_music_df: denominator degrees of freedom of the t test for effect of music P/A on reporting external-distraction (vs all other states), Experiment 2
+
+4618
+
+4541.000
+
+4541
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_ed_music_p: p value for effect of music P/A on reporting external-distraction (vs all other states), Experiment 2
+
+0.001
+
+8.19e-04
+
+4.06e-04
+
+Exact
+
+Minor deviation
+
+unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_ed_music_se: standard error of the coefficient for effect of music P/A on reporting external-distraction (vs all other states), Experiment 2
+
+0.087
+
+0.011
+
+0.076
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_ed_music_t: t statistic for effect of music P/A on reporting external-distraction (vs all other states), Experiment 2
+
+−3.202
+
+−3.348
+
+−3.539
+
+Minor deviation
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_med_arousal_mwed_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.233
+
+0.233
+
+0.231
+
+Exact
+
+Exact
+
+—
+
+e2_med_arousal_mwed_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.120
+
+0.121
+
+0.120
+
+Exact
+
+Exact
+
+—
+
+e2_med_arousal_mwed_ie: bootstrapped unstandardised indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.173
+
+0.173
+
+0.173
+
+Exact
+
+Exact
+
+—
+
+e2_med_arousal_mwtf_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.489
+
+0.487
+
+0.488
+
+Exact
+
+Exact
+
+—
+
+e2_med_arousal_mwtf_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.253
+
+0.256
+
+0.254
+
+Exact
+
+Exact
+
+—
+
+e2_med_arousal_mwtf_ie: bootstrapped unstandardised indirect effect, subjective arousal as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.367
+
+0.367
+
+0.367
+
+Exact
+
+Exact
+
+—
+
+e2_med_arousal_rt_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on reaction time, Experiment 2
+
+−5.855
+
+−5.853
+
+−5.837
+
+Exact
+
+Exact
+
+—
+
+e2_med_arousal_rt_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, subjective arousal as single mediator of music P/A on reaction time, Experiment 2
+
+−11.964
+
+−12.022
+
+−11.974
+
+Exact
+
+Exact
+
+—
+
+e2_med_arousal_rt_ie: bootstrapped unstandardised indirect effect, subjective arousal as single mediator of music P/A on reaction time, Experiment 2
+
+−8.699
+
+−8.699
+
+−8.699
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_mwed_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.203
+
+0.204
+
+0.200
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_mwed_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.078
+
+0.080
+
+0.078
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_mwed_ie: bootstrapped unstandardised indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.138
+
+0.138
+
+0.138
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_mwtf_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.356
+
+0.356
+
+0.356
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_mwtf_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.238
+
+0.239
+
+0.238
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_mwtf_ie: bootstrapped unstandardised indirect effect, mood valence as single mediator of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.293
+
+0.293
+
+0.293
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_rt_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on reaction time, Experiment 2
+
+−8.767
+
+−8.812
+
+−8.880
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_rt_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, mood valence as single mediator of music P/A on reaction time, Experiment 2
+
+−18.362
+
+−18.349
+
+−18.258
+
+Exact
+
+Exact
+
+—
+
+e2_med_mood_rt_ie: bootstrapped unstandardised indirect effect, mood valence as single mediator of music P/A on reaction time, Experiment 2
+
+−13.335
+
+−13.335
+
+−13.335
+
+Exact
+
+Exact
+
+—
+
+e2_mood_music_b: unstandardised coefficient for effect of music P/A on mood valence (1-5 scale), Experiment 2
+
+−0.435
+
+−0.415
+
+−0.415
+
+Minor deviation
+
+Minor deviation
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e2_mood_music_df: denominator degrees of freedom of the t test for effect of music P/A on mood valence (1-5 scale), Experiment 2
+
+916.607
+
+4541.000
+
+4541.000
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e2_mood_music_p: p value for effect of music P/A on mood valence (1-5 scale), Experiment 2
+
+< 0.001
+
+2.79e-97
+
+2.79e-97
+
+Exact
+
+Exact
+
+—
+
+e2_mood_music_se: standard error of the coefficient for effect of music P/A on mood valence (1-5 scale), Experiment 2
+
+0.031
+
+0.019
+
+0.019
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e2_mood_music_t: t statistic for effect of music P/A on mood valence (1-5 scale), Experiment 2
+
+−13.876
+
+−21.447
+
+−21.447
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The paper does not fully specify covariance or degrees of freedom, so the exact source of the difference is unknown.
+
+e2_mw_music_b: unstandardised coefficient for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 2
+
+0.741
+
+0.102
+
+0.738
+
+Material discrepancy
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_mw_music_df: denominator degrees of freedom of the t test for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 2
+
+4618
+
+4541.000
+
+4541
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_mw_music_p: p value for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 2
+
+< 0.001
+
+1.32e-20
+
+6.95e-22
+
+Exact
+
+Exact
+
+The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_mw_music_se: standard error of the coefficient for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 2
+
+0.085
+
+0.011
+
+0.076
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_mw_music_t: t statistic for effect of music P/A on reporting mind-wandering (vs all other states), Experiment 2
+
+8.709
+
+9.352
+
+9.664
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_n_participants: number of participants who completed Experiment 2; sample size shared by all focal claims
+
+77
+
+77
+
+77
+
+Exact
+
+Exact
+
+—
+
+e2_rt_music_b: unstandardised coefficient for effect of music P/A on reaction time in ms, Experiment 2
+
+8.100
+
+7.480
+
+7.480
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e2_rt_music_df: denominator degrees of freedom of the t test for effect of music P/A on reaction time in ms, Experiment 2
+
+6109.310
+
+23718.038
+
+23718.038
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e2_rt_music_p: p value for effect of music P/A on reaction time in ms, Experiment 2
+
+0.030
+
+0.017
+
+0.017
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e2_rt_music_se: standard error of the coefficient for effect of music P/A on reaction time in ms, Experiment 2
+
+3.733
+
+3.141
+
+3.141
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e2_rt_music_t: t statistic for effect of music P/A on reaction time in ms, Experiment 2
+
+2.170
+
+2.382
+
+2.382
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the printed exclusion count cannot be matched on the released records. The analysis mask and covariance specification are unknown.
+
+e2_ser_ma_mwed_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.200
+
+0.198
+
+0.199
+
+Exact
+
+Exact
+
+—
+
+e2_ser_ma_mwed_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.120
+
+0.119
+
+0.118
+
+Exact
+
+Exact
+
+—
+
+e2_ser_ma_mwed_ie: bootstrapped unstandardised indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus external-distraction balance, Experiment 2
+
+0.156
+
+0.156
+
+0.156
+
+Exact
+
+Exact
+
+—
+
+e2_ser_ma_mwtf_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.513
+
+0.511
+
+0.513
+
+Exact
+
+Exact
+
+—
+
+e2_ser_ma_mwtf_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.358
+
+0.354
+
+0.354
+
+Exact
+
+Exact
+
+—
+
+e2_ser_ma_mwtf_ie: bootstrapped unstandardised indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on the mind-wandering versus task-focus balance, Experiment 2
+
+0.429
+
+0.429
+
+0.429
+
+Exact
+
+Exact
+
+—
+
+e2_ser_ma_rt_ci_hi: upper limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on reaction time, Experiment 2
+
+−7.049
+
+−7.119
+
+−7.061
+
+Exact
+
+Exact
+
+—
+
+e2_ser_ma_rt_ci_lo: lower limit of the 95% bootstrap CI of the indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on reaction time, Experiment 2
+
+−12.638
+
+−12.683
+
+−12.708
+
+Exact
+
+Exact
+
+—
+
+e2_ser_ma_rt_ie: bootstrapped unstandardised indirect effect, serial indirect effect (mood valence first, subjective arousal second) of music P/A on reaction time, Experiment 2
+
+−9.738
+
+−9.737
+
+−9.737
+
+Minor deviation
+
+Exact
+
+unresolved: the product falls just outside the printed rounding interval. The independent reconstructions agree numerically but use different Monte Carlo error conventions.
+
+e2_tf_music_b: unstandardised coefficient for effect of music P/A on reporting task-focus (vs all other states), Experiment 2
+
+−0.382
+
+−0.073
+
+−0.408
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_tf_music_df: denominator degrees of freedom of the t test for effect of music P/A on reporting task-focus (vs all other states), Experiment 2
+
+4618
+
+4541.000
+
+4541
+
+Minor deviation
+
+Minor deviation
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_tf_music_p: p value for effect of music P/A on reporting task-focus (vs all other states), Experiment 2
+
+< 0.001
+
+4.13e-09
+
+1.6e-09
+
+Exact
+
+Exact
+
+The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_tf_music_se: standard error of the coefficient for effect of music P/A on reporting task-focus (vs all other states), Experiment 2
+
+0.078
+
+0.012
+
+0.068
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+e2_tf_music_t: t statistic for effect of music P/A on reporting task-focus (vs all other states), Experiment 2
+
+−4.898
+
+−5.890
+
+−6.047
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the binary link, estimation method and test convention unspecified.; unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees of freedom. The paper does not identify its estimation procedure.; The concordance engine rejects different method identifiers. The Gaussian probability model uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+
+rt_excluded_points: total number of RT data points excluded as below 100 ms or above 5000 ms (experiment split not stated)
+
+1084
+
+333
+
+333
+
+Material discrepancy
+
+Material discrepancy
+
+unresolved: neither go-only nor all recorded times give the printed exclusion count at the stated thresholds. No exclusion flags were released.
+
+C. Full Results and Operational Specifications of Registered Checks
+
+Table S 10 presents every comparison in every registered check (T1-01 through T1-09), alongside the computed or pre-registered judgement label. Table S 11 reports the paired mood-first minus alertness-first serial contrasts (row bootstrap, pooled participant bootstrap, and within-person participant bootstrap) beside the arousal-first serial indirect effects (T1-05 Family a). Table S 12 reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (T1-07). 
+
+All analyses executed in R 4.6.1 with pinned packages (env/packages.json). Bootstrap resampling used Mersenne-Twister, Inversion, and Rejection, with index matrices pre-generated serially before parallel fitting (participant seeds 20260601 and 20260602; row seeds 20260611–20260613 and 20260621–20260623; 5,000 draws; 95% type-7 percentile limits). Every mixed model in T1-01, T1-02, and T1-06 passed its convergence gate on the first optimiser (bobyqa); the uncorrelated-slope fallback F1 in T1-01 was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept (1 | order) in e2_mw, e1_ed, e1_mood, e1_arousal, and baseline e2_rt. Every path model in T1-03, T1-04, T1-05, and T1-09 recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via seed + 100 whenever a voting cell’s nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in T1-09 triggered extension (e2_arousal_rt initial 5,000-draw lower limit 0.0878 versus 0.2570), yielding 7.10, 95% CI [0.32, 15.96] ms at 20,000 draws. Under the sparse-level count rule in T1-09, only e2_arousal_mwed required merging (rating level 5 merged into level 4). In T1-06, log reaction time and response speed (1,000/RT) were mapped onto milliseconds using exact monotone transforms anchored at each experiment’s music-absent geometric mean (485.38 and 492.00 ms) and harmonic mean (457.37 and 466.02 ms). In T1-01, the non-voting leave-one-participant-out jackknife confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction ([0.057, 0.824]). In T1-02, companion models combining by-participant random music slopes with the fixed period term matched T1-01 across every outcome (e.g., Experiment 1 task-focus 0.290, 95% CI [−0.061, 0.640]). 
+
+Table S 10: Complete comparison table for every cell in every registered check (T1-01 through T1-09).
+
+Check
+
+Comparison
+
+Primary recode anchor
+
+Alternative
+
+Evidence
+
+Label
+
+Basis
+
+T1-01-C1
+
+e1 mw
+
+0.41 [0.28, 0.53]
+
+0.80 [0.39, 1.21]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1
+
+e1 tf
+
+0.19 [0.08, 0.31]
+
+0.28 [−0.07, 0.64]
+
+primary
+
+indeterminate
+
+computed
+
+T1-01-C1
+
+e2 mw
+
+0.74 [0.58, 0.90]
+
+0.86 [0.43, 1.29]
+
+primary
+
+holds
+
+computed
+
+T1-01-C1
+
+e2 tf
+
+0.41 [0.27, 0.54]
+
+0.42 [0.02, 0.83]
+
+primary
+
+holds
+
+computed
+
+T1-01-C2
+
+e1 rt
+
+7.57 [1.40, 13.74]
+
+7.34 [−23.04, 37.73]
+
+primary
+
+indeterminate
+
+computed
+
+T1-01-C2
+
+e1 ed
+
+0.44 [0.29, 0.59]
+
+0.35 [0.00, 0.70]
+
+primary
+
+indeterminate
+
+computed
+
+T1-01-C2
+
+e2 rt
+
+7.45 [1.29, 13.62]
+
+7.49 [−15.68, 30.67]
+
+primary
+
+indeterminate
+
+computed
+
+T1-01-C2
+
+e2 ed
+
+0.27 [0.11, 0.43]
+
+0.13 [−0.33, 0.60]
+
+primary
+
+indeterminate
+
+computed
+
+T1-01-C3
+
+e1 mood
+
+0.48 [0.44, 0.51]
+
+0.48 [0.33, 0.62]
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+e1 arousal
+
+0.19 [0.15, 0.22]
+
+0.19 [0.06, 0.32]
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+e2 mood
+
+0.42 [0.38, 0.45]
+
+0.42 [0.26, 0.57]
+
+primary
+
+holds
+
+computed
+
+T1-01-C3
+
+e2 arousal
+
+0.20 [0.16, 0.25]
+
+0.20 [0.07, 0.33]
+
+primary
+
+holds
+
+computed
+
+T1-02-C1
+
+e1 mw
+
+0.41 [0.28, 0.53]
+
+0.40 [0.27, 0.53]
+
+primary
+
+holds
+
+computed
+
+T1-02-C1
+
+e1 tf
+
+0.19 [0.08, 0.31]
+
+0.19 [0.08, 0.31]
+
+primary
+
+holds
+
+computed
+
+T1-02-C1
+
+e2 mw
+
+0.74 [0.58, 0.90]
+
+0.74 [0.58, 0.90]
+
+primary
+
+holds
+
+computed
+
+T1-02-C1
+
+e2 tf
+
+0.41 [0.27, 0.54]
+
+0.40 [0.27, 0.54]
+
+primary
+
+holds
+
+computed
+
+T1-02-C2
+
+e1 rt
+
+7.57 [1.40, 13.74]
+
+8.03 [1.86, 14.21]
+
+primary
+
+holds
+
+computed
+
+T1-02-C2
+
+e1 ed
+
+0.44 [0.29, 0.59]
+
+0.44 [0.29, 0.59]
+
+primary
+
+holds
+
+computed
+
+T1-02-C2
+
+e2 rt
+
+7.45 [1.29, 13.62]
+
+7.80 [1.64, 13.96]
+
+primary
+
+holds
+
+computed
+
+T1-02-C2
+
+e2 ed
+
+0.27 [0.11, 0.43]
+
+0.29 [0.13, 0.46]
+
+primary
+
+holds
+
+computed
+
+T1-02-C3
+
+e1 mood
+
+0.48 [0.44, 0.51]
+
+0.48 [0.44, 0.51]
+
+primary
+
+holds
+
+computed
+
+T1-02-C3
+
+e1 arousal
+
+0.19 [0.15, 0.22]
+
+0.19 [0.15, 0.23]
+
+primary
+
+holds
+
+computed
+
+T1-02-C3
+
+e2 mood
+
+0.42 [0.38, 0.45]
+
+0.41 [0.38, 0.45]
+
+primary
+
+holds
+
+computed
+
+T1-02-C3
+
+e2 arousal
+
+0.20 [0.16, 0.25]
+
+0.20 [0.16, 0.24]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3
+
+e1 mood mwtf
+
+0.18 [0.15, 0.21]
+
+0.18 [0.10, 0.28]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3
+
+e1 mood mwed
+
+0.06 [0.02, 0.11]
+
+0.06 [−0.06, 0.20]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C3
+
+e1 mood rt
+
+10.30 [5.33, 15.67]
+
+10.30 [−3.56, 27.39]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C3
+
+e1 arousal mwtf
+
+0.19 [0.12, 0.26]
+
+0.19 [0.04, 0.34]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3
+
+e1 arousal mwed
+
+0.02 [0.01, 0.03]
+
+0.02 [−0.01, 0.07]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C3
+
+e1 arousal rt
+
+5.30 [3.17, 7.72]
+
+5.30 [0.53, 12.53]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3
+
+e2 mood mwtf
+
+0.29 [0.24, 0.35]
+
+0.29 [0.15, 0.47]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3
+
+e2 mood mwed
+
+0.14 [0.08, 0.20]
+
+0.14 [−0.01, 0.32]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C3
+
+e2 mood rt
+
+13.33 [8.86, 18.31]
+
+13.33 [4.52, 24.46]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3
+
+e2 arousal mwtf
+
+0.37 [0.26, 0.49]
+
+0.37 [0.13, 0.66]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3
+
+e2 arousal mwed
+
+0.17 [0.12, 0.23]
+
+0.17 [0.07, 0.33]
+
+primary
+
+holds
+
+computed
+
+T1-03-C3
+
+e2 arousal rt
+
+8.70 [5.77, 12.03]
+
+8.70 [3.14, 15.92]
+
+primary
+
+holds
+
+computed
+
+T1-03-C4
+
+e1 ser ma mwtf
+
+0.32 [0.27, 0.37]
+
+0.32 [0.19, 0.47]
+
+primary
+
+holds
+
+computed
+
+T1-03-C4
+
+e1 ser ma mwed
+
+0.04 [0.01, 0.07]
+
+0.04 [−0.04, 0.13]
+
+primary
+
+indeterminate
+
+computed
+
+T1-03-C4
+
+e1 ser ma rt
+
+8.42 [5.69, 11.45]
+
+8.42 [2.27, 15.65]
+
+primary
+
+holds
+
+computed
+
+T1-03-C4
+
+e2 ser ma mwtf
+
+0.43 [0.36, 0.51]
+
+0.43 [0.24, 0.70]
+
+primary
+
+holds
+
+computed
+
+T1-03-C4
+
+e2 ser ma mwed
+
+0.16 [0.12, 0.20]
+
+0.16 [0.07, 0.29]
+
+primary
+
+holds
+
+computed
+
+T1-03-C4
+
+e2 ser ma rt
+
+9.74 [7.10, 12.75]
+
+9.74 [4.14, 16.72]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e1 mood mwtf
+
+0.18 [0.15, 0.21]
+
+0.16 [0.09, 0.26]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e1 mood mwed
+
+0.06 [0.02, 0.11]
+
+0.02 [−0.09, 0.11]
+
+primary
+
+indeterminate
+
+computed
+
+T1-04-C3
+
+e1 mood rt
+
+10.30 [5.33, 15.67]
+
+10.07 [2.64, 18.59]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e1 arousal mwtf
+
+0.19 [0.12, 0.26]
+
+0.23 [0.07, 0.40]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e1 arousal mwed
+
+0.02 [0.01, 0.03]
+
+0.04 [0.00, 0.10]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e1 arousal rt
+
+5.30 [3.17, 7.72]
+
+8.89 [2.63, 17.40]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e2 mood mwtf
+
+0.29 [0.24, 0.35]
+
+0.19 [0.09, 0.33]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e2 mood mwed
+
+0.14 [0.08, 0.20]
+
+0.17 [0.05, 0.31]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e2 mood rt
+
+13.33 [8.86, 18.31]
+
+14.12 [7.58, 21.73]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e2 arousal mwtf
+
+0.37 [0.26, 0.49]
+
+0.41 [0.20, 0.67]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e2 arousal mwed
+
+0.17 [0.12, 0.23]
+
+0.16 [0.06, 0.29]
+
+primary
+
+holds
+
+computed
+
+T1-04-C3
+
+e2 arousal rt
+
+8.70 [5.77, 12.03]
+
+9.78 [4.25, 15.79]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+e1 ser ma mwtf
+
+0.32 [0.27, 0.37]
+
+0.24 [0.15, 0.36]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+e1 ser ma mwed
+
+0.04 [0.01, 0.07]
+
+0.06 [0.03, 0.11]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+e1 ser ma rt
+
+8.42 [5.69, 11.45]
+
+10.08 [5.69, 15.60]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+e2 ser ma mwtf
+
+0.43 [0.36, 0.51]
+
+0.27 [0.15, 0.45]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+e2 ser ma mwed
+
+0.16 [0.12, 0.20]
+
+0.14 [0.07, 0.25]
+
+primary
+
+holds
+
+computed
+
+T1-04-C4
+
+e2 ser ma rt
+
+9.74 [7.10, 12.75]
+
+7.64 [4.44, 11.52]
+
+primary
+
+holds
+
+computed
+
+T1-05-C4
+
+e1 order mwtf
+
+0.35 [0.29, 0.41]
+
+0.35 [0.20, 0.52]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C4
+
+e1 order mwed
+
+0.04 [0.01, 0.07]
+
+0.04 [−0.05, 0.14]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C4
+
+e1 order rt
+
+8.05 [4.72, 11.80]
+
+8.05 [1.31, 16.61]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C4
+
+e2 order mwtf
+
+0.44 [0.36, 0.53]
+
+0.44 [0.24, 0.75]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C4
+
+e2 order mwed
+
+0.16 [0.11, 0.21]
+
+0.16 [0.06, 0.31]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C4
+
+e2 order rt
+
+8.96 [5.73, 12.55]
+
+8.96 [2.53, 16.37]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C4
+
+e1 crosslag
+
+—
+
+0.06 [0.01, 0.10]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C4
+
+e2 crosslag
+
+—
+
+0.07 [0.00, 0.12]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C3
+
+e1 lag mood mwtf
+
+—
+
+−0.01 [−0.12, 0.11]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e1 lag mood mwed
+
+—
+
+0.09 [−0.10, 0.26]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e1 lag mood rt
+
+—
+
+−9.03 [−22.54, 3.71]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e1 lag arousal mwtf
+
+—
+
+−0.01 [−0.14, 0.11]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e1 lag arousal mwed
+
+—
+
+0.04 [−0.09, 0.17]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e1 lag arousal rt
+
+—
+
+3.23 [−7.49, 15.43]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e2 lag mood mwtf
+
+—
+
+0.15 [0.01, 0.32]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C3
+
+e2 lag mood mwed
+
+—
+
+0.14 [−0.03, 0.32]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e2 lag mood rt
+
+—
+
+15.93 [0.84, 30.64]
+
+primary
+
+holds
+
+judgement
+
+T1-05-C3
+
+e2 lag arousal mwtf
+
+—
+
+−0.01 [−0.23, 0.20]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e2 lag arousal mwed
+
+—
+
+0.14 [−0.03, 0.31]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-05-C3
+
+e2 lag arousal rt
+
+—
+
+15.11 [3.87, 28.49]
+
+primary
+
+holds
+
+judgement
+
+T1-06-C2
+
+e1 rt cap5000
+
+7.57 [1.40, 13.74]
+
+13.64 [6.11, 21.17]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2
+
+e1 rt cut3000
+
+7.57 [1.40, 13.74]
+
+3.65 [−1.09, 8.39]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-06-C2
+
+e1 rt cut2000
+
+7.57 [1.40, 13.74]
+
+1.33 [−2.42, 5.08]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-06-C2
+
+e1 rt log
+
+7.57 [1.40, 13.74]
+
+3.18 [−0.04, 6.39]
+
+primary
+
+weakened_uncertain
+
+computed
+
+T1-06-C2
+
+e1 rt speed
+
+7.57 [1.40, 13.74]
+
+0.64 [−2.11, 3.37]
+
+primary
+
+does_not_hold
+
+computed
+
+T1-06-C2
+
+e1 rt allresp
+
+7.57 [1.40, 13.74]
+
+8.77 [2.77, 14.78]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2
+
+e2 rt cap5000
+
+7.45 [1.29, 13.62]
+
+7.10 [0.42, 13.79]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2
+
+e2 rt cut3000
+
+7.45 [1.29, 13.62]
+
+7.28 [2.15, 12.42]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2
+
+e2 rt cut2000
+
+7.45 [1.29, 13.62]
+
+6.50 [2.00, 11.00]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2
+
+e2 rt log
+
+7.45 [1.29, 13.62]
+
+5.66 [1.99, 9.29]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2
+
+e2 rt speed
+
+7.45 [1.29, 13.62]
+
+4.04 [0.94, 7.08]
+
+primary
+
+holds
+
+computed
+
+T1-06-C2
+
+e2 rt allresp
+
+7.45 [1.29, 13.62]
+
+8.11 [2.19, 14.03]
+
+primary
+
+holds
+
+computed
+
+T1-07-C2
+
+e1 ed le1
+
+0.44 [0.29, 0.59]
+
+0.01 [−0.02, 0.04]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C2
+
+e1 ed le2
+
+0.44 [0.29, 0.59]
+
+0.01 [−0.03, 0.05]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C2
+
+e1 ed le3
+
+0.44 [0.29, 0.59]
+
+0.03 [−0.02, 0.09]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C2
+
+e1 ed le4
+
+0.44 [0.29, 0.59]
+
+0.04 [−0.02, 0.10]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C2
+
+e2 ed le1
+
+0.27 [0.11, 0.43]
+
+0.00 [−0.02, 0.01]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C2
+
+e2 ed le2
+
+0.27 [0.11, 0.43]
+
+0.00 [−0.06, 0.05]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C2
+
+e2 ed le3
+
+0.27 [0.11, 0.43]
+
+0.03 [−0.04, 0.10]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-07-C2
+
+e2 ed le4
+
+0.27 [0.11, 0.43]
+
+0.03 [−0.04, 0.11]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C1
+
+e1 p1 mw
+
+0.41 [0.28, 0.53]
+
+0.02 [−0.08, 0.11]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C1
+
+e1 p1 tf
+
+0.19 [0.08, 0.31]
+
+−0.04 [−0.14, 0.06]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C1
+
+e2 p1 mw
+
+0.74 [0.58, 0.90]
+
+0.09 [−0.02, 0.20]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C1
+
+e2 p1 tf
+
+0.41 [0.27, 0.54]
+
+−0.05 [−0.18, 0.07]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C2
+
+e1 p1 rt
+
+7.57 [1.40, 13.74]
+
+50.06 [−30.35, 130.47]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C2
+
+e1 p1 ed
+
+0.44 [0.29, 0.59]
+
+0.06 [0.00, 0.13]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C2
+
+e2 p1 rt
+
+7.45 [1.29, 13.62]
+
+−15.97 [−62.37, 30.44]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C2
+
+e2 p1 ed
+
+0.27 [0.11, 0.43]
+
+0.13 [0.05, 0.21]
+
+primary
+
+holds
+
+judgement
+
+T1-08-C3
+
+e1 p1 mood
+
+0.48 [0.44, 0.51]
+
+0.45 [0.13, 0.77]
+
+primary
+
+holds
+
+judgement
+
+T1-08-C3
+
+e1 p1 arousal
+
+0.19 [0.15, 0.22]
+
+0.06 [−0.29, 0.41]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C3
+
+e2 p1 mood
+
+0.42 [0.38, 0.45]
+
+0.25 [−0.03, 0.53]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-08-C3
+
+e2 p1 arousal
+
+0.20 [0.16, 0.25]
+
+−0.11 [−0.45, 0.22]
+
+primary
+
+indeterminate
+
+judgement
+
+T1-09-C3
+
+e1 mood mwtf
+
+0.18 [0.15, 0.21]
+
+0.19 [0.10, 0.30]
+
+primary
+
+holds
+
+computed
+
+T1-09-C3
+
+e1 mood mwed
+
+0.06 [0.02, 0.11]
+
+0.08 [−0.06, 0.22]
+
+primary
+
+indeterminate
+
+computed
+
+T1-09-C3
+
+e1 mood rt
+
+10.30 [5.33, 15.67]
+
+10.16 [−5.44, 29.09]
+
+primary
+
+indeterminate
+
+computed
+
+T1-09-C3
+
+e1 arousal mwtf
+
+0.19 [0.12, 0.26]
+
+0.19 [0.03, 0.36]
+
+primary
+
+holds
+
+computed
+
+T1-09-C3
+
+e1 arousal mwed
+
+0.02 [0.01, 0.03]
+
+0.01 [−0.07, 0.08]
+
+primary
+
+indeterminate
+
+computed
+
+T1-09-C3
+
+e1 arousal rt
+
+5.30 [3.17, 7.72]
+
+4.90 [−1.12, 13.31]
+
+primary
+
+indeterminate
+
+computed
+
+T1-09-C3
+
+e2 mood mwtf
+
+0.29 [0.24, 0.36]
+
+0.26 [0.13, 0.42]
+
+primary
+
+holds
+
+computed
+
+T1-09-C3
+
+e2 mood mwed
+
+0.14 [0.08, 0.20]
+
+0.12 [−0.03, 0.31]
+
+primary
+
+indeterminate
+
+computed
+
+T1-09-C3
+
+e2 mood rt
+
+13.33 [8.82, 18.32]
+
+12.65 [3.81, 24.71]
+
+primary
+
+holds
+
+computed
+
+T1-09-C3
+
+e2 arousal mwtf
+
+0.37 [0.26, 0.49]
+
+0.32 [0.10, 0.67]
+
+primary
+
+holds
+
+computed
+
+T1-09-C3
+
+e2 arousal mwed
+
+0.17 [0.12, 0.23]
+
+0.19 [0.06, 0.35]
+
+primary
+
+holds
+
+computed
+
+T1-09-C3
+
+e2 arousal rt
+
+8.70 [5.83, 11.95]
+
+7.10 [0.32, 15.96]
+
+primary
+
+holds
+
+computed
+
+Table S 11: Paired serial-order contrasts (mood-first minus alertness-first) and arousal-first serial indirect effects (T1-05).
+
+Outcome
+
+Unit
+
+Row bootstrap (anchor)
+
+Participant bootstrap (pooled)
+
+Participant bootstrap (within-person)
+
+Arousal-first serial IE
+
+Exp 1: mind-wandering vs task-focus
+
+Log-odds
+
+0.348 [0.288, 0.411]
+
+0.348 [0.200, 0.515]
+
+0.251 [0.150, 0.372]
+
+−0.028 [−0.064, −0.003]
+
+Exp 1: mind-wandering vs distraction
+
+Log-odds
+
+0.038 [0.005, 0.070]
+
+0.038 [−0.053, 0.145]
+
+0.069 [0.029, 0.121]
+
+0.002 [−0.020, 0.024]
+
+Exp 1: reaction time (ms)
+
+ms
+
+8.05 [4.72, 11.80]
+
+8.05 [1.31, 16.61]
+
+10.08 [5.57, 15.83]
+
+0.37 [−3.06, 3.71]
+
+Exp 2: mind-wandering vs task-focus
+
+Log-odds
+
+0.442 [0.363, 0.532]
+
+0.442 [0.241, 0.747]
+
+0.274 [0.153, 0.457]
+
+−0.013 [−0.064, 0.016]
+
+Exp 2: mind-wandering vs distraction
+
+Log-odds
+
+0.158 [0.115, 0.207]
+
+0.158 [0.059, 0.306]
+
+0.134 [0.060, 0.254]
+
+−0.002 [−0.042, 0.029]
+
+Exp 2: reaction time (ms)
+
+ms
+
+8.96 [5.73, 12.55]
+
+8.96 [2.53, 16.37]
+
+6.45 [3.22, 10.39]
+
+0.78 [−1.00, 3.03]
+
+Table S 12: Paired participant differences in external distraction by alertness cutpoint (T1-07, 99.5% simultaneous Bonferroni intervals). 
+
+Alertness cutpoint
+
+Exp 1 cumulative diff. (99.5% CI)
+
+Exp 1 level k only
+
+Exp 2 cumulative diff. (99.5% CI)
+
+Exp 2 level k only
+
+Alertness <= 1
+
+0.008 [−0.022, 0.038]
+
+0.008
+
+−0.005 [−0.024, 0.014]
+
+−0.005
+
+Alertness <= 2
+
+0.010 [−0.034, 0.054]
+
+0.002
+
+−0.004 [−0.062, 0.054]
+
+0.001
+
+Alertness <= 3
+
+0.031 [−0.023, 0.086]
+
+0.022
+
+0.028 [−0.044, 0.099]
+
+0.032
+
+Alertness <= 4
+
+0.043 [−0.015, 0.101]
+
+0.011
+
+0.035 [−0.040, 0.109]
+
+0.007
+
+Total ED (<= 5)
+
+0.047 [−0.012, 0.107]
+
+0.005
+
+0.035 [−0.041, 0.112]
+
+0.001
+
+D. Retrospective Diagnostics
+
+Two post-registration diagnostics (T2-01 and T2-02) were registered after baseline concordance and before executing Tier 1 checks (protocol/tier2_tickets.md). Neither diagnostic alters any registered verdict. Table S 13 summarises both tickets. Table S 14 isolates the effect of adding centred within-condition time-on-task and compares Laplace logit, Gaussian restricted maximum likelihood, and logit penalised quasi-likelihood on the six binary attentional-state outcomes (T2-01), confirming that adding time-on-task changes log-odds estimates by at most 0.013 and that the 30 differences between our two reconstructions reflect solely the Gaussian versus PQL estimation family. Table S 15 reports the retrospective decomposition of probe-row reaction times prompted by post-lock external candidate PX-03 (T2-02): direct and indirect point estimates carry opposite signs only in Experiment 1, and every direct 95% interval spans zero widely. 
+
+Table S 13: Retrospective diagnostic tickets opened after registration.
+
+Ticket
+
+Trigger
+
+Question
+
+Status
+
+Finding
+
+T2-01
+
+The independent reconstructions used different methods for binary outcomes.
+
+Do estimator choices reproduce the divergence on the same timed design?
+
+confirmed
+
+Changing the estimation method on the timed design reproduces the two binary reconstructions on their respective scales.
+
+T2-02
+
+Printed mood indirect effects exceed the mixed-model RT contrasts in magnitude.
+
+How do direct and indirect components combine on the same probe rows?
+
+confirmed
+
+The direct and summed indirect point estimates oppose each other only in the first experiment, and every direct interval includes zero.
+
+Table S 14: Sensitivity of binary attentional-state contrasts to time-on-task and estimation family (T2-01, retrospective).
+
+Outcome
+
+Logit no time (glmer)
+
+Logit with time (glmer)
+
+Gaussian with time (lmer)
+
+Logit PQL with time (glmmPQL)
+
+Exp 1: mind-wandering
+
+0.408 [0.283, 0.533]
+
+0.421 [0.294, 0.548]
+
+0.064 [0.045, 0.083]
+
+0.415 [0.296, 0.534]
+
+Exp 1: task-focus
+
+−0.194 [−0.309, −0.080]
+
+−0.201 [−0.317, −0.085]
+
+−0.036 [−0.057, −0.015]
+
+−0.198 [−0.310, −0.086]
+
+Exp 1: external distraction
+
+−0.441 [−0.591, −0.290]
+
+−0.441 [−0.592, −0.291]
+
+−0.047 [−0.064, −0.031]
+
+−0.436 [−0.575, −0.296]
+
+Exp 2: mind-wandering
+
+0.740 [0.583, 0.898]
+
+0.749 [0.590, 0.907]
+
+0.102 [0.081, 0.123]
+
+0.738 [0.588, 0.887]
+
+Exp 2: task-focus
+
+−0.406 [−0.543, −0.270]
+
+−0.415 [−0.553, −0.277]
+
+−0.073 [−0.097, −0.049]
+
+−0.408 [−0.541, −0.276]
+
+Exp 2: external distraction
+
+−0.273 [−0.434, −0.113]
+
+−0.274 [−0.435, −0.113]
+
+−0.036 [−0.056, −0.015]
+
+−0.270 [−0.420, −0.121]
+
+Table S 15: Probe-row decomposition of direct and indirect reaction-time effects on eligible go trials (T2-02, retrospective, from PX-03). 
+
+Component
+
+Experiment 1 (ms, 95% CI)
+
+Experiment 2 (ms, 95% CI)
+
+All-go mixed-model contrast (reference)
+
+−7.57 [−13.74, −1.40]
+
+−7.45 [−13.62, −1.29]
+
+Probe-row total (music minus absent)
+
+−3.69 [−40.23, 26.70]
+
+−13.57 [−43.64, 14.82]
+
+Simple mood model: direct effect
+
+6.61 [−35.41, 42.24]
+
+−0.24 [−29.81, 28.76]
+
+Simple mood model: indirect via mood
+
+−10.30 [−27.39, 3.56]
+
+−13.33 [−24.46, −4.52]
+
+Simple alertness model: direct effect
+
+1.61 [−33.41, 30.86]
+
+−4.87 [−33.98, 22.54]
+
+Simple alertness model: indirect via alertness
+
+−5.30 [−12.53, −0.53]
+
+−8.70 [−15.92, −3.14]
+
+Serial model: direct effect
+
+3.12 [−39.26, 39.01]
+
+−2.05 [−31.93, 26.85]
+
+Serial model: indirect via mood only
+
+−1.88 [−17.98, 12.78]
+
+−3.60 [−13.10, 4.27]
+
+Serial model: indirect via alertness only
+
+3.50 [0.25, 7.83]
+
+1.82 [−2.04, 6.44]
+
+Serial model: indirect via mood then alertness
+
+−8.42 [−15.65, −2.27]
+
+−9.74 [−16.72, −4.14]
+
+Serial model: summed indirect effect
+
+−6.80 [−23.39, 6.75]
+
+−11.52 [−22.39, −2.82]
+
+E. External Review Audit, Proposals Not Run, and Dissent
+
+An independent paper-only external review (ReviScope 0.5.0a1, social psychology profile, status partial) was run online before registration and audited via its complete tool-call log (1,015 recorded calls, zero incomplete). The independent blinding auditor verified that shared upstream stages had zero exposure to the Open Science Framework deposit, study data, or prior critiques, whereas verification batches for three methodological findings retrieved the public Open Science Framework API folder and file listings (names and byte sizes) without downloading any workbook contents or inspecting critiques. Accordingly, six findings audited as outcome-blind (X-01 through X-06) entered the pre-lock planning packet, while the three data-aware findings (PX-01 through PX-03) were quarantined from registration and triaged post-lock in Step 4A (where PX-01 and PX-02 were already covered by registered checks and PX-03 opened T2-02). Pre-registration literature screening (intake/prior_knowledge.md, available pre-lock; blind_to_prior disabled) identified only an author correction to a URL and acknowledgements (Kiss & Linnell, 2024a) and no empirical critique or replication, so all nine registered checks are outcome-blind. 
+
+Table S 16 summarises the routing and disposition of all nine external candidates. Table S 17 attributes each registered check to its revealed blinded planning memos and external candidates, Table S 18 lists proposals considered and not run, and Table S 19 records planning disagreements and their resolutions.
+
+Table S 16: External paper-only review (ReviScope) blinding audit routing and candidate dispositions.
+
+Candidate
+
+Routing
+
+Audited status
+
+Disposition
+
+X-01
+
+Pre-lock planning packet
+
+outcome blind
+
+Carried as unresolved construct limit on C2 and scope wording on C1
+
+X-02
+
+Pre-lock planning packet
+
+outcome blind
+
+Covered by T1-03 (bootstrap unit), T1-04 (within-person), and unresolved selection limit
+
+X-03
+
+Pre-lock planning packet
+
+outcome blind
+
+Covered by T1-06 (RT tail, ceilings, scale, trial type) and exclusion tabulation
+
+X-04
+
+Pre-lock planning packet
+
+outcome blind
+
+Not run (concerns secondary claim SC1 descriptives; no-go counts tabulated in T1-06)
+
+X-05
+
+Pre-lock planning packet
+
+outcome blind
+
+Not run as separate check (no established alternative floor; 100 to <200 ms tabulated in T1-06)
+
+X-06
+
+Pre-lock planning packet
+
+outcome blind
+
+Adopted as registered core check T1-09 (rating categories in simple paths)
+
+PX-01
+
+Post-lock diagnostic triage
+
+data aware
+
+Routed post-lock; already covered by T1-02 (period/sequence) and T1-08 (first session)
+
+PX-02
+
+Post-lock diagnostic triage
+
+data aware
+
+Routed post-lock; already covered by T1-03 (reverse-order products) and T1-05 (order contrast)
+
+PX-03
+
+Post-lock diagnostic triage
+
+data aware
+
+Routed post-lock; opened retrospective diagnostic T2-02 (probe-row RT decomposition)
+
+Table S 17: Provenance and blinding status of each registered check, revealing blinded memo models.
+
+Check
+
+Proposed in
+
+Blinding
+
+T1-01
+
+Memo A (gpt-6.3-astra, data); Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-02
+
+Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-03
+
+Memo A (gpt-6.3-astra, data); Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-04
+
+Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-05
+
+Memo A (gpt-6.3-astra, data); Memo B (claude-opus-5-5, inference); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-06
+
+Memo A (gpt-6.3-astra, data); Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-07
+
+Memo A (gpt-6.3-astra, data)
+
+outcome blind
+
+T1-08
+
+Memo C (gemini-4-neon, design)
+
+outcome blind
+
+T1-09
+
+X-06
+
+outcome blind
+
+Table S 18: Proposals considered during planning and not run.
+
+Proposal
+
+Reason not run
+
+X-01: probe categories do not establish an internal-to-external shift of attention
+
+A limit the data cannot test: the probe wording cannot separate hearing the music from distraction by the surroundings and no released item distinguishes them; carried as an unresolved threat on C2 and as scope wording for C1.
+
+X-02: outcome definition, unit and denominator of the attentional-state mediations
+
+Already covered by the memos: resampling unit in T1-03, within- versus between-person association in T1-04, outcome-selected rows carried as an unresolved threat on C3 and C4; outcome coding fixed prospectively in the plan; a redefinition over all probes would change the estimand.
+
+X-03: reaction-time trial eligibility and trimming
+
+Already covered by the memos: T1-06 contains the long-lapse, ceiling, scale and trial-type cells and the exclusion tabulation; the pairing of reaction time with probes is fixed prospectively in the plan.
+
+X-04: Experiment 2 false-alarm means and SDs do not reconcile with a binary outcome
+
+Cut: it concerns descriptives of a secondary claim (SC1) that are not targets, and fails the flip test for every focal claim; T1-06’s tabulation shows no-go trials with a recorded time by condition without a verdict.
+
+X-05: sensitivity of the reaction-time effect to anticipatory responses just above the 100 ms floor
+
+Cut as a check: the candidate names no alternative floor, nothing in the paper or schema fixes one, the shortlist cut a 150 ms floor for the same reason, and display-onset and key timestamps are unreleased; T1-06’s tabulation reports responses from 100 to under 200 ms by condition.
+
+Memo A check 2: all-probe mediator equations
+
+The hybrid product takes one path from all probes and the other from an outcome-selected subset, so it is an indirect effect for no population; threat carried as unresolved, with a descriptive table of subset versus all-probe slopes kept in T1-03.
+
+Memo C check 2: differential-carryover pre-test (participant sums on sequence)
+
+A low-powered between-participant test whose non-significance would be read as absence without a margin; carryover is aliased with treatment-by-period interaction in two periods.
+
+Memo C check 1: fixed sequence term
+
+Sequence is constant within a person and absorbed by the participant intercept; it cannot move the within-person contrast.
+
+Memo C check 1: marginal risk-difference scale for binary cells
+
+Changes the comparison scale on both sides and adds a simulation layer for a directional claim printed as conditional coefficients.
+
+Memo C check 4: lag-2 serial products and cross-block lags
+
+A product of three lagged slopes over about 100 s is expected near zero under either account and cannot discriminate; cross-block lags span breaks of unknown length.
+
+Memo C check 5: 150 ms floor cell and maximal-model companion fits
+
+No evidence singles out 150 ms; the companion fits combine two changes.
+
+Ordinal models for the main effects of the ratings, a multinomial state model and response-quality screens
+
+With |t| of at least 6.2 and endpoint shares of 5% to 15% a flip is implausible; any response-quality screen conditions on post-treatment answers.
+
+Equivalence or Bayes-factor tests for the arousal-first serial nulls, Experiment 1 false alarms, Experiment 2 mind-blanking and the training interaction
+
+No informed smallest effect of interest or defended prior exists on these scales, so these absence statements stay untested.
+
+Experiment-by-music test for false alarms (SC1)
+
+Bears on a secondary claim only; the cohorts differ in eligibility, so a pooled interaction would not identify moderation by noise.
+
+Time-on-task covariate as a check
+
+The covariate is balanced across conditions by design and cannot move the contrast materially; the variant is reported under reproduction.
+
+Table S 19: Recorded methodological disagreements during plan synthesis and their resolutions.
+
+Disagreement
+
+Resolution
+
+Standing of T1-01: memos B and C argue correction, memo A equally defensible because the full covariance specification is undocumented.
+
+Correction, scoped to the random-effects structure the paper states; choice B1 records what reproduction evidence would withdraw the position.
+
+Scale of T1-01’s binary cells: memo B conditional log-odds, memo C marginal risk differences.
+
+Conditional log-odds; the scale shift from adding a slope variance is recorded as inseparable from the declared change.
+
+T1-01 when the slope model fails its gate: memo B uncorrelated slopes then infeasible, memo C a participant-period paired regression.
+
+Memo B; the paired regression changes the scale of the binary cells. A singular fit is a valid result, not a gate failure.
+
+Standing of T1-02: memo B equally defensible, memo C correction as part of a bundle.
+
+Equally defensible, given near-balanced sequences.
+
+Whether the row bootstrap was the original procedure (T1-03): all three give correction; memo A scopes it because the unit is not printed.
+
+Correction with memo A’s scope: it applies to the row procedure as reconstructed.
+
+Standing and relation of T1-04: memo C correction and core; memo B correction proposed with equally defensible or changed estimand as alternatives; memo A an untested limit.
+
+Equally defensible, same estimand, core.
+
+Logic of C4: memo C puts a positive order contrast in the core leg; memos A and B keep the core leg to the six mood-first products.
+
+Memos A and B; the registered logic is the significance pattern, and the order contrast is diagnostic in T1-05.
+
+Orientation of path products: memo A by the claimed direction, memo B so that the anchor rerun is positive.
+
+Claimed direction, fixed before any result.
+
+Margin when the rerun anchor is not in the claimed direction: memo A margin zero and flagged; memos B and C silent.
+
+The executable rule applies: no benchmark exists and the cell is indeterminate.
+
+Invalid bootstrap draws: memo A requires all 5,000 valid; memos B and C tolerate up to 1% dropped and counted.
+
+Up to 1% dropped and counted, never redrawn.
+
+Time-on-task in the anchor: memo A includes it (pp. 3, 8); memos B and C omit it (per-model descriptions and printed df).
+
+Omitted from the anchor; reproduction reports the variant.
+
+Participant bootstrap stratified by sequence (memo C) or unstratified (memos A and B).
+
+Unstratified; the path models contain no sequence or period term.
+
+Adopting X-06 as a ninth, core check without any memo behind it.
+
+Adopted: the shortlist lists linear scoring as a high-consequence uncovered item for want of a single defensible product, which X-06 supplies; it is core because it is outcome-blind, same-estimand and addresses an assumption no other check touches.
+
+A reaction-time floor cell (X-05; memo C’s 150 ms cell): the external reviewer rates the concern major.
+
+Cut for want of a defensible threshold; T1-06 tabulates near-floor responses by condition.
+
+F. Environment, AI Roles, and CRediT Contributions
+
+Computations ran on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 CPU cores, 15.5 GiB RAM) using R 4.6.1, Python 3.13.15, Quarto 1.10.18, and Typst typst. Table S 20 records pipeline stage progress as of manuscript drafting, Table S 21 lists every AI model, provider, effort setting, and CRediT role across the pipeline, Table S 22 aggregates CRediT contributions by model, and Table S 23 lists the pinned R packages.
+
+Table S 20: Pipeline stage statuses at manuscript drafting.
+
+Stage
+
+Description
+
+Status
+
+Attempts
+
+S1
+
+Intake, environment and blind packet
+
+Completed
+
+1
+
+S2
+
+Blinded Tier 1 ideation, cull, audit and lock
+
+Completed
+
+1
+
+S3
+
+Computational reproduction and clean-room recode
+
+Completed
+
+1
+
+S4
+
+Tier 1 and Tier 2 execution, audit and verdicts
+
+Completed
+
+1
+
+S5
+
+Manuscript and supplement
+
+In progress (drafting)
+
+1
+
+S6
+
+Editorial review, revision and packaging
+
+Scheduled (post-draft)
+
+0
+
+S7
+
+Cold clean-room audit
+
+Scheduled (post-draft)
+
+0
+
+Table S 21: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+
+Role
+
+Provider
+
+Model
+
+Effort
+
+CRediT contribution
+
+coordinator
+
+antigravity
+
+gemini-4-neon
+
+Thought level: xhigh
+
+Project administration, Supervision
+
+2A-design
+
+antigravity
+
+gemini-4-neon
+
+Thought level: high
+
+Methodology (design and theory threats)
+
+2C
+
+antigravity
+
+gemini-4-neon
+
+Thought level: high
+
+Validation (pre-registration audit)
+
+3B
+
+antigravity
+
+gemini-4-neon
+
+Thought level: high
+
+Software, Validation (independent recode)
+
+4B
+
+antigravity
+
+gemini-4-neon
+
+Thought level: high
+
+Validation (independent analysis audit)
+
+5A
+
+antigravity
+
+gemini-4-neon
+
+Thought level: high
+
+Writing – original draft (pre-draft blueprint)
+
+5C
+
+antigravity
+
+gemini-4-neon
+
+Thought level: high
+
+Writing – original draft
+
+6B
+
+antigravity
+
+gemini-4-neon
+
+Thought level: high
+
+Writing – review & editing (accuracy revision & Claims Ledger)
+
+6E
+
+antigravity
+
+gemini-4-neon
+
+Thought level: high
+
+Data curation (release packaging)
+
+1A
+
+codex
+
+gpt-6.2-sol
+
+Reasoning effort: medium
+
+Data curation, Software (environment)
+
+3A
+
+codex
+
+gpt-6.2-sol
+
+Reasoning effort: medium
+
+Formal analysis (primary Methods-based recode)
+
+7
+
+codex
+
+gpt-6.2-sol
+
+Reasoning effort: medium
+
+Validation (cold clean-room replay)
+
+2A-data
+
+codex
+
+gpt-6.3-astra
+
+Reasoning effort: high
+
+Methodology (data-processing threats)
+
+4A
+
+codex
+
+gpt-6.3-astra
+
+Reasoning effort: high
+
+Formal analysis, Software, Visualization
+
+6A
+
+codex
+
+gpt-6.3-astra
+
+Reasoning effort: high
+
+Writing – review & editing (accuracy & spine audit)
+
+6D
+
+codex
+
+gpt-6.3-astra
+
+Reasoning effort: high
+
+Validation (diff-scoped accuracy & Claims-Ledger gate)
+
+1B
+
+claudeAgent
+
+claude-opus-5-5
+
+Effort: high
+
+Conceptualization (claims and targets)
+
+2A-inference
+
+claudeAgent
+
+claude-opus-5-5
+
+Effort: high
+
+Methodology (inference threats)
+
+2B
+
+claudeAgent
+
+claude-fable-5-2
+
+Effort: high
+
+Methodology (plan synthesis and registration)
+
+5B
+
+claudeAgent
+
+claude-fable-5-2
+
+Effort: high
+
+Writing – review & editing (blueprint gate)
+
+6C
+
+claudeAgent
+
+claude-fable-5-2
+
+Effort: high
+
+Writing – review & editing (direct subtractive editorial polish)
+
+reviscope-reviewer
+
+codex
+
+gpt-6.2-sol
+
+Reasoning effort: high
+
+Methodology (independent paper-only review)
+
+reviscope-verifier
+
+claude
+
+claude-opus-5-5
+
+Effort: high
+
+Validation (external review verification)
+
+Table S 22: Aggregated CRediT contributions by AI model.
+
+Model
+
+CRediT contributions (pipeline roles)
+
+gemini-4-neon
+
+Project administration, Supervision [coordinator]; Methodology (design and theory threats) [2A-design]; Validation (pre-registration audit) [2C]; Software, Validation (independent recode) [3B]; Validation (independent analysis audit) [4B]; Writing – original draft (pre-draft blueprint) [5A]; Writing – original draft [5C]; Writing – review & editing (accuracy revision & Claims Ledger) [6B]; Data curation (release packaging) [6E]
+
+gpt-6.2-sol
+
+Data curation, Software (environment) [1A]; Formal analysis (primary Methods-based recode) [3A]; Validation (cold clean-room replay) [7]; Methodology (independent paper-only review) [reviscope-reviewer]
+
+gpt-6.3-astra
+
+Methodology (data-processing threats) [2A-data]; Formal analysis, Software, Visualization [4A]; Writing – review & editing (accuracy & spine audit) [6A]; Validation (diff-scoped accuracy & Claims-Ledger gate) [6D]
+
+claude-opus-5-5
+
+Conceptualization (claims and targets) [1B]; Methodology (inference threats) [2A-inference]; Validation (external review verification) [reviscope-verifier]
+
+claude-fable-5-2
+
+Methodology (plan synthesis and registration) [2B]; Writing – review & editing (blueprint gate) [5B]; Writing – review & editing (direct subtractive editorial polish) [6C]
+
+Table S 23: Pinned analysis packages in the study environment.
+
+Package
+
+Version
+
+Deriv
+
+4.3.6
+
+MASS
+
+7.3-66
+
+Matrix
+
+1.7-6
+
+R6
+
+2.6.1
+
+RColorBrewer
+
+1.1-3
+
+Rcpp
+
+1.1.2
+
+RcppArmadillo
+
+15.8.0-1
+
+RcppEigen
+
+0.3.4.0.2
+
+Rdpack
+
+2.6.6
+
+S7
+
+1.0.0
+
+backports
+
+1.5.1
+
+boot
+
+1.3-32
+
+broom
+
+1.0.13
+
+cellranger
+
+1.1.0
+
+cli
+
+3.6.6
+
+clubSandwich
+
+0.7.0
+
+colorspace
+
+2.1-4
+
+cowplot
+
+1.2.0
+
+cpp11
+
+0.5.5
+
+crayon
+
+1.5.3
+
+doBy
+
+4.7.2
+
+dplyr
+
+1.2.1
+
+emmeans
+
+2.0.5
+
+estimability
+
+2.0.0
+
+farver
+
+2.1.2
+
+forecast
+
+9.0.2
+
+fracdiff
+
+1.5-4
+
+geepack
+
+1.3.13
+
+generics
+
+0.1.4
+
+ggplot2
+
+4.0.4
+
+glue
+
+1.8.1
+
+gtable
+
+0.3.6
+
+hms
+
+1.1.4
+
+isoband
+
+0.3.0
+
+jsonlite
+
+2.0.0
+
+labeling
+
+0.4.3
+
+lattice
+
+0.23-1
+
+lavaan
+
+0.7-3
+
+lifecycle
+
+1.0.5
+
+lme4
+
+2.1-0
+
+lmerTest
+
+3.2-1
+
+lmtest
+
+0.9-40
+
+magrittr
+
+2.0.5
+
+minqa
+
+1.2.8
+
+mnormt
+
+2.1.2
+
+modelr
+
+0.1.11
+
+mvtnorm
+
+1.5-0
+
+nlme
+
+3.1-172
+
+nloptr
+
+2.2.1
+
+nnet
+
+7.3-21
+
+numDeriv
+
+2016.8-1.1
+
+ordinal
+
+2026.7-26
+
+pbivnorm
+
+0.6.0
+
+pbkrtest
+
+0.5.5
+
+pillar
+
+1.11.1
+
+pkgconfig
+
+2.0.3
+
+prettyunits
+
+1.2.0
+
+progress
+
+1.2.3
+
+purrr
+
+1.2.2
+
+quadprog
+
+1.5-8
+
+rbibutils
+
+2.4.1
+
+readxl
+
+1.6.0
+
+reformulas
+
+0.4.4
+
+rematch
+
+2.0.0
+
+renv
+
+1.3.1
+
+rlang
+
+1.3.0
+
+sandwich
+
+3.1-3
+
+scales
+
+1.4.0
+
+stringi
+
+1.8.9
+
+stringr
+
+1.6.0
+
+tibble
+
+3.3.1
+
+tidyr
+
+1.3.2
+
+tidyselect
+
+1.2.1
+
+timeDate
+
+4052.112
+
+ucminf
+
+1.2.3
+
+urca
+
+1.3-4
+
+utf8
+
+1.2.6
+
+vctrs
+
+0.7.3
+
+viridisLite
+
+0.4.3
+
+withr
+
+3.0.3
+
+zoo
+
+1.9-1
+
+References
+
+Kiss, L., & Linnell, K. J. (2024a). Author correction: The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. Scientific Reports, 14(1), 10892. https://doi.org/10.1038/s41598-024-61470-z
+
+Kiss, L., & Linnell, K. J. (2024b). The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. Scientific Reports, 14(1), 9485. https://doi.org/10.1038/s41598-024-60218-z
