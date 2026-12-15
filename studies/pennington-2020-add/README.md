@@ -53,48 +53,105 @@ After completing any remaining Tier 1 checks, finish with `/usr/bin/Rscript --va
 
 `replay.json` lists what is regenerated, what is kept during a replay, and every comparison that is not exact, with its reason. Labels with executable rules are always recomputed. `review/judgements.json` holds model judgements and is a fixed input. `data/raw/` and `original/` are never tracked in Git (this study has no `original/` directory because no original analysis scripts were released; `intake/paper.pdf` and `intake/preregistration.pdf` are the OSF author-accepted manuscript and AsPredicted #17720 copies, while the paywalled Wiley Version of Record is not required).
 
-All 1,265 intake files (1,263 files under `data/raw/` plus `intake/paper.pdf` and `intake/preregistration.pdf`, totalling 55,091,688 bytes) are publicly downloadable from [https://osf.io/46sn8/](https://osf.io/46sn8/) with no login required. Retrieve every missing file from its exact recorded OSF URL in `intake/inventory.json`:
+All 1,265 intake files (1,263 files under `data/raw/` plus `intake/paper.pdf` and `intake/preregistration.pdf`, totalling 55,091,688 bytes) are publicly downloadable from [https://osf.io/46sn8/](https://osf.io/46sn8/) with no login required. Retrieve every missing file from its exact recorded OSF URL in `intake/inventory.json` (deduplicating identical `(source, sha256)` pairs across the 636 unique OSF sources and verifying SHA-256 digests before writing):
 
 ```sh
-uv run --project ../.. --locked python -c '
-import hashlib, json, pathlib, time, urllib.request
+uv run --project ../.. --locked python - <<'PY'
+import collections
+import concurrent.futures
+import hashlib
+import http.client
+import json
+import pathlib
+import time
+import urllib.error
+import urllib.request
+
 inv = json.loads(pathlib.Path("intake/inventory.json").read_text())
+groups = collections.defaultdict(list)
 for item in inv["files"]:
-    p = pathlib.Path(item["path"])
-    if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == item["sha256"]:
-        continue
-    p.parent.mkdir(parents=True, exist_ok=True)
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request(item["source"], headers={"User-Agent": "ai-repro-study-fetch/1.0"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                p.write_bytes(r.read())
-            break
-        except Exception:
-            if attempt == 3:
-                raise
-            time.sleep(2 ** attempt)
-print(f"Retrieved/verified {len(inv[\"files\"])} entries from {inv[\"repository\"]}")
-'
+    groups[(item["source"], item["sha256"])].append(pathlib.Path(item["path"]))
+
+
+def fetch_group(key, paths):
+    source, expected_sha = key
+    missing = []
+    cached = None
+    for p in paths:
+        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == expected_sha:
+            if cached is None:
+                cached = p
+        else:
+            missing.append(p)
+    if not missing:
+        return 0
+    if cached is not None:
+        data = cached.read_bytes()
+    else:
+        req = urllib.request.Request(source, headers={"User-Agent": "ai-repro-study-fetch/1.0"})
+        data = None
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    payload = resp.read()
+                actual_sha = hashlib.sha256(payload).hexdigest()
+                if actual_sha != expected_sha:
+                    raise ValueError(f"SHA-256 mismatch for {source}: got {actual_sha}, expected {expected_sha}")
+                data = payload
+                break
+            except urllib.error.HTTPError as exc:
+                if (exc.code != 429 and exc.code < 500) or attempt == 5:
+                    raise
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    delay = max(float(retry_after), float(2 ** attempt)) if retry_after else float(2 ** attempt)
+                except ValueError:
+                    delay = float(2 ** attempt)
+                time.sleep(min(delay, 60.0))
+            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, ValueError):
+                if attempt == 5:
+                    raise
+                time.sleep(float(2 ** attempt))
+    for p in missing:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+    return 1 if cached is None else 0
+
+
+fetched = 0
+with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    futures = [pool.submit(fetch_group, key, paths) for key, paths in groups.items()]
+    for fut in concurrent.futures.as_completed(futures):
+        fetched += fut.result()
+
+print(
+    f"Retrieved/verified {len(inv['files'])} entries "
+    f"({len(groups)} unique sources; {fetched} fetched) from {inv['repository']}"
+)
+PY
 ```
 
 Verify every retrieved file's byte size and SHA-256 digest against `intake/inventory.json`:
 
 ```sh
-uv run --project ../.. --locked python -c '
-import hashlib, json, pathlib, sys
+uv run --project ../.. --locked python - <<'PY'
+import hashlib
+import json
+import pathlib
+import sys
+
 inv = json.loads(pathlib.Path("intake/inventory.json").read_text())
 bad = []
 for item in inv["files"]:
     p = pathlib.Path(item["path"])
     if not p.is_file():
-        bad.append(f"MISSING {item[\"path\"]}")
+        bad.append(f"MISSING {item['path']}")
     elif p.stat().st_size != item["size"] or hashlib.sha256(p.read_bytes()).hexdigest() != item["sha256"]:
-        bad.append(f"MISMATCH {item[\"path\"]}")
+        bad.append(f"MISMATCH {item['path']}")
 if bad:
     sys.exit("\n".join(bad[:20]) + f"\n{len(bad)} file(s) failed verification")
-print(f"Verified all {len(inv[\"files\"])} files against intake/inventory.json")
-'
+print(f"Verified all {len(inv['files'])} files against intake/inventory.json")
+PY
 ```
 
 ## Cold replay
