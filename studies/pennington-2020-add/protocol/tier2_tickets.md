@@ -30,3 +30,9 @@ The pooled slope can mask variation between pairs, and the valid counts differ a
 - PX-08 goes to T2-03 for the released summary inputs. The source coefficients cannot be independently validated here.
 - PX-09 and PX-10 go to T2-02 for scaling, fitted versus plotted R², and increments.
 - The prior-knowledge reviews add no independently testable anomaly. Engagement and disengagement require other tasks. The locked checks already address measurement reliability and accuracy screening.
+
+## T2-05 — Shared order in both halves of the bias score
+
+This additional ticket follows a material interaction revealed by the completed core checks. In T1-01 the mean contrast reverses sign by block order, and the interval for the order difference excludes zero. Each participant retains the same order in both halves of every T1-05 split. This raises a separate question about reliability that the preceding four diagnostics leave open.
+
+How much split-half reliability remains after removing the order-specific mean of each half's bias score? Repeat the T1-05 index calculation on identical draws. After replacement, centre each half within order, then correlate across participants and apply the same Spearman–Brown correction. Re-estimate both means in every resample. Report each median and their paired difference (centred minus original) with participant bootstrap percentile intervals. A difference interval below zero supports a contribution from shared order. This describes a conditional score for these participants and cannot establish a practice mechanism, estimate test–retest reliability, or change the locked judgement.
