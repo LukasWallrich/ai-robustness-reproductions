@@ -1,7 +1,6 @@
 {
-  "attempts": 2,
-  "pid": 3973982,
-  "started": "2026-12-15T08:09:30.881569+00:00",
+  "attempts": 3,
+  "started": "2026-12-15T08:15:21.369864+00:00",
   "run": "/home/lukas/.cache/ai-repro-packets/kiss-2024-sr-reviscope",
   "inputs": {
     "intake/paper.pdf": "b2ce30e4ee7c25de8ec0135924aa3cf91a7820fb87115779b7d093d6a8238fe8"
@@ -31,5 +30,90 @@
     "high",
     "--out",
     "out"
-  ]
+  ],
+  "review_sha256": "483c5dcb03977f5e94940b6572b6edab369c7dcced8427e066b4af62e08ca753",
+  "engine": "0.5.0a1",
+  "audit": {
+    "mode": "llm_tool_log",
+    "auditor": "gemini-4-neon (independent blinding auditor)",
+    "verdict": "split",
+    "shared_stage_contamination": false,
+    "summary": "Across all 1,015 recorded tool calls (0 incomplete), shared upstream stages (study_map, reader, skipped metacheck) and downstream failed editorial (0 calls, input_too_large before turn start) had no OSF, study-data, code, or prior-critique exposure, while 22 of 46 OSF-targeting calls across six verification stages (including eligible-finding verifiers verification-design-1 #62-#65 and verification-consistency-2 #11-#14) retrieved osf.io/8u6bm API folder/file listings (Raw data.xlsx, Music tracks.xlsx, sizes) without downloading workbook contents or viewing critiques of Kiss & Linnell (2024).",
+    "tool_calls": 1015,
+    "findings": {
+      "blind_spots:0:blind-spot-01": {
+        "classification": "outcome_blind",
+        "reason": "No shared upstream stage (study_map, reader, skipped metacheck), generating stage (review-blind_spots), or verifying stage (verification-blind_spots-1) accessed OSF repository contents, study data/code/outputs, or published critiques/reanalyses of Kiss & Linnell (2024); review-blind_spots #29 (fetch https://api.osf.io/v2/nodes/8u6bm/) returned Internal Error with no content, verification-blind_spots-1 made 0 OSF/data calls (inspecting only manuscript page images, illustrative Python calculations in #36, and methodological/prior literature such as Anwyl-Irvine et al. 2021), and downstream editorial failed with 0 tool calls."
+      },
+      "blind_spots:1:blind-spot-02": {
+        "classification": "outcome_blind",
+        "reason": "No shared upstream stage (study_map, reader, skipped metacheck), generating stage (review-blind_spots), or verifying stage (verification-blind_spots-1) accessed OSF repository contents, study data/code/outputs, or published critiques/reanalyses of Kiss & Linnell (2024); review-blind_spots #29 (fetch https://api.osf.io/v2/nodes/8u6bm/) returned Internal Error with no content, verification-blind_spots-1 made 0 OSF/data calls (inspecting only manuscript page images, ordinal-scoring sensitivity arithmetic in #36, and general methodological/prior literature), and downstream editorial failed with 0 tool calls."
+      },
+      "consistency:12:C13": {
+        "classification": "data_aware",
+        "reason": "While study_map was clean and review-consistency's OSF attempts (#8 curl, #12/#13 searches) returned nothing, consistency:12:C13's verifying stage verification-consistency-2 (whose #15 script checks C13's mood-first vs. arousal-first serial mediation simulation) succeeded in #11-#14 fetching https://api.osf.io/v2/nodes/8u6bm/files/osfstorage/?view_only=6cb767fe69ea484982c5ed578423529e and both experiment subfolder endpoints (65e58a3b85203701898803af, 65e58a444dfd8c019c27f31b), directly inspecting the OSF repository file listings and byte sizes (Experiment 1: Raw data.xlsx 1,262,762, Music tracks.xlsx 62,275; Experiment 2: Raw data.xlsx 897,615, Music tracks.xlsx 26,686)."
+      },
+      "consistency:13:C14": {
+        "classification": "data_aware",
+        "reason": "While study_map was clean and review-consistency's OSF attempts (#8 curl, #12/#13 searches) returned nothing, consistency:13:C14's verifying stage verification-consistency-2 (whose #15 script checks C14's RT direct/serial arithmetic -7.785+10.297 and -8.100+13.335) succeeded in #11-#14 fetching https://api.osf.io/v2/nodes/8u6bm/files/osfstorage/?view_only=6cb767fe69ea484982c5ed578423529e and both experiment subfolder endpoints (65e58a3b85203701898803af, 65e58a444dfd8c019c27f31b), directly inspecting the OSF repository file listings and byte sizes (Raw data.xlsx and Music tracks.xlsx in Experiment 1 and Experiment 2)."
+      },
+      "consistency:4:C05": {
+        "classification": "outcome_blind",
+        "reason": "Shared upstream study_map (11 calls) had no OSF/data/critique exposure; generating stage review-consistency failed to obtain any OSF information (#8 curl errored with empty output; #12 OSF search returned 0 OSF URLs; #13 DataCite search returned empty output); and C05's specific isolated verifying batch verification-consistency-1 (whose #4 Python script explicitly labels '# C05' and runs the N=1155 binary-cell enumeration) had its sole OSF attempt (#17 curl api.osf.io) blocked by sandbox (deny network-outbound api.osf.io:443). Although sibling batch verification-consistency-2 (#11-#14) did retrieve OSF API file listings, it ran in an isolated sandbox on middle-batch findings (including C13 and C14), not C05, and downstream editorial failed with 0 tool calls."
+      },
+      "design:2:design-03": {
+        "classification": "data_aware",
+        "reason": "Shared upstream study_map (11 calls) had no OSF/data/critique exposure, and review-design #21 (fetch https://osf.io/8u6bm) returned Internal Error; however, verification-design-1 (the batch verifying design:2:design-03, e.g., CONSORT crossover carry-over in #6/#39/#41/#46/#50 and Kiss & Linnell 2021 10-min break in #19) succeeded in #62-#65 fetching https://api.osf.io/v2/nodes/8u6bm/files/osfstorage/ and both subfolder endpoints (65e58a3b85203701898803af, 65e58a444dfd8c019c27f31b), directly inspecting the OSF repository structure (Experiment 1 and Experiment 2 folders containing Raw data.xlsx and Music tracks.xlsx with no scripts/other files), while verification-design-2 #11 returned only the bare 'OSF' shell."
+      },
+      "measurement:2:CV-3": {
+        "classification": "outcome_blind",
+        "reason": "No shared upstream stage (study_map, reader, skipped metacheck), generating stage (review-measurement), or verifying stage (verification-measurement-1, verification-measurement-2, verification-measurement-2-sources) accessed OSF repository contents, study data/code/outputs, or published critiques/reanalyses of Kiss & Linnell (2024); review-measurement #4 (search site:api.osf.io 8u6bm) returned 0 OSF results and #8 (curl api.osf.io) errored with empty output, while verification-measurement-2 #41 search listed publisher/PMC links to the paper itself without opening OSF or critiques, and downstream editorial failed with 0 tool calls."
+      },
+      "measurement:5:SD-1": {
+        "classification": "outcome_blind",
+        "reason": "No shared upstream stage (study_map, reader, skipped metacheck), generating stage (review-measurement), or verifying stage (verification-measurement-1, verification-measurement-2, verification-measurement-2-sources) accessed OSF repository contents, study data/code/outputs, or published critiques/reanalyses of Kiss & Linnell (2024); review-measurement's only OSF attempts (#4 search, #8 curl) returned 0 OSF results and an empty-output error respectively, all three measurement verification stages made 0 OSF/data calls (inspecting only manuscript page images, paper-based Python arithmetic, and methodological/prior literature), and downstream editorial failed with 0 tool calls."
+      },
+      "measurement:7:SD-3": {
+        "classification": "outcome_blind",
+        "reason": "No shared upstream stage (study_map, reader, skipped metacheck), generating stage (review-measurement), or verifying stage (verification-measurement-1, verification-measurement-2, verification-measurement-2-sources) accessed OSF repository contents, study data/code/outputs, or published critiques/reanalyses of Kiss & Linnell (2024); review-measurement #4 (search site:api.osf.io 8u6bm) returned no OSF URLs and #8 (curl api.osf.io) failed with empty output, all three verification-measurement-* stages had 0 OSF/data calls (reading only manuscript page images, Python arithmetic, and external methodological/prior studies), and downstream editorial failed with 0 tool calls."
+      }
+    }
+  },
+  "status": "partial",
+  "collected": "2026-12-15T09:27:48.267694+00:00",
+  "candidates": {
+    "X-01": "measurement:2:CV-3",
+    "X-02": "measurement:5:SD-1",
+    "X-03": "measurement:7:SD-3",
+    "X-04": "consistency:4:C05",
+    "X-05": "blind_spots:0:blind-spot-01",
+    "X-06": "blind_spots:1:blind-spot-02"
+  },
+  "postlock_candidates": {
+    "PX-01": "design:2:design-03",
+    "PX-02": "consistency:12:C13",
+    "PX-03": "consistency:13:C14"
+  },
+  "excluded": {
+    "contribution:0:C01": "module contribution is not methodological",
+    "contribution:1:C02": "module contribution is not methodological",
+    "contribution:2:C03": "module contribution is not methodological",
+    "contribution:3:C04": "module contribution is not methodological",
+    "contribution:4:C05": "module contribution is not methodological",
+    "contribution:10:C11": "module contribution is not methodological",
+    "contribution:11:C12": "module contribution is not methodological",
+    "contribution:13:C14": "module contribution is not methodological",
+    "contribution:15:C16": "module contribution is not methodological",
+    "contribution:16:C17": "module contribution is not methodological",
+    "contribution:17:C18": "module contribution is not methodological",
+    "contribution:18:C19": "module contribution is not methodological",
+    "social_psychology_context:0:preferred-listening-expectancy": "module social_psychology_context is not methodological",
+    "social_psychology_context:4:auditory-masking-and-affect": "module social_psychology_context is not methodological",
+    "social_psychology_context:9:original-laboratory-comparison": "module social_psychology_context is not methodological",
+    "design:2:design-03": "routed to post-lock (data_aware): Shared upstream study_map (11 calls) had no OSF/data/critique exposure, and review-design #21 (fetch https://osf.io/8u6bm) returned Internal Error; however, verification-design-1 (the batch verifying design:2:design-03, e.g., CONSORT crossover carry-over in #6/#39/#41/#46/#50 and Kiss & Linnell 2021 10-min break in #19) succeeded in #62-#65 fetching https://api.osf.io/v2/nodes/8u6bm/files/osfstorage/ and both subfolder endpoints (65e58a3b85203701898803af, 65e58a444dfd8c019c27f31b), directly inspecting the OSF repository structure (Experiment 1 and Experiment 2 folders containing Raw data.xlsx and Music tracks.xlsx with no scripts/other files), while verification-design-2 #11 returned only the bare 'OSF' shell.",
+    "consistency:12:C13": "routed to post-lock (data_aware): While study_map was clean and review-consistency's OSF attempts (#8 curl, #12/#13 searches) returned nothing, consistency:12:C13's verifying stage verification-consistency-2 (whose #15 script checks C13's mood-first vs. arousal-first serial mediation simulation) succeeded in #11-#14 fetching https://api.osf.io/v2/nodes/8u6bm/files/osfstorage/?view_only=6cb767fe69ea484982c5ed578423529e and both experiment subfolder endpoints (65e58a3b85203701898803af, 65e58a444dfd8c019c27f31b), directly inspecting the OSF repository file listings and byte sizes (Experiment 1: Raw data.xlsx 1,262,762, Music tracks.xlsx 62,275; Experiment 2: Raw data.xlsx 897,615, Music tracks.xlsx 26,686).",
+    "consistency:13:C14": "routed to post-lock (data_aware): While study_map was clean and review-consistency's OSF attempts (#8 curl, #12/#13 searches) returned nothing, consistency:13:C14's verifying stage verification-consistency-2 (whose #15 script checks C14's RT direct/serial arithmetic -7.785+10.297 and -8.100+13.335) succeeded in #11-#14 fetching https://api.osf.io/v2/nodes/8u6bm/files/osfstorage/?view_only=6cb767fe69ea484982c5ed578423529e and both experiment subfolder endpoints (65e58a3b85203701898803af, 65e58a444dfd8c019c27f31b), directly inspecting the OSF repository file listings and byte sizes (Raw data.xlsx and Music tracks.xlsx in Experiment 1 and Experiment 2)."
+  },
+  "candidates_sha256": "325fe1e2e6e3760b5ca4d7b3b6c8ffe51a90e4b77c40b18a60a96a259d862bda",
+  "postlock_candidates_sha256": "b5efef8909b5e7b74ed2745c58b3b2be7b30f408a8212b9b997f016413044c2e"
 }
