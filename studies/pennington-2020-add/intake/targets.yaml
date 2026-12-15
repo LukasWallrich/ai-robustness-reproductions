@@ -1,0 +1,513 @@
+# Pennington et al. (2020) targets. Pages are PDF page numbers of intake/paper.pdf.
+values:
+  abs_n_final:
+    kind: count
+    page: 2
+    claim: C1
+    describes: "number of participants whose data were analysed, abstract"
+    unit: "participants"
+  abs_audit_m:
+    kind: mean
+    page: 2
+    claim: C1
+    describes: "mean AUDIT total score of the analysed sample, abstract"
+    unit: "AUDIT points (0-40)"
+  abs_audit_sd:
+    kind: sd
+    page: 2
+    claim: C1
+    describes: "standard deviation of AUDIT total score of the analysed sample, abstract"
+    unit: "AUDIT points (0-40)"
+  abs_harmful_pct:
+    kind: pct
+    page: 2
+    claim: C1
+    describes: "percentage of analysed sample meeting the threshold for harmful alcohol consumption, abstract"
+    unit: "percent"
+  txt7_n_collected:
+    kind: count
+    page: 7
+    claim: C1
+    describes: "total number of participants from whom data were collected"
+    unit: "participants"
+  txt7_n_excl_accuracy:
+    kind: count
+    page: 7
+    claim: C1
+    describes: "participants excluded for task accuracy below the stated accuracy cut-off"
+    unit: "participants"
+  txt7_n_excl_nondrinker:
+    kind: count
+    page: 7
+    claim: C1
+    describes: "participants excluded for reporting not drinking alcohol (AUDIT score of zero); spelled out in the text"
+    unit: "participants"
+  txt7_n_excl_inconsistent:
+    kind: count
+    page: 7
+    claim: C1
+    describes: "participants excluded for responding inconsistently; spelled out in the text"
+    unit: "participants"
+  txt7_n_final:
+    kind: count
+    page: 7
+    claim: C1
+    describes: "number of participants in the final analysed sample, Participants section"
+    unit: "participants"
+  txt7_audit_m:
+    kind: mean
+    page: 7
+    claim: C1
+    describes: "mean AUDIT total score of the final sample, Participants section"
+    unit: "AUDIT points (0-40)"
+  txt7_audit_sd:
+    kind: sd
+    page: 7
+    claim: C1
+    describes: "standard deviation of AUDIT total score of the final sample, Participants section"
+    unit: "AUDIT points (0-40)"
+  txt7_harmful_pct:
+    kind: pct
+    page: 7
+    claim: C1
+    describes: "percentage of final sample meeting the harmful alcohol use threshold (AUDIT above the cut-off), Participants section"
+    unit: "percent"
+  txt11_n_winsorized:
+    kind: count
+    page: 11
+    claim: C1
+    describes: "participants whose VCS task data lay beyond the stated SD cut-off from the sample mean and were replaced by the next lowest or highest score; spelled out in the text"
+    unit: "participants"
+  abs_target_p:
+    kind: p
+    page: 2
+    claim: C1
+    describes: "p-value for faster detection of alcoholic than non-alcoholic targets, abstract"
+    alpha: ".05"
+  abs_target_dz:
+    kind: other
+    page: 2
+    claim: C1
+    describes: "Cohen's dz for the alcoholic vs non-alcoholic target RT difference, abstract"
+    method_detail: "Cohen's dz, within-participant standardised mean difference"
+  txt11_target_f_df1:
+    kind: df
+    page: 11
+    claim: C1
+    describes: "numerator degrees of freedom of the F test for the main effect of Target"
+    model: "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT"
+  txt11_target_f_df2:
+    kind: df
+    page: 11
+    claim: C1
+    describes: "denominator degrees of freedom of the F test for the main effect of Target"
+    model: "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT"
+  txt11_target_f:
+    kind: stat
+    page: 11
+    claim: C1
+    describes: "F statistic for the main effect of Target"
+    model: "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT"
+  txt11_target_f_p:
+    kind: p
+    page: 11
+    claim: C1
+    describes: "p-value of the F test for the main effect of Target"
+    model: "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT"
+    alpha: ".05"
+  txt11_target_pes:
+    kind: other
+    page: 11
+    claim: C1
+    describes: "partial eta squared for the main effect of Target"
+    model: "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT"
+    method_detail: "partial eta squared"
+  txt11_alc_m:
+    kind: mean
+    page: 11
+    claim: C1
+    describes: "mean RT for alcoholic targets, collapsed over Presence, results text"
+    unit: "seconds"
+  txt11_alc_sd:
+    kind: sd
+    page: 11
+    claim: C1
+    describes: "SD of RT for alcoholic targets, collapsed over Presence, results text (printed with a plus-minus sign)"
+    unit: "seconds"
+  txt11_nonalc_m:
+    kind: mean
+    page: 11
+    claim: C1
+    describes: "mean RT for non-alcoholic targets, collapsed over Presence, results text"
+    unit: "seconds"
+  txt11_nonalc_sd:
+    kind: sd
+    page: 11
+    claim: C1
+    describes: "SD of RT for non-alcoholic targets, collapsed over Presence, results text (printed with a plus-minus sign)"
+    unit: "seconds"
+  txt11_target_cidiff_lo:
+    kind: ci_lo
+    page: 11
+    claim: C1
+    describes: "lower bound of the confidence interval (CIdiff) for the alcoholic minus non-alcoholic RT mean difference"
+    unit: "seconds"
+    method_detail: "CIdiff, 95% CI for the mean difference; Bonferroni correction stated for main effects"
+  txt11_target_cidiff_hi:
+    kind: ci_hi
+    page: 11
+    claim: C1
+    describes: "upper bound of the confidence interval (CIdiff) for the alcoholic minus non-alcoholic RT mean difference"
+    unit: "seconds"
+    method_detail: "CIdiff, 95% CI for the mean difference; Bonferroni correction stated for main effects"
+  txt11_target_pairwise_p:
+    kind: p
+    page: 11
+    claim: C1
+    describes: "p-value of the pairwise comparison of alcoholic vs non-alcoholic RT, reported with CIdiff and dz"
+    alpha: ".05"
+    method_detail: "Bonferroni-corrected pairwise comparison"
+  txt11_target_dz:
+    kind: other
+    page: 11
+    claim: C1
+    describes: "Cohen's dz for the alcoholic vs non-alcoholic RT difference, results text"
+    method_detail: "Cohen's dz"
+  txt11_interaction_p:
+    kind: p
+    page: 11
+    claim: C1
+    describes: "p-value bound for the Target x Presence interaction"
+    model: "2 (Target) x 2 (Presence) repeated-measures ANOVA on RT"
+    alpha: ".05"
+  txt11_simple_target_ps:
+    kind: p
+    page: 11
+    claim: C1
+    describes: "common p-value bound for the alcoholic vs non-alcoholic RT comparisons within present and within absent trials"
+    alpha: ".05"
+    method_detail: "simple-effects comparisons, Bonferroni correction stated"
+  txt12_onesample_ps:
+    kind: p
+    page: 12
+    claim: C1
+    describes: "common p-value bound for one-sample t-tests of all AB difference scores against zero"
+    method_detail: "one-sample t-tests against zero"
+  t2_alc_present_m:
+    kind: mean
+    page: 27
+    claim: C1
+    describes: "mean RT, alcoholic target, target present"
+    table: "2"
+    row: "Alcoholic"
+    column: "Present M"
+    unit: "seconds"
+  t2_alc_present_sd:
+    kind: sd
+    page: 27
+    claim: C1
+    describes: "SD of RT, alcoholic target, target present"
+    table: "2"
+    row: "Alcoholic"
+    column: "Present SD"
+    unit: "seconds"
+  t2_alc_absent_m:
+    kind: mean
+    page: 27
+    claim: C1
+    describes: "mean RT, alcoholic target, target absent"
+    table: "2"
+    row: "Alcoholic"
+    column: "Absent M"
+    unit: "seconds"
+  t2_alc_absent_sd:
+    kind: sd
+    page: 27
+    claim: C1
+    describes: "SD of RT, alcoholic target, target absent"
+    table: "2"
+    row: "Alcoholic"
+    column: "Absent SD"
+    unit: "seconds"
+  t2_alc_total_m:
+    kind: mean
+    page: 27
+    claim: C1
+    describes: "mean RT, alcoholic target, collapsed over Presence"
+    table: "2"
+    row: "Alcoholic"
+    column: "Total M"
+    unit: "seconds"
+  t2_alc_total_sd:
+    kind: sd
+    page: 27
+    claim: C1
+    describes: "SD of RT, alcoholic target, collapsed over Presence"
+    table: "2"
+    row: "Alcoholic"
+    column: "Total SD"
+    unit: "seconds"
+  t2_nonalc_present_m:
+    kind: mean
+    page: 27
+    claim: C1
+    describes: "mean RT, non-alcoholic target, target present"
+    table: "2"
+    row: "Non-alcoholic"
+    column: "Present M"
+    unit: "seconds"
+  t2_nonalc_present_sd:
+    kind: sd
+    page: 27
+    claim: C1
+    describes: "SD of RT, non-alcoholic target, target present"
+    table: "2"
+    row: "Non-alcoholic"
+    column: "Present SD"
+    unit: "seconds"
+  t2_nonalc_absent_m:
+    kind: mean
+    page: 27
+    claim: C1
+    describes: "mean RT, non-alcoholic target, target absent"
+    table: "2"
+    row: "Non-alcoholic"
+    column: "Absent M"
+    unit: "seconds"
+  t2_nonalc_absent_sd:
+    kind: sd
+    page: 27
+    claim: C1
+    describes: "SD of RT, non-alcoholic target, target absent"
+    table: "2"
+    row: "Non-alcoholic"
+    column: "Absent SD"
+    unit: "seconds"
+  t2_nonalc_total_m:
+    kind: mean
+    page: 27
+    claim: C1
+    describes: "mean RT, non-alcoholic target, collapsed over Presence"
+    table: "2"
+    row: "Non-alcoholic"
+    column: "Total M"
+    unit: "seconds"
+  t2_nonalc_total_sd:
+    kind: sd
+    page: 27
+    claim: C1
+    describes: "SD of RT, non-alcoholic target, collapsed over Presence"
+    table: "2"
+    row: "Non-alcoholic"
+    column: "Total SD"
+    unit: "seconds"
+  abs_audit_ab_p:
+    kind: p
+    page: 2
+    claim: C2
+    describes: "p-value for AUDIT scores predicting alcohol-related AB, abstract"
+    alpha: ".05"
+  abs_audit_ab_r2:
+    kind: other
+    page: 2
+    claim: C2
+    describes: "R squared for AUDIT predicting alcohol-related AB, abstract (printed with a percent sign)"
+    method_detail: "R squared of the Step 1 model"
+  txt12_audit_beta:
+    kind: coef
+    page: 12
+    claim: C2
+    describes: "standardised coefficient (beta) of AUDIT predicting alcohol-related AB, results text"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+  txt12_audit_f_df1:
+    kind: df
+    page: 12
+    claim: C2
+    describes: "numerator degrees of freedom of the F test for AUDIT predicting AB"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+  txt12_audit_f_df2:
+    kind: df
+    page: 12
+    claim: C2
+    describes: "denominator degrees of freedom of the F test for AUDIT predicting AB"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+  txt12_audit_f:
+    kind: stat
+    page: 12
+    claim: C2
+    describes: "F statistic for AUDIT predicting AB"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+  txt12_audit_p:
+    kind: p
+    page: 12
+    claim: C2
+    describes: "p-value of the F test for AUDIT predicting AB, results text"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+    alpha: ".05"
+  txt12_audit_r2:
+    kind: other
+    page: 12
+    claim: C2
+    describes: "R squared for AUDIT predicting AB, results text (printed with a percent sign)"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+    method_detail: "R squared of the Step 1 model"
+  t3_s1_p:
+    kind: p
+    page: 28
+    claim: C2
+    describes: "p-value for the first-step model change (AUDIT entered)"
+    table: "3"
+    row: "Step 1 header"
+    column: "Step 1"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+    alpha: ".05"
+  t3_s1_delta_r2:
+    kind: other
+    page: 28
+    claim: C2
+    describes: "change in R squared at the first step (header label printed as delta R without the square superscript)"
+    table: "3"
+    row: "Step 1 header"
+    column: "Step 1"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+    method_detail: "R squared change"
+  t3_s1_audit_b:
+    kind: coef
+    page: 28
+    claim: C2
+    describes: "unstandardised coefficient b of AUDIT, first step"
+    table: "3"
+    row: "AUDIT Alcohol consumption"
+    column: "Step 1 b"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+    unit: "seconds of AB per AUDIT point"
+  t3_s1_audit_ci_lo:
+    kind: ci_lo
+    page: 28
+    claim: C2
+    describes: "lower bound of the confidence interval of b for AUDIT, first step"
+    table: "3"
+    row: "AUDIT Alcohol consumption"
+    column: "Step 1 95% CI"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+    method_detail: "95% CI of b"
+  t3_s1_audit_ci_hi:
+    kind: ci_hi
+    page: 28
+    claim: C2
+    describes: "upper bound of the confidence interval of b for AUDIT, first step"
+    table: "3"
+    row: "AUDIT Alcohol consumption"
+    column: "Step 1 95% CI"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+    method_detail: "95% CI of b"
+  t3_s1_audit_se:
+    kind: se
+    page: 28
+    claim: C2
+    describes: "standard error of b for AUDIT, first step"
+    table: "3"
+    row: "AUDIT Alcohol consumption"
+    column: "Step 1 SE"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+  t3_s1_audit_beta:
+    kind: coef
+    page: 28
+    claim: C2
+    describes: "standardised coefficient (beta) for AUDIT, first step (significance asterisk not transcribed)"
+    table: "3"
+    row: "AUDIT Alcohol consumption"
+    column: "Step 1 beta"
+    model: "hierarchical OLS regression, Step 1 (AUDIT only)"
+  fig2_r2:
+    kind: other
+    page: 31
+    claim: C2
+    describes: "R squared of the linear fit of the AB difference score on AUDIT total score shown in the scatterplot"
+    table: "Figure 2"
+    method_detail: "spreadsheet-style trendline R squared"
+  abs_vcs_alpha_bound:
+    kind: other
+    page: 2
+    claim: C3
+    describes: "lower bound on Cronbach's alpha for the VCS task cited in the abstract"
+    method_detail: "Cronbach's alpha"
+  txt11_cocron_pct:
+    kind: pct
+    page: 11
+    claim: C3
+    describes: "percentage of prior visual probe and addiction Stroop studies whose reliability the VCS task significantly outperformed"
+    unit: "percent"
+    method_detail: "Cocron comparisons of alpha coefficients (File S2)"
+  t1_alc_present_omega:
+    kind: other
+    page: 26
+    claim: C3
+    describes: "McDonald's omega for RT, alcoholic target, target present"
+    table: "1"
+    row: "Alcoholic"
+    column: "Present omega"
+    method_detail: "McDonald's omega over the trial RTs of the cell"
+  t1_alc_present_alpha:
+    kind: other
+    page: 26
+    claim: C3
+    describes: "Cronbach's alpha for RT, alcoholic target, target present"
+    table: "1"
+    row: "Alcoholic"
+    column: "Present alpha"
+    method_detail: "Cronbach's alpha over the trial RTs of the cell"
+  t1_alc_absent_omega:
+    kind: other
+    page: 26
+    claim: C3
+    describes: "McDonald's omega for RT, alcoholic target, target absent"
+    table: "1"
+    row: "Alcoholic"
+    column: "Absent omega"
+    method_detail: "McDonald's omega over the trial RTs of the cell"
+  t1_alc_absent_alpha:
+    kind: other
+    page: 26
+    claim: C3
+    describes: "Cronbach's alpha for RT, alcoholic target, target absent"
+    table: "1"
+    row: "Alcoholic"
+    column: "Absent alpha"
+    method_detail: "Cronbach's alpha over the trial RTs of the cell"
+  t1_nonalc_present_omega:
+    kind: other
+    page: 26
+    claim: C3
+    describes: "McDonald's omega for RT, non-alcoholic target, target present"
+    table: "1"
+    row: "Non-alcoholic"
+    column: "Present omega"
+    method_detail: "McDonald's omega over the trial RTs of the cell"
+  t1_nonalc_present_alpha:
+    kind: other
+    page: 26
+    claim: C3
+    describes: "Cronbach's alpha for RT, non-alcoholic target, target present"
+    table: "1"
+    row: "Non-alcoholic"
+    column: "Present alpha"
+    method_detail: "Cronbach's alpha over the trial RTs of the cell"
+  t1_nonalc_absent_omega:
+    kind: other
+    page: 26
+    claim: C3
+    describes: "McDonald's omega for RT, non-alcoholic target, target absent"
+    table: "1"
+    row: "Non-alcoholic"
+    column: "Absent omega"
+    method_detail: "McDonald's omega over the trial RTs of the cell"
+  t1_nonalc_absent_alpha:
+    kind: other
+    page: 26
+    claim: C3
+    describes: "Cronbach's alpha for RT, non-alcoholic target, target absent"
+    table: "1"
+    row: "Non-alcoholic"
+    column: "Absent alpha"
+    method_detail: "Cronbach's alpha over the trial RTs of the cell"
