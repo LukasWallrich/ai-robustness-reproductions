@@ -1,0 +1,327 @@
+Early-Career Gender Gaps in Pursuing Leadership Reproduce (Wald et al., 2024), yet Closure and Gender-Specific Mediation Remain Uncertain
+
+ 
+Author
+
+ 
+Affiliation
+
+ 
+ 
+
+ 
+AI Robustness Reproduction Team 
+
+ 
+
+ 
+
+ 
+
+ Automated Multi-Model Robustness Reproduction Pipeline
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+Keywords
+
+ 
+robustness reproduction, computational reproducibility, gender gap, political ambition, self-expectations, AI-authored research
+
+ 
+
+Abstract
+
+Do early-career women seek higher-ranking roles less often than men, does experience close that gap, and does rising self-confidence explain why? Wald et al. (2024) analysed sitting U.S. political officeholders over 96 years and employed U.S. adults in a workplace vignette experiment. They reported that early-career women were less likely or willing to run than men, that experience closed the gap, and that women’s self-expectations mattered more than colleagues’ expectations.
+
+All focal estimates reproduced from the authors’ R scripts and an independent re-implementation (translating one auxiliary Stata figure script to R), with no coding error affecting a focal result. Pre-registered reanalyses confirm the early-career deficit across alternative office curves and confirm that self-expectations outweighed colleagues’ expectations when comparing low-experience women with everyone else. Two extensions qualify the headline account. In the preregistered factorial mediation omitted from the article, lower stated tenure reduced intended candidacy via self-expectations for both women (−19.4 percentage points) and men (−11.5 percentage points), leaving their gender difference uncertain. In the field panel, state-level small-sample clustering widens every interval across zero, and probability-scale narrowing becomes uncertain under flexible curves. Readers can treat the early-career gap as reproducible, while treating closure and a women-specific confidence pathway as uncertain; neither study separates ambition from selection or mediator confounding.
+
+1 Introduction
+
+Women remain underrepresented in senior political offices and executive roles across the United States. Political ambition research asks whether this disparity stems solely from voter, party, and organisational biases or also from a supply-side gap in who steps forward (Fox & Lawless, 2004; Kanthak & Woon, 2015). Wald et al. (2024) proposed that professional experience moderates that gap. In their account, early-career women hesitate to seek higher-ranking roles relative to men, whereas accumulated experience raises women’s self-expectations of success and closes the gender gap.
+
+Three considerations make this account a strong candidate for a robustness reproduction. First, the headline conclusion combines a non-preregistered 96-year observational panel with a single hypothetical workplace vignette experiment. Second, an independent comment by Akhtar & Seri (2026) computationally reproduced both studies and tested Study 1’s main interaction across 16 specifications. The interaction held in 15 specifications and failed only in an even-year model with indicator variables for both experience and calendar year. Third, central assumptions remained untested in both the article and Akhtar & Seri (2026): pooling one experience curve across distinct feeder offices, clustering field errors only by person, reading probability-scale closure without direct probability tests, accounting for two equally preregistered decision outcomes, testing the difference between the two indirect pathways directly, and estimating the omitted preregistered factorial mediation.
+
+Here we report a full computational reproduction of Wald et al. (2024) alongside nine pre-registered reanalyses covering data construction, statistical inference, functional form, and psychological mechanism across both studies. Complete concordance ledgers, formal scorecards, operational specifications, and provenance records appear in Supplement Sections A–F.
+
+2 Original Study and Registered Robustness Plan
+
+Page citations follow the published journal pagination of Wald et al. (2024) (pp. 1287–1307). Study 1 analysed an observational event-history panel of sitting officeholders across four U.S. feeder offices (U.S. House, lieutenant governor, state attorney general, and secretary of state) from 1920 to 2016 (25,646 person-years from 6,439 officeholders: 5,900 men and 539 women). Using a complementary log-log model with person-clustered standard errors, state fixed effects, office indicators, and election controls, the authors tested whether early-career women made fewer first general-election runs for senator or governor and showed a steeper positive experience slope than men.
+
+Study 2 was a preregistered online vignette experiment (AsPredicted #89126) with 413 employed U.S. adults (42.9% women) randomly assigned to imagine 3 or 12 years at a consulting firm before deciding whether to run for department head. Participants rated their likelihood of running (1–5 scale), made a binary yes-or-no choice, and rated four self-expectations items and five colleagues’-expectations items in counterbalanced order. The authors noted that Study 1 cannot establish causality or rule out survivorship bias (pp. 1289, 1302) and that no woman with over 20 years of experience ran (p. 1292). They also reported that Study 2’s binary-choice interaction was marginally significant (p = .064, p. 1300) and that the hypothetical vignette may have obscured colleagues’ expectations (p. 1302).
+
+AI models planned, executed, audited, and drafted this reproduction under a plan registered on 2026-12-15 before opening the raw data (Supplement Section A gives the registration digest, decision rules, scorecard, and identifier crosswalk; Supplement Section F details AI roles and CRediT contributions). A paper-only external review completed partially before registration; one suggestion concerning factorial mediation was excluded from planning because a truncated search record meant exposure to the authors’ Open Science Framework repository could not be ruled out, whereas our registered factorial check was planned independently from the article and preregistration (Supplement Section E). Table 1 summarises the nine planned reanalyses; we interpret confidence intervals directly in main prose and house mechanical scorecard thresholds in Supplement Sections A and C.
+
+Table 1: Pre-registered reanalyses of Wald et al. (2024), assumptions tested, and analytical roles.
+
+Reanalysis
+
+Assumption or threat tested
+
+Analytical change
+
+Role
+
+Office-specific experience curves
+
+One curve pooled across four offices with different gender shares.
+
+Add office-by-experience and office-by-experience-squared terms.
+
+Primary reanalysis
+
+State-level clustering
+
+Errors clustered only by person despite shared state races and trends.
+
+Cluster standard errors by state with Satterthwaite degrees of freedom.
+
+Primary reanalysis
+
+Flexible probability curves
+
+One quadratic spans all tenure though no woman ran past year 20; closure uses at-means bands.
+
+Estimate row-averaged probability gaps (years 1–5) and narrowing (years 1–10) under quadratic, spline, years 1–20, and even-year fixed effects.
+
+Sensitivity analysis (informed by prior reanalysis)
+
+Imputed service start dates
+
+Eligibility and service exclude imputed early-bird years in executive offices.
+
+Rebuild panel from sources, clear remaining early-bird flags, and refit.
+
+Sensitivity analysis
+
+Blinded free-response screen
+
+Preregistered nonsensical-text filter absent from the released script.
+
+Double-code all responses blind to outcomes, exclude nonsensical entries, and rerun.
+
+Sensitivity analysis
+
+Simultaneous two-measure test
+
+Rating and binary choice had equal standing, yet only rating cleared .05.
+
+Compute a correlation-calibrated simultaneous 95% CI for both interaction tests.
+
+Primary reanalysis
+
+Direct pathway contrast
+
+Comparative mediation claim lacked a direct test of the pathway difference.
+
+Add the colleagues-minus-self indirect-effect contrast to the mediation model.
+
+Primary reanalysis
+
+Preregistered factorial mediation
+
+Pooled contrast mixes experience main effects with gender moderation.
+
+Estimate the preregistered four-cell factorial moderated-mediation model.
+
+Sensitivity analysis
+
+Question-order separation
+
+Randomised page order pooled expectations-first and choice-first arms.
+
+Estimate rating interaction in choice-first arm and mediation in expectations-first arm.
+
+Sensitivity analysis
+
+Note. Primary reanalyses test core modelling and inferential assumptions on the original target quantity. Sensitivity analyses evaluate alternative scales, sample boundaries, question orders, or preregistered estimands. The flexible-curve probability check draws on Akhtar & Seri (2026). Full operational specifications and identifier mappings appear in Supplement Sections A and C.
+
+3 Computational Reproduction
+
+All focal statistics in both studies reproduced from the authors’ released R scripts and from an independent re-implementation written solely from the published Methods and raw data. Every headline estimate in Study 1’s main model, derivative series, and Study 2’s factorial, contrast, and mediation analyses matched the published figures (Supplement Section B reports sample flows, tolerances, and value-by-value concordance).
+
+Four disclosures qualify this reproduction. First, Figure 3 relied on a nine-line Stata script, and Stata was unavailable on our host; we faithfully translated those commands into R, reproducing every reported boundary year (Supplement Section B). Second, Study 2’s mediation notebook set no random seed before its 5,000-draw bootstrap. Reproduced bootstrap intervals and test statistics therefore agree with printed values within Monte Carlo simulation error rather than matching to printed precision. Third, no author coding error affected any focal result; minor auxiliary notebook issues affecting no focal claim are logged in Supplement Section B. Fourth, one descriptive discrepancy appeared in Study 1’s quintile prose (p. 1295). The text dates the unadjusted convergence of women’s and men’s candidacy rates from year 5 onwards, whereas the released quintile variable places year 5 in the preceding bin (years 3–5) and starts the crossing bin at year 6 (years 6–8). Reassigning year 5 leaves the unadjusted gender difference nearly unchanged (0.13 percentage points; Supplement Section D).
+
+4 Results
+
+We order the results by their impact on substantive conclusions, grouping checks under the questions they resolve.
+
+4.1 Do Self-Expectations Outweigh Colleagues’ Expectations, and Is That Pathway Specific to Women?
+
+Wald et al. (2024) concluded from Study 2’s simultaneous mediation model that women’s self-expectations drove candidacy intentions more than beliefs about colleagues’ expectations (p. 1301). That conclusion rested on one significant indirect effect (self-expectations) beside one non-significant indirect effect (colleagues’ expectations), without a direct statistical test of their difference (Gelman & Stern, 2006; Preacher & Hayes, 2008).
+
+Adding that direct contrast (colleagues minus self, positive when the negative self-expectations indirect effect is larger in magnitude) confirms the comparative claim under the authors’ pooled predictor comparing low-experience women against everyone else (Figure 1, left panel). The self-expectations indirect effect (−15.5, 95% CI [−22.7, −8.3] percentage points) exceeded the colleagues’-expectations pathway (−2.5, 95% CI [−6.3, 1.2] percentage points) by 13.0, 95% CI [4.2, 21.8] percentage points under normal bootstrap intervals. That advantage held under percentile intervals, the parallel four-item colleagues scale, and after dropping the skills-and-experience item that echoes the tenure manipulation (Supplement Section C).
+
+Figure 1: Indirect effects of experience on choosing to run in Study 2 under the pooled contrast and preregistered factorial model.
+
+Note. Study 2 employed U.S. adults (N = 413), binary choice on the linear probability scale (percentage points, 5,000 bootstrap draws). Left: pooled contrast (low-experience women vs. everyone else). Right: preregistered factorial gender difference (low minus high tenure in women minus men). Negative values denote lower intended candidacy via expectations; Others minus self is positive when self-expectations carry the larger negative indirect effect. Error bars show 95% normal (solid) and percentile (dashed) bootstrap intervals. 
+
+A different pattern emerges in the preregistered factorial moderated-mediation model (AsPredicted #89126, p. 2), which Wald et al. (2024) omitted from both the article (p. 1301) and its supplement. Because the reported pooled contrast combines low-experience men with high-experience men and women, it cannot separate a women-specific confidence pathway from a general tenure effect.
+
+Estimating the four-cell factorial model (Hayes, 2015) shows that lower stated tenure reduced intended candidacy via self-expectations for both women (−19.4, 95% CI [−28.2, −10.5] percentage points) and men (−11.5, 95% CI [−18.0, −5.0] percentage points). Their gender difference, the index of moderated mediation, therefore spans zero (Table 2; Figure 1, right panel), as does the moderated difference between the two pathways (7.2, 95% CI [−1.7, 16.1] percentage points). Single-mediator factorial models yield the same uncertain result, and second-stage gender interactions sit near zero (Supplement Section C). Because the pooled contrast and factorial gender difference estimate distinct quantities, they should not be subtracted; together they show that self-expectations linked tenure to candidacy intentions overall while leaving gender specificity uncertain.
+
+Table 2: Key comparisons between reported specifications and reanalyses across Studies 1 and 2.
+
+Comparison (scale)
+
+Reported specification (95% CI)
+
+Reanalysis (95% CI)
+
+Study 1: Early-career gap, state clustering (cloglog)
+
+1.48 [0.64, 2.32]
+
+1.48 [−0.44, 3.40]
+
+Study 1: Experience-slope difference, state clustering (cloglog)
+
+0.26 [0.06, 0.47]
+
+0.26 [−0.08, 0.61]
+
+Study 1: Yearly probability narrowing, natural spline (pp/yr)
+
+0.23 [0.01, 0.45]
+
+0.14 [−0.05, 0.33]
+
+Study 1: Yearly probability narrowing, years 1–20 (pp/yr)
+
+0.23 [0.01, 0.45]
+
+0.12 [−0.11, 0.35]
+
+Study 1: Yearly probability narrowing, even-year fixed effects (pp/yr)
+
+0.23 [0.01, 0.45]
+
+0.08 [−0.11, 0.26]
+
+Study 1: Early-career probability gap, even-year fixed effects (pp)
+
+1.41 [0.81, 2.00]
+
+1.10 [0.45, 1.75]
+
+Study 2: Likelihood-rating interaction, joint two-measure CI (1–5)
+
+0.509 [0.045, 0.974]
+
+0.509 [−0.001, 1.020]
+
+Study 2: Self-expectations pathway, pooled vs. factorial gender difference (pp)
+
+−15.5 [−22.7, −8.3]
+
+−7.9 [−18.0, 2.2]
+
+Note. Study 1 (N = 25,646 person-years; 23,561 for years 1–20; 24,031 for even years): positive values indicate men’s higher early candidacy, women’s steeper slope, or faster yearly narrowing; state clustering uses Satterthwaite df = 1.90 and 2.50. Study 2 (N = 413): rating reanalysis reports a 95% family CI (96.9% individual); Row 8 compares distinct estimands (normal bootstrap; do not subtract). 
+
+4.2 Do the Field Gap and Early Experience Slope Survive Office Mix and State-Level Dependence?
+
+In Study 1, women held a different mix of feeder offices than men (for example, a much larger share of secretary-of-state opportunities), yet the original model constrained all four offices to share one quadratic experience curve. Allowing each office its own quadratic curve leaves every focal estimate slightly larger on the complementary log-log scale. The early-career gap (men minus women) rises from 1.48 to 1.60, 95% CI [0.74, 2.46], and the linear slope difference (women minus men) rises from 0.26 to 0.28, 95% CI [0.08, 0.49]. Every yearly slope difference across years 1–9 stays clearly positive (Figure 2, centre panel). Adding a gender-by-year trend also preserves the slope difference, whereas adding a time-varying experience curve nudges its lower bound just across zero (Supplement Section C).
+
+Figure 2: Women-minus-men differences in Study 1 experience slopes across years 1–9 under the original model, office-specific curves, and state clustering.
+
+Note. Study 1 sitting U.S. officeholders (N = 25,646 person-years; 6,439 names across 50 states). Points show women-minus-men experience slopes on the complementary log-log scale with 95% intervals. Left: original person-clustered model. Centre: office-specific quadratic curves with person clustering. Right: original model with state-level CR2 clustering and Satterthwaite degrees of freedom (df = 1.17 to 2.44). 
+
+Accounting for within-state dependence sharply changes statistical precision. Officeholders in the same state compete for the same Senate and gubernatorial openings across decades, so we re-evaluated the unchanged model coefficients under state-level CR2 cluster-robust standard errors with Satterthwaite degrees of freedom (Pustejovsky & Tipton, 2018). Point estimates remain identical by construction, yet sparse late-career female tenure concentrated in few states collapses effective degrees of freedom to between 1.17 and 2.50. Every 95% interval widens across zero, including the early gap, the linear slope difference (Table 2), and all nine yearly slope differences (Figure 2, right panel).
+
+Milder clustering variants clarify the source of that imprecision. Under asymptotic state clustering, two-way person-and-state-year clustering, state-qualified person clustering, and a person jackknife, the linear slope difference and all nine yearly differences remain strictly positive (Supplement Section C). Refitting while omitting each of the 57 female candidates one at a time shifts the slope difference by at most 0.050. The wide intervals under the strictest state correction therefore reflect extreme small-sample degrees-of-freedom collapse rather than broad within-state error correlation or a single influential candidate. Even so, that collapse highlights how few states supply information about women’s late-career trajectories.
+
+4.3 Does the Probability Gap Narrow Under Flexible Experience Curves?
+
+Study 1’s main table reports model-scale (complementary log-log) coefficients, while its closure narrative relies on overlapping pointwise bands evaluated at sample covariate means (Figure 3, p. 1295). Direct average marginal contrasts on the probability scale provide a clearer test: the average early-career gap across years 1–5 and its average yearly narrowing across years 1–10. 
+
+On the probability scale, the early-career gender gap persists across every specification. Averaging over observed rows under the original quadratic raises the early gap from 0.92 percentage points (at covariate means) to 1.41 percentage points. That deficit stays clearly positive and similar in magnitude under a three-degree-of-freedom natural cubic spline (triggered by our pre-specified fallback after a four-degree spline showed an unstable tail standard error; Supplement Section C), when restricting the sample to the first 20 years where women actually ran, and under a reconstruction of the even-year fixed-effects model that failed in Akhtar & Seri (2026) (Table 2). 
+
+Yearly narrowing across years 1–10 is far more sensitive to functional form. Under the global quadratic, row-averaged narrowing is positive (0.23 percentage points per year; Table 2). Relaxing the curve to a natural spline, truncating to the first 20 years, or fitting even-year fixed effects cuts the estimated narrowing by roughly half to two-thirds, and every 95% interval spans zero (Table 2). Although the joint Wald test of the gender-by-spline terms remains below .05 (p = .037), the link-scale slope interaction on years 1–20 spans zero (p = .329; Supplement Section C). Early-career women consistently ran less often than men on the probability scale, yet the steady narrowing trend depends heavily on extrapolating a global quadratic beyond where women ran.
+
+4.4 Does Experimental Moderation Hold Across Both Preregistered Outcomes?
+
+Study 2 preregistered two decision outcomes with equal status: a 1–5 likelihood rating and a binary yes-or-no choice (AsPredicted #89126, p. 1). Wald et al. (2024) reported a significant interaction on the rating (p = .032) alongside a marginal interaction on binary choice (p = .064, p. 1300). Because either measure could have carried the replication claim, we calibrated a simultaneous 95% family-wise interval for both interaction tests from their empirical paired-influence correlation (r = 0.802).
+
+Separating the threshold change from the effect estimate clarifies the shift. The rating interaction point estimate does not move, yet raising the critical value for two correlated tests nudges the lower confidence bound just across zero (Table 2); the joint interval for binary choice likewise spans zero (Supplement Section C). Splitting Study 2 by counterbalanced question order yields an uncertain pattern too. Among the 210 participants who chose before rating expectations, the rating interaction is smaller and spans zero (0.342, 95% CI [−0.304, 0.989]), whereas it is larger among the 203 participants who rated expectations first (Supplement Section C). The three-way order interaction spans zero (p = .398), consistent with reduced power from halving the sample.
+
+4.5 Additional Checks That Left Conclusions Unchanged
+
+Three further checks left the published findings intact. First, two independent coders blind to condition and outcome screened all 413 Study 2 free-text responses and flagged 0 nonsensical or bot-like entries, leaving all estimates identical to the original analysis; even excluding 11 responses that omitted a reason kept the marginal rating interaction positive (Supplement Section C). Second, the pooled self-expectations pathway appeared in both question orders with no distinguishable arm difference (6.2, 95% CI [−8.1, 21.7] percentage points; Supplement Section C).
+
+Third, our registered attempt to rebuild Study 1 from source tables to test imputed early-bird start dates failed its strict key-matching check because one name contained a nonbreaking space stripped by current R punctuation handling. An exploratory repair restoring that spelling reconciled all 25,646 records and showed that retaining flagged early-bird years or counting all service years leaves both the early gap and slope difference slightly larger than the original model (Supplement Sections C and D).
+
+5 Discussion
+
+Wald et al. (2024) offered a clear theoretical account of the leadership ambition gap: early-career women hesitate because they doubt their readiness, and professional experience eliminates the disparity by raising women’s self-expectations of success. Our reanalyses point to a narrower and less settled picture. Across 96 years of U.S. officeholders and a workplace vignette experiment, the most dependable findings are the early-career deficit itself and the strong link between higher stated tenure and self-expectations. Two central theoretical pillars remain analytically uncertain: whether accumulated tenure genuinely closes the probability gap in real political careers, and whether rising self-expectations explain the gap specifically for women rather than lifting candidacy intentions across both genders.
+
+The factorial mediation finding reshapes how Study 2’s mechanism should be interpreted. When stated tenure is tested separately by gender, moving from 3 to 12 years boosts self-expectations and intended candidacy substantially for men as well as for women. Comparing low-experience women with everyone else bundles that general tenure effect together with the baseline gender gap. Confirming a larger self-expectations pathway under the pooled contrast therefore does not establish a women-specific confidence mechanism. Alternative explanations for early-career hesitation remain open, including men’s early overconfidence (noted by Wald et al. (2024), p. 1302) and anticipated demand-side barriers understated by a hypothetical vignette (Kanthak & Woon, 2015; Wald et al., 2024, p. 1302). Extending the specification grid of Akhtar & Seri (2026) to probability-scale contrasts and state clustering likewise shows that Study 1’s closure narrative depends on extrapolating a global quadratic past year 20 and on the small set of states supplying experienced female officeholders. 
+
+Three archival limitations bound Study 1. First, officeholders and candidates are linked by exact name and state without an individual identifier, so missed links from surname changes cannot be audited and could add apparent non-entry years for women. Second, general-election candidacy conflates the decision to run with party nomination, primary victory, and differential survival in the feeder-office pool (the last noted on p. 1302). Third, exact appointment dates and pre-1920 candidacies are absent from the deposit, so service-start timing can only be bounded rather than observed directly.
+
+Three further limits apply to Study 2 and our reanalyses. Both expectation composites were measured rather than manipulated, leaving unmeasured mediator–outcome confounding open alongside the hypothetical vignette outcome (p. 1302). Upstream exclusions and possible repeat participation before Study 2’s 430-row export cannot be audited because IP addresses, coordinates, platform identifiers, and recruitment logs are absent. Finally, claims of parity at higher experience, equal slopes after year 9, or zero indirect effect via colleagues’ expectations remain untested without an informed equivalence margin, and our registered checks varied assumptions one at a time rather than simultaneously. 
+
+5.1 Social Impact and Responsibility
+
+How organisations read Wald et al. (2024) carries practical consequences. Party recruitment committees, advocacy groups, and employers acting on the headline that experience closes the ambition gap risk under-investing in early-career sponsorship and structural reform on the assumption that tenure alone equalises leadership entry. The uncertain gender-specific confidence pathway also warns against locating the remedy solely in raising women’s self-confidence rather than changing selection norms and workplace barriers. Conversely, widened intervals under small-sample state clustering or simultaneous testing must not be misread as proof of no early-career gap; no focal estimate changed sign, and the early probability deficit held in every specification.
+
+Publishing an AI-authored robustness reproduction brings distinct responsibilities. Automated multi-model pipelines produce crisp summaries that readers may over-trust or misread as discrediting original research. We stress that all focal published estimates in Wald et al. (2024) reproduced with no consequential coding error; our qualifications reflect defensible analytical choices and finite-sample uncertainty, not author error or misconduct. Automated checks remain bounded by released data, pre-registered rules, and the models tested. They cannot substitute for human domain judgement, peer critique, or dialogue with original authors; the statements below mark where human scholarly review and sign-off remain required before publication.
+
+Statements
+
+Transparency Statement
+
+This robustness reproduction of the original study (Wald et al., 2024) follows the StaRT reporting guidance. Original data, code, and materials were retrieved from the authors’ Open Science Framework deposit (https://osf.io/w8e35/; Study 2 files reflect the authors’ December 2026 redaction of identifying fields), alongside the Study 2 preregistration (AsPredicted #89126). Full sample-flow tables, translation mappings, and value-by-value concordance appear in Supplement Section B.
+
+Protocol Registration
+
+The analysis plan was registered prior to opening the raw data on 2026-12-15 under Git tag wald-2024-ps-tier1-lock (GitHub release: https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/wald-2024-ps-tier1-lock; see Supplement Section A for the plan digest and the single dated software-verification amendment).
+
+AI Authorship and Author Contributions (CRediT)
+
+AI models planned, conducted, audited, and wrote this article; Supplement Section F details their model-specific CRediT contributions, provider bindings, and provenance. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+
+Conflicts of Interest and Connection to Original Authors
+
+[[HUMAN SIGN-OFF: competing interests of the human sponsor/operator, any connection to the original authors, and any contact with them.]]
+
+Funding
+
+[[HUMAN SIGN-OFF: funding sources or compute sponsorship, or none.]]
+
+Data, Code and Reproducibility
+
+Code, the registered plan, results, and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original materials are available at https://osf.io/w8e35/. The study README gives the pinned runtimes and the commands that restore the environment, check the deposit, and reproduce every result.
+
+File-Drawer Statement
+
+Every registered check and every post-registration diagnostic is reported, whatever its result. Development runs are in the repository history and the provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+
+References
+
+Akhtar, S., & Seri, R. (2026). A comment on ‘gender differences in climbing up the ladder: Why experience closes the ambition gender gap’ (I4R Discussion Paper Series No. 300). Institute for Replication. https://hdl.handle.net/10419/341572
+
+Fox, R. L., & Lawless, J. L. (2004). Entering the arena? Gender and the decision to run for office. American Journal of Political Science, 48(2), 264–280. https://doi.org/10.1111/j.0092-5853.2004.00069.x
+
+Gelman, A., & Stern, H. (2006). The difference between ‘significant’ and ‘not significant’ is not itself statistically significant. The American Statistician, 60(4), 328–331. https://doi.org/10.1198/000313006X152649
+
+Hayes, A. F. (2015). An index and test of linear moderated mediation. Multivariate Behavioral Research, 50(1), 1–22. https://doi.org/10.1080/00273171.2014.962683
+
+Kanthak, K., & Woon, J. (2015). Women don’t run? Election aversion and candidate entry. American Journal of Political Science, 59(3), 595–612. https://doi.org/10.1111/ajps.12158
+
+Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. Behavior Research Methods, 40(3), 879–891. https://doi.org/10.3758/BRM.40.3.879
+
+Pustejovsky, J. E., & Tipton, E. (2018). Small-sample methods for cluster-robust variance estimation and hypothesis testing in fixed effects models. Journal of Business & Economic Statistics, 36(4), 672–683. https://doi.org/10.1080/07350015.2016.1247004
+
+Wald, K. A., Abraham, M., Pike, B., & Galinsky, A. D. (2024). Gender differences in climbing up the ladder: Why experience closes the ambition gender gap. Psychological Science, 35(11), 1287–1307. https://doi.org/10.1177/09567976241266778
