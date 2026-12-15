@@ -4,9 +4,11 @@
 
 The studies compared women’s and men’s entry into higher office over their careers and their willingness to run for a workplace role after short or long assigned tenure. The focal estimates reproduced. The early gap held up better than the claim that experience closes it. Shorter tenure was linked to a lower chance of choosing to run through lower expectations of success in both groups. The difference between groups remains uncertain, and measuring beliefs cannot establish that they caused the choices. The revised abstract meets §1.2, including the translation caveat, uncertainty under state clustering and the limits of the modelled pathways.
 
-## One correction required
+## 6C correction verified
 
-**6C · Introduction, paragraph 2, p. 1, `manuscript/manuscript.qmd:27`.** Under “neither the article nor Akhtar & Seri (2026) tested”, the new list includes “moderation on either of two equally preregistered outcomes”. Wald et al. tested both interactions (p. 1300, rating *p* = .032 and choice *p* = .064), as §4.4 and Table S9 correctly report. Replace that list item with “whether moderation survives simultaneous inference across the two equally preregistered outcomes”. This identifies the missing check without denying the published tests.
+**Introduction, paragraph 2, p. 1, `manuscript/manuscript.qmd:27`.** The only manuscript source change from `c270bcf` to `87aa3ed` was the requested phrase “whether moderation survives simultaneous inference across the two equally preregistered outcomes”. Wald et al. tested both interactions separately (p. 1300, rating *p* = .032 and choice *p* = .064). The sentence now identifies the missing joint check, consistent with §4.4, Table S9 and Claims Ledger entry #4. The sentence remains grammatical and all citations and numeric bindings are unchanged.
+
+The recheck confirms §3 of the editorial polish record. The prose audit passed with the same two density advisories and no hard failures. All six output hashes match the updated render receipt, which reports 364 numeric tokens each in HTML and DOCX. Page 1 rendered identically in the standalone and combined PDFs. The revised paragraph fits without clipping or overlap. Temporary PNGs were removed.
 
 ## Claims Ledger and verification
 
@@ -26,4 +28,4 @@ All seven Table 2 rows match the saved estimates and limits, including percentag
 
 Visual inspection covered changed pages 1–8, S8, S10–S36, S39, S41, S44, S46 and S50–S52. The combined PDF matched the standalone page layouts. No clipping, overlap or new typographic break appeared. Temporary rasters were removed.
 
-GATE: MICRO-FIX (1 items)
+GATE: PASS
