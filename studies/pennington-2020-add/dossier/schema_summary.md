@@ -207,12 +207,6 @@ Trial arrays **onset** (integer task timestamp), **response_time** (numeric stor
 | x | 129 | 0 | 0 | -1077 to 937 | -0.49671 | 0.77519 / 0.77519 obs. | 0 |
 | y | 129 | 0 | 0 | -448 to 352 | -0.74517 | 0.77519 / 0.77519 obs. | 0 |
 | state | 903 | 0 | 0 | -884 to 1147 | 1.8496 | 0.11074 / 0.11074 obs. | 0 |
-| Field | Slots | Missing | Other nonnumeric | Numeric range | Skew | Floor / ceiling (%) | Outside domain |
-| --- | ---: | ---: | ---: | --- | ---: | --- | ---: |
-| Field | Slots | Missing | Other nonnumeric | Numeric range | Skew | Floor / ceiling (%) | Outside domain |
-| --- | ---: | ---: | ---: | --- | ---: | --- | ---: |
-| Field | Slots | Missing | Other nonnumeric | Numeric range | Skew | Floor / ceiling (%) | Outside domain |
-| --- | ---: | ---: | ---: | --- | ---: | --- | ---: |
 
 ## Stimulus metadata and images
 
