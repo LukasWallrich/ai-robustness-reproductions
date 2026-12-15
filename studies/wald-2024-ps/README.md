@@ -41,8 +41,8 @@ make reproduce  # regenerate every result, label, figure and document
 
 - `make verify`: under 5 seconds (read-only).
 - `make restore`: R restores disable the host `renv` cache (`RENV_CONFIG_CACHE_ENABLED=FALSE`) and install into `env/render/library` and `env/renv/library` (271 locked namespaces). On Ubuntu Noble x86_64 with Posit binary packages (plus source builds for archived `plyr` 1.8.4 and GitHub `bwrappers`), a fresh restore takes roughly 5–15 minutes; on platforms compiling all packages from source, allow 30+ minutes. Re-running `make restore` when both libraries are already populated completes in under 1 minute (namespace and fixture verification). Pipeline Python commands use `uv run --project ../.. --locked`, reusing uv's hash-verified download cache.
-- `make check`: roughly 15–30 seconds (re-renders all six Quarto/Typst/DOCX/merged PDF outputs, runs the prose audit, and verifies verdicts).
-- `make reproduce`: roughly 20–30 minutes on a 4-core / 15.5 GiB host starting without cached checkpoints (~3–4 minutes for `analysis/01_anchor/run.sh`, ~3–4 minutes for `analysis/02_recode/run.sh`, ~15–20 minutes across four forked workers for Tier 1 `field.R` and `survey.R` with serial 5,000-draw `lavaan` bootstraps, and ~2–3 minutes for Tier 2 diagnostics, concordance, verdicts, figures, and `make check`; see `analysis/03_tier1/PERFORMANCE.md`).
+- `make check`: roughly 40 seconds on a 4-core / 15.5 GiB reference host (re-renders all six Quarto/Typst/DOCX/merged PDF outputs, runs the prose audit, and verifies verdicts).
+- `make reproduce`: roughly 50 minutes on a 4-core / 15.5 GiB reference host starting without cached checkpoints (~23 minutes for `analysis/01_anchor/run.sh` including Study 1's unvectorized panel reshaping and Figure 3 R translation, ~3 minutes for `analysis/02_recode/run.sh`, and ~24 minutes for Tier 1 `field.R` and `survey.R` across four forked workers with serial 5,000-draw `lavaan` bootstraps, Tier 2 diagnostics, concordance, verdicts, figures, and `make check`; see `analysis/03_tier1/PERFORMANCE.md`).
 
 **Checkpoints and resuming an interrupted run:**
 
