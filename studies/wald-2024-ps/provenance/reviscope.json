@@ -1,7 +1,6 @@
 {
-  "attempts": 1,
-  "pid": 3033508,
-  "started": "2026-12-14T23:06:55.590565+00:00",
+  "attempts": 2,
+  "started": "2026-12-14T23:48:06.457424+00:00",
   "run": "/home/lukas/.cache/ai-repro-packets/wald-2024-ps-reviscope",
   "inputs": {
     "intake/paper.pdf": "1dbda230137e90f6eca6d0d371d777d52b62a36818ee02c6628db177117880b5",
@@ -38,5 +37,129 @@
     "in/supplement.pdf",
     "--preregistration",
     "in/preregistration.pdf"
-  ]
+  ],
+  "review_sha256": "3f5e645843a75b3c620dd9ea84b5a901a7d8ae4f9d1e2c1ffc896bbcc2b4fd54",
+  "engine": "0.5.0a1",
+  "audit": {
+    "mode": "llm_tool_log",
+    "auditor": "gemini-4-neon (independent ReviScope blinding audit)",
+    "verdict": "split",
+    "shared_stage_contamination": false,
+    "summary": "Across all 50 stages and 773 recorded tool calls, shared stages (study_map, reader, and editorial, which failed at turn/start with input_too_large and 0 tool calls) had zero exposure, no stage accessed prior critiques/reanalyses (e.g., Akhtar & Seri / I4R DP 300) or retrieved OSF files/data/code (all direct OSF/API fetches failed with Internal Error, sandbox network denials, or an empty 'OSF' SPA shell), leaving 16 of 17 eligible findings outcome_blind and 1 finding (consistency:1:C02) ambiguous because review-consistency seq 6 searched for 'w8e35' OSF files and returned https://osf.io/w8e35/? in result_urls with a truncated output_preview.",
+    "tool_calls": 773,
+    "findings": {
+      "blind_spots:3:BS-04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-blind_spots (seq 0-34) attempted to fetch https://osf.io/w8e35/?view_only=... in seq 2, which returned only 'Internal Error' (turn0view0, turn0view1) and empty result_urls; a general literature search on gender, tenure, and political ambition (seq 18) incidentally listed the published article eprint URL (journals.sagepub.com/eprint/GQ7WRPVM88SNTVWGAAJV/full, not OSF data/code or a critique) in result_urls and never opened or fetched it. verification-blind_spots-1 (seq 0-35; tables 0 calls) made zero OSF, Wald et al., or critique calls, verifying the quadratic crossing calculations solely from printed manuscript/supplement tables in Python (review-blind_spots seq 20, verification-blind_spots-1 seq 31). Finding text has no external_evidence."
+      },
+      "blind_spots:5:BS-06": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-blind_spots (seq 0-34) failed on its sole OSF fetch attempt (seq 2 returned only 'Internal Error' and result_urls=[]), never searched for OSF files or prior critiques (seq 18 general-literature search only passively returned the published paper's SAGE eprint URL without opening it), and derived the ordinal rating distributions via integer moment enumeration from printed Study 2 means and SDs (seq 17, 22). verification-blind_spots-1 (seq 0-35; tables 0 calls) made zero OSF or critique calls and reproduced the moment enumeration in Python (seq 34-35). The finding's only external_evidence is Liddell & Kruschke (2018, DOI 10.1016/j.jesp.2018.08.009), a general methodology paper."
+      },
+      "consistency:1:C02": {
+        "classification": "ambiguous",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure, and no stage searched for or read prior critiques (e.g., Akhtar & Seri / I4R DP 300). Direct OSF retrieval attempts all failed or returned empty content: review-consistency seq 5 curl to api.osf.io failed (error=true, empty output); verification-consistency-1 (seq 0-33; tables 0 calls) made no OSF calls; verification-consistency-2 seq 2 and verification-consistency-3 seq 1-2 curls to api.osf.io were blocked by sandbox ('deny network-outbound api.osf.io:443' / allowed_domains error); verification-consistency-3 seq 0 fetched https://osf.io/w8e35/?view_only=... and received only 'OSF'; and the finding states 'The linked OSF files could not be retrieved.' However, review-consistency seq 6 explicitly searched '\"w8e35\" OSF files political experience gender data code' and returned https://osf.io/w8e35/? in result_urls (alongside the published paper PDF/eprint and already-supplied aspredicted.org/ii5dk.pdf, opened in seq 10 where turn3view2/turn3view3 returned Internal Error), and the output_preview of seq 6 is truncated before the https://osf.io/w8e35/? search snippet. Because that search result snippet for https://osf.io/w8e35/? is unrecorded in output_preview, exposure to OSF repository metadata or file listings cannot be completely ruled out."
+      },
+      "design:11:D12": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, and editorial with 0 tool calls due to turn/start input_too_large) had no exposure to study data, code, OSF contents, or prior critiques. review-design (seq 0-30) queried only general literature and ran arithmetic on manuscript figures with no OSF or critique access. In verification-design-1 (seq 30) and verification-design-2 (seq 0-1), all OSF checks returned zero content: the api.osf.io curl (verification-design-2 seq 0) was blocked by sandbox ('deny network-outbound api.osf.io:443'), and WebFetch calls to https://osf.io/w8e35/?view_only=... (verification-design-1 seq 30, verification-design-2 seq 1) confirmed the page contained only the word 'OSF' with no files or Study 2 participant-flow data. Finding text cites only the manuscript, supplement, and supplied preregistration with no external_evidence."
+      },
+      "design:2:D03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, and editorial which failed at turn/start with input_too_large and 0 tool calls) accessed only general literature and manuscript arithmetic. review-design (seq 0-30) performed only general-literature searches, manuscript page-image inspection, and Python arithmetic with zero Wald et al. (2024) OSF or critique queries. In verification-design-1 (seq 0-30; verification-design-1-tables had 0 calls) and verification-design-2 (seq 0-1), attempts to check the OSF link returned zero study content: verification-design-1 seq 30 and verification-design-2 seq 1 fetched https://osf.io/w8e35/?view_only=... and explicitly received only the bare word 'OSF' with no files or metadata, while verification-design-2 seq 0 curl to api.osf.io was blocked by sandbox ('deny network-outbound api.osf.io:443', empty JSONDecodeError). Finding text cites only manuscript and supplement quotes with no external_evidence."
+      },
+      "interpretation:13:C14": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. Across review-interpretation (seq 0-26), verification-interpretation-1 (seq 0-31; tables 0 calls), and verification-interpretation-2 (seq 0-28; tables 0 calls), zero tool calls searched for or attempted to fetch Wald et al. (2024), osf.io/w8e35, or any prior critique/reanalysis. The finding's sole external_evidence citation is Kanthak & Woon (2015, DOI 10.1111/ajps.12158), a general-literature paper cited by the manuscript itself."
+      },
+      "interpretation:15:C16": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. Across review-interpretation (seq 0-26), verification-interpretation-1 (seq 0-31; tables 0 calls), and verification-interpretation-2 (seq 0-28; tables 0 calls), zero tool calls searched for or attempted to access osf.io/w8e35, study data/code, or any prior critique/reanalysis. The Figure 1 lower-bound calculation was derived strictly from manuscript Table 1 summary statistics and rendered page images (review-interpretation seq 15-16, verification-interpretation-2 seq 1-5), with no external_evidence."
+      },
+      "interpretation:5:C06": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. Across all interpretation stages—review-interpretation (seq 0-26), verification-interpretation-1 (seq 0-31; tables 0 calls), and verification-interpretation-2 (seq 0-28; tables 0 calls)—there were zero searches, fetches, or curl commands targeting Wald et al. (2024), osf.io/w8e35, api.osf.io, or any prior critique/reanalysis (such as Akhtar & Seri / I4R DP 300); tool calls accessed only general literature, manuscript page images, and local Python arithmetic. Finding text cites only manuscript and supplement quotes with no external_evidence."
+      },
+      "measurement:1:M02": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no study-data or prior-critique exposure. review-measurement (seq 0-27) never searched for Wald et al. (2024), OSF files, or prior critiques; its direct curl to api.osf.io (seq 12) failed (error=true, empty output_preview) and its fetch of https://osf.io/w8e35/ (seq 26) returned 'Internal Error' (turn7view0/turn7view1) and is absent from result_urls. In verification-measurement-1 (seq 0-26), seq 26 fetched https://osf.io/w8e35/?view_only=... and explicitly returned only the text 'OSF' with no files, scripts, or data; verification-measurement-1-tables (seq 0, echo), verification-measurement-2 (seq 0-18), and verification-measurement-2-tables (0 calls) made no OSF or critique calls. Finding text uses only manuscript and supplement evidence with no external_evidence."
+      },
+      "measurement:2:M03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-measurement (seq 0-27) searched only general literature and public officeholder records; its api.osf.io curl (seq 12) failed with error=true and empty output, and its fetch of https://osf.io/w8e35/ (seq 26) returned 'Internal Error' with no OSF URL in result_urls. verification-measurement-1 seq 26 fetched https://osf.io/w8e35/?view_only=... and confirmed the page contained only 'OSF' with no files or scripts; verification-measurement-1-tables (seq 0) and verification-measurement-2 (seq 0-18; tables 0 calls) made no OSF or critique requests. Finding text relies solely on the manuscript and supplement with no external_evidence."
+      },
+      "measurement:7:M08": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-measurement (seq 0-27) had no OSF or prior-critique searches; its attempted api.osf.io curl (seq 12) failed (error=true, empty output) and its https://osf.io/w8e35/ fetch (seq 26) returned 'Internal Error' (absent from result_urls). verification-measurement-1 seq 26 fetched https://osf.io/w8e35/?view_only=... and received only 'OSF' with no files or composite-scoring scripts; verification-measurement-1-tables (seq 0) and verification-measurement-2 (seq 0-18; tables 0 calls) touched only general literature and manuscript arithmetic. Finding text cites only manuscript and preregistration sources with no external_evidence."
+      },
+      "measurement:8:M09": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-measurement (seq 0-27) searched only general literature and failed to retrieve any OSF content in seq 12 (curl error=true, empty output) and seq 26 (https://osf.io/w8e35/ returned 'Internal Error', absent from result_urls). verification-measurement-1 seq 26 returned only the bare word 'OSF' from https://osf.io/w8e35/?view_only=..., and verification-measurement-1-tables (seq 0) and verification-measurement-2 (seq 0-18; tables 0 calls) made zero OSF or critique calls. Finding text uses only manuscript and supplement quotes with no external_evidence."
+      },
+      "overview:3:C04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-overview (seq 0-28) never searched for Wald et al. (2024), OSF files, or prior critiques; its direct OSF attempts returned zero content (seq 11 fetch of https://api.osf.io/v2/nodes/w8e35/files/ returned 'Internal Error' in turn3view0/turn3view1 and is absent from result_urls; seq 21 curl to api.osf.io failed with error=true and empty output). verification-overview-1 (seq 0-34; tables 0 calls) made zero OSF or critique calls, and verification-overview-2 (seq 0-23; tables 0 calls) fetched https://osf.io/w8e35/?view_only=... in seq 22 and explicitly received only the text 'OSF' with no files or Study 2 information. Finding text relies solely on arithmetic from manuscript Table/text figures with no external_evidence."
+      },
+      "statistical_inference:11:S2-01": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-statistical_inference (seq 0-25) derived the Study 2 binary cell counts purely by integer enumeration from manuscript percentages (seq 11, 22) and failed on both direct OSF fetches (seq 21 and seq 24 returned 'Internal Error', absent from result_urls). verification-statistical_inference-1 (seq 0-28; tables 0 calls) and verification-statistical_inference-2 (seq 0-28; tables 0 calls) made zero OSF or prior-critique queries/fetches, reproducing the binary counts solely via Python enumeration from printed summary statistics (verification-statistical_inference-2 seq 0-1). Finding text has no external_evidence."
+      },
+      "statistical_inference:14:S2-04": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-statistical_inference (seq 0-25) performed only general-literature searches and local power/sensitivity math on manuscript/preregistration sample sizes; both OSF fetch attempts (seq 21, seq 24) failed with 'Internal Error' and no OSF URLs in result_urls. verification-statistical_inference-1 (seq 0-28; tables 0 calls) and verification-statistical_inference-2 (seq 0-28; tables 0 calls) made zero OSF or critique calls and verified sensitivity calculations in Python (verification-statistical_inference-2 seq 2). Finding text cites only the manuscript and supplied preregistration with no external_evidence."
+      },
+      "statistical_inference:2:S1-03": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-statistical_inference (seq 0-25) searched only general statistical/political-science literature and ran Python calculations on printed manuscript tables; its two OSF fetch attempts—api.osf.io/v2/nodes/w8e35/files/osfstorage/?view_only=... (seq 21) and https://osf.io/w8e35/files/osfstorage (seq 24)—both returned 'Internal Error' (turn6view0, turn7view0) and are absent from result_urls. verification-statistical_inference-1 (seq 0-28; tables 0 calls) and verification-statistical_inference-2 (seq 0-28; tables 0 calls) made zero OSF, Wald et al., or prior-critique queries or fetches. Finding text relies strictly on manuscript and supplement tables with no external_evidence."
+      },
+      "statistical_inference:8:S1-09": {
+        "classification": "outcome_blind",
+        "reason": "Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure. review-statistical_inference (seq 0-25) never searched for Wald et al. (2024), OSF files, or prior critiques, and both direct OSF fetches (seq 21 api.osf.io and seq 24 osf.io/w8e35/files/osfstorage) returned 'Internal Error' with no OSF URL in result_urls. verification-statistical_inference-1 (seq 0-28; tables 0 calls) and verification-statistical_inference-2 (seq 0-28; tables 0 calls) made zero OSF or critique calls, consulting only general methodology literature and manuscript arithmetic. Finding text cites only manuscript and supplement text with no external_evidence."
+      }
+    }
+  },
+  "status": "partial",
+  "collected": "2026-12-15T01:04:23.666849+00:00",
+  "candidates": {
+    "X-01": "design:2:D03",
+    "X-02": "design:11:D12",
+    "X-03": "measurement:1:M02",
+    "X-04": "measurement:2:M03",
+    "X-05": "measurement:7:M08",
+    "X-06": "measurement:8:M09",
+    "X-07": "statistical_inference:2:S1-03",
+    "X-08": "statistical_inference:8:S1-09",
+    "X-09": "statistical_inference:11:S2-01",
+    "X-10": "statistical_inference:14:S2-04"
+  },
+  "postlock_candidates": {
+    "PX-01": "consistency:1:C02"
+  },
+  "excluded": {
+    "contribution:1:TA-02": "module contribution is not methodological",
+    "contribution:2:TA-03": "module contribution is not methodological",
+    "contribution:3:TA-04": "module contribution is not methodological",
+    "contribution:7:DQ-01": "module contribution is not methodological",
+    "contribution:8:DQ-02": "module contribution is not methodological",
+    "contribution:10:DQ-04": "module contribution is not methodological",
+    "contribution:12:DQ-06": "module contribution is not methodological",
+    "contribution:13:DQ-07": "module contribution is not methodological",
+    "contribution:14:DQ-08": "module contribution is not methodological",
+    "contribution:16:QC-03": "module contribution is not methodological",
+    "contribution:17:DQ-10": "module contribution is not methodological",
+    "contribution:18:DQ-11": "module contribution is not methodological",
+    "contribution:20:DQ-13": "module contribution is not methodological",
+    "contribution:21:DQ-14": "module contribution is not methodological",
+    "contribution:22:TA-06": "module contribution is not methodological",
+    "social_psychology_context:4:mechanism-5": "module social_psychology_context is not methodological",
+    "consistency:1:C02": "routed to post-lock (ambiguous): Shared stages (study_map seq 0-8, reader seq 0-4, editorial failed at turn/start with 0 tool calls) had no exposure, and no stage searched for or read prior critiques (e.g., Akhtar & Seri / I4R DP 300). Direct OSF retrieval attempts all failed or returned empty content: review-consistency seq 5 curl to api.osf.io failed (error=true, empty output); verification-consistency-1 (seq 0-33; tables 0 calls) made no OSF calls; verification-consistency-2 seq 2 and verification-consistency-3 seq 1-2 curls to api.osf.io were blocked by sandbox ('deny network-outbound api.osf.io:443' / allowed_domains error); verification-consistency-3 seq 0 fetched https://osf.io/w8e35/?view_only=... and received only 'OSF'; and the finding states 'The linked OSF files could not be retrieved.' However, review-consistency seq 6 explicitly searched '\"w8e35\" OSF files political experience gender data code' and returned https://osf.io/w8e35/? in result_urls (alongside the published paper PDF/eprint and already-supplied aspredicted.org/ii5dk.pdf, opened in seq 10 where turn3view2/turn3view3 returned Internal Error), and the output_preview of seq 6 is truncated before the https://osf.io/w8e35/? search snippet. Because that search result snippet for https://osf.io/w8e35/? is unrecorded in output_preview, exposure to OSF repository metadata or file listings cannot be completely ruled out.",
+    "interpretation:5:C06": "beyond the first 10",
+    "interpretation:13:C14": "beyond the first 10",
+    "interpretation:15:C16": "beyond the first 10",
+    "overview:3:C04": "beyond the first 10",
+    "blind_spots:3:BS-04": "beyond the first 10",
+    "blind_spots:5:BS-06": "beyond the first 10"
+  },
+  "candidates_sha256": "b0b48247e169d0da233b2c7ca59ccfa8edeaadced6307f747d5830bfc4ff29c4",
+  "postlock_candidates_sha256": "6dce96d7337b202653aef98fe3b8ddf79fef14bde52264fec2a5bfb689560f30"
 }
