@@ -42,27 +42,27 @@ fmt_compact_pp <- function(estimate, ci, digits = 1L) paste0(fmt_pp(estimate, di
   `T1-02` = list(
     name = "State-level clustering",
     threat = "Errors clustered only by person despite shared state races and trends.",
-    change = "Cluster standard errors by state with Satterthwaite degrees of freedom."
+    change = "Cluster standard errors by state with a small-sample correction."
   ),
   `T1-03` = list(
     name = "Flexible probability curves",
-    threat = "One quadratic spans all tenure though no woman ran past year 20; closure uses at-means bands.",
-    change = "Estimate row-averaged probability gaps (years 1–5) and narrowing (years 1–10) under quadratic, spline, years 1–20, and even-year fixed effects."
+    threat = "One quadratic spans all tenure although no woman ran after year 20; closure read from overlapping intervals.",
+    change = "Estimate the probability gap (years 1–5) and its narrowing (years 1–10) under the quadratic, a spline, years 1–20, and even-year fixed effects."
   ),
   `T1-04` = list(
     name = "Imputed service start dates",
-    threat = "Eligibility and service exclude imputed early-bird years in executive offices.",
-    change = "Rebuild panel from sources, clear remaining early-bird flags, and refit."
+    threat = "Eligibility and service exclude years flagged as preceding imputed start dates.",
+    change = "Rebuild the panel from source tables, retain the flagged years, and refit."
   ),
   `T1-05` = list(
     name = "Blinded free-response screen",
-    threat = "Preregistered nonsensical-text filter absent from the released script.",
+    threat = "Preregistered exclusion of nonsensical free-text answers absent from the released script.",
     change = "Double-code all responses blind to outcomes, exclude nonsensical entries, and rerun."
   ),
   `T1-06` = list(
     name = "Simultaneous two-measure test",
     threat = "Rating and binary choice had equal standing, yet only rating cleared .05.",
-    change = "Compute a correlation-calibrated simultaneous 95% CI for both interaction tests."
+    change = "Compute a simultaneous 95% interval for both interaction tests, allowing for their correlation."
   ),
   `T1-07` = list(
     name = "Direct pathway contrast",
@@ -71,13 +71,13 @@ fmt_compact_pp <- function(estimate, ci, digits = 1L) paste0(fmt_pp(estimate, di
   ),
   `T1-08` = list(
     name = "Preregistered factorial mediation",
-    threat = "Pooled contrast mixes experience main effects with gender moderation.",
-    change = "Estimate the preregistered four-cell factorial moderated-mediation model."
+    threat = "Pooled comparison mixes a general experience effect with a gender difference.",
+    change = "Estimate the preregistered factorial model with gender as moderator."
   ),
   `T1-09` = list(
     name = "Question-order separation",
-    threat = "Randomised page order pooled expectations-first and choice-first arms.",
-    change = "Estimate rating interaction in choice-first arm and mediation in expectations-first arm."
+    threat = "Analyses pooled participants who rated expectations before or after choosing.",
+    change = "Estimate the interaction among those who chose first and the mediation among those who rated expectations first."
   )
 )
 
@@ -100,7 +100,9 @@ tbl_main_checks <- function() {
   }, "No registered reanalyses.")
 }
 
-# Fixed eight-row comparison table for main-text Results (blueprint_gate.md; updated for E08).
+# Seven-row comparison table for main-text Results: every row compares one quantity under the
+# original model (our rerun) and under a reanalysis. The pooled-versus-factorial mediation
+# comparison is reported in prose and Figure 1 because its two sides are different quantities.
 tbl_main_results <- function() {
   s1_gap_anc <- t1_val("T1-02", "female_gap_state_cr2", "anchor")
   s1_gap_alt <- t1_val("T1-02", "female_gap_state_cr2", "alternative")
@@ -118,29 +120,24 @@ tbl_main_results <- function() {
   rat_anc <- t1_val("T1-06", "int_rating_simul", "anchor")
   rat_alt <- t1_val("T1-06", "int_rating_simul", "alternative")
 
-  med_pool <- t1_root("T1-07", "anchor", "norm", "indirect1")
-  med_fact <- t1_root("T1-08", "factorial", "norm", "imm_self")
-
   data.frame(
-    `Comparison (scale)` = c(
-      "Study 1: Gender coefficient at 0 years, state clustering (cloglog)",
-      "Study 1: Linear interaction at 0 years, state clustering (cloglog)",
-      "Study 1: Yearly probability narrowing (yrs 1–10), spline (pp/yr)",
-      "Study 1: Yearly probability narrowing (yrs 1–10), yrs 1–20 sample (pp/yr)",
-      "Study 1: Yearly probability narrowing (yrs 1–10), even-year FE (pp/yr)",
-      "Study 1: Early probability gap (yrs 1–5), even-year FE (pp)",
-      "Study 2: Rating interaction, joint two-measure CI (1–5)",
-      "Study 2: Self-expectations path, pooled vs. factorial gender diff. (pp)"
+    `Quantity and reanalysis (scale)` = c(
+      "Study 1: Gender coefficient at 0 years, state clustering (model scale)",
+      "Study 1: Interaction coefficient at 0 years, state clustering (model scale)",
+      "Study 1: Yearly narrowing of probability gap, spline (pp/year)",
+      "Study 1: Yearly narrowing of probability gap, years 1–20 model (pp/year)",
+      "Study 1: Yearly narrowing of probability gap, even-year model (pp/year)",
+      "Study 1: Early probability gap, even-year model (pp)",
+      "Study 2: Rating interaction, simultaneous interval (1–5 scale)"
     ),
-    `Computed baseline (95% CI)` = c(
+    `Original model, rerun (95% CI)` = c(
       fmt_compact(s1_gap_anc$estimate, s1_gap_anc$ci, 2L),
       fmt_compact(s1_fxe_anc$estimate, s1_fxe_anc$ci, 2L),
       fmt_compact_pp(sl_spl_anc$estimate, sl_spl_anc$ci, 2L),
       fmt_compact_pp(sl_spl_anc$estimate, sl_spl_anc$ci, 2L),
       fmt_compact_pp(sl_spl_anc$estimate, sl_spl_anc$ci, 2L),
       fmt_compact_pp(gap_ev_anc$estimate, gap_ev_anc$ci, 2L),
-      fmt_compact(rat_anc$estimate, rat_anc$ci, 3L),
-      fmt_compact_pp(med_pool$estimate, med_pool$ci, 1L)
+      fmt_compact(rat_anc$estimate, rat_anc$ci, 3L)
     ),
     `Reanalysis (95% CI)` = c(
       fmt_compact(s1_gap_alt$estimate, s1_gap_alt$ci, 2L),
@@ -149,8 +146,7 @@ tbl_main_results <- function() {
       fmt_compact_pp(sl_le20_alt$estimate, sl_le20_alt$ci, 2L),
       fmt_compact_pp(sl_ev_alt$estimate, sl_ev_alt$ci, 2L),
       fmt_compact_pp(gap_ev_alt$estimate, gap_ev_alt$ci, 2L),
-      fmt_compact(rat_alt$estimate, rat_alt$ci, 3L),
-      fmt_compact_pp(med_fact$estimate, med_fact$ci, 1L)
+      fmt_compact(rat_alt$estimate, rat_alt$ci, 3L)
     ),
     check.names = FALSE,
     stringsAsFactors = FALSE
@@ -323,7 +319,8 @@ tbl_concordance_clean <- function() {
       cause_parts <- c(cause_parts, paste0("[", tag, "] ", run_cause))
     }
     list(
-      `Target ID` = paste0("`", n, "`"),
+      # Zero-width spaces after underscores let long identifiers wrap inside their column.
+      `Target ID` = paste0("`", gsub("_", "_\u200b", n, fixed = TRUE), "`"),
       `Description` = if (!is.null(x$original$describes)) x$original$describes else "—",
       `Reported` = orig_val(n),
       `Original code` = .cell_value(x$reproduced$value),
@@ -515,7 +512,7 @@ tbl_extra_diagnostics <- function() {
       "Zero-service gender coefficient, person jackknife covariance (cloglog)",
       "Linear interaction, person jackknife covariance (cloglog)",
       "Link-scale zero-service gender coefficient on years 1–20 (cloglog)",
-      "Link-scale linear interaction on years 1–20 (cloglog)",
+      paste0("Link-scale linear interaction on years 1–20 (cloglog, p ", fmt_p(t3_le$p), ")"),
       "Link-scale zero-service gender coefficient, even-year FE (cloglog)",
       paste0("Link-scale linear interaction, even-year FE (cloglog, p ", fmt_p(t3_ev$p), ")"),
       "Diagnostic only (failed gate): year-1 gap with early-bird flags cleared (cloglog)",
@@ -850,7 +847,7 @@ tbl_dissent_clean <- function() {
 
 # ---- Supplement Section F clean table builders ----
 # E20: distinguish recorded completion from planned subsequent roles and include T1-05 blinded coders.
-.planned_roles_6b <- c("6C", "6D", "6E", "7")
+.planned_roles_6b <- c("6D", "6E", "7")
 
 tbl_models_supp <- function() {
   df <- tbl_models()

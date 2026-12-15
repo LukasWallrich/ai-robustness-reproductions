@@ -2,97 +2,108 @@
   "pass": true,
   "scope": "mechanical and structural prose dashboard only; zero advisories never certifies readability, absence of conceptual pipeline leaks, semantic accuracy, unit comparability, baseline provenance, or construct referents",
   "hard_failures": [],
-  "soft_findings": [],
+  "soft_findings": [
+    {
+      "check": "A10",
+      "file": "manuscript/rendered/manuscript.html",
+      "detail": "dense numeric paragraph (13 empirical numbers in 94 words): Women held a different mix of feeder offices than men, yet the original model gave al..."
+    },
+    {
+      "check": "A10",
+      "file": "manuscript/rendered/manuscript.html",
+      "detail": "dense numeric paragraph (13 empirical numbers in 61 words): Note. Original-model values are our full-sample reruns (Study 1: N = 25,646 person-ye..."
+    }
+  ],
   "metrics": {
     "manuscript/manuscript.qmd": {
       "section_words": {
-        "Abstract": 208,
-        "Introduction": 234,
-        "Original Study and Registered Robustness Plan": 345,
-        "Computational Reproduction": 178,
-        "Results": 1347,
-        "Discussion": 607,
+        "Abstract": 211,
+        "Introduction": 214,
+        "Original Study and Registered Robustness Plan": 334,
+        "Computational Reproduction": 168,
+        "Results": 1448,
+        "Discussion": 563,
         "Statements": 237,
         "References": 0
       },
-      "words": 3156,
-      "main_words": 2919,
+      "words": 3175,
+      "main_words": 2938,
       "em_dashes_per_1000": 0.0
     },
     "manuscript/supplement.qmd": {
       "section_words": {
         "A. Registered Plan and Formal Scorecard": 519,
-        "B. Computational Reproduction, Sample Flow, and Value-by-Value Concordance": 442,
-        "C. Full Results, Diagnostics, and Operational Specifications": 715,
+        "B. Computational Reproduction, Sample Flow, and Value-by-Value Concordance": 446,
+        "C. Full Results, Diagnostics, and Operational Specifications": 755,
         "D. Retrospective Diagnostics and Post-Lock Triage": 246,
-        "E. External Paper-Only Review, Proposals Not Run, and Dissent": 211,
+        "E. External Paper-Only Review, Proposals Not Run, and Dissent": 215,
         "F. Environment, AI Roles, and CRediT Contributions": 133,
         "References": 0
       },
-      "words": 2266,
-      "main_words": 2266,
+      "words": 2314,
+      "main_words": 2314,
       "em_dashes_per_1000": 0.0
     },
     "manuscript/rendered/manuscript.html": {
-      "rendered_main_words": 3470,
-      "rendered_main_whitespace_words": 3765,
+      "rendered_main_words": 3499,
+      "rendered_main_whitespace_words": 3777,
       "section_whitespace_words": {
         "Preamble": 41,
-        "Abstract": 213,
-        "1 Introduction": 259,
-        "2 Original Study and Registered Robustness Plan": 634,
-        "3 Computational Reproduction": 182,
-        "4 Results": 1775,
-        "5 Discussion": 644
+        "Abstract": 217,
+        "1 Introduction": 240,
+        "2 Original Study and Registered Robustness Plan": 640,
+        "3 Computational Reproduction": 172,
+        "4 Results": 1848,
+        "5 Discussion": 602
       },
-      "max_paragraph_words": 150,
+      "max_paragraph_words": 148,
       "paragraphs_over_175": 0,
-      "pre_results_whitespace_words": 1075,
-      "methods_and_repro_whitespace_words": 816,
-      "pre_results_share_pct": 28.6,
+      "pre_results_whitespace_words": 1052,
+      "methods_and_repro_whitespace_words": 812,
+      "pre_results_share_pct": 27.9,
       "main_table_internal_ids": 0,
       "main_table_taxonomy_hits": 0,
       "long_exhibit_notes": 0,
       "top_numeric_paragraphs": [
         {
-          "numbers": 14,
-          "words": 133,
-          "per_100_words": 10.5,
-          "snippet": "In Study 1, women held a different mix of feeder offices than men (notably a larger share "
+          "numbers": 13,
+          "words": 61,
+          "per_100_words": 21.3,
+          "snippet": "Note. Original-model values are our full-sample reruns (Study 1: N = 25,646 person-years; "
         },
         {
-          "numbers": 12,
-          "words": 125,
-          "per_100_words": 9.6,
-          "snippet": "Average net narrowing between years 1 and 10 is far more sensitive to specification choice"
+          "numbers": 13,
+          "words": 94,
+          "per_100_words": 13.8,
+          "snippet": "Women held a different mix of feeder offices than men, yet the original model gave all fou"
         },
         {
           "numbers": 9,
-          "words": 117,
-          "per_100_words": 7.7,
+          "words": 75,
+          "per_100_words": 12.0,
+          "snippet": "Second, question order did not reliably alter either Study 2 result, although each half-sa"
+        },
+        {
+          "numbers": 9,
+          "words": 91,
+          "per_100_words": 9.9,
+          "snippet": "In that factorial model, estimated with common second-stage slopes (Hayes, 2015), the indi"
+        },
+        {
+          "numbers": 8,
+          "words": 113,
+          "per_100_words": 7.1,
           "snippet": "Study 2 was a preregistered online vignette experiment (AsPredicted #89126) with 413 emplo"
-        },
-        {
-          "numbers": 7,
-          "words": 62,
-          "per_100_words": 11.3,
-          "snippet": "Note. Baselines are computed full-panel reruns (Study 1 N = 25,646; Study 2 N = 413). Stud"
-        },
-        {
-          "numbers": 6,
-          "words": 58,
-          "per_100_words": 10.3,
-          "snippet": "Study 1’s main table reports model-scale (complementary log-log) coefficients, while its c"
         }
       ],
-      "rendered_abstract_words": 213,
-      "prose_sentences": 139,
-      "mean_sentence_words": 21.8,
-      "pct_sentences_over_35": 9.4,
-      "multi_paren_sentences": 7
+      "rendered_abstract_words": 217,
+      "prose_sentences": 140,
+      "mean_sentence_words": 21.6,
+      "pct_sentences_over_35": 10.0,
+      "multi_paren_sentences": 5
     },
     "manuscript/rendered/supplement.html": {
-      "rendered_words": 12447,
+      "rendered_words": 12737,
       "uncaptioned_tables": 0,
       "snake_case_table_tokens": 0,
       "bold_in_prose": 0

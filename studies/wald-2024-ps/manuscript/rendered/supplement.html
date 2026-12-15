@@ -2942,7 +2942,7 @@ Table S6: Positions and registered alternatives for contested original choices b
 <h1 class="unnumbered">B. Computational Reproduction, Sample Flow, and Value-by-Value Concordance</h1>
 <section id="concordance-summary-and-tolerances" class="level2">
 <h2 class="anchored" data-anchor-id="concordance-summary-and-tolerances">Concordance Summary and Tolerances</h2>
-<p>Both primary analysis notebooks ran in R (r anchor mode: native; reproduction scope: full), with 0 restricted or unavailable targets out of 250 reported values extracted from <span class="citation" data-cites="wald2024gender">Wald et al. (<a href="#ref-wald2024gender" role="doc-biblioref">2024</a>)</span>. Against the published article, the original-code rerun matched 249 of 250 targets within tolerance (245 exact to printed precision and 4 unseeded bootstrap mediation statistics within Monte Carlo tolerance; 0 diagnostic-flagged), with 1 non-focal material discrepancy (the descriptive Figure 2 lower boundary: printed 5 vs. reproduced 6; see Ticket T2-01 in Section D). The independent clean-room recode likewise matched 249 of 250 targets within tolerance (246 printed-exact, 3 within Monte Carlo tolerance, and the same 1 Figure 2 discrepancy). Across focal-claim targets specifically, 50 of 50 targets for C1, 25 of 25 for C2, and 21 of 21 for C3 reproduced within tolerance.</p>
+<p>Both primary analysis notebooks ran in R, their original language (original-code execution mode: native; reproduction scope: full), with 0 restricted or unavailable targets out of 250 reported values extracted from <span class="citation" data-cites="wald2024gender">Wald et al. (<a href="#ref-wald2024gender" role="doc-biblioref">2024</a>)</span>. Against the published article, the original-code rerun matched 249 of 250 targets within tolerance (245 exact to printed precision and 4 unseeded bootstrap mediation statistics within Monte Carlo tolerance; 0 diagnostic-flagged), with 1 non-focal material discrepancy (the descriptive Figure 2 lower boundary: printed 5 vs. reproduced 6; see Ticket T2-01 in Section D). The independent clean-room recode likewise matched 249 of 250 targets within tolerance (246 printed-exact, 3 within Monte Carlo tolerance, and the same 1 Figure 2 discrepancy). Across focal-claim targets specifically, 50 of 50 targets for C1, 25 of 25 for C2, and 21 of 21 for C3 reproduced within tolerance.</p>
 <p>Between the original-code rerun and the independent recode, 246 of 250 targets agreed within tolerance; the 2 method-tag flags on the mediation point estimates (0.000000002 maximum difference) and 2 bootstrap-endpoint discrepancies (<code>norm</code> vs. <code>perc</code> interval type) were resolved by Ticket T2-02. <a href="#stbl-concordance" class="quarto-xref">Table S9</a> displays all three comparison columns, distinguishes printed-precision matches (<code>Exact</code>) from Monte Carlo simulation-toleranced matches (<code>Exact (MCSE)</code>), and ties each attributed cause to its triggering comparison and retrospective ticket (T2-01 or T2-02) while retaining the original classifications.</p>
 <p>Concordance rules follow <code>rubrics/verdict_calibration.md</code>. Counts require exact equality. Printed deterministic values match as <code>Exact</code> when within half a printed unit (<span class="math inline">\(\pm 0.5 \times 10^{-d}\)</span> for <span class="math inline">\(d\)</span> printed decimals) or satisfying a printed inequality. Two deterministic implementations agree within <span class="math inline">\(\max(10^{-10}, 10^{-8}\max(|a|, |b|))\)</span> for closed-form estimators and <span class="math inline">\(\max(10^{-3}|a|, 0.01 \times \text{SE})\)</span> for iterative estimators. Stochastic bootstrap values agree within <span class="math inline">\(3\sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}\)</span> between runs, plus half a printed unit against the published article. <!-- allow-num: 0.5 10 -10 -8 -3 0.01 1 2 3 --></p>
 </section>
@@ -3133,7 +3133,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_fig2_close_exp_hi</code></td>
+<td style="text-align: left;"><code>s1_​fig2_​close_​exp_​hi</code></td>
 <td style="text-align: left;">Upper experience-year bound of the quintile where the unadjusted gap roughly closed, in the Figure 2 Results prose.</td>
 <td style="text-align: left;">8</td>
 <td style="text-align: left;">8</td>
@@ -3144,7 +3144,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_fig2_close_exp_lo</code></td>
+<td style="text-align: left;"><code>s1_​fig2_​close_​exp_​lo</code></td>
 <td style="text-align: left;">Lower experience-year bound of the quintile where the unadjusted gap roughly closed, in the Figure 2 Results prose.</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;">6</td>
@@ -3155,7 +3155,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">[Vs. paper (T2-01)] The prose gives the lower cut point. The notebook uses right-closed intervals, so that year belongs to the preceding quintile. The released group assignments agree exactly with the reconstructed bins. Why the prose used the cut point remains unresolved.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_fig3_caption_gap_last_year</code></td>
+<td style="text-align: left;"><code>s1_​fig3_​caption_​gap_​last_​year</code></td>
 <td style="text-align: left;">Last experience year with a reported significant gap in adjusted predicted running probabilities, in the Figure 3 caption.</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;">5</td>
@@ -3166,7 +3166,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_fig3_ci_overlap_first_year</code></td>
+<td style="text-align: left;"><code>s1_​fig3_​ci_​overlap_​first_​year</code></td>
 <td style="text-align: left;">First experience year with overlapping confidence intervals for adjusted predicted running probabilities, in the Figure 3 Results prose.</td>
 <td style="text-align: left;">6</td>
 <td style="text-align: left;">6</td>
@@ -3177,7 +3177,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_fig3_close_exp_hi</code></td>
+<td style="text-align: left;"><code>s1_​fig3_​close_​exp_​hi</code></td>
 <td style="text-align: left;">Upper bound of the approximate experience range where adjusted running probabilities became substantively identical, in the Figure 3 Results prose.</td>
 <td style="text-align: left;">9</td>
 <td style="text-align: left;">9</td>
@@ -3188,7 +3188,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_fig3_close_exp_lo</code></td>
+<td style="text-align: left;"><code>s1_​fig3_​close_​exp_​lo</code></td>
 <td style="text-align: left;">Lower bound of the approximate experience range where adjusted running probabilities became substantively identical, in the Figure 3 Results prose.</td>
 <td style="text-align: left;">8</td>
 <td style="text-align: left;">8</td>
@@ -3199,7 +3199,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_fig3_text_gap_last_year</code></td>
+<td style="text-align: left;"><code>s1_​fig3_​text_​gap_​last_​year</code></td>
 <td style="text-align: left;">Last experience year with a reported significant gap in adjusted predicted running probabilities, in the Figure 3 Results prose.</td>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;">5</td>
@@ -3210,7 +3210,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_n_opps</code></td>
+<td style="text-align: left;"><code>s1_​n_​opps</code></td>
 <td style="text-align: left;">Study 1 person-year opportunities to run, all risk-pool members</td>
 <td style="text-align: left;">25646</td>
 <td style="text-align: left;">25646</td>
@@ -3221,7 +3221,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_n_opps_female</code></td>
+<td style="text-align: left;"><code>s1_​n_​opps_​female</code></td>
 <td style="text-align: left;">Study 1 person-year opportunities to run, female risk-pool members</td>
 <td style="text-align: left;">1787</td>
 <td style="text-align: left;">1787</td>
@@ -3232,7 +3232,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_n_opps_male</code></td>
+<td style="text-align: left;"><code>s1_​n_​opps_​male</code></td>
 <td style="text-align: left;">Study 1 person-year opportunities to run, male risk-pool members</td>
 <td style="text-align: left;">23859</td>
 <td style="text-align: left;">23859</td>
@@ -3243,7 +3243,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_n_riskpool</code></td>
+<td style="text-align: left;"><code>s1_​n_​riskpool</code></td>
 <td style="text-align: left;">Study 1 risk-pool members analysed (all genders)</td>
 <td style="text-align: left;">6439</td>
 <td style="text-align: left;">6439</td>
@@ -3254,7 +3254,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_n_riskpool_female</code></td>
+<td style="text-align: left;"><code>s1_​n_​riskpool_​female</code></td>
 <td style="text-align: left;">Study 1 female risk-pool members</td>
 <td style="text-align: left;">539</td>
 <td style="text-align: left;">539</td>
@@ -3265,7 +3265,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_n_riskpool_male</code></td>
+<td style="text-align: left;"><code>s1_​n_​riskpool_​male</code></td>
 <td style="text-align: left;">Study 1 male risk-pool members</td>
 <td style="text-align: left;">5900</td>
 <td style="text-align: left;">5900</td>
@@ -3276,7 +3276,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_recap_nonsig_first_year</code></td>
+<td style="text-align: left;"><code>s1_​recap_​nonsig_​first_​year</code></td>
 <td style="text-align: left;">First experience year at which the running gap became statistically insignificant, in Study 2 Methods recap of Study 1.</td>
 <td style="text-align: left;">6</td>
 <td style="text-align: left;">6</td>
@@ -3287,7 +3287,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_recap_substantive_gap_exp_cutoff</code></td>
+<td style="text-align: left;"><code>s1_​recap_​substantive_​gap_​exp_​cutoff</code></td>
 <td style="text-align: left;">Exclusive upper experience-year cutoff for the substantively lower running likelihood for women, in Study 2 Methods recap of Study 1.</td>
 <td style="text-align: left;">9</td>
 <td style="text-align: left;">9</td>
@@ -3298,7 +3298,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_text_deriv_nonsig_first_year</code></td>
+<td style="text-align: left;"><code>s1_​text_​deriv_​nonsig_​first_​year</code></td>
 <td style="text-align: left;">First experience year in the range where the effects of an additional year were described as statistically indistinguishable, in the Table A1 Results paragraph.</td>
 <td style="text-align: left;">10</td>
 <td style="text-align: left;">10</td>
@@ -3309,7 +3309,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_text_deriv_sig_last_year</code></td>
+<td style="text-align: left;"><code>s1_​text_​deriv_​sig_​last_​year</code></td>
 <td style="text-align: left;">Last experience year with a reported significant gender difference in the effect of an additional year, in the first sentence of the Table A1 Results paragraph.</td>
 <td style="text-align: left;">9</td>
 <td style="text-align: left;">9</td>
@@ -3320,7 +3320,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s1_text_fxe2_p</code></td>
+<td style="text-align: left;"><code>s1_​text_​fxe2_​p</code></td>
 <td style="text-align: left;">p value in text for the Female x Experience Squared interaction, Study 1 main model</td>
 <td style="text-align: left;">.071</td>
 <td style="text-align: left;">0.071</td>
@@ -3331,7 +3331,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s1_text_fxe_p</code></td>
+<td style="text-align: left;"><code>s1_​text_​fxe_​p</code></td>
 <td style="text-align: left;">p value in text for the linear Female x Experience interaction, Study 1 main model (first key test)</td>
 <td style="text-align: left;">.012</td>
 <td style="text-align: left;">0.012</td>
@@ -3342,7 +3342,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2_alpha_other</code></td>
+<td style="text-align: left;"><code>s2_​alpha_​other</code></td>
 <td style="text-align: left;">Cronbach’s alpha, others’-expectations composite (five items)</td>
 <td style="text-align: left;">.95</td>
 <td style="text-align: left;">0.952</td>
@@ -3353,7 +3353,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2_alpha_self</code></td>
+<td style="text-align: left;"><code>s2_​alpha_​self</code></td>
 <td style="text-align: left;">Cronbach’s alpha, self-expectations composite (four items)</td>
 <td style="text-align: left;">.94</td>
 <td style="text-align: left;">0.937</td>
@@ -3364,7 +3364,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2_n_final</code></td>
+<td style="text-align: left;"><code>s2_​n_​final</code></td>
 <td style="text-align: left;">Study 2 final analysed sample after exclusions</td>
 <td style="text-align: left;">413</td>
 <td style="text-align: left;">413</td>
@@ -3375,7 +3375,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2_pct_female</code></td>
+<td style="text-align: left;"><code>s2_​pct_​female</code></td>
 <td style="text-align: left;">Study 2 percentage of final sample identifying as female</td>
 <td style="text-align: left;">42.86%</td>
 <td style="text-align: left;">42.857</td>
@@ -3386,7 +3386,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_con_b</code></td>
+<td style="text-align: left;"><code>s2b_​con_​b</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): coefficient for low-experience women vs other three cells contrast</td>
 <td style="text-align: left;">−0.77</td>
 <td style="text-align: left;">−0.771</td>
@@ -3397,7 +3397,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_con_p</code></td>
+<td style="text-align: left;"><code>s2b_​con_​p</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): p for low-experience women vs other three cells contrast</td>
 <td style="text-align: left;">.001</td>
 <td style="text-align: left;">0.001</td>
@@ -3408,7 +3408,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_con_z</code></td>
+<td style="text-align: left;"><code>s2b_​con_​z</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): z for low-experience women vs other three cells contrast</td>
 <td style="text-align: left;">−3.19</td>
 <td style="text-align: left;">−3.193</td>
@@ -3419,7 +3419,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_expF_p</code></td>
+<td style="text-align: left;"><code>s2b_​expF_​p</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): p, experience effect among women</td>
 <td style="text-align: left;">.002</td>
 <td style="text-align: left;">0.002</td>
@@ -3430,7 +3430,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_expF_z</code></td>
+<td style="text-align: left;"><code>s2b_​expF_​z</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): z, experience effect among women</td>
 <td style="text-align: left;">3.11</td>
 <td style="text-align: left;">3.112</td>
@@ -3441,7 +3441,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_expM_p</code></td>
+<td style="text-align: left;"><code>s2b_​expM_​p</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): p, experience effect among men</td>
 <td style="text-align: left;">.438</td>
 <td style="text-align: left;">0.438</td>
@@ -3452,7 +3452,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_expM_z</code></td>
+<td style="text-align: left;"><code>s2b_​expM_​z</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): z, experience effect among men</td>
 <td style="text-align: left;">0.78</td>
 <td style="text-align: left;">0.776</td>
@@ -3463,7 +3463,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_exp_b</code></td>
+<td style="text-align: left;"><code>s2b_​exp_​b</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): coefficient for experience condition</td>
 <td style="text-align: left;">−0.21</td>
 <td style="text-align: left;">−0.209</td>
@@ -3474,7 +3474,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_exp_p</code></td>
+<td style="text-align: left;"><code>s2b_​exp_​p</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): p for experience condition</td>
 <td style="text-align: left;">.438</td>
 <td style="text-align: left;">0.438</td>
@@ -3485,7 +3485,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_exp_z</code></td>
+<td style="text-align: left;"><code>s2b_​exp_​z</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): z for experience condition</td>
 <td style="text-align: left;">−0.78</td>
 <td style="text-align: left;">−0.776</td>
@@ -3496,7 +3496,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_gender_b</code></td>
+<td style="text-align: left;"><code>s2b_​gender_​b</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): coefficient for participant gender</td>
 <td style="text-align: left;">0.17</td>
 <td style="text-align: left;">0.170</td>
@@ -3507,7 +3507,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_gender_p</code></td>
+<td style="text-align: left;"><code>s2b_​gender_​p</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): p for participant gender</td>
 <td style="text-align: left;">.575</td>
 <td style="text-align: left;">0.575</td>
@@ -3518,7 +3518,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_gender_z</code></td>
+<td style="text-align: left;"><code>s2b_​gender_​z</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): z for participant gender</td>
 <td style="text-align: left;">0.56</td>
 <td style="text-align: left;">0.560</td>
@@ -3529,7 +3529,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_highF_pct</code></td>
+<td style="text-align: left;"><code>s2b_​highF_​pct</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): percentage choosing to run, high-experience women</td>
 <td style="text-align: left;">68.97%</td>
 <td style="text-align: left;">68.966</td>
@@ -3540,7 +3540,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_highM_pct</code></td>
+<td style="text-align: left;"><code>s2b_​highM_​pct</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): percentage choosing to run, high-experience men</td>
 <td style="text-align: left;">65.22%</td>
 <td style="text-align: left;">65.217</td>
@@ -3551,7 +3551,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_high_gdiff_p</code></td>
+<td style="text-align: left;"><code>s2b_​high_​gdiff_​p</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): p, women vs men within high experience</td>
 <td style="text-align: left;">.575</td>
 <td style="text-align: left;">0.575</td>
@@ -3562,7 +3562,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_high_gdiff_z</code></td>
+<td style="text-align: left;"><code>s2b_​high_​gdiff_​z</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): z, women vs men within high experience</td>
 <td style="text-align: left;">−0.56</td>
 <td style="text-align: left;">−0.560</td>
@@ -3573,7 +3573,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_int_b</code></td>
+<td style="text-align: left;"><code>s2b_​int_​b</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): coefficient for Experience Condition x Participant Gender interaction</td>
 <td style="text-align: left;">−0.77</td>
 <td style="text-align: left;">−0.767</td>
@@ -3584,7 +3584,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_int_p</code></td>
+<td style="text-align: left;"><code>s2b_​int_​p</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): p for Experience x Gender interaction</td>
 <td style="text-align: left;">.064</td>
 <td style="text-align: left;">0.064</td>
@@ -3595,7 +3595,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_int_z</code></td>
+<td style="text-align: left;"><code>s2b_​int_​z</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): z for Experience x Gender interaction</td>
 <td style="text-align: left;">−1.85</td>
 <td style="text-align: left;">−1.854</td>
@@ -3606,7 +3606,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_lowF_pct</code></td>
+<td style="text-align: left;"><code>s2b_​lowF_​pct</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): percentage choosing to run, low-experience women</td>
 <td style="text-align: left;">45.56%</td>
 <td style="text-align: left;">45.556</td>
@@ -3617,7 +3617,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_lowM_pct</code></td>
+<td style="text-align: left;"><code>s2b_​lowM_​pct</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): percentage choosing to run, low-experience men</td>
 <td style="text-align: left;">60.33%</td>
 <td style="text-align: left;">60.331</td>
@@ -3628,7 +3628,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2b_low_gdiff_p</code></td>
+<td style="text-align: left;"><code>s2b_​low_​gdiff_​p</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): p, women vs men within low experience</td>
 <td style="text-align: left;">.034</td>
 <td style="text-align: left;">0.034</td>
@@ -3639,7 +3639,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2b_low_gdiff_z</code></td>
+<td style="text-align: left;"><code>s2b_​low_​gdiff_​z</code></td>
 <td style="text-align: left;">Study 2 binary decision to run (logistic regression): z, women vs men within low experience</td>
 <td style="text-align: left;">2.12</td>
 <td style="text-align: left;">2.121</td>
@@ -3650,7 +3650,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_con_d</code></td>
+<td style="text-align: left;"><code>s2c_​con_​d</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): Cohen’s d, low-experience women vs other three cells</td>
 <td style="text-align: left;">0.50</td>
 <td style="text-align: left;">0.497</td>
@@ -3661,7 +3661,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_con_df</code></td>
+<td style="text-align: left;"><code>s2c_​con_​df</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): Welch-type df of t test, low-experience women vs other three cells</td>
 <td style="text-align: left;">159.70</td>
 <td style="text-align: left;">159.697</td>
@@ -3672,7 +3672,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_con_lowF_m</code></td>
+<td style="text-align: left;"><code>s2c_​con_​lowF_​m</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience women (focal-contrast paragraph)</td>
 <td style="text-align: left;">2.58</td>
 <td style="text-align: left;">2.578</td>
@@ -3683,7 +3683,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_con_lowF_sd</code></td>
+<td style="text-align: left;"><code>s2c_​con_​lowF_​sd</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience women (focal-contrast paragraph)</td>
 <td style="text-align: left;">1.07</td>
 <td style="text-align: left;">1.070</td>
@@ -3694,7 +3694,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_con_p</code></td>
+<td style="text-align: left;"><code>s2c_​con_​p</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): p, low-experience women vs other three cells</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">1.32e-05</td>
@@ -3705,7 +3705,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_con_rest_m</code></td>
+<td style="text-align: left;"><code>s2c_​con_​rest_​m</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): mean, other three cells pooled</td>
 <td style="text-align: left;">3.17</td>
 <td style="text-align: left;">3.170</td>
@@ -3716,7 +3716,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_con_rest_sd</code></td>
+<td style="text-align: left;"><code>s2c_​con_​rest_​sd</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): SD, other three cells pooled</td>
 <td style="text-align: left;">1.22</td>
 <td style="text-align: left;">1.223</td>
@@ -3727,7 +3727,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_con_t</code></td>
+<td style="text-align: left;"><code>s2c_​con_​t</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): t, low-experience women vs other three cells</td>
 <td style="text-align: left;">4.50</td>
 <td style="text-align: left;">4.497</td>
@@ -3738,7 +3738,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_expF_d</code></td>
+<td style="text-align: left;"><code>s2c_​expF_​d</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): Cohen’s d, experience effect among women</td>
 <td style="text-align: left;">0.63</td>
 <td style="text-align: left;">0.626</td>
@@ -3749,7 +3749,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_expF_df</code></td>
+<td style="text-align: left;"><code>s2c_​expF_​df</code></td>
 <td style="text-align: left;">Degrees of freedom of the continuous likelihood-to-run t test for the experience effect among women.</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -3760,7 +3760,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_expF_p</code></td>
+<td style="text-align: left;"><code>s2c_​expF_​p</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): p, experience effect among women</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">3.81e-05</td>
@@ -3771,7 +3771,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_expF_t</code></td>
+<td style="text-align: left;"><code>s2c_​expF_​t</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): t, experience effect among women</td>
 <td style="text-align: left;">4.16</td>
 <td style="text-align: left;">4.164</td>
@@ -3782,7 +3782,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_expM_d</code></td>
+<td style="text-align: left;"><code>s2c_​expM_​d</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): Cohen’s d, experience effect among men</td>
 <td style="text-align: left;">0.20</td>
 <td style="text-align: left;">0.198</td>
@@ -3793,7 +3793,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_expM_df</code></td>
+<td style="text-align: left;"><code>s2c_​expM_​df</code></td>
 <td style="text-align: left;">Degrees of freedom of the continuous likelihood-to-run t test for the experience effect among men.</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -3804,7 +3804,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_expM_p</code></td>
+<td style="text-align: left;"><code>s2c_​expM_​p</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): p, experience effect among men</td>
 <td style="text-align: left;">.130</td>
 <td style="text-align: left;">0.130</td>
@@ -3815,7 +3815,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_expM_t</code></td>
+<td style="text-align: left;"><code>s2c_​expM_​t</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): t, experience effect among men</td>
 <td style="text-align: left;">1.52</td>
 <td style="text-align: left;">1.517</td>
@@ -3826,7 +3826,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_exp_eta</code></td>
+<td style="text-align: left;"><code>s2c_​exp_​eta</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): partial eta squared for experience main effect</td>
 <td style="text-align: left;">.04</td>
 <td style="text-align: left;">0.040</td>
@@ -3837,7 +3837,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_exp_f</code></td>
+<td style="text-align: left;"><code>s2c_​exp_​f</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): two-way ANOVA F for experience main effect</td>
 <td style="text-align: left;">17.15</td>
 <td style="text-align: left;">17.148</td>
@@ -3848,7 +3848,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_exp_p</code></td>
+<td style="text-align: left;"><code>s2c_​exp_​p</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): p for experience main effect</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">4.2e-05</td>
@@ -3859,7 +3859,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_gender_eta</code></td>
+<td style="text-align: left;"><code>s2c_​gender_​eta</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): partial eta squared for gender main effect</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.005</td>
@@ -3870,7 +3870,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_gender_f</code></td>
+<td style="text-align: left;"><code>s2c_​gender_​f</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): two-way ANOVA F for gender main effect</td>
 <td style="text-align: left;">2.01</td>
 <td style="text-align: left;">2.010</td>
@@ -3881,7 +3881,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_gender_p</code></td>
+<td style="text-align: left;"><code>s2c_​gender_​p</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): p for gender main effect</td>
 <td style="text-align: left;">.157</td>
 <td style="text-align: left;">0.157</td>
@@ -3892,7 +3892,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_highF_m</code></td>
+<td style="text-align: left;"><code>s2c_​highF_​m</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): mean, high-experience women</td>
 <td style="text-align: left;">3.32</td>
 <td style="text-align: left;">3.322</td>
@@ -3903,7 +3903,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_highF_sd</code></td>
+<td style="text-align: left;"><code>s2c_​highF_​sd</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience women</td>
 <td style="text-align: left;">1.18</td>
 <td style="text-align: left;">1.176</td>
@@ -3914,7 +3914,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_highM_m</code></td>
+<td style="text-align: left;"><code>s2c_​highM_​m</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): mean, high-experience men</td>
 <td style="text-align: left;">3.23</td>
 <td style="text-align: left;">3.235</td>
@@ -3925,7 +3925,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_highM_sd</code></td>
+<td style="text-align: left;"><code>s2c_​highM_​sd</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience men</td>
 <td style="text-align: left;">1.26</td>
 <td style="text-align: left;">1.259</td>
@@ -3936,7 +3936,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_high_gdiff_d</code></td>
+<td style="text-align: left;"><code>s2c_​high_​gdiff_​d</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): Cohen’s d, women vs men within high experience</td>
 <td style="text-align: left;">−0.07</td>
 <td style="text-align: left;">−0.073</td>
@@ -3947,7 +3947,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_high_gdiff_df</code></td>
+<td style="text-align: left;"><code>s2c_​high_​gdiff_​df</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): df of t test, women vs men within high experience</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -3958,7 +3958,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_high_gdiff_p</code></td>
+<td style="text-align: left;"><code>s2c_​high_​gdiff_​p</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): p, women vs men within high experience</td>
 <td style="text-align: left;">.606</td>
 <td style="text-align: left;">0.606</td>
@@ -3969,7 +3969,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_high_gdiff_t</code></td>
+<td style="text-align: left;"><code>s2c_​high_​gdiff_​t</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): t, women vs men within high experience</td>
 <td style="text-align: left;">−0.52</td>
 <td style="text-align: left;">−0.516</td>
@@ -3980,7 +3980,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_high_m</code></td>
+<td style="text-align: left;"><code>s2c_​high_​m</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): mean, high-experience condition (pooled over gender)</td>
 <td style="text-align: left;">3.27</td>
 <td style="text-align: left;">3.272</td>
@@ -3991,7 +3991,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_high_sd</code></td>
+<td style="text-align: left;"><code>s2c_​high_​sd</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): SD, high-experience condition (pooled over gender)</td>
 <td style="text-align: left;">1.22</td>
 <td style="text-align: left;">1.222</td>
@@ -4002,7 +4002,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_int_df1</code></td>
+<td style="text-align: left;"><code>s2c_​int_​df1</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): numerator df for Experience x Gender interaction F</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">1</td>
@@ -4013,7 +4013,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_int_df2</code></td>
+<td style="text-align: left;"><code>s2c_​int_​df2</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): denominator df for Experience x Gender interaction F</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -4024,7 +4024,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_int_eta</code></td>
+<td style="text-align: left;"><code>s2c_​int_​eta</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): partial eta squared for Experience x Gender interaction</td>
 <td style="text-align: left;">.01</td>
 <td style="text-align: left;">0.011</td>
@@ -4035,7 +4035,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_int_f</code></td>
+<td style="text-align: left;"><code>s2c_​int_​f</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): F for Experience Condition x Participant Gender interaction</td>
 <td style="text-align: left;">4.64</td>
 <td style="text-align: left;">4.642</td>
@@ -4046,7 +4046,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_int_p</code></td>
+<td style="text-align: left;"><code>s2c_​int_​p</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): p for Experience x Gender interaction</td>
 <td style="text-align: left;">.032</td>
 <td style="text-align: left;">0.032</td>
@@ -4057,7 +4057,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_lowF_m</code></td>
+<td style="text-align: left;"><code>s2c_​lowF_​m</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience women (simple-effects paragraph)</td>
 <td style="text-align: left;">2.58</td>
 <td style="text-align: left;">2.578</td>
@@ -4068,7 +4068,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_lowF_sd</code></td>
+<td style="text-align: left;"><code>s2c_​lowF_​sd</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience women (simple-effects paragraph)</td>
 <td style="text-align: left;">1.07</td>
 <td style="text-align: left;">1.070</td>
@@ -4079,7 +4079,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_lowM_m</code></td>
+<td style="text-align: left;"><code>s2c_​lowM_​m</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience men</td>
 <td style="text-align: left;">3.00</td>
 <td style="text-align: left;">3</td>
@@ -4090,7 +4090,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_lowM_sd</code></td>
+<td style="text-align: left;"><code>s2c_​lowM_​sd</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience men</td>
 <td style="text-align: left;">1.21</td>
 <td style="text-align: left;">1.211</td>
@@ -4101,7 +4101,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_low_gdiff_d</code></td>
+<td style="text-align: left;"><code>s2c_​low_​gdiff_​d</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): Cohen’s d, women vs men within low experience</td>
 <td style="text-align: left;">0.36</td>
 <td style="text-align: left;">0.355</td>
@@ -4112,7 +4112,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_low_gdiff_df</code></td>
+<td style="text-align: left;"><code>s2c_​low_​gdiff_​df</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): df of t test, women vs men within low experience</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -4123,7 +4123,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_low_gdiff_p</code></td>
+<td style="text-align: left;"><code>s2c_​low_​gdiff_​p</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): p, women vs men within low experience</td>
 <td style="text-align: left;">.011</td>
 <td style="text-align: left;">0.011</td>
@@ -4134,7 +4134,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_low_gdiff_t</code></td>
+<td style="text-align: left;"><code>s2c_​low_​gdiff_​t</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): t, women vs men within low experience</td>
 <td style="text-align: left;">2.55</td>
 <td style="text-align: left;">2.552</td>
@@ -4145,7 +4145,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2c_low_m</code></td>
+<td style="text-align: left;"><code>s2c_​low_​m</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): mean, low-experience condition (pooled over gender)</td>
 <td style="text-align: left;">2.82</td>
 <td style="text-align: left;">2.820</td>
@@ -4156,7 +4156,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2c_low_sd</code></td>
+<td style="text-align: left;"><code>s2c_​low_​sd</code></td>
 <td style="text-align: left;">Study 2 continuous likelihood-to-run measure (1-5): SD, low-experience condition (pooled over gender)</td>
 <td style="text-align: left;">1.17</td>
 <td style="text-align: left;">1.169</td>
@@ -4167,7 +4167,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2m_nboot</code></td>
+<td style="text-align: left;"><code>s2m_​nboot</code></td>
 <td style="text-align: left;">number of bootstrap resamples for the simultaneous mediation model</td>
 <td style="text-align: left;">5000</td>
 <td style="text-align: left;">5000</td>
@@ -4178,7 +4178,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2m_other_b</code></td>
+<td style="text-align: left;"><code>s2m_​other_​b</code></td>
 <td style="text-align: left;">indirect effect via others’-expectations, simultaneous mediation model</td>
 <td style="text-align: left;">−0.03</td>
 <td style="text-align: left;">−0.025</td>
@@ -4189,7 +4189,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">[Orig. vs. recode (T2-02)] The anchor tags the indirect point estimate as bootstrap and the recode tags it as iterative. Changing only the anchor method tag to iterative in memory makes the engine classify the same values as exact.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2m_other_ci_hi</code></td>
+<td style="text-align: left;"><code>s2m_​other_​ci_​hi</code></td>
 <td style="text-align: left;">upper bound of 95% CI for indirect effect via others’-expectations</td>
 <td style="text-align: left;">0.01</td>
 <td style="text-align: left;">0.011</td>
@@ -4200,7 +4200,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2m_other_ci_lo</code></td>
+<td style="text-align: left;"><code>s2m_​other_​ci_​lo</code></td>
 <td style="text-align: left;">lower bound of 95% CI for indirect effect via others’-expectations</td>
 <td style="text-align: left;">−0.06</td>
 <td style="text-align: left;">−0.063</td>
@@ -4211,7 +4211,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">[Orig. vs. recode (T2-02)] The anchor uses normal bootstrap intervals and the recode uses percentile intervals. Changing only the interval type on the saved recode draws brings the endpoint within both the original tolerance and the tolerance for matched normal intervals. The origin of the residual numerical difference remains unresolved.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2m_other_p</code></td>
+<td style="text-align: left;"><code>s2m_​other_​p</code></td>
 <td style="text-align: left;">p for indirect effect via others’-expectations</td>
 <td style="text-align: left;">.181</td>
 <td style="text-align: left;">0.178</td>
@@ -4222,7 +4222,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2m_other_z</code></td>
+<td style="text-align: left;"><code>s2m_​other_​z</code></td>
 <td style="text-align: left;">z for indirect effect via others’-expectations</td>
 <td style="text-align: left;">−1.34</td>
 <td style="text-align: left;">−1.347</td>
@@ -4233,7 +4233,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2m_self_b</code></td>
+<td style="text-align: left;"><code>s2m_​self_​b</code></td>
 <td style="text-align: left;">indirect effect via self-expectations, simultaneous mediation model</td>
 <td style="text-align: left;">−0.16</td>
 <td style="text-align: left;">−0.155</td>
@@ -4244,7 +4244,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">[Orig. vs. recode (T2-02)] The anchor tags the indirect point estimate as bootstrap and the recode tags it as iterative. Changing only the anchor method tag to iterative in memory makes the engine classify the same values as exact.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2m_self_ci_hi</code></td>
+<td style="text-align: left;"><code>s2m_​self_​ci_​hi</code></td>
 <td style="text-align: left;">upper bound of 95% CI for indirect effect via self-expectations</td>
 <td style="text-align: left;">−0.09</td>
 <td style="text-align: left;">−0.083</td>
@@ -4255,7 +4255,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">[Orig. vs. recode (T2-02)] The anchor uses normal bootstrap intervals and the recode uses percentile intervals. Changing only the interval type on the saved recode draws brings the endpoint within both the original tolerance and the tolerance for matched normal intervals. The origin of the residual numerical difference remains unresolved.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2m_self_ci_lo</code></td>
+<td style="text-align: left;"><code>s2m_​self_​ci_​lo</code></td>
 <td style="text-align: left;">lower bound of 95% CI for indirect effect via self-expectations</td>
 <td style="text-align: left;">−0.23</td>
 <td style="text-align: left;">−0.226</td>
@@ -4266,7 +4266,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2m_self_p</code></td>
+<td style="text-align: left;"><code>s2m_​self_​p</code></td>
 <td style="text-align: left;">p for indirect effect via self-expectations</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">2.05e-05</td>
@@ -4277,7 +4277,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2m_self_z</code></td>
+<td style="text-align: left;"><code>s2m_​self_​z</code></td>
 <td style="text-align: left;">z for indirect effect via self-expectations</td>
 <td style="text-align: left;">−4.33</td>
 <td style="text-align: left;">−4.259</td>
@@ -4288,7 +4288,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_con_d</code></td>
+<td style="text-align: left;"><code>s2o_​con_​d</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: Cohen’s d, low-experience women vs other three cells</td>
 <td style="text-align: left;">0.60</td>
 <td style="text-align: left;">0.599</td>
@@ -4299,7 +4299,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_con_df</code></td>
+<td style="text-align: left;"><code>s2o_​con_​df</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: Welch-type df, low-experience women vs other three cells</td>
 <td style="text-align: left;">131.70</td>
 <td style="text-align: left;">131.700</td>
@@ -4310,7 +4310,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_con_lowF_m</code></td>
+<td style="text-align: left;"><code>s2o_​con_​lowF_​m</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: mean, low-experience women</td>
 <td style="text-align: left;">2.87</td>
 <td style="text-align: left;">2.869</td>
@@ -4321,7 +4321,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_con_lowF_sd</code></td>
+<td style="text-align: left;"><code>s2o_​con_​lowF_​sd</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: SD, low-experience women</td>
 <td style="text-align: left;">0.98</td>
 <td style="text-align: left;">0.981</td>
@@ -4332,7 +4332,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_con_p</code></td>
+<td style="text-align: left;"><code>s2o_​con_​p</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: p, low-experience women vs other three cells</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">5.74e-06</td>
@@ -4343,7 +4343,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_con_rest_m</code></td>
+<td style="text-align: left;"><code>s2o_​con_​rest_​m</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: mean, other three cells pooled</td>
 <td style="text-align: left;">3.41</td>
 <td style="text-align: left;">3.410</td>
@@ -4354,7 +4354,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_con_rest_sd</code></td>
+<td style="text-align: left;"><code>s2o_​con_​rest_​sd</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: SD, other three cells pooled</td>
 <td style="text-align: left;">0.88</td>
 <td style="text-align: left;">0.881</td>
@@ -4365,7 +4365,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_con_t</code></td>
+<td style="text-align: left;"><code>s2o_​con_​t</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: t, low-experience women vs other three cells</td>
 <td style="text-align: left;">4.73</td>
 <td style="text-align: left;">4.728</td>
@@ -4376,7 +4376,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_exp_eta</code></td>
+<td style="text-align: left;"><code>s2o_​exp_​eta</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: partial eta squared for experience main effect</td>
 <td style="text-align: left;">.14</td>
 <td style="text-align: left;">0.140</td>
@@ -4387,7 +4387,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_exp_f</code></td>
+<td style="text-align: left;"><code>s2o_​exp_​f</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: two-way ANOVA F for experience main effect</td>
 <td style="text-align: left;">66.79</td>
 <td style="text-align: left;">66.785</td>
@@ -4398,7 +4398,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_exp_p</code></td>
+<td style="text-align: left;"><code>s2o_​exp_​p</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: p for experience main effect</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">3.83e-15</td>
@@ -4409,7 +4409,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_gender_f</code></td>
+<td style="text-align: left;"><code>s2o_​gender_​f</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: F for gender main effect</td>
 <td style="text-align: left;">1.09</td>
 <td style="text-align: left;">1.088</td>
@@ -4420,7 +4420,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_gender_p</code></td>
+<td style="text-align: left;"><code>s2o_​gender_​p</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: p for gender main effect</td>
 <td style="text-align: left;">.298</td>
 <td style="text-align: left;">0.298</td>
@@ -4431,7 +4431,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_high_gdiff_d</code></td>
+<td style="text-align: left;"><code>s2o_​high_​gdiff_​d</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: Cohen’s d, women vs men within high experience</td>
 <td style="text-align: left;">0.04</td>
 <td style="text-align: left;">0.039</td>
@@ -4442,7 +4442,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_high_gdiff_df</code></td>
+<td style="text-align: left;"><code>s2o_​high_​gdiff_​df</code></td>
 <td style="text-align: left;">Degrees of freedom of the gender-gap t test within the high-experience condition for others’ expectations.</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -4453,7 +4453,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_high_gdiff_p</code></td>
+<td style="text-align: left;"><code>s2o_​high_​gdiff_​p</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: p, women vs men within high experience</td>
 <td style="text-align: left;">.786</td>
 <td style="text-align: left;">0.786</td>
@@ -4464,7 +4464,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_high_gdiff_t</code></td>
+<td style="text-align: left;"><code>s2o_​high_​gdiff_​t</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: t, women vs men within high experience</td>
 <td style="text-align: left;">0.27</td>
 <td style="text-align: left;">0.271</td>
@@ -4475,7 +4475,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_int_df1</code></td>
+<td style="text-align: left;"><code>s2o_​int_​df1</code></td>
 <td style="text-align: left;">Numerator degrees of freedom of the experience-by-gender interaction F test for others’ expectations.</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">1</td>
@@ -4486,7 +4486,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_int_df2</code></td>
+<td style="text-align: left;"><code>s2o_​int_​df2</code></td>
 <td style="text-align: left;">Denominator degrees of freedom of the experience-by-gender interaction F test for others’ expectations.</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -4497,7 +4497,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_int_eta</code></td>
+<td style="text-align: left;"><code>s2o_​int_​eta</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: partial eta squared for Experience x Gender interaction</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.001</td>
@@ -4508,7 +4508,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_int_f</code></td>
+<td style="text-align: left;"><code>s2o_​int_​f</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: F for Experience x Gender interaction</td>
 <td style="text-align: left;">0.43</td>
 <td style="text-align: left;">0.430</td>
@@ -4519,7 +4519,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_int_p</code></td>
+<td style="text-align: left;"><code>s2o_​int_​p</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: p for Experience x Gender interaction</td>
 <td style="text-align: left;">.512</td>
 <td style="text-align: left;">0.512</td>
@@ -4530,7 +4530,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_low_gdiff_d</code></td>
+<td style="text-align: left;"><code>s2o_​low_​gdiff_​d</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: Cohen’s d, women vs men within low experience</td>
 <td style="text-align: left;">0.17</td>
 <td style="text-align: left;">0.169</td>
@@ -4541,7 +4541,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_low_gdiff_df</code></td>
+<td style="text-align: left;"><code>s2o_​low_​gdiff_​df</code></td>
 <td style="text-align: left;">Degrees of freedom of the gender-gap t test within the low-experience condition for others’ expectations.</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -4552,7 +4552,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2o_low_gdiff_p</code></td>
+<td style="text-align: left;"><code>s2o_​low_​gdiff_​p</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: p, women vs men within low experience</td>
 <td style="text-align: left;">.226</td>
 <td style="text-align: left;">0.226</td>
@@ -4563,7 +4563,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2o_low_gdiff_t</code></td>
+<td style="text-align: left;"><code>s2o_​low_​gdiff_​t</code></td>
 <td style="text-align: left;">Study 2 others’-expectations composite: t, women vs men within low experience</td>
 <td style="text-align: left;">1.21</td>
 <td style="text-align: left;">1.214</td>
@@ -4574,7 +4574,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_con_d</code></td>
+<td style="text-align: left;"><code>s2s_​con_​d</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: Cohen’s d, low-experience women vs other three cells</td>
 <td style="text-align: left;">0.61</td>
 <td style="text-align: left;">0.612</td>
@@ -4585,7 +4585,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_con_df</code></td>
+<td style="text-align: left;"><code>s2s_​con_​df</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: Welch-type df, low-experience women vs other three cells</td>
 <td style="text-align: left;">132.83</td>
 <td style="text-align: left;">132.831</td>
@@ -4596,7 +4596,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_con_lowF_m</code></td>
+<td style="text-align: left;"><code>s2s_​con_​lowF_​m</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: mean, low-experience women (focal-contrast text)</td>
 <td style="text-align: left;">3.03</td>
 <td style="text-align: left;">3.033</td>
@@ -4607,7 +4607,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_con_lowF_sd</code></td>
+<td style="text-align: left;"><code>s2s_​con_​lowF_​sd</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: SD, low-experience women (focal-contrast text)</td>
 <td style="text-align: left;">1.04</td>
 <td style="text-align: left;">1.037</td>
@@ -4618,7 +4618,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_con_p</code></td>
+<td style="text-align: left;"><code>s2s_​con_​p</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: p, low-experience women vs other three cells</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">3.19e-06</td>
@@ -4629,7 +4629,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_con_rest_m</code></td>
+<td style="text-align: left;"><code>s2s_​con_​rest_​m</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: mean, other three cells pooled</td>
 <td style="text-align: left;">3.62</td>
 <td style="text-align: left;">3.623</td>
@@ -4640,7 +4640,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_con_rest_sd</code></td>
+<td style="text-align: left;"><code>s2s_​con_​rest_​sd</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: SD, other three cells pooled</td>
 <td style="text-align: left;">0.94</td>
 <td style="text-align: left;">0.943</td>
@@ -4651,7 +4651,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_con_t</code></td>
+<td style="text-align: left;"><code>s2s_​con_​t</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: t, low-experience women vs other three cells</td>
 <td style="text-align: left;">4.86</td>
 <td style="text-align: left;">4.865</td>
@@ -4662,7 +4662,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_exp_eta</code></td>
+<td style="text-align: left;"><code>s2s_​exp_​eta</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: partial eta squared for experience main effect</td>
 <td style="text-align: left;">.09</td>
 <td style="text-align: left;">0.089</td>
@@ -4673,7 +4673,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_exp_f</code></td>
+<td style="text-align: left;"><code>s2s_​exp_​f</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: two-way ANOVA F for experience main effect</td>
 <td style="text-align: left;">39.85</td>
 <td style="text-align: left;">39.855</td>
@@ -4684,7 +4684,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_exp_p</code></td>
+<td style="text-align: left;"><code>s2s_​exp_​p</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: p for experience main effect</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">7.13e-10</td>
@@ -4695,7 +4695,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_gender_f</code></td>
+<td style="text-align: left;"><code>s2s_​gender_​f</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: F for gender main effect</td>
 <td style="text-align: left;">2.98</td>
 <td style="text-align: left;">2.980</td>
@@ -4706,7 +4706,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_gender_p</code></td>
+<td style="text-align: left;"><code>s2s_​gender_​p</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: p for gender main effect</td>
 <td style="text-align: left;">.085</td>
 <td style="text-align: left;">0.085</td>
@@ -4717,7 +4717,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_highF_m</code></td>
+<td style="text-align: left;"><code>s2s_​highF_​m</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: mean, high-experience women</td>
 <td style="text-align: left;">3.78</td>
 <td style="text-align: left;">3.782</td>
@@ -4728,7 +4728,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_highF_sd</code></td>
+<td style="text-align: left;"><code>s2s_​highF_​sd</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: SD, high-experience women</td>
 <td style="text-align: left;">0.93</td>
 <td style="text-align: left;">0.933</td>
@@ -4739,7 +4739,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_highM_m</code></td>
+<td style="text-align: left;"><code>s2s_​highM_​m</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: mean, high-experience men</td>
 <td style="text-align: left;">3.79</td>
 <td style="text-align: left;">3.791</td>
@@ -4750,7 +4750,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_highM_sd</code></td>
+<td style="text-align: left;"><code>s2s_​highM_​sd</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: SD, high-experience men</td>
 <td style="text-align: left;">0.85</td>
 <td style="text-align: left;">0.853</td>
@@ -4761,7 +4761,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_high_gdiff_d</code></td>
+<td style="text-align: left;"><code>s2s_​high_​gdiff_​d</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: Cohen’s d, women vs men within high experience</td>
 <td style="text-align: left;">0.01</td>
 <td style="text-align: left;">0.010</td>
@@ -4772,7 +4772,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_high_gdiff_df</code></td>
+<td style="text-align: left;"><code>s2s_​high_​gdiff_​df</code></td>
 <td style="text-align: left;">Degrees of freedom of the gender-gap t test within the high-experience condition for self-expectations.</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -4783,7 +4783,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_high_gdiff_p</code></td>
+<td style="text-align: left;"><code>s2s_​high_​gdiff_​p</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: p, women vs men within high experience</td>
 <td style="text-align: left;">.943</td>
 <td style="text-align: left;">0.943</td>
@@ -4794,7 +4794,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_high_gdiff_t</code></td>
+<td style="text-align: left;"><code>s2s_​high_​gdiff_​t</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: t, women vs men within high experience</td>
 <td style="text-align: left;">0.07</td>
 <td style="text-align: left;">0.072</td>
@@ -4805,7 +4805,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_int_df1</code></td>
+<td style="text-align: left;"><code>s2s_​int_​df1</code></td>
 <td style="text-align: left;">Numerator degrees of freedom of the experience-by-gender interaction F test for self-expectations.</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">1</td>
@@ -4816,7 +4816,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_int_df2</code></td>
+<td style="text-align: left;"><code>s2s_​int_​df2</code></td>
 <td style="text-align: left;">Denominator degrees of freedom of the experience-by-gender interaction F test for self-expectations.</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -4827,7 +4827,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_int_eta</code></td>
+<td style="text-align: left;"><code>s2s_​int_​eta</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: partial eta squared for Experience x Gender interaction</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.006</td>
@@ -4838,7 +4838,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_int_f</code></td>
+<td style="text-align: left;"><code>s2s_​int_​f</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: F for Experience x Gender interaction</td>
 <td style="text-align: left;">2.64</td>
 <td style="text-align: left;">2.636</td>
@@ -4849,7 +4849,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_int_p</code></td>
+<td style="text-align: left;"><code>s2s_​int_​p</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: p for Experience x Gender interaction</td>
 <td style="text-align: left;">.105</td>
 <td style="text-align: left;">0.105</td>
@@ -4860,7 +4860,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_lowF_m</code></td>
+<td style="text-align: left;"><code>s2s_​lowF_​m</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: mean, low-experience women (simple-effects text)</td>
 <td style="text-align: left;">3.03</td>
 <td style="text-align: left;">3.033</td>
@@ -4871,7 +4871,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_lowF_sd</code></td>
+<td style="text-align: left;"><code>s2s_​lowF_​sd</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: SD, low-experience women (simple-effects text)</td>
 <td style="text-align: left;">1.04</td>
 <td style="text-align: left;">1.037</td>
@@ -4882,7 +4882,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_lowM_m</code></td>
+<td style="text-align: left;"><code>s2s_​lowM_​m</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: mean, low-experience men</td>
 <td style="text-align: left;">3.35</td>
 <td style="text-align: left;">3.349</td>
@@ -4893,7 +4893,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_lowM_sd</code></td>
+<td style="text-align: left;"><code>s2s_​lowM_​sd</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: SD, low-experience men</td>
 <td style="text-align: left;">0.97</td>
 <td style="text-align: left;">0.975</td>
@@ -4904,7 +4904,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_low_gdiff_d</code></td>
+<td style="text-align: left;"><code>s2s_​low_​gdiff_​d</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: Cohen’s d, women vs men within low experience</td>
 <td style="text-align: left;">0.33</td>
 <td style="text-align: left;">0.333</td>
@@ -4915,7 +4915,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_low_gdiff_df</code></td>
+<td style="text-align: left;"><code>s2s_​low_​gdiff_​df</code></td>
 <td style="text-align: left;">Degrees of freedom of the gender-gap t test within the low-experience condition for self-expectations.</td>
 <td style="text-align: left;">409</td>
 <td style="text-align: left;">409</td>
@@ -4926,7 +4926,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>s2s_low_gdiff_p</code></td>
+<td style="text-align: left;"><code>s2s_​low_​gdiff_​p</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: p, women vs men within low experience</td>
 <td style="text-align: left;">.017</td>
 <td style="text-align: left;">0.017</td>
@@ -4937,7 +4937,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>s2s_low_gdiff_t</code></td>
+<td style="text-align: left;"><code>s2s_​low_​gdiff_​t</code></td>
 <td style="text-align: left;">Study 2 self-expectations composite: t, women vs men within low experience</td>
 <td style="text-align: left;">2.39</td>
 <td style="text-align: left;">2.394</td>
@@ -4948,7 +4948,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>t2_m1_exp2_b</code></td>
+<td style="text-align: left;"><code>t2_​m1_​exp2_​b</code></td>
 <td style="text-align: left;">cloglog coefficient for Experience squared, Study 1 main model with full controls and state fixed effects</td>
 <td style="text-align: left;">−0.008</td>
 <td style="text-align: left;">−0.008</td>
@@ -4959,7 +4959,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>t2_m1_exp2_se</code></td>
+<td style="text-align: left;"><code>t2_​m1_​exp2_​se</code></td>
 <td style="text-align: left;">individual-clustered standard error for Experience squared, Study 1 main model</td>
 <td style="text-align: left;">0.002</td>
 <td style="text-align: left;">0.002</td>
@@ -4970,7 +4970,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>t2_m1_exp_b</code></td>
+<td style="text-align: left;"><code>t2_​m1_​exp_​b</code></td>
 <td style="text-align: left;">cloglog coefficient for Experience, Study 1 main model with full controls and state fixed effects</td>
 <td style="text-align: left;">0.17</td>
 <td style="text-align: left;">0.169</td>
@@ -4981,7 +4981,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>t2_m1_exp_se</code></td>
+<td style="text-align: left;"><code>t2_​m1_​exp_​se</code></td>
 <td style="text-align: left;">individual-clustered standard error for Experience, Study 1 main model</td>
 <td style="text-align: left;">0.03</td>
 <td style="text-align: left;">0.034</td>
@@ -4992,7 +4992,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>t2_m1_female_b</code></td>
+<td style="text-align: left;"><code>t2_​m1_​female_​b</code></td>
 <td style="text-align: left;">cloglog coefficient for Female, Study 1 main model with full controls and state fixed effects</td>
 <td style="text-align: left;">−1.48</td>
 <td style="text-align: left;">−1.480</td>
@@ -5003,7 +5003,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>t2_m1_female_pstar</code></td>
+<td style="text-align: left;"><code>t2_​m1_​female_​pstar</code></td>
 <td style="text-align: left;">significance threshold indicated by the star(s) on the Female coefficient, Study 1 main model (star legend in table note)</td>
 <td style="text-align: left;">&lt; .001</td>
 <td style="text-align: left;">5.81e-04</td>
@@ -5014,7 +5014,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>t2_m1_female_se</code></td>
+<td style="text-align: left;"><code>t2_​m1_​female_​se</code></td>
 <td style="text-align: left;">individual-clustered standard error for Female, Study 1 main model</td>
 <td style="text-align: left;">0.43</td>
 <td style="text-align: left;">0.430</td>
@@ -5025,7 +5025,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>t2_m1_fxe2_b</code></td>
+<td style="text-align: left;"><code>t2_​m1_​fxe2_​b</code></td>
 <td style="text-align: left;">cloglog coefficient for Female x Experience Squared, Study 1 main model with full controls and state fixed effects</td>
 <td style="text-align: left;">−0.01</td>
 <td style="text-align: left;">−0.010</td>
@@ -5036,7 +5036,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>t2_m1_fxe2_se</code></td>
+<td style="text-align: left;"><code>t2_​m1_​fxe2_​se</code></td>
 <td style="text-align: left;">individual-clustered standard error for Female x Experience Squared, Study 1 main model</td>
 <td style="text-align: left;">0.006</td>
 <td style="text-align: left;">0.006</td>
@@ -5047,7 +5047,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>t2_m1_fxe_b</code></td>
+<td style="text-align: left;"><code>t2_​m1_​fxe_​b</code></td>
 <td style="text-align: left;">cloglog coefficient for Female x Experience, Study 1 main model with full controls and state fixed effects</td>
 <td style="text-align: left;">0.26</td>
 <td style="text-align: left;">0.264</td>
@@ -5058,7 +5058,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>t2_m1_fxe_pstar</code></td>
+<td style="text-align: left;"><code>t2_​m1_​fxe_​pstar</code></td>
 <td style="text-align: left;">significance threshold indicated by the star(s) on the Female x Experience coefficient, Study 1 main model (star legend in table note)</td>
 <td style="text-align: left;">&lt; .05</td>
 <td style="text-align: left;">0.012</td>
@@ -5069,7 +5069,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>t2_m1_fxe_se</code></td>
+<td style="text-align: left;"><code>t2_​m1_​fxe_​se</code></td>
 <td style="text-align: left;">individual-clustered standard error for Female x Experience, Study 1 main model</td>
 <td style="text-align: left;">0.11</td>
 <td style="text-align: left;">0.105</td>
@@ -5080,7 +5080,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>t2_m1_nind</code></td>
+<td style="text-align: left;"><code>t2_​m1_​nind</code></td>
 <td style="text-align: left;">number of individuals (clusters), Study 1 main model</td>
 <td style="text-align: left;">6439</td>
 <td style="text-align: left;">6439</td>
@@ -5091,7 +5091,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>t2_m1_nobs</code></td>
+<td style="text-align: left;"><code>t2_​m1_​nobs</code></td>
 <td style="text-align: left;">number of person-year observations, Study 1 main model</td>
 <td style="text-align: left;">25646</td>
 <td style="text-align: left;">25646</td>
@@ -5102,7 +5102,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y01_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y01_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 1 year(s) of experience</td>
 <td style="text-align: left;">0.09</td>
 <td style="text-align: left;">0.095</td>
@@ -5113,7 +5113,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y01_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y01_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 1 year(s) of experience</td>
 <td style="text-align: left;">0.40</td>
 <td style="text-align: left;">0.396</td>
@@ -5124,7 +5124,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y01_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y01_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 1 year(s) of experience</td>
 <td style="text-align: left;">0.15</td>
 <td style="text-align: left;">0.152</td>
@@ -5135,7 +5135,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y01_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y01_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 1 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .05</td>
 <td style="text-align: left;">0.010</td>
@@ -5146,7 +5146,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y02_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y02_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 2 year(s) of experience</td>
 <td style="text-align: left;">0.08</td>
 <td style="text-align: left;">0.084</td>
@@ -5157,7 +5157,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y02_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y02_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 2 year(s) of experience</td>
 <td style="text-align: left;">0.36</td>
 <td style="text-align: left;">0.359</td>
@@ -5168,7 +5168,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y02_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y02_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 2 year(s) of experience</td>
 <td style="text-align: left;">0.14</td>
 <td style="text-align: left;">0.136</td>
@@ -5179,7 +5179,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y02_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y02_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 2 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.008</td>
@@ -5190,7 +5190,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y03_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y03_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 3 year(s) of experience</td>
 <td style="text-align: left;">0.07</td>
 <td style="text-align: left;">0.074</td>
@@ -5201,7 +5201,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y03_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y03_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 3 year(s) of experience</td>
 <td style="text-align: left;">0.32</td>
 <td style="text-align: left;">0.322</td>
@@ -5212,7 +5212,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y03_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y03_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 3 year(s) of experience</td>
 <td style="text-align: left;">0.12</td>
 <td style="text-align: left;">0.120</td>
@@ -5223,7 +5223,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y03_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y03_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 3 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.006</td>
@@ -5234,7 +5234,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y04_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y04_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 4 year(s) of experience</td>
 <td style="text-align: left;">0.06</td>
 <td style="text-align: left;">0.063</td>
@@ -5245,7 +5245,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y04_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y04_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 4 year(s) of experience</td>
 <td style="text-align: left;">0.29</td>
 <td style="text-align: left;">0.286</td>
@@ -5256,7 +5256,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y04_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y04_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 4 year(s) of experience</td>
 <td style="text-align: left;">0.10</td>
 <td style="text-align: left;">0.104</td>
@@ -5267,7 +5267,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y04_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y04_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 4 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.004</td>
@@ -5278,7 +5278,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y05_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y05_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 5 year(s) of experience</td>
 <td style="text-align: left;">0.05</td>
 <td style="text-align: left;">0.054</td>
@@ -5289,7 +5289,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y05_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y05_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 5 year(s) of experience</td>
 <td style="text-align: left;">0.25</td>
 <td style="text-align: left;">0.249</td>
@@ -5300,7 +5300,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y05_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y05_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 5 year(s) of experience</td>
 <td style="text-align: left;">0.09</td>
 <td style="text-align: left;">0.088</td>
@@ -5311,7 +5311,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y05_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y05_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 5 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.003</td>
@@ -5322,7 +5322,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y06_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y06_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 6 year(s) of experience</td>
 <td style="text-align: left;">0.04</td>
 <td style="text-align: left;">0.045</td>
@@ -5333,7 +5333,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y06_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y06_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 6 year(s) of experience</td>
 <td style="text-align: left;">0.21</td>
 <td style="text-align: left;">0.213</td>
@@ -5344,7 +5344,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y06_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y06_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 6 year(s) of experience</td>
 <td style="text-align: left;">0.07</td>
 <td style="text-align: left;">0.071</td>
@@ -5355,7 +5355,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y06_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y06_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 6 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.002</td>
@@ -5366,7 +5366,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y07_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y07_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 7 year(s) of experience</td>
 <td style="text-align: left;">0.04</td>
 <td style="text-align: left;">0.037</td>
@@ -5377,7 +5377,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y07_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y07_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 7 year(s) of experience</td>
 <td style="text-align: left;">0.18</td>
 <td style="text-align: left;">0.176</td>
@@ -5388,7 +5388,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y07_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y07_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 7 year(s) of experience</td>
 <td style="text-align: left;">0.06</td>
 <td style="text-align: left;">0.055</td>
@@ -5399,7 +5399,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y07_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y07_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 7 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.001</td>
@@ -5410,7 +5410,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y08_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y08_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 8 year(s) of experience</td>
 <td style="text-align: left;">0.03</td>
 <td style="text-align: left;">0.032</td>
@@ -5421,7 +5421,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y08_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y08_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 8 year(s) of experience</td>
 <td style="text-align: left;">0.14</td>
 <td style="text-align: left;">0.139</td>
@@ -5432,7 +5432,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y08_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y08_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 8 year(s) of experience</td>
 <td style="text-align: left;">0.04</td>
 <td style="text-align: left;">0.039</td>
@@ -5443,7 +5443,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y08_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y08_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 8 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.002</td>
@@ -5454,7 +5454,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y09_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y09_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 9 year(s) of experience</td>
 <td style="text-align: left;">0.03</td>
 <td style="text-align: left;">0.030</td>
@@ -5465,7 +5465,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y09_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y09_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 9 year(s) of experience</td>
 <td style="text-align: left;">0.10</td>
 <td style="text-align: left;">0.103</td>
@@ -5476,7 +5476,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y09_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y09_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 9 year(s) of experience</td>
 <td style="text-align: left;">0.02</td>
 <td style="text-align: left;">0.023</td>
@@ -5487,7 +5487,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y09_pstar</code></td>
+<td style="text-align: left;"><code>ta1_​y09_​pstar</code></td>
 <td style="text-align: left;">two-sided significance threshold indicated by star(s) on the derivative-difference test at 9 year(s) of experience (star legend in table note)</td>
 <td style="text-align: left;">&lt; .01</td>
 <td style="text-align: left;">0.008</td>
@@ -5498,7 +5498,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y10_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y10_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 10 year(s) of experience</td>
 <td style="text-align: left;">0.03</td>
 <td style="text-align: left;">0.032</td>
@@ -5509,7 +5509,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y10_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y10_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 10 year(s) of experience</td>
 <td style="text-align: left;">0.07</td>
 <td style="text-align: left;">0.066</td>
@@ -5520,7 +5520,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y10_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y10_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 10 year(s) of experience</td>
 <td style="text-align: left;">0.01</td>
 <td style="text-align: left;">0.007</td>
@@ -5531,7 +5531,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y11_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y11_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 11 year(s) of experience</td>
 <td style="text-align: left;">0.04</td>
 <td style="text-align: left;">0.038</td>
@@ -5542,7 +5542,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y11_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y11_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 11 year(s) of experience</td>
 <td style="text-align: left;">0.03</td>
 <td style="text-align: left;">0.030</td>
@@ -5553,7 +5553,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y11_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y11_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 11 year(s) of experience</td>
 <td style="text-align: left;">−0.01</td>
 <td style="text-align: left;">−0.010</td>
@@ -5564,7 +5564,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y12_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y12_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 12 year(s) of experience</td>
 <td style="text-align: left;">0.05</td>
 <td style="text-align: left;">0.046</td>
@@ -5575,7 +5575,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y12_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y12_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 12 year(s) of experience</td>
 <td style="text-align: left;">−0.01</td>
 <td style="text-align: left;">−0.007</td>
@@ -5586,7 +5586,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y12_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y12_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 12 year(s) of experience</td>
 <td style="text-align: left;">−0.03</td>
 <td style="text-align: left;">−0.026</td>
@@ -5597,7 +5597,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y13_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y13_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 13 year(s) of experience</td>
 <td style="text-align: left;">0.05</td>
 <td style="text-align: left;">0.055</td>
@@ -5608,7 +5608,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y13_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y13_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 13 year(s) of experience</td>
 <td style="text-align: left;">−0.04</td>
 <td style="text-align: left;">−0.043</td>
@@ -5619,7 +5619,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y13_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y13_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 13 year(s) of experience</td>
 <td style="text-align: left;">−0.04</td>
 <td style="text-align: left;">−0.042</td>
@@ -5630,7 +5630,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y14_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y14_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 14 year(s) of experience</td>
 <td style="text-align: left;">0.06</td>
 <td style="text-align: left;">0.065</td>
@@ -5641,7 +5641,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y14_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y14_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 14 year(s) of experience</td>
 <td style="text-align: left;">−0.08</td>
 <td style="text-align: left;">−0.080</td>
@@ -5652,7 +5652,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y14_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y14_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 14 year(s) of experience</td>
 <td style="text-align: left;">−0.06</td>
 <td style="text-align: left;">−0.058</td>
@@ -5663,7 +5663,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y15_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y15_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 15 year(s) of experience</td>
 <td style="text-align: left;">0.07</td>
 <td style="text-align: left;">0.075</td>
@@ -5674,7 +5674,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y15_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y15_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 15 year(s) of experience</td>
 <td style="text-align: left;">−0.12</td>
 <td style="text-align: left;">−0.117</td>
@@ -5685,7 +5685,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y15_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y15_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 15 year(s) of experience</td>
 <td style="text-align: left;">−0.07</td>
 <td style="text-align: left;">−0.074</td>
@@ -5696,7 +5696,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y16_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y16_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 16 year(s) of experience</td>
 <td style="text-align: left;">0.09</td>
 <td style="text-align: left;">0.085</td>
@@ -5707,7 +5707,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y16_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y16_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 16 year(s) of experience</td>
 <td style="text-align: left;">−0.15</td>
 <td style="text-align: left;">−0.153</td>
@@ -5718,7 +5718,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y16_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y16_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 16 year(s) of experience</td>
 <td style="text-align: left;">−0.09</td>
 <td style="text-align: left;">−0.090</td>
@@ -5729,7 +5729,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y17_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y17_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 17 year(s) of experience</td>
 <td style="text-align: left;">0.10</td>
 <td style="text-align: left;">0.096</td>
@@ -5740,7 +5740,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y17_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y17_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 17 year(s) of experience</td>
 <td style="text-align: left;">−0.19</td>
 <td style="text-align: left;">−0.190</td>
@@ -5751,7 +5751,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y17_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y17_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 17 year(s) of experience</td>
 <td style="text-align: left;">−0.11</td>
 <td style="text-align: left;">−0.107</td>
@@ -5762,7 +5762,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y18_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y18_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 18 year(s) of experience</td>
 <td style="text-align: left;">0.11</td>
 <td style="text-align: left;">0.107</td>
@@ -5773,7 +5773,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y18_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y18_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 18 year(s) of experience</td>
 <td style="text-align: left;">−0.23</td>
 <td style="text-align: left;">−0.226</td>
@@ -5784,7 +5784,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y18_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y18_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 18 year(s) of experience</td>
 <td style="text-align: left;">−0.12</td>
 <td style="text-align: left;">−0.123</td>
@@ -5795,7 +5795,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y19_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y19_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 19 year(s) of experience</td>
 <td style="text-align: left;">0.12</td>
 <td style="text-align: left;">0.118</td>
@@ -5806,7 +5806,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y19_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y19_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 19 year(s) of experience</td>
 <td style="text-align: left;">−0.26</td>
 <td style="text-align: left;">−0.263</td>
@@ -5817,7 +5817,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y19_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y19_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 19 year(s) of experience</td>
 <td style="text-align: left;">−0.14</td>
 <td style="text-align: left;">−0.139</td>
@@ -5828,7 +5828,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y20_diff_se</code></td>
+<td style="text-align: left;"><code>ta1_​y20_​diff_​se</code></td>
 <td style="text-align: left;">standard error of the female-minus-male derivative difference at 20 year(s) of experience</td>
 <td style="text-align: left;">0.13</td>
 <td style="text-align: left;">0.128</td>
@@ -5839,7 +5839,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta1_y20_fem_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y20_​fem_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for women at 20 year(s) of experience</td>
 <td style="text-align: left;">−0.30</td>
 <td style="text-align: left;">−0.300</td>
@@ -5850,7 +5850,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta1_y20_male_deriv</code></td>
+<td style="text-align: left;"><code>ta1_​y20_​male_​deriv</code></td>
 <td style="text-align: left;">derivative of the Study 1 main model with respect to experience for men at 20 year(s) of experience</td>
 <td style="text-align: left;">−0.16</td>
 <td style="text-align: left;">−0.155</td>
@@ -5861,7 +5861,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ta3_n_high</code></td>
+<td style="text-align: left;"><code>ta3_​n_​high</code></td>
 <td style="text-align: left;">Study 2 participants in high-experience condition</td>
 <td style="text-align: left;">202</td>
 <td style="text-align: left;">202</td>
@@ -5872,7 +5872,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>ta3_n_low</code></td>
+<td style="text-align: left;"><code>ta3_​n_​low</code></td>
 <td style="text-align: left;">Study 2 participants in low-experience condition</td>
 <td style="text-align: left;">211</td>
 <td style="text-align: left;">211</td>
@@ -5893,7 +5893,7 @@ Table S9: Value-by-value concordance of all reported targets across paper-versus
 </section>
 <section id="sec-supp-results" class="level1 unnumbered">
 <h1 class="unnumbered">C. Full Results, Diagnostics, and Operational Specifications</h1>
-<p><a href="#stbl-tier1" class="quarto-xref">Table S10</a> presents every scored comparison cell across all nine registered checks with labelled units, zero-crossing precision, evidence route, and computed mechanical label. All scored cells in <a href="#stbl-tier1" class="quarto-xref">Table S10</a> are oriented so that the originally claimed direction is positive (Study 1 <code>female_gap</code> is sign-reversed <code>−Female</code>, Study 2 <code>ind_self</code> and <code>imm_self</code> are sign-reversed negative self-expectations indirect effects, and <code>diff</code> / <code>imm_diff</code> are colleagues minus self), whereas <a href="#stbl-concordance" class="quarto-xref">Table S9</a> and main-text Figure 1 display unreversed signs. For pathway-difference scoring cells (<code>T1-07</code> <code>diff_norm</code> and <code>T1-08</code> <code>imm_diff_norm</code>/<code>imm_diff_perc</code>), the reference interval width <span class="math inline">\(w_0\)</span> comes from the sign-reversed self indirect effect per the registered plan and is separated from inferential confidence intervals; <code>T1-08</code> factorial rows reference the pooled-contrast model solely as a descriptive scoring benchmark. Both <code>T1-04</code> cells failed the registered exact-key rebuild gate and are labelled unmistakably as diagnostic fits only (the repaired sensitivity appears in Section D, Ticket T2-03).</p>
+<p><a href="#stbl-tier1" class="quarto-xref">Table S10</a> presents every scored comparison cell across all nine registered checks with labelled units, zero-crossing precision, evidence route, and computed mechanical label. All scored cells in <a href="#stbl-tier1" class="quarto-xref">Table S10</a> are oriented so that the originally claimed direction is positive (the Study 1 <em>female gap</em> rows are the sign-reversed Female coefficient, the Study 2 <em>ind self</em> and <em>imm self</em> rows are sign-reversed negative self-expectations indirect effects, and the <em>diff</em> and <em>imm diff</em> rows are colleagues minus self), whereas <a href="#stbl-concordance" class="quarto-xref">Table S9</a> and main-text Figure 1 display unreversed signs. For pathway-difference scoring cells (T1-07 <em>diff norm</em> and T1-08 <em>imm diff norm</em> and <em>imm diff perc</em>), the reference interval width <span class="math inline">\(w_0\)</span> comes from the sign-reversed self indirect effect per the registered plan and is separated from inferential confidence intervals; <code>T1-08</code> factorial rows reference the pooled-contrast model solely as a descriptive scoring benchmark. Both <code>T1-04</code> cells failed the registered exact-key rebuild gate and are labelled unmistakably as diagnostic fits only (the repaired sensitivity appears in Section D, Ticket T2-03).</p>
 <p><a href="#stbl-extra" class="quarto-xref">Table S11</a> compiles all scalar supplementary cells and diagnostics specified in <code>protocol/tier1_plan.md</code>, including year-1 gaps, the House-only decomposition of Supplement Table S4 (showing attenuation stems from restricting to House members rather than adding the race control), alternative clustering covariances, link-scale coefficients for years 1–20 and even-year fixed effects (where the even-year link interaction remains positive, <span class="math inline">\(p\)</span> = .029, despite uncertain probability narrowing), diagnostic <code>T1-04</code> contrasts, <code>T1-05</code> broader-screen and choice outcomes, <code>T1-07</code> component intervals and scale sensitivities (noting that <span class="citation" data-cites="wald2024gender">Wald et al. (<a href="#ref-wald2024gender" role="doc-biblioref">2024</a>)</span> already reported a four-item colleagues check excluding the voting item on p. 1304, note 12, to which this reproduction adds a direct pathway contrast, and that the skills sensitivity removes the parallel skills-and-experience item from both composites), <code>T1-08</code> colleagues’ conditional paths and single-mediator models, and <code>T1-09</code> binary-choice and expectation-order contrasts. Structured registered blocks appear in <a href="#stbl-office-support" class="quarto-xref">Table S12</a> (office support and <code>T1-04</code> movements), <a href="#stbl-cov-df" class="quarto-xref">Table S13</a> (<code>T1-02</code> contrast-specific Satterthwaite degrees of freedom and covariance standard errors), <a href="#stbl-yearly-gaps" class="quarto-xref">Table S14</a> (<code>T1-03</code> yearly probability gaps across years 1–20 and <code>T1-01</code> later derivatives), <a href="#stbl-s2-cells" class="quarto-xref">Table S15</a> (<code>T1-05</code> coding counts and <code>T1-09</code> order-arm cell counts), and <a href="#stbl-ops" class="quarto-xref">Table S16</a> (full operational specifications, interval families, gates, and fallback triggers). <!-- allow-num: 1 12 20 --></p>
 <div id="stbl-tier1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -6418,7 +6418,7 @@ Table S11: Supplementary scalar estimates and diagnostics across registered chec
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03</td>
-<td style="text-align: left;">Link-scale linear interaction on years 1–20 (cloglog)</td>
+<td style="text-align: left;">Link-scale linear interaction on years 1–20 (cloglog, p = .329)</td>
 <td style="text-align: left;">0.119 [−0.120, 0.358]</td>
 </tr>
 <tr class="odd">
@@ -6952,7 +6952,7 @@ Table S13: Contrast-specific Satterthwaite degrees of freedom and Table A1 deriv
 <div id="stbl-yearly-gaps" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-yearly-gaps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S14: Yearly probability-scale gaps across years 1–20 (T1-03) and later-career link-scale slope differences across years 10–20 (T1-01) in Study 1. <!-- allow-num: 1 10 20 -->
+Table S14: Yearly probability-scale gaps across years 1–20 (T1-03) and later-career link-scale slope differences across years 10–20 (T1-01) in Study 1; entries printed as 0.00 [0.00, 0.00] are smaller than 0.005 percentage points in absolute value. <!-- allow-num: 1 10 20 0.00 0.005 -->
 </figcaption>
 <div aria-describedby="stbl-yearly-gaps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -7354,8 +7354,8 @@ Table S16: Operational specifications, interval families, selection gates, and f
 </div>
 <section id="diagnostics-operational-specifications-and-unused-fallbacks" class="level2">
 <h2 class="anchored" data-anchor-id="diagnostics-operational-specifications-and-unused-fallbacks">Diagnostics, Operational Specifications, and Unused Fallbacks</h2>
-<p>All deterministic checks (T1-01, T1-02, T1-03, T1-06) converged without aliasing or boundary failures except two planned diagnostics. In T1-03, the primary four-degree-of-freedom natural cubic spline converged but produced a tail interaction standard error of 13.60 (exceeding the registered threshold of 10), triggering the registered fallback F1 (<code>splines::ns</code> with 3 degrees of freedom; maximum standard error 8.63, joint Wald <span class="math inline">\(\chi^2(3) =\)</span> 8.46, <span class="math inline">\(p\)</span> = .037). In T1-04, rebuilding the panel from the four source tables matched the expected row count (25,646) and name count (6,439) but failed the strict exact-key gate on 3 rows from 1 officeholder whose name contained a UTF-8 nonbreaking space stripped by R 4.5.3 punctuation handling; with no registered fallback, both T1-04 cells were marked infeasible (<code>failed_diagnostics</code>) and investigated separately in Ticket T2-03. <!-- allow-num: 10 2 3 8 4.5.3 --></p>
-<p>In T1-02, state-level CR2 clustering with Satterthwaite degrees of freedom <span class="citation" data-cites="pustejovsky2018small">(<a href="#ref-pustejovsky2018small" role="doc-biblioref">Pustejovsky &amp; Tipton, 2018</a>)</span> produced effective degrees of freedom ranging from 1.17 (year 9 derivative) to 2.50 (linear interaction), while leaving point estimates identical to Model 1 (<code>max_abs_difference</code> = 0.0). Leave-one-runner-out refits across all 57 female candidates changed the linear slope difference by at most 0.050 (maximum p-value shift 0.0065). <!-- allow-num: 9 1 --></p>
+<p>All deterministic checks (T1-01, T1-02, T1-03, T1-06) converged without aliasing or boundary failures except two planned diagnostics. In T1-03, the primary four-degree-of-freedom natural cubic spline converged but produced a tail interaction standard error of 13.60 (exceeding the registered threshold of 10), triggering the registered fallback F1 (<code>splines::ns</code> with 3 degrees of freedom; maximum standard error 8.63, joint Wald <span class="math inline">\(\chi^2(3) =\)</span> 8.46, <span class="math inline">\(p\)</span> = .037). In T1-04, rebuilding the panel from the four source tables matched the expected row count (25,646) and name count (6,439) but failed the strict exact-key gate on 3 rows from 1 officeholder whose name contained a UTF-8 nonbreaking space stripped by R 4.5.3 punctuation handling; with no registered fallback, both T1-04 cells were marked infeasible and investigated separately in Ticket T2-03. <!-- allow-num: 10 2 3 8 4.5.3 --></p>
+<p>In T1-02, state-level CR2 clustering with Satterthwaite degrees of freedom <span class="citation" data-cites="pustejovsky2018small">(<a href="#ref-pustejovsky2018small" role="doc-biblioref">Pustejovsky &amp; Tipton, 2018</a>)</span> produced effective degrees of freedom ranging from 1.17 (year 9 derivative) to 2.50 (linear interaction), while leaving point estimates identical to Model 1 (maximum absolute difference 0.0). Leave-one-runner-out refits across all 57 female candidates changed the linear slope difference by at most 0.050 (maximum p-value shift 0.0065). <!-- allow-num: 9 1 --></p>
 <p>In Study 2, all bootstrap checks (T1-05, T1-07, T1-08, T1-09) used <code>lavaan</code> 0.6-19 <span class="citation" data-cites="rosseel2012lavaan">(<a href="#ref-rosseel2012lavaan" role="doc-biblioref">Rosseel, 2012</a>)</span> with serial execution, <code>set.seed(89126)</code>, 5,000 draws, and zero failed or inadmissible draws across every fit. In T1-05, two independent blind language-model coders classified all 413 free responses in distinct random orders (hashes recorded before analysis) with complete agreement (0 Category A nonsensical/bot-like, 11 Category B missing reason, and 402 Category C compliant); because neither coder assigned Category A, Cohen’s <span class="math inline">\(\kappa\)</span> for Category A is undefined and no adjudication was needed. In T1-06, bisection via <code>mvtnorm::pmvnorm</code> (<code>TVPACK</code>) calibrated the two-measure normal critical value <span class="math inline">\(c =\)</span> 2.1518 (and rating <span class="math inline">\(t(409)\)</span> equivalent 2.1592) at empirical paired-influence correlation <span class="math inline">\(\rho =\)</span> 0.8020 with final probability error 3.6e-10. In T1-07, a 5,000-draw replicate under seed 2,024 passed both seed-agreement and 20-block jackknife Monte Carlo resolution gates without triggering fallback F2 (50,000 draws). In T1-08, second-stage gender interactions were near zero for self-expectations (0.010 [−0.111, 0.128]) and colleagues’ expectations (0.014 [−0.121, 0.151]), and the within-cell-slope bridging check (95% percentile bootstrap intervals) reproduced both the pooled self-expectations pathway (−15.3 [−22.8, −8.5] percentage points) and the colleagues-minus-self pathway difference (11.9 [4.2, 21.1] percentage points). Unused fallbacks (T1-01 F1, T1-02 F1, T1-05 F1–F2, T1-06 F1, T1-07 F1–F2, T1-08 F1, T1-09 F1) were never triggered. As noted in the Step 4B audit (<code>review/step4_code_audit.md</code>), internal cross-checks verify coding and differentiation consistency rather than independent upstream estimator implementations. <!-- allow-num: 0.6-19 89126 5,000 100 409 20 50,000 --></p>
 </section>
 </section>
@@ -7428,7 +7428,7 @@ Table S17: Retrospective diagnostic tickets opened after plan registration.
 </section>
 <section id="sec-supp-considered" class="level1 unnumbered">
 <h1 class="unnumbered">E. External Paper-Only Review, Proposals Not Run, and Dissent</h1>
-<p>Prior to registration, an independent paper-only external review (ReviScope engine 0.5.0a1) was executed against the published article, online supplement, and preregistration. The review finished with status partial because the editorial synthesis stage failed at start with zero tool calls. An independent blinding auditor (gemini-4-neon (independent ReviScope blinding audit)) inspected all 773 recorded tool calls across 50 stages: zero stages accessed prior published critiques or retrieved Open Science Framework data or code files, leaving 16 of 17 eligible methodological findings classified as outcome-blind (10 admitted to pre-lock planning as <code>X-01</code> through <code>X-10</code>, 6 excluded beyond the candidate cap) and 1 finding (<code>PX-01</code>, regarding the preregistered factorial mediation) classified as ambiguous and excluded from pre-lock planning because one web-search query returned the Open Science Framework project URL with a truncated preview snippet. <code>intake/prior_knowledge.md</code> (summarising <span class="citation" data-cites="akhtar2026comment">Akhtar &amp; Seri (<a href="#ref-akhtar2026comment" role="doc-biblioref">2026</a>)</span>) was available pre-lock (<code>blind_to_prior</code> = FALSE) and informed T1-03, which is accordingly marked prior-informed and kept separate from claim verdicts. <!-- allow-num: 50 16 17 10 6 01 --></p>
+<p>Prior to registration, an independent paper-only external review (ReviScope engine 0.5.0a1) was executed against the published article, online supplement, and preregistration. The review finished with status partial because the editorial synthesis stage failed at start with zero tool calls. An independent blinding auditor (gemini-4-neon (independent ReviScope blinding audit)) inspected all 773 recorded tool calls across 50 stages: zero stages accessed prior published critiques or retrieved Open Science Framework data or code files, leaving 16 of 17 eligible methodological findings classified as outcome-blind (10 admitted to pre-lock planning as <code>X-01</code> through <code>X-10</code>, 6 excluded beyond the candidate cap) and 1 finding (<code>PX-01</code>, regarding the preregistered factorial mediation) classified as ambiguous and excluded from pre-lock planning because one web-search query returned the Open Science Framework project URL with a truncated preview snippet. <code>intake/prior_knowledge.md</code> (summarising <span class="citation" data-cites="akhtar2026comment">Akhtar &amp; Seri (<a href="#ref-akhtar2026comment" role="doc-biblioref">2026</a>)</span>) was available before registration (recorded blind-to-prior status: FALSE) and informed T1-03, which is accordingly marked prior-informed and kept separate from claim verdicts. <!-- allow-num: 50 16 17 10 6 01 --></p>
 <p><a href="#stbl-origin" class="quarto-xref">Table S18</a> attributes every registered check to its planning memos and external candidates, <a href="#stbl-considered" class="quarto-xref">Table S19</a> preserves the pre-registration rationales for proposals considered and not run (adding clarifying notes where a planning rationale goes beyond what was tested or stated verbatim in AsPredicted #89126), and <a href="#stbl-dissent" class="quarto-xref">Table S20</a> records planning disagreements and their resolutions. <!-- allow-num: 89126 --></p>
 <div id="stbl-origin" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -7705,7 +7705,7 @@ Table S20: Recorded planning disagreements and resolutions.
 </section>
 <section id="sec-supp-environment" class="level1 unnumbered">
 <h1 class="unnumbered">F. Environment, AI Roles, and CRediT Contributions</h1>
-<p>All statistical analyses ran under R 4.5.3 on Ubuntu 24.04.4 LTS (x86_64, OpenBLAS 0.3.26, 4 CPU cores, 15.5 GiB RAM) using a pinned <code>renv</code> library of 271 locked namespaces (<code>env/renv.lock</code>). <!-- allow-num: 4.5.3 24.04.4 0.3.26 271 --> Report rendering used Quarto 1.10.18, Typst typst 0.15.1 (9dfd3a08), and the separate pinned report library (<code>env/render</code>). <a href="#stbl-models" class="quarto-xref">Table S21</a> details every AI model, provider, effort setting, completion status, and CRediT contribution by pipeline role, distinguishing completed work (including the two blinded language-model coding instances documented in <code>analysis/03_tier1/coding/README.md</code>) from planned subsequent editing, packaging, and cold-replay roles; <a href="#stbl-credit" class="quarto-xref">Table S22</a> aggregates completed and planned CRediT contributions by model (human scholarly review and sign-off remain separate); and <a href="#stbl-packages" class="quarto-xref">Table S23</a> lists the pinned analysis packages.</p>
+<p>All statistical analyses ran under R 4.5.3 on Ubuntu 24.04.4 LTS (x86_64, OpenBLAS 0.3.26, 4 CPU cores, 15.5 GiB RAM) using a pinned <code>renv</code> library of 271 locked namespaces (<code>env/renv.lock</code>). <!-- allow-num: 4.5.3 24.04.4 0.3.26 271 --> Report rendering used Quarto 1.10.18, Typst typst 0.15.1 (9dfd3a08), and the separate pinned report library (<code>env/render</code>). <a href="#stbl-models" class="quarto-xref">Table S21</a> details every AI model, provider, effort setting, completion status, and CRediT contribution by pipeline role, distinguishing completed work (including the two blinded language-model coding instances documented in <code>analysis/03_tier1/coding/README.md</code>) from planned subsequent gate, packaging, and cold-replay roles; <a href="#stbl-credit" class="quarto-xref">Table S22</a> aggregates completed and planned CRediT contributions by model (human scholarly review and sign-off remain separate); and <a href="#stbl-packages" class="quarto-xref">Table S23</a> lists the pinned analysis packages.</p>
 <div id="stbl-models" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -7900,7 +7900,7 @@ Table S21: AI models, providers, effort settings, completion status, and CRediT 
 <td style="text-align: left;">claude-fable-5-2</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Writing – review &amp; editing (direct subtractive editorial polish)</td>
-<td style="text-align: left;">Planned (subsequent stage)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">reviscope-reviewer</td>
@@ -7952,8 +7952,8 @@ Table S22: Completed CRediT contributions and planned subsequent roles aggregate
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 3%">
-<col style="width: 81%">
-<col style="width: 14%">
+<col style="width: 83%">
+<col style="width: 12%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -7985,8 +7985,8 @@ Table S22: Completed CRediT contributions and planned subsequent roles aggregate
 </tr>
 <tr class="odd">
 <td style="text-align: left;">claude-fable-5-2</td>
-<td style="text-align: left;">Methodology (plan synthesis and registration) [2B]; Writing – review &amp; editing (blueprint gate) [5B]</td>
-<td style="text-align: left;">Writing – review &amp; editing (direct subtractive editorial polish) [6C]</td>
+<td style="text-align: left;">Methodology (plan synthesis and registration) [2B]; Writing – review &amp; editing (blueprint gate) [5B]; Writing – review &amp; editing (direct subtractive editorial polish) [6C]</td>
+<td style="text-align: left;">—</td>
 </tr>
 </tbody>
 </table>
