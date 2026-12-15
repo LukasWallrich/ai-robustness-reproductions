@@ -1,0 +1,46 @@
+=== Recheck Blockers 2, 4, 5 on synthetic data ===
+
+Synthetic Study 1: N = 5011, Names = 1500, States = 50, Events = 359 (female = 34)
+
+--- Blocker 2: T1-01 F1 backend equivalence & maxit = 100 ---
+Model 1 backend equivalence: max_rel_coef = 0.000e+00, max_rel_vcov = 0.000e+00 (gate < 1e-8: TRUE)
+Timing: glm.cluster = 0.147s, stats::glm + vcovCL = 0.226s
+T1-01 F1 (maxit=100): converged=TRUE, iter=6, max_rel_coef=0.000e+00, max_rel_vcov=0.000e+00, time=0.227s (primary 0.132s)
+
+--- Blocker 4: T1-02 11 label cells (CR2+Satt & F1 CR1+t(49)) ---
+linear_contrast return class: conf_int_clubSandwich, data.frame 
+linear_contrast columns: Coef, Est, SE, df, CI_L, CI_U 
+     Coef. Estimate     SE d.f. Lower 95% CI Upper 95% CI
+ deriv_y01    0.336 0.0955 32.6       0.1414        0.530
+ deriv_y02    0.308 0.0877 32.9       0.1292        0.486
+ deriv_y03    0.280 0.0801 33.1       0.1167        0.442
+ deriv_y04    0.251 0.0726 33.2       0.1039        0.399
+ deriv_y05    0.223 0.0653 33.2       0.0905        0.356
+ deriv_y06    0.195 0.0584 33.1       0.0765        0.314
+ deriv_y07    0.167 0.0519 32.7       0.0616        0.273
+ deriv_y08    0.139 0.0461 32.3       0.0454        0.233
+ deriv_y09    0.111 0.0411 32.2       0.0274        0.195
+linear_contrast formals: obj, vcov, contrasts, level, test, ..., p_values 
+                          Coef. Estimate    SE d.f. Lower 95% CI Upper 95% CI
+                         Gender   -1.592 0.608 31.5       -2.831       -0.352
+ Gender:TotalYearsServiceNoEBLD    0.364 0.103 32.4        0.153        0.574
+T1-02 CR2+Satt time = 0.444s; F1 CR1+t(49) time = 0.024s
+F1 deriv_y01..y09 (first 3 rows):
+                est         se        lo        hi
+deriv_y01 0.3357526 0.09578183 0.1432718 0.5282334
+deriv_y02 0.3076670 0.08799450 0.1308354 0.4844986
+deriv_y03 0.2795814 0.08033281 0.1181466 0.4410162
+
+--- Blocker 5: T1-07 two-seed 20-block jackknife MCSE & Gates 4/5 ---
+lavInspect(fit, 'boot') dim: 200 x 9 
+boot_mat colnames: b1, b2, c, a1, a2, self_comp~~other_comp_5, choice~~choice, self_comp~~self_comp, other_comp_5~~other_comp_5 
+lavaan norm CI: [0.03260641, 0.16017916] (SE=0.03254467)
+naive  norm CI: [0.03303518, 0.16060793] (max diff = 4.288e-04)
+bias-c norm CI: [0.03231125, 0.15988400] (max diff = 2.952e-04)
+Seed 89126 norm CI: [0.03231, 0.15988], MCSE: [0.00398, 0.00278]
+Seed 2024  norm CI: [0.03718, 0.16063], MCSE: [0.00354, 0.00461]
+Gate 4 (seed agreement <= 3*comb_mcse): diffs=[0.00487, 0.00074] <= [0.01598, 0.01614] -> TRUE
+Gate 5 (|endpoint| > 3*mcse): |ci|=[0.03231, 0.15988] > [0.01194, 0.00834] -> TRUE
+Timing: T1-07 200 draws seed 89126 = 5.974s, seed 2024 = 5.908s
+
+ALL RECHECK SYNTHETIC TESTS PASSED.
