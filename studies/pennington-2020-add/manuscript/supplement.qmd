@@ -1,8 +1,17 @@
 ---
-title: "Supplement: [[TO DRAFT: manuscript title]]"
+title: "Supplement: Visual Search Speed Favours Alcoholic Bottles in Heavy-Drinking Students, Yet Bias-Score Reliability Remains Unestablished"
+crossref:
+  custom:
+    - kind: float
+      key: stbl
+      reference-prefix: "Table S"
+      caption-prefix: "Table S"
+      caption-location: top
+      space-before-numbering: false
 format:
   html: default
-  typst: default
+  typst:
+    page-numbering: "S1"
 ---
 
 ```{r}
@@ -13,98 +22,251 @@ source("setup.R")
 
 # A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
 
-The registered plan is `protocol/tier1_plan.md`; @tbl-s-lock identifies the registered tag and digest (plus GitHub release URL where published). [[TO DRAFT: amendments with dates (or a sentence stating there were none), an ID crosswalk linking main-text plain check names to internal check/claim IDs, and the complete registered decision-rule hierarchy including cell-level labels (`holds`, `weakened_smaller`, `weakened_uncertain`, `does_not_hold`, `indeterminate`), any descriptive benchmark thresholds, and how claim-level categories aggregate.]] @tbl-s-summary gives the formal claim-level scorecard, @tbl-s-claims lists the focal and secondary claims in full, @tbl-s-checks lists every registered check specification, and @tbl-s-choices gives the position taken on each contested original choice before and after the results.
+The analysis plan was registered prior to opening the participant data under `protocol/tier1_plan.md` and `protocol/checks.json`. @stbl-lock gives the registration tag, commit hash, UTC lock timestamp, cryptographic digests, and public GitHub release URL. No post-lock amendments were made (`standards_changed_since_lock` is empty and no `protocol/amendments.md` entry was opened). All eight registered checks ran on their primary routes without fallback triggers or departures from the locked plan.
 
+::: {#stbl-lock}
 ```{r}
-#| label: tbl-s-lock
-#| tbl-cap: "Registration record."
 show_table(tbl_lock())
 ```
 
+Registration record and cryptographic digests.
+:::
+
+@stbl-crosswalk links each plain-English reanalysis name used in main-text Table 1 to its formal check identifier (`T1-01` through `T1-08`), target claim(s), contested choice identifier (`B1` through `B9`), methodological standing, estimand relation, blinding status, and scoring role.
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-crosswalk}
 ```{r}
-#| label: tbl-s-summary
-#| tbl-cap: "Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope."
+show_table(tbl_crosswalk())
+```
+
+Crosswalk between main-text reanalysis names and archive identifiers, standing, estimand relation, and blinding status.
+:::
+
+Registered decision rules operate at three levels (@stbl-rules). Every directional comparison cell is oriented so the claimed direction is positive, with alternative estimate $b$, 95% interval $[lo, hi]$, rerun anchor interval width $w_0$, and locked margin $\delta$. For reaction-time contrasts and regression slopes (`T1-01` through `T1-04` and `T1-06` through `T1-08`), no external smallest effect size of interest existed, so $\delta$ was set to the descriptive benchmark of $0.5 \times b_0$ (half the rerun anchor estimate). For internal consistency (`T1-05-C3-A` and `T1-05-C3-B`), each coefficient was centred at `r fmt_num(t1_meta("T1-05", "centre"), 2L)` (the conventional minimum for acceptable reliability; @nunnally1994) with a fixed margin $\delta = `r fmt_num(t1_meta("T1-05", "margin"), 2L)`$, placing the original abstract's `r fmt_num(t1_meta("T1-05", "centre") + t1_meta("T1-05", "margin"), 2L)` bound exactly at $\delta$.<!-- allow-num: 0, 0.5, 95 -->
+
+::: {#stbl-rules}
+```{r}
+show_table(tbl_decision_rules())
+```
+
+Registered decision-rule hierarchy from comparison cells to leg aggregation and overall ratings.
+:::
+
+::: {#stbl-summary}
+```{r}
 show_table(tbl_summary())
 ```
 
+Formal claim-level scorecard: computational reproduction within tolerance, registered verdicts, and scope sentences.
+:::
+
+::: {#stbl-claims}
 ```{r}
-#| label: tbl-s-claims
-#| tbl-cap: "Focal and secondary claims, source locations and combination logic."
 show_table(tbl_claims())
 ```
 
+Focal and secondary claims, source locations (accepted-manuscript pagination), and combination logic.
+:::
+
+::: {#stbl-checks}
 ```{r}
-#| label: tbl-s-checks
-#| tbl-cap: "Full specification of locked checks, standing and estimand relation."
 show_table(tbl_checks())
 ```
 
+Full specification of registered checks, standing, estimand relation, and blinding status.
+:::
+
+::: {#stbl-choices}
 ```{r}
-#| label: tbl-s-choices
-#| tbl-cap: "Positions on contested original choices and articulated alternatives."
 show_table(tbl_choices())
 ```
 
-# B. Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
+Axis B judgements on contested original choices before and after viewing results, with articulated alternatives and methodological bases.
+:::
 
-<!-- Define the concordance tolerances (printed rounding vs. rounding plus 3 × MCSE for stochastic values) so readers can distinguish exact printed matches from within-tolerance matches. Where original scripts were translated from an unavailable runtime (e.g., Stata to R), include the software/estimator mapping table here; where datasets were restricted/exempted, list the uncomputable targets and exemption citations. -->
+```{=typst}
+#set page(flipped: false)
+```
 
+# B. Computational Reproduction and Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
+
+No original analysis scripts were deposited in the OSF archive [@pennington2020data]. Computational reproduction therefore proceeded in dual Methods-based reconstruction mode (`anchor_mode = "methods_recode"`, `original_lang = "none"`), using two independent R implementations written from the published Methods and open files (`analysis/01_anchor/anchor.R` and `analysis/02_recode/recode.R`). No dataset in this study is restricted or access-exempted; one target (`txt11_cocron_pct`) was unavailable to the independent recode because Supporting Information File S2 was absent from its isolated packet. @stbl-flow reports the complete participant flow across exclusions, ANOVA/OLS models, and complete-case reliability matrices.
+
+::: {#stbl-flow}
 ```{r}
-#| label: tbl-s-concordance
-#| tbl-cap: "Reported values against the original code and the recode."
+show_table(tbl_sample_flow())
+```
+
+Participant flow from collected sample to retained analytical and complete-case reliability samples.
+:::
+
+Concordance labels against printed values use two rules: exact agreement within the printed rounding interval ($\pm 0.5 \times 10^{-d}$ for $d$ printed decimal places, or satisfying a printed inequality), and minor deviation when outside the rounding interval with the same sign and inferential conclusion within the larger of 5% or one printed unit. Between the two deterministic reconstructions, closed-form statistics require agreement within $\max(10^{-10}, 10^{-8} \times \max(|a|, |b|))$ and iterative or optimizer fits within $\max(10^{-3} \times |a|, 0.01 \times SE)$. No stochastic estimators entered computational reproduction, so the Monte Carlo standard-error tolerance ($3 \times \text{MCSE}$) did not apply to any target. @stbl-repro-summary summarises agreement counts across all three comparison pairs.<!-- allow-num: 0.5, 5%, 10, -10, -8, -3, 0.01, 3 -->
+
+::: {#stbl-repro-summary}
+```{r}
+show_table(tbl_repro_summary())
+```
+
+Computational reproduction concordance summary across reported values and both independent Methods-based reconstructions.
+:::
+
+Every non-exact comparison is attributed in `results/concordance.json` and backed by single-change checks in `T2-01` through `T2-03`. Four bookkeeping and diagnostic items offloaded from the main text warrant explicit documentation here. First, full-precision reconstruction from raw MATLAB files gives Step 1 OLS $F(1, 97) = `r fmt_num(t2_val("T2-02", "full_precision", 1, "f_change"), 2L)`$, $p `r fmt_p(t2_val("T2-02", "full_precision", 1, "p_change"))`$, lower CI bound `r fmt_num(t2_val("T2-02", "full_precision", 1, "slopes", "AUDIT_TOTAL", "ci", 1), 4L)`, whereas switching solely to the deposited two-decimal `Alcohol_AB_Mdiff` column reproduces the printed $F = `r orig_val("txt12_audit_f")`$ (`r fmt_num(t2_val("T2-02", "stored", 1, "f_change"), 3L)`), $p = `r orig_val("txt12_audit_p")`$ (`r fmt_num(t2_val("T2-02", "stored", 1, "p_change"), 4L)`), and lower bound `r orig_val("t3_s1_audit_ci_lo")` (`r fmt_num(t2_val("T2-02", "stored", 1, "slopes", "AUDIT_TOTAL", "ci", 1), 5L)`).<!-- allow-num: 1, 97 --> Second, three printed values remain unresolved: printed $d_z = `r orig_val("abs_target_dz")`$ differs slightly from `r fmt_num(t2_val("T2-01", "implied_dz"), 3L)` implied by the printed $F(1, 98) = `r orig_val("txt11_target_f")`$; Figure 2 prints $R^2 = `r orig_val("fig2_r2")`$ against `r fmt_num(t2_val("T2-02", "stored", 1, "r2"), 4L)`–`r fmt_num(t2_val("T2-02", "full_precision", 1, "r2"), 4L)`; and the target-absent simple contrast yields $p `r fmt_p(t2_val("T2-01", "full", "absent", "p"))`$ unadjusted ($p `r fmt_p(t2_val("T2-01", "full", "bonferroni", "absent"))`$ Bonferroni-adjusted across the two presence levels), exceeding both the printed `r orig_val("txt11_simple_target_ps")` simple-effect bound and `r orig_val("txt12_onesample_ps")` one-sample bound.<!-- allow-num: 1, 2, 98 --> Third, for Table 1 McDonald's $\omega$, complete-case minimum-residual extraction in the primary recode yields an inadmissible rank-`r fmt_int(t2_val("T2-03", "reconstruction", "nonalc_present", "complete_minres", "rank"))` Heywood solution on non-alcoholic target-present trials ($n = `r fmt_int(t2_val("T2-03", "reconstruction", "nonalc_present", "n_complete"))`$, $\omega = `r fmt_num(t2_val("T2-03", "reconstruction", "nonalc_present", "complete_minres", "omega"), 3L)`$, minimum uniqueness `r fmt_num(t2_val("T2-03", "reconstruction", "nonalc_present", "complete_minres", "minimum_uniqueness"), 4L)`), whereas pairwise-complete covariance with single-factor maximum likelihood extraction in the independent recode yields admissible, converged solutions across all four conditions ($\omega = `r fmt_num(t2_val("T2-03", "reconstruction", "alc_present", "pairwise_ml", "omega"), 3L)`$ alcoholic present, `r fmt_num(t2_val("T2-03", "reconstruction", "nonalc_present", "pairwise_ml", "omega"), 3L)` non-alcoholic present, `r fmt_num(t2_val("T2-03", "reconstruction", "alc_absent", "pairwise_ml", "omega"), 3L)` alcoholic absent, and `r fmt_num(t2_val("T2-03", "reconstruction", "nonalc_absent", "pairwise_ml", "omega"), 3L)` non-alcoholic absent). Fourth, on the `r fmt_int(t2_val("T2-03", "comparison", "s2", "n"))` comparator entries in File S2, the authors' prose counts sum to `r fmt_int(t2_val("T2-03", "comparison", "s2", "count"))` of `r fmt_int(t2_val("T2-03", "comparison", "s2", "n"))` (`r fmt_pct(t2_val("T2-03", "comparison", "s2", "percent") / 100)`), whereas row-wise two-sided Cocron tests [@diedenhofen2016] yield `r fmt_int(t2_val("T2-03", "comparison", "individual", "count"))` of `r fmt_int(t2_val("T2-03", "comparison", "individual", "n"))` (`r fmt_pct(t2_val("T2-03", "comparison", "individual", "percent") / 100)`) unadjusted and `r fmt_int(t2_val("T2-03", "comparison", "holm", "count"))` of `r fmt_int(t2_val("T2-03", "comparison", "holm", "n"))` (`r fmt_pct(t2_val("T2-03", "comparison", "holm", "percent") / 100)`) after Holm correction. @stbl-concordance prints the complete value-by-value audit.
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-concordance}
+```{r}
 show_table(tbl_concordance())
 ```
 
-# C. Full Results of the Locked Checks {.unnumbered #sec-supp-results}
+Complete value-by-value concordance of reported statistics against both independent Methods-based reconstructions.
+:::
 
+# C. Full Results and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
+
+@stbl-tier1 reports every registered comparison cell across `T1-01` through `T1-08` with its matching baseline, alternative estimate, confidence interval, route, and computed rule label.
+
+::: {#stbl-tier1}
 ```{r}
-#| label: tbl-s-tier1
-#| tbl-cap: "Every comparison in every locked check. Computed labels follow from the saved estimates and the locked rule; judged labels are marked."
 show_table(tbl_tier1())
 ```
 
-[[TO DRAFT: fit limitations, diagnostics and exact operational specifications needed to reproduce each check (sampling pools, interval functions, contrast anchor definitions, missing-item scoring rules, reliability/transformation formulas), bound to saved status fields]]
+Complete results for every cell in every registered check.
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+Operational specifications, data-verification gates, diagnostics, and unused fallbacks for each registered check are documented below from saved results.
+
+Shared data gates (`G-ID` and `G-DEC`): Literal full-text participant identifiers were preserved across all sheets and MATLAB files (`r fmt_int(t1_diag("T1-01", "id", "keys"))` keys across AUDIT, ACQ, DMQ, and VisualSearch series). The sole workbook ID without exact string match (`r t1_diag("T1-01", "id", "workbook_key")`) linked uniquely to MATLAB key `r t1_diag("T1-01", "id", "mat_key")` with identical age, sex, and all 10 AUDIT items.<!-- allow-num: 10 --> Trial decoding (`rt = response_time + onset`, accuracy matched against `Box_Coordinates.xlsx`) produced `r fmt_int(t1_diag("T1-06", "n_trials"))` finite positive correct trials across `r fmt_int(t1_diag("T1-06", "displays"))` distinct displays, agreeing with all `r fmt_int(t1_diag("T1-03", "decode", "matches"))` of `r fmt_int(t1_diag("T1-03", "decode", "total"))` released participant-by-beverage-by-presence counts and mean reaction times (maximum RT error `r fmt_num(t1_diag("T1-03", "decode", "max_rt_error"), 1L)`, minimum correct count `r fmt_int(t1_diag("T1-03", "decode", "min_correct"))`).
+
+`T1-01` (Block order; @pollatsek1995): Sum-coded block order (`+1` forward sequence beer–cola–wine–lemonade, $n = `r fmt_int(t1_diag("T1-01", "analyses", 1, "counts", 1, "TRUE"))`$ retained; `-1` reverse sequence lemonade–wine–cola–beer, $n = `r fmt_int(t1_diag("T1-01", "analyses", 1, "counts", 2, "TRUE"))`$ retained; zero disagreements with recorded counterbalance code; retention Fisher exact $p `r fmt_p(t1_diag("T1-01", "analyses", 1, "fisher_p"))`$). Models `lm(d ~ o)` (97 df) and `lm(ab ~ x + o)` (96 df) matched Type III repeated-measures ANOVA (`afex::aov_ez` plus equal-weighted `emmeans`) within $10^{-9}$. The AUDIT-by-order interaction spanned zero (`r fmt_est_ci(t1_diag("T1-01", "analyses", 1, "audit_by_order", "estimate"), t1_diag("T1-01", "analyses", 1, "audit_by_order", "ci"), digits = 3L)`, $p `r fmt_p(t1_diag("T1-01", "analyses", 1, "audit_by_order", "p"))`$).<!-- allow-num: +1, -1, 10, -9, 97, 96 -->
+
+`T1-02` (MM robust regression; @koller2011; @koller2017): Fitted `robustbase::lmrob(AB ~ AUDIT_TOTAL, setting = "KS2014")` with seed `r fmt_int(t1_meta("T1-02", "seed"))` and Wald $t$ interval on 97 df. The primary gate passed (converged, zero warnings, finite estimates), so locked fallbacks F1 (tenfold iteration and subsampling limits) and F2 (default bisquare MM) were not triggered. Maximum OLS hat value was `r fmt_num(max(vapply(t1_diag("T1-02", "influence"), function(z) z$hat, 0)), 3L)`, maximum Cook's $D$ was `r fmt_num(max(vapply(t1_diag("T1-02", "influence"), function(z) z$cook, 0)), 3L)`, maximum $|$DFBETAS$|$ was `r fmt_num(t1_diag("T1-02", "max_abs_dfbetas"), 3L)`, zero observations received MM weight below 0.5, and Spearman $\rho = `r fmt_num(t1_diag("T1-02", "spearman"), 3L)`$.<!-- allow-num: 0.5, 97 -->
+
+`T1-03` (Outlier restoration and trial medians): Ties-away-from-zero two-decimal restoration verified all `r fmt_int(length(t1_diag("T1-03", "affected")))` replaced values across two participants (`084SP` on non-alcoholic present; `086MR` on alcoholic absent, non-alcoholic present, and non-alcoholic absent), matching workbook notes exactly with zero $z$-flag disagreements. Participant `086MR` exceeded 3 SD on three of four reaction-time conditions, meeting the authors' preregistered multi-measure removal rule (`r fmt_int(t1_diag("T1-03", "removed_count"))` participant removed). Removing that participant ($n = `r fmt_int(t1_diag("T1-03", "removal", "n"))`$) gave speed advantage `r fmt_est_ci(t1_diag("T1-03", "removal", "mean", "estimate"), t1_diag("T1-03", "removal", "mean", "ci"), digits = 2L)` s and AUDIT slope `r fmt_est_ci(t1_diag("T1-03", "removal", "slope", "estimate"), t1_diag("T1-03", "removal", "slope", "ci"), digits = 3L)` ($p `r fmt_p(t1_diag("T1-03", "removal", "slope", "p"))`$). Trial-median aggregation ($n = `r fmt_int(t1_diag("T1-03", "median", "n"))`$) served as a pre-specified diagnostic inside `T1-03`.<!-- allow-num: 3 -->
+
+`T1-04` (Simultaneous regression): Verified ACQ item domain 1–7, DMQ item domain 1–5, exact item-sum totals, and full rank (`r fmt_int(t1_diag("T1-04", "rank"))`). Fitting `lm(AB ~ AUDIT_TOTAL + ACQ_mean + DMQ_mean)` (95 df) yielded model $F(`r fmt_int(t1_diag("T1-04", "f", "numdf"))`, `r fmt_int(t1_diag("T1-04", "f", "dendf"))`) = `r fmt_num(t1_diag("T1-04", "f", "value"), 2L)`$, $p `r fmt_p(t1_diag("T1-04", "p"))`$, $R^2 = `r fmt_num(t1_diag("T1-04", "r2"), 3L)`$, with partial slopes `r fmt_est_ci(t1_diag("T1-04", "acq", "estimate"), t1_diag("T1-04", "acq", "ci"), digits = 3L)` for craving mean and `r fmt_est_ci(t1_diag("T1-04", "dmq", "estimate"), t1_diag("T1-04", "dmq", "ci"), digits = 3L)` for drinking-motives mean (VIFs `r fmt_num(t1_diag("T1-04", "vif", "AUDIT_TOTAL"), 2L)`, `r fmt_num(t1_diag("T1-04", "vif", "ACQ_mean"), 2L)`, and `r fmt_num(t1_diag("T1-04", "vif", "DMQ_mean"), 2L)`).<!-- allow-num: 1, 2, 5, 7, 95 -->
+
+`T1-05` (Split-half reliability; @parsons2019; @hedge2018): Anchor pairwise-complete $\alpha$ (minimum pairwise count `r fmt_int(t1_diag("T1-05", "items", "nonalc_present", "min_pair"))` $\ge 30$, matching `psych::alpha` within $10^{-10}$) was weakest on alcoholic-present trials (`r fmt_num(t1_diag("T1-05", "alpha", "alc_present"), 3L)`), which served as the `ab_index` anchor. Permutation split-half used `r fmt_int(t1_meta("T1-05", "splits"))` splits (seed `r fmt_int(t1_meta("T1-05", "seed"))`), fair-coin allocation of odd trial counts, equal beverage weights within presence, one-pass 3-SD replacement inside each half for `ab_index`, and batch-means MCSE across 50 batches of 100 splits (maximum MCSE `r fmt_num(max(unlist(t1_diag("T1-05", "precision", 1, "mcse"))), 4L)` $\le 0.005$, so the locked 20,000-split expansion did not trigger). Participant bootstrap used `r fmt_int(t1_meta("T1-05", "resamples"))` resamples $\times$ `r fmt_int(t1_meta("T1-05", "inner"))` inner splits (seed `r fmt_int(t1_meta("T1-05", "bootstrap_seed"))`), all finite fractions `r fmt_num(min(unlist(t1_diag("T1-05", "finite_fractions", "bootstrap"))), 2L)`. Cross-checks gave odd–even split-half `r fmt_num(t1_diag("T1-05", "odd_even", "ab_index"), 3L)` (reflecting shared within-block drift) and classical difference-score reliability `r fmt_num(t1_diag("T1-05", "difference_formula", "ab"), 3L)` (component correlation $r = `r fmt_num(t1_diag("T1-05", "difference_formula", "correlation"), 3L)`$).<!-- allow-num: 3, 10, -10, 30, 50, 100, 0.005, 20,000 -->
+
+`T1-06` (Trial-level display-random multilevel model; @judd2012): Fitted `lmerTest::lmer(rt ~ target_c * presence_c + (1 + target_c * presence_c | id) + (1 | display), REML = TRUE)` with `bobyqa` (`maxfun = 2e5`) and Satterthwaite degrees of freedom ($df = `r fmt_num(t1_val("T1-06", "display_random_target", "alternative", "df"), 1L)`$) on `r fmt_int(t1_diag("T1-06", "n_trials"))` correct trials across `r fmt_int(t1_diag("T1-06", "displays"))` displays. The primary gate passed (optimiser code `r fmt_int(t1_diag("T1-06", "attempts", "primary", "gate", "optimizer"))`, non-singular, zero convergence messages), so fallbacks F1–F4 were not triggered. Display intercept SD was `r fmt_num(t1_diag("T1-06", "attempts", "primary", "variance", 1, "sdcor"), 3L)` s; omitting display intercepts reproduced the fixed-display SE (`r fmt_num(t1_diag("T1-06", "variants", "no_display", "target", "se"), 3L)` s).<!-- allow-num: 1 -->
+
+`T1-07` (Log-ratio rescaling): Replaced raw difference with $\ln(\text{NonAlc\_Stimuli}) - \ln(\text{Alc\_Stimuli})$ (all participant means positive and finite), comparing standardised slopes on 97 df. Overall RT correlated weakly with AUDIT ($r = `r fmt_num(t1_diag("T1-07", "speed_correlation", "estimate"), 3L)`$, `r fmt_ci(t1_diag("T1-07", "speed_correlation", "ci"), 3L)`).<!-- allow-num: 97 -->
+
+`T1-08` (Accuracy-floor stress test): Verified the 1/16 accuracy grid and exact per-cell 50% retention rule across all eight beverage-by-presence conditions (zero disagreements with retained IDs). Every drinker with fewer than 64 total correct trials also had at least one empty accuracy condition, so the `floor64` (`r fmt_int(t1_diag("T1-08", "floor64", "n_eligible"))` eligible, `r fmt_int(length(t1_diag("T1-08", "floor64", "unscorable")))` unscorable) and `nofloor` (`r fmt_int(t1_diag("T1-08", "nofloor", "n_eligible"))` eligible, `r fmt_int(length(t1_diag("T1-08", "nofloor", "unscorable")))` unscorable) expansions yielded the identical `r fmt_int(t1_diag("T1-08", "nofloor", "fit", "n"))` scorable drinkers. Exact tipping bounds for the unscorable drinkers to bring the mean difference to zero require $\sum_U D_i \le `r fmt_num(t1_diag("T1-08", "nofloor", "tipping", "mean_rhs"), 2L)`$ s (and for the AUDIT slope, $\sum_U (x_i - \bar{x}) D_i \le `r fmt_num(t1_diag("T1-08", "nofloor", "tipping", "slope_rhs"), 2L)`$).<!-- allow-num: 1, 16, 50%, 64 -->
 
 # D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
 
+Five post-registration exploratory diagnostics (`T2-01` through `T2-05`) were opened after locking the plan to attribute computational concordance discrepancies, triage post-lock external candidates, and examine the within-order reliability implication of the block-order interaction discovered in `T1-01`. None was pre-specified and none alters any registered verdict. @stbl-tier2 summarises each ticket.
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-tier2}
 ```{r}
-#| label: tbl-s-tier2
-#| tbl-cap: "Diagnostics opened after the lock (including any data-aware post-lock external candidates triaged in Step 4A). None was pre-specified."
 show_table(tbl_tier2())
 ```
 
-# E. Considered, Not Run, and Dissent {.unnumbered #sec-supp-considered}
+Retrospective diagnostics opened after plan registration.
+:::
 
-[[TO DRAFT: how the external paper-only reviewer (ReviScope) was run online and audited via its recorded tool-call log, how many eligible findings were classified as outcome-blind vs. prior-informed (`X-`, pre-lock) vs. data-aware/ambiguous (`PX-`, routed post-lock), whether `intake/prior_knowledge.md` was available pre-lock or withheld (`--blind-to-prior`), and what became of each candidate; or the recorded reason ReviScope gave none]] @tbl-s-origin gives the source and blinding status of each locked check.
+```{=typst}
+#set page(flipped: false)
+```
 
+Key quantitative findings from `T2-04` and `T2-05` supplement `T2-01` through `T2-03` (summarised in Section B). In `T2-04`, order-adjusted AUDIT slopes were `r fmt_est_ci(t2_val("T2-04", "lemonade_minus_beer", "estimate"), t2_val("T2-04", "lemonade_minus_beer", "ci"), digits = 3L)` ($p `r fmt_p(t2_val("T2-04", "lemonade_minus_beer", "p"))`$) for lemonade minus beer and `r fmt_est_ci(t2_val("T2-04", "cola_minus_wine", "estimate"), t2_val("T2-04", "cola_minus_wine", "ci"), digits = 3L)` ($p `r fmt_p(t2_val("T2-04", "cola_minus_wine", "p"))`$) for cola minus wine, with paired difference `r fmt_est_ci(t2_val("T2-04", "slope_difference", "estimate"), t2_val("T2-04", "slope_difference", "ci"), digits = 3L)` ($p `r fmt_p(t2_val("T2-04", "slope_difference", "p"))`$). Pooling correct trials rather than weighting beverages equally shifted the unreplaced mean by `r fmt_est_ci(t2_val("T2-04", "pooled_minus_equal", "mean", "estimate"), t2_val("T2-04", "pooled_minus_equal", "mean", "ci"), digits = 4L)` s and the slope by `r fmt_est_ci(t2_val("T2-04", "pooled_minus_equal", "slope", "estimate"), t2_val("T2-04", "pooled_minus_equal", "slope", "ci"), digits = 4L)`. In `T2-05`, reusing the identical `r fmt_int(t2_val("T2-05", "splits"))` split halves and `r fmt_int(t2_val("T2-05", "resamples"))` bootstrap resamples from `T1-05` after centring each half within block order lowered bias-score reliability from `r fmt_est_ci(t2_val("T2-05", "estimates", "original", "estimate"), t2_val("T2-05", "estimates", "original", "ci"), digits = 3L)` to `r fmt_est_ci(t2_val("T2-05", "estimates", "centred", "estimate"), t2_val("T2-05", "estimates", "centred", "ci"), digits = 3L)` (paired difference `r fmt_est_ci(t2_val("T2-05", "estimates", "difference", "estimate"), t2_val("T2-05", "estimates", "difference", "ci"), digits = 3L)`).
+
+# E. External Review Audit, Considered Proposals, and Dissent {.unnumbered #sec-supp-considered}
+
+An independent external paper-only review (ReviScope `r reviscope_val("engine")`, profile `social_psychology`) ran online against `intake/paper.pdf` and `intake/preregistration.pdf` using `r model_for("reviscope-reviewer")` (high effort) as reviewer and `r model_for("reviscope-verifier")` (high effort) as verifier, with the study's DOI and OSF repository URL listed as blocked sources. Its recorded log of `r fmt_int(reviscope_val("audit", "tool_calls"))` tool calls was audited by an independent blinding auditor (`r reviscope_val("audit", "auditor")`). Although the shared upstream study-mapping stage remained clean (`shared_stage_contamination = false`), generating or verifying stages in all five eligible methodological modules searched, opened, or inspected the blocked OSF archive (`osf.io/46sn8`, OSF storage API listings, and child files including S1) or Wiley supporting-information URLs (audit verdict: `r reviscope_val("audit", "verdict")`). Consequently, all `r fmt_int(length(reviscope_val("audit", "findings")))` eligible findings were classified as data-aware, zero candidates were admitted to pre-lock planning (`protocol/external_candidates.md`), and the top `r fmt_int(length(reviscope_val("postlock_candidates")))` were quarantined to post-lock review (`r paste(names(reviscope_val("postlock_candidates"))[1], "through", tail(names(reviscope_val("postlock_candidates")), 1))`; @stbl-postlock). The remaining `r fmt_int(length(reviscope_val("audit", "findings")) - length(reviscope_val("postlock_candidates")))` eligible data-aware findings lay beyond the ten-candidate post-lock cap, and `r fmt_int(sum(grepl("not methodological", unlist(reviscope_val("excluded")))))` non-methodological findings were excluded by module scope. Because prior-knowledge screening (`intake/prior_knowledge.md`, `blind_to_prior = false`) located only conceptual critiques without prior reanalyses of this dataset, all eight registered checks originated strictly from the blinded planning memos and carried `outcome_blind` blinding status (@stbl-origin).
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-postlock}
 ```{r}
-#| label: tbl-s-origin
-#| tbl-cap: "Where each registered check was proposed and its blinding status, attributing blinded planning memos to their revealed models and focuses."
+show_table(tbl_reviscope_postlock())
+```
+
+Post-lock triage of data-aware external review candidates quarantined from pre-registration planning.
+:::
+
+::: {#stbl-origin}
+```{r}
 show_table(tbl_origin())
 ```
 
+Origin and blinding status of each registered check, attributing blinded planning memos to their models and focuses.
+:::
+
+::: {#stbl-considered}
 ```{r}
-#| label: tbl-s-considered
-#| tbl-cap: "Proposals not run."
 show_table(tbl_considered())
 ```
 
+Proposals considered during blinded planning and not registered.
+:::
+
+::: {#stbl-dissent}
 ```{r}
-#| label: tbl-s-dissent
-#| tbl-cap: "Recorded disagreements."
 show_table(tbl_dissent())
+```
+
+Recorded disagreements during blinded plan synthesis and their resolutions.
+:::
+
+```{=typst}
+#set page(flipped: false)
 ```
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
+All analyses executed in a pinned Linux environment (`r .b()$state$host$system`, R `r .b()$state$host$tools$R`, Python `r .b()$state$host$tools$python`, Quarto `r .b()$state$host$tools$quarto`, Typst `r .b()$state$host$tools$typst`). @stbl-models records every pipeline role, AI provider, model, effort setting, and CRediT contribution; @stbl-credit aggregates CRediT roles by model; and @stbl-packages lists pinned R analysis packages.
+
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-models}
 ```{r}
-#| label: tbl-s-models
-#| tbl-cap: "AI models, providers, effort settings, and CRediT contributions by pipeline role."
 show_table(tbl_models())
 ```
 
+AI models, providers, effort settings, and CRediT contributions by pipeline role.
+:::
+
+::: {#stbl-credit}
 ```{r}
-#| label: tbl-s-packages
-#| tbl-cap: "Pinned analysis packages."
+show_table(tbl_credit())
+```
+
+Model-level summary of CRediT contributions across pipeline roles.
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
+::: {#stbl-packages}
+```{r}
 show_table(tbl_packages())
 ```
+
+Pinned R analysis packages recorded in `env/packages.json`.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

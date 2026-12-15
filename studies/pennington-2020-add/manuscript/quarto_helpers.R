@@ -22,6 +22,8 @@ load_repro_bundle <- function(study_root = "..") {
   keep <- list(int = identity, `int#oct` = identity, `int#hex` = identity, `float#fix` = identity, `float#exp` = identity)
   bundle <- list(
     original_values = yaml::read_yaml(path, handlers = keep)$values,
+    anchor_full = json(at("results", "repro_anchor.json")),
+    recode_full = json(at("results", "repro_recode.json")),
     anchor = json(at("results", "repro_anchor.json"))$values,
     recode = json(at("results", "repro_recode.json"))$values,
     concordance = json(at("results", "concordance.json")),
@@ -30,6 +32,8 @@ load_repro_bundle <- function(study_root = "..") {
     state = json(at("state", "pipeline.json")),
     packages = json(at("env", "packages.json")),
     memo_map = if (file.exists(at("protocol", "proposals", "memo_map.json"))) json(at("protocol", "proposals", "memo_map.json")) else NULL,
+    reviscope = if (file.exists(at("provenance", "reviscope.json"))) json(at("provenance", "reviscope.json")) else NULL,
+    release = if (file.exists(at("protocol", "registration_release.json"))) json(at("protocol", "registration_release.json")) else NULL,
     tier1 = records("tier1"), tier2 = records("tier2"))
   if (!identical(bundle$verdicts$contract, "1.0")) stop("results/verdicts.json is not a version 1.0 ledger", call. = FALSE)
   .repro_state$bundle <- bundle
@@ -43,8 +47,10 @@ load_repro_bundle <- function(study_root = "..") {
 
 # Walk names through a nested list; never return NULL silently.
 .dig <- function(node, ..., what = "value") {
-  for (key in c(...)) {
-    if (!is.list(node) || is.null(node[[key]])) stop("Missing ", what, ": ", paste(c(...), collapse = " > "), call. = FALSE)
+  keys <- list(...)
+  for (key in keys) {
+    if (!is.list(node) || (is.numeric(key) && (key < 1 || key > length(node))) || is.null(node[[key]]))
+      stop("Missing ", what, ": ", paste(unlist(keys), collapse = " > "), call. = FALSE)
     node <- node[[key]]
   }
   node
@@ -57,8 +63,14 @@ orig_val <- function(id, field = "value") {
 }
 anchor_val <- function(id, field = "value") .dig(.b()$anchor, id, field, what = "anchor value")
 recode_val <- function(id, field = "value") .dig(.b()$recode, id, field, what = "recode value")
+anchor_diag <- function(...) .dig(.b()$anchor_full, "diagnostics", ..., what = "anchor diagnostic")
 t1_val <- function(check, ...) .dig(.b()$tier1, check, "cells", ..., what = "Tier 1 result")
+t1_diag <- function(check, ...) .dig(.b()$tier1, check, "diagnostics", ..., what = "Tier 1 diagnostic")
+t1_meta <- function(check, ...) .dig(.b()$tier1, check, ..., what = "Tier 1 field")
 t2_val <- function(ticket, ...) .dig(.b()$tier2, ticket, ..., what = "Tier 2 result")
+reviscope_val <- function(...) .dig(.b()$reviscope, ..., what = "ReviScope field")
+model_for <- function(role) .dig(.b()$state$models, role, "model", what = "model")
+release_url <- function() if (!is.null(.b()$release$url)) .b()$release$url else "—"
 t1_status <- function(check, cell) t1_val(check, cell, "evidence_status")
 claim_ids <- function() names(.b()$verdicts$claims)
 claim_field <- function(id, ...) .dig(.b()$verdicts$claims, id, ..., what = "claim field")
@@ -183,8 +195,16 @@ show_table <- function(x, align = "l") {
 .words <- function(x) gsub("_", " ", x, fixed = TRUE)
 .page <- function(x) paste0("p. ", paste(unlist(x), collapse = ", "))
 
-tbl_lock <- function() data.frame(Field = c("Tag", "Commit", "Locked (UTC)", "Plan digest"),
-  Value = vapply(c("tag", "commit", "locked_at", "plan_sha256"), lock_info, ""))
+tbl_lock <- function() {
+  fields <- c("Tag", "Commit", "Locked (UTC)", "Plan digest", "Checks digest")
+  vals <- c(vapply(c("tag", "commit", "locked_at", "plan_sha256"), lock_info, ""),
+            .dig(.b()$verdicts$lock, "checks_sha256", what = "lock field"))
+  if (!is.null(.b()$release$url)) {
+    fields <- c(fields, "GitHub release")
+    vals <- c(vals, .b()$release$url)
+  }
+  data.frame(Field = fields, Value = vals, stringsAsFactors = FALSE)
+}
 
 tbl_claims <- function() {
   sec <- lapply(.b()$plan$secondary_claims, function(x)
@@ -200,11 +220,173 @@ tbl_checks <- function() .rows(.b()$plan$checks, function(x, n)
        `Blinding` = .words(if (is.null(x$blinding)) "outcome_blind" else x$blinding)),
   "No eligible check was registered.")
 
+.plain_plan_map <- list(
+  `T1-01` = list(
+    name = "Block order",
+    assumption = "Omitting counterbalanced block order does not distort the speed advantage or AUDIT slope.",
+    change = "Add block order with equal order weights to the target comparison and AUDIT regression."
+  ),
+  `T1-02` = list(
+    name = "Robust regression",
+    assumption = "High-leverage or extreme observations do not drive the linear AUDIT slope.",
+    change = "Replace ordinary least squares with MM-type robust regression."
+  ),
+  `T1-03` = list(
+    name = "Outliers and medians",
+    assumption = "Replacing extreme participant means and averaging trials do not drive either effect.",
+    change = "Restore verified replaced participant means; inspect trial-level medians as a diagnostic."
+  ),
+  `T1-04` = list(
+    name = "Craving and motives adjustment",
+    assumption = "The unadjusted AUDIT slope reflects prediction independent of craving and drinking motives.",
+    change = "Fit the preregistered simultaneous regression with AUDIT, mean craving, and mean drinking motives."
+  ),
+  `T1-05` = list(
+    name = "Split-half reliability",
+    assumption = "Condition reaction-time consistency exceeds 0.79 in every cell and extends to the bias score.",
+    change = "Estimate permutation split-half reliability with bootstrap intervals for all four conditions and the bias score."
+  ),
+  `T1-06` = list(
+    name = "Random display effects",
+    assumption = "Treating the 128 recurring search displays as fixed does not understate uncertainty.",
+    change = "Fit a trial-level multilevel model with random participant slopes and random display intercepts."
+  ),
+  `T1-07` = list(
+    name = "Log-ratio score",
+    assumption = "The AUDIT association does not depend on scoring bias in raw seconds.",
+    change = "Score bias as the log-ratio of non-alcoholic to alcoholic reaction times and compare standardised slopes."
+  ),
+  `T1-08` = list(
+    name = "Wider sample",
+    assumption = "Excluding drinkers below 50% cell accuracy does not alter the speed advantage or AUDIT slope.",
+    change = "Refit unreplaced raw scores on all scorable drinkers against the matching raw baseline."
+  )
+)
+
 tbl_registered_checks <- function() .rows(.b()$plan$checks, function(x, n) {
-  roles <- unique(vapply(x$legs, function(l) if (identical(l$role, "core")) "Primary reanalysis" else "Sensitivity", ""))
-  list(`Assumption or threat tested` = x$threat, `Analytical change` = x$change,
-       `Role` = paste(roles, collapse = " / "))
+  roles <- unique(vapply(x$legs, function(l) if (identical(l$role, "core")) "Primary reanalysis" else "Sensitivity analysis", ""))
+  spec <- .plain_plan_map[[x$id]]
+  if (is.null(spec)) stop("Missing plain display specification for check ", x$id, call. = FALSE)
+  list(Reanalysis = spec$name, `Assumption tested` = spec$assumption,
+       `Analytical change` = spec$change, Role = paste(roles, collapse = " / "))
 }, "No eligible check was registered.")
+
+tbl_main_results <- function() {
+  fmt_pair <- function(est, ci, digits) paste(fmt_num(est, digits), fmt_ci(ci, digits))
+  t1 <- .b()$tier1
+  a_ord <- t1$`T1-01`$diagnostics$analyses[[1]]
+  n_fwd <- fmt_int(a_ord$counts[[1]][["TRUE"]])
+  n_rev <- fmt_int(a_ord$counts[[2]][["TRUE"]])
+  n_base <- fmt_int(t1$`T1-01`$n_rows)
+  n_wide <- fmt_int(t1$`T1-08`$diagnostics$nofloor$fit$n)
+  rows <- list(
+    list(Specification = "Panel A: Speed advantage (seconds)",
+         `Baseline (95% CI)` = "", `Reanalysis (95% CI)` = ""),
+    list(Specification = paste0("Alcoholic blocks first (diagnostic; n = ", n_fwd, ")"),
+         `Baseline (95% CI)` = fmt_pair(t1$`T1-01`$cells$order_adjusted_mean$anchor$estimate, t1$`T1-01`$cells$order_adjusted_mean$anchor$ci, 2L),
+         `Reanalysis (95% CI)` = fmt_pair(a_ord$forward$estimate, a_ord$forward$ci, 2L)),
+    list(Specification = paste0("Non-alcoholic blocks first (diagnostic; n = ", n_rev, ")"),
+         `Baseline (95% CI)` = fmt_pair(t1$`T1-01`$cells$order_adjusted_mean$anchor$estimate, t1$`T1-01`$cells$order_adjusted_mean$anchor$ci, 2L),
+         `Reanalysis (95% CI)` = fmt_pair(a_ord$reverse$estimate, a_ord$reverse$ci, 2L)),
+    list(Specification = paste0("Random display effects (registered; n = ", n_base, ")"),
+         `Baseline (95% CI)` = fmt_pair(t1$`T1-06`$cells$display_random_target$anchor$estimate, t1$`T1-06`$cells$display_random_target$anchor$ci, 2L),
+         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-06`$cells$display_random_target$alternative$estimate, t1$`T1-06`$cells$display_random_target$alternative$ci, 2L)),
+    list(Specification = paste0("Wider scorable sample, unreplaced (registered; n = ", n_wide, ")"),
+         `Baseline (95% CI)` = fmt_pair(t1$`T1-08`$cells$mean_nofloor$anchor$estimate, t1$`T1-08`$cells$mean_nofloor$anchor$ci, 2L),
+         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-08`$cells$mean_nofloor$alternative$estimate, t1$`T1-08`$cells$mean_nofloor$alternative$ci, 2L)),
+    list(Specification = "Panel B: AUDIT slope (seconds per AUDIT point)",
+         `Baseline (95% CI)` = "", `Reanalysis (95% CI)` = ""),
+    list(Specification = paste0("Adjusted for craving and motives (registered; n = ", n_base, ")"),
+         `Baseline (95% CI)` = fmt_pair(t1$`T1-04`$cells$registered_partial_slope$anchor$estimate, t1$`T1-04`$cells$registered_partial_slope$anchor$ci, 3L),
+         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-04`$cells$registered_partial_slope$alternative$estimate, t1$`T1-04`$cells$registered_partial_slope$alternative$ci, 3L)),
+    list(Specification = paste0("Participant trial medians (diagnostic; n = ", n_base, ")"),
+         `Baseline (95% CI)` = fmt_pair(t1$`T1-03`$cells$restored_slope$anchor$estimate, t1$`T1-03`$cells$restored_slope$anchor$ci, 3L),
+         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-03`$diagnostics$median$slope$estimate, t1$`T1-03`$diagnostics$median$slope$ci, 3L)),
+    list(Specification = paste0("Wider scorable sample, unreplaced (registered; n = ", n_wide, ")"),
+         `Baseline (95% CI)` = fmt_pair(t1$`T1-08`$cells$slope_nofloor$anchor$estimate, t1$`T1-08`$cells$slope_nofloor$anchor$ci, 3L),
+         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-08`$cells$slope_nofloor$alternative$estimate, t1$`T1-08`$cells$slope_nofloor$alternative$ci, 3L))
+  )
+  do.call(rbind, lapply(rows, function(r) as.data.frame(r, check.names = FALSE, stringsAsFactors = FALSE)))
+}
+
+tbl_crosswalk <- function() .rows(.b()$plan$checks, function(x, n) {
+  spec <- .plain_plan_map[[x$id]]
+  roles <- unique(vapply(x$legs, function(l) if (identical(l$role, "core")) "Core (Primary reanalysis)" else "Separate (Sensitivity analysis)", ""))
+  list(`Main-text name` = spec$name, `Check ID` = x$id,
+       `Claims` = paste(vapply(x$legs, function(l) l$claim, ""), collapse = ", "),
+       `Choice ID` = x$choice,
+       `Standing` = paste(unique(.words(vapply(x$legs, function(l) l$standing, ""))), collapse = "; "),
+       `Estimand relation` = paste(unique(.words(vapply(x$legs, function(l) l$estimand_relation, ""))), collapse = "; "),
+       `Blinding` = .words(if (is.null(x$blinding)) "outcome_blind" else x$blinding),
+       `Role` = paste(roles, collapse = "; "))
+}, "No checks")
+
+tbl_sample_flow <- function() {
+  labels <- c(
+    collected = "Total participants collected",
+    low_accuracy_excluded = "Excluded: below 50% accuracy in at least one beverage-by-presence cell",
+    zero_audit_excluded_after_accuracy = "Excluded: zero AUDIT score (non-drinkers)",
+    inconsistent_audit_excluded_after_previous_rules = "Excluded: inconsistent AUDIT responding",
+    retained = "Final retained sample",
+    complete_four_rt_cells = "Complete across all four condition RT cells (ANOVA)",
+    hierarchical_ols_complete_cases = "Complete across questionnaire and bias variables (OLS)",
+    reliability_complete_alc_present = "Complete correct-trial rows: alcoholic target present",
+    reliability_complete_alc_absent = "Complete correct-trial rows: alcoholic target absent",
+    reliability_complete_nonalc_present = "Complete correct-trial rows: non-alcoholic target present",
+    reliability_complete_nonalc_absent = "Complete correct-trial rows: non-alcoholic target absent"
+  )
+  .rows(.b()$anchor_full$row_flow, function(x, n) {
+    lbl <- unname(labels[x$stage])
+    if (is.na(lbl)) lbl <- .words(x$stage)
+    list(Stage = lbl, `Participants (n)` = fmt_int(x$n))
+  }, "No row flow recorded")
+}
+
+tbl_repro_summary <- function() {
+  pairs <- c(
+    paper_vs_anchor = "Reported vs primary Methods recode",
+    paper_vs_recode = "Reported vs independent Methods recode",
+    anchor_vs_recode = "Primary recode vs independent recode"
+  )
+  do.call(rbind, lapply(names(pairs), function(p) {
+    s <- .b()$concordance$summary[[p]]
+    unavail <- length(s$unavailable_source_records)
+    data.frame(
+      Comparison = unname(pairs[[p]]),
+      Computable = fmt_int(s$computable),
+      `Exact (printed)` = fmt_int(repro_exact_printed(p)),
+      `Exact (total)` = fmt_int(s$Exact),
+      `Minor deviation` = fmt_int(s$`Minor deviation`),
+      `Material discrepancy` = fmt_int(s$`Material discrepancy`),
+      `Not reproducible` = fmt_int(s$`Not reproducible`),
+      Unavailable = if (unavail > 0L) paste0(unavail, " (File S2 absent from packet)") else "0",
+      check.names = FALSE, stringsAsFactors = FALSE
+    )
+  }))
+}
+
+tbl_reviscope_postlock <- function() {
+  triage <- list(
+    `PX-01` = c("Stimulus pair confound and pair-specific AUDIT slopes", "Triaged to T2-04 (pair-specific slopes); pair means already in T1-06"),
+    `PX-02` = c("Pooled bias score vs target-present detection AUDIT slope", "Covered by T1-07 present and absent slope diagnostics"),
+    `PX-03` = c("Block-order counterbalancing sequences and practice/carry-over", "Covered by T1-01 block-order adjustment and by-order estimates"),
+    `PX-04` = c("Cross-study attribution of discrepant results to drinking level", "Not testable in single-study data; treated as scope qualification"),
+    `PX-05` = c("Trial-layout weighting and outlier replacement stage", "Triaged to T2-04 (equal vs pooled weights) and T2-01; T1-03 verifies replacements"),
+    `PX-06` = c("Four-subscale drinking motives vs preregistered composite", "Covered by T1-04 composite model; T2-02 verifies subscale labels"),
+    `PX-07` = c("Target-present detection vs pooled main-effect estimate", "Triaged to T2-01 for present-trial contrast and Target × Presence interaction"),
+    `PX-08` = c("Cocron reliability superiority comparison against prior tasks", "Triaged to T2-03 on File S2 summaries; comparator microdata absent"),
+    `PX-09` = c("AUDIT explained-variance unit (.06%) and Figure 2 discrepancy", "Triaged to T2-02 for scale reconciliation and Figure 2 R² check"),
+    `PX-10` = c("Table 3 Step 2–3 incremental R² entries", "Triaged to T2-02 confirming entries match cumulative adjusted R²")
+  )
+  plc <- .b()$reviscope$postlock_candidates
+  .rows(plc, function(finding_key, px_id) {
+    tr <- triage[[px_id]]
+    list(Candidate = px_id, `External finding` = paste0("`", finding_key, "`"),
+         `Blinding status` = "Data-aware (routed post-lock)",
+         `Methodological concern` = tr[[1]],
+         `Post-lock disposition` = tr[[2]])
+  }, "None")
+}
 
 .memo_author <- function(tag) {
   if (identical(tag, "prior_knowledge")) return("Prior published critique")
@@ -291,7 +473,7 @@ tbl_concordance <- function() {
       } else x[[pair]]$label
     }
     cause <- unique(unlist(lapply(c("paper_vs_anchor", "paper_vs_recode", "anchor_vs_recode"), function(p) x[[p]]$attribution$cause)))
-    row <- list(Value = paste0(n, if (!is.null(x$original$describes)) paste0(": ", x$original$describes) else ""), Reported = orig_val(n))
+    row <- list(Value = paste0("`", n, "`", if (!is.null(x$original$describes)) paste0(": ", x$original$describes) else ""), Reported = orig_val(n))
     row[[col_anchor]] <- .cell_value(x$reproduced$value)
     row[[col_recode]] <- .cell_value(x$recode$value)
     row[[col_vs_anchor]] <- why("paper_vs_anchor")
@@ -305,7 +487,12 @@ tbl_concordance <- function() {
   if (is.null(side)) return("—")
   if (!is.null(side$bf10)) return(fmt_bf(side$bf10))
   if (is.null(side$estimate)) return("—")
-  paste(fmt_num(side$estimate), fmt_ci(side$ci))
+  if (!is.null(side$coefficient) && !is.null(side$coefficient_ci)) {
+    return(paste0(fmt_num(side$coefficient, 3L), " ", fmt_ci(side$coefficient_ci, 3L),
+                  " (centred: ", fmt_num(side$estimate, 3L), " ", fmt_ci(side$ci, 3L), ")"))
+  }
+  d <- if (abs(as.numeric(side$estimate)) < 0.05) 3L else 2L
+  paste(fmt_num(side$estimate, d), fmt_ci(side$ci, d))
 }
 tbl_tier1 <- function() {
   legs <- .b()$verdicts$checks
@@ -320,7 +507,7 @@ tbl_tier1 <- function() {
         `_anchor` = .estimate(run[[cell]]$anchor),
         `Alternative` = .estimate(run[[cell]]$alternative),
         `Evidence` = if (identical(leg$cells[[cell]]$evidence_status, "infeasible")) leg$cells[[cell]]$reason else leg$cells[[cell]]$route,
-        `Label` = leg$cells[[cell]]$label, `Basis` = leg$basis, check.names = FALSE, stringsAsFactors = FALSE)
+        `Label` = paste0("`", leg$cells[[cell]]$label, "`"), `Basis` = leg$basis, check.names = FALSE, stringsAsFactors = FALSE)
       names(df)[3] <- col_anchor
       df
     }))
@@ -328,10 +515,42 @@ tbl_tier1 <- function() {
 }
 
 tbl_tier2 <- function() .rows(.b()$tier2, function(x, n)
-  list(Ticket = n, `Trigger` = x$trigger, `Question` = x$question, `Status` = x$status, `Finding` = x$finding),
+  list(Ticket = n, `Trigger` = x$trigger, `Question` = x$question, `Status` = .words(x$status), `Finding` = x$finding),
   "No retrospective diagnostic was opened.")
-tbl_considered <- function() .rows(.b()$plan$considered_not_run, function(x, n)
-  list(Proposal = x$proposal, `Reason not run` = x$reason), "None")
+tbl_decision_rules <- function() {
+  data.frame(
+    Level = c(
+      "Cell (directional)", "Cell (directional)", "Cell (directional)", "Cell (directional)", "Cell (directional)",
+      "Leg aggregation",
+      "Overall rating", "Overall rating", "Overall rating", "Overall rating", "Overall rating", "Overall rating"
+    ),
+    Category = c(
+      "`holds`", "`weakened_smaller`", "`weakened_uncertain`", "`indeterminate`", "`does_not_hold`",
+      "`cell_logic: all`",
+      "Untested", "Not supported", "Fragile", "Indeterminate", "Qualified", "Robust"
+    ),
+    Condition = c(
+      "Lower interval bound > 0 and point estimate >= margin delta.",
+      "Lower interval bound > 0 and point estimate < margin delta.",
+      "Interval includes 0, upper bound >= margin delta, and width <= 1.5 x anchor width.",
+      "Interval includes 0, upper bound >= margin delta, and width > 1.5 x anchor width.",
+      "Upper interval bound < 0, or interval includes 0 with upper bound < margin delta.",
+      "Each leg takes the weakest label among its registered cells.",
+      "No core leg, or every core leg is infeasible.",
+      "At least one core correction leg fails (`does_not_hold`).",
+      "At least one equally defensible core leg fails (`does_not_hold`).",
+      "A core correction leg is `indeterminate`, or every core leg is `indeterminate`.",
+      "Any core leg other than `holds`, or at least one unresolved threat.",
+      "Every core leg `holds` and zero unresolved threats remain."
+    ),
+    check.names = FALSE, stringsAsFactors = FALSE
+  )
+}
+
+tbl_considered <- function() .rows(.b()$plan$considered_not_run, function(x, n) {
+  reason <- gsub("\\bT1-05\\b", "the split-half reliability check", x$reason)
+  list(Proposal = x$proposal, `Reason not run` = reason)
+}, "None")
 tbl_dissent <- function() .rows(.b()$plan$dissent, function(x, n)
   if (is.list(x)) list(Disagreement = x$point, Resolution = x$resolution) else list(Disagreement = x, Resolution = ""), "None recorded")
 .credit_for_role <- function(role) {
