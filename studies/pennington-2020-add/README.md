@@ -53,80 +53,284 @@ After completing any remaining Tier 1 checks, finish with `/usr/bin/Rscript --va
 
 `replay.json` lists what is regenerated, what is kept during a replay, and every comparison that is not exact, with its reason. Labels with executable rules are always recomputed. `review/judgements.json` holds model judgements and is a fixed input. `data/raw/` and `original/` are never tracked in Git (this study has no `original/` directory because no original analysis scripts were released; `intake/paper.pdf` and `intake/preregistration.pdf` are the OSF author-accepted manuscript and AsPredicted #17720 copies, while the paywalled Wiley Version of Record is not required).
 
-All 1,265 intake files (1,263 files under `data/raw/` plus `intake/paper.pdf` and `intake/preregistration.pdf`, totalling 55,091,688 bytes) are publicly downloadable from [https://osf.io/46sn8/](https://osf.io/46sn8/) with no login required. Retrieve every missing file from its exact recorded OSF URL in `intake/inventory.json` (deduplicating identical `(source, sha256)` pairs across the 636 unique OSF sources and verifying SHA-256 digests before writing):
+All 1,265 intake files (1,263 files under `data/raw/` plus `intake/paper.pdf` and `intake/preregistration.pdf`, totalling 55,091,688 bytes) are publicly downloadable from [https://osf.io/46sn8/](https://osf.io/46sn8/) with no login required. Retrieve every missing file using `intake/inventory.json` (reusing any verified local sibling copy matching `(size, sha256)`, bulk-streaming the single-request OSF project ZIP archive when more than 10 unique files are missing so individual OSF requests stay well below OSF rate limits, sequentially downloading any remaining files from their recorded OSF URLs, and verifying byte size and SHA-256 digests before writing):
 
 ```sh
 uv run --project ../.. --locked python - <<'PY'
 import collections
-import concurrent.futures
 import hashlib
 import http.client
 import json
 import pathlib
+import struct
+import tempfile
 import time
 import urllib.error
 import urllib.request
+import zipfile
+import zlib
+
+UA = {"User-Agent": "ai-repro-study-fetch/1.0"}
+ARCHIVE_URL = "https://files.osf.io/v1/resources/46sn8/providers/osfstorage/?zip="
+WB_BASE = "https://files.osf.io/v1/resources/46sn8/providers/osfstorage/"
 
 inv = json.loads(pathlib.Path("intake/inventory.json").read_text())
 groups = collections.defaultdict(list)
+sources = {}
 for item in inv["files"]:
-    groups[(item["source"], item["sha256"])].append(pathlib.Path(item["path"]))
+    key = (item["size"], item["sha256"])
+    groups[key].append(pathlib.Path(item["path"]))
+    sources.setdefault(key, item["source"])
 
 
-def fetch_group(key, paths):
-    source, expected_sha = key
-    missing = []
-    cached = None
+def write_targets(paths, data):
     for p in paths:
-        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == expected_sha:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+
+
+# 1. Reuse any already-verified local sibling copy matching (size, sha256)
+need = {}
+reused = 0
+for key, paths in groups.items():
+    size, expected_sha = key
+    cached = None
+    missing = []
+    for p in paths:
+        if p.is_file() and p.stat().st_size == size and hashlib.sha256(p.read_bytes()).hexdigest() == expected_sha:
             if cached is None:
                 cached = p
         else:
             missing.append(p)
     if not missing:
-        return 0
+        continue
     if cached is not None:
-        data = cached.read_bytes()
+        write_targets(missing, cached.read_bytes())
+        reused += 1
     else:
-        req = urllib.request.Request(source, headers={"User-Agent": "ai-repro-study-fetch/1.0"})
-        data = None
-        for attempt in range(6):
-            try:
-                with urllib.request.urlopen(req, timeout=60) as resp:
-                    payload = resp.read()
-                actual_sha = hashlib.sha256(payload).hexdigest()
-                if actual_sha != expected_sha:
-                    raise ValueError(f"SHA-256 mismatch for {source}: got {actual_sha}, expected {expected_sha}")
-                data = payload
+        need[key] = (sources[key], missing)
+
+
+def iter_zip_members(zip_path):
+    try:
+        with zipfile.ZipFile(zip_path) as zf:
+            for info in zf.infolist():
+                if not info.is_dir():
+                    yield zf.read(info)
+            return
+    except Exception:
+        pass
+
+    buf = zip_path.read_bytes()
+    mv = memoryview(buf)
+    n = len(buf)
+    pos = 0
+    while pos + 30 <= n:
+        sig = buf[pos : pos + 4]
+        if sig in (b"PK\x01\x02", b"PK\x05\x06"):
+            break
+        if sig != b"PK\x03\x04":
+            nxt = buf.find(b"PK\x03\x04", pos)
+            if nxt == -1:
                 break
-            except urllib.error.HTTPError as exc:
-                if (exc.code != 429 and exc.code < 500) or attempt == 5:
-                    raise
-                retry_after = exc.headers.get("Retry-After") if exc.headers else None
-                try:
-                    delay = max(float(retry_after), float(2 ** attempt)) if retry_after else float(2 ** attempt)
-                except ValueError:
-                    delay = float(2 ** attempt)
-                time.sleep(min(delay, 60.0))
-            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, ValueError):
-                if attempt == 5:
-                    raise
-                time.sleep(float(2 ** attempt))
-    for p in missing:
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(data)
-    return 1 if cached is None else 0
+            pos = nxt
+        _, flag, method, _, _, _, comp_size, uncomp_size, nlen, elen = struct.unpack_from("<HHHHHIIIHH", buf, pos + 4)
+        data_start = pos + 30 + nlen + elen
+        if data_start > n:
+            break
+        if method == 0:
+            if flag & 0x08:
+                search = data_start
+                payload = None
+                while True:
+                    dd = buf.find(b"PK\x07\x08", search)
+                    if dd == -1:
+                        break
+                    cand = buf[data_start:dd]
+                    clen = len(cand)
+                    if dd + 16 <= n:
+                        dcrc, dc, du = struct.unpack_from("<III", buf, dd + 4)
+                        if dc == clen and du == clen and (zlib.crc32(cand) & 0xFFFFFFFF) == dcrc:
+                            payload = cand
+                            pos = dd + 16
+                            break
+                    if dd + 24 <= n:
+                        dcrc, dc, du = struct.unpack_from("<IQQ", buf, dd + 4)
+                        if dc == clen and du == clen and (zlib.crc32(cand) & 0xFFFFFFFF) == dcrc:
+                            payload = cand
+                            pos = dd + 24
+                            break
+                    search = dd + 4
+                if payload is None:
+                    break
+                yield payload
+            else:
+                if comp_size == 0xFFFFFFFF or uncomp_size == 0xFFFFFFFF:
+                    extra = buf[pos + 30 + nlen : data_start]
+                    ep = 0
+                    while ep + 4 <= len(extra):
+                        eid, esz = struct.unpack_from("<HH", extra, ep)
+                        ep += 4
+                        if eid == 0x0001 and ep + esz <= len(extra):
+                            vals = struct.unpack_from(f"<{esz // 8}Q", extra, ep)
+                            idx = 0
+                            if uncomp_size == 0xFFFFFFFF and idx < len(vals):
+                                uncomp_size = vals[idx]
+                                idx += 1
+                            if comp_size == 0xFFFFFFFF and idx < len(vals):
+                                comp_size = vals[idx]
+                            break
+                        ep += esz
+                if data_start + comp_size > n:
+                    break
+                yield buf[data_start : data_start + comp_size]
+                pos = data_start + comp_size
+        elif method == 8:
+            dec = zlib.decompressobj(-15)
+            chunks = []
+            cur = data_start
+            ok = True
+            try:
+                while not dec.eof and cur < n:
+                    end = min(cur + 65536, n)
+                    chunks.append(dec.decompress(mv[cur:end]))
+                    cur = end
+                if dec.eof:
+                    chunks.append(dec.flush())
+                else:
+                    ok = False
+            except zlib.error:
+                ok = False
+            if not ok:
+                break
+            payload = b"".join(chunks)
+            yield payload
+            pos = cur - len(dec.unused_data)
+            comp_len = pos - data_start
+            uncomp_len = len(payload)
+            crc = zlib.crc32(payload) & 0xFFFFFFFF
+            if flag & 0x08:
+                if buf[pos : pos + 4] == b"PK\x07\x08":
+                    if pos + 16 <= n and struct.unpack_from("<III", buf, pos + 4) == (crc, comp_len & 0xFFFFFFFF, uncomp_len & 0xFFFFFFFF):
+                        pos += 16
+                    elif pos + 24 <= n and struct.unpack_from("<IQQ", buf, pos + 4) == (crc, comp_len, uncomp_len):
+                        pos += 24
+                    else:
+                        pos += 16
+                elif pos + 12 <= n and struct.unpack_from("<III", buf, pos) == (crc, comp_len & 0xFFFFFFFF, uncomp_len & 0xFFFFFFFF):
+                    pos += 12
+                elif pos + 20 <= n and struct.unpack_from("<IQQ", buf, pos) == (crc, comp_len, uncomp_len):
+                    pos += 20
+                elif pos + 12 <= n:
+                    pos += 12
+                else:
+                    break
+        else:
+            nxt = buf.find(b"PK\x03\x04", data_start)
+            if nxt == -1:
+                break
+            pos = nxt
 
 
-fetched = 0
-with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-    futures = [pool.submit(fetch_group, key, paths) for key, paths in groups.items()]
-    for fut in concurrent.futures.as_completed(futures):
-        fetched += fut.result()
+# 2. Bulk-stream the OSF project archive when >10 unique files are missing
+from_archive = 0
+if len(need) > 10:
+    with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as tf:
+        tmp_zip = pathlib.Path(tf.name)
+    try:
+        for attempt in range(3):
+            got = 0
+            try:
+                req = urllib.request.Request(ARCHIVE_URL, headers=UA)
+                with urllib.request.urlopen(req, timeout=120) as resp, tmp_zip.open("wb") as out:
+                    while True:
+                        try:
+                            chunk = resp.read(65536)
+                        except http.client.IncompleteRead as exc:
+                            if exc.partial:
+                                out.write(exc.partial)
+                                got += len(exc.partial)
+                            break
+                        if not chunk:
+                            break
+                        out.write(chunk)
+                        got += len(chunk)
+                break
+            except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError):
+                if got > 0 or attempt == 2:
+                    break
+                time.sleep(float(2 ** (attempt + 1)))
+        if tmp_zip.is_file() and tmp_zip.stat().st_size > 0:
+            for payload in iter_zip_members(tmp_zip):
+                key = (len(payload), hashlib.sha256(payload).hexdigest())
+                if key in need:
+                    _, missing = need.pop(key)
+                    write_targets(missing, payload)
+                    from_archive += 1
+                    if not need:
+                        break
+    finally:
+        tmp_zip.unlink(missing_ok=True)
+
+
+# 3. Sequentially fetch any remaining missing unique files with polite spacing and backoff
+def candidate_urls(source):
+    urls = [source]
+    fid = source.rstrip("/").rsplit("/", 1)[-1]
+    if len(fid) == 24 and all(c in "0123456789abcdef" for c in fid.lower()):
+        urls.append(WB_BASE + fid)
+    return urls
+
+
+def fetch_one(source, size, expected_sha):
+    urls = candidate_urls(source)
+    url_idx = 0
+    for attempt in range(8):
+        url = urls[url_idx]
+        req = urllib.request.Request(url, headers=UA)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                payload = resp.read()
+            if len(payload) != size or hashlib.sha256(payload).hexdigest() != expected_sha:
+                raise ValueError(f"Digest/size mismatch for {url}")
+            return payload
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and len(urls) > 1:
+                url_idx = (url_idx + 1) % len(urls)
+            elif exc.code != 429 and exc.code < 500:
+                if url_idx > 0:
+                    url_idx = 0
+                else:
+                    raise
+            if attempt == 7:
+                raise
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            base_delay = float(min(2 ** (attempt + 1), 60))
+            try:
+                delay = max(float(retry_after), base_delay) if retry_after else base_delay
+            except ValueError:
+                delay = base_delay
+            time.sleep(min(delay, 60.0))
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError, ValueError):
+            if attempt == 7:
+                raise
+            time.sleep(float(min(2 ** (attempt + 1), 60)))
+    raise RuntimeError(f"Exhausted retries for {source}")
+
+
+from_direct = 0
+for idx, (key, (source, missing)) in enumerate(sorted(need.items(), key=lambda kv: kv[1][0])):
+    if idx > 0:
+        time.sleep(0.3)
+    size, expected_sha = key
+    payload = fetch_one(source, size, expected_sha)
+    write_targets(missing, payload)
+    from_direct += 1
 
 print(
     f"Retrieved/verified {len(inv['files'])} entries "
-    f"({len(groups)} unique sources; {fetched} fetched) from {inv['repository']}"
+    f"({len(groups)} unique sources; {reused} local-reused, "
+    f"{from_archive} from archive, {from_direct} direct) from {inv['repository']}"
 )
 PY
 ```
