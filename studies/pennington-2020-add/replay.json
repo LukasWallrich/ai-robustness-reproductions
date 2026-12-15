@@ -1,10 +1,120 @@
 {
-  "generated": ["results/repro_anchor.json", "results/repro_recode.json", "results/concordance.json",
-                "results/verdicts.json", "results/tier1/*.json", "results/tier2/*.json",
-                "manuscript/figures/*.png", "results/prose_audit.json",
-                "results/render_receipt.json", "manuscript/rendered/*"],
-  "retained": ["results/MANIFEST.sha256"],
+  "generated": [
+    "results/repro_anchor.json",
+    "results/repro_recode.json",
+    "results/concordance.json",
+    "results/verdicts.json",
+    "results/tier1/*.json",
+    "results/tier2/*.json",
+    "manuscript/figures/*.png",
+    "results/prose_audit.json",
+    "results/render_receipt.json",
+    "manuscript/rendered/*"
+  ],
+  "retained": [
+    "results/MANIFEST.sha256",
+    "protocol/lock_receipt.json",
+    "protocol/tier1_plan.md",
+    "protocol/checks.json",
+    "review/judgements.json",
+    "analysis/04_tier2/concordance_causes.yaml"
+  ],
   "roles": [
-    {"path": "results/render_receipt.json", "leaf": "*", "role": "ignore", "reason": "timestamps and digests of files that embed build metadata; rendered text is compared instead"}
+    {
+      "path": "results/render_receipt.json",
+      "leaf": "*",
+      "role": "ignore",
+      "reason": "timestamps and digests of rendered documents that embed build metadata; rendered text is compared instead"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/environment/platform",
+      "role": "ignore",
+      "reason": "host architecture triplet recorded as build metadata"
+    },
+    {
+      "path": "results/repro_recode.json",
+      "leaf": "/environment/platform",
+      "role": "ignore",
+      "reason": "host architecture triplet recorded as build metadata"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/values/t1_*_omega/*",
+      "role": "iterative",
+      "reason": "iterative 1-factor minimum-residual factor analysis (psych::fa, fm = 'minres') and its uniqueness/eigenvalue diagnostics"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/diagnostics/reliability/*/omega",
+      "role": "iterative",
+      "reason": "iterative 1-factor minimum-residual factor analysis (psych::fa, fm = 'minres')"
+    },
+    {
+      "path": "results/repro_anchor.json",
+      "leaf": "/diagnostics/reliability/*/diagnostics/*",
+      "role": "iterative",
+      "reason": "uniqueness and covariance eigenvalue diagnostics from iterative 1-factor minres factor analysis"
+    },
+    {
+      "path": "results/repro_recode.json",
+      "leaf": "/values/t1_*_omega/*",
+      "role": "iterative",
+      "reason": "iterative 1-factor maximum-likelihood factor analysis (stats::factanal) and its eigenvalue diagnostics"
+    },
+    {
+      "path": "results/concordance.json",
+      "leaf": "/values/t1_*_omega/*",
+      "role": "iterative",
+      "reason": "copies iterative minres and ML McDonald's omega estimates, differences, and diagnostics from repro_anchor.json and repro_recode.json"
+    },
+    {
+      "path": "results/tier1/T1-02.json",
+      "leaf": "/cells/mm_ks2014/alternative/*",
+      "role": "iterative",
+      "reason": "iterative MM-type robust regression (robustbase::lmrob, setting = 'KS2014', fixed seed 20200131)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/cells/display_random_target/alternative/*",
+      "role": "iterative",
+      "reason": "iterative REML linear mixed-effects optimization (lmerTest::lmer, bobyqa) with Satterthwaite degrees of freedom"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/diagnostics/attempts/primary/target/*",
+      "role": "iterative",
+      "reason": "iterative REML mixed-effects fixed-effect summary (lmerTest::lmer, bobyqa)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/diagnostics/attempts/primary/variance/*",
+      "role": "iterative",
+      "reason": "iterative REML mixed-effects variance components (lmerTest::lmer, bobyqa)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/diagnostics/variants/*/target/*",
+      "role": "iterative",
+      "reason": "iterative REML mixed-effects variant fixed-effect summaries (lmerTest::lmer, bobyqa)"
+    },
+    {
+      "path": "results/tier1/T1-06.json",
+      "leaf": "/diagnostics/variants/*/variance/*",
+      "role": "iterative",
+      "reason": "iterative REML mixed-effects variant variance components (lmerTest::lmer, bobyqa)"
+    },
+    {
+      "path": "results/tier2/T2-03.json",
+      "leaf": "/reconstruction/*/*_minres/*",
+      "role": "iterative",
+      "reason": "iterative 1-factor minimum-residual factor analysis (psych::fa, fm = 'minres')"
+    },
+    {
+      "path": "results/tier2/T2-03.json",
+      "leaf": "/reconstruction/*/pairwise_ml/*",
+      "role": "iterative",
+      "reason": "iterative 1-factor maximum-likelihood factor analysis (stats::factanal)"
+    }
   ]
 }

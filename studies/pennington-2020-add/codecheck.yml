@@ -3,19 +3,31 @@ version: https://codecheck.org.uk/spec/config/1.0/
 
 # Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
 paper:
-  title: "[[TO DRAFT: manuscript title]]"
+  title: "Student Drinkers Search Faster for Alcoholic Bottles, but High Reliability of Individual Scores Is Not Established"
   authors:
     - name: "AI Robustness Reproduction Team"
   reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
 
 manifest:
+  - file: results/repro_anchor.json
+    comment: "Primary Methods-based computational reproduction"
+  - file: results/repro_recode.json
+    comment: "Independent clean-room Methods-based recode"
   - file: results/concordance.json
-    comment: "Reported values against the original code and the recode"
+    comment: "Reported values against both independent Methods-based reconstructions"
   - file: results/verdicts.json
-    comment: "Check and claim verdicts"
+    comment: "Registered check and claim verdicts"
+  - file: manuscript/figures/reliability.png
+    comment: "Figure 1: Split-half reliability of condition reaction times and attentional-bias score"
   - file: manuscript/rendered/manuscript.html
-    comment: "Manuscript"
+    comment: "Manuscript (HTML)"
+  - file: manuscript/rendered/manuscript.pdf
+    comment: "Manuscript (PDF)"
+  - file: manuscript/rendered/manuscript.docx
+    comment: "Manuscript (DOCX)"
   - file: manuscript/rendered/supplement.html
-    comment: "Supplement"
+    comment: "Supplement (HTML)"
+  - file: manuscript/rendered/supplement.pdf
+    comment: "Supplement (PDF)"
   - file: manuscript/rendered/manuscript_with_supplement.pdf
     comment: "Combined review PDF (manuscript + supplement)"

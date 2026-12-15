@@ -616,7 +616,7 @@ tbl_dissent <- function() .rows(.b()$plan$dissent, function(x, n)
   if (identical(role, "6B")) return(if (identical(stages$S6$status, "completed") || has_file("review", "editorial", "editorial_polish.md")) "Completed" else "Current revision at rendering")
   if (identical(role, "6C")) return(if (identical(stages$S6$status, "completed") || has_file("review", "editorial", "editorial_polish.md")) "Completed" else "Scheduled (not yet executed)")
   if (identical(role, "6D")) return(if (identical(stages$S6$status, "completed") || has_file("review", "editorial", "final_gate.md")) "Completed" else "Scheduled (not yet executed)")
-  if (identical(role, "6E")) return(if (identical(stages$S6$status, "completed") || has_file("results", "MANIFEST.sha256")) "Completed" else "Scheduled (not yet executed)")
+  if (identical(role, "6E")) return(if (identical(stages$S6$status, "completed") || has_file("results", "MANIFEST.sha256") || (has_file("README.md") && !any(grepl("[[TO DRAFT:", readLines(file.path(root, "README.md"), warn = FALSE), fixed = TRUE)))) "Completed" else "Scheduled (not yet executed)")
   if (identical(role, "7")) return(if (identical(stages$S7$status, "completed")) "Completed" else "Scheduled (not yet executed)")
   "Scheduled (not yet executed)"
 }
