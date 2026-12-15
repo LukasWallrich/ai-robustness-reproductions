@@ -1,0 +1,92 @@
+{
+  "legs": {},
+  "claims": {
+    "C1": {
+      "takeaway": "In this predominantly heavy-drinking student sample, participants responded faster and more accurately to the tested alcoholic bottle targets than to the matched soft-drink bottle targets across block-order adjustment, restoration of replaced participant means, and random display intercepts, though the design cannot separate alcohol content from the two specific bottle pairs or separate engagement from distractor disengagement.",
+      "limits": [
+        "Only two fixed bottle pairs (beer with lemonade and wine with cola) were tested, so stimulus-specific visual discriminability or brand familiarity cannot be separated from alcohol content; generalisation to other alcoholic cues remains untested.",
+        "The single reaction-time difference pooled over target-present and target-absent trials cannot separate faster engagement with alcoholic targets from slower disengagement from distractors.",
+        "Block order shifted the within-person contrast strongly in opposite directions between forward and reverse sequences, leaving sequence-specific carry-over untestable within two mirror orders.",
+        "All questionnaires preceded the visual search task (the authors' own limitation, p. 16), so priming by alcohol-related questions cannot be separated from baseline attentional bias.",
+        "Nineteen excluded drinkers lacked any correct responses in at least one beverage-by-presence cell and could not be scored in the expanded accuracy stress test."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Not previously reanalysed. Supporting Information S1 reported the authors' own modified-exclusion check; Pennington et al. (2021), Bollen et al. (2022), and Heitmann et al. (2021) discussed stimulus matching, appetitive controls, and the engagement-disengagement limit conceptually without reanalysing these participant data."
+    },
+    "C2": {
+      "takeaway": "Higher AUDIT scores showed a small positive zero-order linear association with the pooled raw-seconds attentional-bias score across block-order adjustment, MM robust regression, restoration of replaced means, and log-ratio rescaling, but the association was uncertain when adjusting simultaneously for craving and drinking motives as preregistered, when expanding to scorable low-accuracy drinkers, or when aggregating trials by median instead of mean.",
+      "limits": [
+        "All alcohol questionnaires were administered before the visual search task (authors' caveat, p. 16), so completing AUDIT and craving items could have primed alcohol-related responding and inflated the observed association.",
+        "The preregistered simultaneous regression controlling for craving and drinking motives yielded an interval spanning zero, matching Table 3 Steps 2 and 3 and leaving independent prediction beyond correlated alcohol measures unresolved.",
+        "In unlabelled diagnostics, aggregating correct trials by participant median rather than arithmetic mean cut the slope nearly in half with an interval spanning zero, showing sensitivity to slow right-tail trials, and the association was stronger on target-absent than target-present trials.",
+        "The sample consisted predominantly of heavy-drinking university students (authors' caveat, p. 16), and potential sociodemographic confounders were not modelled."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Not previously reanalysed. Bollen et al. (2022) summarised the printed AUDIT association in a systematic review, and no prior independent reanalysis of these participant data existed."
+    },
+    "C3-A": {
+      "takeaway": "Internal consistency of trial reaction times was high on target-absent trials under every tested estimator, but on target-present trials it fell short of the abstract's threshold under alignment-free permutation split-half reliability and pairwise-complete alpha, while the claimed superiority over earlier paradigms could not be verified beyond the released summary table.",
+      "limits": [
+        "Target-present alcoholic split-half reliability fell below the paper's bound with its entire interval excluding the bound, and target-present non-alcoholic reliability also straddled acceptable reliability, so the abstract's lower bound does not hold uniformly across conditions.",
+        "The original item alignment, error-trial handling, and omega extraction settings behind Table 1 were not released; complete-case covariance leaves too few participants on non-alcoholic-present trials for an admissible factor solution.",
+        "The superiority comparison against visual-probe and addiction-Stroop studies rests on summary coefficients in File S2 without comparator microdata or documented multiplicity and test conventions, and row-wise Cocron tests differ from the prose tally and drop under Holm correction."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Not previously reanalysed. Pennington et al. (2021) discussed measurement reliability broadly in cognitive alcohol research without re-estimating Table 1 from these trial files."
+    },
+    "C3-B": {
+      "takeaway": "In the registered split-half check, the pooled attentional-bias difference score showed moderate internal consistency whose confidence interval spanned acceptable reliability and reached the paper's bound, qualifying the conclusion of a highly reliable attentional-bias index; an exploratory post-lock diagnostic further showed that part of this consistency came from shared block order across split halves.",
+      "limits": [
+        "Under the registered rule, the pooled difference-score reliability interval crosses the conventional minimum for acceptable reliability, leaving whether the score truly achieves high reliability uncertain.",
+        "In an exploratory diagnostic registered after seeing the block-order interaction, removing the shared block-order mean from each split half reduced split-half reliability substantially, showing that between-order practice variance inflated the uncentred split-half estimate.",
+        "Each beverage pair was tied to fixed block positions, so whether a person's attentional-bias score generalises across the two bottle pairs cannot be separated from block-position practice.",
+        "Split-half reliability measures within-session consistency only and does not establish test-retest stability across sessions."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Not previously reanalysed. Hedge et al. (2018) and Parsons et al. (2019) established the general psychometric vulnerability of reaction-time difference scores, and Pennington et al. (2021) noted measurement reliability as a broader theme, but no prior study estimated difference-score or within-order reliability for this dataset."
+    }
+  },
+  "choices": {
+    "B1": {
+      "position": "Equally defensible",
+      "basis": "Retained sample sizes across the two counterbalanced mirror orders were modestly imbalanced but not clearly unbalanced in the row flow, so omitting the counterbalancing factor remained near-unbiased under the design, even though including it removes substantial block-position variance and sharpens precision."
+    },
+    "B2": {
+      "position": "Equally defensible",
+      "basis": "Leverage and influence diagnostics in the OLS fit showed no extreme hat values dominating the design and no observations receiving low MM robustness weights, so ordinary least squares and MM robust regression are both defensible for this sample."
+    },
+    "B3": {
+      "position": "Inferior",
+      "basis": "Although the workbook audit confirmed that next-value replacement matched the authors' notes on the two-decimal grid across all four replaced cells, one of the two flagged participants exceeded the three-SD cutoff on three of the four condition reaction-time cells, meeting the preregistered multi-measure removal rule rather than single-cell winsorization.",
+      "change_reason": "Triggered the locked would_change_if condition on design and protocol grounds because one flagged participant met the authors' own preregistered multi-measure removal rule across three RT cells, independent of the minimal shift in estimates."
+    },
+    "B4": {
+      "position": "Equally defensible",
+      "basis": "Using the Step 1 zero-order slope is defensible for the bivariate association stated in the abstract and focal claim C2, although it is inferior as a test of the paper's preregistered hypothesis of independent prediction beyond craving and drinking motives."
+    },
+    "B5": {
+      "position": "Inferior",
+      "basis": "Condition reaction-time reliability reflects general search speed consistency rather than the reliability of the within-person attentional-bias difference score used in C1 and C2; when component conditions correlate strongly, condition alpha cannot substitute for difference-score reliability."
+    },
+    "B6": {
+      "position": "Equally defensible",
+      "basis": "The release provides no code or documentation of the item alignment, error-trial handling, or factor extraction behind Table 1, and complete-case versus pairwise covariance yields materially different target-present estimates including an inadmissible factor solution under complete cases; permutation split-half avoids arbitrary item alignment."
+    },
+    "B7": {
+      "position": "Equally defensible",
+      "basis": "The recurring displays were deterministically constructed from two fixed bottle pairs with matched target locations rather than randomly sampled from a stimulus population, so treating displays as fixed or random are both standard choices depending on the intended scope of generalisation."
+    },
+    "B8": {
+      "position": "Equally defensible",
+      "basis": "Both raw-second difference scores and proportional log-ratio indices are used in reaction-time attentional-bias research with no methodological consensus requiring one scale over the other."
+    },
+    "B9": {
+      "position": "Equally defensible",
+      "basis": "Actual participant retention matched an exact per-cell fifty-percent accuracy cutoff across the eight beverage-by-presence cells rather than an overall accuracy floor; most excluded participants had zero correct responses in at least one cell (mostly target-absent, making them unscorable), whereas a smaller subset had high overall accuracy and complete scorable reaction times."
+    }
+  }
+}
