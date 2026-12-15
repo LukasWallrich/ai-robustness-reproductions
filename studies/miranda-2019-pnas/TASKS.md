@@ -1,0 +1,11 @@
+# Tasks for miranda-2019-pnas
+
+| Stage | Task | Status | Attempts | Receipts |
+|---|---|---|---:|---|
+| S1 | Intake, environment and blind packet | pending | 0 |  |
+| S2 | Blinded Tier 1 ideation, cull, audit and lock | pending | 0 |  |
+| S3 | Computational reproduction and clean-room recode | pending | 0 |  |
+| S4 | Tier 1 and Tier 2 execution, audit and verdicts | pending | 0 |  |
+| S5 | Manuscript and supplement | pending | 0 |  |
+| S6 | Editorial review, revision and packaging | pending | 0 |  |
+| S7 | Cold clean-room audit | pending | 0 |  |
