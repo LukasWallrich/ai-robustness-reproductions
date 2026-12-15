@@ -1,0 +1,29 @@
+s1_fig2_close_exp_lo:
+  paper_vs_anchor: &boundary
+    cause: >-
+      The prose gives the lower cut point. The notebook uses right-closed
+      intervals, so that year belongs to the preceding quintile. The released
+      group assignments agree exactly with the reconstructed bins. Why the
+      prose used the cut point remains unresolved.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: *boundary
+s2m_other_b:
+  anchor_vs_recode: &method
+    cause: >-
+      The anchor tags the indirect point estimate as bootstrap and the recode
+      tags it as iterative. Changing only the anchor method tag to iterative
+      in memory makes the engine classify the same values as exact.
+    evidence: results/tier2/T2-02.json
+s2m_self_b:
+  anchor_vs_recode: *method
+s2m_other_ci_lo:
+  anchor_vs_recode: &interval
+    cause: >-
+      The anchor uses normal bootstrap intervals and the recode uses percentile
+      intervals. Changing only the interval type on the saved recode draws
+      brings the endpoint within both the original tolerance and the tolerance
+      for matched normal intervals. The origin of the residual numerical
+      difference remains unresolved.
+    evidence: results/tier2/T2-02.json
+s2m_self_ci_hi:
+  anchor_vs_recode: *interval

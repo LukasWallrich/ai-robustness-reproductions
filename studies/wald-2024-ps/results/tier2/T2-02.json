@@ -1,0 +1,129 @@
+{
+  "id": "T2-02",
+  "status": "confirmed",
+  "trigger": "The reruns flag method mismatches and bootstrap endpoint discrepancies.",
+  "question": "What changes when the point estimates share a method tag and both runs use normal intervals?",
+  "finding": "The method tags explain the point-estimate flags, and changing interval type on fixed draws moves the flagged endpoints.",
+  "seed": 20260401,
+  "draws": 5000,
+  "self": {
+    "anchor_estimate": -0.155128021721718,
+    "recode_estimate": -0.155128023898958,
+    "anchor_normal": [
+      -0.22572407259852506,
+      -0.08294162538384077
+    ],
+    "recode_percentile": [
+      -0.22768848581688408,
+      -0.08787984343921018
+    ],
+    "recode_normal": [
+      -0.22622757730197546,
+      -0.08567663868202581
+    ],
+    "same_draw_change_to_normal": [
+      0.0014609085149086265,
+      0.002203204757184371
+    ],
+    "change_mcse": [
+      0.0015463734046508384,
+      0.001367655348437593
+    ],
+    "recode_normal_mcse": [
+      0.0006751397150365587,
+      0.0007256313235370854
+    ],
+    "normal_tolerance": [
+      0.0031819743379716773,
+      0.00369255571520157
+    ],
+    "within_normal_tolerance": [
+      true,
+      true
+    ],
+    "original_absolute_difference": [
+      0.0019644132183590235,
+      0.004938218055369412
+    ],
+    "remaining_absolute_difference": [
+      0.000503504703450397,
+      0.0027350132981850406
+    ],
+    "original_tolerance": [
+      0.004918003785567942,
+      0.004412112194469224
+    ],
+    "within_original_tolerance_after_change": [
+      true,
+      true
+    ],
+    "method_only": {
+      "original_tag": "bootstrap",
+      "common_tag": "iterative",
+      "before": "Not reproducible",
+      "after": "Exact",
+      "difference": 2.17724e-09,
+      "tolerance": 0.00036424762990783005
+    }
+  },
+  "other": {
+    "anchor_estimate": -0.02534030762645544,
+    "recode_estimate": -0.0253403094637678,
+    "anchor_normal": [
+      -0.06250670645352756,
+      0.011236097765434421
+    ],
+    "recode_percentile": [
+      -0.06523645810430811,
+      0.010474583195037548
+    ],
+    "recode_normal": [
+      -0.0625872459870688,
+      0.012339147068911684
+    ],
+    "same_draw_change_to_normal": [
+      0.0026492121172393135,
+      0.0018645638738741359
+    ],
+    "change_mcse": [
+      0.0008658738057242619,
+      0.0008856443441633832
+    ],
+    "recode_normal_mcse": [
+      0.00045912828528131035,
+      0.0004988236603501796
+    ],
+    "normal_tolerance": [
+      0.0019691782507495386,
+      0.0022429489730923504
+    ],
+    "within_normal_tolerance": [
+      true,
+      true
+    ],
+    "original_absolute_difference": [
+      0.002729751650780557,
+      0.0007615145703968734
+    ],
+    "remaining_absolute_difference": [
+      8.053953354124344e-05,
+      0.0011030493034772625
+    ],
+    "original_tolerance": [
+      0.002724356638338323,
+      0.002621065846347412
+    ],
+    "within_original_tolerance_after_change": [
+      true,
+      true
+    ],
+    "method_only": {
+      "original_tag": "bootstrap",
+      "common_tag": "iterative",
+      "before": "Not reproducible",
+      "after": "Exact",
+      "difference": 1.83731236e-09,
+      "tolerance": 0.0001881228553193728
+    }
+  }
+}

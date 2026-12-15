@@ -1,0 +1,24 @@
+{
+  "id": "T2-04",
+  "status": "confirmed",
+  "trigger": "The probability cross-check disagreed despite a requested centred difference.",
+  "question": "Does the wrapper drop the differentiation argument, and does restoring it recover agreement?",
+  "finding": "The wrapper used forward differences and forwarding the requested argument restored centred differences without changing the fitted contrasts.",
+  "package": "marginaleffects",
+  "version": "0.23.0",
+  "fixture_max_jacobian_difference": {
+    "wrapper_vs_default": 0,
+    "wrapper_vs_centred": 2.4625668032518533e-09,
+    "repaired_vs_centred": 0
+  },
+  "pre_workaround": {
+    "max_relative_error": 4.0879780683548676e-05,
+    "failed_cells": 8
+  },
+  "post_workaround": {
+    "max_relative_error": 7.3752475110257594e-09,
+    "failed_cells": 0
+  },
+  "max_change_in_locked_outputs": 0,
+  "requires_step4b_audit": true
+}

@@ -1,0 +1,268 @@
+{
+  "id": "T2-03",
+  "status": "confirmed",
+  "trigger": "The exact panel key check failed under the notebook punctuation rule.",
+  "question": "Do the fitted contrasts survive restoration of the discrepant released spelling?",
+  "finding": "Restoring the released keys reconciles the panel and leaves the focal estimates and intervals unchanged to numerical precision.",
+  "affected_keys": 3,
+  "affected_names": 1,
+  "repaired_gates": {
+    "rows": true,
+    "names": true,
+    "unique_anchor": true,
+    "unique_after": true,
+    "exact_keys": true,
+    "fields_on_common_keys": {
+      "Name": true,
+      "NameState": true,
+      "isHouse": true,
+      "WasCandidateEither": true,
+      "Gender": true,
+      "TotalYearsServiceNoEBLD_sq": true,
+      "TotalYearsServiceNoEBLD": true,
+      "isLtGov": true,
+      "isAG": true,
+      "isSecState": true,
+      "WasHouse": true,
+      "WasLtGov": true,
+      "WasAG": true,
+      "WasSecState": true,
+      "SenEvent": true,
+      "TotalIncumbents": true,
+      "NumberOpportunities": true,
+      "Year": true,
+      "State": true
+    },
+    "no_lost_keys": true,
+    "outcomes": true,
+    "clock": true,
+    "anchor": {
+      "converged": true,
+      "one_office": true,
+      "estimable": true,
+      "coefficient_bound": true,
+      "se_bound": true,
+      "positive_definite": true
+    },
+    "alternative": {
+      "converged": true,
+      "one_office": true,
+      "estimable": true,
+      "coefficient_bound": true,
+      "se_bound": true,
+      "positive_definite": true
+    }
+  },
+  "fits": {
+    "anchor": {
+      "original": {
+        "female_gap": {
+          "estimate": 1.4799212441732916,
+          "se": 0.43019432605671876,
+          "df": null,
+          "ci": [0.63675585874864216, 2.3230866295979409],
+          "ci_level": 95,
+          "p": 0.00058145062879105553
+        },
+        "fxe": {
+          "estimate": 0.26359649236012289,
+          "se": 0.10535106471667595,
+          "df": null,
+          "ci": [0.057112199782489659, 0.47008078493775612],
+          "ci_level": 95,
+          "p": 0.012346701424980119
+        }
+      },
+      "corrected": {
+        "female_gap": {
+          "estimate": 1.4799212441732916,
+          "se": 0.4301943260567162,
+          "df": null,
+          "ci": [0.63675585874864715, 2.323086629597936],
+          "ci_level": 95,
+          "p": 0.00058145062879101173
+        },
+        "fxe": {
+          "estimate": 0.26359649236012289,
+          "se": 0.10535106471667595,
+          "df": null,
+          "ci": [0.057112199782489659, 0.47008078493775612],
+          "ci_level": 95,
+          "p": 0.012346701424980119
+        }
+      },
+      "max_change_in_estimate_or_limits": 4.9960036108132044e-15
+    },
+    "eb0": {
+      "original": {
+        "female_gap": {
+          "estimate": 1.5439982380354906,
+          "se": 0.43105112543578777,
+          "df": null,
+          "ci": [0.69915355668588963, 2.3888429193850915],
+          "ci_level": 95,
+          "p": 0.00034105525334119388
+        },
+        "fxe": {
+          "estimate": 0.27556279937929473,
+          "se": 0.10584584761433631,
+          "df": null,
+          "ci": [0.068108750142080815, 0.48301684861650862],
+          "ci_level": 95,
+          "p": 0.0092294728515993924
+        }
+      },
+      "corrected": {
+        "female_gap": {
+          "estimate": 1.5439982380354906,
+          "se": 0.43105112543578777,
+          "df": null,
+          "ci": [0.69915355668588963, 2.3888429193850915],
+          "ci_level": 95,
+          "p": 0.00034105525334119388
+        },
+        "fxe": {
+          "estimate": 0.27556279937929473,
+          "se": 0.10584584761433631,
+          "df": null,
+          "ci": [0.068108750142080815, 0.48301684861650862],
+          "ci_level": 95,
+          "p": 0.0092294728515993924
+        }
+      },
+      "max_change_in_estimate_or_limits": 0
+    },
+    "clock_all_service": {
+      "original": {
+        "female_gap": {
+          "estimate": 1.5380919608615387,
+          "se": 0.44114826287220787,
+          "df": null,
+          "ci": [0.67345725378960308, 2.4027266679334742],
+          "ci_level": 95,
+          "p": 0.00048926701871001936
+        },
+        "fxe": {
+          "estimate": 0.27596437393192036,
+          "se": 0.10656744617928571,
+          "df": null,
+          "ci": [0.067096017496109828, 0.48483273036773089],
+          "ci_level": 95,
+          "p": 0.0096094541402915491
+        }
+      },
+      "corrected": {
+        "female_gap": {
+          "estimate": 1.5380919608615387,
+          "se": 0.44114826287220787,
+          "df": null,
+          "ci": [0.67345725378960308, 2.4027266679334742],
+          "ci_level": 95,
+          "p": 0.00048926701871001936
+        },
+        "fxe": {
+          "estimate": 0.27596437393192036,
+          "se": 0.10656744617928571,
+          "df": null,
+          "ci": [0.067096017496109828, 0.48483273036773089],
+          "ci_level": 95,
+          "p": 0.0096094541402915491
+        }
+      },
+      "max_change_in_estimate_or_limits": 0
+    }
+  },
+  "changes": [
+    {
+      "Gender": 0,
+      "office": "AG",
+      "restored": 86,
+      "events": 0,
+      "shifted_rows": 238,
+      "shifted_events": 14,
+      "across_1": 3,
+      "across_5": 5,
+      "across_9": 2
+    },
+    {
+      "Gender": 0,
+      "office": "House",
+      "restored": 0,
+      "events": 0,
+      "shifted_rows": 13,
+      "shifted_events": 0,
+      "across_1": 0,
+      "across_5": 0,
+      "across_9": 1
+    },
+    {
+      "Gender": 0,
+      "office": "LtGov",
+      "restored": 64,
+      "events": 0,
+      "shifted_rows": 124,
+      "shifted_events": 13,
+      "across_1": 14,
+      "across_5": 0,
+      "across_9": 1
+    },
+    {
+      "Gender": 0,
+      "office": "SecState",
+      "restored": 45,
+      "events": 0,
+      "shifted_rows": 200,
+      "shifted_events": 2,
+      "across_1": 2,
+      "across_5": 2,
+      "across_9": 1
+    },
+    {
+      "Gender": 1,
+      "office": "AG",
+      "restored": 5,
+      "events": 0,
+      "shifted_rows": 6,
+      "shifted_events": 0,
+      "across_1": 0,
+      "across_5": 0,
+      "across_9": 0
+    },
+    {
+      "Gender": 1,
+      "office": "House",
+      "restored": 0,
+      "events": 0,
+      "shifted_rows": 0,
+      "shifted_events": 0,
+      "across_1": 0,
+      "across_5": 0,
+      "across_9": 0
+    },
+    {
+      "Gender": 1,
+      "office": "LtGov",
+      "restored": 9,
+      "events": 0,
+      "shifted_rows": 24,
+      "shifted_events": 3,
+      "across_1": 1,
+      "across_5": 0,
+      "across_9": 0
+    },
+    {
+      "Gender": 1,
+      "office": "SecState",
+      "restored": 4,
+      "events": 0,
+      "shifted_rows": 9,
+      "shifted_events": 1,
+      "across_1": 0,
+      "across_5": 0,
+      "across_9": 0
+    }
+  ],
+  "restored_total": 213,
+  "shifted_total": 614,
+  "restored_events": 0
+}
