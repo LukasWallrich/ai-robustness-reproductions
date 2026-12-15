@@ -225,43 +225,43 @@ tbl_checks <- function() .rows(.b()$plan$checks, function(x, n)
 .plain_plan_map <- list(
   `T1-01` = list(
     name = "Block order",
-    assumption = "Omitting counterbalanced block order does not distort the speed advantage or AUDIT slope.",
-    change = "Add block order to both models: weight the two orders equally for the target contrast and include order as a covariate in the AUDIT regression."
+    assumption = "The order of the blocks does not distort the speed advantage or the AUDIT slope.",
+    change = "Weight the two orders equally for the speed advantage; add order as a covariate to the AUDIT regression."
   ),
   `T1-02` = list(
     name = "Robust regression",
-    assumption = "High-leverage or extreme observations do not drive the linear AUDIT slope.",
-    change = "Replace ordinary least squares with MM-type robust regression."
+    assumption = "A few influential participants do not drive the AUDIT slope.",
+    change = "Replace ordinary least squares with robust (MM-type) regression, which gives extreme observations less weight."
   ),
   `T1-03` = list(
-    name = "Outliers and medians",
-    assumption = "Replacing extreme participant means and averaging trials do not drive either effect.",
-    change = "Restore verified replaced participant means; inspect trial-level medians as a diagnostic."
+    name = "Extreme responses and medians",
+    assumption = "Replacing extreme condition means and averaging over trials do not drive either effect.",
+    change = "Restore the original values of the replaced means; separately, use median instead of mean reaction times."
   ),
   `T1-04` = list(
-    name = "Craving and motives adjustment",
-    assumption = "The unadjusted AUDIT slope reflects prediction independent of craving and drinking motives.",
-    change = "Fit the preregistered simultaneous regression with AUDIT, mean craving, and mean drinking motives."
+    name = "Craving and motives",
+    assumption = "AUDIT predicts the bias score independently of craving and drinking motives.",
+    change = "Fit the regression the authors preregistered, entering AUDIT, craving, and drinking motives together."
   ),
   `T1-05` = list(
     name = "Split-half reliability",
-    assumption = "Condition reaction-time consistency exceeds 0.79 in every cell and extends to the bias score.",
-    change = "Estimate permutation split-half reliability with bootstrap intervals for all four conditions and the bias score."
+    assumption = "Reliability exceeds 0.79 for reaction times in every condition and for the bias score.",
+    change = "Correlate scores from random halves of the trials, for each condition and for the bias score."
   ),
   `T1-06` = list(
-    name = "Random display effects",
-    assumption = "Treating the 128 recurring search displays as fixed does not understate uncertainty.",
-    change = "Fit a trial-level multilevel model with random participant slopes and random display intercepts."
+    name = "Display variation",
+    assumption = "Treating the 128 recurring displays as fixed does not understate uncertainty.",
+    change = "Model individual trials with variation between participants and between displays."
   ),
   `T1-07` = list(
-    name = "Log-ratio score",
-    assumption = "The AUDIT association does not depend on scoring bias in raw seconds.",
-    change = "Score bias as the log-ratio of non-alcoholic to alcoholic reaction times and compare standardised slopes."
+    name = "Proportional bias score",
+    assumption = "The AUDIT association does not depend on scoring bias in seconds.",
+    change = "Score bias as the log ratio of reaction times instead of their difference."
   ),
   `T1-08` = list(
     name = "Wider sample",
-    assumption = "Excluding drinkers below 50% cell accuracy does not alter the speed advantage or AUDIT slope.",
-    change = "Refit unreplaced raw scores on all scorable drinkers against the matching raw baseline."
+    assumption = "Excluding drinkers with accuracy below 50% in any condition does not alter either effect.",
+    change = "Include every drinker with usable scores, and leave extreme means unreplaced in both samples."
   )
 )
 
@@ -274,41 +274,38 @@ tbl_registered_checks <- function() .rows(.b()$plan$checks, function(x, n) {
 }, "No eligible check was registered.")
 
 tbl_main_results <- function() {
-  fmt_pair <- function(est, ci, digits) paste(fmt_num(est, digits), fmt_ci(ci, digits))
   t1 <- .b()$tier1
-  a_ord <- t1$`T1-01`$diagnostics$analyses[[1]]
-  n_fwd <- fmt_int(a_ord$counts[[1]][["TRUE"]])
-  n_rev <- fmt_int(a_ord$counts[[2]][["TRUE"]])
-  n_base <- fmt_int(t1$`T1-01`$n_rows)
-  n_wide <- fmt_int(t1$`T1-08`$diagnostics$nofloor$fit$n)
-  rows <- list(
-    list(Specification = "Panel A: Speed advantage (seconds)",
-         `Reference (95% CI)` = "", `Reanalysis (95% CI)` = ""),
-    list(Specification = paste0("Alcoholic blocks first (diagnostic; n = ", n_fwd, " vs. pooled ", n_base, ")"),
-         `Reference (95% CI)` = fmt_pair(t1$`T1-01`$cells$order_adjusted_mean$anchor$estimate, t1$`T1-01`$cells$order_adjusted_mean$anchor$ci, 2L),
-         `Reanalysis (95% CI)` = fmt_pair(a_ord$forward$estimate, a_ord$forward$ci, 2L)),
-    list(Specification = paste0("Non-alcoholic blocks first (diagnostic; n = ", n_rev, " vs. pooled ", n_base, ")"),
-         `Reference (95% CI)` = fmt_pair(t1$`T1-01`$cells$order_adjusted_mean$anchor$estimate, t1$`T1-01`$cells$order_adjusted_mean$anchor$ci, 2L),
-         `Reanalysis (95% CI)` = fmt_pair(a_ord$reverse$estimate, a_ord$reverse$ci, 2L)),
-    list(Specification = paste0("Random display effects (registered; trial model, n = ", n_base, ")"),
-         `Reference (95% CI)` = fmt_pair(t1$`T1-06`$cells$display_random_target$anchor$estimate, t1$`T1-06`$cells$display_random_target$anchor$ci, 2L),
-         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-06`$cells$display_random_target$alternative$estimate, t1$`T1-06`$cells$display_random_target$alternative$ci, 2L)),
-    list(Specification = paste0("Wider scorable sample, unreplaced (registered; n = ", n_wide, " vs. ", n_base, ")"),
-         `Reference (95% CI)` = fmt_pair(t1$`T1-08`$cells$mean_nofloor$anchor$estimate, t1$`T1-08`$cells$mean_nofloor$anchor$ci, 2L),
-         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-08`$cells$mean_nofloor$alternative$estimate, t1$`T1-08`$cells$mean_nofloor$alternative$ci, 2L)),
-    list(Specification = "Panel B: AUDIT slope (seconds per AUDIT point)",
-         `Reference (95% CI)` = "", `Reanalysis (95% CI)` = ""),
-    list(Specification = paste0("Adjusted for craving and motives (registered; n = ", n_base, ")"),
-         `Reference (95% CI)` = fmt_pair(t1$`T1-04`$cells$registered_partial_slope$anchor$estimate, t1$`T1-04`$cells$registered_partial_slope$anchor$ci, 3L),
-         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-04`$cells$registered_partial_slope$alternative$estimate, t1$`T1-04`$cells$registered_partial_slope$alternative$ci, 3L)),
-    list(Specification = paste0("Participant trial medians, unreplaced (diagnostic; n = ", n_base, ")"),
-         `Reference (95% CI)` = fmt_pair(t1$`T1-08`$cells$slope_nofloor$anchor$estimate, t1$`T1-08`$cells$slope_nofloor$anchor$ci, 3L),
-         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-03`$diagnostics$median$slope$estimate, t1$`T1-03`$diagnostics$median$slope$ci, 3L)),
-    list(Specification = paste0("Wider scorable sample, unreplaced (registered; n = ", n_wide, " vs. ", n_base, ")"),
-         `Reference (95% CI)` = fmt_pair(t1$`T1-08`$cells$slope_nofloor$anchor$estimate, t1$`T1-08`$cells$slope_nofloor$anchor$ci, 3L),
-         `Reanalysis (95% CI)` = fmt_pair(t1$`T1-08`$cells$slope_nofloor$alternative$estimate, t1$`T1-08`$cells$slope_nofloor$alternative$ci, 3L))
-  )
-  do.call(rbind, lapply(rows, function(r) as.data.frame(r, check.names = FALSE, stringsAsFactors = FALSE)))
+  order <- t1$`T1-01`$diagnostics$analyses[[1]]
+  n_all <- t1$`T1-01`$n_rows
+  n_wide <- t1$`T1-08`$diagnostics$nofloor$fit$n
+  row <- function(label, n = NULL, reference = NULL, reanalysis = NULL, digits = 2L) {
+    pair <- function(x) if (is.null(x)) "" else paste(fmt_num(x$estimate, digits), fmt_ci(x$ci, digits))
+    data.frame(Analysis = label, n = if (is.null(n)) "" else fmt_int(n),
+               `Reference [95% CI]` = pair(reference), `Reanalysis [95% CI]` = pair(reanalysis),
+               check.names = FALSE, stringsAsFactors = FALSE)
+  }
+  cell <- function(check, name) t1[[check]]$cells[[name]]
+  mean_row <- function(label, n, x, ref = cell("T1-01", "order_adjusted_mean")$anchor) row(label, n, ref, x)
+  slope_row <- function(label, n, x, ref = cell("T1-01", "order_adjusted_slope")$anchor) row(label, n, ref, x, 3L)
+  raw_slope <- cell("T1-08", "slope_nofloor")$anchor
+  do.call(rbind, list(
+    row("Panel A: Speed advantage (s)"),
+    mean_row("Block orders weighted equally", n_all, cell("T1-01", "order_adjusted_mean")$alternative),
+    mean_row("Only students who began with alcohol", order$counts[[1]][["TRUE"]], order$forward),
+    mean_row("Only students who began with soft drinks", order$counts[[2]][["TRUE"]], order$reverse),
+    mean_row("Display variation modelled", n_all, cell("T1-06", "display_random_target")$alternative,
+             cell("T1-06", "display_random_target")$anchor),
+    mean_row("Wider sample", n_wide, cell("T1-08", "mean_nofloor")$alternative, cell("T1-08", "mean_nofloor")$anchor),
+    row("Panel B: Increase in advantage per AUDIT point (s)"),
+    slope_row("Adjusted for block order", n_all, cell("T1-01", "order_adjusted_slope")$alternative),
+    slope_row("Robust regression", n_all, cell("T1-02", "mm_ks2014")$alternative, cell("T1-02", "mm_ks2014")$anchor),
+    slope_row("Adjusted for craving and motives", n_all, cell("T1-04", "registered_partial_slope")$alternative,
+              cell("T1-04", "registered_partial_slope")$anchor),
+    slope_row("Median reaction times", n_all, t1$`T1-03`$diagnostics$median$slope, raw_slope),
+    slope_row("Wider sample", n_wide, cell("T1-08", "slope_nofloor")$alternative, raw_slope),
+    slope_row("Target-present trials only", n_all, t1$`T1-07`$diagnostics$present),
+    slope_row("Target-absent trials only", n_all, t1$`T1-07`$diagnostics$absent)
+  ))
 }
 
 tbl_crosswalk <- function() .rows(.b()$plan$checks, function(x, n) {
