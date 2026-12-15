@@ -3,19 +3,59 @@ version: https://codecheck.org.uk/spec/config/1.0/
 
 # Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
 paper:
-  title: "[[TO DRAFT: manuscript title]]"
+  title: "Early-Career Gender Gaps in Pursuing Leadership Reproduce (Wald et al., 2024), yet Closure and Gender-Specific Mediation Remain Uncertain"
   authors:
     - name: "AI Robustness Reproduction Team"
   reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
 
 manifest:
+  - file: results/repro_anchor.json
+    comment: "Original-code computational reproduction outputs (Studies 1 and 2, with R translation of Study 1 Figure 3 Stata script)"
+  - file: results/repro_recode.json
+    comment: "Independent Methods-only clean-room recode outputs (Studies 1 and 2)"
   - file: results/concordance.json
-    comment: "Reported values against the original code and the recode"
+    comment: "Value-by-value concordance across published paper, original code, and independent recode"
   - file: results/verdicts.json
-    comment: "Check and claim verdicts"
+    comment: "Check-level and claim-level robustness verdicts"
+  - file: results/tier1/T1-01.json
+    comment: "Tier 1 check T1-01: Study 1 office-specific experience curves"
+  - file: results/tier1/T1-02.json
+    comment: "Tier 1 check T1-02: Study 1 state-level CR2 clustering with Satterthwaite degrees of freedom"
+  - file: results/tier1/T1-03.json
+    comment: "Tier 1 check T1-03: Study 1 probability-scale early gap and narrowing under flexible curves"
+  - file: results/tier1/T1-04.json
+    comment: "Tier 1 check T1-04: Study 1 source-table panel rebuild and imputed early-bird flags (infeasible gate)"
+  - file: results/tier1/T1-05.json
+    comment: "Tier 1 check T1-05: Study 2 blinded free-response screening"
+  - file: results/tier1/T1-06.json
+    comment: "Tier 1 check T1-06: Study 2 simultaneous two-measure interaction test"
+  - file: results/tier1/T1-07.json
+    comment: "Tier 1 check T1-07: Study 2 direct colleagues-minus-self indirect-effect contrast"
+  - file: results/tier1/T1-08.json
+    comment: "Tier 1 check T1-08: Study 2 preregistered factorial moderated mediation"
+  - file: results/tier1/T1-09.json
+    comment: "Tier 1 check T1-09: Study 2 question-order separation diagnostics"
+  - file: results/tier2/T2-01.json
+    comment: "Tier 2 diagnostic T2-01: Study 1 Figure 2 quintile lower-bound prose discrepancy"
+  - file: results/tier2/T2-02.json
+    comment: "Tier 2 diagnostic T2-02: Study 2 anchor-vs-recode mediation method tag and interval type reconciliation"
+  - file: results/tier2/T2-03.json
+    comment: "Tier 2 diagnostic T2-03: Study 1 panel rebuild with restored nonbreaking-space spelling"
+  - file: results/tier2/T2-04.json
+    comment: "Tier 2 diagnostic T2-04: marginaleffects 0.23.0 numderiv forwarding verification"
+  - file: manuscript/figures/indirect-effects.png
+    comment: "Figure 1: Study 2 indirect effects under pooled contrast and preregistered factorial models"
+  - file: manuscript/figures/experience-slopes.png
+    comment: "Figure 2: Study 1 experience-slope differences across original, office-specific, and state-clustered models"
   - file: manuscript/rendered/manuscript.html
-    comment: "Manuscript"
+    comment: "Rendered manuscript (HTML)"
+  - file: manuscript/rendered/manuscript.pdf
+    comment: "Rendered manuscript (PDF)"
+  - file: manuscript/rendered/manuscript.docx
+    comment: "Rendered manuscript (DOCX)"
   - file: manuscript/rendered/supplement.html
-    comment: "Supplement"
+    comment: "Rendered supplement (HTML)"
+  - file: manuscript/rendered/supplement.pdf
+    comment: "Rendered supplement (PDF)"
   - file: manuscript/rendered/manuscript_with_supplement.pdf
     comment: "Combined review PDF (manuscript + supplement)"
