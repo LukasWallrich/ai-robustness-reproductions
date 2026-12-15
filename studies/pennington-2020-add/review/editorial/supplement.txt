@@ -1,4 +1,4 @@
-Supplement: Visual Search Speed Favours Alcoholic Bottles in Heavy-Drinking Students, Yet Bias-Score Reliability Remains Unestablished
+Supplement: Visual Search Speed Favours Alcoholic Bottles in Student Drinkers, Yet High Bias-Score Reliability Remains Unestablished
 
  
  
@@ -323,17 +323,21 @@ Qualified
 
 Withstood 0 of 1 core check. Others: Reliability reported for condition RTs under undocumented settings, not for the attentional-bias index (less certain estimate). Not testable here: Whether a person’s bias score carries across the two bottle pairs cannot be tested, because each pair is tied to fixed block positions and cross-pair consistency is confounded with practice.
 
-Table S5: Focal and secondary claims, source locations (accepted-manuscript pagination), and combination logic.
+Table S5: Verbatim source quotations, operationalised focal and secondary claims, accepted-manuscript locations, and combination logic.
 
 Claim
 
-What was claimed
+Verbatim source quote
+
+Operationalised claim
 
 Location
 
 How its parts combine
 
 C1
+
+“Participants were significantly quicker to detect alcoholic relative to non-alcoholic appetitive targets (p < .001, dz = .41)”
 
 Social drinkers correctly detect alcoholic targets faster than matched non-alcoholic appetitive targets.
 
@@ -343,6 +347,8 @@ Holds if the mean of non-alcoholic minus alcoholic correct-trial reaction time, 
 
 C2
 
+“which was predicted positively by AUDIT scores (p = .013, R2 = .06%)”
+
 Higher AUDIT scores predict a larger attentional-bias score.
 
 p. 2
@@ -350,6 +356,8 @@ p. 2
 Holds if the slope of the attentional-bias difference score on the AUDIT total score is positive.
 
 C3-A
+
+“The VCS task achieved excellent reliability (α > .79), superior to other paradigms.”
 
 Trial reaction times within each Target x Presence condition are internally consistent above .79, and more so than in most earlier visual-probe and addiction-Stroop studies.
 
@@ -359,6 +367,8 @@ Holds if the internal consistency of the condition reaction time is at least .79
 
 C3-B
 
+“The Visual Conjunction Search task presents as a highly reliable method for assessing alcohol-related attentional bias”
+
 The task’s index of alcohol-related attentional bias, the difference score used in C1 and C2, is highly reliable.
 
 p. 2
@@ -367,11 +377,15 @@ Holds if the internal reliability of the attentional-bias difference score reach
 
 SC5
 
+“Importantly, these exclusions do not alter the reported findings (see File S1).”
+
 Excluding participants for low task accuracy, abstinence and inconsistent responding does not change the reported findings.
 
 p. 7
 
 Secondary claim; diagnostic only, no verdict
+
+Note. Verbatim quotations come from the accepted manuscript (Pennington et al., 2020). For C3-B, the operationalised claim reflects the reproduction team’s reading of the abstract conclusion as applying to the attentional-bias difference score used in C1 and C2; the original article reports condition-level reliability coefficients only (pp. 2, 26).
 
 Table S6: Full specification of registered checks, standing, estimand relation, and blinding status.
 
@@ -645,7 +659,7 @@ Actual participant retention matched an exact per-cell fifty-percent accuracy cu
 
 B. Computational Reproduction and Value-by-Value Concordance
 
-No original analysis scripts were deposited in the OSF archive (Pennington et al., 2020). Computational reproduction therefore proceeded in dual Methods-based reconstruction mode (anchor_mode = "methods_recode", original_lang = "none"), using two independent R implementations written from the published Methods and open files (analysis/01_anchor/anchor.R and analysis/02_recode/recode.R). No dataset in this study is restricted or access-exempted; one target (txt11_cocron_pct) was unavailable to the independent recode because Supporting Information File S2 was absent from its isolated packet. Table S8 reports the complete participant flow across exclusions, ANOVA/OLS models, and complete-case reliability matrices.
+No original analysis scripts were deposited in the OSF archive (Pennington & Shaw, 2026). Computational reproduction therefore proceeded in dual Methods-based reconstruction mode (anchor_mode = "methods_recode", original_lang = "none"), using two independent R implementations written from the published Methods and open files (analysis/01_anchor/anchor.R and analysis/02_recode/recode.R). No dataset in this study is restricted or access-exempted; one target (txt11_cocron_pct) was unavailable to the independent recode because Supporting Information File S2 was absent from its isolated packet. Table S8 reports the complete participant flow across exclusions, ANOVA/OLS models, and complete-case reliability matrices.
 
 Table S8: Participant flow from collected sample to retained analytical and complete-case reliability samples.
 
@@ -765,7 +779,7 @@ Primary recode vs independent recode
 
 1 (File S2 absent from packet)
 
-Every non-exact comparison is attributed in results/concordance.json and backed by single-change checks in T2-01 through T2-03. Four bookkeeping and diagnostic items offloaded from the main text warrant explicit documentation here. First, full-precision reconstruction from raw MATLAB files gives Step 1 OLS \(F(1, 97) = 6.54\), \(p = .012\), lower CI bound 0.0036, whereas switching solely to the deposited two-decimal Alcohol_AB_Mdiff column reproduces the printed \(F = 6.47\) (6.467), \(p = .013\) (0.0126), and lower bound .003 (0.00348). Second, three printed values remain unresolved: printed \(d_z = .41\) differs slightly from 0.426 implied by the printed \(F(1, 98) = 18.00\); Figure 2 prints \(R^2 = 0.0621\) against 0.0625–0.0632; and the target-absent simple contrast yields \(p = .011\) unadjusted (\(p = .022\) Bonferroni-adjusted across the two presence levels), exceeding both the printed < .01 simple-effect bound and < .001 one-sample bound. Third, for Table 1 McDonald’s \(\omega\), complete-case minimum-residual extraction in the primary recode yields an inadmissible rank-6 Heywood solution on non-alcoholic target-present trials (\(n = 7\), \(\omega = 0.848\), minimum uniqueness −0.0042), whereas pairwise-complete covariance with single-factor maximum likelihood extraction in the independent recode yields admissible, converged solutions across all four conditions (\(\omega = 0.661\) alcoholic present, 0.736 non-alcoholic present, 0.965 alcoholic absent, and 0.966 non-alcoholic absent). Fourth, on the 13 comparator entries in File S2, the authors’ prose counts sum to 9 of 13 (69.2%), whereas row-wise two-sided Cocron tests (Diedenhofen & Musch, 2016) yield 10 of 13 (76.9%) unadjusted and 8 of 13 (61.5%) after Holm correction. Table S10 prints the complete value-by-value audit.
+Every non-exact comparison is attributed in results/concordance.json and backed by retrospective, post-registration single-change checks in T2-01 through T2-03 (logged in Section D; none alters any registered verdict). Five bookkeeping and diagnostic items offloaded from the main text warrant explicit documentation here. First, full-precision reconstruction from raw MATLAB files gives Step 1 OLS \(F(1, 97) = 6.54\), \(p = .012\), lower CI bound 0.0036, whereas switching solely to the deposited two-decimal Alcohol_AB_Mdiff column reproduces the printed \(F = 6.47\) (6.467), \(p = .013\) (0.0126), and lower bound .003 (0.00348). For Table 3’s Step 2 and Step 3 entries labelled \(\Delta R^2\) (0.06 and 0.09, p. 28), cumulative adjusted \(R^2\) on the deposited bias score is 0.054974 at Step 2 (rounding directly to 0.05 at two decimals) and 0.088770 at Step 3 (rounding to 0.09), whereas full-precision reconstruction yields 0.055938 at Step 2 (rounding to 0.06) and 0.088776 at Step 3 (rounding to 0.09). This supports close correspondence with cumulative adjusted \(R^2\) rather than incremental \(R^2\) (0.012 and 0.070), without establishing the authors’ exact calculation. Second, in the released analysis sheet, the columns labelled Coping and Conformity store each other’s questionnaire-defined item means (maximum gap 0.003 when exchanged vs. 2.67 as labelled); fitting Step 3 with those columns reproduces Table 3’s printed Coping (\(b = −0.08\)) and Conformity (\(b = −0.02\)) slopes (p. 28) without affecting the AUDIT slope or overall block tests. Third, three printed values remain unresolved: printed \(d_z = .41\) differs slightly from 0.426 implied by the printed \(F(1, 98) = 18.00\); Figure 2 prints \(R^2 = 0.0621\) against 0.0625–0.0632; and the target-absent simple contrast yields \(p = .011\) unadjusted (\(p = .022\) Bonferroni-adjusted across the two presence levels), exceeding both the printed < .01 simple-effect bound and < .001 one-sample bound. Fourth, for Table 1 McDonald’s \(\omega\), complete-case minimum-residual extraction in the primary recode yields an inadmissible rank-6 Heywood solution on non-alcoholic target-present trials (\(n = 7\), \(\omega = 0.848\), minimum uniqueness −0.0042), whereas pairwise-complete covariance with single-factor maximum likelihood extraction in the independent recode yields admissible, converged solutions across all four conditions (\(\omega = 0.661\) alcoholic present, 0.736 non-alcoholic present, 0.965 alcoholic absent, and 0.966 non-alcoholic absent). Fifth, on the 13 comparator entries in File S2, the authors’ prose counts sum to 9 of 13 (69.2%), whereas retrospective row-wise two-sided Cocron tests (Diedenhofen & Musch, 2016) yield 10 of 13 (76.9%) unadjusted and 8 of 13 (61.5%) after Holm correction. Table S10 prints the complete value-by-value audit.
 
 Table S10: Complete value-by-value concordance of reported statistics against both independent Methods-based reconstructions.
 
@@ -801,13 +815,13 @@ abs_audit_ab_r2: R squared for AUDIT predicting alcohol-related AB, abstract (pr
 
 .06%
 
-6.319
+6.319% (= 0.063 prop.)
 
-0.063
+0.063 prop. (= 6.319%)
 
 Material discrepancy
 
-Exact
+Exact (numerical only; bare digits vs. %)
 
 The printed number agrees with the proportion after rounding, whereas the appended percent sign implies a different unit. The printed F also implies the proportion. The origin of the notation is unresolved.; The anchor expresses explained variance in percent and the independent recode in proportions. Unit conversion reconciles them.
 
@@ -1613,13 +1627,13 @@ txt12_audit_r2: R squared for AUDIT predicting AB, results text (printed with a 
 
 .06%
 
-6.319
+6.319% (= 0.063 prop.)
 
-0.063
+0.063 prop. (= 6.319%)
 
 Material discrepancy
 
-Exact
+Exact (numerical only; bare digits vs. %)
 
 The printed number agrees with the proportion after rounding, whereas the appended percent sign implies a different unit. The printed F also implies the proportion. The origin of the notation is unresolved.; The anchor expresses explained variance in percent and the independent recode in proportions. Unit conversion reconciles them.
 
@@ -1777,9 +1791,11 @@ Exact
 
 —
 
+Note. On abs_audit_ab_r2 and txt12_audit_r2, the primary recode reported explained variance as a percentage (6.3186%) and the independent recode as a proportion (0.063186). The saved Exact classification for Reported vs independent recode is a mechanical numerical comparison of bare digits (0.06 vs. 0.063) ignoring the printed percent sign; on a common scale both reconstructions agree identically (6.3186% = 0.063186) and neither agrees with a literal 0.06%.
+
 C. Full Results and Operational Specifications of Registered Checks
 
-Table S11 reports every registered comparison cell across T1-01 through T1-08 with its matching baseline, alternative estimate, confidence interval, route, and computed rule label.
+Table S11 reports every registered comparison cell across T1-01 through T1-08 with its within-check baseline, alternative estimate, confidence interval, route, and computed rule label.
 
 Table S11: Complete results for every cell in every registered check.
 
@@ -1787,7 +1803,7 @@ Check
 
 Comparison
 
-Primary recode anchor
+Within-check baseline
 
 Alternative
 
@@ -1941,7 +1957,7 @@ T1-05-C3-B
 
 ab index
 
-0.687 [0.558, 0.792] (centred: −0.013 [−0.142, 0.092])
+0.687 [0.558, 0.792] (centred: −0.013 [−0.142, 0.092]) [weakest condition α]
 
 0.750 [0.673, 0.812] (centred: 0.050 [−0.027, 0.112])
 
@@ -2091,31 +2107,143 @@ weakened_uncertain
 
 computed
 
-Operational specifications, data-verification gates, diagnostics, and unused fallbacks for each registered check are documented below from saved results.
+Note. Within-check baselines reflect each check’s registered comparator rather than a single common estimator: T1-01, T1-02, T1-04, T1-06, and T1-07 use deposited processed scores; T1-03 rebuilds processed AB from the four processed cells; T1-08 uses unreplaced raw means on the retained 99 participants; and T1-05 uses pairwise-complete \(\alpha\) across all 99 participants (not the primary recode’s complete-case \(\alpha\)). For T1-05 ab_index, 0.687 is the weakest condition pairwise-complete \(\alpha\) (alcoholic target-present), used solely as the decision-rule reference width and never as an earlier estimate of bias-score reliability. Units and 95% interval families: seconds (Student \(t\), or Satterthwaite \(t\) for T1-06) for mean contrasts; seconds per AUDIT point (Student \(t\), or Wald \(t\) for T1-02) for slopes; standardised \(\beta\) (Student \(t\)) for T1-07; and reliability coefficients on 0–1 (participant bootstrap percentile intervals; centred values subtract 0.70) for T1-05.
+
+Table S12: Supporting reliability diagnostics for T1-05: split-half percentile ranges, Fisher-\(z\) intervals, odd–even splits, and pairwise-complete \(\alpha\) participant jackknife estimates.
+
+Measure
+
+Split-half (95% bootstrap CI)
+
+Split range (2.5th–97.5th pct)
+
+Fisher-z corrected 95% CI
+
+Odd–even split
+
+Pairwise α jackknife SE (range)
+
+Alcoholic target present
+
+0.597 [0.441, 0.742]
+
+[0.471, 0.704]
+
+[0.399, 0.730]
+
+0.603
+
+0.065 (0.672–0.723)
+
+Alcoholic target absent
+
+0.968 [0.949, 0.981]
+
+[0.953, 0.978]
+
+[0.952, 0.978]
+
+0.973
+
+0.009 (0.955–0.964)
+
+Non-alcoholic target present
+
+0.683 [0.492, 0.822]
+
+[0.598, 0.753]
+
+[0.527, 0.788]
+
+0.722
+
+0.084 (0.713–0.807)
+
+Non-alcoholic target absent
+
+0.964 [0.947, 0.978]
+
+[0.939, 0.976]
+
+[0.947, 0.976]
+
+0.974
+
+0.006 (0.957–0.963)
+
+Attentional-bias difference (replaced)
+
+0.750 [0.673, 0.812]
+
+[0.665, 0.819]
+
+[0.628, 0.833]
+
+0.844
+
+—
+
+Attentional-bias difference (unreplaced)
+
+0.711 [0.633, 0.782]
+
+[0.598, 0.792]
+
+[0.569, 0.807]
+
+0.794
+
+—
+
+Target-present difference
+
+0.428 [0.235, 0.567]
+
+[0.256, 0.568]
+
+[0.147, 0.617]
+
+0.477
+
+—
+
+Target-absent difference
+
+0.748 [0.642, 0.822]
+
+[0.651, 0.823]
+
+[0.625, 0.831]
+
+0.846
+
+—
+
+Operational specifications, data-verification gates, diagnostics, and unused fallbacks for each registered check are documented below from saved results (see protocol/tier1_plan.md, Section (b), for full locked specifications).
 
 Shared data gates (G-ID and G-DEC): Literal full-text participant identifiers were preserved across all sheets and MATLAB files (129 keys across AUDIT, ACQ, DMQ, and VisualSearch series). The sole workbook ID without exact string match (81) linked uniquely to MATLAB key 081 with identical age, sex, and all 10 AUDIT items. Trial decoding (rt = response_time + onset, accuracy matched against Box_Coordinates.xlsx) produced 12,031 finite positive correct trials across 128 distinct displays, agreeing with all 792 of 792 released participant-by-beverage-by-presence counts and mean reaction times (maximum RT error 0.0, minimum correct count 9).
 
-T1-01 (Block order; Pollatsek & Well (1995)): Sum-coded block order (+1 forward sequence beer–cola–wine–lemonade, \(n = 46\) retained; -1 reverse sequence lemonade–wine–cola–beer, \(n = 53\) retained; zero disagreements with recorded counterbalance code; retention Fisher exact \(p = .217\)). Models lm(d ~ o) (97 df) and lm(ab ~ x + o) (96 df) matched Type III repeated-measures ANOVA (afex::aov_ez plus equal-weighted emmeans) within \(10^{-9}\). The AUDIT-by-order interaction spanned zero (0.005, 95% CI [−0.015, 0.025], \(p = .625\)).
+T1-01 (Block order; Pollatsek & Well (1995)): Sum-coded block order (+1 forward sequence beer–cola–wine–lemonade, \(n = 46\) retained; -1 reverse sequence lemonade–wine–cola–beer, \(n = 53\) retained; zero disagreements with recorded counterbalance code; retention Fisher exact \(p = .217\)). For the target-contrast models (unadjusted mean on 98 df and equal-weighted lm(d ~ o) on 97 df), both estimates matched Type III repeated-measures ANOVA (afex::aov_ez with equal-weighted emmeans) within \(10^{-9}\), and \(F\) matched \(t^2\) within \(10^{-7}\); the AUDIT regression (lm(ab ~ x + o), 96 df) is an ordinary participant-level linear model and did not undergo an ANOVA cross-check. The AUDIT-by-order interaction spanned zero (0.005, 95% CI [−0.015, 0.025], \(p = .625\)).
 
-T1-02 (MM robust regression; Koller & Stahel (2011); Koller & Stahel (2017)): Fitted robustbase::lmrob(AB ~ AUDIT_TOTAL, setting = "KS2014") with seed 20,200,131 and Wald \(t\) interval on 97 df. The primary gate passed (converged, zero warnings, finite estimates), so locked fallbacks F1 (tenfold iteration and subsampling limits) and F2 (default bisquare MM) were not triggered. Maximum OLS hat value was 0.099, maximum Cook’s \(D\) was 0.083, maximum \(|\)DFBETAS\(|\) was 0.337, zero observations received MM weight below 0.5, and Spearman \(\rho = 0.222\).
+T1-02 (MM robust regression; Koller & Stahel (2011); Koller & Stahel (2017)): Fitted robustbase::lmrob(AB ~ AUDIT_TOTAL, setting = "KS2014") with seed 20,200,131 and Wald \(t\) interval on 97 df. The primary gate passed (converged, zero warnings, finite estimates), so locked fallbacks F1 (tenfold iteration and subsampling limits) and F2 (default bisquare MM) were not triggered. Leave-one-out OLS slopes ranged from 0.014 to 0.018, maximum OLS hat value was 0.099, maximum Cook’s \(D\) was 0.083, maximum \(|\)DFBETAS\(|\) was 0.337, zero observations received MM weight below 0.5, and Spearman \(\rho = 0.222\).
 
-T1-03 (Outlier restoration and trial medians): Ties-away-from-zero two-decimal restoration verified all 4 replaced values across two participants (084SP on non-alcoholic present; 086MR on alcoholic absent, non-alcoholic present, and non-alcoholic absent), matching workbook notes exactly with zero \(z\)-flag disagreements. Participant 086MR exceeded 3 SD on three of four reaction-time conditions, meeting the authors’ preregistered multi-measure removal rule (1 participant removed). Removing that participant (\(n = 98\)) gave speed advantage 0.15, 95% CI [0.08, 0.22] s and AUDIT slope 0.015, 95% CI [0.003, 0.027] (\(p = .017\)). Trial-median aggregation (\(n = 99\)) served as a pre-specified diagnostic inside T1-03.
+T1-03 (Outlier restoration and trial medians): Ties-away-from-zero two-decimal restoration verified all 4 replaced cells across two participants, matching workbook notes with zero \(z\)-flag disagreements: 084SP on non-alcoholic present (3.36 to 3.43 s; \(\Delta D = 0.035\) s, slope contribution 0.00002) and 086MR on alcoholic absent (4.85 to 7.78 s), non-alcoholic present (3.36 to 3.40 s), and non-alcoholic absent (6.03 to 8.51 s; \(\Delta D = −0.205\) s, slope contribution −0.00026). Participant 086MR exceeded 3 SD on three of the four reaction-time conditions. Under this reproduction’s registered operationalisation of the preregistered “more than one of the measures” rule (two or more of the four RT conditions, or two or more across RT conditions and questionnaire totals, both identifying 1 participant), removing 086MR (\(n = 98\)) gave speed advantage 0.15, 95% CI [0.08, 0.22] s and AUDIT slope 0.015, 95% CI [0.003, 0.027] (\(p = .017\)). As noted in analysis/01_anchor/PATCHES.md, an alternative reading treats the four RT cells as one task measure rather than distinct measures, leaving the authors’ intended grouping unresolved. Trial-median aggregation from decoded trials without participant-level replacement (\(n = 99\)) served as a pre-specified diagnostic inside T1-03.
 
-T1-04 (Simultaneous regression): Verified ACQ item domain 1–7, DMQ item domain 1–5, exact item-sum totals, and full rank (4). Fitting lm(AB ~ AUDIT_TOTAL + ACQ_mean + DMQ_mean) (95 df) yielded model \(F(3, 95) = 2.57\), \(p = .059\), \(R^2 = 0.075\), with partial slopes 0.047, 95% CI [−0.035, 0.130] for craving mean and −0.023, 95% CI [−0.172, 0.127] for drinking-motives mean (VIFs 1.61, 1.50, and 1.62).
+T1-04 (Simultaneous regression): Verified ACQ item domain 1–7, DMQ item domain 1–5, exact item-sum totals, and full rank (4). Fitting lm(AB ~ AUDIT_TOTAL + ACQ_mean + DMQ_mean) (95 df) yielded model \(F(3, 95) = 2.57\), \(p = .059\), \(R^2 = 0.075\), standardised AUDIT coefficient \(\beta = 0.202\), and unstandardised partial slopes 0.047, 95% CI [−0.035, 0.130] for craving mean and −0.023, 95% CI [−0.172, 0.127] for drinking-motives mean (VIFs 1.61, 1.50, and 1.62).
 
-T1-05 (Split-half reliability; Parsons et al. (2019); Hedge et al. (2018)): Anchor pairwise-complete \(\alpha\) (minimum pairwise count 56 \(\ge 30\), matching psych::alpha within \(10^{-10}\)) was weakest on alcoholic-present trials (0.687), which served as the ab_index anchor. Permutation split-half used 5,000 splits (seed 20,261,215), fair-coin allocation of odd trial counts, equal beverage weights within presence, one-pass 3-SD replacement inside each half for ab_index, and batch-means MCSE across 50 batches of 100 splits (maximum MCSE 0.0015 \(\le 0.005\), so the locked 20,000-split expansion did not trigger). Participant bootstrap used 2,000 resamples \(\times\) 200 inner splits (seed 20,261,216), all finite fractions 1.00. Cross-checks gave odd–even split-half 0.844 (reflecting shared within-block drift) and classical difference-score reliability 0.775 (component correlation \(r = 0.790\)).
+T1-05 (Split-half reliability; Parsons et al. (2019); Hedge et al. (2018); protocol/tier1_plan.md, §(b), T1-05): Anchor pairwise-complete \(\alpha\) (minimum pairwise count 56 \(\ge 30\), matching psych::alpha within \(10^{-10}\)) was weakest on alcoholic-present trials (0.687), which served as the ab_index decision-rule reference. In each of 5,000 random splits (seed 20,261,215), correct trials were halved randomly within each of the eight beverage-by-presence cells (fair-coin allocation of odd trial counts), averaged with equal beverage weights within presence, and subjected to one-pass 3-SD replacement inside each half for ab_index. Batch-means MCSE across 50 batches of 100 splits peaked at 0.0015 \(\le 0.005\), so the locked 20,000-split expansion did not trigger. Participant bootstrap used 2,000 resamples \(\times\) 200 inner splits (seed 20,261,216, type-7 percentile intervals), with all finite fractions 1.00. Table S12 lists all split-half percentile ranges, Fisher-\(z\) corrected intervals, odd–even splits, and pairwise-complete \(\alpha\) participant jackknife estimates; the classical difference-score reliability formula gave 0.775 (component correlation \(r = 0.790\)).
 
-T1-06 (Trial-level display-random multilevel model; Judd et al. (2012)): Fitted lmerTest::lmer(rt ~ target_c * presence_c + (1 + target_c * presence_c | id) + (1 | display), REML = TRUE) with bobyqa (maxfun = 2e5) and Satterthwaite degrees of freedom (\(df = 163.8\)) on 12,031 correct trials across 128 displays. The primary gate passed (optimiser code 0, non-singular, zero convergence messages), so fallbacks F1–F4 were not triggered. Display intercept SD was 0.381 s; omitting display intercepts reproduced the fixed-display SE (0.036 s).
+T1-06 (Trial-level display-random multilevel model; Judd et al. (2012); protocol/tier1_plan.md, §(b), T1-06): Fitted lmerTest::lmer(rt ~ target_c * presence_c + (1 + target_c * presence_c | id) + (1 | display), REML = TRUE) with bobyqa (maxfun = 2e5) and Satterthwaite degrees of freedom (\(df = 163.8\)) on 12,031 correct trials across 128 displays. The primary gate passed (optimiser code 0, non-singular, zero convergence messages), so the locked random-effects simplification sequence—F1 dropping the participant target-by-presence interaction slope, F2 zeroing participant slope correlations, F3 dropping the participant presence slope, and F4 zeroing the remaining correlation—was not triggered. Display intercept SD was 0.381 s; omitting display intercepts on the identical trial data gave SE 0.036 s (paired mean on decoded unreplaced scores: 0.155, 95% CI [0.082, 0.227] s).
 
 T1-07 (Log-ratio rescaling): Replaced raw difference with \(\ln(\text{NonAlc\_Stimuli}) - \ln(\text{Alc\_Stimuli})\) (all participant means positive and finite), comparing standardised slopes on 97 df. Overall RT correlated weakly with AUDIT (\(r = 0.161\), [−0.038, 0.347]).
 
-T1-08 (Accuracy-floor stress test): Verified the 1/16 accuracy grid and exact per-cell 50% retention rule across all eight beverage-by-presence conditions (zero disagreements with retained IDs). Every drinker with fewer than 64 total correct trials also had at least one empty accuracy condition, so the floor64 (119 eligible, 12 unscorable) and nofloor (126 eligible, 19 unscorable) expansions yielded the identical 107 scorable drinkers. Exact tipping bounds for the unscorable drinkers to bring the mean difference to zero require \(\sum_U D_i \le −12.78\) s (and for the AUDIT slope, \(\sum_U (x_i - \bar{x}) D_i \le −44.56\)).
+T1-08 (Accuracy-floor stress test): Verified the 1/16 accuracy grid and exact per-cell 50% retention rule across all eight beverage-by-presence conditions (zero disagreements with retained IDs, versus 20 disagreements under a literal 64-of-128 task-wide rule). In the retained 99 participants, non-alcoholic minus alcoholic accuracy was −2.6 percentage points [−3.7, −1.6] (\(p < .001\)) overall, −5.1 percentage points [−6.5, −3.7] (\(p < .001\)) on target-present trials, and −0.2 percentage points [−1.3, 1.0] (\(p = .789\)) on target-absent trials. Every drinker with fewer than 64 total correct trials also had at least one empty accuracy condition, so the floor64 (119 eligible, 12 unscorable) and nofloor (126 eligible, 19 unscorable) expansions yielded the identical 107 scorable drinkers. Exact tipping bounds for the unscorable drinkers to bring the mean difference to zero require \(\sum_U D_i \le −12.78\) s under both expansions; bringing the AUDIT slope to zero requires \(\sum_U (x_i - \bar{x}) D_i \le −45.33\) under the 64-correct expansion and \(\le −44.56\) under the no-floor expansion.
 
 D. Retrospective Diagnostics
 
-Five post-registration exploratory diagnostics (T2-01 through T2-05) were opened after locking the plan to attribute computational concordance discrepancies, triage post-lock external candidates, and examine the within-order reliability implication of the block-order interaction discovered in T1-01. None was pre-specified and none alters any registered verdict. Table S12 summarises each ticket.
+Five post-registration exploratory diagnostics (T2-01 through T2-05) were opened after locking the plan to attribute computational concordance discrepancies, triage post-lock external candidates, and examine the within-order reliability implication of the block-order interaction discovered in T1-01. None was pre-specified and none alters any registered verdict. Table S13 summarises each ticket.
 
-Table S12: Retrospective diagnostics opened after plan registration.
+Table S13: Retrospective diagnostics opened after plan registration.
 
 Ticket
 
@@ -2181,9 +2309,9 @@ Key quantitative findings from T2-04 and T2-05 supplement T2-01 through T2-03 (s
 
 E. External Review Audit, Considered Proposals, and Dissent
 
-An independent external paper-only review (ReviScope 0.5.0a1, profile social_psychology) ran online against intake/paper.pdf and intake/preregistration.pdf using gpt-6.2-sol (high effort) as reviewer and claude-opus-5-5 (high effort) as verifier, with the study’s DOI and OSF repository URL listed as blocked sources. Its recorded log of 890 tool calls was audited by an independent blinding auditor (gemini-4-neon (independent blinding auditor)). Although the shared upstream study-mapping stage remained clean (shared_stage_contamination = false), generating or verifying stages in all five eligible methodological modules searched, opened, or inspected the blocked OSF archive (osf.io/46sn8, OSF storage API listings, and child files including S1) or Wiley supporting-information URLs (audit verdict: flagged). Consequently, all 15 eligible findings were classified as data-aware, zero candidates were admitted to pre-lock planning (protocol/external_candidates.md), and the top 10 were quarantined to post-lock review (PX-01 through PX-10; Table S13). The remaining 5 eligible data-aware findings lay beyond the ten-candidate post-lock cap, and 12 non-methodological findings were excluded by module scope. Because prior-knowledge screening (intake/prior_knowledge.md, blind_to_prior = false) located only conceptual critiques without prior reanalyses of this dataset, all eight registered checks originated strictly from the blinded planning memos and carried outcome_blind blinding status (Table S14).
+An independent external paper-only review (ReviScope 0.5.0a1, profile social_psychology) ran online against intake/paper.pdf and intake/preregistration.pdf using gpt-6.2-sol (high effort) as reviewer and claude-opus-5-5 (high effort) as verifier, with the study’s DOI and OSF repository URL listed as blocked sources. Its recorded log of 890 tool calls was audited by an independent blinding auditor (gemini-4-neon (independent blinding auditor)). Although the shared upstream study-mapping stage remained clean (shared_stage_contamination = false), generating or verifying stages in all five eligible methodological modules searched, opened, or inspected the blocked OSF archive (osf.io/46sn8, OSF storage API listings, and child files including S1) or Wiley supporting-information URLs (audit verdict: flagged). Consequently, all 15 eligible findings were classified as data-aware, zero candidates were admitted to pre-lock planning (protocol/external_candidates.md), and the top 10 were quarantined to post-lock review (PX-01 through PX-10; Table S14). The remaining 5 eligible data-aware findings lay beyond the ten-candidate post-lock cap, and 12 non-methodological findings were excluded by module scope. Because prior-knowledge screening (intake/prior_knowledge.md, blind_to_prior = false) located only conceptual critiques without prior reanalyses of this dataset, all eight registered checks originated strictly from the blinded planning memos and carried outcome_blind blinding status (Table S15).
 
-Table S13: Post-lock triage of data-aware external review candidates quarantined from pre-registration planning.
+Table S14: Post-lock triage of data-aware external review candidates quarantined from pre-registration planning.
 
 Candidate
 
@@ -2295,7 +2423,7 @@ Table 3 Step 2–3 incremental R² entries
 
 Triaged to T2-02 confirming entries match cumulative adjusted R²
 
-Table S14: Origin and blinding status of each registered check, attributing blinded planning memos to their models and focuses.
+Table S15: Origin and blinding status of each registered check, attributing blinded planning memos to their models and focuses.
 
 Check
 
@@ -2351,7 +2479,7 @@ Memo A (claude-opus-5-5, inference); Memo B (gemini-4-neon, design); Memo C (gpt
 
 outcome blind
 
-Table S15: Proposals considered during blinded planning and not registered.
+Table S16: Proposals considered during blinded planning and not registered.
 
 Proposal
 
@@ -2409,7 +2537,7 @@ External candidates
 
 protocol/external_candidates.md contains no X- candidate: none passed the filter and the review was partial. Ten candidates were routed to post-lock review and are not part of this step.
 
-Table S16: Recorded disagreements during blinded plan synthesis and their resolutions.
+Table S17: Recorded disagreements during blinded plan synthesis and their resolutions.
 
 Disagreement
 
@@ -2457,9 +2585,9 @@ Stress test; the role is separate either way because the population changes.
 
 F. Environment, AI Roles, and CRediT Contributions
 
-All analyses executed in a pinned Linux environment (Linux-7.0.0-43-generic-x86_64-with-glibc2.39, R 4.6.1, Python 3.13.15, Quarto 1.10.18, Typst typst 0.15.1 (9dfd3a08)). Table S17 records every pipeline role, AI provider, model, effort setting, and CRediT contribution; Table S18 aggregates CRediT roles by model; and Table S19 lists pinned R analysis packages.
+All analyses executed in a pinned Linux environment (Linux-7.0.0-43-generic-x86_64-with-glibc2.39, R 4.6.1, Python 3.13.15, Quarto 1.10.18, Typst typst 0.15.1 (9dfd3a08)). Table S18 records every pipeline role, AI provider, model, effort setting, CRediT contribution, and stage execution status at rendering (distinguishing completed work from scheduled downstream editorial, packaging, and cold clean-room replay roles); Table S19 aggregates CRediT roles by model; and Table S20 lists pinned R analysis packages.
 
-Table S17: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+Table S18: AI models, providers, effort settings, CRediT contributions, and stage execution status at rendering by pipeline role.
 
 Role
 
@@ -2471,6 +2599,8 @@ Effort
 
 CRediT contribution
 
+Status at rendering
+
 coordinator
 
 antigravity
@@ -2480,6 +2610,8 @@ gemini-4-neon
 xhigh
 
 Project administration, Supervision
+
+Active across stages
 
 2A-design
 
@@ -2491,6 +2623,8 @@ high
 
 Methodology (design and theory threats)
 
+Completed
+
 2C
 
 antigravity
@@ -2500,6 +2634,8 @@ gemini-4-neon
 high
 
 Validation (pre-registration audit)
+
+Completed
 
 3B
 
@@ -2511,6 +2647,8 @@ high
 
 Software, Validation (independent recode)
 
+Completed
+
 4B
 
 antigravity
@@ -2520,6 +2658,8 @@ gemini-4-neon
 high
 
 Validation (independent analysis audit)
+
+Completed
 
 5A
 
@@ -2531,6 +2671,8 @@ high
 
 Writing – original draft (pre-draft blueprint)
 
+Completed
+
 5C
 
 antigravity
@@ -2540,6 +2682,8 @@ gemini-4-neon
 high
 
 Writing – original draft
+
+Completed
 
 6B
 
@@ -2551,6 +2695,8 @@ high
 
 Writing – review & editing (accuracy revision & Claims Ledger)
 
+Current revision at rendering
+
 6E
 
 antigravity
@@ -2560,6 +2706,8 @@ gemini-4-neon
 high
 
 Data curation (release packaging)
+
+Scheduled (not yet executed)
 
 1A
 
@@ -2571,6 +2719,8 @@ medium
 
 Data curation, Software (environment)
 
+Completed
+
 3A
 
 codex
@@ -2580,6 +2730,8 @@ gpt-6.2-sol
 medium
 
 Formal analysis (primary Methods-based recode)
+
+Completed
 
 7
 
@@ -2591,6 +2743,8 @@ medium
 
 Validation (cold clean-room replay)
 
+Scheduled (not yet executed)
+
 2A-data
 
 codex
@@ -2600,6 +2754,8 @@ gpt-6.3-astra
 high
 
 Methodology (data-processing threats)
+
+Completed
 
 4A
 
@@ -2611,6 +2767,8 @@ high
 
 Formal analysis, Software, Visualization
 
+Completed
+
 6A
 
 codex
@@ -2620,6 +2778,8 @@ gpt-6.3-astra
 high
 
 Writing – review & editing (accuracy & spine audit)
+
+Completed
 
 6D
 
@@ -2631,6 +2791,8 @@ high
 
 Validation (diff-scoped accuracy & Claims-Ledger gate)
 
+Scheduled (not yet executed)
+
 1B
 
 claudeAgent
@@ -2640,6 +2802,8 @@ claude-opus-5-5
 high
 
 Conceptualization (claims and targets)
+
+Completed
 
 2A-inference
 
@@ -2651,6 +2815,8 @@ high
 
 Methodology (inference threats)
 
+Completed
+
 2B
 
 claudeAgent
@@ -2660,6 +2826,8 @@ claude-fable-5-2
 high
 
 Methodology (plan synthesis and registration)
+
+Completed
 
 5B
 
@@ -2671,6 +2839,8 @@ high
 
 Writing – review & editing (blueprint gate)
 
+Completed
+
 6C
 
 claudeAgent
@@ -2680,6 +2850,8 @@ claude-fable-5-2
 high
 
 Writing – review & editing (direct subtractive editorial polish)
+
+Scheduled (not yet executed)
 
 reviscope-reviewer
 
@@ -2691,6 +2863,8 @@ high
 
 Methodology (independent paper-only review)
 
+Completed
+
 reviscope-verifier
 
 claude
@@ -2701,7 +2875,9 @@ high
 
 Validation (external review verification)
 
-Table S18: Model-level summary of CRediT contributions across pipeline roles.
+Completed
+
+Table S19: Model-level summary of CRediT contributions across pipeline roles.
 
 Model
 
@@ -2727,7 +2903,7 @@ claude-fable-5-2
 
 Methodology (plan synthesis and registration) [2B]; Writing – review & editing (blueprint gate) [5B]; Writing – review & editing (direct subtractive editorial polish) [6C]
 
-Table S19: Pinned R analysis packages recorded in env/packages.json.
+Table S20: Pinned R analysis packages recorded in env/packages.json.
 
 Package
 
@@ -3161,6 +3337,8 @@ Nunnally, J. C., & Bernstein, I. H. (1994). Psychometric theory (3rd edn). McGra
 
 Parsons, S., Kruijt, A.-W., & Fox, E. (2019). Psychological science needs a standard practice of reporting the reliability of cognitive-behavioral measurements. Advances in Methods and Practices in Psychological Science, 2(4), 378–395. https://doi.org/10.1177/2515245919879695
 
-Pennington, C. R., Shaw, D. J., Adams, J., Kavanagh, P., Reed, H., Robinson, M., Shave, E., & White, H. (2020). Where’s the wine? Heavy social drinkers show attentional bias towards alcohol in a visual search conjunction task. Open Science Framework. https://osf.io/46sn8/
+Pennington, C. R., & Shaw, D. (2026). Where’s the wine? Heavy social drinkers show attentional bias towards alcohol in a visual search conjunction task. Open Science Framework. https://osf.io/46sn8/
+
+Pennington, C. R., Shaw, D. J., Adams, J., Kavanagh, P., Reed, H., Robinson, M., Shave, E., & White, H. (2020). Where’s the wine? Heavy social drinkers show attentional bias towards alcohol in a visual conjunction search task. Addiction, 115(9), 1650–1659. https://doi.org/10.1111/add.14997
 
 Pollatsek, A., & Well, A. D. (1995). On the use of counterbalanced designs in cognitive research: A suggestion for a better and more powerful analysis. Journal of Experimental Psychology: Learning, Memory, and Cognition, 21(3), 785–794. https://doi.org/10.1037/0278-7393.21.3.785
