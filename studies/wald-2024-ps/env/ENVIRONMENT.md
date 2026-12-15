@@ -9,7 +9,7 @@ bash env/restore.sh
 R_LIBS= R_LIBS_SITE=NULL R_LIBS_USER="$PWD/env/renv/library" /opt/R/4.5.3/bin/Rscript --vanilla path/to/script.R
 ```
 
-The restore accepts `WALD_RSCRIPT` for another installation of R 4.5.3.
+The restore accepts `WALD_RSCRIPT` for another installation of R 4.5.3. It disables the renv package cache and, when `RENV_PATHS_ROOT` is unset, creates a temporary renv root and removes it on exit.
 
 | Package or group | Pinning decision |
 | --- | --- |
@@ -29,4 +29,4 @@ The source route for Study 1 Figure 3 uses Stata’s `cloglog`, `margins`, and `
 
 ## Restore verification
 
-The analysis-only cold restore succeeded with an absent `env/renv/library`, a fresh `RENV_PATHS_ROOT`, and `RENV_CONFIG_CACHE_ENABLED=FALSE`. It verified all 271 locked namespace versions and library origins in the main R process and a clean PSOCK child. It also exercises both GitHub helpers and the archived `plyr` pin on a synthetic fixture. The fixture captures the helpers’ clipboard output in memory so the test works in a headless session. A separate synthetic run verified both unmodified helpers with `/usr/bin/Xvfb` (21.1.12) and a temporary extraction of the Ubuntu `xclip` 0.13-3 package.
+Running `bash env/restore.sh` with an absent `env/renv/library` verifies all 271 locked namespace versions and library origins in the main R process and a clean PSOCK child. It also exercises both GitHub helpers and the archived `plyr` pin on a synthetic fixture. The fixture captures the helpers’ clipboard output in memory so the test works in a headless session. A separate synthetic run verified both unmodified helpers with `/usr/bin/Xvfb` (21.1.12) and a temporary extraction of the Ubuntu `xclip` 0.13-3 package.

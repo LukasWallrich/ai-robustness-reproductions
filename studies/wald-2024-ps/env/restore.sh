@@ -11,6 +11,13 @@ export R_LIBS_SITE=NULL
 export R_LIBS_USER="$PWD/env/renv/library"
 mkdir -p "$R_LIBS_USER"
 
+export RENV_CONFIG_CACHE_ENABLED=FALSE
+if [[ ! -v RENV_PATHS_ROOT ]]; then
+    RENV_PATHS_ROOT="$(mktemp -d)"
+    export RENV_PATHS_ROOT
+    trap 'rm -rf -- "$RENV_PATHS_ROOT"' EXIT
+fi
+
 "${WALD_RSCRIPT:-/opt/R/4.5.3/bin/Rscript}" --vanilla - <<'RS'
 lockfile <- normalizePath("env/renv.lock")
 locktext <- paste(readLines(lockfile, warn = FALSE), collapse = "\n")
