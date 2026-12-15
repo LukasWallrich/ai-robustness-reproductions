@@ -660,3 +660,177 @@ values:
     describes: P value for stemness versus IFN alpha/beta signaling in scRNA-seq patient 5 (Fig. 6B table)
     table: Fig. 6B
     method_detail: the figure prints this bound with a superscript exponent and no base-10 multiplier sign
+  p2_withincancer_cox_p_threshold:
+    kind: p
+    page: 2
+    claim: C3
+    describes: P-value criterion cited for significant within-cancer Cox prognostic associations of stemness with overall survival
+    table: Fig. 1C
+    model: Cox proportional hazards, one model per cancer type
+  p2_withincancer_cox_n_favorable:
+    kind: count
+    page: 2
+    claim: C3
+    describes: number of cancer types in which stemness was significantly positively prognostic (favorable) for overall survival, printed as a word
+    table: Fig. 1C
+    unit: cancer types
+  f1c_cap_cox_ci_level:
+    kind: pct
+    page: 2
+    claim: C3
+    describes: confidence level of the per-cancer log hazard ratio intervals stated in the Fig. 1 caption
+    table: Fig. 1 caption
+  f2b_cap_immune_padj_threshold:
+    kind: p
+    page: 3
+    claim: C1
+    describes: adjusted P-value threshold marked by the dashed line in the per-cancer stemness-immune signature volcano plot
+    table: Fig. 2 caption
+  p4_ihc_n_cohorts:
+    kind: count
+    page: 4
+    claim: C1
+    describes: number of external patient cohorts with matched IHC T cell infiltration scores and gene-expression data, printed as a word
+    unit: cohorts
+  p6_ccle_erv_padj_threshold:
+    kind: p
+    page: 6
+    claim: C4
+    describes: adjusted P-value criterion for CCLE ERV-stemness associations remaining significant in linear models controlling for tissue of origin
+    model: linear models with tissue of origin
+  f6a_cap_ifn_padj_threshold:
+    kind: p
+    page: 8
+    claim: C4
+    describes: adjusted P-value significance threshold marked by the dashed red line in the per-cancer stemness-IFN volcano plot
+    table: Fig. 6 caption
+  f6b_cap_n_patients_neg:
+    kind: count
+    page: 8
+    claim: C4
+    describes: number of lung cancer patients whose tumor cells show a negative stemness-type I IFN association (Fig. 6 caption, printed as a word)
+    table: Fig. 6 caption
+    unit: patients
+  f6b_cap_n_patients:
+    kind: count
+    page: 8
+    claim: C4
+    describes: number of lung cancer patients in the scRNA-seq stemness-type I IFN analysis (Fig. 6 caption, printed as a word)
+    table: Fig. 6 caption
+    unit: patients
+  f6cd_cap_immunosuppressive_padj_threshold:
+    kind: p
+    page: 8
+    claim: C4
+    describes: Benjamini-Hochberg-adjusted P-value criterion denoted by asterisks in the stemness-immunosuppressive gene heatmaps
+    table: Fig. 6 caption
+  f6cd_cap_ccle_tissue_n_threshold:
+    kind: count
+    page: 8
+    claim: C4
+    describes: cell-line count bound a CCLE tissue must exceed for within-tissue correlations in the immunosuppressive gene heatmaps (printed as a strict lower bound in words)
+    table: Fig. 6 caption
+    unit: cell lines
+  p9_cox_ci_level:
+    kind: pct
+    page: 9
+    claim: C3
+    describes: confidence level for Cox log hazard ratio intervals stated in Methods
+    model: Cox proportional hazards
+  p9_erv_rda_n_permutations:
+    kind: count
+    page: 9
+    claim: C4
+    describes: number of permutations used to test significance of multivariate associations in the ERV redundancy analysis (Methods)
+    unit: permutations
+  s10_ervk3_1_p_tissue:
+    kind: p
+    page: 13
+    claim: C4
+    describes: P value for the main effect of stemness on ERVK3-1 expression in CCLE, linear model including tissue of origin (supplement panel label)
+    table: SI Appendix, Fig. S10
+    model: linear model with tissue of origin
+  s10_ervk3_1_p_unadjusted:
+    kind: p
+    page: 13
+    claim: C4
+    describes: P value for the main effect of stemness on ERVK3-1 expression in CCLE, linear model without tissue of origin (supplement panel label)
+    table: SI Appendix, Fig. S10
+    model: linear model without tissue of origin
+  s10_erv3_1_p_tissue:
+    kind: p
+    page: 13
+    claim: C4
+    describes: P value for the main effect of stemness on ERV3-1 expression in CCLE, linear model including tissue of origin (supplement panel label)
+    table: SI Appendix, Fig. S10
+    model: linear model with tissue of origin
+  s10_erv3_1_p_unadjusted:
+    kind: p
+    page: 13
+    claim: C4
+    describes: P value for the main effect of stemness on ERV3-1 expression in CCLE, linear model without tissue of origin (supplement panel label)
+    table: SI Appendix, Fig. S10
+    model: linear model without tissue of origin
+  s10_ervk13_1_p_tissue:
+    kind: p
+    page: 13
+    claim: C4
+    describes: P value for the main effect of stemness on ERVK13-1 expression in CCLE, linear model including tissue of origin (supplement panel label)
+    table: SI Appendix, Fig. S10
+    model: linear model with tissue of origin
+    method_detail: the panel is titled ERVK13-1 while the Fig. S10 caption lists ERVK13-5 as tested
+  s10_ervk13_1_p_unadjusted:
+    kind: p
+    page: 13
+    claim: C4
+    describes: P value for the main effect of stemness on ERVK13-1 expression in CCLE, linear model without tissue of origin (supplement panel label)
+    table: SI Appendix, Fig. S10
+    model: linear model without tissue of origin
+    method_detail: the panel is titled ERVK13-1 while the Fig. S10 caption lists ERVK13-5 as tested
+  s11a_panel_ccle_ifn_rho:
+    kind: coef
+    page: 14
+    claim: C4
+    describes: Spearman correlation printed in Fig. S11A panel between stemness and type I IFN alpha/beta ssGSEA score across CCLE cell lines
+    table: SI Appendix, Fig. S11A
+    unit: Spearman rho
+  s11a_panel_ccle_ifn_p:
+    kind: p
+    page: 14
+    claim: C4
+    describes: P value printed in Fig. S11A panel for stemness versus type I IFN signature across CCLE cell lines
+    table: SI Appendix, Fig. S11A
+  s11a_cap_ccle_ifn_p:
+    kind: p
+    page: 14
+    claim: C4
+    describes: P value in Fig. S11 caption for stemness versus type I IFN signature across CCLE cell lines
+    table: SI Appendix, Fig. S11 caption
+    method_detail: the caption prints the bound as a power of ten without superscript formatting
+  s11a_cap_ccle_tissue_n_threshold:
+    kind: count
+    page: 14
+    claim: C4
+    describes: independent cell-line count bound a tissue must exceed for inclusion in the CCLE stemness-IFN analysis (printed as a strict lower bound in words)
+    table: SI Appendix, Fig. S11 caption
+    unit: cell lines
+  s11b_panel_esc_ifn_rho:
+    kind: coef
+    page: 14
+    claim: C4
+    describes: Spearman correlation printed in Fig. S11B panel between stemness and type I IFN alpha/beta ssGSEA score in GSE30652
+    table: SI Appendix, Fig. S11B
+    unit: Spearman rho
+  s11b_panel_esc_ifn_p:
+    kind: p
+    page: 14
+    claim: C4
+    describes: P value printed in Fig. S11B panel for stemness versus type I IFN signature in GSE30652
+    table: SI Appendix, Fig. S11B
+  s11b_cap_esc_ifn_p:
+    kind: p
+    page: 14
+    claim: C4
+    describes: P value in Fig. S11 caption for stemness versus type I IFN signature in GSE30652
+    table: SI Appendix, Fig. S11 caption
+    method_detail: the caption prints the bound as a power of ten without superscript formatting
