@@ -1,0 +1,12 @@
+# Published evidence before analysis
+
+## Correction and direct follow-up
+
+Kiss, L., & Linnell, K. J. (2024, May 13). Author Correction: The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. *Scientific Reports, 14*, 10892. The correction fixes the Spotify developer URL and expands the acknowledgement of Bence Szikora's task programming and other contributions. It lists no corrections to data, estimates, or conclusions. [Publisher correction](https://www.nature.com/articles/s41598-024-61470-z), [PubMed correction record](https://pubmed.ncbi.nlm.nih.gov/38740868/).
+
+Searches found no direct empirical replication, formal critique, or published reanalysis of the two 2024 experiments. I checked the publisher's full-text record and the PubMed corrections record, searched the exact title and DOI with “correction”, “critique”, “replication”, “reanalysis”, and “reproducibility”, and screened 39 indexed citing records in OpenAlex for direct follow-ups. [Original article](https://doi.org/10.1038/s41598-024-60218-z), [PubMed original record](https://pubmed.ncbi.nlm.nih.gov/38664478/), [OpenAlex citation index](https://openalex.org/W4395479383).
+
+## Related experiments
+
+- Oe, R., Kimura, T., & Shinohara, K. (2026). The impact of self-selected background music on sustained attention: Examining the roles of arousal and task engagement. *Psychology of Music*, advance online publication. In a new 36-person sustained-attention experiment using the Sustained Attention to Response Task, self-selected music increased self-reported energetic arousal and engagement and decreased response-time variability. An exploratory mediation model implicated engagement in false alarms. This study uses a different task and mediator set and provides related evidence on arousal and engagement. [Publisher abstract](https://doi.org/10.1177/03057356261436409).
+- Homann, L. A., Drody, A. C., & Smilek, D. (2023). The effects of self-selected background music and task difficulty on task engagement and performance in a visual vigilance task. *Psychological Research, 87*, 2460–2476. This study predates the target paper and extends the authors' 2021 laboratory study to a visual vigilance task. The two 2024 experiments cite it as earlier evidence for improved task engagement and performance. [PubMed record](https://pubmed.ncbi.nlm.nih.gov/37243700/).
