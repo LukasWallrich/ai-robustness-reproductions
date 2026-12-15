@@ -2344,6 +2344,7 @@ window.Quarto = {
   <li><a href="#sec-supp-tier2" id="toc-sec-supp-tier2" class="nav-link" data-scroll-target="#sec-supp-tier2">D. Retrospective Diagnostics</a></li>
   <li><a href="#sec-supp-considered" id="toc-sec-supp-considered" class="nav-link" data-scroll-target="#sec-supp-considered">E. External Review Audit, Proposals Not Run, and Dissent</a></li>
   <li><a href="#sec-supp-environment" id="toc-sec-supp-environment" class="nav-link" data-scroll-target="#sec-supp-environment">F. Environment, AI Roles, and CRediT Contributions</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="supplement.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
 </div>
@@ -2371,7 +2372,8 @@ window.Quarto = {
 <section id="sec-supp-plan" class="level1 unnumbered">
 <h1 class="unnumbered">A. Registered Plan and Formal Scorecard</h1>
 <p>The pre-registered analysis plan (<code>protocol/tier1_plan.md</code>) and machine-readable handoff (<code>protocol/checks.json</code>) were locked before opening the raw trial data. <a href="#stbl-lock" class="quarto-xref">Table S 1</a> gives the registration tag, commit hash, timestamp, digests, and GitHub release URL. No post-lock amendments were made to the registered plan or check specifications.</p>
-<p>Every directional check orients the claimed direction as positive and evaluates each cell against the rerun Methods-based baseline estimate <span class="math inline">\(b_0\)</span>, baseline 95% interval width <span class="math inline">\(w_0\)</span>, and descriptive sample benchmark <span class="math inline">\(\delta = 0.5 \times b_0\)</span> (the original article stated no smallest effect size of interest). A directional cell is labelled <code>holds</code> when the alternative 95% interval excludes zero and its point estimate is at least <span class="math inline">\(\delta\)</span>; <code>weakened_smaller</code> when the interval excludes zero with a smaller estimate; <code>does_not_hold</code> when the interval lies wholly below zero or includes zero while excluding <span class="math inline">\(\delta\)</span>; <code>weakened_uncertain</code> when the interval includes zero and <span class="math inline">\(\delta\)</span> with width at most <span class="math inline">\(1.5 \times w_0\)</span>; and <code>indeterminate</code> when wider or infeasible. For within-person and categorical mediation checks, exclusion of <span class="math inline">\(\delta\)</span> is evaluated via a paired participant-bootstrap interval of the alternative minus half the baseline. Separate diagnostic checks (<code>T1-05</code>, <code>T1-07</code>, <code>T1-08</code>) apply pre-registered judgement rules evaluated in Step 4B because their outcomes sit on scales with no counterpart in the original model. <!-- allow-num: 0.5, 1.5 --></p>
+<p>Every directional check orients the claimed direction as positive and evaluates each cell against its registered rerun baseline estimate <span class="math inline">\(b_0\)</span>, baseline 95% interval width <span class="math inline">\(w_0\)</span>, and descriptive sample benchmark <span class="math inline">\(\delta = 0.5 \times b_0\)</span> (the original article stated no smallest effect size of interest). A directional cell is labelled <code>holds</code> when its oriented 95% interval lies wholly above zero (<span class="math inline">\(lo &gt; 0\)</span>) and its point estimate is at least <span class="math inline">\(\delta\)</span>; <code>weakened_smaller</code> when <span class="math inline">\(lo &gt; 0\)</span> with point estimate below <span class="math inline">\(\delta\)</span>; <code>does_not_hold</code> when the interval lies wholly below zero (<span class="math inline">\(hi &lt; 0\)</span>) or includes zero while excluding <span class="math inline">\(\delta\)</span>; <code>weakened_uncertain</code> when the interval includes zero and reaches <span class="math inline">\(\delta\)</span> with width at most <span class="math inline">\(1.5 \times w_0\)</span>; and <code>indeterminate</code> when wider, infeasible, or when the rerun baseline is nonpositive (<span class="math inline">\(b_0 \le 0\)</span>, leaving <span class="math inline">\(\delta\)</span> undefined). For within-person (<code>T1-04</code>) and categorical (<code>T1-09</code>) mediation checks, exclusion of <span class="math inline">\(\delta\)</span> is evaluated via a paired participant-bootstrap interval of the alternative minus half the pooled baseline. <!-- allow-num: 0.5, 1.5, 0 --></p>
+<p>Three diagnostic checks (<code>T1-05</code>, <code>T1-07</code>, <code>T1-08</code>) apply pre-registered judgement rules evaluated in Step 4B because their outcomes have no counterpart in the original model or sit on a different scale. For the mediator-order and lag diagnostic, a paired serial-order contrast (<code>e*_order_*</code>) is labelled <code>holds</code> if its oriented 95% participant-bootstrap interval (mood-first minus alertness-first) lies wholly above zero, <code>does_not_hold</code> if wholly below zero, and <code>indeterminate</code> otherwise; a cross-lagged rating cell (<code>e*_crosslag</code>) is labelled <code>holds</code> if both the lagged mood-to-alertness interval and its difference from alertness-to-mood lie wholly above zero, <code>does_not_hold</code> if the difference interval lies wholly below zero, and <code>indeterminate</code> otherwise; and a forward lag-one outcome cell (<code>e*_lag_*</code>) is labelled <code>holds</code> if the forward interval lies wholly on the claimed side of zero, <code>does_not_hold</code> if wholly on the opposite side, and <code>indeterminate</code> otherwise, reported alongside whether the reverse lag excludes zero. For the low-alertness external-distraction diagnostic, each cutpoint (<span class="math inline">\(k = 1, \dots, 4\)</span>) is labelled <code>holds</code> if its simultaneous 99.5% Bonferroni lower limit exceeds zero, <code>does_not_hold</code> if its upper limit lies below zero while the matched total external-distraction (<span class="math inline">\(k = 5\)</span>) interval in that experiment has a lower limit above zero, and <code>indeterminate</code> otherwise. For the first-period crossover diagnostic, each between-participant contrast is labelled <code>holds</code> if its oriented 95% Welch interval lies wholly on the claimed side of zero, <code>does_not_hold</code> if wholly on the opposite side, and <code>indeterminate</code> otherwise, reported beside sign agreement with, and interval containment of, the paired crossover estimate on the participant scale. <!-- allow-num: 1, 4, 5, 99.5% --></p>
 <p>Each check leg requires all constituent cells (<code>cell_logic: all</code>), taking its weakest cell rating. Only core legs drive overall focal ratings, using the first matching rule: no feasible core leg yields Untested; any correction rated <code>does_not_hold</code> yields Not supported; any equally defensible core leg rated <code>does_not_hold</code> yields Fragile; any correction rated <code>indeterminate</code> (or every core leg <code>indeterminate</code>) yields Indeterminate; any remaining non-holding core leg or any unresolved threat yields Qualified; otherwise Robust. Because every focal hypothesis carries untestable design threats, none could exceed Qualified.</p>
 <p><a href="#stbl-crosswalk" class="quarto-xref">Table S 2</a> links the plain-English check names used in main-text Table 1 to internal check, claim, and choice identifiers alongside standing, estimand relation, role, and blinding status. <a href="#stbl-summary" class="quarto-xref">Table S 3</a> gives the formal claim-level scorecard, <a href="#stbl-claims" class="quarto-xref">Table S 4</a> lists the focal claims verbatim with source pages and combination logic, <a href="#stbl-checks" class="quarto-xref">Table S 5</a> gives full check specifications, and <a href="#stbl-choices" class="quarto-xref">Table S 6</a> records methodological positions on contested original choices before and after viewing results.</p>
 <div id="stbl-lock" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2618,7 +2620,7 @@ Table S 3: Formal claim-level scorecard: computational reproduction within tole
 <div id="stbl-claims" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 4: Focal claims, verbatim source locations, and combination logic.
+Table S 4: Focal claims verbatim from the original article, operational interpretations, source pages, and combination logic.
 </figcaption>
 <div aria-describedby="stbl-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -2626,14 +2628,16 @@ Table S 4: Focal claims, verbatim source locations, and combination logic.
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 0%">
-<col style="width: 35%">
+<col style="width: 22%">
+<col style="width: 27%">
 <col style="width: 1%">
-<col style="width: 62%">
+<col style="width: 48%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Claim</th>
-<th style="text-align: left;">What was claimed</th>
+<th style="text-align: left;">Verbatim claim (original article)</th>
+<th style="text-align: left;">Operational interpretation</th>
 <th style="text-align: left;">Location</th>
 <th style="text-align: left;">How its parts combine</th>
 </tr>
@@ -2641,24 +2645,28 @@ Table S 4: Focal claims, verbatim source locations, and combination logic.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">C1</td>
+<td style="text-align: left;">“In both experiments, music decreased mind-wandering and increased task-focus.”</td>
 <td style="text-align: left;">Listening to self-selected music during the vigilance task reduced mind-wandering reports and increased task-focus reports, in both experiments.</td>
 <td style="text-align: left;">p. 1</td>
 <td style="text-align: left;">Holds if all four cells {mind-wandering, task-focus} x {Experiment 1, Experiment 2} show the stated direction (fewer mind-wandering and more task-focus reports with music).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C2</td>
+<td style="text-align: left;">“Unlike in previous laboratory studies, in both experiments music also led to faster reaction times while increasing low-arousal external-distraction states.”</td>
 <td style="text-align: left;">With music, go-trial reaction times were faster and external-distraction reports more frequent, in both experiments, and external-distraction states were linked to lower self-rated alertness than task-focus states.</td>
 <td style="text-align: left;">p. 1</td>
 <td style="text-align: left;">Holds if reaction time is lower and external distraction more frequent with music in both experiments (four cells, under core checks), and external-distraction probes carry lower alertness ratings than task-focus probes in each experiment (two qualifier cells, under no core check: no memo found a threat that could plausibly move contrasts with |t| of 23 to 26; the wording is examined by the separate check T1-07).</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C3</td>
+<td style="text-align: left;">“Importantly, mood and arousal increased with music and were shown to mediate its effects on reaction time and for the first time attentional state, both separately and together.”</td>
 <td style="text-align: left;">Music raised mood and self-rated alertness, and each separately mediated music’s effects on the balance of mind-wandering versus task-focus, the balance of mind-wandering versus external distraction, and reaction time, in both experiments.</td>
 <td style="text-align: left;">p. 1</td>
 <td style="text-align: left;">Holds if mood and alertness are higher with music in both experiments (four cells) and all 12 simple indirect effects (2 mediators x 3 outcomes x 2 experiments) lie in the claimed direction with a 95% interval excluding zero.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C4</td>
+<td style="text-align: left;">“Serial mediation effects were mostly confined to models where mood was entered first and arousal second and were consistent with the mood-arousal account of the impact of background music listening.”</td>
 <td style="text-align: left;">Mood and alertness together serially mediated music’s effects, with the serial effects mostly confined to models in which mood was entered first and alertness second.</td>
 <td style="text-align: left;">p. 1</td>
 <td style="text-align: left;">Holds if all six mood-first serial indirect effects (3 outcomes x 2 experiments) lie in the claimed direction with a 95% interval excluding zero (under core checks), and the arousal-first serial effects are mostly not distinguishable from zero (an absence statement with no defensible margin: untested, examined only by the separate check T1-05).</td>
@@ -2791,7 +2799,7 @@ Table S 5: Full specification of registered checks, standing, estimand relation
 <div id="stbl-choices" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-choices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 6: Positions on contested original choices before and after results.
+Table S 6: Positions on contested original choices before and after results, scoped to the documented and reconstructed procedures.
 </figcaption>
 <div aria-describedby="stbl-choices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -2800,11 +2808,11 @@ Table S 6: Positions on contested original choices before and after results.
 <colgroup>
 <col style="width: 0%">
 <col style="width: 9%">
-<col style="width: 25%">
+<col style="width: 24%">
 <col style="width: 0%">
 <col style="width: 1%">
 <col style="width: 1%">
-<col style="width: 60%">
+<col style="width: 61%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -2825,7 +2833,7 @@ Table S 6: Positions on contested original choices before and after results.
 <td style="text-align: left;">C1, C2, C3</td>
 <td style="text-align: left;">Inferior</td>
 <td style="text-align: left;">Inferior</td>
-<td style="text-align: left;">Because music is manipulated within participants across repeated probes and trials, omitting a by-participant random slope for music treats repeated observations from one exposure as independent replications and inflates false-positive rates whenever treatment effects vary across people (Barr et al., 2013; Schielzeth &amp; Forstmeier, 2009). Reproduction confirms that the printed binary degrees of freedom and standard errors match random-intercept-only fits, and although the printed Gaussian degrees of freedom and standard errors differ modestly from REML intercept-only fits, they remain an order of magnitude above random-slope degrees of freedom and far below random-slope standard errors, confirming that by-participant treatment slopes were not modelled.</td>
+<td style="text-align: left;">Methodological judgement scoped to the random-effects structure stated in the Methods and reconstructed here: because music is manipulated within participants across repeated probes and trials, omitting a by-participant random slope for music treats repeated observations from one exposure as independent replications and inflates false-positive rates whenever treatment effects vary across people <span class="citation" data-cites="barr2013 schielzeth2009">(<a href="#ref-barr2013" role="doc-biblioref">Barr et al., 2013</a>; <a href="#ref-schielzeth2009" role="doc-biblioref">Schielzeth &amp; Forstmeier, 2009</a>)</span>. Without released scripts, reproduction does not identify the authors’ exact covariance settings: printed binary degrees of freedom (6358 and 4618) exceed both random-intercept reconstructions (6,252 and 4,541), PQL and REML standard errors differ from print, and Gaussian probability-scale standard errors are not directly comparable to logit standard errors (Table S9).</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">B2</td>
@@ -2834,7 +2842,7 @@ Table S 6: Positions on contested original choices before and after results.
 <td style="text-align: left;">C1, C2, C3</td>
 <td style="text-align: left;">Equally defensible</td>
 <td style="text-align: left;">Equally defensible</td>
-<td style="text-align: left;">Standard two-period crossover analysis includes a fixed period term, and modelling a two-level sequence indicator as a random intercept often hits a zero variance boundary. However, the released design has near-balanced sequence counts and identical block structure in both periods, so no design asymmetry forces period adjustment by construction.</td>
+<td style="text-align: left;">Standard two-period crossover analysis includes a fixed period term <span class="citation" data-cites="senn2002">(<a href="#ref-senn2002" role="doc-biblioref">Senn, 2002</a>)</span>, and modelling a two-level sequence indicator as a random intercept often hits a zero variance boundary. However, the released design has near-balanced sequence counts and identical block structure in both periods, so no design asymmetry forces period adjustment by construction.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">B3</td>
@@ -2843,7 +2851,7 @@ Table S 6: Positions on contested original choices before and after results.
 <td style="text-align: left;">C3, C4</td>
 <td style="text-align: left;">Error</td>
 <td style="text-align: left;">Error</td>
-<td style="text-align: left;">A nonparametric bootstrap must resample independent sampling units, which in a repeated-measures crossover are participants rather than individual probes (Davison &amp; Hinkley, 1997; Field &amp; Welsh, 2007). Across the mediation models whose point estimates reproduce the paper, row-level bootstrap interval widths closely match the printed PROCESS intervals while participant resampling widens them substantially, providing no evidence that the original analysis preserved within-person clustering.</td>
+<td style="text-align: left;">Methodological judgement scoped to the row-level bootstrap procedure as reconstructed: a nonparametric bootstrap must resample independent sampling units, which in a repeated-measures crossover are participants rather than individual probes <span class="citation" data-cites="davison1997 field2007">(<a href="#ref-davison1997" role="doc-biblioref">Davison &amp; Hinkley, 1997</a>; <a href="#ref-field2007" role="doc-biblioref">Field &amp; Welsh, 2007</a>)</span>. Because the published article reports 5,000 PROCESS bootstrap draws without naming the resampling unit (pp. 12–14), the exact original resampling code cannot be verified; on reproducible targets, row-level widths closely resemble printed widths while participant resampling widens them two- to threefold, offering no evidence of participant-level resampling.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">B4</td>
@@ -2852,7 +2860,7 @@ Table S 6: Positions on contested original choices before and after results.
 <td style="text-align: left;">C3, C4</td>
 <td style="text-align: left;">Equally defensible</td>
 <td style="text-align: left;">Equally defensible</td>
-<td style="text-align: left;">Pooled single-level paths conflate within-person and between-person associations when exposure varies strictly within person, which motivates within-person decomposition (Zhang et al., 2009; Preacher et al., 2010). Nonetheless, the paper does not commit formally to a multilevel estimand, participant means in small outcome-selected subsets are noisy, and splitting predictors inside a pooled logistic regression is only an approximation for binary outcomes.</td>
+<td style="text-align: left;">Pooled single-level paths conflate within-person and between-person associations when exposure varies strictly within person, motivating within-person decomposition <span class="citation" data-cites="zhang2009 preacher2010">(<a href="#ref-preacher2010" role="doc-biblioref">Preacher et al., 2010</a>; <a href="#ref-zhang2009" role="doc-biblioref">Zhang et al., 2009</a>)</span>. Nonetheless, the paper does not commit formally to a multilevel estimand, participant means in small outcome-selected subsets are noisy, and splitting predictors inside a pooled logistic regression is only an approximation for binary outcomes.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">B5</td>
@@ -2861,7 +2869,7 @@ Table S 6: Positions on contested original choices before and after results.
 <td style="text-align: left;">C4, C3</td>
 <td style="text-align: left;">Inferior</td>
 <td style="text-align: left;">Inferior</td>
-<td style="text-align: left;">Inferring mediator order by counting which of two algebraically equivalent concurrent serial models yields intervals excluding zero relies on a difference in statistical significance without testing the contrast between orders (Gelman &amp; Stern, 2006) and leaves five of six reverse-order estimates unprinted. No measured temporal order between mood and alertness exists in the design, where alertness was actually rated before mood at each probe.</td>
+<td style="text-align: left;">Inferring mediator order by counting which of two algebraically equivalent concurrent serial models yields intervals excluding zero relies on a difference in statistical significance without testing the contrast between orders <span class="citation" data-cites="gelman2006">(<a href="#ref-gelman2006" role="doc-biblioref">Gelman &amp; Stern, 2006</a>)</span> and leaves five of six reverse-order estimates unprinted (pp. 13–14). No measured temporal order between mood and alertness exists in the design, where alertness was rated before mood at each probe.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">B6</td>
@@ -2870,7 +2878,7 @@ Table S 6: Positions on contested original choices before and after results.
 <td style="text-align: left;">C2</td>
 <td style="text-align: left;">Equally defensible</td>
 <td style="text-align: left;">Equally defensible</td>
-<td style="text-align: left;">Using the arithmetic mean of go-trial reaction times within fixed bounds is a standard summary if multi-second pauses represent genuine lapses, whereas capping, tighter ceilings, log reaction time, and response speed (Basner &amp; Dinges, 2011) are equally defensible summaries of typical speed. No released event log clarifies whether responses above five seconds are recording artefacts or genuine lapses.</td>
+<td style="text-align: left;">Using the arithmetic mean of go-trial reaction times within fixed bounds is a standard summary if multi-second pauses represent genuine lapses, whereas capping, tighter ceilings, log reaction time, and response speed <span class="citation" data-cites="basner2011">(<a href="#ref-basner2011" role="doc-biblioref">Basner &amp; Dinges, 2011</a>)</span> are equally defensible summaries of typical speed. No released event log clarifies whether responses above five seconds are recording artefacts or genuine lapses.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">B7</td>
@@ -2891,7 +2899,7 @@ Table S 6: Positions on contested original choices before and after results.
 </section>
 <section id="sec-supp-concordance" class="level1 unnumbered">
 <h1 class="unnumbered">B. Sample Flow and Value-by-Value Concordance</h1>
-<p>No original analysis scripts were released by <span class="citation" data-cites="kiss2024">Kiss &amp; Linnell (<a href="#ref-kiss2024" role="doc-biblioref">2024b</a>)</span>, so computational reproduction operated in Methods-based reconstruction mode (<code>anchor_mode: methods_recode</code>; <code>original_lang: none</code>). All 130 focal targets across both experiments were computable from the two public trial workbooks (<code>Raw data.xlsx</code> for Experiments 1 and 2); zero targets depended on restricted or exempted datasets (<code>reproduction_scope: full</code>). Two independent clean-room reconstructions were developed from the Methods prose and schema before inspecting target values: the primary recode used Gaussian restricted maximum likelihood for all mixed models and row-level bootstrap PROCESS equivalents, whereas the independent recode used logit penalised quasi-likelihood (<code>MASS::glmmPQL</code>) for binary attentional-state models and the same Gaussian mixed and PROCESS models for continuous and mediation outcomes. Both included the within-condition time-on-task covariate mentioned on pages 3 and 8. <!-- allow-num: 1, 2, 3, 8 --></p>
+<p>No original analysis scripts were released by <span class="citation" data-cites="kiss2024">Kiss &amp; Linnell (<a href="#ref-kiss2024" role="doc-biblioref">2024b</a>)</span>, so computational reproduction operated in Methods-based reconstruction mode (<code>anchor_mode: methods_recode</code>; <code>original_lang: none</code>). All 130 focal targets across both experiments were computable from the two public trial workbooks (<code>Raw data.xlsx</code> for Experiments 1 and 2; <span class="citation" data-cites="kiss2024data">Kiss (<a href="#ref-kiss2024data" role="doc-biblioref">2024</a>)</span>); zero targets depended on restricted or exempted datasets (<code>reproduction_scope: full</code>). Two independent clean-room reconstructions were developed from the Methods prose and schema before inspecting target values: the primary recode used Gaussian restricted maximum likelihood for all mixed models and row-level bootstrap PROCESS equivalents <span class="citation" data-cites="hayes2022">(<a href="#ref-hayes2022" role="doc-biblioref">Hayes, 2022</a>)</span>, whereas the independent recode used logit penalised quasi-likelihood (<code>MASS::glmmPQL</code>) for binary attentional-state models and the same Gaussian mixed and PROCESS models for continuous and mediation outcomes. Both included the within-condition time-on-task covariate mentioned on pages 3 and 8. <!-- allow-num: 1, 2, 3, 8 --></p>
 <p>Concordance against the printed article separates exact matches at printed precision (within <span class="math inline">\(\pm 0.5\)</span> of the last printed decimal place) from exact matches within stochastic tolerance (printed rounding plus <span class="math inline">\(3 \times \text{MCSE}\)</span> for 5,000-draw bootstrap limits). A minor deviation lies outside that allowance with matching sign and inferential conclusion within the larger of 5% or one printed unit; larger shifts or sign conflicts are classified as material discrepancies. Between the two reconstructions, deterministic closed-form estimators agree within <span class="math inline">\(\max(10^{-10}, 10^{-8}\max(|a|, |b|))\)</span>, iterative or optimiser fits within <span class="math inline">\(\max(10^{-3}|a|, 0.01\,\text{SE})\)</span>, and stochastic limits within <span class="math inline">\(3\sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}\)</span>. Convergence diagnostics are tracked separately from numerical closeness; zero targets failed convergence diagnostics (0 diagnostic flags in both reconstructions). <a href="#stbl-sample-flow" class="quarto-xref">Table S 7</a> details sample counts from raw rows to fitted mediation subsets, <a href="#stbl-concordance-summary" class="quarto-xref">Table S 8</a> summarises agreement counts, and <a href="#stbl-concordance" class="quarto-xref">Table S 9</a> lists every target value against both reconstructions. <!-- allow-num: 0.5, 3, 5,000, 5%, 5, 10, -10, -8, -3, 8, 1, 0.01, 2 --></p>
 <div id="stbl-sample-flow" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
@@ -4266,33 +4274,39 @@ Table S 9: Value-by-value concordance of reported statistics against both Metho
 </section>
 <section id="sec-supp-results" class="level1 unnumbered">
 <h1 class="unnumbered">C. Full Results and Operational Specifications of Registered Checks</h1>
-<p><a href="#stbl-tier1" class="quarto-xref">Table S 10</a> presents every comparison in every registered check (<code>T1-01</code> through <code>T1-09</code>), alongside the computed or pre-registered judgement label. <a href="#stbl-order-contrasts" class="quarto-xref">Table S 11</a> reports the paired mood-first minus alertness-first serial contrasts (row bootstrap, pooled participant bootstrap, and within-person participant bootstrap) beside the arousal-first serial indirect effects (<code>T1-05</code> Family a). <a href="#stbl-ed-alertness" class="quarto-xref">Table S 12</a> reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (<code>T1-07</code>). <!-- allow-num: 1, 5 --></p>
-<p>All analyses executed in R 4.6.1 with pinned packages (<code>env/packages.json</code>). Bootstrap resampling used <code>Mersenne-Twister</code>, <code>Inversion</code>, and <code>Rejection</code>, with index matrices pre-generated serially before parallel fitting (participant seeds 20260601 and 20260602; row seeds 20260611–20260613 and 20260621–20260623; 5,000 draws; 95% type-7 percentile limits). Every mixed model in <code>T1-01</code>, <code>T1-02</code>, and <code>T1-06</code> passed its convergence gate on the first optimiser (<code>bobyqa</code>); the uncorrelated-slope fallback <code>F1</code> in <code>T1-01</code> was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept <code>(1 | order)</code> in <code>e2_mw</code>, <code>e1_ed</code>, <code>e1_mood</code>, <code>e1_arousal</code>, and baseline <code>e2_rt</code>. Every path model in <code>T1-03</code>, <code>T1-04</code>, <code>T1-05</code>, and <code>T1-09</code> recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via <code>seed + 100</code> whenever a voting cell’s nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in <code>T1-09</code> triggered extension (<code>e2_arousal_rt</code> initial 5,000-draw lower limit 0.0878 versus 0.2570), yielding 7.10, 95% CI [0.32, 15.96] ms at 20,000 draws. Under the sparse-level count rule in <code>T1-09</code>, only <code>e2_arousal_mwed</code> required merging (rating level 5 merged into level 4). In <code>T1-06</code>, log reaction time and response speed (<code>1,000/RT</code>) were mapped onto milliseconds using exact monotone transforms anchored at each experiment’s music-absent geometric mean (485.38 and 492.00 ms) and harmonic mean (457.37 and 466.02 ms). In <code>T1-01</code>, the non-voting leave-one-participant-out jackknife confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction ([0.057, 0.824]). In <code>T1-02</code>, companion models combining by-participant random music slopes with the fixed period term matched <code>T1-01</code> across every outcome (e.g., Experiment 1 task-focus 0.290, 95% CI [−0.061, 0.640]). <!-- allow-num: 5,000, 7, 20,000, 100, 2, 5, 4, 1,000, 1 --></p>
+<p>Registered checks compare against explicit baselines that differ from Section B’s timed reconstructions. For mixed-model checks (<code>T1-01</code>, <code>T1-02</code>, <code>T1-06</code>), the registered baseline omits time-on-task and codes <code>absent = 1</code> for music absent and <code>0</code> for music present: binary attentional states (<code>MW</code>, <code>TF</code>, <code>ED</code>, each state versus all others across all probes) use <code>lme4::glmer(y ~ absent + (1 | ID) + (1 | order), family = binomial(&quot;logit&quot;), nAGQ = 1)</code> with Wald 95% intervals (<code>estimate ± 1.96 SE</code>), continuous outcomes (go-trial reaction time in 100–5,000 ms, mood, alertness) use <code>lmerTest::lmer(y ~ absent + (1 | ID) + (1 | order), REML = TRUE)</code> with Satterthwaite <em>t</em> 95% intervals, and the state-alertness qualifier uses <code>lmerTest::lmer(arousal ~ state + (1 | ID), REML = TRUE)</code> with task-focus as reference. For path checks (<code>T1-03</code>, <code>T1-04</code>, <code>T1-05</code>, <code>T1-09</code>), <code>X = 1</code> denotes music present and <code>0</code> absent, mediators enter as raw 1–5 ratings (simple PROCESS model 4: <code>M ~ X</code> by OLS and <code>Y ~ X + M</code>; serial model 6: <code>M1 ~ X</code>, <code>M2 ~ X + M1</code>, <code>Y ~ X + M1 + M2</code>), and outcome subsets restrict to probes reporting mind-wandering or task-focus (<code>1 = TF</code>, <code>0 = MW</code>, logistic <code>stats::glm</code> with <code>epsilon = 1e-8</code>, <code>maxit = 25</code>, refitted at <code>maxit = 100</code> if needed), probes reporting mind-wandering or external distraction (<code>1 = ED</code>, <code>0 = MW</code>, logistic), or valid go-trial probes with RT in 100–5,000 ms (OLS in milliseconds). Every exported estimate in <a href="#stbl-tier1" class="quarto-xref">Table S 10</a> is oriented so the claimed direction is positive. <!-- allow-num: 1, 0, 1.96, 100, 5,000, 5, 4, 6, 8, 25, 10, -8 --></p>
+<p>In <code>T1-05</code>, lagged families use consecutive within-block probe pairs (<span class="math inline">\(k - 1, k\)</span>; up to 50 pairs per participant, never spanning block breaks). Cross-lagged rating models (Family b) centre each rating on the participant’s all-probe mean, divide by the experiment’s pooled within-person SD, and regress rating <span class="math inline">\(k\)</span> on both ratings at <span class="math inline">\(k - 1\)</span>, <code>X</code>, and <code>period</code>. Forward and reverse lag models (Family c) use participant-mean-centred ratings; forward models regress outcome at probe <span class="math inline">\(k\)</span> on rating at <span class="math inline">\(k - 1\)</span>, the prior probe’s four-level state (or prior RT for RT models), <code>X</code>, and <code>period</code> on pairs whose probe <span class="math inline">\(k\)</span> falls in the outcome subset, while reverse OLS models regress rating at <span class="math inline">\(k\)</span> on outcome at <span class="math inline">\(k - 1\)</span>, rating at <span class="math inline">\(k - 1\)</span>, <code>X</code>, and <code>period</code> on pairs whose probe <span class="math inline">\(k - 1\)</span> falls in the outcome subset. In <code>T1-06</code>, oriented log-RT coefficients <span class="math inline">\(\theta\)</span> map onto millisecond shortening via <span class="math inline">\(G_0(1 - e^{-\theta})\)</span> at each experiment’s music-absent geometric mean <span class="math inline">\(G_0\)</span> (485.38 and 492.00 ms), and oriented response-speed (<code>1,000/RT</code>) coefficients <span class="math inline">\(\theta\)</span> map via <span class="math inline">\(H_0 - 1,000/(1,000/H_0 + \theta)\)</span> at the music-absent harmonic mean <span class="math inline">\(H_0\)</span> (457.37 and 466.02 ms). In <code>T1-09</code>, before fitting each cell, any rating level with fewer than 50 rows (or, for binary outcomes, fewer than 10 rows in either outcome class) is merged iteratively with the adjacent level towards the scale midpoint (3), with merges fixed from the full sample across bootstrap draws. <!-- allow-num: 1, 50, 1,000, 10, 3 --></p>
+<p>Diagnostic qualification gates govern eligibility across every check. Mixed models (<code>G-MM</code>) require optimiser return code 0, no <code>lme4</code> convergence warning beyond a singular-fit message, finite coefficients, a positive finite SE, and (for Gaussian models) positive finite Satterthwaite df, attempted in locked sequence <code>bobyqa</code> (<code>maxfun = 2e5</code>), <code>nloptwrap</code>, and <code>Nelder_Mead</code> (<code>maxfun = 5e5</code>); singular fits are valid and reported with variance components, whereas failing all three optimisers triggers uncorrelated-slope fallback <code>F1</code> in <code>T1-01</code> or marks the cell infeasible (<code>failed_diagnostics</code>). Path models (<code>G-PATH</code>) require both <code>X</code> levels, both binary outcome classes, full rank, converged logistic fits, no fitted probability numerically 0 or 1, and finite coefficients in the full sample and per draw; invalid bootstrap draws are dropped and counted (never redrawn), and more than 1% invalid renders a cell infeasible. <!-- allow-num: 0, 1, 1%, 2, 5 --></p>
+<p>All analyses executed in R 4.6.1 with pinned packages (<code>env/packages.json</code>). Bootstrap resampling used <code>Mersenne-Twister</code>, <code>Inversion</code>, and <code>Rejection</code>, with index matrices pre-generated serially before parallel fitting (participant seeds 20260601 and 20260602; row seeds 20260611–20260613 and 20260621–20260623; 5,000 draws; 95% type-7 percentile limits). Every mixed model in <code>T1-01</code>, <code>T1-02</code>, and <code>T1-06</code> passed <code>G-MM</code> on the first optimiser (<code>bobyqa</code>); fallback <code>F1</code> was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept <code>(1 | order)</code> in <code>e2_mw</code>, <code>e1_ed</code>, <code>e1_mood</code>, <code>e1_arousal</code>, and baseline <code>e2_rt</code>. Every path model in <code>T1-03</code>, <code>T1-04</code>, <code>T1-05</code>, and <code>T1-09</code> recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via <code>seed + 100</code> whenever a voting cell’s nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in <code>T1-09</code> triggered extension (<code>e2_arousal_rt</code> initial 5,000-draw lower limit 0.0878 versus 0.2570), yielding 7.10, 95% CI [0.32, 15.96] ms at 20,000 draws. Under the sparse-level count rule in <code>T1-09</code>, only <code>e2_arousal_mwed</code> required merging (rating level 5 merged into level 4). <!-- allow-num: 5,000, 7, 20,000, 100, 1, 2, 5, 4 --></p>
+<p>Across non-voting cross-checks, <code>T1-01</code> leave-one-participant-out jackknives confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction ([0.057, 0.824]). In <code>T1-03</code>, leave-one-participant-out jackknife intervals agreed with participant-bootstrap zero exclusion on 17 of 18 path cells; the sole exception was Experiment 1 alertness to reaction time, where the jackknife interval crossed zero ([−0.76, 11.36] ms) whereas the participant-bootstrap interval excluded zero ([0.53, 12.53] ms). In <code>T1-02</code>, non-voting companion models combining by-participant random music slopes with the fixed period term yielded point estimates close to <code>T1-01</code> across all twelve outcomes and matched its zero-exclusion pattern on 11 of twelve; the sole boundary shift occurred for Experiment 1 external distraction (0.356, 95% CI [0.008, 0.704] versus 0.348, 95% CI [−0.0002, 0.697] in <code>T1-01</code>), reinforcing how borderline that contrast is without overriding the primary analysis. <!-- allow-num: 1, 2 --></p>
+<p><a href="#stbl-tier1" class="quarto-xref">Table S 10</a> presents every scored comparison across <code>T1-01</code> through <code>T1-09</code> with explicit units, interval levels, family-matched comparators (distinguishing the row-bootstrap scoring benchmark from the participant-pooled comparator in <code>T1-04</code> and <code>T1-09</code>, showing matched total external distraction for <code>T1-07</code>, and showing the paired participant-scale crossover contrast for <code>T1-08</code>), companion diagnostics, and labels. <a href="#stbl-order-contrasts" class="quarto-xref">Table S 11</a> reports the paired serial-order contrasts beside the arousal-first serial indirect effects (<code>T1-05</code> Family a), <a href="#stbl-ed-alertness" class="quarto-xref">Table S 12</a> reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (<code>T1-07</code>), <a href="#stbl-t102-companions" class="quarto-xref">Table S 13</a> reports the full period, sequence-specific, and combined slope-plus-period companion fits (<code>T1-02</code>), and <a href="#stbl-companion-index" class="quarto-xref">Table S 14</a> indexes all registered companion and descriptive arrays stored in the saved JSON outputs. <!-- allow-num: 1, 5 --></p>
 <div id="stbl-tier1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 10: Complete comparison table for every cell in every registered check (T1-01 through T1-09).
+Table S 10: Complete comparison table for every scored cell in every registered check (T1-01 through T1-09), oriented so the claimed direction is positive, with family-matched comparators, units, interval levels, companion diagnostics, and verdict labels.
 </figcaption>
 <div aria-describedby="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 7%">
-<col style="width: 17%">
-<col style="width: 19%">
-<col style="width: 20%">
-<col style="width: 7%">
+<col style="width: 4%">
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 29%">
+<col style="width: 10%">
 <col style="width: 18%">
-<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 4%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Check</th>
 <th style="text-align: left;">Comparison</th>
-<th style="text-align: left;">Primary recode anchor</th>
+<th style="text-align: left;">Unit (CI)</th>
+<th style="text-align: left;">Comparator</th>
 <th style="text-align: left;">Alternative</th>
-<th style="text-align: left;">Evidence</th>
+<th style="text-align: left;">Companion / Diagnostic</th>
 <th style="text-align: left;">Label</th>
 <th style="text-align: left;">Basis</th>
 </tr>
@@ -4301,1116 +4315,1240 @@ Table S 10: Complete comparison table for every cell in every registered check 
 <tr class="odd">
 <td style="text-align: left;">T1-01-C1</td>
 <td style="text-align: left;">e1 mw</td>
-<td style="text-align: left;">0.41 [0.28, 0.53]</td>
-<td style="text-align: left;">0.80 [0.39, 1.21]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.408 [0.283, 0.533]</td>
+<td style="text-align: left;">0.800 [0.387, 1.212]</td>
+<td style="text-align: left;">JK CI [0.077, 0.739]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-01-C1</td>
 <td style="text-align: left;">e1 tf</td>
-<td style="text-align: left;">0.19 [0.08, 0.31]</td>
-<td style="text-align: left;">0.28 [−0.07, 0.64]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.194 [0.080, 0.309]</td>
+<td style="text-align: left;">0.284 [−0.070, 0.637]</td>
+<td style="text-align: left;">JK CI [−0.101, 0.490]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-01-C1</td>
 <td style="text-align: left;">e2 mw</td>
-<td style="text-align: left;">0.74 [0.58, 0.90]</td>
-<td style="text-align: left;">0.86 [0.43, 1.29]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.740 [0.583, 0.898]</td>
+<td style="text-align: left;">0.860 [0.429, 1.291]</td>
+<td style="text-align: left;">JK CI [0.332, 1.149]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-01-C1</td>
 <td style="text-align: left;">e2 tf</td>
-<td style="text-align: left;">0.41 [0.27, 0.54]</td>
-<td style="text-align: left;">0.42 [0.02, 0.83]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.406 [0.270, 0.543]</td>
+<td style="text-align: left;">0.423 [0.021, 0.825]</td>
+<td style="text-align: left;">JK CI [0.035, 0.777]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-01-C2</td>
 <td style="text-align: left;">e1 rt</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.57 [1.40, 13.74]</td>
 <td style="text-align: left;">7.34 [−23.04, 37.73]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">JK CI [−21.16, 36.30]; 1-del. flip</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-01-C2</td>
 <td style="text-align: left;">e1 ed</td>
-<td style="text-align: left;">0.44 [0.29, 0.59]</td>
-<td style="text-align: left;">0.35 [0.00, 0.70]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.441 [0.290, 0.591]</td>
+<td style="text-align: left;">0.348 [0.000, 0.697]</td>
+<td style="text-align: left;">JK CI [0.057, 0.824]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-01-C2</td>
 <td style="text-align: left;">e2 rt</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.45 [1.29, 13.62]</td>
 <td style="text-align: left;">7.49 [−15.68, 30.67]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">JK CI [−15.70, 30.61]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-01-C2</td>
 <td style="text-align: left;">e2 ed</td>
-<td style="text-align: left;">0.27 [0.11, 0.43]</td>
-<td style="text-align: left;">0.13 [−0.33, 0.60]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.273 [0.113, 0.434]</td>
+<td style="text-align: left;">0.135 [−0.333, 0.602]</td>
+<td style="text-align: left;">JK CI [−0.130, 0.677]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">e1 mood</td>
-<td style="text-align: left;">0.48 [0.44, 0.51]</td>
-<td style="text-align: left;">0.48 [0.33, 0.62]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">No-time base: 0.476 [0.440, 0.512]</td>
+<td style="text-align: left;">0.476 [0.332, 0.620]</td>
+<td style="text-align: left;">JK CI [0.332, 0.620]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">e1 arousal</td>
-<td style="text-align: left;">0.19 [0.15, 0.22]</td>
-<td style="text-align: left;">0.19 [0.06, 0.32]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">No-time base: 0.185 [0.146, 0.225]</td>
+<td style="text-align: left;">0.185 [0.055, 0.315]</td>
+<td style="text-align: left;">JK CI [0.055, 0.315]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">e2 mood</td>
-<td style="text-align: left;">0.42 [0.38, 0.45]</td>
-<td style="text-align: left;">0.42 [0.26, 0.57]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">No-time base: 0.415 [0.377, 0.453]</td>
+<td style="text-align: left;">0.415 [0.259, 0.572]</td>
+<td style="text-align: left;">JK CI [0.259, 0.572]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-01-C3</td>
 <td style="text-align: left;">e2 arousal</td>
-<td style="text-align: left;">0.20 [0.16, 0.25]</td>
-<td style="text-align: left;">0.20 [0.07, 0.33]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">No-time base: 0.201 [0.157, 0.245]</td>
+<td style="text-align: left;">0.201 [0.070, 0.332]</td>
+<td style="text-align: left;">JK CI [0.070, 0.332]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02-C1</td>
 <td style="text-align: left;">e1 mw</td>
-<td style="text-align: left;">0.41 [0.28, 0.53]</td>
-<td style="text-align: left;">0.40 [0.27, 0.53]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.408 [0.283, 0.533]</td>
+<td style="text-align: left;">0.400 [0.274, 0.525]</td>
+<td style="text-align: left;">Period 0.266 [0.141, 0.392]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02-C1</td>
 <td style="text-align: left;">e1 tf</td>
-<td style="text-align: left;">0.19 [0.08, 0.31]</td>
-<td style="text-align: left;">0.19 [0.08, 0.31]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.194 [0.080, 0.309]</td>
+<td style="text-align: left;">0.194 [0.080, 0.308]</td>
+<td style="text-align: left;">Period −0.153 [−0.268, −0.039]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02-C1</td>
 <td style="text-align: left;">e2 mw</td>
-<td style="text-align: left;">0.74 [0.58, 0.90]</td>
-<td style="text-align: left;">0.74 [0.58, 0.90]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.740 [0.583, 0.898]</td>
+<td style="text-align: left;">0.741 [0.583, 0.898]</td>
+<td style="text-align: left;">Period 0.038 [−0.119, 0.195]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02-C1</td>
 <td style="text-align: left;">e2 tf</td>
-<td style="text-align: left;">0.41 [0.27, 0.54]</td>
-<td style="text-align: left;">0.40 [0.27, 0.54]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.406 [0.270, 0.543]</td>
+<td style="text-align: left;">0.405 [0.268, 0.541]</td>
+<td style="text-align: left;">Period −0.060 [−0.197, 0.076]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02-C2</td>
 <td style="text-align: left;">e1 rt</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.57 [1.40, 13.74]</td>
 <td style="text-align: left;">8.03 [1.86, 14.21]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Period 12.46 [6.29, 18.63]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02-C2</td>
 <td style="text-align: left;">e1 ed</td>
-<td style="text-align: left;">0.44 [0.29, 0.59]</td>
-<td style="text-align: left;">0.44 [0.29, 0.59]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.441 [0.290, 0.591]</td>
+<td style="text-align: left;">0.439 [0.289, 0.589]</td>
+<td style="text-align: left;">Period −0.061 [−0.212, 0.089]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02-C2</td>
 <td style="text-align: left;">e2 rt</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.45 [1.29, 13.62]</td>
 <td style="text-align: left;">7.80 [1.64, 13.96]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Period 23.77 [17.61, 29.93]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02-C2</td>
 <td style="text-align: left;">e2 ed</td>
-<td style="text-align: left;">0.27 [0.11, 0.43]</td>
-<td style="text-align: left;">0.29 [0.13, 0.46]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">No-time base: 0.273 [0.113, 0.434]</td>
+<td style="text-align: left;">0.292 [0.129, 0.456]</td>
+<td style="text-align: left;">Period 0.105 [−0.058, 0.269]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02-C3</td>
 <td style="text-align: left;">e1 mood</td>
-<td style="text-align: left;">0.48 [0.44, 0.51]</td>
-<td style="text-align: left;">0.48 [0.44, 0.51]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">No-time base: 0.476 [0.440, 0.512]</td>
+<td style="text-align: left;">0.476 [0.440, 0.512]</td>
+<td style="text-align: left;">Period −0.005 [−0.041, 0.031]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02-C3</td>
 <td style="text-align: left;">e1 arousal</td>
-<td style="text-align: left;">0.19 [0.15, 0.22]</td>
-<td style="text-align: left;">0.19 [0.15, 0.23]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">No-time base: 0.185 [0.146, 0.225]</td>
+<td style="text-align: left;">0.188 [0.148, 0.227]</td>
+<td style="text-align: left;">Period −0.068 [−0.108, −0.029]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-02-C3</td>
 <td style="text-align: left;">e2 mood</td>
-<td style="text-align: left;">0.42 [0.38, 0.45]</td>
-<td style="text-align: left;">0.41 [0.38, 0.45]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">No-time base: 0.415 [0.377, 0.453]</td>
+<td style="text-align: left;">0.414 [0.376, 0.452]</td>
+<td style="text-align: left;">Period 0.079 [0.041, 0.117]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02-C3</td>
 <td style="text-align: left;">e2 arousal</td>
-<td style="text-align: left;">0.20 [0.16, 0.25]</td>
-<td style="text-align: left;">0.20 [0.16, 0.24]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">No-time base: 0.201 [0.157, 0.245]</td>
+<td style="text-align: left;">0.201 [0.156, 0.245]</td>
+<td style="text-align: left;">Period 0.020 [−0.024, 0.064]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e1 mood mwtf</td>
-<td style="text-align: left;">0.18 [0.15, 0.21]</td>
-<td style="text-align: left;">0.18 [0.10, 0.28]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.178 [0.145, 0.214]</td>
+<td style="text-align: left;">0.178 [0.098, 0.280]</td>
+<td style="text-align: left;">JK CI [0.088, 0.268]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e1 mood mwed</td>
-<td style="text-align: left;">0.06 [0.02, 0.11]</td>
-<td style="text-align: left;">0.06 [−0.06, 0.20]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.063 [0.019, 0.111]</td>
+<td style="text-align: left;">0.063 [−0.057, 0.199]</td>
+<td style="text-align: left;">JK CI [−0.060, 0.187]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e1 mood rt</td>
-<td style="text-align: left;">10.30 [5.33, 15.67]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row boot: 10.30 [5.33, 15.67]</td>
 <td style="text-align: left;">10.30 [−3.56, 27.39]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">JK CI [−5.80, 26.40]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e1 arousal mwtf</td>
-<td style="text-align: left;">0.19 [0.12, 0.26]</td>
-<td style="text-align: left;">0.19 [0.04, 0.34]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.192 [0.124, 0.259]</td>
+<td style="text-align: left;">0.192 [0.038, 0.344]</td>
+<td style="text-align: left;">JK CI [0.043, 0.342]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e1 arousal mwed</td>
-<td style="text-align: left;">0.02 [0.01, 0.03]</td>
-<td style="text-align: left;">0.02 [−0.01, 0.07]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.018 [0.005, 0.034]</td>
+<td style="text-align: left;">0.018 [−0.011, 0.068]</td>
+<td style="text-align: left;">JK CI [−0.019, 0.055]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e1 arousal rt</td>
-<td style="text-align: left;">5.30 [3.17, 7.72]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row boot: 5.30 [3.17, 7.72]</td>
 <td style="text-align: left;">5.30 [0.53, 12.53]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">JK CI [−0.76, 11.36]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e2 mood mwtf</td>
-<td style="text-align: left;">0.29 [0.24, 0.35]</td>
-<td style="text-align: left;">0.29 [0.15, 0.47]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.293 [0.239, 0.354]</td>
+<td style="text-align: left;">0.293 [0.153, 0.465]</td>
+<td style="text-align: left;">JK CI [0.135, 0.451]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e2 mood mwed</td>
-<td style="text-align: left;">0.14 [0.08, 0.20]</td>
-<td style="text-align: left;">0.14 [−0.01, 0.32]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.138 [0.077, 0.202]</td>
+<td style="text-align: left;">0.138 [−0.012, 0.320]</td>
+<td style="text-align: left;">JK CI [−0.026, 0.302]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e2 mood rt</td>
-<td style="text-align: left;">13.33 [8.86, 18.31]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row boot: 13.33 [8.86, 18.31]</td>
 <td style="text-align: left;">13.33 [4.52, 24.46]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">JK CI [3.28, 23.39]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e2 arousal mwtf</td>
-<td style="text-align: left;">0.37 [0.26, 0.49]</td>
-<td style="text-align: left;">0.37 [0.13, 0.66]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.367 [0.258, 0.485]</td>
+<td style="text-align: left;">0.367 [0.133, 0.664]</td>
+<td style="text-align: left;">JK CI [0.105, 0.630]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e2 arousal mwed</td>
-<td style="text-align: left;">0.17 [0.12, 0.23]</td>
-<td style="text-align: left;">0.17 [0.07, 0.33]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.173 [0.119, 0.233]</td>
+<td style="text-align: left;">0.173 [0.066, 0.330]</td>
+<td style="text-align: left;">JK CI [0.043, 0.303]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C3</td>
 <td style="text-align: left;">e2 arousal rt</td>
-<td style="text-align: left;">8.70 [5.77, 12.03]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row boot: 8.70 [5.77, 12.03]</td>
 <td style="text-align: left;">8.70 [3.14, 15.92]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">JK CI [2.37, 15.02]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C4</td>
 <td style="text-align: left;">e1 ser ma mwtf</td>
-<td style="text-align: left;">0.32 [0.27, 0.37]</td>
-<td style="text-align: left;">0.32 [0.19, 0.47]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.319 [0.268, 0.374]</td>
+<td style="text-align: left;">0.319 [0.188, 0.469]</td>
+<td style="text-align: left;">JK CI [0.177, 0.462]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C4</td>
 <td style="text-align: left;">e1 ser ma mwed</td>
-<td style="text-align: left;">0.04 [0.01, 0.07]</td>
-<td style="text-align: left;">0.04 [−0.04, 0.13]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.041 [0.012, 0.070]</td>
+<td style="text-align: left;">0.041 [−0.039, 0.133]</td>
+<td style="text-align: left;">JK CI [−0.050, 0.131]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C4</td>
 <td style="text-align: left;">e1 ser ma rt</td>
-<td style="text-align: left;">8.42 [5.69, 11.45]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row boot: 8.42 [5.69, 11.45]</td>
 <td style="text-align: left;">8.42 [2.27, 15.65]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">JK CI [1.72, 15.12]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C4</td>
 <td style="text-align: left;">e2 ser ma mwtf</td>
-<td style="text-align: left;">0.43 [0.36, 0.51]</td>
-<td style="text-align: left;">0.43 [0.24, 0.70]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.429 [0.357, 0.512]</td>
+<td style="text-align: left;">0.429 [0.241, 0.705]</td>
+<td style="text-align: left;">JK CI [0.197, 0.662]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03-C4</td>
 <td style="text-align: left;">e2 ser ma mwed</td>
-<td style="text-align: left;">0.16 [0.12, 0.20]</td>
-<td style="text-align: left;">0.16 [0.07, 0.29]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row boot: 0.156 [0.118, 0.198]</td>
+<td style="text-align: left;">0.156 [0.065, 0.290]</td>
+<td style="text-align: left;">JK CI [0.043, 0.268]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-03-C4</td>
 <td style="text-align: left;">e2 ser ma rt</td>
-<td style="text-align: left;">9.74 [7.10, 12.75]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row boot: 9.74 [7.10, 12.75]</td>
 <td style="text-align: left;">9.74 [4.14, 16.72]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">JK CI [3.42, 16.06]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e1 mood mwtf</td>
-<td style="text-align: left;">0.18 [0.15, 0.21]</td>
-<td style="text-align: left;">0.16 [0.09, 0.26]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.178 [0.145, 0.214]; Part. pooled: 0.178 [0.098, 0.280]</td>
+<td style="text-align: left;">0.162 [0.087, 0.256]</td>
+<td style="text-align: left;">Between 0.199 [0.083, 0.351]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e1 mood mwed</td>
-<td style="text-align: left;">0.06 [0.02, 0.11]</td>
-<td style="text-align: left;">0.02 [−0.09, 0.11]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.063 [0.019, 0.111]; Part. pooled: 0.063 [−0.057, 0.199]</td>
+<td style="text-align: left;">0.017 [−0.091, 0.113]</td>
+<td style="text-align: left;">Between 0.099 [−0.115, 0.338]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e1 mood rt</td>
-<td style="text-align: left;">10.30 [5.33, 15.67]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 10.30 [5.33, 15.67]; Part. pooled: 10.30 [−3.56, 27.39]</td>
 <td style="text-align: left;">10.07 [2.64, 18.59]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Between 8.09 [−20.57, 40.24]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e1 arousal mwtf</td>
-<td style="text-align: left;">0.19 [0.12, 0.26]</td>
-<td style="text-align: left;">0.23 [0.07, 0.40]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.192 [0.124, 0.259]; Part. pooled: 0.192 [0.038, 0.344]</td>
+<td style="text-align: left;">0.227 [0.066, 0.404]</td>
+<td style="text-align: left;">Between 0.186 [0.057, 0.325]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e1 arousal mwed</td>
-<td style="text-align: left;">0.02 [0.01, 0.03]</td>
-<td style="text-align: left;">0.04 [0.00, 0.10]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.018 [0.005, 0.034]; Part. pooled: 0.018 [−0.011, 0.068]</td>
+<td style="text-align: left;">0.043 [0.004, 0.100]</td>
+<td style="text-align: left;">Between 0.007 [−0.054, 0.069]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e1 arousal rt</td>
-<td style="text-align: left;">5.30 [3.17, 7.72]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 5.30 [3.17, 7.72]; Part. pooled: 5.30 [0.53, 12.53]</td>
 <td style="text-align: left;">8.89 [2.63, 17.40]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Between 1.36 [−7.27, 10.93]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e2 mood mwtf</td>
-<td style="text-align: left;">0.29 [0.24, 0.35]</td>
-<td style="text-align: left;">0.19 [0.09, 0.33]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.293 [0.239, 0.354]; Part. pooled: 0.293 [0.153, 0.465]</td>
+<td style="text-align: left;">0.194 [0.092, 0.334]</td>
+<td style="text-align: left;">Between 0.420 [0.173, 0.756]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e2 mood mwed</td>
-<td style="text-align: left;">0.14 [0.08, 0.20]</td>
-<td style="text-align: left;">0.17 [0.05, 0.31]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.138 [0.077, 0.202]; Part. pooled: 0.138 [−0.012, 0.320]</td>
+<td style="text-align: left;">0.167 [0.050, 0.308]</td>
+<td style="text-align: left;">Between 0.072 [−0.259, 0.403]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e2 mood rt</td>
-<td style="text-align: left;">13.33 [8.86, 18.31]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 13.33 [8.86, 18.31]; Part. pooled: 13.33 [4.52, 24.46]</td>
 <td style="text-align: left;">14.12 [7.58, 21.73]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Between 13.06 [−2.52, 37.18]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e2 arousal mwtf</td>
-<td style="text-align: left;">0.37 [0.26, 0.49]</td>
-<td style="text-align: left;">0.41 [0.20, 0.67]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.367 [0.258, 0.485]; Part. pooled: 0.367 [0.133, 0.664]</td>
+<td style="text-align: left;">0.407 [0.200, 0.669]</td>
+<td style="text-align: left;">Between 0.405 [0.184, 0.721]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e2 arousal mwed</td>
-<td style="text-align: left;">0.17 [0.12, 0.23]</td>
-<td style="text-align: left;">0.16 [0.06, 0.29]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.173 [0.119, 0.233]; Part. pooled: 0.173 [0.066, 0.330]</td>
+<td style="text-align: left;">0.157 [0.059, 0.292]</td>
+<td style="text-align: left;">Between 0.096 [−0.039, 0.298]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C3</td>
 <td style="text-align: left;">e2 arousal rt</td>
-<td style="text-align: left;">8.70 [5.77, 12.03]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 8.70 [5.77, 12.03]; Part. pooled: 8.70 [3.14, 15.92]</td>
 <td style="text-align: left;">9.78 [4.25, 15.79]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Between 7.42 [0.17, 18.88]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C4</td>
 <td style="text-align: left;">e1 ser ma mwtf</td>
-<td style="text-align: left;">0.32 [0.27, 0.37]</td>
-<td style="text-align: left;">0.24 [0.15, 0.36]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.319 [0.268, 0.374]; Part. pooled: 0.319 [0.188, 0.469]</td>
+<td style="text-align: left;">0.242 [0.145, 0.357]</td>
+<td style="text-align: left;">Between 0.435 [0.232, 0.696]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C4</td>
 <td style="text-align: left;">e1 ser ma mwed</td>
-<td style="text-align: left;">0.04 [0.01, 0.07]</td>
-<td style="text-align: left;">0.06 [0.03, 0.11]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.041 [0.012, 0.070]; Part. pooled: 0.041 [−0.039, 0.133]</td>
+<td style="text-align: left;">0.064 [0.028, 0.109]</td>
+<td style="text-align: left;">Between −0.044 [−0.306, 0.218]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C4</td>
 <td style="text-align: left;">e1 ser ma rt</td>
-<td style="text-align: left;">8.42 [5.69, 11.45]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 8.42 [5.69, 11.45]; Part. pooled: 8.42 [2.27, 15.65]</td>
 <td style="text-align: left;">10.08 [5.69, 15.60]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Between −3.35 [−21.46, 12.71]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C4</td>
 <td style="text-align: left;">e2 ser ma mwtf</td>
-<td style="text-align: left;">0.43 [0.36, 0.51]</td>
-<td style="text-align: left;">0.27 [0.15, 0.45]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.429 [0.357, 0.512]; Part. pooled: 0.429 [0.241, 0.705]</td>
+<td style="text-align: left;">0.272 [0.151, 0.448]</td>
+<td style="text-align: left;">Between 0.638 [0.311, 1.258]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-04-C4</td>
 <td style="text-align: left;">e2 ser ma mwed</td>
-<td style="text-align: left;">0.16 [0.12, 0.20]</td>
-<td style="text-align: left;">0.14 [0.07, 0.25]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.156 [0.118, 0.198]; Part. pooled: 0.156 [0.065, 0.290]</td>
+<td style="text-align: left;">0.139 [0.066, 0.252]</td>
+<td style="text-align: left;">Between 0.153 [−0.043, 0.455]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04-C4</td>
 <td style="text-align: left;">e2 ser ma rt</td>
-<td style="text-align: left;">9.74 [7.10, 12.75]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 9.74 [7.10, 12.75]; Part. pooled: 9.74 [4.14, 16.72]</td>
 <td style="text-align: left;">7.64 [4.44, 11.52]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Between 11.72 [−4.21, 33.05]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C4</td>
 <td style="text-align: left;">e1 order mwtf</td>
-<td style="text-align: left;">0.35 [0.29, 0.41]</td>
-<td style="text-align: left;">0.35 [0.20, 0.52]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds diff. (95%)</td>
+<td style="text-align: left;">Row boot: 0.348 [0.288, 0.411]</td>
+<td style="text-align: left;">0.348 [0.200, 0.515]</td>
+<td style="text-align: left;">Within 0.251 [0.150, 0.372]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C4</td>
 <td style="text-align: left;">e1 order mwed</td>
-<td style="text-align: left;">0.04 [0.01, 0.07]</td>
-<td style="text-align: left;">0.04 [−0.05, 0.14]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds diff. (95%)</td>
+<td style="text-align: left;">Row boot: 0.038 [0.005, 0.070]</td>
+<td style="text-align: left;">0.038 [−0.053, 0.145]</td>
+<td style="text-align: left;">Within 0.069 [0.029, 0.121]</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C4</td>
 <td style="text-align: left;">e1 order rt</td>
-<td style="text-align: left;">8.05 [4.72, 11.80]</td>
+<td style="text-align: left;">ms diff. (95%)</td>
+<td style="text-align: left;">Row boot: 8.05 [4.72, 11.80]</td>
 <td style="text-align: left;">8.05 [1.31, 16.61]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Within 10.08 [5.57, 15.83]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C4</td>
 <td style="text-align: left;">e2 order mwtf</td>
-<td style="text-align: left;">0.44 [0.36, 0.53]</td>
-<td style="text-align: left;">0.44 [0.24, 0.75]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds diff. (95%)</td>
+<td style="text-align: left;">Row boot: 0.442 [0.363, 0.532]</td>
+<td style="text-align: left;">0.442 [0.241, 0.747]</td>
+<td style="text-align: left;">Within 0.274 [0.153, 0.457]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C4</td>
 <td style="text-align: left;">e2 order mwed</td>
-<td style="text-align: left;">0.16 [0.11, 0.21]</td>
-<td style="text-align: left;">0.16 [0.06, 0.31]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds diff. (95%)</td>
+<td style="text-align: left;">Row boot: 0.158 [0.115, 0.207]</td>
+<td style="text-align: left;">0.158 [0.059, 0.306]</td>
+<td style="text-align: left;">Within 0.134 [0.060, 0.254]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C4</td>
 <td style="text-align: left;">e2 order rt</td>
-<td style="text-align: left;">8.96 [5.73, 12.55]</td>
+<td style="text-align: left;">ms diff. (95%)</td>
+<td style="text-align: left;">Row boot: 8.96 [5.73, 12.55]</td>
 <td style="text-align: left;">8.96 [2.53, 16.37]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Within 6.45 [3.22, 10.39]</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C4</td>
 <td style="text-align: left;">e1 crosslag</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">0.06 [0.01, 0.10]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Std. slope diff. (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">0.057 [0.014, 0.100]</td>
+<td style="text-align: left;">MA 0.103; AM 0.046</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C4</td>
 <td style="text-align: left;">e2 crosslag</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">0.07 [0.00, 0.12]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Std. slope diff. (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">0.068 [0.005, 0.123]</td>
+<td style="text-align: left;">MA 0.152; AM 0.084</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e1 lag mood mwtf</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">−0.01 [−0.12, 0.11]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">−0.005 [−0.122, 0.110]</td>
+<td style="text-align: left;">Rev. −0.010 [−0.057, 0.037] (incl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e1 lag mood mwed</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">0.09 [−0.10, 0.26]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">0.086 [−0.098, 0.258]</td>
+<td style="text-align: left;">Rev. 0.013 [−0.051, 0.079] (incl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e1 lag mood rt</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">ms/pt (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
 <td style="text-align: left;">−9.03 [−22.54, 3.71]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rev. 0.0001 [0.0000, 0.0001] (incl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e1 lag arousal mwtf</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">−0.01 [−0.14, 0.11]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">−0.012 [−0.137, 0.108]</td>
+<td style="text-align: left;">Rev. 0.068 [0.018, 0.120] (excl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e1 lag arousal mwed</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">0.04 [−0.09, 0.17]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">0.039 [−0.093, 0.173]</td>
+<td style="text-align: left;">Rev. 0.026 [−0.042, 0.098] (incl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e1 lag arousal rt</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">ms/pt (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
 <td style="text-align: left;">3.23 [−7.49, 15.43]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rev. 0.0000 [0.0000, 0.0001] (incl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e2 lag mood mwtf</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">0.15 [0.01, 0.32]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">0.150 [0.008, 0.319]</td>
+<td style="text-align: left;">Rev. 0.043 [−0.004, 0.092] (incl. 0)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e2 lag mood mwed</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">0.14 [−0.03, 0.32]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">0.141 [−0.032, 0.318]</td>
+<td style="text-align: left;">Rev. 0.036 [−0.027, 0.098] (incl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e2 lag mood rt</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">ms/pt (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
 <td style="text-align: left;">15.93 [0.84, 30.64]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rev. 0.0000 [0.0000, 0.0001] (incl. 0)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e2 lag arousal mwtf</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">−0.01 [−0.23, 0.20]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">−0.011 [−0.228, 0.201]</td>
+<td style="text-align: left;">Rev. 0.091 [0.034, 0.149] (excl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e2 lag arousal mwed</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">0.14 [−0.03, 0.31]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
+<td style="text-align: left;">0.135 [−0.028, 0.305]</td>
+<td style="text-align: left;">Rev. 0.065 [−0.018, 0.141] (incl. 0)</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-05-C3</td>
 <td style="text-align: left;">e2 lag arousal rt</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">ms/pt (95%)</td>
+<td style="text-align: left;">None (diagnostic)</td>
 <td style="text-align: left;">15.11 [3.87, 28.49]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rev. 0.0000 [−0.0001, 0.0001] (incl. 0)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e1 rt cap5000</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.57 [1.40, 13.74]</td>
 <td style="text-align: left;">13.64 [6.11, 21.17]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 32,594)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e1 rt cut3000</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.57 [1.40, 13.74]</td>
 <td style="text-align: left;">3.65 [−1.09, 8.39]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 32,354)</td>
 <td style="text-align: left;"><code>weakened_uncertain</code></td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e1 rt cut2000</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.57 [1.40, 13.74]</td>
 <td style="text-align: left;">1.33 [−2.42, 5.08]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 32,148)</td>
 <td style="text-align: left;"><code>weakened_uncertain</code></td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e1 rt log</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.57 [1.40, 13.74]</td>
 <td style="text-align: left;">3.18 [−0.04, 6.39]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 32,493)</td>
 <td style="text-align: left;"><code>weakened_uncertain</code></td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e1 rt speed</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.57 [1.40, 13.74]</td>
 <td style="text-align: left;">0.64 [−2.11, 3.37]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 32,493)</td>
 <td style="text-align: left;"><code>does_not_hold</code></td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e1 rt allresp</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.57 [1.40, 13.74]</td>
 <td style="text-align: left;">8.77 [2.77, 14.78]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 34,736)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e2 rt cap5000</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.45 [1.29, 13.62]</td>
 <td style="text-align: left;">7.10 [0.42, 13.79]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 23,732)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e2 rt cut3000</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.45 [1.29, 13.62]</td>
 <td style="text-align: left;">7.28 [2.15, 12.42]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 23,677)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e2 rt cut2000</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.45 [1.29, 13.62]</td>
 <td style="text-align: left;">6.50 [2.00, 11.00]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 23,601)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e2 rt log</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.45 [1.29, 13.62]</td>
 <td style="text-align: left;">5.66 [1.99, 9.29]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 23,719)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e2 rt speed</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.45 [1.29, 13.62]</td>
 <td style="text-align: left;">4.04 [0.94, 7.08]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 23,719)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06-C2</td>
 <td style="text-align: left;">e2 rt allresp</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">No-time base: 7.45 [1.29, 13.62]</td>
 <td style="text-align: left;">8.11 [2.19, 14.03]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Random-intercept (df = 25,305)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">e1 ed le1</td>
-<td style="text-align: left;">0.44 [0.29, 0.59]</td>
-<td style="text-align: left;">0.01 [−0.02, 0.04]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (99.5% Bonf.)</td>
+<td style="text-align: left;">Total ED: 0.047 [−0.012, 0.107]</td>
+<td style="text-align: left;">0.008 [−0.022, 0.038]</td>
+<td style="text-align: left;">Level 1 only: 0.008</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">e1 ed le2</td>
-<td style="text-align: left;">0.44 [0.29, 0.59]</td>
-<td style="text-align: left;">0.01 [−0.03, 0.05]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (99.5% Bonf.)</td>
+<td style="text-align: left;">Total ED: 0.047 [−0.012, 0.107]</td>
+<td style="text-align: left;">0.010 [−0.034, 0.054]</td>
+<td style="text-align: left;">Level 2 only: 0.002</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">e1 ed le3</td>
-<td style="text-align: left;">0.44 [0.29, 0.59]</td>
-<td style="text-align: left;">0.03 [−0.02, 0.09]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (99.5% Bonf.)</td>
+<td style="text-align: left;">Total ED: 0.047 [−0.012, 0.107]</td>
+<td style="text-align: left;">0.031 [−0.023, 0.086]</td>
+<td style="text-align: left;">Level 3 only: 0.022</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">e1 ed le4</td>
-<td style="text-align: left;">0.44 [0.29, 0.59]</td>
-<td style="text-align: left;">0.04 [−0.02, 0.10]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (99.5% Bonf.)</td>
+<td style="text-align: left;">Total ED: 0.047 [−0.012, 0.107]</td>
+<td style="text-align: left;">0.043 [−0.015, 0.101]</td>
+<td style="text-align: left;">Level 4 only: 0.011</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">e2 ed le1</td>
-<td style="text-align: left;">0.27 [0.11, 0.43]</td>
-<td style="text-align: left;">0.00 [−0.02, 0.01]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (99.5% Bonf.)</td>
+<td style="text-align: left;">Total ED: 0.035 [−0.041, 0.112]</td>
+<td style="text-align: left;">−0.005 [−0.024, 0.014]</td>
+<td style="text-align: left;">Level 1 only: −0.005</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">e2 ed le2</td>
-<td style="text-align: left;">0.27 [0.11, 0.43]</td>
-<td style="text-align: left;">0.00 [−0.06, 0.05]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (99.5% Bonf.)</td>
+<td style="text-align: left;">Total ED: 0.035 [−0.041, 0.112]</td>
+<td style="text-align: left;">−0.004 [−0.062, 0.054]</td>
+<td style="text-align: left;">Level 2 only: 0.001</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">e2 ed le3</td>
-<td style="text-align: left;">0.27 [0.11, 0.43]</td>
-<td style="text-align: left;">0.03 [−0.04, 0.10]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (99.5% Bonf.)</td>
+<td style="text-align: left;">Total ED: 0.035 [−0.041, 0.112]</td>
+<td style="text-align: left;">0.028 [−0.044, 0.099]</td>
+<td style="text-align: left;">Level 3 only: 0.032</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-07-C2</td>
 <td style="text-align: left;">e2 ed le4</td>
-<td style="text-align: left;">0.27 [0.11, 0.43]</td>
-<td style="text-align: left;">0.03 [−0.04, 0.11]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (99.5% Bonf.)</td>
+<td style="text-align: left;">Total ED: 0.035 [−0.041, 0.112]</td>
+<td style="text-align: left;">0.035 [−0.040, 0.109]</td>
+<td style="text-align: left;">Level 4 only: 0.007</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-08-C1</td>
 <td style="text-align: left;">e1 p1 mw</td>
-<td style="text-align: left;">0.41 [0.28, 0.53]</td>
-<td style="text-align: left;">0.02 [−0.08, 0.11]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (95%)</td>
+<td style="text-align: left;">Crossover: 0.064 [0.013, 0.115]</td>
+<td style="text-align: left;">0.015 [−0.077, 0.107]</td>
+<td style="text-align: left;">Same sign: Yes; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-08-C1</td>
 <td style="text-align: left;">e1 p1 tf</td>
-<td style="text-align: left;">0.19 [0.08, 0.31]</td>
-<td style="text-align: left;">−0.04 [−0.14, 0.06]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (95%)</td>
+<td style="text-align: left;">Crossover: 0.036 [−0.019, 0.091]</td>
+<td style="text-align: left;">−0.038 [−0.142, 0.065]</td>
+<td style="text-align: left;">Same sign: No; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-08-C1</td>
 <td style="text-align: left;">e2 p1 mw</td>
-<td style="text-align: left;">0.74 [0.58, 0.90]</td>
-<td style="text-align: left;">0.09 [−0.02, 0.20]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (95%)</td>
+<td style="text-align: left;">Crossover: 0.102 [0.045, 0.159]</td>
+<td style="text-align: left;">0.085 [−0.024, 0.195]</td>
+<td style="text-align: left;">Same sign: Yes; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-08-C1</td>
 <td style="text-align: left;">e2 p1 tf</td>
-<td style="text-align: left;">0.41 [0.27, 0.54]</td>
-<td style="text-align: left;">−0.05 [−0.18, 0.07]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (95%)</td>
+<td style="text-align: left;">Crossover: 0.073 [0.006, 0.140]</td>
+<td style="text-align: left;">−0.053 [−0.179, 0.072]</td>
+<td style="text-align: left;">Same sign: No; Contains xover: No</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-08-C2</td>
 <td style="text-align: left;">e1 p1 rt</td>
-<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">Crossover: 7.32 [−23.14, 37.78]</td>
 <td style="text-align: left;">50.06 [−30.35, 130.47]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Same sign: Yes; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-08-C2</td>
 <td style="text-align: left;">e1 p1 ed</td>
-<td style="text-align: left;">0.44 [0.29, 0.59]</td>
-<td style="text-align: left;">0.06 [0.00, 0.13]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (95%)</td>
+<td style="text-align: left;">Crossover: 0.047 [0.006, 0.089]</td>
+<td style="text-align: left;">0.060 [−0.004, 0.125]</td>
+<td style="text-align: left;">Same sign: Yes; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-08-C2</td>
 <td style="text-align: left;">e2 p1 rt</td>
-<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">ms (95%)</td>
+<td style="text-align: left;">Crossover: 7.50 [−15.67, 30.68]</td>
 <td style="text-align: left;">−15.97 [−62.37, 30.44]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Same sign: No; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-08-C2</td>
 <td style="text-align: left;">e2 p1 ed</td>
-<td style="text-align: left;">0.27 [0.11, 0.43]</td>
-<td style="text-align: left;">0.13 [0.05, 0.21]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Prop. diff. (95%)</td>
+<td style="text-align: left;">Crossover: 0.035 [−0.017, 0.088]</td>
+<td style="text-align: left;">0.130 [0.048, 0.213]</td>
+<td style="text-align: left;">Same sign: Yes; Contains xover: No</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-08-C3</td>
 <td style="text-align: left;">e1 p1 mood</td>
-<td style="text-align: left;">0.48 [0.44, 0.51]</td>
-<td style="text-align: left;">0.45 [0.13, 0.77]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">Crossover: 0.476 [0.332, 0.620]</td>
+<td style="text-align: left;">0.448 [0.128, 0.769]</td>
+<td style="text-align: left;">Same sign: Yes; Contains xover: Yes</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-08-C3</td>
 <td style="text-align: left;">e1 p1 arousal</td>
-<td style="text-align: left;">0.19 [0.15, 0.22]</td>
-<td style="text-align: left;">0.06 [−0.29, 0.41]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">Crossover: 0.185 [0.055, 0.315]</td>
+<td style="text-align: left;">0.059 [−0.290, 0.407]</td>
+<td style="text-align: left;">Same sign: Yes; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-08-C3</td>
 <td style="text-align: left;">e2 p1 mood</td>
-<td style="text-align: left;">0.42 [0.38, 0.45]</td>
-<td style="text-align: left;">0.25 [−0.03, 0.53]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">Crossover: 0.415 [0.259, 0.572]</td>
+<td style="text-align: left;">0.247 [−0.033, 0.526]</td>
+<td style="text-align: left;">Same sign: Yes; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-08-C3</td>
 <td style="text-align: left;">e2 p1 arousal</td>
-<td style="text-align: left;">0.20 [0.16, 0.25]</td>
-<td style="text-align: left;">−0.11 [−0.45, 0.22]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Rating pts (95%)</td>
+<td style="text-align: left;">Crossover: 0.201 [0.070, 0.332]</td>
+<td style="text-align: left;">−0.113 [−0.448, 0.223]</td>
+<td style="text-align: left;">Same sign: No; Contains xover: Yes</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">judgement</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e1 mood mwtf</td>
-<td style="text-align: left;">0.18 [0.15, 0.21]</td>
-<td style="text-align: left;">0.19 [0.10, 0.30]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.178 [0.145, 0.214]; Part. pooled: 0.178 [0.098, 0.280]</td>
+<td style="text-align: left;">0.187 [0.096, 0.304]</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e1 mood mwed</td>
-<td style="text-align: left;">0.06 [0.02, 0.11]</td>
-<td style="text-align: left;">0.08 [−0.06, 0.22]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.063 [0.019, 0.111]; Part. pooled: 0.063 [−0.057, 0.199]</td>
+<td style="text-align: left;">0.076 [−0.057, 0.223]</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e1 mood rt</td>
-<td style="text-align: left;">10.30 [5.33, 15.67]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 10.30 [5.33, 15.67]; Part. pooled: 10.30 [−3.56, 27.39]</td>
 <td style="text-align: left;">10.16 [−5.44, 29.09]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e1 arousal mwtf</td>
-<td style="text-align: left;">0.19 [0.12, 0.26]</td>
-<td style="text-align: left;">0.19 [0.03, 0.36]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.192 [0.124, 0.259]; Part. pooled: 0.192 [0.038, 0.344]</td>
+<td style="text-align: left;">0.191 [0.032, 0.362]</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e1 arousal mwed</td>
-<td style="text-align: left;">0.02 [0.01, 0.03]</td>
-<td style="text-align: left;">0.01 [−0.07, 0.08]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.018 [0.005, 0.034]; Part. pooled: 0.018 [−0.011, 0.068]</td>
+<td style="text-align: left;">0.008 [−0.065, 0.077]</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e1 arousal rt</td>
-<td style="text-align: left;">5.30 [3.17, 7.72]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 5.30 [3.17, 7.72]; Part. pooled: 5.30 [0.53, 12.53]</td>
 <td style="text-align: left;">4.90 [−1.12, 13.31]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e2 mood mwtf</td>
-<td style="text-align: left;">0.29 [0.24, 0.36]</td>
-<td style="text-align: left;">0.26 [0.13, 0.42]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.293 [0.238, 0.355]; Part. pooled: 0.293 [0.155, 0.468]</td>
+<td style="text-align: left;">0.258 [0.126, 0.423]</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e2 mood mwed</td>
-<td style="text-align: left;">0.14 [0.08, 0.20]</td>
-<td style="text-align: left;">0.12 [−0.03, 0.31]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.138 [0.078, 0.203]; Part. pooled: 0.138 [−0.010, 0.316]</td>
+<td style="text-align: left;">0.120 [−0.031, 0.313]</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">indeterminate</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e2 mood rt</td>
-<td style="text-align: left;">13.33 [8.82, 18.32]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 13.33 [8.82, 18.32]; Part. pooled: 13.33 [4.56, 24.46]</td>
 <td style="text-align: left;">12.65 [3.81, 24.71]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e2 arousal mwtf</td>
-<td style="text-align: left;">0.37 [0.26, 0.49]</td>
-<td style="text-align: left;">0.32 [0.10, 0.67]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.367 [0.256, 0.486]; Part. pooled: 0.367 [0.127, 0.655]</td>
+<td style="text-align: left;">0.322 [0.098, 0.670]</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e2 arousal mwed</td>
-<td style="text-align: left;">0.17 [0.12, 0.23]</td>
-<td style="text-align: left;">0.19 [0.06, 0.35]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">Log-odds prod. (95%)</td>
+<td style="text-align: left;">Row: 0.173 [0.120, 0.234]; Part. pooled: 0.173 [0.065, 0.328]</td>
+<td style="text-align: left;">0.189 [0.057, 0.353]</td>
+<td style="text-align: left;">4 levels (5 merged to 4)</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-09-C3</td>
 <td style="text-align: left;">e2 arousal rt</td>
-<td style="text-align: left;">8.70 [5.83, 11.95]</td>
+<td style="text-align: left;">ms prod. (95%)</td>
+<td style="text-align: left;">Row: 8.70 [5.83, 11.95]; Part. pooled: 8.70 [3.15, 15.84]</td>
 <td style="text-align: left;">7.10 [0.32, 15.96]</td>
-<td style="text-align: left;">primary</td>
+<td style="text-align: left;">5 levels</td>
 <td style="text-align: left;">holds</td>
 <td style="text-align: left;">computed</td>
 </tr>
@@ -5572,14 +5710,236 @@ Table S 12: Paired participant differences in external distraction by alertness
 </div>
 </figure>
 </div>
+<div id="stbl-t102-companions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t102-companions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S 13: Registered companion results for session-period, sequence-specific, and combined random-slope plus period models (T1-02; oriented so claimed direction is positive, except period shift which is second half minus first half).
+</figcaption>
+<div aria-describedby="stbl-t102-companions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 7%">
+<col style="width: 17%">
+<col style="width: 18%">
+<col style="width: 19%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Period shift (95% CI)</th>
+<th style="text-align: left;">Music-first seq. (95% CI)</th>
+<th style="text-align: left;">Absent-first seq. (95% CI)</th>
+<th style="text-align: left;">Slope + period (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exp 1: mind-wandering</td>
+<td style="text-align: left;">Log-odds</td>
+<td style="text-align: left;">0.266 [0.141, 0.392]</td>
+<td style="text-align: left;">0.658 [0.484, 0.833]</td>
+<td style="text-align: left;">0.135 [−0.045, 0.315]</td>
+<td style="text-align: left;">0.797 [0.410, 1.183]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 1: task-focus</td>
+<td style="text-align: left;">Log-odds</td>
+<td style="text-align: left;">−0.153 [−0.268, −0.039]</td>
+<td style="text-align: left;">0.345 [0.184, 0.506]</td>
+<td style="text-align: left;">0.041 [−0.121, 0.203]</td>
+<td style="text-align: left;">0.290 [−0.061, 0.640]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exp 1: external distraction</td>
+<td style="text-align: left;">Log-odds</td>
+<td style="text-align: left;">−0.061 [−0.212, 0.089]</td>
+<td style="text-align: left;">0.495 [0.285, 0.706]</td>
+<td style="text-align: left;">0.382 [0.165, 0.599]</td>
+<td style="text-align: left;">0.356 [0.008, 0.704]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 1: reaction time</td>
+<td style="text-align: left;">ms</td>
+<td style="text-align: left;">12.46 [6.29, 18.63]</td>
+<td style="text-align: left;">20.49 [12.77, 28.20]</td>
+<td style="text-align: left;">−4.42 [−13.91, 5.07]</td>
+<td style="text-align: left;">7.90 [−22.57, 38.37]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exp 1: mood</td>
+<td style="text-align: left;">Rating pts</td>
+<td style="text-align: left;">−0.005 [−0.041, 0.031]</td>
+<td style="text-align: left;">0.481 [0.426, 0.536]</td>
+<td style="text-align: left;">0.472 [0.425, 0.518]</td>
+<td style="text-align: left;">0.476 [0.332, 0.621]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 1: alertness</td>
+<td style="text-align: left;">Rating pts</td>
+<td style="text-align: left;">−0.068 [−0.108, −0.029]</td>
+<td style="text-align: left;">0.256 [0.197, 0.316]</td>
+<td style="text-align: left;">0.119 [0.067, 0.172]</td>
+<td style="text-align: left;">0.188 [0.058, 0.318]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exp 2: mind-wandering</td>
+<td style="text-align: left;">Log-odds</td>
+<td style="text-align: left;">0.038 [−0.119, 0.195]</td>
+<td style="text-align: left;">0.781 [0.555, 1.007]</td>
+<td style="text-align: left;">0.701 [0.479, 0.923]</td>
+<td style="text-align: left;">0.857 [0.425, 1.288]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 2: task-focus</td>
+<td style="text-align: left;">Log-odds</td>
+<td style="text-align: left;">−0.060 [−0.197, 0.076]</td>
+<td style="text-align: left;">0.463 [0.272, 0.654]</td>
+<td style="text-align: left;">0.346 [0.150, 0.542]</td>
+<td style="text-align: left;">0.423 [0.022, 0.825]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exp 2: external distraction</td>
+<td style="text-align: left;">Log-odds</td>
+<td style="text-align: left;">0.105 [−0.058, 0.269]</td>
+<td style="text-align: left;">0.185 [−0.023, 0.393]</td>
+<td style="text-align: left;">0.402 [0.149, 0.655]</td>
+<td style="text-align: left;">0.135 [−0.332, 0.603]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 2: reaction time</td>
+<td style="text-align: left;">ms</td>
+<td style="text-align: left;">23.77 [17.61, 29.93]</td>
+<td style="text-align: left;">31.57 [22.57, 40.57]</td>
+<td style="text-align: left;">−15.97 [−24.40, −7.54]</td>
+<td style="text-align: left;">7.81 [−14.87, 30.50]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exp 2: mood</td>
+<td style="text-align: left;">Rating pts</td>
+<td style="text-align: left;">0.079 [0.041, 0.117]</td>
+<td style="text-align: left;">0.335 [0.283, 0.387]</td>
+<td style="text-align: left;">0.493 [0.438, 0.549]</td>
+<td style="text-align: left;">0.414 [0.258, 0.571]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 2: alertness</td>
+<td style="text-align: left;">Rating pts</td>
+<td style="text-align: left;">0.020 [−0.024, 0.064]</td>
+<td style="text-align: left;">0.181 [0.120, 0.241]</td>
+<td style="text-align: left;">0.221 [0.156, 0.285]</td>
+<td style="text-align: left;">0.201 [0.069, 0.332]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<div id="stbl-companion-index" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-companion-index-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S 14: Keyed index and headline summaries of registered companion and descriptive outputs in saved Tier 1 result files.
+</figcaption>
+<div aria-describedby="stbl-companion-index-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 2%">
+<col style="width: 21%">
+<col style="width: 33%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Companion output</th>
+<th style="text-align: left;">Saved JSON key path</th>
+<th style="text-align: left;">Key summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">T1-01</td>
+<td style="text-align: left;">C2 alertness-by-state qualifier jackknives</td>
+<td style="text-align: left;"><code>results/tier1/T1-01.json</code> (<code>jackknife.e1_qualifier</code>, <code>e2_qualifier</code>)</td>
+<td style="text-align: left;">TF vs ED alertness: Exp 1 0.691 (JK [0.575, 0.806]); Exp 2 0.530 (JK [0.381, 0.680])</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-02</td>
+<td style="text-align: left;">Period, sequence, and slope+period fits</td>
+<td style="text-align: left;"><code>results/tier1/T1-02.json</code> (<code>cells.*.alternative.period</code>, <code>by_sequence</code>, <code>slope_and_period</code>)</td>
+<td style="text-align: left;">Reported in full in Table S13 (12 outcomes; <code>e1_ed</code> slope+period crosses above 0)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T1-03</td>
+<td style="text-align: left;">Path leave-one-participant-out jackknives</td>
+<td style="text-align: left;"><code>results/tier1/T1-03.json</code> (<code>cells.*.jackknife</code>)</td>
+<td style="text-align: left;">Agrees with bootstrap on 17/18 cells; sole exception Exp 1 alertness-&gt;RT JK [−0.76, 11.36] vs boot [0.53, 12.53] ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-03</td>
+<td style="text-align: left;">Mediation subset counts and subset vs all-probe slopes</td>
+<td style="text-align: left;"><code>results/tier1/T1-03.json</code> (<code>descriptive.subsets.e1</code>, <code>e2</code>)</td>
+<td style="text-align: left;">Exp 1 mood slope all-probe 0.476 vs subsets 0.382 (MW/TF), 0.590 (MW/ED); Exp 2 all-probe 0.415</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T1-04</td>
+<td style="text-align: left;">Between-person indirect products and intercept aliases</td>
+<td style="text-align: left;"><code>results/tier1/T1-04.json</code> (<code>cells.*.between</code>, <code>intercept_aliases</code>)</td>
+<td style="text-align: left;">Between-person products listed per cell in Table S10; full aliases in JSON</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-05</td>
+<td style="text-align: left;">All 12 reverse lag-one slopes and unstandardised cross-lags</td>
+<td style="text-align: left;"><code>results/tier1/T1-05.json</code> (<code>cells.*_lag_*.reverse</code>, <code>cells.*_crosslag.unstandardised</code>)</td>
+<td style="text-align: left;">All 12 reverse lags listed in Table S10 (only TF-&gt;alertness excludes 0 in both exps)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T1-06</td>
+<td style="text-align: left;">Full RT band tabulation (condition x go/no-go x probe)</td>
+<td style="text-align: left;"><code>results/tier1/T1-06.json</code> (<code>rt.e1</code>, <code>rt.e2</code>)</td>
+<td style="text-align: left;">Go RT &gt;= 500 ms: Exp 1 35.9% music vs 37.5% absent; Exp 2 39.0% vs 40.8%; full bands in JSON</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-07</td>
+<td style="text-align: left;">State-alertness mixed models and disjoint rating levels</td>
+<td style="text-align: left;"><code>results/tier1/T1-07.json</code> (<code>cells.*.qualifier</code>, <code>total</code>, <code>disjoint_by_rating</code>)</td>
+<td style="text-align: left;">Disjoint level diffs and matched totals in Table S12; qualifier fits in JSON</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T1-08</td>
+<td style="text-align: left;">Participant-scale crossover, sign, and containment flags</td>
+<td style="text-align: left;"><code>results/tier1/T1-08.json</code> (<code>cells.*.crossover</code>, <code>same_sign</code>, <code>contains_crossover</code>)</td>
+<td style="text-align: left;">All 12 crossover estimates, sign flags, and containment flags in Table S10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1-09</td>
+<td style="text-align: left;">Rating category frequencies, level slopes, and merges</td>
+<td style="text-align: left;"><code>results/tier1/T1-09.json</code> (<code>cells.*.category_model</code>)</td>
+<td style="text-align: left;">Only <code>e2_arousal_mwed</code> merges level 5 into 4; all level slopes <code>a</code>, <code>b</code> in JSON</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </section>
 <section id="sec-supp-tier2" class="level1 unnumbered">
 <h1 class="unnumbered">D. Retrospective Diagnostics</h1>
-<p>Two post-registration diagnostics (<code>T2-01</code> and <code>T2-02</code>) were registered after baseline concordance and before executing Tier 1 checks (<code>protocol/tier2_tickets.md</code>). Neither diagnostic alters any registered verdict. <a href="#stbl-tier2" class="quarto-xref">Table S 13</a> summarises both tickets. <a href="#stbl-t2-01" class="quarto-xref">Table S 14</a> isolates the effect of adding centred within-condition time-on-task and compares Laplace logit, Gaussian restricted maximum likelihood, and logit penalised quasi-likelihood on the six binary attentional-state outcomes (<code>T2-01</code>), confirming that adding time-on-task changes log-odds estimates by at most 0.013 and that the 30 differences between our two reconstructions reflect solely the Gaussian versus PQL estimation family. <a href="#stbl-t2-02" class="quarto-xref">Table S 15</a> reports the retrospective decomposition of probe-row reaction times prompted by post-lock external candidate <code>PX-03</code> (<code>T2-02</code>): direct and indirect point estimates carry opposite signs only in Experiment 1, and every direct 95% interval spans zero widely. <!-- allow-num: 03, 1 --></p>
+<p>Two post-registration diagnostics (<code>T2-01</code> and <code>T2-02</code>) were registered after baseline concordance and before executing Tier 1 checks (<code>protocol/tier2_tickets.md</code>). Neither diagnostic alters any registered verdict. <a href="#stbl-tier2" class="quarto-xref">Table S 15</a> summarises both tickets. <a href="#stbl-t2-01" class="quarto-xref">Table S 16</a> and <a href="#stbl-t2-01-cont" class="quarto-xref">Table S 17</a> report all twelve <code>T2-01</code> mixed-model timing and estimation-family fits using the unoriented contrast <code>absent minus music</code> (the original article’s sign convention, where positive values indicate more mind-wandering or slower reaction times without music, and negative values indicate less task-focus, less distraction, or lower ratings without music). Adding centred within-condition time-on-task changes binary log-odds by at most 0.013 and continuous estimates negligibly, confirming that the 30 differences between our two reconstructions reflect solely the Gaussian versus PQL estimation family. <a href="#stbl-t2-02" class="quarto-xref">Table S 18</a> reports the retrospective decomposition of probe-row reaction times prompted by post-lock external candidate <code>PX-03</code> (<code>T2-02</code>), expressed as <code>music minus absent</code> in milliseconds (so negative values indicate faster responding with music): direct and summed indirect point estimates (as well as both simple indirect estimates) carry opposite signs only in Experiment 1, whereas in Experiment 2 the serial alertness-only indirect component (1.82 ms) also opposes the serial direct estimate (−2.05 ms), and every direct 95% interval spans zero widely. <!-- allow-num: 03, 1, 2 --></p>
 <div id="stbl-tier2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 13: Retrospective diagnostic tickets opened after registration.
+Table S 15: Retrospective diagnostic tickets opened after registration.
 </figcaption>
 <div aria-describedby="stbl-tier2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5626,70 +5986,145 @@ Table S 13: Retrospective diagnostic tickets opened after registration.
 <div id="stbl-t2-01" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t2-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 14: Sensitivity of binary attentional-state contrasts to time-on-task and estimation family (T2-01, retrospective).
+Table S 16: Sensitivity of binary attentional-state contrasts (absent minus music; log-odds for glmer and glmmPQL, probability points for Gaussian lmer) to time-on-task and estimation family with test statistics and degrees of freedom (T2-01, retrospective).
 </figcaption>
 <div aria-describedby="stbl-t2-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 21%">
-<col style="width: 18%">
-<col style="width: 18%">
+<col style="width: 14%">
+<col style="width: 16%">
 <col style="width: 19%">
-<col style="width: 22%">
+<col style="width: 24%">
+<col style="width: 24%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Outcome</th>
-<th style="text-align: left;">Logit no time (glmer)</th>
-<th style="text-align: left;">Logit with time (glmer)</th>
-<th style="text-align: left;">Gaussian with time (lmer)</th>
-<th style="text-align: left;">Logit PQL with time (glmmPQL)</th>
+<th style="text-align: left;">Logit no time (glmer, log-odds)</th>
+<th style="text-align: left;">Logit with time (glmer, log-odds; z)</th>
+<th style="text-align: left;">Gaussian with time (lmer, prob. pts; t, df)</th>
+<th style="text-align: left;">Logit PQL with time (glmmPQL, log-odds; t, df)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Exp 1: mind-wandering</td>
 <td style="text-align: left;">0.408 [0.283, 0.533]</td>
-<td style="text-align: left;">0.421 [0.294, 0.548]</td>
-<td style="text-align: left;">0.064 [0.045, 0.083]</td>
-<td style="text-align: left;">0.415 [0.296, 0.534]</td>
+<td style="text-align: left;">0.421 [0.294, 0.548] (z = 6.49)</td>
+<td style="text-align: left;">0.064 [0.045, 0.083] (t = 6.50, df = 6,252)</td>
+<td style="text-align: left;">0.415 [0.296, 0.534] (t = 6.83, df = 6,252)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Exp 1: task-focus</td>
 <td style="text-align: left;">−0.194 [−0.309, −0.080]</td>
-<td style="text-align: left;">−0.201 [−0.317, −0.085]</td>
-<td style="text-align: left;">−0.036 [−0.057, −0.015]</td>
-<td style="text-align: left;">−0.198 [−0.310, −0.086]</td>
+<td style="text-align: left;">−0.201 [−0.317, −0.085] (z = −3.40)</td>
+<td style="text-align: left;">−0.036 [−0.057, −0.015] (t = −3.38, df = 6,252)</td>
+<td style="text-align: left;">−0.198 [−0.310, −0.086] (t = −3.45, df = 6,252)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Exp 1: external distraction</td>
 <td style="text-align: left;">−0.441 [−0.591, −0.290]</td>
-<td style="text-align: left;">−0.441 [−0.592, −0.291]</td>
-<td style="text-align: left;">−0.047 [−0.064, −0.031]</td>
-<td style="text-align: left;">−0.436 [−0.575, −0.296]</td>
+<td style="text-align: left;">−0.441 [−0.592, −0.291] (z = −5.75)</td>
+<td style="text-align: left;">−0.047 [−0.064, −0.031] (t = −5.75, df = 6,252)</td>
+<td style="text-align: left;">−0.436 [−0.575, −0.296] (t = −6.14, df = 6,252)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Exp 2: mind-wandering</td>
 <td style="text-align: left;">0.740 [0.583, 0.898]</td>
-<td style="text-align: left;">0.749 [0.590, 0.907]</td>
-<td style="text-align: left;">0.102 [0.081, 0.123]</td>
-<td style="text-align: left;">0.738 [0.588, 0.887]</td>
+<td style="text-align: left;">0.749 [0.590, 0.907] (z = 9.27)</td>
+<td style="text-align: left;">0.102 [0.081, 0.123] (t = 9.35, df = 4,541)</td>
+<td style="text-align: left;">0.738 [0.588, 0.887] (t = 9.66, df = 4,541)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Exp 2: task-focus</td>
 <td style="text-align: left;">−0.406 [−0.543, −0.270]</td>
-<td style="text-align: left;">−0.415 [−0.553, −0.277]</td>
-<td style="text-align: left;">−0.073 [−0.097, −0.049]</td>
-<td style="text-align: left;">−0.408 [−0.541, −0.276]</td>
+<td style="text-align: left;">−0.415 [−0.553, −0.277] (z = −5.88)</td>
+<td style="text-align: left;">−0.073 [−0.097, −0.049] (t = −5.89, df = 4,541)</td>
+<td style="text-align: left;">−0.408 [−0.541, −0.276] (t = −6.05, df = 4,541)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Exp 2: external distraction</td>
 <td style="text-align: left;">−0.273 [−0.434, −0.113]</td>
-<td style="text-align: left;">−0.274 [−0.435, −0.113]</td>
-<td style="text-align: left;">−0.036 [−0.056, −0.015]</td>
-<td style="text-align: left;">−0.270 [−0.420, −0.121]</td>
+<td style="text-align: left;">−0.274 [−0.435, −0.113] (z = −3.34)</td>
+<td style="text-align: left;">−0.036 [−0.056, −0.015] (t = −3.35, df = 4,541)</td>
+<td style="text-align: left;">−0.270 [−0.420, −0.121] (t = −3.54, df = 4,541)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<div id="stbl-t2-01-cont" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t2-01-cont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S 17: Sensitivity of continuous mixed-model contrasts (absent minus music; milliseconds for reaction time, rating points for mood and alertness) to time-on-task with test statistics and Satterthwaite degrees of freedom (T2-01, retrospective).
+</figcaption>
+<div aria-describedby="stbl-t2-01-cont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 10%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">REML no time (95% CI)</th>
+<th style="text-align: left;">REML with time (95% CI)</th>
+<th style="text-align: left;">With time test (t, df)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exp 1: reaction time</td>
+<td style="text-align: left;">ms</td>
+<td style="text-align: left;">7.57 [1.40, 13.74]</td>
+<td style="text-align: left;">7.56 [1.40, 13.72]</td>
+<td style="text-align: left;">t = 2.40, df = 32492.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 2: reaction time</td>
+<td style="text-align: left;">ms</td>
+<td style="text-align: left;">7.45 [1.29, 13.62]</td>
+<td style="text-align: left;">7.48 [1.32, 13.64]</td>
+<td style="text-align: left;">t = 2.38, df = 23718.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exp 1: mood</td>
+<td style="text-align: left;">Rating pts</td>
+<td style="text-align: left;">−0.476 [−0.512, −0.440]</td>
+<td style="text-align: left;">−0.476 [−0.512, −0.440]</td>
+<td style="text-align: left;">t = −26.07, df = 6252.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 2: mood</td>
+<td style="text-align: left;">Rating pts</td>
+<td style="text-align: left;">−0.415 [−0.453, −0.377]</td>
+<td style="text-align: left;">−0.415 [−0.453, −0.377]</td>
+<td style="text-align: left;">t = −21.45, df = 4541.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Exp 1: alertness</td>
+<td style="text-align: left;">Rating pts</td>
+<td style="text-align: left;">−0.185 [−0.225, −0.146]</td>
+<td style="text-align: left;">−0.185 [−0.224, −0.146]</td>
+<td style="text-align: left;">t = −9.30, df = 6252.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Exp 2: alertness</td>
+<td style="text-align: left;">Rating pts</td>
+<td style="text-align: left;">−0.201 [−0.245, −0.157]</td>
+<td style="text-align: left;">−0.200 [−0.244, −0.157]</td>
+<td style="text-align: left;">t = −9.00, df = 4541.0</td>
 </tr>
 </tbody>
 </table>
@@ -5701,7 +6136,7 @@ Table S 14: Sensitivity of binary attentional-state contrasts to time-on-task a
 <div id="stbl-t2-02" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t2-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 15: Probe-row decomposition of direct and indirect reaction-time effects on eligible go trials (T2-02, retrospective, from PX-03). <!-- allow-num: 03 -->
+Table S 18: Probe-row decomposition of direct and indirect reaction-time effects on eligible go trials (music minus absent, milliseconds; T2-02, retrospective, from PX-03). <!-- allow-num: 03 -->
 </figcaption>
 <div aria-describedby="stbl-t2-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5786,11 +6221,11 @@ Table S 15: Probe-row decomposition of direct and indirect reaction-time effect
 <section id="sec-supp-considered" class="level1 unnumbered">
 <h1 class="unnumbered">E. External Review Audit, Proposals Not Run, and Dissent</h1>
 <p>An independent paper-only external review (ReviScope 0.5.0a1, social psychology profile, status partial) was run online before registration and audited via its complete tool-call log (1,015 recorded calls, zero incomplete). The independent blinding auditor verified that shared upstream stages had zero exposure to the Open Science Framework deposit, study data, or prior critiques, whereas verification batches for three methodological findings retrieved the public Open Science Framework API folder and file listings (names and byte sizes) without downloading any workbook contents or inspecting critiques. Accordingly, six findings audited as outcome-blind (<code>X-01</code> through <code>X-06</code>) entered the pre-lock planning packet, while the three data-aware findings (<code>PX-01</code> through <code>PX-03</code>) were quarantined from registration and triaged post-lock in Step 4A (where <code>PX-01</code> and <code>PX-02</code> were already covered by registered checks and <code>PX-03</code> opened <code>T2-02</code>). Pre-registration literature screening (<code>intake/prior_knowledge.md</code>, available pre-lock; <code>blind_to_prior</code> disabled) identified only an author correction to a URL and acknowledgements <span class="citation" data-cites="kiss2024corr">(<a href="#ref-kiss2024corr" role="doc-biblioref">Kiss &amp; Linnell, 2024a</a>)</span> and no empirical critique or replication, so all nine registered checks are outcome-blind. <!-- allow-num: 01, 02, 03 --></p>
-<p><a href="#stbl-reviscope" class="quarto-xref">Table S 16</a> summarises the routing and disposition of all nine external candidates. <a href="#stbl-origin" class="quarto-xref">Table S 17</a> attributes each registered check to its revealed blinded planning memos and external candidates, <a href="#stbl-considered" class="quarto-xref">Table S 18</a> lists proposals considered and not run, and <a href="#stbl-dissent" class="quarto-xref">Table S 19</a> records planning disagreements and their resolutions.</p>
+<p><a href="#stbl-reviscope" class="quarto-xref">Table S 19</a> summarises the routing and disposition of all nine external candidates. <a href="#stbl-origin" class="quarto-xref">Table S 20</a> attributes each registered check to its revealed blinded planning memos and external candidates, <a href="#stbl-considered" class="quarto-xref">Table S 21</a> lists proposals considered and not run, and <a href="#stbl-dissent" class="quarto-xref">Table S 22</a> records planning disagreements and their resolutions.</p>
 <div id="stbl-reviscope" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-reviscope-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 16: External paper-only review (ReviScope) blinding audit routing and candidate dispositions.
+Table S 19: External paper-only review (ReviScope) blinding audit routing and candidate dispositions.
 </figcaption>
 <div aria-describedby="stbl-reviscope-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5875,7 +6310,7 @@ Table S 16: External paper-only review (ReviScope) blinding audit routing and c
 <div id="stbl-origin" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-origin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 17: Provenance and blinding status of each registered check, revealing blinded memo models.
+Table S 20: Provenance and blinding status of each registered check, revealing blinded memo models.
 </figcaption>
 <div aria-describedby="stbl-origin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5949,7 +6384,7 @@ Table S 17: Provenance and blinding status of each registered check, revealing 
 <div id="stbl-considered" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-considered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 18: Proposals considered during planning and not run.
+Table S 21: Proposals considered during planning and not run.
 </figcaption>
 <div aria-describedby="stbl-considered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -6036,7 +6471,7 @@ Table S 18: Proposals considered during planning and not run.
 <div id="stbl-dissent" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-dissent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 19: Recorded methodological disagreements during plan synthesis and their resolutions.
+Table S 22: Recorded methodological disagreements during plan synthesis and their resolutions.
 </figcaption>
 <div aria-describedby="stbl-dissent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -6119,11 +6554,11 @@ Table S 19: Recorded methodological disagreements during plan synthesis and the
 </section>
 <section id="sec-supp-environment" class="level1 unnumbered">
 <h1 class="unnumbered">F. Environment, AI Roles, and CRediT Contributions</h1>
-<p>Computations ran on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 CPU cores, 15.5 GiB RAM) using R 4.6.1, Python 3.13.15, Quarto 1.10.18, and Typst typst. <a href="#stbl-stages" class="quarto-xref">Table S 20</a> records pipeline stage progress as of manuscript drafting, <a href="#stbl-models" class="quarto-xref">Table S 21</a> lists every AI model, provider, effort setting, and CRediT role across the pipeline, <a href="#stbl-credit" class="quarto-xref">Table S 22</a> aggregates CRediT contributions by model, and <a href="#stbl-packages" class="quarto-xref">Table S 23</a> lists the pinned R packages.</p>
+<p>Computations ran on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 CPU cores, 15.5 GiB RAM) using R 4.6.1, Python 3.13.15, Quarto 1.10.18, and Typst typst. <a href="#stbl-stages" class="quarto-xref">Table S 23</a> records pipeline stage progress as of manuscript drafting, <a href="#stbl-models" class="quarto-xref">Table S 24</a> lists every AI model, provider, effort setting, and CRediT role across the pipeline, <a href="#stbl-credit" class="quarto-xref">Table S 25</a> aggregates CRediT contributions by model, and <a href="#stbl-packages" class="quarto-xref">Table S 26</a> lists the pinned R packages.</p>
 <div id="stbl-stages" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 20: Pipeline stage statuses at manuscript drafting.
+Table S 23: Pipeline stage statuses at manuscript drafting.
 </figcaption>
 <div aria-describedby="stbl-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -6171,14 +6606,14 @@ Table S 20: Pipeline stage statuses at manuscript drafting.
 <tr class="odd">
 <td style="text-align: left;">S5</td>
 <td style="text-align: left;">Manuscript and supplement</td>
-<td style="text-align: left;">In progress (drafting)</td>
+<td style="text-align: left;">Completed</td>
 <td style="text-align: left;">1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">S6</td>
 <td style="text-align: left;">Editorial review, revision and packaging</td>
-<td style="text-align: left;">Scheduled (post-draft)</td>
-<td style="text-align: left;">0</td>
+<td style="text-align: left;">In progress (drafting)</td>
+<td style="text-align: left;">1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">S7</td>
@@ -6196,7 +6631,7 @@ Table S 20: Pipeline stage statuses at manuscript drafting.
 <div id="stbl-models" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 21: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+Table S 24: AI models, providers, effort settings, and CRediT contributions by pipeline role.
 </figcaption>
 <div aria-describedby="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -6390,7 +6825,7 @@ Table S 21: AI models, providers, effort settings, and CRediT contributions by 
 <div id="stbl-credit" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-credit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 22: Aggregated CRediT contributions by AI model.
+Table S 25: Aggregated CRediT contributions by AI model.
 </figcaption>
 <div aria-describedby="stbl-credit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -6437,7 +6872,7 @@ Table S 22: Aggregated CRediT contributions by AI model.
 <div id="stbl-packages" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S 23: Pinned analysis packages in the study environment.
+Table S 26: Pinned analysis packages in the study environment.
 </figcaption>
 <div aria-describedby="stbl-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -6781,17 +7216,53 @@ Table S 23: Pinned analysis packages in the study environment.
 </div>
 </figure>
 </div>
-
 </section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<section id="references" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-barr2013" class="csl-entry" role="listitem">
+Barr, D. J., Levy, R., Scheepers, C., &amp; Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. <em>Journal of Memory and Language</em>, <em>68</em>(3), 255–278. <a href="https://doi.org/10.1016/j.jml.2012.11.001">https://doi.org/10.1016/j.jml.2012.11.001</a>
+</div>
+<div id="ref-basner2011" class="csl-entry" role="listitem">
+Basner, M., &amp; Dinges, D. F. (2011). Maximizing sensitivity of the psychomotor vigilance test (<span>PVT</span>) to sleep loss. <em>Sleep</em>, <em>34</em>(5), 581–591. <a href="https://doi.org/10.1093/sleep/34.5.581">https://doi.org/10.1093/sleep/34.5.581</a>
+</div>
+<div id="ref-davison1997" class="csl-entry" role="listitem">
+Davison, A. C., &amp; Hinkley, D. V. (1997). <em>Bootstrap methods and their application</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511802843">https://doi.org/10.1017/CBO9780511802843</a>
+</div>
+<div id="ref-field2007" class="csl-entry" role="listitem">
+Field, C. A., &amp; Welsh, A. H. (2007). Bootstrapping clustered data. <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em>, <em>69</em>(3), 369–390. <a href="https://doi.org/10.1111/j.1467-9868.2007.00593.x">https://doi.org/10.1111/j.1467-9868.2007.00593.x</a>
+</div>
+<div id="ref-gelman2006" class="csl-entry" role="listitem">
+Gelman, A., &amp; Stern, H. (2006). The difference between <span>‘significant’</span> and <span>‘not significant’</span> is not itself statistically significant. <em>The American Statistician</em>, <em>60</em>(4), 328–331. <a href="https://doi.org/10.1198/000313006X152649">https://doi.org/10.1198/000313006X152649</a>
+</div>
+<div id="ref-hayes2022" class="csl-entry" role="listitem">
+Hayes, A. F. (2022). <em>Introduction to mediation, moderation, and conditional process analysis: A regression-based approach</em> (3rd edn). Guilford Press.
+</div>
+<div id="ref-kiss2024data" class="csl-entry" role="listitem">
+Kiss, L. (2024). <em>The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task</em>. OSF. <a href="https://doi.org/10.17605/OSF.IO/8U6BM">https://doi.org/10.17605/OSF.IO/8U6BM</a>
+</div>
 <div id="ref-kiss2024corr" class="csl-entry" role="listitem">
 Kiss, L., &amp; Linnell, K. J. (2024a). Author correction: The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. <em>Scientific Reports</em>, <em>14</em>(1), 10892. <a href="https://doi.org/10.1038/s41598-024-61470-z">https://doi.org/10.1038/s41598-024-61470-z</a>
 </div>
 <div id="ref-kiss2024" class="csl-entry" role="listitem">
 Kiss, L., &amp; Linnell, K. J. (2024b). The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. <em>Scientific Reports</em>, <em>14</em>(1), 9485. <a href="https://doi.org/10.1038/s41598-024-60218-z">https://doi.org/10.1038/s41598-024-60218-z</a>
 </div>
-</div></section></div></main>
+<div id="ref-preacher2010" class="csl-entry" role="listitem">
+Preacher, K. J., Zyphur, M. J., &amp; Zhang, Z. (2010). A general multilevel <span>SEM</span> framework for assessing multilevel mediation. <em>Psychological Methods</em>, <em>15</em>(3), 209–233. <a href="https://doi.org/10.1037/a0020141">https://doi.org/10.1037/a0020141</a>
+</div>
+<div id="ref-schielzeth2009" class="csl-entry" role="listitem">
+Schielzeth, H., &amp; Forstmeier, W. (2009). Conclusions beyond support: Overconfident estimates in mixed models. <em>Behavioral Ecology</em>, <em>20</em>(2), 416–420. <a href="https://doi.org/10.1093/beheco/arn145">https://doi.org/10.1093/beheco/arn145</a>
+</div>
+<div id="ref-senn2002" class="csl-entry" role="listitem">
+Senn, S. (2002). <em>Cross-over trials in clinical research</em> (2nd edn). Wiley. <a href="https://doi.org/10.1002/0470854596">https://doi.org/10.1002/0470854596</a>
+</div>
+<div id="ref-zhang2009" class="csl-entry" role="listitem">
+Zhang, Z., Zyphur, M. J., &amp; Preacher, K. J. (2009). Testing multilevel mediation using hierarchical linear models: Problems and solutions. <em>Organizational Research Methods</em>, <em>12</em>(4), 695–719. <a href="https://doi.org/10.1177/1094428108327450">https://doi.org/10.1177/1094428108327450</a>
+</div>
+</div>
+</section>
+
+</main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

@@ -214,6 +214,74 @@ tbl_s_lock <- function() {
   rbind(df, extra)
 }
 
+tbl_s_claims <- function() {
+  sec <- lapply(.b()$plan$secondary_claims, function(x)
+    list(id = x$id, quote = if (!is.null(x$quote)) x$quote else x$text, text = x$text,
+         page = x$page, logic = "Secondary claim; diagnostic only, no verdict"))
+  .rows(c(.b()$plan$claims, sec), function(x, n) {
+    q <- if (!is.null(x$quote)) paste0("\u201c", x$quote, "\u201d") else x$text
+    list(
+      Claim = x$id,
+      `Verbatim claim (original article)` = q,
+      `Operational interpretation` = x$text,
+      Location = .page(x$page),
+      `How its parts combine` = x$logic
+    )
+  }, "No claims")
+}
+
+tbl_s_choices <- function() {
+  df <- tbl_choices()
+  basis_map <- c(
+    B1 = paste0(
+      "Methodological judgement scoped to the random-effects structure stated in the Methods and reconstructed here: ",
+      "because music is manipulated within participants across repeated probes and trials, omitting a by-participant random slope ",
+      "for music treats repeated observations from one exposure as independent replications and inflates false-positive rates whenever ",
+      "treatment effects vary across people [@barr2013; @schielzeth2009]. Without released scripts, reproduction does not identify the ",
+      "authors' exact covariance settings: printed binary degrees of freedom (", orig_val("e1_mw_music_df"), " and ", orig_val("e2_mw_music_df"),
+      ") exceed both random-intercept reconstructions (", fmt_int(round(anchor_val("e1_mw_music_df"))), " and ",
+      fmt_int(round(anchor_val("e2_mw_music_df"))), "), PQL and REML standard errors differ from print, and Gaussian probability-scale ",
+      "standard errors are not directly comparable to logit standard errors (Table S9)."
+    ),
+    B2 = paste0(
+      "Standard two-period crossover analysis includes a fixed period term [@senn2002], and modelling a two-level sequence indicator as a ",
+      "random intercept often hits a zero variance boundary. However, the released design has near-balanced sequence counts and identical ",
+      "block structure in both periods, so no design asymmetry forces period adjustment by construction."
+    ),
+    B3 = paste0(
+      "Methodological judgement scoped to the row-level bootstrap procedure as reconstructed: a nonparametric bootstrap must resample ",
+      "independent sampling units, which in a repeated-measures crossover are participants rather than individual probes ",
+      "[@davison1997; @field2007]. Because the published article reports 5,000 PROCESS bootstrap draws without naming the resampling unit ",
+      "(pp. 12\u201314), the exact original resampling code cannot be verified; on reproducible targets, row-level widths closely resemble printed ",
+      "widths while participant resampling widens them two- to threefold, offering no evidence of participant-level resampling."
+    ),
+    B4 = paste0(
+      "Pooled single-level paths conflate within-person and between-person associations when exposure varies strictly within person, ",
+      "motivating within-person decomposition [@zhang2009; @preacher2010]. Nonetheless, the paper does not commit formally to a multilevel ",
+      "estimand, participant means in small outcome-selected subsets are noisy, and splitting predictors inside a pooled logistic regression ",
+      "is only an approximation for binary outcomes."
+    ),
+    B5 = paste0(
+      "Inferring mediator order by counting which of two algebraically equivalent concurrent serial models yields intervals excluding zero ",
+      "relies on a difference in statistical significance without testing the contrast between orders [@gelman2006] and leaves five of six ",
+      "reverse-order estimates unprinted (pp. 13\u201314). No measured temporal order between mood and alertness exists in the design, where ",
+      "alertness was rated before mood at each probe."
+    ),
+    B6 = paste0(
+      "Using the arithmetic mean of go-trial reaction times within fixed bounds is a standard summary if multi-second pauses represent ",
+      "genuine lapses, whereas capping, tighter ceilings, log reaction time, and response speed [@basner2011] are equally defensible ",
+      "summaries of typical speed. No released event log clarifies whether responses above five seconds are recording artefacts or genuine lapses."
+    ),
+    B7 = paste0(
+      "Treating five-point single-item mood and alertness ratings as equally spaced interval scores is conventional, while modelling the ",
+      "observed categories as parallel indicator mediators makes weaker linearity assumptions and directly accommodates non-monotone arousal ",
+      "relations. Neither psychometric equal-interval evidence nor a design commitment to a specific non-linear functional form is present."
+    )
+  )
+  df$Basis <- ifelse(df$Choice %in% names(basis_map), unname(basis_map[df$Choice]), df$Basis)
+  df
+}
+
 tbl_s_crosswalk <- function() {
   plain_map <- c(
     `T1-01` = "Participant-varying music effect",
@@ -318,10 +386,206 @@ tbl_s_concordance_clean <- function() {
 }
 
 tbl_s_tier1_clean <- function() {
-  df <- tbl_tier1()
-  # Format formal check labels with underscores as inline code so exact engine tokens are preserved without prose snake_case.
-  df$Label <- ifelse(grepl("_", df$Label, fixed = TRUE), paste0("`", df$Label, "`"), df$Label)
-  df
+  legs <- .b()$verdicts$checks
+  if (!length(legs)) return(data.frame(Entry = "No eligible check was locked."))
+
+  fmt_side <- function(side, d = 3L) {
+    if (is.null(side) || is.null(side$estimate)) return("\u2014")
+    fmt_est_brackets(side$estimate, side$ci, d)
+  }
+
+  cell_meta <- function(check_id, cell) {
+    if (check_id %in% c("T1-01", "T1-02")) {
+      if (grepl("_rt$", cell)) return(list(unit = "ms (95%)", d = 2L))
+      if (grepl("_(mood|arousal)$", cell)) return(list(unit = "Rating pts (95%)", d = 3L))
+      return(list(unit = "Log-odds (95%)", d = 3L))
+    }
+    if (check_id %in% c("T1-03", "T1-04", "T1-09")) {
+      if (grepl("_rt$", cell)) return(list(unit = "ms prod. (95%)", d = 2L))
+      return(list(unit = "Log-odds prod. (95%)", d = 3L))
+    }
+    if (identical(check_id, "T1-05")) {
+      if (grepl("_order_rt$", cell)) return(list(unit = "ms diff. (95%)", d = 2L))
+      if (grepl("_order_", cell)) return(list(unit = "Log-odds diff. (95%)", d = 3L))
+      if (grepl("_crosslag$", cell)) return(list(unit = "Std. slope diff. (95%)", d = 3L))
+      if (grepl("_lag_.*_rt$", cell)) return(list(unit = "ms/pt (95%)", d = 2L))
+      return(list(unit = "Log-odds (95%)", d = 3L))
+    }
+    if (identical(check_id, "T1-06")) return(list(unit = "ms (95%)", d = 2L))
+    if (identical(check_id, "T1-07")) return(list(unit = "Prop. diff. (99.5% Bonf.)", d = 3L))
+    if (identical(check_id, "T1-08")) {
+      if (grepl("_rt$", cell)) return(list(unit = "ms (95%)", d = 2L))
+      if (grepl("_(mood|arousal)$", cell)) return(list(unit = "Rating pts (95%)", d = 3L))
+      return(list(unit = "Prop. diff. (95%)", d = 3L))
+    }
+    list(unit = "\u2014", d = 3L)
+  }
+
+  do.call(rbind, lapply(names(legs), function(k) {
+    leg <- legs[[k]]
+    chk <- leg$check
+    run <- .b()$tier1[[chk]]$cells
+    do.call(rbind, lapply(names(leg$cells), function(cell) {
+      meta <- cell_meta(chk, cell)
+      d <- meta$d
+      r <- run[[cell]]
+
+      comp <- if (chk %in% c("T1-01", "T1-02", "T1-06")) {
+        paste0("No-time base: ", fmt_side(r$anchor, d))
+      } else if (identical(chk, "T1-03")) {
+        paste0("Row boot: ", fmt_side(r$anchor, d))
+      } else if (chk %in% c("T1-04", "T1-09")) {
+        paste0("Row: ", fmt_side(r$anchor, d), "; Part. pooled: ", fmt_side(r$participant_pooled, d))
+      } else if (identical(chk, "T1-05")) {
+        if (grepl("_order_", cell)) paste0("Row boot: ", fmt_side(r$anchor, d)) else "None (diagnostic)"
+      } else if (identical(chk, "T1-07")) {
+        paste0("Total ED: ", fmt_side(r$total, 3L))
+      } else if (identical(chk, "T1-08")) {
+        paste0("Crossover: ", fmt_side(r$crossover, d))
+      } else {
+        fmt_side(r$anchor, d)
+      }
+
+      note <- if (identical(chk, "T1-01")) {
+        jk <- .b()$tier1[["T1-01"]]$jackknife[[cell]]$summary
+        paste0("JK CI ", fmt_ci(jk$ci, d), if (isTRUE(jk$sign_reversal)) "; 1-del. flip" else "")
+      } else if (identical(chk, "T1-02")) {
+        paste0("Period ", fmt_side(r$alternative$period, d))
+      } else if (identical(chk, "T1-03")) {
+        paste0("JK CI ", fmt_ci(r$jackknife$ci, d))
+      } else if (identical(chk, "T1-04")) {
+        paste0("Between ", fmt_side(r$between, d))
+      } else if (identical(chk, "T1-05")) {
+        if (grepl("_order_", cell)) {
+          paste0("Within ", fmt_side(r$within, d))
+        } else if (grepl("_crosslag$", cell)) {
+          paste0("MA ", fmt_num(r$ma$estimate, 3L), "; AM ", fmt_num(r$am$estimate, 3L))
+        } else {
+          d_rev <- if (grepl("_rt$", cell)) 4L else 3L
+          paste0("Rev. ", fmt_side(r$reverse, d_rev), if (isTRUE(r$reverse_excludes_zero)) " (excl. 0)" else " (incl. 0)")
+        }
+      } else if (identical(chk, "T1-06")) {
+        df_val <- if (!is.null(r$alternative$df)) r$alternative$df else r$alternative$model$df
+        paste0("Random-intercept (df = ", fmt_int(round(df_val)), ")")
+      } else if (identical(chk, "T1-07")) {
+        exp_id <- sub("_.*", "", cell)
+        lev <- as.integer(sub(".*le", "", cell))
+        paste0("Level ", lev, " only: ", fmt_num(at_idx(t1_top("T1-07", "disjoint_by_rating", exp_id), lev), 3L))
+      } else if (identical(chk, "T1-08")) {
+        paste0("Same sign: ", if (isTRUE(r$same_sign)) "Yes" else "No",
+               "; Contains xover: ", if (isTRUE(r$contains_crossover)) "Yes" else "No")
+      } else if (identical(chk, "T1-09")) {
+        if (length(r$category_model$merges)) "4 levels (5 merged to 4)" else paste0(length(r$category_model$levels), " levels")
+      } else {
+        "\u2014"
+      }
+
+      lbl <- leg$cells[[cell]]$label
+      lbl_fmt <- if (grepl("_", lbl, fixed = TRUE)) paste0("`", lbl, "`") else lbl
+
+      data.frame(
+        Check = k,
+        Comparison = .words(cell),
+        `Unit (CI)` = meta$unit,
+        Comparator = comp,
+        Alternative = fmt_side(r$alternative, d),
+        `Companion / Diagnostic` = note,
+        Label = lbl_fmt,
+        Basis = leg$basis,
+        check.names = FALSE,
+        stringsAsFactors = FALSE
+      )
+    }))
+  }))
+}
+
+tbl_s_t102_companions <- function() {
+  ids <- c("e1_mw", "e1_tf", "e1_ed", "e1_rt", "e1_mood", "e1_arousal",
+           "e2_mw", "e2_tf", "e2_ed", "e2_rt", "e2_mood", "e2_arousal")
+  labels <- c(
+    "Exp 1: mind-wandering", "Exp 1: task-focus", "Exp 1: external distraction",
+    "Exp 1: reaction time", "Exp 1: mood", "Exp 1: alertness",
+    "Exp 2: mind-wandering", "Exp 2: task-focus", "Exp 2: external distraction",
+    "Exp 2: reaction time", "Exp 2: mood", "Exp 2: alertness"
+  )
+  units <- rep(c("Log-odds", "Log-odds", "Log-odds", "ms", "Rating pts", "Rating pts"), 2)
+  digits <- rep(c(3L, 3L, 3L, 2L, 3L, 3L), 2)
+  do.call(rbind, lapply(seq_along(ids), function(i) {
+    c2 <- t1_val("T1-02", ids[i])
+    d <- digits[i]
+    data.frame(
+      Outcome = labels[i],
+      Unit = units[i],
+      `Period shift (95% CI)` = fmt_est_brackets(c2$alternative$period$estimate, c2$alternative$period$ci, d),
+      `Music-first seq. (95% CI)` = fmt_est_brackets(c2$by_sequence$music_first$estimate, c2$by_sequence$music_first$ci, d),
+      `Absent-first seq. (95% CI)` = fmt_est_brackets(c2$by_sequence$absent_first$estimate, c2$by_sequence$absent_first$ci, d),
+      `Slope + period (95% CI)` = fmt_est_brackets(c2$slope_and_period$estimate, c2$slope_and_period$ci, d),
+      check.names = FALSE,
+      stringsAsFactors = FALSE
+    )
+  }))
+}
+
+tbl_s_companion_index <- function() {
+  q1 <- t1_top("T1-01", "jackknife", "e1_qualifier")
+  q2 <- t1_top("T1-01", "jackknife", "e2_qualifier")
+  j3 <- t1_val("T1-03", "e1_arousal_rt", "jackknife")
+  t3_cells <- t1_top("T1-03", "cells")
+  t3_agree <- sum(vapply(t3_cells, function(x) (unlist(x$jackknife$ci)[1] > 0) == (unlist(x$alternative$ci)[1] > 0), logical(1)))
+  s1 <- t1_top("T1-03", "descriptive", "subsets", "e1")
+  s2 <- t1_top("T1-03", "descriptive", "subsets", "e2")
+  r1 <- t1_top("T1-06", "rt", "e1")
+  r2 <- t1_top("T1-06", "rt", "e2")
+  data.frame(
+    Check = c("T1-01", "T1-02", "T1-03", "T1-03", "T1-04", "T1-05", "T1-06", "T1-07", "T1-08", "T1-09"),
+    `Companion output` = c(
+      "C2 alertness-by-state qualifier jackknives",
+      "Period, sequence, and slope+period fits",
+      "Path leave-one-participant-out jackknives",
+      "Mediation subset counts and subset vs all-probe slopes",
+      "Between-person indirect products and intercept aliases",
+      "All 12 reverse lag-one slopes and unstandardised cross-lags",
+      "Full RT band tabulation (condition x go/no-go x probe)",
+      "State-alertness mixed models and disjoint rating levels",
+      "Participant-scale crossover, sign, and containment flags",
+      "Rating category frequencies, level slopes, and merges"
+    ),
+    `Saved JSON key path` = c(
+      "`results/tier1/T1-01.json` (`jackknife.e1_qualifier`, `e2_qualifier`)",
+      "`results/tier1/T1-02.json` (`cells.*.alternative.period`, `by_sequence`, `slope_and_period`)",
+      "`results/tier1/T1-03.json` (`cells.*.jackknife`)",
+      "`results/tier1/T1-03.json` (`descriptive.subsets.e1`, `e2`)",
+      "`results/tier1/T1-04.json` (`cells.*.between`, `intercept_aliases`)",
+      "`results/tier1/T1-05.json` (`cells.*_lag_*.reverse`, `cells.*_crosslag.unstandardised`)",
+      "`results/tier1/T1-06.json` (`rt.e1`, `rt.e2`)",
+      "`results/tier1/T1-07.json` (`cells.*.qualifier`, `total`, `disjoint_by_rating`)",
+      "`results/tier1/T1-08.json` (`cells.*.crossover`, `same_sign`, `contains_crossover`)",
+      "`results/tier1/T1-09.json` (`cells.*.category_model`)"
+    ),
+    `Key summary` = c(
+      paste0("TF vs ED alertness: Exp 1 ", fmt_num(q1$anchor$estimate, 3L), " (JK ", fmt_ci(q1$summary$ci, 3L),
+             "); Exp 2 ", fmt_num(q2$anchor$estimate, 3L), " (JK ", fmt_ci(q2$summary$ci, 3L), ")"),
+      "Reported in full in Table S13 (12 outcomes; `e1_ed` slope+period crosses above 0)",
+      paste0("Agrees with bootstrap on ", fmt_int(t3_agree), "/", fmt_int(length(t3_cells)),
+             " cells; sole exception Exp 1 alertness->RT JK ",
+             fmt_ci(j3$ci, 2L), " vs boot ", fmt_ci(t1_val("T1-03", "e1_arousal_rt", "alternative", "ci"), 2L), " ms"),
+      paste0("Exp 1 mood slope all-probe ", fmt_num(s1$mwtf$all_probe_slopes$mood, 3L),
+             " vs subsets ", fmt_num(s1$mwtf$subset_slopes$mood, 3L), " (MW/TF), ",
+             fmt_num(s1$mwed$subset_slopes$mood, 3L), " (MW/ED); Exp 2 all-probe ",
+             fmt_num(s2$mwtf$all_probe_slopes$mood, 3L)),
+      "Between-person products listed per cell in Table S10; full aliases in JSON",
+      "All 12 reverse lags listed in Table S10 (only TF->alertness excludes 0 in both exps)",
+      paste0("Go RT >= 500 ms: Exp 1 ", fmt_pct(r1$by_condition$music$go_at_least_500, 1L), " music vs ",
+             fmt_pct(r1$by_condition$absent$go_at_least_500, 1L), " absent; Exp 2 ",
+             fmt_pct(r2$by_condition$music$go_at_least_500, 1L), " vs ",
+             fmt_pct(r2$by_condition$absent$go_at_least_500, 1L), "; full bands in JSON"),
+      "Disjoint level diffs and matched totals in Table S12; qualifier fits in JSON",
+      "All 12 crossover estimates, sign flags, and containment flags in Table S10",
+      "Only `e2_arousal_mwed` merges level 5 into 4; all level slopes `a`, `b` in JSON"
+    ),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
 }
 
 tbl_s_order_contrasts <- function() {
@@ -393,10 +657,48 @@ tbl_s_t2_01 <- function() {
     f <- fits[[k]]
     data.frame(
       Outcome = unname(names_pretty[k]),
-      `Logit no time (glmer)` = fmt_est_brackets(f$without_time$estimate, f$without_time$ci, 3L),
-      `Logit with time (glmer)` = fmt_est_brackets(f$with_time$estimate, f$with_time$ci, 3L),
-      `Gaussian with time (lmer)` = fmt_est_brackets(f$gaussian$estimate, f$gaussian$ci, 3L),
-      `Logit PQL with time (glmmPQL)` = fmt_est_brackets(f$pql$estimate, f$pql$ci, 3L),
+      `Logit no time (glmer, log-odds)` = fmt_est_brackets(f$without_time$estimate, f$without_time$ci, 3L),
+      `Logit with time (glmer, log-odds; z)` = paste0(
+        fmt_est_brackets(f$with_time$estimate, f$with_time$ci, 3L),
+        " (z = ", fmt_num(f$with_time$statistic, 2L), ")"
+      ),
+      `Gaussian with time (lmer, prob. pts; t, df)` = paste0(
+        fmt_est_brackets(f$gaussian$estimate, f$gaussian$ci, 3L),
+        " (t = ", fmt_num(f$gaussian$statistic, 2L), ", df = ", fmt_int(round(f$gaussian$df)), ")"
+      ),
+      `Logit PQL with time (glmmPQL, log-odds; t, df)` = paste0(
+        fmt_est_brackets(f$pql$estimate, f$pql$ci, 3L),
+        " (t = ", fmt_num(f$pql$statistic, 2L), ", df = ", fmt_int(round(f$pql$df)), ")"
+      ),
+      check.names = FALSE,
+      stringsAsFactors = FALSE
+    )
+  }))
+}
+
+tbl_s_t2_01_cont <- function() {
+  fits <- t2_val("T2-01", "fits")
+  cont_ids <- c("e1_rt", "e2_rt", "e1_mood", "e2_mood", "e1_arousal", "e2_arousal")
+  names_pretty <- c(
+    e1_rt = "Exp 1: reaction time",
+    e2_rt = "Exp 2: reaction time",
+    e1_mood = "Exp 1: mood",
+    e2_mood = "Exp 2: mood",
+    e1_arousal = "Exp 1: alertness",
+    e2_arousal = "Exp 2: alertness"
+  )
+  units <- c("ms", "ms", "Rating pts", "Rating pts", "Rating pts", "Rating pts")
+  digits <- c(2L, 2L, 3L, 3L, 3L, 3L)
+  do.call(rbind, lapply(seq_along(cont_ids), function(i) {
+    k <- cont_ids[i]
+    d <- digits[i]
+    f <- fits[[k]]
+    data.frame(
+      Outcome = unname(names_pretty[k]),
+      Unit = units[i],
+      `REML no time (95% CI)` = fmt_est_brackets(f$without_time$estimate, f$without_time$ci, d),
+      `REML with time (95% CI)` = fmt_est_brackets(f$with_time$estimate, f$with_time$ci, d),
+      `With time test (t, df)` = paste0("t = ", fmt_num(f$with_time$statistic, 2L), ", df = ", fmt_num(f$with_time$df, 1L)),
       check.names = FALSE,
       stringsAsFactors = FALSE
     )

@@ -23,7 +23,9 @@ source("setup.R")
 
 The pre-registered analysis plan (`protocol/tier1_plan.md`) and machine-readable handoff (`protocol/checks.json`) were locked before opening the raw trial data. @stbl-lock gives the registration tag, commit hash, timestamp, digests, and GitHub release URL. No post-lock amendments were made to the registered plan or check specifications.
 
-Every directional check orients the claimed direction as positive and evaluates each cell against the rerun Methods-based baseline estimate $b_0$, baseline 95% interval width $w_0$, and descriptive sample benchmark $\delta = 0.5 \times b_0$ (the original article stated no smallest effect size of interest). A directional cell is labelled `holds` when the alternative 95% interval excludes zero and its point estimate is at least $\delta$; `weakened_smaller` when the interval excludes zero with a smaller estimate; `does_not_hold` when the interval lies wholly below zero or includes zero while excluding $\delta$; `weakened_uncertain` when the interval includes zero and $\delta$ with width at most $1.5 \times w_0$; and `indeterminate` when wider or infeasible. For within-person and categorical mediation checks, exclusion of $\delta$ is evaluated via a paired participant-bootstrap interval of the alternative minus half the baseline. Separate diagnostic checks (`T1-05`, `T1-07`, `T1-08`) apply pre-registered judgement rules evaluated in Step 4B because their outcomes sit on scales with no counterpart in the original model. <!-- allow-num: 0.5, 1.5 -->
+Every directional check orients the claimed direction as positive and evaluates each cell against its registered rerun baseline estimate $b_0$, baseline 95% interval width $w_0$, and descriptive sample benchmark $\delta = 0.5 \times b_0$ (the original article stated no smallest effect size of interest). A directional cell is labelled `holds` when its oriented 95% interval lies wholly above zero ($lo > 0$) and its point estimate is at least $\delta$; `weakened_smaller` when $lo > 0$ with point estimate below $\delta$; `does_not_hold` when the interval lies wholly below zero ($hi < 0$) or includes zero while excluding $\delta$; `weakened_uncertain` when the interval includes zero and reaches $\delta$ with width at most $1.5 \times w_0$; and `indeterminate` when wider, infeasible, or when the rerun baseline is nonpositive ($b_0 \le 0$, leaving $\delta$ undefined). For within-person (`T1-04`) and categorical (`T1-09`) mediation checks, exclusion of $\delta$ is evaluated via a paired participant-bootstrap interval of the alternative minus half the pooled baseline. <!-- allow-num: 0.5, 1.5, 0 -->
+
+Three diagnostic checks (`T1-05`, `T1-07`, `T1-08`) apply pre-registered judgement rules evaluated in Step 4B because their outcomes have no counterpart in the original model or sit on a different scale. For the mediator-order and lag diagnostic, a paired serial-order contrast (`e*_order_*`) is labelled `holds` if its oriented 95% participant-bootstrap interval (mood-first minus alertness-first) lies wholly above zero, `does_not_hold` if wholly below zero, and `indeterminate` otherwise; a cross-lagged rating cell (`e*_crosslag`) is labelled `holds` if both the lagged mood-to-alertness interval and its difference from alertness-to-mood lie wholly above zero, `does_not_hold` if the difference interval lies wholly below zero, and `indeterminate` otherwise; and a forward lag-one outcome cell (`e*_lag_*`) is labelled `holds` if the forward interval lies wholly on the claimed side of zero, `does_not_hold` if wholly on the opposite side, and `indeterminate` otherwise, reported alongside whether the reverse lag excludes zero. For the low-alertness external-distraction diagnostic, each cutpoint ($k = 1, \dots, 4$) is labelled `holds` if its simultaneous 99.5% Bonferroni lower limit exceeds zero, `does_not_hold` if its upper limit lies below zero while the matched total external-distraction ($k = 5$) interval in that experiment has a lower limit above zero, and `indeterminate` otherwise. For the first-period crossover diagnostic, each between-participant contrast is labelled `holds` if its oriented 95% Welch interval lies wholly on the claimed side of zero, `does_not_hold` if wholly on the opposite side, and `indeterminate` otherwise, reported beside sign agreement with, and interval containment of, the paired crossover estimate on the participant scale. <!-- allow-num: 1, 4, 5, 99.5% -->
 
 Each check leg requires all constituent cells (`cell_logic: all`), taking its weakest cell rating. Only core legs drive overall focal ratings, using the first matching rule: no feasible core leg yields Untested; any correction rated `does_not_hold` yields Not supported; any equally defensible core leg rated `does_not_hold` yields Fragile; any correction rated `indeterminate` (or every core leg `indeterminate`) yields Indeterminate; any remaining non-holding core leg or any unresolved threat yields Qualified; otherwise Robust. Because every focal hypothesis carries untestable design threats, none could exceed Qualified.
 
@@ -59,10 +61,10 @@ Formal claim-level scorecard: computational reproduction within tolerance, regis
 
 ::: {#stbl-claims}
 ```{r}
-show_table(clean_supp_prose_df(tbl_claims()))
+show_table(clean_supp_prose_df(tbl_s_claims()))
 ```
 
-Focal claims, verbatim source locations, and combination logic.
+Focal claims verbatim from the original article, operational interpretations, source pages, and combination logic.
 :::
 
 ::: {#stbl-checks}
@@ -75,10 +77,10 @@ Full specification of registered checks, standing, estimand relation, and blindi
 
 ::: {#stbl-choices}
 ```{r}
-show_table(clean_supp_prose_df(tbl_choices()))
+show_table(clean_supp_prose_df(tbl_s_choices()))
 ```
 
-Positions on contested original choices before and after results.
+Positions on contested original choices before and after results, scoped to the documented and reconstructed procedures.
 :::
 
 ```{=typst}
@@ -87,7 +89,7 @@ Positions on contested original choices before and after results.
 
 # B. Sample Flow and Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
 
-No original analysis scripts were released by @kiss2024, so computational reproduction operated in Methods-based reconstruction mode (`anchor_mode: methods_recode`; `original_lang: none`). All `r fmt_int(repro_count("computable", "paper_vs_anchor"))` focal targets across both experiments were computable from the two public trial workbooks (`Raw data.xlsx` for Experiments 1 and 2); zero targets depended on restricted or exempted datasets (`reproduction_scope: full`). Two independent clean-room reconstructions were developed from the Methods prose and schema before inspecting target values: the primary recode used Gaussian restricted maximum likelihood for all mixed models and row-level bootstrap PROCESS equivalents, whereas the independent recode used logit penalised quasi-likelihood (`MASS::glmmPQL`) for binary attentional-state models and the same Gaussian mixed and PROCESS models for continuous and mediation outcomes. Both included the within-condition time-on-task covariate mentioned on pages 3 and 8. <!-- allow-num: 1, 2, 3, 8 -->
+No original analysis scripts were released by @kiss2024, so computational reproduction operated in Methods-based reconstruction mode (`anchor_mode: methods_recode`; `original_lang: none`). All `r fmt_int(repro_count("computable", "paper_vs_anchor"))` focal targets across both experiments were computable from the two public trial workbooks (`Raw data.xlsx` for Experiments 1 and 2; @kiss2024data); zero targets depended on restricted or exempted datasets (`reproduction_scope: full`). Two independent clean-room reconstructions were developed from the Methods prose and schema before inspecting target values: the primary recode used Gaussian restricted maximum likelihood for all mixed models and row-level bootstrap PROCESS equivalents [@hayes2022], whereas the independent recode used logit penalised quasi-likelihood (`MASS::glmmPQL`) for binary attentional-state models and the same Gaussian mixed and PROCESS models for continuous and mediation outcomes. Both included the within-condition time-on-task covariate mentioned on pages 3 and 8. <!-- allow-num: 1, 2, 3, 8 -->
 
 Concordance against the printed article separates exact matches at printed precision (within $\pm 0.5$ of the last printed decimal place) from exact matches within stochastic tolerance (printed rounding plus $3 \times \text{MCSE}$ for 5,000-draw bootstrap limits). A minor deviation lies outside that allowance with matching sign and inferential conclusion within the larger of 5% or one printed unit; larger shifts or sign conflicts are classified as material discrepancies. Between the two reconstructions, deterministic closed-form estimators agree within $\max(10^{-10}, 10^{-8}\max(|a|, |b|))$, iterative or optimiser fits within $\max(10^{-3}|a|, 0.01\,\text{SE})$, and stochastic limits within $3\sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}$. Convergence diagnostics are tracked separately from numerical closeness; zero targets failed convergence diagnostics (`r fmt_int(repro_diagnostic_flagged("paper_vs_anchor"))` diagnostic flags in both reconstructions). @stbl-sample-flow details sample counts from raw rows to fitted mediation subsets, @stbl-concordance-summary summarises agreement counts, and @stbl-concordance lists every target value against both reconstructions. <!-- allow-num: 0.5, 3, 5,000, 5%, 5, 10, -10, -8, -3, 8, 1, 0.01, 2 -->
 
@@ -125,9 +127,17 @@ Value-by-value concordance of reported statistics against both Methods-based rec
 
 # C. Full Results and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
 
-@stbl-tier1 presents every comparison in every registered check (`T1-01` through `T1-09`), alongside the computed or pre-registered judgement label. @stbl-order-contrasts reports the paired mood-first minus alertness-first serial contrasts (row bootstrap, pooled participant bootstrap, and within-person participant bootstrap) beside the arousal-first serial indirect effects (`T1-05` Family a). @stbl-ed-alertness reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (`T1-07`). <!-- allow-num: 1, 5 -->
+Registered checks compare against explicit baselines that differ from Section B's timed reconstructions. For mixed-model checks (`T1-01`, `T1-02`, `T1-06`), the registered baseline omits time-on-task and codes `absent = 1` for music absent and `0` for music present: binary attentional states (`MW`, `TF`, `ED`, each state versus all others across all probes) use `lme4::glmer(y ~ absent + (1 | ID) + (1 | order), family = binomial("logit"), nAGQ = 1)` with Wald 95% intervals (`estimate ± 1.96 SE`), continuous outcomes (go-trial reaction time in 100–5,000 ms, mood, alertness) use `lmerTest::lmer(y ~ absent + (1 | ID) + (1 | order), REML = TRUE)` with Satterthwaite *t* 95% intervals, and the state-alertness qualifier uses `lmerTest::lmer(arousal ~ state + (1 | ID), REML = TRUE)` with task-focus as reference. For path checks (`T1-03`, `T1-04`, `T1-05`, `T1-09`), `X = 1` denotes music present and `0` absent, mediators enter as raw 1–5 ratings (simple PROCESS model 4: `M ~ X` by OLS and `Y ~ X + M`; serial model 6: `M1 ~ X`, `M2 ~ X + M1`, `Y ~ X + M1 + M2`), and outcome subsets restrict to probes reporting mind-wandering or task-focus (`1 = TF`, `0 = MW`, logistic `stats::glm` with `epsilon = 1e-8`, `maxit = 25`, refitted at `maxit = 100` if needed), probes reporting mind-wandering or external distraction (`1 = ED`, `0 = MW`, logistic), or valid go-trial probes with RT in 100–5,000 ms (OLS in milliseconds). Every exported estimate in @stbl-tier1 is oriented so the claimed direction is positive. <!-- allow-num: 1, 0, 1.96, 100, 5,000, 5, 4, 6, 8, 25, 10, -8 -->
 
-All analyses executed in R `r .b()$state$host$tools$R` with pinned packages (`env/packages.json`). Bootstrap resampling used `Mersenne-Twister`, `Inversion`, and `Rejection`, with index matrices pre-generated serially before parallel fitting (participant seeds `r t1_top("T1-03", "seeds", "e1", "initial", "participants")` and `r t1_top("T1-03", "seeds", "e2", "initial", "participants")`; row seeds `r t1_top("T1-03", "seeds", "e1", "initial", "rows", "mwtf")`–`r t1_top("T1-03", "seeds", "e1", "initial", "rows", "rt")` and `r t1_top("T1-03", "seeds", "e2", "initial", "rows", "mwtf")`–`r t1_top("T1-03", "seeds", "e2", "initial", "rows", "rt")`; 5,000 draws; 95% type-7 percentile limits). Every mixed model in `T1-01`, `T1-02`, and `T1-06` passed its convergence gate on the first optimiser (`bobyqa`); the uncorrelated-slope fallback `F1` in `T1-01` was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept `(1 | order)` in `e2_mw`, `e1_ed`, `e1_mood`, `e1_arousal`, and baseline `e2_rt`. Every path model in `T1-03`, `T1-04`, `T1-05`, and `T1-09` recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via `seed + 100` whenever a voting cell’s nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in `T1-09` triggered extension (`e2_arousal_rt` initial 5,000-draw lower limit `r fmt_num(at_idx(t1_top("T1-09", "precision", "e2", "initial", "e2_arousal_rt", "ci"), 1), 4)` versus `r fmt_num(2 * at_idx(t1_top("T1-09", "precision", "e2", "initial", "e2_arousal_rt", "mcse"), 1), 4)`), yielding `r fmt_est_ci(t1_val("T1-09", "e2_arousal_rt", "alternative", "estimate"), t1_val("T1-09", "e2_arousal_rt", "alternative", "ci"), digits = 2)` ms at 20,000 draws. Under the sparse-level count rule in `T1-09`, only `e2_arousal_mwed` required merging (rating level 5 merged into level 4). In `T1-06`, log reaction time and response speed (`1,000/RT`) were mapped onto milliseconds using exact monotone transforms anchored at each experiment’s music-absent geometric mean (`r fmt_num(t1_top("T1-06", "rt", "e1", "geometric"), 2)` and `r fmt_num(t1_top("T1-06", "rt", "e2", "geometric"), 2)` ms) and harmonic mean (`r fmt_num(t1_top("T1-06", "rt", "e1", "harmonic"), 2)` and `r fmt_num(t1_top("T1-06", "rt", "e2", "harmonic"), 2)` ms). In `T1-01`, the non-voting leave-one-participant-out jackknife confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction (`r fmt_ci(t1_top("T1-01", "jackknife", "e1_ed", "summary", "ci"), 3)`). In `T1-02`, companion models combining by-participant random music slopes with the fixed period term matched `T1-01` across every outcome (e.g., Experiment 1 task-focus `r fmt_est_ci(t1_val("T1-02", "e1_tf", "slope_and_period", "estimate"), t1_val("T1-02", "e1_tf", "slope_and_period", "ci"), digits = 3)`). <!-- allow-num: 5,000, 7, 20,000, 100, 2, 5, 4, 1,000, 1 -->
+In `T1-05`, lagged families use consecutive within-block probe pairs ($k - 1, k$; up to 50 pairs per participant, never spanning block breaks). Cross-lagged rating models (Family b) centre each rating on the participant's all-probe mean, divide by the experiment's pooled within-person SD, and regress rating $k$ on both ratings at $k - 1$, `X`, and `period`. Forward and reverse lag models (Family c) use participant-mean-centred ratings; forward models regress outcome at probe $k$ on rating at $k - 1$, the prior probe's four-level state (or prior RT for RT models), `X`, and `period` on pairs whose probe $k$ falls in the outcome subset, while reverse OLS models regress rating at $k$ on outcome at $k - 1$, rating at $k - 1$, `X`, and `period` on pairs whose probe $k - 1$ falls in the outcome subset. In `T1-06`, oriented log-RT coefficients $\theta$ map onto millisecond shortening via $G_0(1 - e^{-\theta})$ at each experiment's music-absent geometric mean $G_0$ (`r fmt_num(t1_top("T1-06", "rt", "e1", "geometric"), 2)` and `r fmt_num(t1_top("T1-06", "rt", "e2", "geometric"), 2)` ms), and oriented response-speed (`1,000/RT`) coefficients $\theta$ map via $H_0 - 1,000/(1,000/H_0 + \theta)$ at the music-absent harmonic mean $H_0$ (`r fmt_num(t1_top("T1-06", "rt", "e1", "harmonic"), 2)` and `r fmt_num(t1_top("T1-06", "rt", "e2", "harmonic"), 2)` ms). In `T1-09`, before fitting each cell, any rating level with fewer than 50 rows (or, for binary outcomes, fewer than 10 rows in either outcome class) is merged iteratively with the adjacent level towards the scale midpoint (3), with merges fixed from the full sample across bootstrap draws. <!-- allow-num: 1, 50, 1,000, 10, 3 -->
+
+Diagnostic qualification gates govern eligibility across every check. Mixed models (`G-MM`) require optimiser return code 0, no `lme4` convergence warning beyond a singular-fit message, finite coefficients, a positive finite SE, and (for Gaussian models) positive finite Satterthwaite df, attempted in locked sequence `bobyqa` (`maxfun = 2e5`), `nloptwrap`, and `Nelder_Mead` (`maxfun = 5e5`); singular fits are valid and reported with variance components, whereas failing all three optimisers triggers uncorrelated-slope fallback `F1` in `T1-01` or marks the cell infeasible (`failed_diagnostics`). Path models (`G-PATH`) require both `X` levels, both binary outcome classes, full rank, converged logistic fits, no fitted probability numerically 0 or 1, and finite coefficients in the full sample and per draw; invalid bootstrap draws are dropped and counted (never redrawn), and more than 1% invalid renders a cell infeasible. <!-- allow-num: 0, 1, 1%, 2, 5 -->
+
+All analyses executed in R `r .b()$state$host$tools$R` with pinned packages (`env/packages.json`). Bootstrap resampling used `Mersenne-Twister`, `Inversion`, and `Rejection`, with index matrices pre-generated serially before parallel fitting (participant seeds `r t1_top("T1-03", "seeds", "e1", "initial", "participants")` and `r t1_top("T1-03", "seeds", "e2", "initial", "participants")`; row seeds `r t1_top("T1-03", "seeds", "e1", "initial", "rows", "mwtf")`–`r t1_top("T1-03", "seeds", "e1", "initial", "rows", "rt")` and `r t1_top("T1-03", "seeds", "e2", "initial", "rows", "mwtf")`–`r t1_top("T1-03", "seeds", "e2", "initial", "rows", "rt")`; 5,000 draws; 95% type-7 percentile limits). Every mixed model in `T1-01`, `T1-02`, and `T1-06` passed `G-MM` on the first optimiser (`bobyqa`); fallback `F1` was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept `(1 | order)` in `e2_mw`, `e1_ed`, `e1_mood`, `e1_arousal`, and baseline `e2_rt`. Every path model in `T1-03`, `T1-04`, `T1-05`, and `T1-09` recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via `seed + 100` whenever a voting cell's nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in `T1-09` triggered extension (`e2_arousal_rt` initial 5,000-draw lower limit `r fmt_num(at_idx(t1_top("T1-09", "precision", "e2", "initial", "e2_arousal_rt", "ci"), 1), 4)` versus `r fmt_num(2 * at_idx(t1_top("T1-09", "precision", "e2", "initial", "e2_arousal_rt", "mcse"), 1), 4)`), yielding `r fmt_est_ci(t1_val("T1-09", "e2_arousal_rt", "alternative", "estimate"), t1_val("T1-09", "e2_arousal_rt", "alternative", "ci"), digits = 2)` ms at 20,000 draws. Under the sparse-level count rule in `T1-09`, only `e2_arousal_mwed` required merging (rating level 5 merged into level 4). <!-- allow-num: 5,000, 7, 20,000, 100, 1, 2, 5, 4 -->
+
+Across non-voting cross-checks, `T1-01` leave-one-participant-out jackknives confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction (`r fmt_ci(t1_top("T1-01", "jackknife", "e1_ed", "summary", "ci"), 3)`). In `T1-03`, leave-one-participant-out jackknife intervals agreed with participant-bootstrap zero exclusion on `r fmt_int(sum(vapply(t1_top("T1-03", "cells"), function(x) (unlist(x$jackknife$ci)[1] > 0) == (unlist(x$alternative$ci)[1] > 0), logical(1))))` of `r fmt_int(length(t1_top("T1-03", "cells")))` path cells; the sole exception was Experiment 1 alertness to reaction time, where the jackknife interval crossed zero (`r fmt_ci(t1_val("T1-03", "e1_arousal_rt", "jackknife", "ci"), 2)` ms) whereas the participant-bootstrap interval excluded zero (`r fmt_ci(t1_val("T1-03", "e1_arousal_rt", "alternative", "ci"), 2)` ms). In `T1-02`, non-voting companion models combining by-participant random music slopes with the fixed period term yielded point estimates close to `T1-01` across all twelve outcomes and matched its zero-exclusion pattern on `r fmt_int(sum(vapply(names(t1_top("T1-02", "cells")), function(k) (unlist(t1_val("T1-02", k, "slope_and_period", "ci"))[1] > 0) == (unlist(t1_val("T1-01", k, "alternative", "ci"))[1] > 0), logical(1))))` of twelve; the sole boundary shift occurred for Experiment 1 external distraction (`r fmt_est_ci(t1_val("T1-02", "e1_ed", "slope_and_period", "estimate"), t1_val("T1-02", "e1_ed", "slope_and_period", "ci"), digits = 3)` versus `r fmt_num(t1_val("T1-01", "e1_ed", "alternative", "estimate"), 3)`, 95% CI [`r fmt_num(at_idx(t1_val("T1-01", "e1_ed", "alternative", "ci"), 1), 4)`, `r fmt_num(at_idx(t1_val("T1-01", "e1_ed", "alternative", "ci"), 2), 3)`] in `T1-01`), reinforcing how borderline that contrast is without overriding the primary analysis. <!-- allow-num: 1, 2 -->
+
+@stbl-tier1 presents every scored comparison across `T1-01` through `T1-09` with explicit units, interval levels, family-matched comparators (distinguishing the row-bootstrap scoring benchmark from the participant-pooled comparator in `T1-04` and `T1-09`, showing matched total external distraction for `T1-07`, and showing the paired participant-scale crossover contrast for `T1-08`), companion diagnostics, and labels. @stbl-order-contrasts reports the paired serial-order contrasts beside the arousal-first serial indirect effects (`T1-05` Family a), @stbl-ed-alertness reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (`T1-07`), @stbl-t102-companions reports the full period, sequence-specific, and combined slope-plus-period companion fits (`T1-02`), and @stbl-companion-index indexes all registered companion and descriptive arrays stored in the saved JSON outputs. <!-- allow-num: 1, 5 -->
 
 ```{=typst}
 #set page(flipped: true)
@@ -138,7 +148,7 @@ All analyses executed in R `r .b()$state$host$tools$R` with pinned packages (`en
 show_table(tbl_s_tier1_clean())
 ```
 
-Complete comparison table for every cell in every registered check (T1-01 through T1-09).
+Complete comparison table for every scored cell in every registered check (T1-01 through T1-09), oriented so the claimed direction is positive, with family-matched comparators, units, interval levels, companion diagnostics, and verdict labels.
 :::
 
 ::: {#stbl-order-contrasts}
@@ -161,9 +171,33 @@ show_table(tbl_s_ed_alertness())
 Paired participant differences in external distraction by alertness cutpoint (T1-07, 99.5% simultaneous Bonferroni intervals). <!-- allow-num: 99.5% -->
 :::
 
+```{=typst}
+#set page(flipped: true)
+```
+
+::: {#stbl-t102-companions}
+```{r}
+show_table(tbl_s_t102_companions())
+```
+
+Registered companion results for session-period, sequence-specific, and combined random-slope plus period models (T1-02; oriented so claimed direction is positive, except period shift which is second half minus first half).
+:::
+
+::: {#stbl-companion-index}
+```{r}
+show_table(tbl_s_companion_index())
+```
+
+Keyed index and headline summaries of registered companion and descriptive outputs in saved Tier 1 result files.
+:::
+
+```{=typst}
+#set page(flipped: false)
+```
+
 # D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
 
-Two post-registration diagnostics (`T2-01` and `T2-02`) were registered after baseline concordance and before executing Tier 1 checks (`protocol/tier2_tickets.md`). Neither diagnostic alters any registered verdict. @stbl-tier2 summarises both tickets. @stbl-t2-01 isolates the effect of adding centred within-condition time-on-task and compares Laplace logit, Gaussian restricted maximum likelihood, and logit penalised quasi-likelihood on the six binary attentional-state outcomes (`T2-01`), confirming that adding time-on-task changes log-odds estimates by at most `r fmt_num(max(abs(t2_val("T2-01", "fits", "e1_mw", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_mw", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e1_tf", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_tf", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e1_ed", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_ed", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_mw", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_mw", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_tf", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_tf", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_ed", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_ed", "without_time", "estimate"))), 3)` and that the `r fmt_int(repro_count("Not reproducible", "anchor_vs_recode"))` differences between our two reconstructions reflect solely the Gaussian versus PQL estimation family. @stbl-t2-02 reports the retrospective decomposition of probe-row reaction times prompted by post-lock external candidate `PX-03` (`T2-02`): direct and indirect point estimates carry opposite signs only in Experiment 1, and every direct 95% interval spans zero widely. <!-- allow-num: 03, 1 -->
+Two post-registration diagnostics (`T2-01` and `T2-02`) were registered after baseline concordance and before executing Tier 1 checks (`protocol/tier2_tickets.md`). Neither diagnostic alters any registered verdict. @stbl-tier2 summarises both tickets. @stbl-t2-01 and @stbl-t2-01-cont report all twelve `T2-01` mixed-model timing and estimation-family fits using the unoriented contrast `absent minus music` (the original article's sign convention, where positive values indicate more mind-wandering or slower reaction times without music, and negative values indicate less task-focus, less distraction, or lower ratings without music). Adding centred within-condition time-on-task changes binary log-odds by at most `r fmt_num(max(abs(t2_val("T2-01", "fits", "e1_mw", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_mw", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e1_tf", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_tf", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e1_ed", "with_time", "estimate") - t2_val("T2-01", "fits", "e1_ed", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_mw", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_mw", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_tf", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_tf", "without_time", "estimate")), abs(t2_val("T2-01", "fits", "e2_ed", "with_time", "estimate") - t2_val("T2-01", "fits", "e2_ed", "without_time", "estimate"))), 3)` and continuous estimates negligibly, confirming that the `r fmt_int(repro_count("Not reproducible", "anchor_vs_recode"))` differences between our two reconstructions reflect solely the Gaussian versus PQL estimation family. @stbl-t2-02 reports the retrospective decomposition of probe-row reaction times prompted by post-lock external candidate `PX-03` (`T2-02`), expressed as `music minus absent` in milliseconds (so negative values indicate faster responding with music): direct and summed indirect point estimates (as well as both simple indirect estimates) carry opposite signs only in Experiment 1, whereas in Experiment 2 the serial alertness-only indirect component (`r fmt_num(t2_val("T2-02", "experiments", "e2", "probes", "via_arousal", "estimate"), 2)` ms) also opposes the serial direct estimate (`r fmt_num(t2_val("T2-02", "experiments", "e2", "probes", "serial_direct", "estimate"), 2)` ms), and every direct 95% interval spans zero widely. <!-- allow-num: 03, 1, 2 -->
 
 ::: {#stbl-tier2}
 ```{r}
@@ -182,19 +216,27 @@ Retrospective diagnostic tickets opened after registration.
 show_table(tbl_s_t2_01())
 ```
 
-Sensitivity of binary attentional-state contrasts to time-on-task and estimation family (T2-01, retrospective).
+Sensitivity of binary attentional-state contrasts (absent minus music; log-odds for glmer and glmmPQL, probability points for Gaussian lmer) to time-on-task and estimation family with test statistics and degrees of freedom (T2-01, retrospective).
 :::
 
 ```{=typst}
 #set page(flipped: false)
 ```
 
+::: {#stbl-t2-01-cont}
+```{r}
+show_table(tbl_s_t2_01_cont())
+```
+
+Sensitivity of continuous mixed-model contrasts (absent minus music; milliseconds for reaction time, rating points for mood and alertness) to time-on-task with test statistics and Satterthwaite degrees of freedom (T2-01, retrospective).
+:::
+
 ::: {#stbl-t2-02}
 ```{r}
 show_table(tbl_s_t2_02())
 ```
 
-Probe-row decomposition of direct and indirect reaction-time effects on eligible go trials (T2-02, retrospective, from PX-03). <!-- allow-num: 03 -->
+Probe-row decomposition of direct and indirect reaction-time effects on eligible go trials (music minus absent, milliseconds; T2-02, retrospective, from PX-03). <!-- allow-num: 03 -->
 :::
 
 # E. External Review Audit, Proposals Not Run, and Dissent {.unnumbered #sec-supp-considered}
@@ -269,4 +311,9 @@ show_table(tbl_packages())
 ```
 
 Pinned analysis packages in the study environment.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
 :::

@@ -11,7 +11,9 @@ A. Registered Plan and Formal Scorecard
 
 The pre-registered analysis plan (protocol/tier1_plan.md) and machine-readable handoff (protocol/checks.json) were locked before opening the raw trial data. Table S 1 gives the registration tag, commit hash, timestamp, digests, and GitHub release URL. No post-lock amendments were made to the registered plan or check specifications.
 
-Every directional check orients the claimed direction as positive and evaluates each cell against the rerun Methods-based baseline estimate \(b_0\), baseline 95% interval width \(w_0\), and descriptive sample benchmark \(\delta = 0.5 \times b_0\) (the original article stated no smallest effect size of interest). A directional cell is labelled holds when the alternative 95% interval excludes zero and its point estimate is at least \(\delta\); weakened_smaller when the interval excludes zero with a smaller estimate; does_not_hold when the interval lies wholly below zero or includes zero while excluding \(\delta\); weakened_uncertain when the interval includes zero and \(\delta\) with width at most \(1.5 \times w_0\); and indeterminate when wider or infeasible. For within-person and categorical mediation checks, exclusion of \(\delta\) is evaluated via a paired participant-bootstrap interval of the alternative minus half the baseline. Separate diagnostic checks (T1-05, T1-07, T1-08) apply pre-registered judgement rules evaluated in Step 4B because their outcomes sit on scales with no counterpart in the original model. 
+Every directional check orients the claimed direction as positive and evaluates each cell against its registered rerun baseline estimate \(b_0\), baseline 95% interval width \(w_0\), and descriptive sample benchmark \(\delta = 0.5 \times b_0\) (the original article stated no smallest effect size of interest). A directional cell is labelled holds when its oriented 95% interval lies wholly above zero (\(lo > 0\)) and its point estimate is at least \(\delta\); weakened_smaller when \(lo > 0\) with point estimate below \(\delta\); does_not_hold when the interval lies wholly below zero (\(hi < 0\)) or includes zero while excluding \(\delta\); weakened_uncertain when the interval includes zero and reaches \(\delta\) with width at most \(1.5 \times w_0\); and indeterminate when wider, infeasible, or when the rerun baseline is nonpositive (\(b_0 \le 0\), leaving \(\delta\) undefined). For within-person (T1-04) and categorical (T1-09) mediation checks, exclusion of \(\delta\) is evaluated via a paired participant-bootstrap interval of the alternative minus half the pooled baseline. 
+
+Three diagnostic checks (T1-05, T1-07, T1-08) apply pre-registered judgement rules evaluated in Step 4B because their outcomes have no counterpart in the original model or sit on a different scale. For the mediator-order and lag diagnostic, a paired serial-order contrast (e*_order_*) is labelled holds if its oriented 95% participant-bootstrap interval (mood-first minus alertness-first) lies wholly above zero, does_not_hold if wholly below zero, and indeterminate otherwise; a cross-lagged rating cell (e*_crosslag) is labelled holds if both the lagged mood-to-alertness interval and its difference from alertness-to-mood lie wholly above zero, does_not_hold if the difference interval lies wholly below zero, and indeterminate otherwise; and a forward lag-one outcome cell (e*_lag_*) is labelled holds if the forward interval lies wholly on the claimed side of zero, does_not_hold if wholly on the opposite side, and indeterminate otherwise, reported alongside whether the reverse lag excludes zero. For the low-alertness external-distraction diagnostic, each cutpoint (\(k = 1, \dots, 4\)) is labelled holds if its simultaneous 99.5% Bonferroni lower limit exceeds zero, does_not_hold if its upper limit lies below zero while the matched total external-distraction (\(k = 5\)) interval in that experiment has a lower limit above zero, and indeterminate otherwise. For the first-period crossover diagnostic, each between-participant contrast is labelled holds if its oriented 95% Welch interval lies wholly on the claimed side of zero, does_not_hold if wholly on the opposite side, and indeterminate otherwise, reported beside sign agreement with, and interval containment of, the paired crossover estimate on the participant scale. 
 
 Each check leg requires all constituent cells (cell_logic: all), taking its weakest cell rating. Only core legs drive overall focal ratings, using the first matching rule: no feasible core leg yields Untested; any correction rated does_not_hold yields Not supported; any equally defensible core leg rated does_not_hold yields Fragile; any correction rated indeterminate (or every core leg indeterminate) yields Indeterminate; any remaining non-holding core leg or any unresolved threat yields Qualified; otherwise Robust. Because every focal hypothesis carries untestable design threats, none could exceed Qualified.
 
@@ -261,17 +263,21 @@ Indeterminate
 
 Withstood 1 of 2 core checks: pooled path coefficients mix momentary within-person association with stable differences between people. Others: bootstrap intervals for the indirect effects treat up to 60 probes per person as independent rows (unresolved). Not testable here: Mediators and outcome are concurrent self-reports, with reaction time and the state report preceding both ratings within a probe, so reverse causation and shared method variance cannot be separated from mediation with the released records; The path models are fitted on rows selected by the outcome (mind-wandering or task-focus; mind-wandering or external distraction; valid reaction time), a post-treatment selection that no proposed analysis of the released data repairs; The statement that arousal-first serial effects are mostly absent, and that mood precedes arousal, cannot be tested: no informed smallest effect or defended prior exists on these scales, five of the six arousal-first estimates are not printed, and the order of two ratings given at the same probe is not identified; The serial products keep the 1-5 ratings as equally spaced scores; T1-09 relaxes this for the simple products only, and no single defensible serial product with categorical mediators was proposed. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
 
-Table S 4: Focal claims, verbatim source locations, and combination logic.
+Table S 4: Focal claims verbatim from the original article, operational interpretations, source pages, and combination logic.
 
 Claim
 
-What was claimed
+Verbatim claim (original article)
+
+Operational interpretation
 
 Location
 
 How its parts combine
 
 C1
+
+“In both experiments, music decreased mind-wandering and increased task-focus.”
 
 Listening to self-selected music during the vigilance task reduced mind-wandering reports and increased task-focus reports, in both experiments.
 
@@ -281,6 +287,8 @@ Holds if all four cells {mind-wandering, task-focus} x {Experiment 1, Experiment
 
 C2
 
+“Unlike in previous laboratory studies, in both experiments music also led to faster reaction times while increasing low-arousal external-distraction states.”
+
 With music, go-trial reaction times were faster and external-distraction reports more frequent, in both experiments, and external-distraction states were linked to lower self-rated alertness than task-focus states.
 
 p. 1
@@ -289,6 +297,8 @@ Holds if reaction time is lower and external distraction more frequent with musi
 
 C3
 
+“Importantly, mood and arousal increased with music and were shown to mediate its effects on reaction time and for the first time attentional state, both separately and together.”
+
 Music raised mood and self-rated alertness, and each separately mediated music’s effects on the balance of mind-wandering versus task-focus, the balance of mind-wandering versus external distraction, and reaction time, in both experiments.
 
 p. 1
@@ -296,6 +306,8 @@ p. 1
 Holds if mood and alertness are higher with music in both experiments (four cells) and all 12 simple indirect effects (2 mediators x 3 outcomes x 2 experiments) lie in the claimed direction with a 95% interval excluding zero.
 
 C4
+
+“Serial mediation effects were mostly confined to models where mood was entered first and arousal second and were consistent with the mood-arousal account of the impact of background music listening.”
 
 Mood and alertness together serially mediated music’s effects, with the serial effects mostly confined to models in which mood was entered first and alertness second.
 
@@ -445,7 +457,7 @@ same estimand
 
 outcome blind
 
-Table S 6: Positions on contested original choices before and after results.
+Table S 6: Positions on contested original choices before and after results, scoped to the documented and reconstructed procedures.
 
 Choice
 
@@ -473,7 +485,7 @@ Inferior
 
 Inferior
 
-Because music is manipulated within participants across repeated probes and trials, omitting a by-participant random slope for music treats repeated observations from one exposure as independent replications and inflates false-positive rates whenever treatment effects vary across people (Barr et al., 2013; Schielzeth & Forstmeier, 2009). Reproduction confirms that the printed binary degrees of freedom and standard errors match random-intercept-only fits, and although the printed Gaussian degrees of freedom and standard errors differ modestly from REML intercept-only fits, they remain an order of magnitude above random-slope degrees of freedom and far below random-slope standard errors, confirming that by-participant treatment slopes were not modelled.
+Methodological judgement scoped to the random-effects structure stated in the Methods and reconstructed here: because music is manipulated within participants across repeated probes and trials, omitting a by-participant random slope for music treats repeated observations from one exposure as independent replications and inflates false-positive rates whenever treatment effects vary across people (Barr et al., 2013; Schielzeth & Forstmeier, 2009). Without released scripts, reproduction does not identify the authors’ exact covariance settings: printed binary degrees of freedom (6358 and 4618) exceed both random-intercept reconstructions (6,252 and 4,541), PQL and REML standard errors differ from print, and Gaussian probability-scale standard errors are not directly comparable to logit standard errors (Table S9).
 
 B2
 
@@ -487,7 +499,7 @@ Equally defensible
 
 Equally defensible
 
-Standard two-period crossover analysis includes a fixed period term, and modelling a two-level sequence indicator as a random intercept often hits a zero variance boundary. However, the released design has near-balanced sequence counts and identical block structure in both periods, so no design asymmetry forces period adjustment by construction.
+Standard two-period crossover analysis includes a fixed period term (Senn, 2002), and modelling a two-level sequence indicator as a random intercept often hits a zero variance boundary. However, the released design has near-balanced sequence counts and identical block structure in both periods, so no design asymmetry forces period adjustment by construction.
 
 B3
 
@@ -501,7 +513,7 @@ Error
 
 Error
 
-A nonparametric bootstrap must resample independent sampling units, which in a repeated-measures crossover are participants rather than individual probes (Davison & Hinkley, 1997; Field & Welsh, 2007). Across the mediation models whose point estimates reproduce the paper, row-level bootstrap interval widths closely match the printed PROCESS intervals while participant resampling widens them substantially, providing no evidence that the original analysis preserved within-person clustering.
+Methodological judgement scoped to the row-level bootstrap procedure as reconstructed: a nonparametric bootstrap must resample independent sampling units, which in a repeated-measures crossover are participants rather than individual probes (Davison & Hinkley, 1997; Field & Welsh, 2007). Because the published article reports 5,000 PROCESS bootstrap draws without naming the resampling unit (pp. 12–14), the exact original resampling code cannot be verified; on reproducible targets, row-level widths closely resemble printed widths while participant resampling widens them two- to threefold, offering no evidence of participant-level resampling.
 
 B4
 
@@ -515,7 +527,7 @@ Equally defensible
 
 Equally defensible
 
-Pooled single-level paths conflate within-person and between-person associations when exposure varies strictly within person, which motivates within-person decomposition (Zhang et al., 2009; Preacher et al., 2010). Nonetheless, the paper does not commit formally to a multilevel estimand, participant means in small outcome-selected subsets are noisy, and splitting predictors inside a pooled logistic regression is only an approximation for binary outcomes.
+Pooled single-level paths conflate within-person and between-person associations when exposure varies strictly within person, motivating within-person decomposition (Preacher et al., 2010; Zhang et al., 2009). Nonetheless, the paper does not commit formally to a multilevel estimand, participant means in small outcome-selected subsets are noisy, and splitting predictors inside a pooled logistic regression is only an approximation for binary outcomes.
 
 B5
 
@@ -529,7 +541,7 @@ Inferior
 
 Inferior
 
-Inferring mediator order by counting which of two algebraically equivalent concurrent serial models yields intervals excluding zero relies on a difference in statistical significance without testing the contrast between orders (Gelman & Stern, 2006) and leaves five of six reverse-order estimates unprinted. No measured temporal order between mood and alertness exists in the design, where alertness was actually rated before mood at each probe.
+Inferring mediator order by counting which of two algebraically equivalent concurrent serial models yields intervals excluding zero relies on a difference in statistical significance without testing the contrast between orders (Gelman & Stern, 2006) and leaves five of six reverse-order estimates unprinted (pp. 13–14). No measured temporal order between mood and alertness exists in the design, where alertness was rated before mood at each probe.
 
 B6
 
@@ -561,7 +573,7 @@ Treating five-point single-item mood and alertness ratings as equally spaced int
 
 B. Sample Flow and Value-by-Value Concordance
 
-No original analysis scripts were released by Kiss & Linnell (2024b), so computational reproduction operated in Methods-based reconstruction mode (anchor_mode: methods_recode; original_lang: none). All 130 focal targets across both experiments were computable from the two public trial workbooks (Raw data.xlsx for Experiments 1 and 2); zero targets depended on restricted or exempted datasets (reproduction_scope: full). Two independent clean-room reconstructions were developed from the Methods prose and schema before inspecting target values: the primary recode used Gaussian restricted maximum likelihood for all mixed models and row-level bootstrap PROCESS equivalents, whereas the independent recode used logit penalised quasi-likelihood (MASS::glmmPQL) for binary attentional-state models and the same Gaussian mixed and PROCESS models for continuous and mediation outcomes. Both included the within-condition time-on-task covariate mentioned on pages 3 and 8. 
+No original analysis scripts were released by Kiss & Linnell (2024b), so computational reproduction operated in Methods-based reconstruction mode (anchor_mode: methods_recode; original_lang: none). All 130 focal targets across both experiments were computable from the two public trial workbooks (Raw data.xlsx for Experiments 1 and 2; Kiss (2024)); zero targets depended on restricted or exempted datasets (reproduction_scope: full). Two independent clean-room reconstructions were developed from the Methods prose and schema before inspecting target values: the primary recode used Gaussian restricted maximum likelihood for all mixed models and row-level bootstrap PROCESS equivalents (Hayes, 2022), whereas the independent recode used logit penalised quasi-likelihood (MASS::glmmPQL) for binary attentional-state models and the same Gaussian mixed and PROCESS models for continuous and mediation outcomes. Both included the within-condition time-on-task covariate mentioned on pages 3 and 8. 
 
 Concordance against the printed article separates exact matches at printed precision (within \(\pm 0.5\) of the last printed decimal place) from exact matches within stochastic tolerance (printed rounding plus \(3 \times \text{MCSE}\) for 5,000-draw bootstrap limits). A minor deviation lies outside that allowance with matching sign and inferential conclusion within the larger of 5% or one printed unit; larger shifts or sign conflicts are classified as material discrepancies. Between the two reconstructions, deterministic closed-form estimators agree within \(\max(10^{-10}, 10^{-8}\max(|a|, |b|))\), iterative or optimiser fits within \(\max(10^{-3}|a|, 0.01\,\text{SE})\), and stochastic limits within \(3\sqrt{\text{MCSE}_1^2 + \text{MCSE}_2^2}\). Convergence diagnostics are tracked separately from numerical closeness; zero targets failed convergence diagnostics (0 diagnostic flags in both reconstructions). Table S 7 details sample counts from raw rows to fitted mediation subsets, Table S 8 summarises agreement counts, and Table S 9 lists every target value against both reconstructions. 
 
@@ -2557,21 +2569,31 @@ unresolved: neither go-only nor all recorded times give the printed exclusion co
 
 C. Full Results and Operational Specifications of Registered Checks
 
-Table S 10 presents every comparison in every registered check (T1-01 through T1-09), alongside the computed or pre-registered judgement label. Table S 11 reports the paired mood-first minus alertness-first serial contrasts (row bootstrap, pooled participant bootstrap, and within-person participant bootstrap) beside the arousal-first serial indirect effects (T1-05 Family a). Table S 12 reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (T1-07). 
+Registered checks compare against explicit baselines that differ from Section B’s timed reconstructions. For mixed-model checks (T1-01, T1-02, T1-06), the registered baseline omits time-on-task and codes absent = 1 for music absent and 0 for music present: binary attentional states (MW, TF, ED, each state versus all others across all probes) use lme4::glmer(y ~ absent + (1 | ID) + (1 | order), family = binomial("logit"), nAGQ = 1) with Wald 95% intervals (estimate ± 1.96 SE), continuous outcomes (go-trial reaction time in 100–5,000 ms, mood, alertness) use lmerTest::lmer(y ~ absent + (1 | ID) + (1 | order), REML = TRUE) with Satterthwaite t 95% intervals, and the state-alertness qualifier uses lmerTest::lmer(arousal ~ state + (1 | ID), REML = TRUE) with task-focus as reference. For path checks (T1-03, T1-04, T1-05, T1-09), X = 1 denotes music present and 0 absent, mediators enter as raw 1–5 ratings (simple PROCESS model 4: M ~ X by OLS and Y ~ X + M; serial model 6: M1 ~ X, M2 ~ X + M1, Y ~ X + M1 + M2), and outcome subsets restrict to probes reporting mind-wandering or task-focus (1 = TF, 0 = MW, logistic stats::glm with epsilon = 1e-8, maxit = 25, refitted at maxit = 100 if needed), probes reporting mind-wandering or external distraction (1 = ED, 0 = MW, logistic), or valid go-trial probes with RT in 100–5,000 ms (OLS in milliseconds). Every exported estimate in Table S 10 is oriented so the claimed direction is positive. 
 
-All analyses executed in R 4.6.1 with pinned packages (env/packages.json). Bootstrap resampling used Mersenne-Twister, Inversion, and Rejection, with index matrices pre-generated serially before parallel fitting (participant seeds 20260601 and 20260602; row seeds 20260611–20260613 and 20260621–20260623; 5,000 draws; 95% type-7 percentile limits). Every mixed model in T1-01, T1-02, and T1-06 passed its convergence gate on the first optimiser (bobyqa); the uncorrelated-slope fallback F1 in T1-01 was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept (1 | order) in e2_mw, e1_ed, e1_mood, e1_arousal, and baseline e2_rt. Every path model in T1-03, T1-04, T1-05, and T1-09 recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via seed + 100 whenever a voting cell’s nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in T1-09 triggered extension (e2_arousal_rt initial 5,000-draw lower limit 0.0878 versus 0.2570), yielding 7.10, 95% CI [0.32, 15.96] ms at 20,000 draws. Under the sparse-level count rule in T1-09, only e2_arousal_mwed required merging (rating level 5 merged into level 4). In T1-06, log reaction time and response speed (1,000/RT) were mapped onto milliseconds using exact monotone transforms anchored at each experiment’s music-absent geometric mean (485.38 and 492.00 ms) and harmonic mean (457.37 and 466.02 ms). In T1-01, the non-voting leave-one-participant-out jackknife confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction ([0.057, 0.824]). In T1-02, companion models combining by-participant random music slopes with the fixed period term matched T1-01 across every outcome (e.g., Experiment 1 task-focus 0.290, 95% CI [−0.061, 0.640]). 
+In T1-05, lagged families use consecutive within-block probe pairs (\(k - 1, k\); up to 50 pairs per participant, never spanning block breaks). Cross-lagged rating models (Family b) centre each rating on the participant’s all-probe mean, divide by the experiment’s pooled within-person SD, and regress rating \(k\) on both ratings at \(k - 1\), X, and period. Forward and reverse lag models (Family c) use participant-mean-centred ratings; forward models regress outcome at probe \(k\) on rating at \(k - 1\), the prior probe’s four-level state (or prior RT for RT models), X, and period on pairs whose probe \(k\) falls in the outcome subset, while reverse OLS models regress rating at \(k\) on outcome at \(k - 1\), rating at \(k - 1\), X, and period on pairs whose probe \(k - 1\) falls in the outcome subset. In T1-06, oriented log-RT coefficients \(\theta\) map onto millisecond shortening via \(G_0(1 - e^{-\theta})\) at each experiment’s music-absent geometric mean \(G_0\) (485.38 and 492.00 ms), and oriented response-speed (1,000/RT) coefficients \(\theta\) map via \(H_0 - 1,000/(1,000/H_0 + \theta)\) at the music-absent harmonic mean \(H_0\) (457.37 and 466.02 ms). In T1-09, before fitting each cell, any rating level with fewer than 50 rows (or, for binary outcomes, fewer than 10 rows in either outcome class) is merged iteratively with the adjacent level towards the scale midpoint (3), with merges fixed from the full sample across bootstrap draws. 
 
-Table S 10: Complete comparison table for every cell in every registered check (T1-01 through T1-09).
+Diagnostic qualification gates govern eligibility across every check. Mixed models (G-MM) require optimiser return code 0, no lme4 convergence warning beyond a singular-fit message, finite coefficients, a positive finite SE, and (for Gaussian models) positive finite Satterthwaite df, attempted in locked sequence bobyqa (maxfun = 2e5), nloptwrap, and Nelder_Mead (maxfun = 5e5); singular fits are valid and reported with variance components, whereas failing all three optimisers triggers uncorrelated-slope fallback F1 in T1-01 or marks the cell infeasible (failed_diagnostics). Path models (G-PATH) require both X levels, both binary outcome classes, full rank, converged logistic fits, no fitted probability numerically 0 or 1, and finite coefficients in the full sample and per draw; invalid bootstrap draws are dropped and counted (never redrawn), and more than 1% invalid renders a cell infeasible. 
+
+All analyses executed in R 4.6.1 with pinned packages (env/packages.json). Bootstrap resampling used Mersenne-Twister, Inversion, and Rejection, with index matrices pre-generated serially before parallel fitting (participant seeds 20260601 and 20260602; row seeds 20260611–20260613 and 20260621–20260623; 5,000 draws; 95% type-7 percentile limits). Every mixed model in T1-01, T1-02, and T1-06 passed G-MM on the first optimiser (bobyqa); fallback F1 was never triggered. Singular boundary variances occurred only on the two-level sequence random intercept (1 | order) in e2_mw, e1_ed, e1_mood, e1_arousal, and baseline e2_rt. Every path model in T1-03, T1-04, T1-05, and T1-09 recorded zero invalid bootstrap draws across all fits. Under the pre-registered Monte Carlo precision rule (extending to 20,000 draws via seed + 100 whenever a voting cell’s nearer-zero limit lies within two batch Monte Carlo standard errors of zero), only Experiment 2 in T1-09 triggered extension (e2_arousal_rt initial 5,000-draw lower limit 0.0878 versus 0.2570), yielding 7.10, 95% CI [0.32, 15.96] ms at 20,000 draws. Under the sparse-level count rule in T1-09, only e2_arousal_mwed required merging (rating level 5 merged into level 4). 
+
+Across non-voting cross-checks, T1-01 leave-one-participant-out jackknives confirmed the main-effect directions on mood, alertness, mind-wandering, and Experiment 2 task-focus, crossed zero on Experiment 1 task-focus, Experiment 2 distraction, and both reaction times, and stayed positive on Experiment 1 distraction ([0.057, 0.824]). In T1-03, leave-one-participant-out jackknife intervals agreed with participant-bootstrap zero exclusion on 17 of 18 path cells; the sole exception was Experiment 1 alertness to reaction time, where the jackknife interval crossed zero ([−0.76, 11.36] ms) whereas the participant-bootstrap interval excluded zero ([0.53, 12.53] ms). In T1-02, non-voting companion models combining by-participant random music slopes with the fixed period term yielded point estimates close to T1-01 across all twelve outcomes and matched its zero-exclusion pattern on 11 of twelve; the sole boundary shift occurred for Experiment 1 external distraction (0.356, 95% CI [0.008, 0.704] versus 0.348, 95% CI [−0.0002, 0.697] in T1-01), reinforcing how borderline that contrast is without overriding the primary analysis. 
+
+Table S 10 presents every scored comparison across T1-01 through T1-09 with explicit units, interval levels, family-matched comparators (distinguishing the row-bootstrap scoring benchmark from the participant-pooled comparator in T1-04 and T1-09, showing matched total external distraction for T1-07, and showing the paired participant-scale crossover contrast for T1-08), companion diagnostics, and labels. Table S 11 reports the paired serial-order contrasts beside the arousal-first serial indirect effects (T1-05 Family a), Table S 12 reports cumulative and disjoint paired participant differences in external distraction across alertness ratings 1 through 5 (T1-07), Table S 13 reports the full period, sequence-specific, and combined slope-plus-period companion fits (T1-02), and Table S 14 indexes all registered companion and descriptive arrays stored in the saved JSON outputs. 
+
+Table S 10: Complete comparison table for every scored cell in every registered check (T1-01 through T1-09), oriented so the claimed direction is positive, with family-matched comparators, units, interval levels, companion diagnostics, and verdict labels.
 
 Check
 
 Comparison
 
-Primary recode anchor
+Unit (CI)
+
+Comparator
 
 Alternative
 
-Evidence
+Companion / Diagnostic
 
 Label
 
@@ -2581,11 +2603,13 @@ T1-01-C1
 
 e1 mw
 
-0.41 [0.28, 0.53]
+Log-odds (95%)
 
-0.80 [0.39, 1.21]
+No-time base: 0.408 [0.283, 0.533]
 
-primary
+0.800 [0.387, 1.212]
+
+JK CI [0.077, 0.739]
 
 holds
 
@@ -2595,11 +2619,13 @@ T1-01-C1
 
 e1 tf
 
-0.19 [0.08, 0.31]
+Log-odds (95%)
 
-0.28 [−0.07, 0.64]
+No-time base: 0.194 [0.080, 0.309]
 
-primary
+0.284 [−0.070, 0.637]
+
+JK CI [−0.101, 0.490]
 
 indeterminate
 
@@ -2609,11 +2635,13 @@ T1-01-C1
 
 e2 mw
 
-0.74 [0.58, 0.90]
+Log-odds (95%)
 
-0.86 [0.43, 1.29]
+No-time base: 0.740 [0.583, 0.898]
 
-primary
+0.860 [0.429, 1.291]
+
+JK CI [0.332, 1.149]
 
 holds
 
@@ -2623,11 +2651,13 @@ T1-01-C1
 
 e2 tf
 
-0.41 [0.27, 0.54]
+Log-odds (95%)
 
-0.42 [0.02, 0.83]
+No-time base: 0.406 [0.270, 0.543]
 
-primary
+0.423 [0.021, 0.825]
+
+JK CI [0.035, 0.777]
 
 holds
 
@@ -2637,11 +2667,13 @@ T1-01-C2
 
 e1 rt
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+No-time base: 7.57 [1.40, 13.74]
 
 7.34 [−23.04, 37.73]
 
-primary
+JK CI [−21.16, 36.30]; 1-del. flip
 
 indeterminate
 
@@ -2651,11 +2683,13 @@ T1-01-C2
 
 e1 ed
 
-0.44 [0.29, 0.59]
+Log-odds (95%)
 
-0.35 [0.00, 0.70]
+No-time base: 0.441 [0.290, 0.591]
 
-primary
+0.348 [0.000, 0.697]
+
+JK CI [0.057, 0.824]
 
 indeterminate
 
@@ -2665,11 +2699,13 @@ T1-01-C2
 
 e2 rt
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+No-time base: 7.45 [1.29, 13.62]
 
 7.49 [−15.68, 30.67]
 
-primary
+JK CI [−15.70, 30.61]
 
 indeterminate
 
@@ -2679,11 +2715,13 @@ T1-01-C2
 
 e2 ed
 
-0.27 [0.11, 0.43]
+Log-odds (95%)
 
-0.13 [−0.33, 0.60]
+No-time base: 0.273 [0.113, 0.434]
 
-primary
+0.135 [−0.333, 0.602]
+
+JK CI [−0.130, 0.677]
 
 indeterminate
 
@@ -2693,11 +2731,13 @@ T1-01-C3
 
 e1 mood
 
-0.48 [0.44, 0.51]
+Rating pts (95%)
 
-0.48 [0.33, 0.62]
+No-time base: 0.476 [0.440, 0.512]
 
-primary
+0.476 [0.332, 0.620]
+
+JK CI [0.332, 0.620]
 
 holds
 
@@ -2707,11 +2747,13 @@ T1-01-C3
 
 e1 arousal
 
-0.19 [0.15, 0.22]
+Rating pts (95%)
 
-0.19 [0.06, 0.32]
+No-time base: 0.185 [0.146, 0.225]
 
-primary
+0.185 [0.055, 0.315]
+
+JK CI [0.055, 0.315]
 
 holds
 
@@ -2721,11 +2763,13 @@ T1-01-C3
 
 e2 mood
 
-0.42 [0.38, 0.45]
+Rating pts (95%)
 
-0.42 [0.26, 0.57]
+No-time base: 0.415 [0.377, 0.453]
 
-primary
+0.415 [0.259, 0.572]
+
+JK CI [0.259, 0.572]
 
 holds
 
@@ -2735,11 +2779,13 @@ T1-01-C3
 
 e2 arousal
 
-0.20 [0.16, 0.25]
+Rating pts (95%)
 
-0.20 [0.07, 0.33]
+No-time base: 0.201 [0.157, 0.245]
 
-primary
+0.201 [0.070, 0.332]
+
+JK CI [0.070, 0.332]
 
 holds
 
@@ -2749,11 +2795,13 @@ T1-02-C1
 
 e1 mw
 
-0.41 [0.28, 0.53]
+Log-odds (95%)
 
-0.40 [0.27, 0.53]
+No-time base: 0.408 [0.283, 0.533]
 
-primary
+0.400 [0.274, 0.525]
+
+Period 0.266 [0.141, 0.392]
 
 holds
 
@@ -2763,11 +2811,13 @@ T1-02-C1
 
 e1 tf
 
-0.19 [0.08, 0.31]
+Log-odds (95%)
 
-0.19 [0.08, 0.31]
+No-time base: 0.194 [0.080, 0.309]
 
-primary
+0.194 [0.080, 0.308]
+
+Period −0.153 [−0.268, −0.039]
 
 holds
 
@@ -2777,11 +2827,13 @@ T1-02-C1
 
 e2 mw
 
-0.74 [0.58, 0.90]
+Log-odds (95%)
 
-0.74 [0.58, 0.90]
+No-time base: 0.740 [0.583, 0.898]
 
-primary
+0.741 [0.583, 0.898]
+
+Period 0.038 [−0.119, 0.195]
 
 holds
 
@@ -2791,11 +2843,13 @@ T1-02-C1
 
 e2 tf
 
-0.41 [0.27, 0.54]
+Log-odds (95%)
 
-0.40 [0.27, 0.54]
+No-time base: 0.406 [0.270, 0.543]
 
-primary
+0.405 [0.268, 0.541]
+
+Period −0.060 [−0.197, 0.076]
 
 holds
 
@@ -2805,11 +2859,13 @@ T1-02-C2
 
 e1 rt
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+No-time base: 7.57 [1.40, 13.74]
 
 8.03 [1.86, 14.21]
 
-primary
+Period 12.46 [6.29, 18.63]
 
 holds
 
@@ -2819,11 +2875,13 @@ T1-02-C2
 
 e1 ed
 
-0.44 [0.29, 0.59]
+Log-odds (95%)
 
-0.44 [0.29, 0.59]
+No-time base: 0.441 [0.290, 0.591]
 
-primary
+0.439 [0.289, 0.589]
+
+Period −0.061 [−0.212, 0.089]
 
 holds
 
@@ -2833,11 +2891,13 @@ T1-02-C2
 
 e2 rt
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+No-time base: 7.45 [1.29, 13.62]
 
 7.80 [1.64, 13.96]
 
-primary
+Period 23.77 [17.61, 29.93]
 
 holds
 
@@ -2847,11 +2907,13 @@ T1-02-C2
 
 e2 ed
 
-0.27 [0.11, 0.43]
+Log-odds (95%)
 
-0.29 [0.13, 0.46]
+No-time base: 0.273 [0.113, 0.434]
 
-primary
+0.292 [0.129, 0.456]
+
+Period 0.105 [−0.058, 0.269]
 
 holds
 
@@ -2861,11 +2923,13 @@ T1-02-C3
 
 e1 mood
 
-0.48 [0.44, 0.51]
+Rating pts (95%)
 
-0.48 [0.44, 0.51]
+No-time base: 0.476 [0.440, 0.512]
 
-primary
+0.476 [0.440, 0.512]
+
+Period −0.005 [−0.041, 0.031]
 
 holds
 
@@ -2875,11 +2939,13 @@ T1-02-C3
 
 e1 arousal
 
-0.19 [0.15, 0.22]
+Rating pts (95%)
 
-0.19 [0.15, 0.23]
+No-time base: 0.185 [0.146, 0.225]
 
-primary
+0.188 [0.148, 0.227]
+
+Period −0.068 [−0.108, −0.029]
 
 holds
 
@@ -2889,11 +2955,13 @@ T1-02-C3
 
 e2 mood
 
-0.42 [0.38, 0.45]
+Rating pts (95%)
 
-0.41 [0.38, 0.45]
+No-time base: 0.415 [0.377, 0.453]
 
-primary
+0.414 [0.376, 0.452]
+
+Period 0.079 [0.041, 0.117]
 
 holds
 
@@ -2903,11 +2971,13 @@ T1-02-C3
 
 e2 arousal
 
-0.20 [0.16, 0.25]
+Rating pts (95%)
 
-0.20 [0.16, 0.24]
+No-time base: 0.201 [0.157, 0.245]
 
-primary
+0.201 [0.156, 0.245]
+
+Period 0.020 [−0.024, 0.064]
 
 holds
 
@@ -2917,11 +2987,13 @@ T1-03-C3
 
 e1 mood mwtf
 
-0.18 [0.15, 0.21]
+Log-odds prod. (95%)
 
-0.18 [0.10, 0.28]
+Row boot: 0.178 [0.145, 0.214]
 
-primary
+0.178 [0.098, 0.280]
+
+JK CI [0.088, 0.268]
 
 holds
 
@@ -2931,11 +3003,13 @@ T1-03-C3
 
 e1 mood mwed
 
-0.06 [0.02, 0.11]
+Log-odds prod. (95%)
 
-0.06 [−0.06, 0.20]
+Row boot: 0.063 [0.019, 0.111]
 
-primary
+0.063 [−0.057, 0.199]
+
+JK CI [−0.060, 0.187]
 
 indeterminate
 
@@ -2945,11 +3019,13 @@ T1-03-C3
 
 e1 mood rt
 
-10.30 [5.33, 15.67]
+ms prod. (95%)
+
+Row boot: 10.30 [5.33, 15.67]
 
 10.30 [−3.56, 27.39]
 
-primary
+JK CI [−5.80, 26.40]
 
 indeterminate
 
@@ -2959,11 +3035,13 @@ T1-03-C3
 
 e1 arousal mwtf
 
-0.19 [0.12, 0.26]
+Log-odds prod. (95%)
 
-0.19 [0.04, 0.34]
+Row boot: 0.192 [0.124, 0.259]
 
-primary
+0.192 [0.038, 0.344]
+
+JK CI [0.043, 0.342]
 
 holds
 
@@ -2973,11 +3051,13 @@ T1-03-C3
 
 e1 arousal mwed
 
-0.02 [0.01, 0.03]
+Log-odds prod. (95%)
 
-0.02 [−0.01, 0.07]
+Row boot: 0.018 [0.005, 0.034]
 
-primary
+0.018 [−0.011, 0.068]
+
+JK CI [−0.019, 0.055]
 
 indeterminate
 
@@ -2987,11 +3067,13 @@ T1-03-C3
 
 e1 arousal rt
 
-5.30 [3.17, 7.72]
+ms prod. (95%)
+
+Row boot: 5.30 [3.17, 7.72]
 
 5.30 [0.53, 12.53]
 
-primary
+JK CI [−0.76, 11.36]
 
 holds
 
@@ -3001,11 +3083,13 @@ T1-03-C3
 
 e2 mood mwtf
 
-0.29 [0.24, 0.35]
+Log-odds prod. (95%)
 
-0.29 [0.15, 0.47]
+Row boot: 0.293 [0.239, 0.354]
 
-primary
+0.293 [0.153, 0.465]
+
+JK CI [0.135, 0.451]
 
 holds
 
@@ -3015,11 +3099,13 @@ T1-03-C3
 
 e2 mood mwed
 
-0.14 [0.08, 0.20]
+Log-odds prod. (95%)
 
-0.14 [−0.01, 0.32]
+Row boot: 0.138 [0.077, 0.202]
 
-primary
+0.138 [−0.012, 0.320]
+
+JK CI [−0.026, 0.302]
 
 indeterminate
 
@@ -3029,11 +3115,13 @@ T1-03-C3
 
 e2 mood rt
 
-13.33 [8.86, 18.31]
+ms prod. (95%)
+
+Row boot: 13.33 [8.86, 18.31]
 
 13.33 [4.52, 24.46]
 
-primary
+JK CI [3.28, 23.39]
 
 holds
 
@@ -3043,11 +3131,13 @@ T1-03-C3
 
 e2 arousal mwtf
 
-0.37 [0.26, 0.49]
+Log-odds prod. (95%)
 
-0.37 [0.13, 0.66]
+Row boot: 0.367 [0.258, 0.485]
 
-primary
+0.367 [0.133, 0.664]
+
+JK CI [0.105, 0.630]
 
 holds
 
@@ -3057,11 +3147,13 @@ T1-03-C3
 
 e2 arousal mwed
 
-0.17 [0.12, 0.23]
+Log-odds prod. (95%)
 
-0.17 [0.07, 0.33]
+Row boot: 0.173 [0.119, 0.233]
 
-primary
+0.173 [0.066, 0.330]
+
+JK CI [0.043, 0.303]
 
 holds
 
@@ -3071,11 +3163,13 @@ T1-03-C3
 
 e2 arousal rt
 
-8.70 [5.77, 12.03]
+ms prod. (95%)
+
+Row boot: 8.70 [5.77, 12.03]
 
 8.70 [3.14, 15.92]
 
-primary
+JK CI [2.37, 15.02]
 
 holds
 
@@ -3085,11 +3179,13 @@ T1-03-C4
 
 e1 ser ma mwtf
 
-0.32 [0.27, 0.37]
+Log-odds prod. (95%)
 
-0.32 [0.19, 0.47]
+Row boot: 0.319 [0.268, 0.374]
 
-primary
+0.319 [0.188, 0.469]
+
+JK CI [0.177, 0.462]
 
 holds
 
@@ -3099,11 +3195,13 @@ T1-03-C4
 
 e1 ser ma mwed
 
-0.04 [0.01, 0.07]
+Log-odds prod. (95%)
 
-0.04 [−0.04, 0.13]
+Row boot: 0.041 [0.012, 0.070]
 
-primary
+0.041 [−0.039, 0.133]
+
+JK CI [−0.050, 0.131]
 
 indeterminate
 
@@ -3113,11 +3211,13 @@ T1-03-C4
 
 e1 ser ma rt
 
-8.42 [5.69, 11.45]
+ms prod. (95%)
+
+Row boot: 8.42 [5.69, 11.45]
 
 8.42 [2.27, 15.65]
 
-primary
+JK CI [1.72, 15.12]
 
 holds
 
@@ -3127,11 +3227,13 @@ T1-03-C4
 
 e2 ser ma mwtf
 
-0.43 [0.36, 0.51]
+Log-odds prod. (95%)
 
-0.43 [0.24, 0.70]
+Row boot: 0.429 [0.357, 0.512]
 
-primary
+0.429 [0.241, 0.705]
+
+JK CI [0.197, 0.662]
 
 holds
 
@@ -3141,11 +3243,13 @@ T1-03-C4
 
 e2 ser ma mwed
 
-0.16 [0.12, 0.20]
+Log-odds prod. (95%)
 
-0.16 [0.07, 0.29]
+Row boot: 0.156 [0.118, 0.198]
 
-primary
+0.156 [0.065, 0.290]
+
+JK CI [0.043, 0.268]
 
 holds
 
@@ -3155,11 +3259,13 @@ T1-03-C4
 
 e2 ser ma rt
 
-9.74 [7.10, 12.75]
+ms prod. (95%)
+
+Row boot: 9.74 [7.10, 12.75]
 
 9.74 [4.14, 16.72]
 
-primary
+JK CI [3.42, 16.06]
 
 holds
 
@@ -3169,11 +3275,13 @@ T1-04-C3
 
 e1 mood mwtf
 
-0.18 [0.15, 0.21]
+Log-odds prod. (95%)
 
-0.16 [0.09, 0.26]
+Row: 0.178 [0.145, 0.214]; Part. pooled: 0.178 [0.098, 0.280]
 
-primary
+0.162 [0.087, 0.256]
+
+Between 0.199 [0.083, 0.351]
 
 holds
 
@@ -3183,11 +3291,13 @@ T1-04-C3
 
 e1 mood mwed
 
-0.06 [0.02, 0.11]
+Log-odds prod. (95%)
 
-0.02 [−0.09, 0.11]
+Row: 0.063 [0.019, 0.111]; Part. pooled: 0.063 [−0.057, 0.199]
 
-primary
+0.017 [−0.091, 0.113]
+
+Between 0.099 [−0.115, 0.338]
 
 indeterminate
 
@@ -3197,11 +3307,13 @@ T1-04-C3
 
 e1 mood rt
 
-10.30 [5.33, 15.67]
+ms prod. (95%)
+
+Row: 10.30 [5.33, 15.67]; Part. pooled: 10.30 [−3.56, 27.39]
 
 10.07 [2.64, 18.59]
 
-primary
+Between 8.09 [−20.57, 40.24]
 
 holds
 
@@ -3211,11 +3323,13 @@ T1-04-C3
 
 e1 arousal mwtf
 
-0.19 [0.12, 0.26]
+Log-odds prod. (95%)
 
-0.23 [0.07, 0.40]
+Row: 0.192 [0.124, 0.259]; Part. pooled: 0.192 [0.038, 0.344]
 
-primary
+0.227 [0.066, 0.404]
+
+Between 0.186 [0.057, 0.325]
 
 holds
 
@@ -3225,11 +3339,13 @@ T1-04-C3
 
 e1 arousal mwed
 
-0.02 [0.01, 0.03]
+Log-odds prod. (95%)
 
-0.04 [0.00, 0.10]
+Row: 0.018 [0.005, 0.034]; Part. pooled: 0.018 [−0.011, 0.068]
 
-primary
+0.043 [0.004, 0.100]
+
+Between 0.007 [−0.054, 0.069]
 
 holds
 
@@ -3239,11 +3355,13 @@ T1-04-C3
 
 e1 arousal rt
 
-5.30 [3.17, 7.72]
+ms prod. (95%)
+
+Row: 5.30 [3.17, 7.72]; Part. pooled: 5.30 [0.53, 12.53]
 
 8.89 [2.63, 17.40]
 
-primary
+Between 1.36 [−7.27, 10.93]
 
 holds
 
@@ -3253,11 +3371,13 @@ T1-04-C3
 
 e2 mood mwtf
 
-0.29 [0.24, 0.35]
+Log-odds prod. (95%)
 
-0.19 [0.09, 0.33]
+Row: 0.293 [0.239, 0.354]; Part. pooled: 0.293 [0.153, 0.465]
 
-primary
+0.194 [0.092, 0.334]
+
+Between 0.420 [0.173, 0.756]
 
 holds
 
@@ -3267,11 +3387,13 @@ T1-04-C3
 
 e2 mood mwed
 
-0.14 [0.08, 0.20]
+Log-odds prod. (95%)
 
-0.17 [0.05, 0.31]
+Row: 0.138 [0.077, 0.202]; Part. pooled: 0.138 [−0.012, 0.320]
 
-primary
+0.167 [0.050, 0.308]
+
+Between 0.072 [−0.259, 0.403]
 
 holds
 
@@ -3281,11 +3403,13 @@ T1-04-C3
 
 e2 mood rt
 
-13.33 [8.86, 18.31]
+ms prod. (95%)
+
+Row: 13.33 [8.86, 18.31]; Part. pooled: 13.33 [4.52, 24.46]
 
 14.12 [7.58, 21.73]
 
-primary
+Between 13.06 [−2.52, 37.18]
 
 holds
 
@@ -3295,11 +3419,13 @@ T1-04-C3
 
 e2 arousal mwtf
 
-0.37 [0.26, 0.49]
+Log-odds prod. (95%)
 
-0.41 [0.20, 0.67]
+Row: 0.367 [0.258, 0.485]; Part. pooled: 0.367 [0.133, 0.664]
 
-primary
+0.407 [0.200, 0.669]
+
+Between 0.405 [0.184, 0.721]
 
 holds
 
@@ -3309,11 +3435,13 @@ T1-04-C3
 
 e2 arousal mwed
 
-0.17 [0.12, 0.23]
+Log-odds prod. (95%)
 
-0.16 [0.06, 0.29]
+Row: 0.173 [0.119, 0.233]; Part. pooled: 0.173 [0.066, 0.330]
 
-primary
+0.157 [0.059, 0.292]
+
+Between 0.096 [−0.039, 0.298]
 
 holds
 
@@ -3323,11 +3451,13 @@ T1-04-C3
 
 e2 arousal rt
 
-8.70 [5.77, 12.03]
+ms prod. (95%)
+
+Row: 8.70 [5.77, 12.03]; Part. pooled: 8.70 [3.14, 15.92]
 
 9.78 [4.25, 15.79]
 
-primary
+Between 7.42 [0.17, 18.88]
 
 holds
 
@@ -3337,11 +3467,13 @@ T1-04-C4
 
 e1 ser ma mwtf
 
-0.32 [0.27, 0.37]
+Log-odds prod. (95%)
 
-0.24 [0.15, 0.36]
+Row: 0.319 [0.268, 0.374]; Part. pooled: 0.319 [0.188, 0.469]
 
-primary
+0.242 [0.145, 0.357]
+
+Between 0.435 [0.232, 0.696]
 
 holds
 
@@ -3351,11 +3483,13 @@ T1-04-C4
 
 e1 ser ma mwed
 
-0.04 [0.01, 0.07]
+Log-odds prod. (95%)
 
-0.06 [0.03, 0.11]
+Row: 0.041 [0.012, 0.070]; Part. pooled: 0.041 [−0.039, 0.133]
 
-primary
+0.064 [0.028, 0.109]
+
+Between −0.044 [−0.306, 0.218]
 
 holds
 
@@ -3365,11 +3499,13 @@ T1-04-C4
 
 e1 ser ma rt
 
-8.42 [5.69, 11.45]
+ms prod. (95%)
+
+Row: 8.42 [5.69, 11.45]; Part. pooled: 8.42 [2.27, 15.65]
 
 10.08 [5.69, 15.60]
 
-primary
+Between −3.35 [−21.46, 12.71]
 
 holds
 
@@ -3379,11 +3515,13 @@ T1-04-C4
 
 e2 ser ma mwtf
 
-0.43 [0.36, 0.51]
+Log-odds prod. (95%)
 
-0.27 [0.15, 0.45]
+Row: 0.429 [0.357, 0.512]; Part. pooled: 0.429 [0.241, 0.705]
 
-primary
+0.272 [0.151, 0.448]
+
+Between 0.638 [0.311, 1.258]
 
 holds
 
@@ -3393,11 +3531,13 @@ T1-04-C4
 
 e2 ser ma mwed
 
-0.16 [0.12, 0.20]
+Log-odds prod. (95%)
 
-0.14 [0.07, 0.25]
+Row: 0.156 [0.118, 0.198]; Part. pooled: 0.156 [0.065, 0.290]
 
-primary
+0.139 [0.066, 0.252]
+
+Between 0.153 [−0.043, 0.455]
 
 holds
 
@@ -3407,11 +3547,13 @@ T1-04-C4
 
 e2 ser ma rt
 
-9.74 [7.10, 12.75]
+ms prod. (95%)
+
+Row: 9.74 [7.10, 12.75]; Part. pooled: 9.74 [4.14, 16.72]
 
 7.64 [4.44, 11.52]
 
-primary
+Between 11.72 [−4.21, 33.05]
 
 holds
 
@@ -3421,11 +3563,13 @@ T1-05-C4
 
 e1 order mwtf
 
-0.35 [0.29, 0.41]
+Log-odds diff. (95%)
 
-0.35 [0.20, 0.52]
+Row boot: 0.348 [0.288, 0.411]
 
-primary
+0.348 [0.200, 0.515]
+
+Within 0.251 [0.150, 0.372]
 
 holds
 
@@ -3435,11 +3579,13 @@ T1-05-C4
 
 e1 order mwed
 
-0.04 [0.01, 0.07]
+Log-odds diff. (95%)
 
-0.04 [−0.05, 0.14]
+Row boot: 0.038 [0.005, 0.070]
 
-primary
+0.038 [−0.053, 0.145]
+
+Within 0.069 [0.029, 0.121]
 
 indeterminate
 
@@ -3449,11 +3595,13 @@ T1-05-C4
 
 e1 order rt
 
-8.05 [4.72, 11.80]
+ms diff. (95%)
+
+Row boot: 8.05 [4.72, 11.80]
 
 8.05 [1.31, 16.61]
 
-primary
+Within 10.08 [5.57, 15.83]
 
 holds
 
@@ -3463,11 +3611,13 @@ T1-05-C4
 
 e2 order mwtf
 
-0.44 [0.36, 0.53]
+Log-odds diff. (95%)
 
-0.44 [0.24, 0.75]
+Row boot: 0.442 [0.363, 0.532]
 
-primary
+0.442 [0.241, 0.747]
+
+Within 0.274 [0.153, 0.457]
 
 holds
 
@@ -3477,11 +3627,13 @@ T1-05-C4
 
 e2 order mwed
 
-0.16 [0.11, 0.21]
+Log-odds diff. (95%)
 
-0.16 [0.06, 0.31]
+Row boot: 0.158 [0.115, 0.207]
 
-primary
+0.158 [0.059, 0.306]
+
+Within 0.134 [0.060, 0.254]
 
 holds
 
@@ -3491,11 +3643,13 @@ T1-05-C4
 
 e2 order rt
 
-8.96 [5.73, 12.55]
+ms diff. (95%)
+
+Row boot: 8.96 [5.73, 12.55]
 
 8.96 [2.53, 16.37]
 
-primary
+Within 6.45 [3.22, 10.39]
 
 holds
 
@@ -3505,11 +3659,13 @@ T1-05-C4
 
 e1 crosslag
 
-—
+Std. slope diff. (95%)
 
-0.06 [0.01, 0.10]
+None (diagnostic)
 
-primary
+0.057 [0.014, 0.100]
+
+MA 0.103; AM 0.046
 
 holds
 
@@ -3519,11 +3675,13 @@ T1-05-C4
 
 e2 crosslag
 
-—
+Std. slope diff. (95%)
 
-0.07 [0.00, 0.12]
+None (diagnostic)
 
-primary
+0.068 [0.005, 0.123]
+
+MA 0.152; AM 0.084
 
 holds
 
@@ -3533,11 +3691,13 @@ T1-05-C3
 
 e1 lag mood mwtf
 
-—
+Log-odds (95%)
 
-−0.01 [−0.12, 0.11]
+None (diagnostic)
 
-primary
+−0.005 [−0.122, 0.110]
+
+Rev. −0.010 [−0.057, 0.037] (incl. 0)
 
 indeterminate
 
@@ -3547,11 +3707,13 @@ T1-05-C3
 
 e1 lag mood mwed
 
-—
+Log-odds (95%)
 
-0.09 [−0.10, 0.26]
+None (diagnostic)
 
-primary
+0.086 [−0.098, 0.258]
+
+Rev. 0.013 [−0.051, 0.079] (incl. 0)
 
 indeterminate
 
@@ -3561,11 +3723,13 @@ T1-05-C3
 
 e1 lag mood rt
 
-—
+ms/pt (95%)
+
+None (diagnostic)
 
 −9.03 [−22.54, 3.71]
 
-primary
+Rev. 0.0001 [0.0000, 0.0001] (incl. 0)
 
 indeterminate
 
@@ -3575,11 +3739,13 @@ T1-05-C3
 
 e1 lag arousal mwtf
 
-—
+Log-odds (95%)
 
-−0.01 [−0.14, 0.11]
+None (diagnostic)
 
-primary
+−0.012 [−0.137, 0.108]
+
+Rev. 0.068 [0.018, 0.120] (excl. 0)
 
 indeterminate
 
@@ -3589,11 +3755,13 @@ T1-05-C3
 
 e1 lag arousal mwed
 
-—
+Log-odds (95%)
 
-0.04 [−0.09, 0.17]
+None (diagnostic)
 
-primary
+0.039 [−0.093, 0.173]
+
+Rev. 0.026 [−0.042, 0.098] (incl. 0)
 
 indeterminate
 
@@ -3603,11 +3771,13 @@ T1-05-C3
 
 e1 lag arousal rt
 
-—
+ms/pt (95%)
+
+None (diagnostic)
 
 3.23 [−7.49, 15.43]
 
-primary
+Rev. 0.0000 [0.0000, 0.0001] (incl. 0)
 
 indeterminate
 
@@ -3617,11 +3787,13 @@ T1-05-C3
 
 e2 lag mood mwtf
 
-—
+Log-odds (95%)
 
-0.15 [0.01, 0.32]
+None (diagnostic)
 
-primary
+0.150 [0.008, 0.319]
+
+Rev. 0.043 [−0.004, 0.092] (incl. 0)
 
 holds
 
@@ -3631,11 +3803,13 @@ T1-05-C3
 
 e2 lag mood mwed
 
-—
+Log-odds (95%)
 
-0.14 [−0.03, 0.32]
+None (diagnostic)
 
-primary
+0.141 [−0.032, 0.318]
+
+Rev. 0.036 [−0.027, 0.098] (incl. 0)
 
 indeterminate
 
@@ -3645,11 +3819,13 @@ T1-05-C3
 
 e2 lag mood rt
 
-—
+ms/pt (95%)
+
+None (diagnostic)
 
 15.93 [0.84, 30.64]
 
-primary
+Rev. 0.0000 [0.0000, 0.0001] (incl. 0)
 
 holds
 
@@ -3659,11 +3835,13 @@ T1-05-C3
 
 e2 lag arousal mwtf
 
-—
+Log-odds (95%)
 
-−0.01 [−0.23, 0.20]
+None (diagnostic)
 
-primary
+−0.011 [−0.228, 0.201]
+
+Rev. 0.091 [0.034, 0.149] (excl. 0)
 
 indeterminate
 
@@ -3673,11 +3851,13 @@ T1-05-C3
 
 e2 lag arousal mwed
 
-—
+Log-odds (95%)
 
-0.14 [−0.03, 0.31]
+None (diagnostic)
 
-primary
+0.135 [−0.028, 0.305]
+
+Rev. 0.065 [−0.018, 0.141] (incl. 0)
 
 indeterminate
 
@@ -3687,11 +3867,13 @@ T1-05-C3
 
 e2 lag arousal rt
 
-—
+ms/pt (95%)
+
+None (diagnostic)
 
 15.11 [3.87, 28.49]
 
-primary
+Rev. 0.0000 [−0.0001, 0.0001] (incl. 0)
 
 holds
 
@@ -3701,11 +3883,13 @@ T1-06-C2
 
 e1 rt cap5000
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+No-time base: 7.57 [1.40, 13.74]
 
 13.64 [6.11, 21.17]
 
-primary
+Random-intercept (df = 32,594)
 
 holds
 
@@ -3715,11 +3899,13 @@ T1-06-C2
 
 e1 rt cut3000
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+No-time base: 7.57 [1.40, 13.74]
 
 3.65 [−1.09, 8.39]
 
-primary
+Random-intercept (df = 32,354)
 
 weakened_uncertain
 
@@ -3729,11 +3915,13 @@ T1-06-C2
 
 e1 rt cut2000
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+No-time base: 7.57 [1.40, 13.74]
 
 1.33 [−2.42, 5.08]
 
-primary
+Random-intercept (df = 32,148)
 
 weakened_uncertain
 
@@ -3743,11 +3931,13 @@ T1-06-C2
 
 e1 rt log
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+No-time base: 7.57 [1.40, 13.74]
 
 3.18 [−0.04, 6.39]
 
-primary
+Random-intercept (df = 32,493)
 
 weakened_uncertain
 
@@ -3757,11 +3947,13 @@ T1-06-C2
 
 e1 rt speed
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+No-time base: 7.57 [1.40, 13.74]
 
 0.64 [−2.11, 3.37]
 
-primary
+Random-intercept (df = 32,493)
 
 does_not_hold
 
@@ -3771,11 +3963,13 @@ T1-06-C2
 
 e1 rt allresp
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+No-time base: 7.57 [1.40, 13.74]
 
 8.77 [2.77, 14.78]
 
-primary
+Random-intercept (df = 34,736)
 
 holds
 
@@ -3785,11 +3979,13 @@ T1-06-C2
 
 e2 rt cap5000
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+No-time base: 7.45 [1.29, 13.62]
 
 7.10 [0.42, 13.79]
 
-primary
+Random-intercept (df = 23,732)
 
 holds
 
@@ -3799,11 +3995,13 @@ T1-06-C2
 
 e2 rt cut3000
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+No-time base: 7.45 [1.29, 13.62]
 
 7.28 [2.15, 12.42]
 
-primary
+Random-intercept (df = 23,677)
 
 holds
 
@@ -3813,11 +4011,13 @@ T1-06-C2
 
 e2 rt cut2000
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+No-time base: 7.45 [1.29, 13.62]
 
 6.50 [2.00, 11.00]
 
-primary
+Random-intercept (df = 23,601)
 
 holds
 
@@ -3827,11 +4027,13 @@ T1-06-C2
 
 e2 rt log
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+No-time base: 7.45 [1.29, 13.62]
 
 5.66 [1.99, 9.29]
 
-primary
+Random-intercept (df = 23,719)
 
 holds
 
@@ -3841,11 +4043,13 @@ T1-06-C2
 
 e2 rt speed
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+No-time base: 7.45 [1.29, 13.62]
 
 4.04 [0.94, 7.08]
 
-primary
+Random-intercept (df = 23,719)
 
 holds
 
@@ -3855,11 +4059,13 @@ T1-06-C2
 
 e2 rt allresp
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+No-time base: 7.45 [1.29, 13.62]
 
 8.11 [2.19, 14.03]
 
-primary
+Random-intercept (df = 25,305)
 
 holds
 
@@ -3869,11 +4075,13 @@ T1-07-C2
 
 e1 ed le1
 
-0.44 [0.29, 0.59]
+Prop. diff. (99.5% Bonf.)
 
-0.01 [−0.02, 0.04]
+Total ED: 0.047 [−0.012, 0.107]
 
-primary
+0.008 [−0.022, 0.038]
+
+Level 1 only: 0.008
 
 indeterminate
 
@@ -3883,11 +4091,13 @@ T1-07-C2
 
 e1 ed le2
 
-0.44 [0.29, 0.59]
+Prop. diff. (99.5% Bonf.)
 
-0.01 [−0.03, 0.05]
+Total ED: 0.047 [−0.012, 0.107]
 
-primary
+0.010 [−0.034, 0.054]
+
+Level 2 only: 0.002
 
 indeterminate
 
@@ -3897,11 +4107,13 @@ T1-07-C2
 
 e1 ed le3
 
-0.44 [0.29, 0.59]
+Prop. diff. (99.5% Bonf.)
 
-0.03 [−0.02, 0.09]
+Total ED: 0.047 [−0.012, 0.107]
 
-primary
+0.031 [−0.023, 0.086]
+
+Level 3 only: 0.022
 
 indeterminate
 
@@ -3911,11 +4123,13 @@ T1-07-C2
 
 e1 ed le4
 
-0.44 [0.29, 0.59]
+Prop. diff. (99.5% Bonf.)
 
-0.04 [−0.02, 0.10]
+Total ED: 0.047 [−0.012, 0.107]
 
-primary
+0.043 [−0.015, 0.101]
+
+Level 4 only: 0.011
 
 indeterminate
 
@@ -3925,11 +4139,13 @@ T1-07-C2
 
 e2 ed le1
 
-0.27 [0.11, 0.43]
+Prop. diff. (99.5% Bonf.)
 
-0.00 [−0.02, 0.01]
+Total ED: 0.035 [−0.041, 0.112]
 
-primary
+−0.005 [−0.024, 0.014]
+
+Level 1 only: −0.005
 
 indeterminate
 
@@ -3939,11 +4155,13 @@ T1-07-C2
 
 e2 ed le2
 
-0.27 [0.11, 0.43]
+Prop. diff. (99.5% Bonf.)
 
-0.00 [−0.06, 0.05]
+Total ED: 0.035 [−0.041, 0.112]
 
-primary
+−0.004 [−0.062, 0.054]
+
+Level 2 only: 0.001
 
 indeterminate
 
@@ -3953,11 +4171,13 @@ T1-07-C2
 
 e2 ed le3
 
-0.27 [0.11, 0.43]
+Prop. diff. (99.5% Bonf.)
 
-0.03 [−0.04, 0.10]
+Total ED: 0.035 [−0.041, 0.112]
 
-primary
+0.028 [−0.044, 0.099]
+
+Level 3 only: 0.032
 
 indeterminate
 
@@ -3967,11 +4187,13 @@ T1-07-C2
 
 e2 ed le4
 
-0.27 [0.11, 0.43]
+Prop. diff. (99.5% Bonf.)
 
-0.03 [−0.04, 0.11]
+Total ED: 0.035 [−0.041, 0.112]
 
-primary
+0.035 [−0.040, 0.109]
+
+Level 4 only: 0.007
 
 indeterminate
 
@@ -3981,11 +4203,13 @@ T1-08-C1
 
 e1 p1 mw
 
-0.41 [0.28, 0.53]
+Prop. diff. (95%)
 
-0.02 [−0.08, 0.11]
+Crossover: 0.064 [0.013, 0.115]
 
-primary
+0.015 [−0.077, 0.107]
+
+Same sign: Yes; Contains xover: Yes
 
 indeterminate
 
@@ -3995,11 +4219,13 @@ T1-08-C1
 
 e1 p1 tf
 
-0.19 [0.08, 0.31]
+Prop. diff. (95%)
 
-−0.04 [−0.14, 0.06]
+Crossover: 0.036 [−0.019, 0.091]
 
-primary
+−0.038 [−0.142, 0.065]
+
+Same sign: No; Contains xover: Yes
 
 indeterminate
 
@@ -4009,11 +4235,13 @@ T1-08-C1
 
 e2 p1 mw
 
-0.74 [0.58, 0.90]
+Prop. diff. (95%)
 
-0.09 [−0.02, 0.20]
+Crossover: 0.102 [0.045, 0.159]
 
-primary
+0.085 [−0.024, 0.195]
+
+Same sign: Yes; Contains xover: Yes
 
 indeterminate
 
@@ -4023,11 +4251,13 @@ T1-08-C1
 
 e2 p1 tf
 
-0.41 [0.27, 0.54]
+Prop. diff. (95%)
 
-−0.05 [−0.18, 0.07]
+Crossover: 0.073 [0.006, 0.140]
 
-primary
+−0.053 [−0.179, 0.072]
+
+Same sign: No; Contains xover: No
 
 indeterminate
 
@@ -4037,11 +4267,13 @@ T1-08-C2
 
 e1 p1 rt
 
-7.57 [1.40, 13.74]
+ms (95%)
+
+Crossover: 7.32 [−23.14, 37.78]
 
 50.06 [−30.35, 130.47]
 
-primary
+Same sign: Yes; Contains xover: Yes
 
 indeterminate
 
@@ -4051,11 +4283,13 @@ T1-08-C2
 
 e1 p1 ed
 
-0.44 [0.29, 0.59]
+Prop. diff. (95%)
 
-0.06 [0.00, 0.13]
+Crossover: 0.047 [0.006, 0.089]
 
-primary
+0.060 [−0.004, 0.125]
+
+Same sign: Yes; Contains xover: Yes
 
 indeterminate
 
@@ -4065,11 +4299,13 @@ T1-08-C2
 
 e2 p1 rt
 
-7.45 [1.29, 13.62]
+ms (95%)
+
+Crossover: 7.50 [−15.67, 30.68]
 
 −15.97 [−62.37, 30.44]
 
-primary
+Same sign: No; Contains xover: Yes
 
 indeterminate
 
@@ -4079,11 +4315,13 @@ T1-08-C2
 
 e2 p1 ed
 
-0.27 [0.11, 0.43]
+Prop. diff. (95%)
 
-0.13 [0.05, 0.21]
+Crossover: 0.035 [−0.017, 0.088]
 
-primary
+0.130 [0.048, 0.213]
+
+Same sign: Yes; Contains xover: No
 
 holds
 
@@ -4093,11 +4331,13 @@ T1-08-C3
 
 e1 p1 mood
 
-0.48 [0.44, 0.51]
+Rating pts (95%)
 
-0.45 [0.13, 0.77]
+Crossover: 0.476 [0.332, 0.620]
 
-primary
+0.448 [0.128, 0.769]
+
+Same sign: Yes; Contains xover: Yes
 
 holds
 
@@ -4107,11 +4347,13 @@ T1-08-C3
 
 e1 p1 arousal
 
-0.19 [0.15, 0.22]
+Rating pts (95%)
 
-0.06 [−0.29, 0.41]
+Crossover: 0.185 [0.055, 0.315]
 
-primary
+0.059 [−0.290, 0.407]
+
+Same sign: Yes; Contains xover: Yes
 
 indeterminate
 
@@ -4121,11 +4363,13 @@ T1-08-C3
 
 e2 p1 mood
 
-0.42 [0.38, 0.45]
+Rating pts (95%)
 
-0.25 [−0.03, 0.53]
+Crossover: 0.415 [0.259, 0.572]
 
-primary
+0.247 [−0.033, 0.526]
+
+Same sign: Yes; Contains xover: Yes
 
 indeterminate
 
@@ -4135,11 +4379,13 @@ T1-08-C3
 
 e2 p1 arousal
 
-0.20 [0.16, 0.25]
+Rating pts (95%)
 
-−0.11 [−0.45, 0.22]
+Crossover: 0.201 [0.070, 0.332]
 
-primary
+−0.113 [−0.448, 0.223]
+
+Same sign: No; Contains xover: Yes
 
 indeterminate
 
@@ -4149,11 +4395,13 @@ T1-09-C3
 
 e1 mood mwtf
 
-0.18 [0.15, 0.21]
+Log-odds prod. (95%)
 
-0.19 [0.10, 0.30]
+Row: 0.178 [0.145, 0.214]; Part. pooled: 0.178 [0.098, 0.280]
 
-primary
+0.187 [0.096, 0.304]
+
+5 levels
 
 holds
 
@@ -4163,11 +4411,13 @@ T1-09-C3
 
 e1 mood mwed
 
-0.06 [0.02, 0.11]
+Log-odds prod. (95%)
 
-0.08 [−0.06, 0.22]
+Row: 0.063 [0.019, 0.111]; Part. pooled: 0.063 [−0.057, 0.199]
 
-primary
+0.076 [−0.057, 0.223]
+
+5 levels
 
 indeterminate
 
@@ -4177,11 +4427,13 @@ T1-09-C3
 
 e1 mood rt
 
-10.30 [5.33, 15.67]
+ms prod. (95%)
+
+Row: 10.30 [5.33, 15.67]; Part. pooled: 10.30 [−3.56, 27.39]
 
 10.16 [−5.44, 29.09]
 
-primary
+5 levels
 
 indeterminate
 
@@ -4191,11 +4443,13 @@ T1-09-C3
 
 e1 arousal mwtf
 
-0.19 [0.12, 0.26]
+Log-odds prod. (95%)
 
-0.19 [0.03, 0.36]
+Row: 0.192 [0.124, 0.259]; Part. pooled: 0.192 [0.038, 0.344]
 
-primary
+0.191 [0.032, 0.362]
+
+5 levels
 
 holds
 
@@ -4205,11 +4459,13 @@ T1-09-C3
 
 e1 arousal mwed
 
-0.02 [0.01, 0.03]
+Log-odds prod. (95%)
 
-0.01 [−0.07, 0.08]
+Row: 0.018 [0.005, 0.034]; Part. pooled: 0.018 [−0.011, 0.068]
 
-primary
+0.008 [−0.065, 0.077]
+
+5 levels
 
 indeterminate
 
@@ -4219,11 +4475,13 @@ T1-09-C3
 
 e1 arousal rt
 
-5.30 [3.17, 7.72]
+ms prod. (95%)
+
+Row: 5.30 [3.17, 7.72]; Part. pooled: 5.30 [0.53, 12.53]
 
 4.90 [−1.12, 13.31]
 
-primary
+5 levels
 
 indeterminate
 
@@ -4233,11 +4491,13 @@ T1-09-C3
 
 e2 mood mwtf
 
-0.29 [0.24, 0.36]
+Log-odds prod. (95%)
 
-0.26 [0.13, 0.42]
+Row: 0.293 [0.238, 0.355]; Part. pooled: 0.293 [0.155, 0.468]
 
-primary
+0.258 [0.126, 0.423]
+
+5 levels
 
 holds
 
@@ -4247,11 +4507,13 @@ T1-09-C3
 
 e2 mood mwed
 
-0.14 [0.08, 0.20]
+Log-odds prod. (95%)
 
-0.12 [−0.03, 0.31]
+Row: 0.138 [0.078, 0.203]; Part. pooled: 0.138 [−0.010, 0.316]
 
-primary
+0.120 [−0.031, 0.313]
+
+5 levels
 
 indeterminate
 
@@ -4261,11 +4523,13 @@ T1-09-C3
 
 e2 mood rt
 
-13.33 [8.82, 18.32]
+ms prod. (95%)
+
+Row: 13.33 [8.82, 18.32]; Part. pooled: 13.33 [4.56, 24.46]
 
 12.65 [3.81, 24.71]
 
-primary
+5 levels
 
 holds
 
@@ -4275,11 +4539,13 @@ T1-09-C3
 
 e2 arousal mwtf
 
-0.37 [0.26, 0.49]
+Log-odds prod. (95%)
 
-0.32 [0.10, 0.67]
+Row: 0.367 [0.256, 0.486]; Part. pooled: 0.367 [0.127, 0.655]
 
-primary
+0.322 [0.098, 0.670]
+
+5 levels
 
 holds
 
@@ -4289,11 +4555,13 @@ T1-09-C3
 
 e2 arousal mwed
 
-0.17 [0.12, 0.23]
+Log-odds prod. (95%)
 
-0.19 [0.06, 0.35]
+Row: 0.173 [0.120, 0.234]; Part. pooled: 0.173 [0.065, 0.328]
 
-primary
+0.189 [0.057, 0.353]
+
+4 levels (5 merged to 4)
 
 holds
 
@@ -4303,11 +4571,13 @@ T1-09-C3
 
 e2 arousal rt
 
-8.70 [5.83, 11.95]
+ms prod. (95%)
+
+Row: 8.70 [5.83, 11.95]; Part. pooled: 8.70 [3.15, 15.84]
 
 7.10 [0.32, 15.96]
 
-primary
+5 levels
 
 holds
 
@@ -4461,11 +4731,259 @@ Total ED (<= 5)
 
 0.001
 
+Table S 13: Registered companion results for session-period, sequence-specific, and combined random-slope plus period models (T1-02; oriented so claimed direction is positive, except period shift which is second half minus first half).
+
+Outcome
+
+Unit
+
+Period shift (95% CI)
+
+Music-first seq. (95% CI)
+
+Absent-first seq. (95% CI)
+
+Slope + period (95% CI)
+
+Exp 1: mind-wandering
+
+Log-odds
+
+0.266 [0.141, 0.392]
+
+0.658 [0.484, 0.833]
+
+0.135 [−0.045, 0.315]
+
+0.797 [0.410, 1.183]
+
+Exp 1: task-focus
+
+Log-odds
+
+−0.153 [−0.268, −0.039]
+
+0.345 [0.184, 0.506]
+
+0.041 [−0.121, 0.203]
+
+0.290 [−0.061, 0.640]
+
+Exp 1: external distraction
+
+Log-odds
+
+−0.061 [−0.212, 0.089]
+
+0.495 [0.285, 0.706]
+
+0.382 [0.165, 0.599]
+
+0.356 [0.008, 0.704]
+
+Exp 1: reaction time
+
+ms
+
+12.46 [6.29, 18.63]
+
+20.49 [12.77, 28.20]
+
+−4.42 [−13.91, 5.07]
+
+7.90 [−22.57, 38.37]
+
+Exp 1: mood
+
+Rating pts
+
+−0.005 [−0.041, 0.031]
+
+0.481 [0.426, 0.536]
+
+0.472 [0.425, 0.518]
+
+0.476 [0.332, 0.621]
+
+Exp 1: alertness
+
+Rating pts
+
+−0.068 [−0.108, −0.029]
+
+0.256 [0.197, 0.316]
+
+0.119 [0.067, 0.172]
+
+0.188 [0.058, 0.318]
+
+Exp 2: mind-wandering
+
+Log-odds
+
+0.038 [−0.119, 0.195]
+
+0.781 [0.555, 1.007]
+
+0.701 [0.479, 0.923]
+
+0.857 [0.425, 1.288]
+
+Exp 2: task-focus
+
+Log-odds
+
+−0.060 [−0.197, 0.076]
+
+0.463 [0.272, 0.654]
+
+0.346 [0.150, 0.542]
+
+0.423 [0.022, 0.825]
+
+Exp 2: external distraction
+
+Log-odds
+
+0.105 [−0.058, 0.269]
+
+0.185 [−0.023, 0.393]
+
+0.402 [0.149, 0.655]
+
+0.135 [−0.332, 0.603]
+
+Exp 2: reaction time
+
+ms
+
+23.77 [17.61, 29.93]
+
+31.57 [22.57, 40.57]
+
+−15.97 [−24.40, −7.54]
+
+7.81 [−14.87, 30.50]
+
+Exp 2: mood
+
+Rating pts
+
+0.079 [0.041, 0.117]
+
+0.335 [0.283, 0.387]
+
+0.493 [0.438, 0.549]
+
+0.414 [0.258, 0.571]
+
+Exp 2: alertness
+
+Rating pts
+
+0.020 [−0.024, 0.064]
+
+0.181 [0.120, 0.241]
+
+0.221 [0.156, 0.285]
+
+0.201 [0.069, 0.332]
+
+Table S 14: Keyed index and headline summaries of registered companion and descriptive outputs in saved Tier 1 result files.
+
+Check
+
+Companion output
+
+Saved JSON key path
+
+Key summary
+
+T1-01
+
+C2 alertness-by-state qualifier jackknives
+
+results/tier1/T1-01.json (jackknife.e1_qualifier, e2_qualifier)
+
+TF vs ED alertness: Exp 1 0.691 (JK [0.575, 0.806]); Exp 2 0.530 (JK [0.381, 0.680])
+
+T1-02
+
+Period, sequence, and slope+period fits
+
+results/tier1/T1-02.json (cells.*.alternative.period, by_sequence, slope_and_period)
+
+Reported in full in Table S13 (12 outcomes; e1_ed slope+period crosses above 0)
+
+T1-03
+
+Path leave-one-participant-out jackknives
+
+results/tier1/T1-03.json (cells.*.jackknife)
+
+Agrees with bootstrap on 17/18 cells; sole exception Exp 1 alertness->RT JK [−0.76, 11.36] vs boot [0.53, 12.53] ms
+
+T1-03
+
+Mediation subset counts and subset vs all-probe slopes
+
+results/tier1/T1-03.json (descriptive.subsets.e1, e2)
+
+Exp 1 mood slope all-probe 0.476 vs subsets 0.382 (MW/TF), 0.590 (MW/ED); Exp 2 all-probe 0.415
+
+T1-04
+
+Between-person indirect products and intercept aliases
+
+results/tier1/T1-04.json (cells.*.between, intercept_aliases)
+
+Between-person products listed per cell in Table S10; full aliases in JSON
+
+T1-05
+
+All 12 reverse lag-one slopes and unstandardised cross-lags
+
+results/tier1/T1-05.json (cells.*_lag_*.reverse, cells.*_crosslag.unstandardised)
+
+All 12 reverse lags listed in Table S10 (only TF->alertness excludes 0 in both exps)
+
+T1-06
+
+Full RT band tabulation (condition x go/no-go x probe)
+
+results/tier1/T1-06.json (rt.e1, rt.e2)
+
+Go RT >= 500 ms: Exp 1 35.9% music vs 37.5% absent; Exp 2 39.0% vs 40.8%; full bands in JSON
+
+T1-07
+
+State-alertness mixed models and disjoint rating levels
+
+results/tier1/T1-07.json (cells.*.qualifier, total, disjoint_by_rating)
+
+Disjoint level diffs and matched totals in Table S12; qualifier fits in JSON
+
+T1-08
+
+Participant-scale crossover, sign, and containment flags
+
+results/tier1/T1-08.json (cells.*.crossover, same_sign, contains_crossover)
+
+All 12 crossover estimates, sign flags, and containment flags in Table S10
+
+T1-09
+
+Rating category frequencies, level slopes, and merges
+
+results/tier1/T1-09.json (cells.*.category_model)
+
+Only e2_arousal_mwed merges level 5 into 4; all level slopes a, b in JSON
+
 D. Retrospective Diagnostics
 
-Two post-registration diagnostics (T2-01 and T2-02) were registered after baseline concordance and before executing Tier 1 checks (protocol/tier2_tickets.md). Neither diagnostic alters any registered verdict. Table S 13 summarises both tickets. Table S 14 isolates the effect of adding centred within-condition time-on-task and compares Laplace logit, Gaussian restricted maximum likelihood, and logit penalised quasi-likelihood on the six binary attentional-state outcomes (T2-01), confirming that adding time-on-task changes log-odds estimates by at most 0.013 and that the 30 differences between our two reconstructions reflect solely the Gaussian versus PQL estimation family. Table S 15 reports the retrospective decomposition of probe-row reaction times prompted by post-lock external candidate PX-03 (T2-02): direct and indirect point estimates carry opposite signs only in Experiment 1, and every direct 95% interval spans zero widely. 
+Two post-registration diagnostics (T2-01 and T2-02) were registered after baseline concordance and before executing Tier 1 checks (protocol/tier2_tickets.md). Neither diagnostic alters any registered verdict. Table S 15 summarises both tickets. Table S 16 and Table S 17 report all twelve T2-01 mixed-model timing and estimation-family fits using the unoriented contrast absent minus music (the original article’s sign convention, where positive values indicate more mind-wandering or slower reaction times without music, and negative values indicate less task-focus, less distraction, or lower ratings without music). Adding centred within-condition time-on-task changes binary log-odds by at most 0.013 and continuous estimates negligibly, confirming that the 30 differences between our two reconstructions reflect solely the Gaussian versus PQL estimation family. Table S 18 reports the retrospective decomposition of probe-row reaction times prompted by post-lock external candidate PX-03 (T2-02), expressed as music minus absent in milliseconds (so negative values indicate faster responding with music): direct and summed indirect point estimates (as well as both simple indirect estimates) carry opposite signs only in Experiment 1, whereas in Experiment 2 the serial alertness-only indirect component (1.82 ms) also opposes the serial direct estimate (−2.05 ms), and every direct 95% interval spans zero widely. 
 
-Table S 13: Retrospective diagnostic tickets opened after registration.
+Table S 15: Retrospective diagnostic tickets opened after registration.
 
 Ticket
 
@@ -4497,79 +5015,151 @@ confirmed
 
 The direct and summed indirect point estimates oppose each other only in the first experiment, and every direct interval includes zero.
 
-Table S 14: Sensitivity of binary attentional-state contrasts to time-on-task and estimation family (T2-01, retrospective).
+Table S 16: Sensitivity of binary attentional-state contrasts (absent minus music; log-odds for glmer and glmmPQL, probability points for Gaussian lmer) to time-on-task and estimation family with test statistics and degrees of freedom (T2-01, retrospective).
 
 Outcome
 
-Logit no time (glmer)
+Logit no time (glmer, log-odds)
 
-Logit with time (glmer)
+Logit with time (glmer, log-odds; z)
 
-Gaussian with time (lmer)
+Gaussian with time (lmer, prob. pts; t, df)
 
-Logit PQL with time (glmmPQL)
+Logit PQL with time (glmmPQL, log-odds; t, df)
 
 Exp 1: mind-wandering
 
 0.408 [0.283, 0.533]
 
-0.421 [0.294, 0.548]
+0.421 [0.294, 0.548] (z = 6.49)
 
-0.064 [0.045, 0.083]
+0.064 [0.045, 0.083] (t = 6.50, df = 6,252)
 
-0.415 [0.296, 0.534]
+0.415 [0.296, 0.534] (t = 6.83, df = 6,252)
 
 Exp 1: task-focus
 
 −0.194 [−0.309, −0.080]
 
-−0.201 [−0.317, −0.085]
+−0.201 [−0.317, −0.085] (z = −3.40)
 
-−0.036 [−0.057, −0.015]
+−0.036 [−0.057, −0.015] (t = −3.38, df = 6,252)
 
-−0.198 [−0.310, −0.086]
+−0.198 [−0.310, −0.086] (t = −3.45, df = 6,252)
 
 Exp 1: external distraction
 
 −0.441 [−0.591, −0.290]
 
-−0.441 [−0.592, −0.291]
+−0.441 [−0.592, −0.291] (z = −5.75)
 
-−0.047 [−0.064, −0.031]
+−0.047 [−0.064, −0.031] (t = −5.75, df = 6,252)
 
-−0.436 [−0.575, −0.296]
+−0.436 [−0.575, −0.296] (t = −6.14, df = 6,252)
 
 Exp 2: mind-wandering
 
 0.740 [0.583, 0.898]
 
-0.749 [0.590, 0.907]
+0.749 [0.590, 0.907] (z = 9.27)
 
-0.102 [0.081, 0.123]
+0.102 [0.081, 0.123] (t = 9.35, df = 4,541)
 
-0.738 [0.588, 0.887]
+0.738 [0.588, 0.887] (t = 9.66, df = 4,541)
 
 Exp 2: task-focus
 
 −0.406 [−0.543, −0.270]
 
-−0.415 [−0.553, −0.277]
+−0.415 [−0.553, −0.277] (z = −5.88)
 
-−0.073 [−0.097, −0.049]
+−0.073 [−0.097, −0.049] (t = −5.89, df = 4,541)
 
-−0.408 [−0.541, −0.276]
+−0.408 [−0.541, −0.276] (t = −6.05, df = 4,541)
 
 Exp 2: external distraction
 
 −0.273 [−0.434, −0.113]
 
-−0.274 [−0.435, −0.113]
+−0.274 [−0.435, −0.113] (z = −3.34)
 
-−0.036 [−0.056, −0.015]
+−0.036 [−0.056, −0.015] (t = −3.35, df = 4,541)
 
-−0.270 [−0.420, −0.121]
+−0.270 [−0.420, −0.121] (t = −3.54, df = 4,541)
 
-Table S 15: Probe-row decomposition of direct and indirect reaction-time effects on eligible go trials (T2-02, retrospective, from PX-03). 
+Table S 17: Sensitivity of continuous mixed-model contrasts (absent minus music; milliseconds for reaction time, rating points for mood and alertness) to time-on-task with test statistics and Satterthwaite degrees of freedom (T2-01, retrospective).
+
+Outcome
+
+Unit
+
+REML no time (95% CI)
+
+REML with time (95% CI)
+
+With time test (t, df)
+
+Exp 1: reaction time
+
+ms
+
+7.57 [1.40, 13.74]
+
+7.56 [1.40, 13.72]
+
+t = 2.40, df = 32492.1
+
+Exp 2: reaction time
+
+ms
+
+7.45 [1.29, 13.62]
+
+7.48 [1.32, 13.64]
+
+t = 2.38, df = 23718.0
+
+Exp 1: mood
+
+Rating pts
+
+−0.476 [−0.512, −0.440]
+
+−0.476 [−0.512, −0.440]
+
+t = −26.07, df = 6252.0
+
+Exp 2: mood
+
+Rating pts
+
+−0.415 [−0.453, −0.377]
+
+−0.415 [−0.453, −0.377]
+
+t = −21.45, df = 4541.0
+
+Exp 1: alertness
+
+Rating pts
+
+−0.185 [−0.225, −0.146]
+
+−0.185 [−0.224, −0.146]
+
+t = −9.30, df = 6252.0
+
+Exp 2: alertness
+
+Rating pts
+
+−0.201 [−0.245, −0.157]
+
+−0.200 [−0.244, −0.157]
+
+t = −9.00, df = 4541.0
+
+Table S 18: Probe-row decomposition of direct and indirect reaction-time effects on eligible go trials (music minus absent, milliseconds; T2-02, retrospective, from PX-03). 
 
 Component
 
@@ -4647,9 +5237,9 @@ E. External Review Audit, Proposals Not Run, and Dissent
 
 An independent paper-only external review (ReviScope 0.5.0a1, social psychology profile, status partial) was run online before registration and audited via its complete tool-call log (1,015 recorded calls, zero incomplete). The independent blinding auditor verified that shared upstream stages had zero exposure to the Open Science Framework deposit, study data, or prior critiques, whereas verification batches for three methodological findings retrieved the public Open Science Framework API folder and file listings (names and byte sizes) without downloading any workbook contents or inspecting critiques. Accordingly, six findings audited as outcome-blind (X-01 through X-06) entered the pre-lock planning packet, while the three data-aware findings (PX-01 through PX-03) were quarantined from registration and triaged post-lock in Step 4A (where PX-01 and PX-02 were already covered by registered checks and PX-03 opened T2-02). Pre-registration literature screening (intake/prior_knowledge.md, available pre-lock; blind_to_prior disabled) identified only an author correction to a URL and acknowledgements (Kiss & Linnell, 2024a) and no empirical critique or replication, so all nine registered checks are outcome-blind. 
 
-Table S 16 summarises the routing and disposition of all nine external candidates. Table S 17 attributes each registered check to its revealed blinded planning memos and external candidates, Table S 18 lists proposals considered and not run, and Table S 19 records planning disagreements and their resolutions.
+Table S 19 summarises the routing and disposition of all nine external candidates. Table S 20 attributes each registered check to its revealed blinded planning memos and external candidates, Table S 21 lists proposals considered and not run, and Table S 22 records planning disagreements and their resolutions.
 
-Table S 16: External paper-only review (ReviScope) blinding audit routing and candidate dispositions.
+Table S 19: External paper-only review (ReviScope) blinding audit routing and candidate dispositions.
 
 Candidate
 
@@ -4731,7 +5321,7 @@ data aware
 
 Routed post-lock; opened retrospective diagnostic T2-02 (probe-row RT decomposition)
 
-Table S 17: Provenance and blinding status of each registered check, revealing blinded memo models.
+Table S 20: Provenance and blinding status of each registered check, revealing blinded memo models.
 
 Check
 
@@ -4793,7 +5383,7 @@ X-06
 
 outcome blind
 
-Table S 18: Proposals considered during planning and not run.
+Table S 21: Proposals considered during planning and not run.
 
 Proposal
 
@@ -4859,7 +5449,7 @@ Time-on-task covariate as a check
 
 The covariate is balanced across conditions by design and cannot move the contrast materially; the variant is reported under reproduction.
 
-Table S 19: Recorded methodological disagreements during plan synthesis and their resolutions.
+Table S 22: Recorded methodological disagreements during plan synthesis and their resolutions.
 
 Disagreement
 
@@ -4923,9 +5513,9 @@ Cut for want of a defensible threshold; T1-06 tabulates near-floor responses by 
 
 F. Environment, AI Roles, and CRediT Contributions
 
-Computations ran on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 CPU cores, 15.5 GiB RAM) using R 4.6.1, Python 3.13.15, Quarto 1.10.18, and Typst typst. Table S 20 records pipeline stage progress as of manuscript drafting, Table S 21 lists every AI model, provider, effort setting, and CRediT role across the pipeline, Table S 22 aggregates CRediT contributions by model, and Table S 23 lists the pinned R packages.
+Computations ran on Linux-7.0.0-43-generic-x86_64-with-glibc2.39 (4 CPU cores, 15.5 GiB RAM) using R 4.6.1, Python 3.13.15, Quarto 1.10.18, and Typst typst. Table S 23 records pipeline stage progress as of manuscript drafting, Table S 24 lists every AI model, provider, effort setting, and CRediT role across the pipeline, Table S 25 aggregates CRediT contributions by model, and Table S 26 lists the pinned R packages.
 
-Table S 20: Pipeline stage statuses at manuscript drafting.
+Table S 23: Pipeline stage statuses at manuscript drafting.
 
 Stage
 
@@ -4971,7 +5561,7 @@ S5
 
 Manuscript and supplement
 
-In progress (drafting)
+Completed
 
 1
 
@@ -4979,9 +5569,9 @@ S6
 
 Editorial review, revision and packaging
 
-Scheduled (post-draft)
+In progress (drafting)
 
-0
+1
 
 S7
 
@@ -4991,7 +5581,7 @@ Scheduled (post-draft)
 
 0
 
-Table S 21: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+Table S 24: AI models, providers, effort settings, and CRediT contributions by pipeline role.
 
 Role
 
@@ -5233,7 +5823,7 @@ Effort: high
 
 Validation (external review verification)
 
-Table S 22: Aggregated CRediT contributions by AI model.
+Table S 25: Aggregated CRediT contributions by AI model.
 
 Model
 
@@ -5259,7 +5849,7 @@ claude-fable-5-2
 
 Methodology (plan synthesis and registration) [2B]; Writing – review & editing (blueprint gate) [5B]; Writing – review & editing (direct subtractive editorial polish) [6C]
 
-Table S 23: Pinned analysis packages in the study environment.
+Table S 26: Pinned analysis packages in the study environment.
 
 Package
 
@@ -5591,6 +6181,28 @@ zoo
 
 References
 
+Barr, D. J., Levy, R., Scheepers, C., & Tily, H. J. (2013). Random effects structure for confirmatory hypothesis testing: Keep it maximal. Journal of Memory and Language, 68(3), 255–278. https://doi.org/10.1016/j.jml.2012.11.001
+
+Basner, M., & Dinges, D. F. (2011). Maximizing sensitivity of the psychomotor vigilance test (PVT) to sleep loss. Sleep, 34(5), 581–591. https://doi.org/10.1093/sleep/34.5.581
+
+Davison, A. C., & Hinkley, D. V. (1997). Bootstrap methods and their application. Cambridge University Press. https://doi.org/10.1017/CBO9780511802843
+
+Field, C. A., & Welsh, A. H. (2007). Bootstrapping clustered data. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 69(3), 369–390. https://doi.org/10.1111/j.1467-9868.2007.00593.x
+
+Gelman, A., & Stern, H. (2006). The difference between ‘significant’ and ‘not significant’ is not itself statistically significant. The American Statistician, 60(4), 328–331. https://doi.org/10.1198/000313006X152649
+
+Hayes, A. F. (2022). Introduction to mediation, moderation, and conditional process analysis: A regression-based approach (3rd edn). Guilford Press.
+
+Kiss, L. (2024). The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. OSF. https://doi.org/10.17605/OSF.IO/8U6BM
+
 Kiss, L., & Linnell, K. J. (2024a). Author correction: The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. Scientific Reports, 14(1), 10892. https://doi.org/10.1038/s41598-024-61470-z
 
 Kiss, L., & Linnell, K. J. (2024b). The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task. Scientific Reports, 14(1), 9485. https://doi.org/10.1038/s41598-024-60218-z
+
+Preacher, K. J., Zyphur, M. J., & Zhang, Z. (2010). A general multilevel SEM framework for assessing multilevel mediation. Psychological Methods, 15(3), 209–233. https://doi.org/10.1037/a0020141
+
+Schielzeth, H., & Forstmeier, W. (2009). Conclusions beyond support: Overconfident estimates in mixed models. Behavioral Ecology, 20(2), 416–420. https://doi.org/10.1093/beheco/arn145
+
+Senn, S. (2002). Cross-over trials in clinical research (2nd edn). Wiley. https://doi.org/10.1002/0470854596
+
+Zhang, Z., Zyphur, M. J., & Preacher, K. J. (2009). Testing multilevel mediation using hierarchical linear models: Problems and solutions. Organizational Research Methods, 12(4), 695–719. https://doi.org/10.1177/1094428108327450
