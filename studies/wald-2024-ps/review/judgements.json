@@ -1,0 +1,91 @@
+{
+  "legs": {},
+  "claims": {
+    "C1": {
+      "takeaway": "In the released U.S. officeholder panel, early-career women ran for senator or governor less often than men and had a steeper estimated experience slope across years one through nine under person clustering and office-specific experience curves, but state-level small-sample clustering makes every focal estimate indeterminate because sparse late-career female tenure collapses effective degrees of freedom, and probability-scale narrowing weakens into uncertainty under spline, truncated-tenure, and even-year fixed-effect specifications.",
+      "limits": [
+        "Observational general-election records cannot separate candidate ambition from party nomination, primary loss, or differential survival in the risk pool (as the authors note on p. 16).",
+        "Exact name-and-state linkage without an individual identity key cannot detect missed links from surname changes, which would add apparent non-entry years for women.",
+        "Annual office records and candidate histories starting in 1920 omit exact appointment dates and pre-1920 runs, so service-start timing can be bounded only as a sensitivity check rather than corrected.",
+        "Closure of the gender gap at higher experience and equality of slopes after year nine are untested absence statements because no informed equivalence margin exists on these scales.",
+        "The two core checks isolate office-specific curves and state clustering one at a time rather than simultaneously."
+      ],
+      "departures": [
+        "T1-03 verified third-party software-bug workaround (protocol/amendments.md, T2-04): marginaleffects 0.23.0 avg_predictions accepted numderiv but omitted it when calling predictions, causing the independent numerical cross-check gate to fail initially; forwarding numderiv locally restored centred differences with zero change to any analytic estimate, standard error, or confidence interval, and T1-03 is a separate leg that does not affect the C1 label.",
+        "T1-04 exact-key rebuild gate failure: R 4.5.3 punctuation normalization stripped a nonbreaking space in one released name, leaving the separate stress test infeasible as locked; T2-03 confirmed that restoring the released spelling passes every rebuild gate and leaves all focal estimates and intervals unchanged to numerical precision, with no effect on the C1 label."
+      ],
+      "contested": null,
+      "known_result": "Computational reproduction of Study 1 Table 2 Model 1 (and supplemental Tables S2 and S3) plus a 16-specification grid varying experience coding, calendar-time controls, and odd-year exclusion were previously reported by Akhtar and Seri (2026, I4R Discussion Paper No. 300), who found the interaction held in 15 of 16 specifications and failed only in the even-year model with indicator variables for both experience and year (reconstructed here in T1-03). Office-specific experience curves (T1-01), state-level CR2/Satterthwaite clustering (T1-02), probability-scale gap and narrowing contrasts (T1-03), and the source-table panel rebuild (T1-04/T2-03) are new here."
+    },
+    "C2": {
+      "takeaway": "In the vignette experiment, low stated experience reduced women's reported likelihood of running more than men's under the marginal test, and blinded free-response screening removed no nonsensical responses, but accounting for simultaneous testing across the two equally preregistered decision measures moves the rating interaction interval just across zero into uncertainty.",
+      "limits": [
+        "Both outcomes measure hypothetical intentions in a consulting-firm vignette rather than observed career choices (as the authors note on p. 16).",
+        "Participant gender is measured rather than randomized, and upstream exclusions and repeat participation before the exported survey file cannot be audited because IP addresses, coordinates, platform identifiers, and recruitment logs are absent.",
+        "Parity between men and women at high experience is an untested absence statement without an informed equivalence margin.",
+        "Restricting the rating interaction to participants who judged willingness to run before answering expectation items weakens the interaction into uncertainty, though halving the sample also reduces power."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Akhtar and Seri (2026, I4R Discussion Paper No. 300) previously reported a computational reproduction of Study 2's preregistered analyses on the original data without new robustness tests. Simultaneous inference across the two decision measures (T1-06), blinded free-response screening (T1-05), and measurement-order diagnostics (T1-09) are new here."
+    },
+    "C3": {
+      "takeaway": "Under the reported contrast comparing low-experience women with the other three cells pooled, the indirect pathway through self-expectations is directly confirmed to exceed the pathway through colleagues' expectations, and this contrast persists in the arm where expectations preceded choice and under blinded screening; however, when re-estimated in the preregistered factorial moderated-mediation model that isolates gender-specific experience effects, both the self-expectations index of moderated mediation and the difference between pathways include zero.",
+      "limits": [
+        "Both expectation composites were measured rather than manipulated, so no design feature rules out unmeasured confounding between expectations and choice.",
+        "The core check evaluates the reported pooled contrast code, which mixes experience main effects with gender-by-experience moderation; the preregistered factorial test of a gender-specific pathway (T1-08) is uncertain.",
+        "Upstream exclusions and repeat participation before the exported survey file cannot be audited, and the outcomes remain hypothetical vignette intentions.",
+        "The claim that colleagues' expectations carried no indirect effect is an untested absence statement without an informed equivalence margin."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Akhtar and Seri (2026, I4R Discussion Paper No. 300) previously reported a computational reproduction of Study 2's preregistered analyses on the original data without new mediation checks. The direct contrast between the two indirect effects (T1-07), the preregistered factorial moderated-mediation models (T1-08), blinded free-response screening (T1-05), and measurement-order diagnostics (T1-09) are new here."
+    }
+  },
+  "choices": {
+    "B1": {
+      "position": "Equally defensible",
+      "basis": "Pooling one experience curve across the four feeder offices saves parameters where female careers are sparse, while office-specific curves allow distinct promotion schedules; neither choice is invalid on design grounds."
+    },
+    "B2": {
+      "position": "Equally defensible",
+      "basis": "Person clustering aligns with regressors that vary within state-year, while state clustering nests person, election-market, and serial dependence; neither choice violates an established consensus for this panel design."
+    },
+    "B3": {
+      "position": "Equally defensible",
+      "basis": "A global quadratic and a restricted natural spline or truncated-support window are both standard duration specifications, and no methodological consensus invalidates quadratic duration terms in this design."
+    },
+    "B4": {
+      "position": "Inferior",
+      "basis": "Reading closure timing on the probability scale from link-scale derivative differences and overlapping pointwise at-means intervals is strictly weaker than testing the probability difference directly."
+    },
+    "B5": {
+      "position": "Original preferred",
+      "basis": "Excluding known post-election lame-duck and pre-service early-bird years avoids counting ineligible spells as election opportunities; without released appointment dates, uniform inclusion admits clearly ineligible years."
+    },
+    "B6": {
+      "position": "Equally defensible",
+      "basis": "The released filter omits a free-text rule, and the archive cannot prove whether screening occurred before export; independent blinded coding found zero nonsensical responses in the analysed sample, so the trigger to classify the omission as inferior did not occur."
+    },
+    "B7": {
+      "position": "Equally defensible",
+      "basis": "Evaluating distinct decision measures at marginal five-percent levels is common practice, while joint family control is equally reasonable because the preregistration gave the rating and binary choice equal standing."
+    },
+    "B8": {
+      "position": "Inferior",
+      "basis": "Inferring that one indirect pathway is larger than another from one significant and one non-significant estimate without testing their contrast is methodologically invalid; the position rests on inference logic regardless of the contrast result."
+    },
+    "B9": {
+      "position": "Equally defensible",
+      "basis": "Both the pooled low-experience-women contrast and the factorial moderated-mediation specification were preregistered, and the locked C3 reading covers the Results' contrast-code estimand while separating the abstract's moderated reading."
+    },
+    "B10": {
+      "position": "Equally defensible",
+      "basis": "Pooling over a counterbalanced measurement order is a standard design choice when survey items are administered in one session without asserting a temporal lag between expectation and decision."
+    },
+    "B11": {
+      "position": "Equally defensible",
+      "basis": "Normal-theory and percentile bootstrap intervals for products of coefficients are both widely used at this sample size, with no consensus that renders normal-theory limits invalid here."
+    }
+  }
+}

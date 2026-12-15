@@ -1,0 +1,762 @@
+{
+  "contract": "1.0",
+  "study": "wald-2024-ps",
+  "anchor_mode": "native",
+  "reproduction_scope": "full",
+  "lock": {
+    "tag": "wald-2024-ps-tier1-lock",
+    "commit": "1f037ef84cc6b51fd735b7803cf1426df6c4d509",
+    "locked_at": "2026-12-15T01:50:08.945583+00:00",
+    "plan_sha256": "c8f129ee73832d68dceca973b57792363467b798f624e1727fd7ea50c8c8798d",
+    "checks_sha256": "4613fee811b6dcbc5dde0776d522957c87e1139d55cb178cd1915a002f814539",
+    "standards_changed_since_lock": []
+  },
+  "claims": {
+    "C1": {
+      "text": "Among sitting officeholders eligible to run for U.S. senator or governor, women early in their careers were less likely than men to run for the first time, and each year of experience raised the chance of running more for women, so the gap closed.",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 2 core checks: women hold a different mix of offices and the model lets offices differ only in level, so an office-specific experience curve could appear as a gender difference in the experience slope. Others: person-years in the same state and year face the same races and states are observed for up to 96 years, yet errors are clustered on the person only (unresolved). Not testable here: Runs and exit from the risk set rest on exact name-and-state matches with no identity key, so a missed link for a woman who changed surname cannot be audited from the release; The outcome is a general-election candidacy and no primary or nomination records are released, so entry cannot be separated from nomination and differential survival in the risk pool cannot be tested; Exact appointment dates and candidacies before 1920 are not released, so the timing of eligibility and experience can be bounded but not corrected; No gap at higher experience and no slope difference after year 9 are absence statements, and no informed smallest effect of interest or defended prior exists on these scales. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C1",
+        "T1-02-C1"
+      ],
+      "separate_checks": [
+        "T1-03-C1",
+        "T1-04-C1"
+      ],
+      "unresolved": [
+        "T1-02-C1",
+        "Runs and exit from the risk set rest on exact name-and-state matches with no identity key, so a missed link for a woman who changed surname cannot be audited from the release.",
+        "The outcome is a general-election candidacy and no primary or nomination records are released, so entry cannot be separated from nomination and differential survival in the risk pool cannot be tested.",
+        "Exact appointment dates and candidacies before 1920 are not released, so the timing of eligibility and experience can be bounded but not corrected.",
+        "No gap at higher experience and no slope difference after year 9 are absence statements, and no informed smallest effect of interest or defended prior exists on these scales."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In the released U.S. officeholder panel, early-career women ran for senator or governor less often than men and had a steeper estimated experience slope across years one through nine under person clustering and office-specific experience curves, but state-level small-sample clustering makes every focal estimate indeterminate because sparse late-career female tenure collapses effective degrees of freedom, and probability-scale narrowing weakens into uncertainty under spline, truncated-tenure, and even-year fixed-effect specifications.",
+      "limits": [
+        "Observational general-election records cannot separate candidate ambition from party nomination, primary loss, or differential survival in the risk pool (as the authors note on p. 16).",
+        "Exact name-and-state linkage without an individual identity key cannot detect missed links from surname changes, which would add apparent non-entry years for women.",
+        "Annual office records and candidate histories starting in 1920 omit exact appointment dates and pre-1920 runs, so service-start timing can be bounded only as a sensitivity check rather than corrected.",
+        "Closure of the gender gap at higher experience and equality of slopes after year nine are untested absence statements because no informed equivalence margin exists on these scales.",
+        "The two core checks isolate office-specific curves and state clustering one at a time rather than simultaneously."
+      ],
+      "departures": [
+        "T1-03 verified third-party software-bug workaround (protocol/amendments.md, T2-04): marginaleffects 0.23.0 avg_predictions accepted numderiv but omitted it when calling predictions, causing the independent numerical cross-check gate to fail initially; forwarding numderiv locally restored centred differences with zero change to any analytic estimate, standard error, or confidence interval, and T1-03 is a separate leg that does not affect the C1 label.",
+        "T1-04 exact-key rebuild gate failure: R 4.5.3 punctuation normalization stripped a nonbreaking space in one released name, leaving the separate stress test infeasible as locked; T2-03 confirmed that restoring the released spelling passes every rebuild gate and leaves all focal estimates and intervals unchanged to numerical precision, with no effect on the C1 label."
+      ],
+      "contested": null,
+      "known_result": "Computational reproduction of Study 1 Table 2 Model 1 (and supplemental Tables S2 and S3) plus a 16-specification grid varying experience coding, calendar-time controls, and odd-year exclusion were previously reported by Akhtar and Seri (2026, I4R Discussion Paper No. 300), who found the interaction held in 15 of 16 specifications and failed only in the even-year model with indicator variables for both experience and year (reconstructed here in T1-03). Office-specific experience curves (T1-01), state-level CR2/Satterthwaite clustering (T1-02), probability-scale gap and narrowing contrasts (T1-03), and the source-table panel rebuild (T1-04/T2-03) are new here.",
+      "axis_a": {
+        "computable": 50,
+        "Exact": 50,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C2": {
+      "text": "In a vignette experiment with employed U.S. adults, low stated experience reduced women's but not men's willingness to run for a department-head role, and women and men did not differ at high experience.",
+      "label": "Qualified",
+      "scope": "Withstood 0 of 1 core check. Others: two registered decision measures had equal status and only the rating interaction clears .05 (less certain estimate). Not testable here: Exclusions before the 430-row export and repeat participation cannot be checked, because no recruitment log is released, IP addresses and coordinates are redacted and platform IDs are empty; No gender gap at high experience is an absence statement, and no informed smallest effect of interest or defended prior exists for the rating or the choice. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-06-C2"
+      ],
+      "separate_checks": [
+        "T1-05-C2",
+        "T1-09-C2"
+      ],
+      "unresolved": [
+        "Exclusions before the 430-row export and repeat participation cannot be checked, because no recruitment log is released, IP addresses and coordinates are redacted and platform IDs are empty.",
+        "No gender gap at high experience is an absence statement, and no informed smallest effect of interest or defended prior exists for the rating or the choice."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In the vignette experiment, low stated experience reduced women's reported likelihood of running more than men's under the marginal test, and blinded free-response screening removed no nonsensical responses, but accounting for simultaneous testing across the two equally preregistered decision measures moves the rating interaction interval just across zero into uncertainty.",
+      "limits": [
+        "Both outcomes measure hypothetical intentions in a consulting-firm vignette rather than observed career choices (as the authors note on p. 16).",
+        "Participant gender is measured rather than randomized, and upstream exclusions and repeat participation before the exported survey file cannot be audited because IP addresses, coordinates, platform identifiers, and recruitment logs are absent.",
+        "Parity between men and women at high experience is an untested absence statement without an informed equivalence margin.",
+        "Restricting the rating interaction to participants who judged willingness to run before answering expectation items weakens the interaction into uncertainty, though halving the sample also reduces power."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Akhtar and Seri (2026, I4R Discussion Paper No. 300) previously reported a computational reproduction of Study 2's preregistered analyses on the original data without new robustness tests. Simultaneous inference across the two decision measures (T1-06), blinded free-response screening (T1-05), and measurement-order diagnostics (T1-09) are new here.",
+      "axis_a": {
+        "computable": 25,
+        "Exact": 25,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C3": {
+      "text": "Low-experience women were less willing to run because they expected less success for themselves, and this pathway mattered more than what they believed colleagues expected.",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 1 core check: the claim that self-expectations mattered more rests on one significant and one non-significant indirect effect, with no test of their difference. Not testable here: Expectations were measured, not manipulated, so no design feature rules out a common cause of expectations and choice; That others' expectations carried no indirect effect is an absence statement, and no informed smallest effect of interest or defended prior exists for the indirect effect; Exclusions before the 430-row export and repeat participation cannot be checked, because no recruitment log is released, IP addresses and coordinates are redacted and platform IDs are empty. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-07-C3"
+      ],
+      "separate_checks": [
+        "T1-05-C3",
+        "T1-08-C3",
+        "T1-09-C3"
+      ],
+      "unresolved": [
+        "Expectations were measured, not manipulated, so no design feature rules out a common cause of expectations and choice.",
+        "That others' expectations carried no indirect effect is an absence statement, and no informed smallest effect of interest or defended prior exists for the indirect effect.",
+        "Exclusions before the 430-row export and repeat participation cannot be checked, because no recruitment log is released, IP addresses and coordinates are redacted and platform IDs are empty."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "Under the reported contrast comparing low-experience women with the other three cells pooled, the indirect pathway through self-expectations is directly confirmed to exceed the pathway through colleagues' expectations, and this contrast persists in the arm where expectations preceded choice and under blinded screening; however, when re-estimated in the preregistered factorial moderated-mediation model that isolates gender-specific experience effects, both the self-expectations index of moderated mediation and the difference between pathways include zero.",
+      "limits": [
+        "Both expectation composites were measured rather than manipulated, so no design feature rules out unmeasured confounding between expectations and choice.",
+        "The core check evaluates the reported pooled contrast code, which mixes experience main effects with gender-by-experience moderation; the preregistered factorial test of a gender-specific pathway (T1-08) is uncertain.",
+        "Upstream exclusions and repeat participation before the exported survey file cannot be audited, and the outcomes remain hypothetical vignette intentions.",
+        "The claim that colleagues' expectations carried no indirect effect is an untested absence statement without an informed equivalence margin."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "Akhtar and Seri (2026, I4R Discussion Paper No. 300) previously reported a computational reproduction of Study 2's preregistered analyses on the original data without new mediation checks. The direct contrast between the two indirect effects (T1-07), the preregistered factorial moderated-mediation models (T1-08), blinded free-response screening (T1-05), and measurement-order diagnostics (T1-09) are new here.",
+      "axis_a": {
+        "computable": 21,
+        "Exact": 21,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    }
+  },
+  "checks": {
+    "T1-01-C1": {
+      "check": "T1-01",
+      "claim": "C1",
+      "result": "results/tier1/T1-01.json",
+      "threat": "women hold a different mix of offices and the model lets offices differ only in level, so an office-specific experience curve could appear as a gender difference in the experience slope",
+      "change": "add the three non-House office indicators multiplied by experience and by experience squared to Model 1 on the same 25,646 rows with Name clustering",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "female_gap": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.7399606220866438,
+          "margin_scope": "descriptive benchmark"
+        },
+        "fxe": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.13179824618006133,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y01": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.12159900189940953,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y02": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.11139975761875773,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y03": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.10120051333810592,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y04": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.09100126905745412,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y05": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.08080202477680232,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y06": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.07060278049615053,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y07": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.060403536215498724,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y08": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.05020429193484692,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y09": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.04000504765419512,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-02-C1": {
+      "check": "T1-02",
+      "claim": "C1",
+      "result": "results/tier1/T1-02.json",
+      "threat": "person-years in the same state and year face the same races and states are observed for up to 96 years, yet errors are clustered on the person only",
+      "change": "replace the Name-clustered covariance with state clustering under CR2 and Satterthwaite degrees of freedom for the two coefficients and the nine derivative contrasts, leaving the fit and point estimates unchanged",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "female_gap_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.7399606220866438,
+          "margin_scope": "descriptive benchmark"
+        },
+        "fxe_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.13179824618006133,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y01_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.12159900189940953,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y02_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.11139975761875773,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y03_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.10120051333810592,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y04_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.09100126905745412,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y05_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.08080202477680232,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y06_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.07060278049615053,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y07_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.060403536215498724,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y08_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.05020429193484692,
+          "margin_scope": "descriptive benchmark"
+        },
+        "deriv_y09_state_cr2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.04000504765419512,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-03-C1": {
+      "check": "T1-03",
+      "claim": "C1",
+      "result": "results/tier1/T1-03.json",
+      "threat": "one quadratic spans 60 years although no woman ran after year 20, and closure is read from link-scale derivatives and overlapping at-means bands",
+      "change": "evaluate the low-experience gap and its yearly narrowing on the probability scale from Model 1, from a natural spline, from the window with female events, and from the prior reanalysis's failing specification",
+      "standing": "equally_defensible",
+      "blinding": "prior_informed",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B3",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "gap_m1_ame": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0045822502314791175,
+          "margin_scope": "descriptive benchmark"
+        },
+        "slope_m1_ame": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0007620671260949135,
+          "margin_scope": "descriptive benchmark"
+        },
+        "gap_spline": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "F1",
+          "margin": 0.007033399702995296,
+          "margin_scope": "descriptive benchmark"
+        },
+        "slope_spline": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "F1",
+          "margin": 0.0011631872807834748,
+          "margin_scope": "descriptive benchmark"
+        },
+        "gap_le20": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.007033399702995296,
+          "margin_scope": "descriptive benchmark"
+        },
+        "slope_le20": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0011631872807834748,
+          "margin_scope": "descriptive benchmark"
+        },
+        "gap_evenfe": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.007033399702995296,
+          "margin_scope": "descriptive benchmark"
+        },
+        "slope_evenfe": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0011631872807834748,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-04-C1": {
+      "check": "T1-04",
+      "claim": "C1",
+      "result": "results/tier1/T1-04.json",
+      "threat": "eligibility and experience both rest on imputed early-bird and lame-duck boundaries that the supplement concedes may be wrong, in the offices where women are concentrated",
+      "change": "rebuild the panel from the source tables, set the remaining early-bird flags to zero, recompute service and refit Model 1",
+      "standing": "stress_test",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B5",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "infeasible",
+      "label": "indeterminate",
+      "cells": {
+        "female_gap_eb0": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "primary",
+          "reason": "The source and released panels have different name-state-year keys under the notebook punctuation rule.",
+          "cause": "failed_diagnostics"
+        },
+        "fxe_eb0": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "primary",
+          "reason": "The source and released panels have different name-state-year keys under the notebook punctuation rule.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-05-C2": {
+      "check": "T1-05",
+      "claim": "C2",
+      "result": "results/tier1/T1-05.json",
+      "threat": "the Methods and preregistration exclude nonsensical free responses, but the released filter removes rows on age and gender alone",
+      "change": "exclude responses that two blind coders and an adjudicator class as nonsensical or bot-like, then rerun every Study 2 analysis unchanged",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B6",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "int_rating_exA": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.2546393469931702,
+          "margin_scope": "descriptive benchmark"
+        },
+        "contrast_rating_exA": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.29625042999656004,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-05-C3": {
+      "check": "T1-05",
+      "claim": "C3",
+      "result": "results/tier1/T1-05.json",
+      "threat": "the Methods and preregistration exclude nonsensical free responses, but the released filter removes rows on age and gender alone",
+      "change": "exclude responses that two blind coders and an adjudicator class as nonsensical or bot-like, then rerun every Study 2 analysis unchanged",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B6",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "ind_self_exA": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.077564010860859,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-06-C2": {
+      "check": "T1-06",
+      "claim": "C2",
+      "result": "results/tier1/T1-06.json",
+      "threat": "two registered decision measures had equal status and only the rating interaction clears .05",
+      "change": "replace the marginal 95% interval for the rating interaction with a simultaneous 95% interval for the pair of interaction tests, calibrated to their estimated correlation",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B7",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "int_rating_simul": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.2546393469931702,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-C3": {
+      "check": "T1-07",
+      "claim": "C3",
+      "result": "results/tier1/T1-07.json",
+      "threat": "the claim that self-expectations mattered more rests on one significant and one non-significant indirect effect, with no test of their difference",
+      "change": "add one defined parameter, the indirect effect through others' expectations minus that through self-expectations, to the unchanged mediation model, read with the anchor's normal-theory bootstrap interval",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "diff_norm": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.06489385704763127,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-08-C3": {
+      "check": "T1-08",
+      "claim": "C3",
+      "result": "results/tier1/T1-08.json",
+      "threat": "the registered factorial mediation is unreported, and the contrast-code indirect effect could reflect the pooled effect of experience",
+      "change": "replace the contrast-code predictor with experience, gender and their product in every equation and estimate the index of moderated mediation for each mediator",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B9",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "imm_self_norm": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.077564010860859,
+          "margin_scope": "descriptive benchmark"
+        },
+        "imm_self_perc": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.077564010860859,
+          "margin_scope": "descriptive benchmark"
+        },
+        "imm_diff_norm": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.06489385704763127,
+          "margin_scope": "descriptive benchmark"
+        },
+        "imm_diff_perc": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.06489385704763127,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-09-C2": {
+      "check": "T1-09",
+      "claim": "C2",
+      "result": "results/tier1/T1-09.json",
+      "threat": "page order was randomised and never analysed, so mediators reported after the choice and confidence items answered before it are pooled",
+      "change": "estimate the mediation in the arm where expectations preceded the choice and the rating interaction in the arm where the choice preceded the expectation items",
+      "standing": "stress_test",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "int_rating_choice_first": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.2546393469931702,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-09-C3": {
+      "check": "T1-09",
+      "claim": "C3",
+      "result": "results/tier1/T1-09.json",
+      "threat": "page order was randomised and never analysed, so mediators reported after the choice and confidence items answered before it are pooled",
+      "change": "estimate the mediation in the arm where expectations preceded the choice and the rating interaction in the arm where the choice preceded the expectation items",
+      "standing": "stress_test",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "ind_self_choice_last": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.077564010860859,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    }
+  },
+  "choices": {
+    "B1": {
+      "statement": "One experience curve shared by all four risk-pool offices, with offices differing only in level",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Pooling one experience curve across the four feeder offices saves parameters where female careers are sparse, while office-specific curves allow distinct promotion schedules; neither choice is invalid on design grounds."
+    },
+    "B2": {
+      "statement": "Standard errors clustered on the person only",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Person clustering aligns with regressors that vary within state-year, while state clustering nests person, election-market, and serial dependence; neither choice violates an established consensus for this panel design."
+    },
+    "B3": {
+      "statement": "A single quadratic in experience for both genders over 1 to 60 years",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "A global quadratic and a restricted natural spline or truncated-support window are both standard duration specifications, and no methodological consensus invalidates quadratic duration terms in this design."
+    },
+    "B4": {
+      "statement": "Closure of the gap read from link-scale derivative differences and overlapping at-means intervals",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Reading closure timing on the probability scale from link-scale derivative differences and overlapping pointwise at-means intervals is strictly weaker than testing the probability difference directly."
+    },
+    "B5": {
+      "statement": "Imputed early-bird and lame-duck years dropped from eligibility and from the experience clock",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Original preferred",
+      "judged": true,
+      "position": "Original preferred",
+      "basis": "Excluding known post-election lame-duck and pre-service early-bird years avoids counting ineligible spells as election opportunities; without released appointment dates, uniform inclusion admits clearly ineligible years."
+    },
+    "B6": {
+      "statement": "No free-response quality screen in the released Study 2 filter",
+      "claims": [
+        "C2",
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "The released filter omits a free-text rule, and the archive cannot prove whether screening occurred before export; independent blinded coding found zero nonsensical responses in the analysed sample, so the trigger to classify the omission as inferior did not occur."
+    },
+    "B7": {
+      "statement": "Two registered decision measures each tested at its own 5% level",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Evaluating distinct decision measures at marginal five-percent levels is common practice, while joint family control is equally reasonable because the preregistration gave the rating and binary choice equal standing."
+    },
+    "B8": {
+      "statement": "A larger role for self-expectations inferred from one significant and one non-significant indirect effect",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Inferring that one indirect pathway is larger than another from one significant and one non-significant estimate without testing their contrast is methodologically invalid; the position rests on inference logic regardless of the contrast result."
+    },
+    "B9": {
+      "statement": "A contrast code (low-experience women against the other three cells) as the mediation predictor",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Both the pooled low-experience-women contrast and the factorial moderated-mediation specification were preregistered, and the locked C3 reading covers the Results' contrast-code estimand while separating the abstract's moderated reading."
+    },
+    "B10": {
+      "statement": "Study 2 estimates pooled over counterbalanced page orders",
+      "claims": [
+        "C2",
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Pooling over a counterbalanced measurement order is a standard design choice when survey items are administered in one session without asserting a temporal lag between expectation and decision."
+    },
+    "B11": {
+      "statement": "Normal-theory bootstrap intervals for products of coefficients",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Normal-theory and percentile bootstrap intervals for products of coefficients are both widely used at this sample size, with no consensus that renders normal-theory limits invalid here."
+    }
+  },
+  "original_lang": "r"
+}
