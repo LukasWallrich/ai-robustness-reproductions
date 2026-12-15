@@ -1,36 +1,34 @@
 # Selection & Exclusion Blueprint: Wald et al. (2024)
 
 ## 1. Central Inference
-Early-career U.S. female officeholders ran for higher office less often than men, and self-confidence outweighed colleagues' expectations in the pooled experimental contrast. Yet state clustering, flexible curves, joint testing, and factorial mediation leave gap closure and gender-specific mediation uncertain.
+Early-career U.S. women officeholders ran for higher office less often than men, and in a vignette experiment self-expectations outweighed colleagues' expectations. Whether experience closes the gap, or self-expectations explain it for women specifically, remains uncertain under defensible alternative analyses.
 
-## 2. Original Contribution & Precise Update
-Wald, Abraham, Pike, and Galinsky (2024) paired a 96-year U.S. officeholder panel (Study 1) with a vignette experiment (Study 2), documenting an early-career candidacy gap while noting observational, survivorship, and vignette limits (pp. 1289, 1292, 1302). Focal statistics reproduce natively (249/250 exact), confirming office-specific slopes and the pooled pathway contrast, whereas state clustering makes Study 1 indeterminate, flexible curves weaken narrowing, joint testing shifts Study 2's rating interaction across zero, and factorial mediation leaves gender-specific mediation uncertain.
+**Counter-evidence:** No focal estimate changes sign; state clustering and joint testing only widen intervals. Yet the strictest state correction leaves even the early gap imprecise. No author coding error affected a focal result.
 
-## 3. Indicative Section Budgets
-Target **~3,640 words** (excl. Statements/References): Abstract ~190; Intro ~280; Methods/Table 1 ~580; Comp Repro ~240 (**~820 ≤ 1,000**); Results/Table 2 ~1,650; Discussion ~480; Social Impact ~220.
+## 2. Already Known
+The authors conceded the observational design, survivorship, and the hypothetical vignette (pp. 1289, 1302) and reported a marginal binary-choice interaction. New: the preregistered factorial mediation the article omitted (preregistration p. 2; article p. 1301).
+
+## 3. Section Budgets
+Target **~3,500 words**: Abstract ~190; Introduction ~280 (no results); Methods/Table 1 ~580; Computational Reproduction ~250 (**~830 ≤ 1,000**); Results/Table 2 ~1,500; Discussion ~480; Social Impact ~220.
 
 ## 4. Supplement-Only Exclusion List
-Supplement A–F only (forbidden in main prose/tables):
-- **Workflow & review:** multi-agent choreography, synthetic checks, runtimes/parallelism, ReviScope tool-call/quarantine tallies (773 calls, 50 stages, caps; optional one-clause note on one excluded ambiguous suggestion).
-- **Non-events & bookkeeping:** zero failed bootstraps, unused fallbacks, coder hashes/kappa, non-focal code quirks, `marginaleffects` workaround, tag/bootstrap reconciliation, 250-target arithmetic, sub-print rounding, Stata Hessian check, NBSP rebuild mechanics.
-- **Thresholds, IDs & redundancy:** arbitrary `0.5×`/`1.5×` rules (no SESOI; interpret CIs directly), internal IDs/taxonomies (`C1`–`C3`, `T1-xx`, `T2-xx`, `B1`–`B11`, `X-`/`PX-`, `Core`/`Separate`, verdicts), identical Table 2 rows.
+- **Workflow:** orchestration, synthetic checks, runtimes, review call counts.
+- **Non-events and bookkeeping:** failed-draw counts, unused fallbacks, the software workaround, implementation differences, match counts, rounding, translation and rebuild mechanics, House-only decomposition.
+- **Scoring apparatus:** `0.5×`/`1.5×` thresholds (interpret intervals directly), verdict labels, internal IDs (`C1`, `T1-xx`, `B1`, `X-`/`PX-`, core/separate, outcome-blind, estimand/standing).
 
-## 5. Argument Sketch, Exhibits & Terminology
+## 5. Argument Sketch (belief-impact order)
+1. **Reproduction (Supp. B):** Published numbers reproduce from the authors' R code and an independent re-implementation. Disclose: Figure 3's Stata script translated to R; bootstrap intervals agree within simulation error; text dates the gap's closing from 5 years, data from 6.
+2. **Mechanism (Figure 1, Table 2):** Did self-expectations outweigh colleagues' expectations? A direct test the article lacked confirms it for low-experience women versus everyone else; in the factorial model the pathway operates in both genders and their difference spans zero.
+3. **Field gap and slope (Figure 2, Table 2):** Do they survive office mix and within-state dependence? Office-specific curves leave both slightly larger. Small-sample state clustering leaves estimates unchanged but every interval spans zero; milder variants and leave-one-candidate-out refits stay positive.
+4. **Closure (Table 2):** On the probability scale the early gap persists in every model; yearly narrowing's interval includes zero under a spline, the first 20 years, or the even-year specification that failed for Akhtar and Seri (2026).
+5. **Experimental moderation (Table 2):** A joint interval for the two preregistered outcomes just includes zero, estimate unchanged; the interaction is inconclusive among participants who chose before rating expectations.
+6. **Unchanged (prose; Supp. C–D):** Free-response screening removed nobody; the pathway appears in either question order; an exploratory repair of the failed registered start-date rebuild leaves estimates slightly larger.
+7. **Discussion:** Open with what this changes for the confidence account of the gap, not a results recap. Limits, once each: name linkage; candidacy versus nomination and survival; measured mediators; unauditable exclusions; no equivalence margin, so no parity claim; alternatives tested singly.
+8. **Social Impact:** (a) Stakes: organisations acting on "experience closes the gap"; guard against locating the remedy in women's confidence or reading uncertainty as no gap. (b) AI responsibility: over-trust in automated verdicts; qualifications are not author error; reliance on released data; human sign-off.
 
-### Argument Sketch (by belief impact)
-1. **Reproduction:** Do values reproduce? Native R, translated Stata Figure 3 code, and recode match 96/96 focal targets (249/250; Figure 2 prose: 5 vs. 6; Supp. B/D).
-2. **Mediation contrast:** Did self-expectations outweigh colleagues'? Direct testing confirms a positive pooled contrast across interval/scale variants (Fig. 2, Table 2).
-3. **Factorial mediation:** Is mediation gender-specific? Unreported preregistered factorial fits show self-expectations mediate experience for both genders; moderated mediation and contrast span zero (Fig. 2, Table 2).
-4. **State clustering:** Does Study 1 survive state dependence? CR2/Satterthwaite collapses df (1.17–2.50), widening focal CIs across zero; asymptotic state, two-way, and leave-one-runner-out checks hold (Fig. 1, Table 2).
-5. **Flexible probability curves:** Does narrowing survive relaxing the quadratic? Years 1–5 gaps hold under spline, ≤20-year, and even-year FE models (extending Akhtar & Seri, 2026); slopes cross zero (Table 2).
-6. **Office-specific curves:** Does office mix confound slopes? Office-specific curves strengthen Study 1's gap/slopes; House-only fits trace Table S4's null to House restriction, not race (Fig. 1, Table 2).
-7. **Joint testing:** Does Study 2 survive both outcomes? Simultaneous 95% intervals shift the rating interaction across zero (Table 2).
-8. **Screening, start dates, order:** Blinded screening dropped zero responses; exploratory repaired service-start checks uphold Study 1; expectations-first mediation holds, choice-first moderation is inconclusive (prose, Supp. C/D).
-9. **Limits:** Name linkage, nomination/survival conflation, observational mediation, redacted logs, absent equivalence margins, and AI oversight bound claims (Discussion/Social Impact).
-
-### Exhibits & Terminology
-- **Table 1:** Plain-English names (*Office-specific curves*, *State clustering*, *Probability gap & flexible curves* [prior-informed], *Service-start boundary*, *Blinded screening*, *Joint two-measure inference*, *Direct pathway contrast*, *Factorial moderated mediation*, *Order split*) with threat, change, role.
-- **Figures 1–2:** `experience-slopes.png` (Study 1 slopes); `indirect-effects.png` (Study 2 pooled vs. factorial mediation, pp).
-- **Table 2:** Informative Original vs. Reanalysis rows by unit (Study 1 cloglog/probability; Study 2 simultaneous/choice-first interactions; pooled vs. factorial mediation incl. gender paths); omit identical screening/rebuild rows.
-- **Supplement A–F:** **A** registration, scorecard, ID crosswalk; **B** flows, tolerances, Stata-R map, 250-target ledger; **C** specs, diagnostics, fallbacks; **D** retrospective tickets, post-lock triage; **E** ReviScope audit, considered-not-run, dissent; **F** models, CRediT, runtime.
-- **Terminology:** Separate *early gap*, *slope*, *closure* (cloglog vs. probability; no margin proves parity), *pooled* vs. *factorial mediation*, *precision/threshold* vs. *estimate shifts*, *vignette intentions* vs. *candidacies*; note journal/PDF pagination once.
+## 6. Exhibits and Terms
+- **Table 1:** nine rows, plain names above; roles *Primary reanalysis*/*Sensitivity analysis*; flag the flexible-curve check as informed by the earlier reanalysis.
+- **Methods, one sentence each:** AI authorship and registration; the partial external paper-only review, with one suggestion possibly informed by the authors' repository excluded from planning.
+- **Figures by first citation:** 1 `indirect-effects.png`; 2 `experience-slopes.png`.
+- **Table 2 (eight rows, reported vs. reanalysis):** early gap and slope difference under small-sample state clustering; yearly narrowing under three flexible models; early gap under the least favourable; rating interaction under the joint interval; self-expectation pathway, pooled versus factorial.
+- **Terms:** *early gap*, *slope difference*, *closure*; model versus probability scale; pooled versus factorial pathways (never subtract); estimate shifts versus wider uncertainty; *self-expectations*, not *self-confidence*; intentions, not candidacies; journal pagination.
