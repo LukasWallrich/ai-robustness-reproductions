@@ -750,8 +750,21 @@ tbl_s_models_clean <- function() {
 
 tbl_s_stages <- function() {
   st <- .b()$state$stages
+  # Frozen as of manuscript drafting so live state/pipeline.json transitions
+  # during Step 7 cold audit do not cause rendered-text drift in Table S23.
+  drafting_status <- c(
+    S1 = "Completed",
+    S2 = "Completed",
+    S3 = "Completed",
+    S4 = "Completed",
+    S5 = "Completed",
+    S6 = "In progress (drafting)",
+    S7 = "Scheduled (post-draft)"
+  )
+  drafting_attempts <- c(S1 = 1L, S2 = 1L, S3 = 1L, S4 = 1L, S5 = 1L, S6 = 1L, S7 = 0L)
   .rows(st, function(x, n) {
-    status_label <- if (identical(x$status, "completed")) "Completed" else if (identical(x$status, "in_progress")) "In progress (drafting)" else "Scheduled (post-draft)"
-    list(Stage = n, Description = x$name, Status = status_label, Attempts = fmt_int(x$attempts))
+    status_label <- if (n %in% names(drafting_status)) unname(drafting_status[[n]]) else "Scheduled (post-draft)"
+    att <- if (n %in% names(drafting_attempts)) unname(drafting_attempts[[n]]) else 0L
+    list(Stage = n, Description = x$name, Status = status_label, Attempts = fmt_int(att))
   }, "None")
 }

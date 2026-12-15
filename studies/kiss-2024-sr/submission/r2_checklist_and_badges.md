@@ -6,23 +6,23 @@ Taken from the [submission page](https://www.replicationresearch.org/about/submi
 |---|---|
 | Preprint on a non-commercial repository with a DOI | author |
 | Cover letter: preprint DOI, at least two reviewer suggestions, badges applied for, reporting guideline; optional results-blind review request (reproductions) | author |
-| Preregistration link, or a statement that the study was not preregistered; deviations discussed | |
-| Data, materials and code linked in the manuscript, or reasons why sharing is not feasible | |
-| Reproduction instructions linked in the manuscript | |
-| Social Impact & Responsibility subsection in the body | |
+| Preregistration link, or a statement that the study was not preregistered; deviations discussed | Locked prior to opening raw data on 2026-12-15 under Git tag `kiss-2024-sr-tier1-lock` (GitHub release `https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/kiss-2024-sr-tier1-lock`; `protocol/lock_receipt.json`, `protocol/registration_release.json`). Reported in Manuscript *Statements -> Protocol Registration* and Supplement Section A (`Table S1`); zero post-lock amendments; retrospective diagnostics `T2-01` and `T2-02` separated in Supplement Section D. |
+| Data, materials and code linked in the manuscript, or reasons why sharing is not feasible | Manuscript *Statements -> Data, Code and Reproducibility* links the original OSF deposit (`https://doi.org/10.17605/OSF.IO/8U6BM`) and reserves `[[HUMAN SIGN-OFF: repository DOI]]` for the study deposit. Original OSF workbooks have `node_license: null` (`intake/rights.md`), so they are not redistributed in Git and are retrieved from OSF using `README.md`. |
+| Reproduction instructions linked in the manuscript | Manuscript *Statements -> Data, Code and Reproducibility* directs readers to `README.md`, which documents the reference host, pinned runtimes (`R 4.6.1`, `Python 3.13`), OSF retrieval and SHA-256 verification against `intake/inventory.json`, `Makefile` targets, expected durations, resuming, and cold-replay steps. |
+| Social Impact & Responsibility subsection in the body | Present in `manuscript/manuscript.qmd` (`## Social Impact and Responsibility`, `#sec-sir`), addressing real-world misreadings of background-music claims alongside risks, limits, and safeguards of automated multi-model reproductions. |
 | Conflicts of interest, funding and CRediT | author |
-| Transparency statement: sample size, exclusions, manipulations, measures; connection to the original authors | |
-| AI use with model names and versions; authors reviewed all parts | |
-| File-drawer statement | |
-| Original study and claim disclosed; reproduction extends the original analyses | |
+| Transparency statement: sample size, exclusions, manipulations, measures; connection to the original authors | Present in `manuscript/manuscript.qmd` (*Statements -> Transparency Statement*, citing StaRT reporting guidance; §2 for design/measures; Supplement Section B `Table S7` for full sample flow and exclusions). Connection to the original authors remains open under *Statements -> Conflicts of Interest and Connection to Original Authors* (`[[HUMAN SIGN-OFF: ...]]`). |
+| AI use with model names and versions; authors reviewed all parts | Disclosed in `manuscript/manuscript.qmd` (*Statements -> AI Authorship and Author Contributions (CRediT)*) and detailed in Supplement Section F (`Tables S24–S25`: every model, provider, effort setting, and CRediT role). Human review and responsibility attestation remains open at `[[HUMAN SIGN-OFF: ...]]` and `SIGNOFF.md`. |
+| File-drawer statement | Present in `manuscript/manuscript.qmd` (*Statements -> File-Drawer Statement*), confirming all registered checks and post-registration diagnostics are reported and archived; project-wide scope confirmation remains open at `[[HUMAN SIGN-OFF: ...]]`. |
+| Original study and claim disclosed; reproduction extends the original analyses | Kiss & Linnell (2024, *Scientific Reports*, *14*(1), 9485, DOI `10.1038/s41598-024-60218-z`) and focal claims disclosed in Abstract, §1–§2, and verbatim in Supplement Section A (`Table S4`). Extends the original analyses with dual Methods-based reconstructions (§3, Supplement B), nine registered checks (`T1-01`–`T1-09`, §4, Supplement C), and two retrospective diagnostics (`T2-01`–`T2-02`, Supplement D). |
 | No authorship overlap with the original article | author |
-| Rights to publish all figures, images and data; licences compatible with the deposit | |
-| Pre-submission checks (statcheck, non-cited replications, retracted references) | |
+| Rights to publish all figures, images and data; licences compatible with the deposit | Documented in `intake/rights.md`: original article is CC BY 4.0; all figures (`manuscript/figures/music-effects.png`, `indirect-effects.png`) and scripts are newly authored here; OSF workbooks (`node_license: null`) and Spotify-derived metadata are excluded from redistribution in Git/deposit. |
+| Pre-submission checks (statcheck, non-cited replications, retracted references) | All 18 citations in `manuscript/refs.bib` were verified against Crossref, DataCite, or publisher records (`review/reference_check.json`). `intake/prior_knowledge.md` screened 39 OpenAlex citing records plus PubMed/publisher records and found no empirical replications or retractions (only the 2024 author correction to a URL and acknowledgements, `@kiss2024corr`). Statcheck and a final pre-submission check remain for the author. |
 
 | Badge | Evidence | Apply? |
 |---|---|---|
-| Open Data | | author |
-| Open Materials | | author |
-| Open Code | | author |
-| Preregistered | needs a registration; the lock tag alone is self-attested | author |
-| Code works | external check; the local cold audit supports the application | author |
+| Open Data | Secondary analysis of public OSF trial workbooks (`https://doi.org/10.17605/OSF.IO/8U6BM`); raw workbooks are excluded from Git/deposit due to `node_license: null` (`intake/rights.md`), with literal OSF retrieval and SHA-256 checks against `intake/inventory.json` in `README.md`; all derived JSON results are archived in `results/`. | author |
+| Open Materials | Registered protocol (`protocol/tier1_plan.md`, `protocol/checks.json`), schema and codebooks (`dossier/`, `intake/`), and review/editorial records (`review/`) are archived; original PsychoPy/Pavlovia task files and Qualtrics surveys were not released by the original authors (`intake/rights.md`). | author |
+| Open Code | Complete analysis, figure, environment-restoration, and Quarto rendering scripts (`analysis/`, `env/`, `manuscript/`, `Makefile`, `replay.json`, `codecheck.yml`) with pinned R `4.6.1` lockfiles (`env/renv.lock`, `env/render/renv.lock`) and repository Python `3.13` lockfile (`uv.lock`). | author |
+| Preregistered | Pre-data Git tag `kiss-2024-sr-tier1-lock` and GitHub release (`protocol/registration_release.json`, `protocol/lock_receipt.json`); needs an external registry deposit for the badge (the lock tag alone is self-attested). | author |
+| Code works | `codecheck.yml` and `replay.json` prepared for external CODECHECK; the local cold audit (`review/final_audit.md`, pending Step 7) supports the application. | author |
