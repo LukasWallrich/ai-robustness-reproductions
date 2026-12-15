@@ -1,0 +1,963 @@
+{
+ "contract": "1.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Among sitting officeholders eligible to run for U.S. senator or governor, women early in their careers were less likely than men to run for the first time, and each year of experience raised the chance of running more for women, so the gap closed.",
+   "quote": "As predicted, among those with little political experience, women were less likely than men to run for higher office, but experience closed this gender gap.",
+   "page": 1,
+   "logic": "Holds if, in the cloglog model, the Female coefficient is negative, the Female x Experience coefficient is positive, and the women-minus-men derivative difference is positive in each of years 1 to 9. All parts are required. Closure at higher experience is an absence statement and is not tested.",
+   "availability": "open",
+   "statistic_ids": [
+    "t2_m1_female_b",
+    "t2_m1_female_se",
+    "t2_m1_female_pstar",
+    "t2_m1_fxe_b",
+    "t2_m1_fxe_se",
+    "t2_m1_fxe_pstar",
+    "t2_m1_fxe2_b",
+    "t2_m1_fxe2_se",
+    "s1_text_fxe_p",
+    "s1_text_fxe2_p",
+    "t2_m1_nobs",
+    "t2_m1_nind",
+    "ta1_y01_fem_deriv",
+    "ta1_y01_male_deriv",
+    "ta1_y01_diff_se",
+    "ta1_y01_pstar",
+    "ta1_y02_fem_deriv",
+    "ta1_y02_male_deriv",
+    "ta1_y02_diff_se",
+    "ta1_y02_pstar",
+    "ta1_y03_fem_deriv",
+    "ta1_y03_male_deriv",
+    "ta1_y03_diff_se",
+    "ta1_y03_pstar",
+    "ta1_y04_fem_deriv",
+    "ta1_y04_male_deriv",
+    "ta1_y04_diff_se",
+    "ta1_y04_pstar",
+    "ta1_y05_fem_deriv",
+    "ta1_y05_male_deriv",
+    "ta1_y05_diff_se",
+    "ta1_y05_pstar",
+    "ta1_y06_fem_deriv",
+    "ta1_y06_male_deriv",
+    "ta1_y06_diff_se",
+    "ta1_y06_pstar",
+    "ta1_y07_fem_deriv",
+    "ta1_y07_male_deriv",
+    "ta1_y07_diff_se",
+    "ta1_y07_pstar",
+    "ta1_y08_fem_deriv",
+    "ta1_y08_male_deriv",
+    "ta1_y08_diff_se",
+    "ta1_y08_pstar",
+    "ta1_y09_fem_deriv",
+    "ta1_y09_male_deriv",
+    "ta1_y09_diff_se",
+    "ta1_y09_pstar",
+    "s1_text_deriv_sig_last_year",
+    "s1_text_deriv_nonsig_first_year"
+   ],
+   "unresolved_threats": [
+    "Runs and exit from the risk set rest on exact name-and-state matches with no identity key, so a missed link for a woman who changed surname cannot be audited from the release.",
+    "The outcome is a general-election candidacy and no primary or nomination records are released, so entry cannot be separated from nomination and differential survival in the risk pool cannot be tested.",
+    "Exact appointment dates and candidacies before 1920 are not released, so the timing of eligibility and experience can be bounded but not corrected.",
+    "No gap at higher experience and no slope difference after year 9 are absence statements, and no informed smallest effect of interest or defended prior exists on these scales."
+   ],
+   "untested_reason": null
+  },
+  {
+   "id": "C2",
+   "text": "In a vignette experiment with employed U.S. adults, low stated experience reduced women's but not men's willingness to run for a department-head role, and women and men did not differ at high experience.",
+   "quote": "More importantly—and replicating our findings from Study 1—there was a significant Experience Condition × Participant Gender interaction, F(1, 409) = 4.64, p = .032, ηp2 = .01 (see Fig. 4).",
+   "page": 14,
+   "logic": "Holds if the experience x gender interaction on the 1 to 5 likelihood rating is in the predicted direction. The pooled contrast of low-experience women against the other three cells cannot carry the claim alone, because two main effects produce it without an interaction. Parity at high experience is an absence statement and is not tested.",
+   "availability": "open",
+   "statistic_ids": [
+    "s2_n_final",
+    "s2c_int_df1",
+    "s2c_int_df2",
+    "s2c_int_f",
+    "s2c_int_p",
+    "s2c_int_eta",
+    "s2c_con_df",
+    "s2c_con_t",
+    "s2c_con_p",
+    "s2c_low_gdiff_t",
+    "s2c_low_gdiff_p",
+    "s2c_high_gdiff_t",
+    "s2c_high_gdiff_p",
+    "s2c_expF_t",
+    "s2c_expF_p",
+    "s2c_expM_t",
+    "s2c_expM_p",
+    "s2b_int_b",
+    "s2b_int_z",
+    "s2b_int_p",
+    "s2b_con_b",
+    "s2b_con_z",
+    "s2b_con_p",
+    "s2b_low_gdiff_z",
+    "s2b_low_gdiff_p"
+   ],
+   "unresolved_threats": [
+    "Exclusions before the 430-row export and repeat participation cannot be checked, because no recruitment log is released, IP addresses and coordinates are redacted and platform IDs are empty.",
+    "No gender gap at high experience is an absence statement, and no informed smallest effect of interest or defended prior exists for the rating or the choice."
+   ],
+   "untested_reason": null
+  },
+  {
+   "id": "C3",
+   "text": "Low-experience women were less willing to run because they expected less success for themselves, and this pathway mattered more than what they believed colleagues expected.",
+   "quote": "Study 2 found that women's self-expectations—more than their beliefs about others' expectations of their abilities—drove their decisions in our experiment.",
+   "page": 15,
+   "logic": "Holds if the contrast-code indirect effect through self-expectations is negative and the difference, others minus self, is positive. The label covers the contrast-code reading in the Results; the abstract's moderated reading is reported separately by T1-08. That others' expectations is not a mediator is an absence statement and is not tested.",
+   "availability": "open",
+   "statistic_ids": [
+    "s2m_nboot",
+    "s2m_self_b",
+    "s2m_self_ci_lo",
+    "s2m_self_ci_hi",
+    "s2m_self_z",
+    "s2m_self_p",
+    "s2m_other_b",
+    "s2m_other_ci_lo",
+    "s2m_other_ci_hi",
+    "s2m_other_z",
+    "s2m_other_p",
+    "s2_alpha_self",
+    "s2_alpha_other",
+    "s2s_int_f",
+    "s2s_int_p",
+    "s2o_int_f",
+    "s2o_int_p",
+    "s2s_con_t",
+    "s2s_con_p",
+    "s2o_con_t",
+    "s2o_con_p"
+   ],
+   "unresolved_threats": [
+    "Expectations were measured, not manipulated, so no design feature rules out a common cause of expectations and choice.",
+    "That others' expectations carried no indirect effect is an absence statement, and no informed smallest effect of interest or defended prior exists for the indirect effect.",
+    "Exclusions before the 430-row export and repeat participation cannot be checked, because no recruitment log is released, IP addresses and coordinates are redacted and platform IDs are empty."
+   ],
+   "untested_reason": null
+  }
+ ],
+ "secondary_claims": [],
+ "choices": [
+  {
+   "id": "B1",
+   "statement": "One experience curve shared by all four risk-pool offices, with offices differing only in level",
+   "alternative": "Office-specific linear and quadratic experience terms",
+   "claims": [
+    "C1"
+   ],
+   "provisional_position": "Equally defensible",
+   "would_change_if": "Evidence that the four offices share promotion schedules would favour the original; a cited standard requiring stratified baselines for offices with different term structures would make it Inferior."
+  },
+  {
+   "id": "B2",
+   "statement": "Standard errors clustered on the person only",
+   "alternative": "Clustering on state with a small-sample correction",
+   "claims": [
+    "C1"
+   ],
+   "provisional_position": "Equally defensible",
+   "would_change_if": "A design argument that the focal regressors are assigned at state level, or cited consensus for clustering on shared election markets in this design, would make it Inferior."
+  },
+  {
+   "id": "B3",
+   "statement": "A single quadratic in experience for both genders over 1 to 60 years",
+   "alternative": "A natural spline in experience, or the window in which women have events",
+   "claims": [
+    "C1"
+   ],
+   "provisional_position": "Equally defensible",
+   "would_change_if": "Cited consensus that polynomial duration terms are unacceptable where one group has no events over part of the range would make it Inferior."
+  },
+  {
+   "id": "B4",
+   "statement": "Closure of the gap read from link-scale derivative differences and overlapping at-means intervals",
+   "alternative": "A test of the probability difference itself",
+   "claims": [
+    "C1"
+   ],
+   "provisional_position": "Inferior",
+   "would_change_if": "It would become Equally defensible only if the paper is read as making no statement about when the probability gap closes."
+  },
+  {
+   "id": "B5",
+   "statement": "Imputed early-bird and lame-duck years dropped from eligibility and from the experience clock",
+   "alternative": "Counting flagged executive starts as service and as opportunities",
+   "claims": [
+    "C1"
+   ],
+   "provisional_position": "Original preferred",
+   "would_change_if": "Released appointment dates showing that most flagged years were served before the election."
+  },
+  {
+   "id": "B6",
+   "statement": "No free-response quality screen in the released Study 2 filter",
+   "alternative": "Applying the screen stated in the Methods and the preregistration",
+   "claims": [
+    "C2",
+    "C3"
+   ],
+   "provisional_position": "Equally defensible",
+   "would_change_if": "Inferior if blind coding finds nonsensical responses among the 413, because the stated screen was then not applied to the analysed file."
+  },
+  {
+   "id": "B7",
+   "statement": "Two registered decision measures each tested at its own 5% level",
+   "alternative": "Simultaneous inference for the pair of interaction tests",
+   "claims": [
+    "C2"
+   ],
+   "provisional_position": "Equally defensible",
+   "would_change_if": "A registered primary measure would favour the original; evidence that the replication statement was to rest on whichever measure succeeded would make it Inferior."
+  },
+  {
+   "id": "B8",
+   "statement": "A larger role for self-expectations inferred from one significant and one non-significant indirect effect",
+   "alternative": "A test of the difference between the two indirect effects",
+   "claims": [
+    "C3"
+   ],
+   "provisional_position": "Inferior",
+   "would_change_if": "It would become Equally defensible only if the paper is read as making no comparative claim."
+  },
+  {
+   "id": "B9",
+   "statement": "A contrast code (low-experience women against the other three cells) as the mediation predictor",
+   "alternative": "The registered factorial model with experience as predictor and gender as moderator",
+   "claims": [
+    "C3"
+   ],
+   "provisional_position": "Equally defensible",
+   "would_change_if": "Inferior if the claim is fixed as the abstract's gap-closing reading."
+  },
+  {
+   "id": "B10",
+   "statement": "Study 2 estimates pooled over counterbalanced page orders",
+   "alternative": "Arm-specific estimates by measurement order",
+   "claims": [
+    "C2",
+    "C3"
+   ],
+   "provisional_position": "Equally defensible",
+   "would_change_if": "Inferior if the mediation is presented as a temporal sequence from expectation to choice."
+  },
+  {
+   "id": "B11",
+   "statement": "Normal-theory bootstrap intervals for products of coefficients",
+   "alternative": "Percentile bootstrap intervals",
+   "claims": [
+    "C3"
+   ],
+   "provisional_position": "Equally defensible",
+   "would_change_if": "Cited consensus that normal-theory limits are unacceptable for products at this sample size would make it Inferior."
+  }
+ ],
+ "checks": [
+  {
+   "id": "T1-01",
+   "origin": [
+    "memo_a",
+    "memo_c",
+    "X-08"
+   ],
+   "blinding": "outcome_blind",
+   "threat": "women hold a different mix of offices and the model lets offices differ only in level, so an office-specific experience curve could appear as a gender difference in the experience slope",
+   "assumption": "one experience curve is shared by all four offices",
+   "change": "add the three non-House office indicators multiplied by experience and by experience squared to Model 1 on the same 25,646 rows with Name clustering",
+   "choice": "B1",
+   "gates": [
+    "fit converges",
+    "exactly one current office per row",
+    "all six added columns and all focal terms are estimable",
+    "every focal coefficient is below 15 in absolute value with a standard error below 10",
+    "focal covariance is positive definite"
+   ],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "the same model and estimator with maxit = 100",
+     "gate": "the completed fit reports non-convergence at the default 25 IRLS iterations"
+    }
+   ],
+   "reported_cells": [
+    "cum_year",
+    "gender_x_year",
+    "house_no_race",
+    "house_with_race",
+    "year1_gap",
+    "deriv_y10_to_y20",
+    "support_by_office_gender"
+   ],
+   "legs": [
+    {
+     "claim": "C1",
+     "standing": "equally_defensible",
+     "standing_basis": "Pooling saves coefficients estimated from sparse careers and office-specific curves allow different promotion schedules; neither is invalid for this design.",
+     "estimand_relation": "same_estimand",
+     "role": "core",
+     "cells": [
+      "female_gap",
+      "fxe",
+      "deriv_y01",
+      "deriv_y02",
+      "deriv_y03",
+      "deriv_y04",
+      "deriv_y05",
+      "deriv_y06",
+      "deriv_y07",
+      "deriv_y08",
+      "deriv_y09"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "T1-02",
+   "origin": [
+    "memo_b",
+    "memo_c"
+   ],
+   "blinding": "outcome_blind",
+   "threat": "person-years in the same state and year face the same races and states are observed for up to 96 years, yet errors are clustered on the person only",
+   "assumption": "errors are independent across persons within a state",
+   "change": "replace the Name-clustered covariance with state clustering under CR2 and Satterthwaite degrees of freedom, leaving the fit and point estimates unchanged",
+   "choice": "B2",
+   "gates": [
+    "fit converges with no aliased focal coefficient",
+    "point estimates equal the anchor's within 1e-10",
+    "CR2 variances for the Female and Female x Experience coefficients are finite and positive"
+   ],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "state clustering with the CR1 covariance and t critical values on 49 degrees of freedom",
+     "gate": "vcovCR returns an error or a non-finite or non-positive variance for either focal coefficient on the completed fit"
+    }
+   ],
+   "reported_cells": [
+    "state_anchor_type",
+    "twoway_namestate_stateyear",
+    "namestate_only",
+    "name_cv3_jackknife",
+    "leave_one_runner_out",
+    "ta1_diff_se_by_covariance"
+   ],
+   "legs": [
+    {
+     "claim": "C1",
+     "standing": "equally_defensible",
+     "standing_basis": "State clustering nests person, election-market and serial dependence; person clustering is defensible because the focal regressors vary within state-year. No consensus makes either invalid here.",
+     "estimand_relation": "same_estimand",
+     "role": "core",
+     "cells": [
+      "female_gap_state_cr2",
+      "fxe_state_cr2"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "T1-03",
+   "origin": [
+    "memo_a",
+    "memo_b",
+    "memo_c",
+    "prior_knowledge"
+   ],
+   "blinding": "prior_informed",
+   "threat": "one quadratic spans 60 years although no woman ran after year 20, and closure is read from link-scale derivatives and overlapping at-means bands",
+   "assumption": "a global quadratic on the link scale describes both genders and supports statements about probabilities",
+   "change": "evaluate the low-experience gap and its yearly narrowing on the probability scale from Model 1, from a natural spline, from the window with female events, and from the prior reanalysis's failing specification",
+   "choice": "B3",
+   "gates": [
+    "fits converge",
+    "focal and spline terms are estimable with standard errors below 10",
+    "delta-method results agree with marginaleffects on the same counterfactual rows and covariance within 1e-6 relative"
+   ],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "the natural spline with df = 3 in place of df = 4",
+     "gate": "the completed df = 4 fit fails convergence or the standard-error gate on a spline term"
+    }
+   ],
+   "reported_cells": [
+    "yearly_gap_y01_to_y20",
+    "link_scale_female_gap_and_fxe",
+    "joint_wald_gender_by_spline"
+   ],
+   "legs": [
+    {
+     "claim": "C1",
+     "standing": "equally_defensible",
+     "standing_basis": "A quadratic and a spline are both standard duration forms, and the link-scale contrast is a legitimate estimand for the tabled claims.",
+     "estimand_relation": "changed_estimand",
+     "role": "separate",
+     "cells": [
+      "gap_m1_ame",
+      "slope_m1_ame",
+      "gap_spline",
+      "slope_spline",
+      "gap_le20",
+      "slope_le20",
+      "gap_evenfe",
+      "slope_evenfe"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "T1-04",
+   "origin": [
+    "memo_a",
+    "memo_c",
+    "X-03"
+   ],
+   "blinding": "outcome_blind",
+   "threat": "eligibility and experience both rest on imputed early-bird and lame-duck boundaries that the supplement concedes may be wrong, in the offices where women are concentrated",
+   "assumption": "the imputed boundaries place first opportunities and the experience clock correctly",
+   "change": "rebuild the panel from the source tables, set the remaining early-bird flags to zero, recompute service and refit Model 1",
+   "choice": "B5",
+   "gates": [
+    "the rebuilt panel matches the released panel exactly on keys and every model field (25,646 rows, 6,439 names)",
+    "the recoded panel has unique keys, unchanged outcomes on common keys, no lost anchor keys and non-decreasing service",
+    "fit converges with all focal terms estimable"
+   ],
+   "fallbacks": [],
+   "reported_cells": [
+    "deriv_y01_to_y20_eb0",
+    "year1_gap_eb0",
+    "restored_and_shifted_rows_by_gender_office",
+    "clock_all_service"
+   ],
+   "legs": [
+    {
+     "claim": "C1",
+     "standing": "stress_test",
+     "standing_basis": "A uniform recoding that admits some ineligible years; the original rule is preferred for known post-election starts.",
+     "estimand_relation": "changed_estimand",
+     "role": "separate",
+     "cells": [
+      "female_gap_eb0",
+      "fxe_eb0"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "T1-05",
+   "origin": [
+    "memo_b",
+    "memo_c"
+   ],
+   "blinding": "outcome_blind",
+   "threat": "the Methods and preregistration exclude nonsensical free responses, but the released filter removes rows on age and gender alone",
+   "assumption": "the analysed 413 contain no response that the stated screen would remove",
+   "change": "exclude responses that two blind coders and an adjudicator class as nonsensical or bot-like, then rerun every Study 2 analysis unchanged",
+   "choice": "B6",
+   "gates": [
+    "coding files are completed and hashed before any outcome in this check is computed",
+    "if no row is classed as nonsensical the cells equal the anchor and are recorded as holding by identity",
+    "model fits converge with finite standard errors",
+    "at most 1% of bootstrap draws fail"
+   ],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "the adjudicator codes every item, and the same exclusion and analyses follow",
+     "gate": "Cohen's kappa for the nonsensical category is below .70 on the completed double coding"
+    },
+    {
+     "id": "F2",
+     "spec": "the same analyses and seed 89126 with 10,000 bootstrap draws",
+     "gate": "more than 1% of bootstrap draws fail on the completed 5,000-draw run"
+    }
+   ],
+   "reported_cells": [
+    "exclude_A_or_B",
+    "choice_interaction_and_contrast_exA",
+    "excluded_counts_by_cell",
+    "kappa_category_A"
+   ],
+   "legs": [
+    {
+     "claim": "C2",
+     "standing": "equally_defensible",
+     "standing_basis": "The paper states the screen, but the release cannot show whether it was applied before export; neither reading is decisive.",
+     "estimand_relation": "changed_estimand",
+     "role": "separate",
+     "cells": [
+      "int_rating_exA",
+      "contrast_rating_exA"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    },
+    {
+     "claim": "C3",
+     "standing": "equally_defensible",
+     "standing_basis": "The paper states the screen, but the release cannot show whether it was applied before export; neither reading is decisive.",
+     "estimand_relation": "changed_estimand",
+     "role": "separate",
+     "cells": [
+      "ind_self_exA"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "T1-06",
+   "origin": [
+    "memo_a"
+   ],
+   "blinding": "outcome_blind",
+   "threat": "two registered decision measures had equal status and only the rating interaction clears .05",
+   "assumption": "each of the two interaction tests can be read at its own 5% level",
+   "change": "replace the marginal 95% interval for the rating interaction with a simultaneous 95% interval for the pair of interaction tests, calibrated to their estimated correlation",
+   "choice": "B7",
+   "gates": [
+    "both outcomes of choice are present in every cell",
+    "fits converge with finite positive standard errors",
+    "the squared interaction t equals the ANOVA F",
+    "influence norms are finite and non-zero and the correlation is valid",
+    "final probability error is below 1e-6"
+   ],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "two-sided 97.5% Bonferroni intervals for both interaction tests",
+     "gate": "the probability-error gate fails or the critical value is not finite after valid model fits"
+    }
+   ],
+   "reported_cells": [
+    "int_choice_simul",
+    "rho_and_critical_value"
+   ],
+   "legs": [
+    {
+     "claim": "C2",
+     "standing": "equally_defensible",
+     "standing_basis": "Separate tests are reasonable for distinct outcomes; family control is reasonable when either measure could carry the claim.",
+     "estimand_relation": "same_estimand",
+     "role": "core",
+     "cells": [
+      "int_rating_simul"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "T1-07",
+   "origin": [
+    "memo_a",
+    "memo_b",
+    "memo_c",
+    "X-05"
+   ],
+   "blinding": "outcome_blind",
+   "threat": "the claim that self-expectations mattered more rests on one significant and one non-significant indirect effect, with no test of their difference",
+   "assumption": "a significant and a non-significant indirect effect differ from each other",
+   "change": "add one defined parameter, the indirect effect through others' expectations minus that through self-expectations, to the unchanged mediation model",
+   "choice": "B8",
+   "gates": [
+    "fit converges and is admissible",
+    "the rerun indirect effect through self-expectations is negative, otherwise the comparison has no direction and both cells are infeasible",
+    "at most 1% of bootstrap draws fail",
+    "interval endpoints from seeds 89126 and 2024 agree within three combined Monte Carlo standard errors and no endpoint lies within three of zero"
+   ],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "the same model and seed 89126 with 10,000 bootstrap draws",
+     "gate": "more than 1% of bootstrap draws fail on the completed 5,000-draw run"
+    },
+    {
+     "id": "F2",
+     "spec": "the same model and seed 89126 with 50,000 bootstrap draws",
+     "gate": "the completed runs fail the seed-agreement or distance-from-zero gate"
+    }
+   ],
+   "reported_cells": [
+    "diff_4item",
+    "diff_noskills",
+    "indirect_self_and_other_by_interval_type"
+   ],
+   "legs": [
+    {
+     "claim": "C3",
+     "standing": "correction",
+     "standing_basis": "A claim that one indirect effect exceeds another needs a test of their contrast (Preacher & Hayes, 2008); a significant and a non-significant result are not evidence of a difference (Gelman & Stern, 2006).",
+     "estimand_relation": "same_estimand",
+     "role": "core",
+     "cells": [
+      "diff_norm",
+      "diff_perc"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "T1-08",
+   "origin": [
+    "memo_a",
+    "memo_b",
+    "memo_c"
+   ],
+   "blinding": "outcome_blind",
+   "threat": "the registered factorial mediation is unreported, and the contrast-code indirect effect could reflect the pooled effect of experience",
+   "assumption": "the contrast-code indirect effect reflects a gender-specific pathway",
+   "change": "replace the contrast-code predictor with experience, gender and their product in every equation and estimate the index of moderated mediation for each mediator",
+   "choice": "B9",
+   "gates": [
+    "fits converge and are admissible",
+    "each first-stage interaction equals the difference-in-differences of raw cell means and its squared t equals the matching ANOVA F",
+    "full-sample least-squares coefficients equal the lavaan estimates within the iterative tolerance",
+    "at most 1% of bootstrap draws fail"
+   ],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "the same model and seed 89126 with 10,000 bootstrap draws",
+     "gate": "more than 1% of bootstrap draws fail on the completed 5,000-draw run"
+    }
+   ],
+   "reported_cells": [
+    "single_mediator_self",
+    "single_mediator_other",
+    "bridging_contrast_times_within_cell_slope",
+    "second_stage_moderation",
+    "conditional_indirect_by_gender"
+   ],
+   "legs": [
+    {
+     "claim": "C3",
+     "standing": "equally_defensible",
+     "standing_basis": "Both the contrast-code and the factorial mediation models were preregistered.",
+     "estimand_relation": "changed_estimand",
+     "role": "separate",
+     "cells": [
+      "imm_self_norm",
+      "imm_self_perc",
+      "imm_diff_norm",
+      "imm_diff_perc"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "T1-09",
+   "origin": [
+    "memo_b",
+    "memo_c"
+   ],
+   "blinding": "outcome_blind",
+   "threat": "page order was randomised and never analysed, so mediators reported after the choice and confidence items answered before it are pooled",
+   "assumption": "the pooled estimates do not depend on which page came first",
+   "change": "estimate the mediation in the arm where expectations preceded the choice and the rating interaction in the arm where the choice preceded the expectation items",
+   "choice": "B10",
+   "gates": [
+    "each of the eight condition by gender by order cells has at least 15 rows",
+    "each group fit converges",
+    "at most 1% of bootstrap draws fail"
+   ],
+   "fallbacks": [
+    {
+     "id": "F1",
+     "spec": "the same model and seed 89126 with 10,000 bootstrap draws",
+     "gate": "more than 1% of bootstrap draws fail on the completed 5,000-draw run"
+    }
+   ],
+   "reported_cells": [
+    "indirect_by_choice_order_arm",
+    "delta_indirect_self_first_minus_last",
+    "diff_by_dv_order_arm",
+    "threeway_order_interaction_rating_and_choice",
+    "interactions_other_arm"
+   ],
+   "legs": [
+    {
+     "claim": "C2",
+     "standing": "stress_test",
+     "standing_basis": "A deliberately harsh restriction to half the sample; pooling a counterbalanced design is defensible.",
+     "estimand_relation": "diagnostic",
+     "role": "separate",
+     "cells": [
+      "int_rating_choice_first"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    },
+    {
+     "claim": "C3",
+     "standing": "stress_test",
+     "standing_basis": "A deliberately harsh restriction to half the sample; pooling a counterbalanced design is defensible.",
+     "estimand_relation": "diagnostic",
+     "role": "separate",
+     "cells": [
+      "ind_self_choice_last"
+     ],
+     "cell_logic": "all",
+     "rule": {
+      "type": "directional",
+      "direction": "positive",
+      "margin": {
+       "basis": "observed_benchmark",
+       "fraction": 0.5,
+       "source": "half the rerun anchor estimate in this sample; a descriptive benchmark agreed by all three memos, no field-specific smallest effect of interest exists on this scale"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "portfolio_reason": "Nine checks: the five separate checks reuse fits that the four core checks already need, and each answers a threat that at least two memos' scans raised.",
+ "considered_not_run": [
+  {
+   "proposal": "Bound for the four comprehension failures (memo A, check 3)",
+   "reason": "The exclusion is registered and four records are involved; a worst-case bound on a p = .032 result moves in a known direction and could not change a label. Its flow reconciliation is kept as the Study 2 anchor gate."
+  },
+  {
+   "proposal": "Within-cell mediator slopes as a core check (memo A, check 5)",
+   "reason": "Experience explains about 9% of self-expectation variance, so the pooled slope is already mostly within-cell; the quantity is a reported cell of T1-08."
+  },
+  {
+   "proposal": "Logistic g-computation and WLSMV for the mediation (memo C, check 4)",
+   "reason": "A linear probability outcome with a two-level contrast is defensible, so the swap is an estimator change without a specific reason."
+  },
+  {
+   "proposal": "Mediation on the likelihood rating (memo C, check 4)",
+   "reason": "The registered mediation outcome is the binary choice."
+  },
+  {
+   "proposal": "Core roles for the order restriction (memo C, check 5)",
+   "reason": "Halving the sample makes the width rule label lost power as weakening, and pooling a counterbalanced design is defensible; kept as T1-09."
+  },
+  {
+   "proposal": "Executive-only and 1970-onward subsamples (memo C, check 1)",
+   "reason": "Sparse female events; the interaction cells answer the same question on the full sample."
+  },
+  {
+   "proposal": "fixest cross-check of clustered errors (memo C, check 3)",
+   "reason": "It shares the formula it would be checking."
+  },
+  {
+   "proposal": "Simultaneous band for Table A1 (memo B scan T9; X-07)",
+   "reason": "Printed ratios for years 2 to 9 exceed a sup-t critical value near 2.4, so few years would change, and it is close to the prior reanalysis's joint test."
+  },
+  {
+   "proposal": "Holm correction on printed p values (memo B scan T11)",
+   "reason": "Replaced by T1-06, which uses the dependence the data give."
+  },
+  {
+   "proposal": "Ordinal model for the rating (memo B scan T12; memo C scan 9)",
+   "reason": "Men show no experience effect while women rise, so no monotone transformation removes the interaction."
+  },
+  {
+   "proposal": "Open-seat coding and the multi-election collapse (memo C scan 2)",
+   "reason": "No gender-specific mechanism is shown."
+  },
+  {
+   "proposal": "Excluding retry passers and fast completions (memo C scan 4)",
+   "reason": "Two records, and a filter on behaviour after treatment."
+  },
+  {
+   "proposal": "Age and race adjustment of measured gender (memo C scan 14)",
+   "reason": "Arbitrary covariates with no stated mechanism."
+  },
+  {
+   "proposal": "Figure 1 survival call on person-year rows (memo A scan 6; memo C scan 7)",
+   "reason": "Descriptive only and outside the focal targets."
+  },
+  {
+   "proposal": "Fuzzy name-linkage audit (memo A scan 2; memo B scan T1)",
+   "reason": "Needs case-by-case judgement with no identity key and the direction of bias is unclear; recorded as an unresolved threat for C1."
+  },
+  {
+   "proposal": "Equivalence tests for the absence statements",
+   "reason": "No informed smallest effect of interest or defended prior exists on these scales."
+  },
+  {
+   "proposal": "Mediation sensitivity analysis after Imai, Keele and Tingley",
+   "reason": "It handles one mediator, needs a probit refit, and its sensitivity parameter has no external benchmark here."
+  },
+  {
+   "proposal": "X-01: reference date for eligibility and earlier candidacies",
+   "reason": "A limit the data cannot test: candidate records begin in 1920 and office records are annual. The timing part is covered by T1-04, and the rest is an unresolved threat for C1."
+  },
+  {
+   "proposal": "X-02: Study 2 flow from assignment to analysis",
+   "reason": "Already covered by memo A: the 430 to 413 flow is reconciled by arm as an anchor gate, and the bound for the four post-assignment losses was cut. Flow before the export is unreleased and recorded as unresolved."
+  },
+  {
+   "proposal": "X-04: feeder-office tenure as a common career stage",
+   "reason": "Different tenure curves by office are T1-01; experience outside the four offices and mode of entry are not in the release and are carried into the scope."
+  },
+  {
+   "proposal": "X-06: hypothetical willingness as replication of field behaviour",
+   "reason": "A limit the data cannot test: no behaviour was recorded. Carried into the scope of C2 and C3."
+  },
+  {
+   "proposal": "X-09: reference-cell coefficients labelled as main effects in the binary model",
+   "reason": "Cut: the coding is confirmed in the code, but no focal or documented secondary claim rests on a main effect in the binary model, so no result could change belief in C2. The report labels the coefficients as simple effects."
+  },
+  {
+   "proposal": "X-10: design sensitivity for the interaction, equality and mediation",
+   "reason": "Cut: a sensitivity calculation cannot go against a claim. Its figures support leaving the equality statements untested, and T1-08 reports the omitted moderated mediation."
+  },
+  {
+   "proposal": "Core role for X-03 (experience clock), X-05 (skills item) and X-08 (gender-specific trend)",
+   "reason": "Adopted as reported cells only: X-03 depends on the T1-04 rebuild gate and changes the moderator's scale; X-05 cannot plausibly reverse a composite with alpha = .94; X-08 is close to the paper's own Gender x Opinion model."
+  },
+  {
+   "proposal": "Legs on secondary claims SC1, SC4, SC6 and SC7",
+   "reason": "The relevant cells are decompositions or absence statements with no executable rule that expresses the secondary claim; they are reported under the focal claim's check."
+  }
+ ],
+ "dissent": [
+  {
+   "point": "D1. Memo C: two-way person and state-year clustering as a core correction. Memo B: state clustering, equally defensible.",
+   "resolution": "State clustering, equally defensible; the focal regressors vary within state-year, so no consensus makes person clustering invalid. Memo C's cell is reported in T1-02."
+  },
+  {
+   "point": "D2. Memo B: applying the free-response screen is a correction. Memo C: the 430-row file may already be screened.",
+   "resolution": "Equally defensible. The role is settled independently: the free response follows the manipulation, so T1-05 is separate with a changed estimand."
+  },
+  {
+   "point": "D3. Memo C: factorial mediation as a core correction. Memo B: separate, with an option to split C3. Memo A: diagnostic.",
+   "resolution": "Separate on an unsplit C3. The contrast changes, so the leg cannot be core, and a split would leave the new sub-claim Untested."
+  },
+  {
+   "point": "D4. Memo C: the choice-last arm as a core correction for C3. Memos A and B: diagnostic.",
+   "resolution": "Diagnostic; with half the sample a true effect of the rerun's size would still miss zero-exclusion about one time in seven."
+  },
+  {
+   "point": "D5. Memo C: the probability scale as a core correction.",
+   "resolution": "Separate; the link-scale contrast is a legitimate estimand for the tabled claims and closure-year statements are absence statements. The closure reading is recorded as choice B4."
+  },
+  {
+   "point": "D6. Memo C labels the spline outcome-blind while citing the prior reanalysis.",
+   "resolution": "The whole of T1-03 is prior-informed."
+  },
+  {
+   "point": "D7. Memo C: percentile interval alone for the indirect-effect difference.",
+   "resolution": "The leg takes the weaker of the normal-theory and percentile intervals."
+  },
+  {
+   "point": "D8. Memo C: the office-plus-year cell as label-driving.",
+   "resolution": "Reported only, to keep a single change in the label cells."
+  },
+  {
+   "point": "D9. Memo B: the two-measure question is settled by Holm on printed values.",
+   "resolution": "Not accepted; with t near 2.15 the dependence-adjusted critical value lies between 1.96 and 2.24 according to a correlation only the data give."
+  },
+  {
+   "point": "D10. Requiring every year 1 to 9 derivative cell in T1-01 puts the anchor's boundary year into the label.",
+   "resolution": "Kept as the shortlist fixed it, because the paper states the nine-year range; a failure confined to years 8 and 9 is reported as a shorter range."
+  }
+ ]
+}
