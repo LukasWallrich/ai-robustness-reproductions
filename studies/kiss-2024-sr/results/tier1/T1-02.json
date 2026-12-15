@@ -1,0 +1,3026 @@
+{
+  "id": "T1-02",
+  "execution_status": "complete",
+  "checks_sha256": "42dde770f617ef3f7ed5839e5dbd87bd5a10967a29d7199d17445181f56028f0",
+  "cells": {
+    "e1_mw": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.407917046367294,
+        "ci": [0.28294070976107, 0.532893382973518],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.407917046367294,
+          "ci": [0.28294070976107, 0.532893382973518]
+        },
+        "se": 0.0637634370439918,
+        "df": null,
+        "statistic": 6.39735035120304,
+        "p": 1.58096297250197e-10,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.16587350622656,
+            "sdcor": 1.47169069652103
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00675616590637095,
+            "sdcor": 0.0821958995715172
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.399694536563137,
+        "ci": [0.274310312462885, 0.525078760663388],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.399694536563137,
+          "ci": [0.274310312462885, 0.525078760663388]
+        },
+        "se": 0.0639715429082916,
+        "df": null,
+        "statistic": 6.24800525971573,
+        "p": 4.15727679968455e-10,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.17160908840927,
+            "sdcor": 1.47363804525035
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00225348880065512,
+            "sdcor": 0.0474709258457756
+          }
+        ],
+        "period": {
+          "estimate": 0.266260528967219,
+          "ci": [0.140887410953177, 0.39163364698126],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.266260528967219,
+            "ci": [0.140887410953177, 0.39163364698126]
+          },
+          "se": 0.0639658765377764,
+          "df": null,
+          "statistic": 4.16254014450928,
+          "p": 3.14726787920698e-05
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.135016707649054,
+          "ci": [-0.0451471863532802, 0.315180601651388],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.135016707649054,
+            "ci": [-0.0451471863532802, 0.315180601651388]
+          },
+          "se": 0.0919203540828235,
+          "df": null,
+          "statistic": 1.4688445121458,
+          "p": 0.141874967696436,
+          "pass": true,
+          "n": 3300,
+          "participants": 55,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 2.87581493144361,
+              "sdcor": 1.69582278892684
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.658201072239205,
+          "ci": [0.483689496151594, 0.832712648326816],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.658201072239205,
+            "ci": [0.483689496151594, 0.832712648326816]
+          },
+          "se": 0.0890365184120464,
+          "df": null,
+          "statistic": 7.39248438705969,
+          "p": 1.44110426072092e-13,
+          "pass": true,
+          "n": 3060,
+          "participants": 51,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 1.54415228998103,
+              "sdcor": 1.24263924369908
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.796814668512702,
+        "ci": [0.410323482778653, 1.18330585424675],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.796814668512702,
+          "ci": [0.410323482778653, 1.18330585424675]
+        },
+        "se": 0.197189380476556,
+        "df": null,
+        "statistic": 4.04085994178291,
+        "p": 5.32555583711893e-05,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 4.9833392150665,
+            "sdcor": 2.23233940409305
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 3.2486510530366,
+            "sdcor": 1.80240146832957
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -2.93478456594617,
+            "sdcor": -0.729397832926098
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 5.28935755367667e-13,
+            "sdcor": 7.27279695418253e-07
+          }
+        ],
+        "period": {
+          "estimate": 0.323996992519057,
+          "ci": [-0.0275391666332088, 0.675533151671323],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.323996992519057,
+            "ci": [-0.0275391666332088, 0.675533151671323]
+          },
+          "se": 0.179355183240952,
+          "df": null,
+          "statistic": 1.80645458171002,
+          "p": 0.0708473624287353
+        }
+      }
+    },
+    "e2_mw": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.740324798921245,
+        "ci": [0.58303744486928, 0.89761215297321],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.740324798921245,
+          "ci": [0.58303744486928, 0.89761215297321]
+        },
+        "se": 0.0802486500265129,
+        "df": null,
+        "statistic": 9.22538632957256,
+        "p": 2.82540529807413e-20,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.45996911153745,
+            "sdcor": 1.56842886722269
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.740691025616545,
+        "ci": [0.583378300685949, 0.898003750547141],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.740691025616545,
+          "ci": [0.583378300685949, 0.898003750547141]
+        },
+        "se": 0.080261594352345,
+        "df": null,
+        "statistic": 9.22846140290888,
+        "p": 2.74547057097465e-20,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.46046443915442,
+            "sdcor": 1.56858676494302
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 4e-14,
+            "sdcor": 2e-07
+          }
+        ],
+        "period": {
+          "estimate": 0.0377244759546194,
+          "ci": [-0.11947598756257, 0.194924939471809],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.0377244759546194,
+            "ci": [-0.11947598756257, 0.194924939471809]
+          },
+          "se": 0.0802043181210149,
+          "df": null,
+          "statistic": 0.470354674641077,
+          "p": 0.638101641161548
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.700907535153621,
+          "ci": [0.47862505339149, 0.923190016915753],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.700907535153621,
+            "ci": [0.47862505339149, 0.923190016915753]
+          },
+          "se": 0.113409429470475,
+          "df": null,
+          "statistic": 6.18032855315698,
+          "p": 6.39683321855501e-10,
+          "pass": true,
+          "n": 2340,
+          "participants": 39,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 2.13386112121359,
+              "sdcor": 1.46077415133674
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.780776429654244,
+          "ci": [0.554953548539504, 1.00659931076898],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.780776429654244,
+            "ci": [0.554953548539504, 1.00659931076898]
+          },
+          "se": 0.115215755670786,
+          "df": null,
+          "statistic": 6.77664634588008,
+          "p": 1.22997467311941e-11,
+          "pass": true,
+          "n": 2280,
+          "participants": 38,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 2.83659445666424,
+              "sdcor": 1.68421924245754
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.856598117312233,
+        "ci": [0.425334364539242, 1.28786187008522],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.856598117312233,
+          "ci": [0.425334364539242, 1.28786187008522]
+        },
+        "se": 0.220032526924996,
+        "df": null,
+        "statistic": 3.89305221952129,
+        "p": 9.8990833443191e-05,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 3.81605388591468,
+            "sdcor": 1.95347226392255
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 2.7764165650031,
+            "sdcor": 1.6662582527937
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -1.64158118922128,
+            "sdcor": -0.504327678932667
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          }
+        ],
+        "period": {
+          "estimate": -0.13468397661454,
+          "ci": [-0.563304117326427, 0.293936164097348],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.13468397661454,
+            "ci": [-0.563304117326427, 0.293936164097348]
+          },
+          "se": 0.218683745261167,
+          "df": null,
+          "statistic": -0.615884717237173,
+          "p": 0.5379706088221
+        }
+      }
+    },
+    "e1_tf": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.194433406845692,
+        "ci": [0.0803209379753264, 0.308545875716057],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.194433406845692,
+          "ci": [-0.308545875716057, -0.0803209379753264]
+        },
+        "se": 0.0582206473828394,
+        "df": null,
+        "statistic": 3.33959541135231,
+        "p": 0.00083900524697232,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.78509522882954,
+            "sdcor": 1.33607455960719
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00155943195986111,
+            "sdcor": 0.0394896437039018
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.194093754273048,
+        "ci": [0.0798721936878975, 0.308315314858198],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.194093754273048,
+          "ci": [-0.308315314858198, -0.0798721936878975]
+        },
+        "se": 0.058276306420995,
+        "df": null,
+        "statistic": 3.33057748840311,
+        "p": 0.000866660382618904,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.78726132315291,
+            "sdcor": 1.33688493265236
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00161349681399804,
+            "sdcor": 0.0401683558787018
+          }
+        ],
+        "period": {
+          "estimate": -0.153361585643285,
+          "ci": [-0.267583616175883, -0.0391395551106867],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.153361585643285,
+            "ci": [-0.267583616175883, -0.0391395551106867]
+          },
+          "se": 0.0582765461901011,
+          "df": null,
+          "statistic": -2.63161761754054,
+          "p": 0.00849794469587366
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.0410418790313237,
+          "ci": [-0.121069173416041, 0.203152931478689],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.0410418790313237,
+            "ci": [-0.203152931478689, 0.121069173416041]
+          },
+          "se": 0.0827097206364106,
+          "df": null,
+          "statistic": 0.496215906855043,
+          "p": 0.619742089328888,
+          "pass": true,
+          "n": 3300,
+          "participants": 55,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 2.23400693659709,
+              "sdcor": 1.49465947178516
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.344714565418158,
+          "ci": [0.183752816945249, 0.505676313891067],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.344714565418158,
+            "ci": [-0.505676313891067, -0.183752816945249]
+          },
+          "se": 0.0821233410576067,
+          "df": null,
+          "statistic": 4.19752242150441,
+          "p": 2.69850947962161e-05,
+          "pass": true,
+          "n": 3060,
+          "participants": 51,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 1.29071064350746,
+              "sdcor": 1.13609446944674
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.289978414131185,
+        "ci": [-0.0605419635791475, 0.640498791841517],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.289978414131185,
+          "ci": [-0.640498791841517, 0.0605419635791475]
+        },
+        "se": 0.178836927403231,
+        "df": null,
+        "statistic": 1.62146833062815,
+        "p": 0.104917236603341,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 3.25908492593212,
+            "sdcor": 1.8052935844156
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 2.81100697539173,
+            "sdcor": 1.67660579009847
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -1.62778629661652,
+            "sdcor": -0.537797263024655
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00757071989491949,
+            "sdcor": 0.0870098838921159
+          }
+        ],
+        "period": {
+          "estimate": -0.307579418521644,
+          "ci": [-0.66208977602234, 0.0469309389790519],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.307579418521644,
+            "ci": [-0.66208977602234, 0.0469309389790519]
+          },
+          "se": 0.180872631377906,
+          "df": null,
+          "statistic": -1.70053045714254,
+          "p": 0.0890311924873193
+        }
+      }
+    },
+    "e2_tf": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.40611583232434,
+        "ci": [0.269514640398038, 0.542717024250643],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.40611583232434,
+          "ci": [-0.542717024250643, -0.269514640398038]
+        },
+        "se": 0.0696944856766851,
+        "df": null,
+        "statistic": 5.82708701242627,
+        "p": 5.6403208179233e-09,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.23467831507204,
+            "sdcor": 1.4948840473669
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0873661762602081,
+            "sdcor": 0.295577699192967
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.404765573934238,
+        "ci": [0.268124200579282, 0.541406947289193],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.404765573934238,
+          "ci": [-0.541406947289193, -0.268124200579282]
+        },
+        "se": 0.0697149864055897,
+        "df": null,
+        "statistic": 5.80600520495524,
+        "p": 6.39809736102722e-09,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.23385694529995,
+            "sdcor": 1.49460929520057
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0873998418894247,
+            "sdcor": 0.295634642573269
+          }
+        ],
+        "period": {
+          "estimate": -0.0604452375227037,
+          "ci": [-0.19702953227456, 0.0761390572291525],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.0604452375227037,
+            "ci": [-0.19702953227456, 0.0761390572291525]
+          },
+          "se": 0.0696858646693144,
+          "df": null,
+          "statistic": -0.867395960565877,
+          "p": 0.385725094363061
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.346081168916016,
+          "ci": [0.150421149193336, 0.541741188638697],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.346081168916016,
+            "ci": [-0.541741188638697, -0.150421149193336]
+          },
+          "se": 0.0998265406748369,
+          "df": null,
+          "statistic": 3.46682522079274,
+          "p": 0.00052664420992969,
+          "pass": true,
+          "n": 2340,
+          "participants": 39,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 2.60310731483171,
+              "sdcor": 1.61341479937173
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.462792878510068,
+          "ci": [0.271989854251421, 0.653595902768716],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.462792878510068,
+            "ci": [-0.653595902768716, -0.271989854251421]
+          },
+          "se": 0.0973484817646162,
+          "df": null,
+          "statistic": 4.75398147070315,
+          "p": 1.99449325089401e-06,
+          "pass": true,
+          "n": 2280,
+          "participants": 38,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 1.75725362186438,
+              "sdcor": 1.32561443182563
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.423388199091406,
+        "ci": [0.0216698585819624, 0.82510653960085],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.423388199091406,
+          "ci": [-0.82510653960085, -0.0216698585819624]
+        },
+        "se": 0.204958336994614,
+        "df": null,
+        "statistic": 2.06572811479502,
+        "p": 0.0388541590466081,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 3.25134477970777,
+            "sdcor": 1.80314857394164
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 2.63347342404541,
+            "sdcor": 1.62279802318262
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -1.2783897965782,
+            "sdcor": -0.436885180105384
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0966829321370072,
+            "sdcor": 0.310938791624666
+          }
+        ],
+        "period": {
+          "estimate": -0.0885937348653171,
+          "ci": [-0.49065954408623, 0.313472074355596],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.0885937348653171,
+            "ci": [-0.49065954408623, 0.313472074355596]
+          },
+          "se": 0.205135616949445,
+          "df": null,
+          "statistic": -0.431878852550265,
+          "p": 0.665829465489099
+        }
+      }
+    },
+    "e1_ed": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.440674381137098,
+        "ci": [0.290374199669167, 0.590974562605029],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.440674381137098,
+          "ci": [-0.590974562605029, -0.290374199669167]
+        },
+        "se": 0.0766837660550669,
+        "df": null,
+        "statistic": 5.74664500463694,
+        "p": 9.10315675240107e-09,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.71352934064465,
+            "sdcor": 1.30901846459271
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.439087014718421,
+        "ci": [0.288725789214647, 0.589448240222194],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.439087014718421,
+          "ci": [-0.589448240222194, -0.288725789214647]
+        },
+        "se": 0.0767149109713131,
+        "df": null,
+        "statistic": 5.72362020836619,
+        "p": 1.04277723174144e-08,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.71175417957417,
+            "sdcor": 1.30834023846023
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 4e-14,
+            "sdcor": 2e-07
+          }
+        ],
+        "period": {
+          "estimate": -0.0613506639549911,
+          "ci": [-0.21158637136421, 0.0888850434542274],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.0613506639549911,
+            "ci": [-0.21158637136421, 0.0888850434542274]
+          },
+          "se": 0.0766508711271523,
+          "df": null,
+          "statistic": -0.800390955155872,
+          "p": 0.423484319779081
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.381930266042798,
+          "ci": [0.164691423498337, 0.599169108587259],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.381930266042798,
+            "ci": [-0.599169108587259, -0.164691423498337]
+          },
+          "se": 0.110836144155337,
+          "df": null,
+          "statistic": 3.44589997201203,
+          "p": 0.000569160994618731,
+          "pass": true,
+          "n": 3300,
+          "participants": 55,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 2.08127268252713,
+              "sdcor": 1.4426616659935
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.495396066739102,
+          "ci": [0.285226571815239, 0.705565561662964],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.495396066739102,
+            "ci": [-0.705565561662964, -0.285226571815239]
+          },
+          "se": 0.107229334144828,
+          "df": null,
+          "statistic": 4.61996776059433,
+          "p": 3.83799676335651e-06,
+          "pass": true,
+          "n": 3060,
+          "participants": 51,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 1.35426442567589,
+              "sdcor": 1.16372867356437
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.355889034069581,
+        "ci": [0.0078087041108722, 0.703969364028289],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.355889034069581,
+          "ci": [-0.703969364028289, -0.0078087041108722]
+        },
+        "se": 0.177592005080974,
+        "df": null,
+        "statistic": 2.00396990792075,
+        "p": 0.0450732840028595,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.75671076539459,
+            "sdcor": 1.66033453418117
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 2.25749859947882,
+            "sdcor": 1.50249745406733
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -1.45730806128945,
+            "sdcor": -0.584173727709033
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 7.21429165088168e-14,
+            "sdcor": 2.68594334468947e-07
+          }
+        ],
+        "period": {
+          "estimate": -0.194014389914117,
+          "ci": [-0.540024258587698, 0.151995478759464],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.194014389914117,
+            "ci": [-0.540024258587698, 0.151995478759464]
+          },
+          "se": 0.176535647282439,
+          "df": null,
+          "statistic": -1.09900970654224,
+          "p": 0.271763832086763
+        }
+      }
+    },
+    "e2_ed": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.273485968701854,
+        "ci": [0.112927325401067, 0.434044612002641],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.273485968701854,
+          "ci": [-0.434044612002641, -0.112927325401067]
+        },
+        "se": 0.0819176751534628,
+        "df": null,
+        "statistic": 3.33854651257511,
+        "p": 0.000842179295075199,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.49580912807854,
+            "sdcor": 1.22303275838325
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.143875692057628,
+            "sdcor": 0.37930949376153
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.29226453489745,
+        "ci": [0.128816589696967, 0.455712480097932],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.29226453489745,
+          "ci": [-0.455712480097932, -0.128816589696967]
+        },
+        "se": 0.0833918087757564,
+        "df": null,
+        "statistic": 3.50471514154777,
+        "p": 0.000457096078199627,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.49814101024852,
+            "sdcor": 1.22398570671741
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.148019889716705,
+            "sdcor": 0.384733530793333
+          }
+        ],
+        "period": {
+          "estimate": 0.105126621125599,
+          "ci": [-0.0583041760672923, 0.268557418318491],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.105126621125599,
+            "ci": [-0.0583041760672923, 0.268557418318491]
+          },
+          "se": 0.0833830597922916,
+          "df": null,
+          "statistic": 1.26076713168683,
+          "p": 0.207392759102219
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.402175171336107,
+          "ci": [0.149298156754915, 0.655052185917298],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.402175171336107,
+            "ci": [-0.655052185917298, -0.149298156754915]
+          },
+          "se": 0.129018884990404,
+          "df": null,
+          "statistic": 3.11718064658534,
+          "p": 0.0018258965092184,
+          "pass": true,
+          "n": 2340,
+          "participants": 39,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 1.88268451801904,
+              "sdcor": 1.37210951385778
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.185285851467417,
+          "ci": [-0.0226803328406928, 0.393252035775527],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.185285851467417,
+            "ci": [-0.393252035775527, 0.0226803328406928]
+          },
+          "se": 0.106105196075566,
+          "df": null,
+          "statistic": 1.74624672796853,
+          "p": 0.0807680882970807,
+          "pass": true,
+          "n": 2280,
+          "participants": 38,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 1.11411354115456,
+              "sdcor": 1.05551577020647
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.135264572713236,
+        "ci": [-0.332458329134974, 0.602987474561446],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.135264572713236,
+          "ci": [-0.602987474561446, 0.332458329134974]
+        },
+        "se": 0.238634133596026,
+        "df": null,
+        "statistic": 0.566828268340773,
+        "p": 0.570830862878291,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.97056712980959,
+            "sdcor": 1.72353332715372
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 2.85756392834406,
+            "sdcor": 1.69043305940935
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -1.93526613417439,
+            "sdcor": -0.664236954547553
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.130931444146088,
+            "sdcor": 0.361844502716413
+          }
+        ],
+        "period": {
+          "estimate": 0.0153674594882008,
+          "ci": [-0.427840430096878, 0.45857534907328],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.0153674594882008,
+            "ci": [-0.427840430096878, 0.45857534907328]
+          },
+          "se": 0.226126474278101,
+          "df": null,
+          "statistic": 0.0679595767689771,
+          "p": 0.945817812919136
+        }
+      }
+    },
+    "e1_rt": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 7.5710893078186,
+        "ci": [1.40283060211447, 13.7393480135227],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 7.5710893078186,
+          "ci": [1.40283060211447, 13.7393480135227]
+        },
+        "se": 3.14701136720145,
+        "df": 32493.0744531355,
+        "statistic": 2.40580297444282,
+        "p": 0.0161425149555944,
+        "pass": true,
+        "n": 32600,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 31604.4411232358,
+            "sdcor": 177.776379542491
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 239.010374553216,
+            "sdcor": 15.4599603671295
+          },
+          {
+            "grp": "Residual",
+            "vcov": 80688.8999119355,
+            "sdcor": 284.057916474679
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 8.03388508531945,
+        "ci": [1.86275837710688, 14.205011793532],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 8.03388508531945,
+          "ci": [1.86275837710688, 14.205011793532]
+        },
+        "se": 3.14847460257547,
+        "df": 32492.079134476,
+        "statistic": 2.55167536646086,
+        "p": 0.0107251731406025,
+        "pass": true,
+        "n": 32600,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 31597.2914727355,
+            "sdcor": 177.756269854921
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 237.768116576591,
+            "sdcor": 15.419731404165
+          },
+          {
+            "grp": "Residual",
+            "vcov": 80652.5613772462,
+            "sdcor": 283.993946022175
+          }
+        ],
+        "period": {
+          "estimate": 12.4614774665071,
+          "ci": [6.29035087654745, 18.6326040564667],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 12.4614774665071,
+            "ci": [6.29035087654745, 18.6326040564667]
+          },
+          "se": 3.1484745422525,
+          "df": 32492.0816344485,
+          "statistic": 3.95794131388841,
+          "p": 7.57592316555488e-05
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": -4.42125380614766,
+          "ci": [-13.914453231231, 5.07194561893572],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -4.42125380614766,
+            "ci": [-13.914453231231, 5.07194561893572]
+          },
+          "se": 4.84321013382519,
+          "df": 16847.9964729309,
+          "statistic": -0.912876725143398,
+          "p": 0.361320442283395,
+          "pass": true,
+          "n": 16904,
+          "participants": 55,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 47459.9846256209,
+              "sdcor": 217.853126270019
+            },
+            {
+              "grp": "Residual",
+              "vcov": 99103.7396148998,
+              "sdcor": 314.807464357025
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 20.4857777517285,
+          "ci": [12.7698119427079, 28.2017435607491],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 20.4857777517285,
+            "ci": [12.7698119427079, 28.2017435607491]
+          },
+          "se": 3.93648500641325,
+          "df": 15644.1837257592,
+          "statistic": 5.20407869415314,
+          "p": 1.97425533916466e-07,
+          "pass": true,
+          "n": 15696,
+          "participants": 51,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 14477.1288013326,
+              "sdcor": 120.320940826327
+            },
+            {
+              "grp": "Residual",
+              "vcov": 60781.2586551032,
+              "sdcor": 246.538554094696
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 7.90160922570555,
+        "ci": [-22.5703154070841, 38.3735338584952],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 7.90160922570555,
+          "ci": [-22.5703154070841, 38.3735338584952]
+        },
+        "se": 15.3653990797044,
+        "df": 103.491638837304,
+        "statistic": 0.514246924841836,
+        "p": 0.608175741984977,
+        "pass": true,
+        "n": 32600,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 30411.4445428315,
+            "sdcor": 174.388774130767
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 24014.6161889828,
+            "sdcor": 154.966500215314
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -4290.63119410564,
+            "sdcor": -0.15876868073492
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 280.328586737589,
+            "sdcor": 16.7430160585717
+          },
+          {
+            "grp": "Residual",
+            "vcov": 75075.8706153315,
+            "sdcor": 273.999763896489
+          }
+        ],
+        "period": {
+          "estimate": 14.7571659906299,
+          "ci": [-15.0283265931926, 44.5426585744525],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 14.7571659906299,
+            "ci": [-15.0283265931926, 44.5426585744525]
+          },
+          "se": 14.9729774770365,
+          "df": 82.0974556231942,
+          "statistic": 0.985586601813998,
+          "p": 0.327231816183914
+        }
+      }
+    },
+    "e2_rt": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 7.45457748976935,
+        "ci": [1.287385793331, 13.6217691862077],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 7.45457748976935,
+          "ci": [1.287385793331, 13.6217691862077]
+        },
+        "se": 3.14642362726839,
+        "df": 23719.0382579236,
+        "statistic": 2.36922244835834,
+        "p": 0.0178334891335436,
+        "pass": true,
+        "n": 23797,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 12082.3025680164,
+            "sdcor": 109.919527691927
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 58894.0523109838,
+            "sdcor": 242.680968168053
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 7.79831178216974,
+        "ci": [1.63777167119866, 13.9588518931408],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 7.79831178216974,
+          "ci": [1.63777167119866, 13.9588518931408]
+        },
+        "se": 3.14303006527615,
+        "df": 23718.0391937724,
+        "statistic": 2.48114450711898,
+        "p": 0.013103003800846,
+        "pass": true,
+        "n": 23797,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 12085.2991181402,
+            "sdcor": 109.933157501002
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 58754.7941881074,
+            "sdcor": 242.393882324013
+          }
+        ],
+        "period": {
+          "estimate": 23.7713676638295,
+          "ci": [17.6108274910532, 29.9319078366058],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 23.7713676638295,
+            "ci": [17.6108274910532, 29.9319078366058]
+          },
+          "se": 3.14303009680193,
+          "df": 23718.0382374021,
+          "statistic": 7.56320077495189,
+          "p": 4.07534306809285e-14
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": -15.972494438955,
+          "ci": [-24.4039545926513, -7.54103428525863],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -15.972494438955,
+            "ci": [-24.4039545926513, -7.54103428525863]
+          },
+          "se": 4.30141161476573,
+          "df": 12030.0026435035,
+          "statistic": -3.71331457424934,
+          "p": 0.000205486596359882,
+          "pass": true,
+          "n": 12070,
+          "participants": 39,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 13474.3538776615,
+              "sdcor": 116.079084583148
+            },
+            {
+              "grp": "Residual",
+              "vcov": 55829.494618512,
+              "sdcor": 236.282658310998
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 31.5690995391089,
+          "ci": [22.5715161808783, 40.5666828973394],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 31.5690995391089,
+            "ci": [22.5715161808783, 40.5666828973394]
+          },
+          "se": 4.5902127174641,
+          "df": 11688.0395435612,
+          "statistic": 6.8774807361323,
+          "p": 6.40261659475436e-12,
+          "pass": true,
+          "n": 11727,
+          "participants": 38,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 10697.7251376019,
+              "sdcor": 103.429807780938
+            },
+            {
+              "grp": "Residual",
+              "vcov": 61765.6923778667,
+              "sdcor": 248.527045566205
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 7.81338228204632,
+        "ci": [-14.8691091789935, 30.4958737430862],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 7.81338228204632,
+          "ci": [-14.8691091789935, 30.4958737430862]
+        },
+        "se": 11.386191810143,
+        "df": 74.9930953993586,
+        "statistic": 0.686215585713744,
+        "p": 0.494693370104877,
+        "pass": true,
+        "n": 23797,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 15183.2906894035,
+            "sdcor": 123.220496222842
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 9249.66704287812,
+            "sdcor": 96.175189331127
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -5402.78146974322,
+            "sdcor": -0.455901895972781
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 56496.6885381769,
+            "sdcor": 237.690320665729
+          }
+        ],
+        "period": {
+          "estimate": 24.549884169404,
+          "ci": [1.92340519268689, 47.1763631461211],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 24.549884169404,
+            "ci": [1.92340519268689, 47.1763631461211]
+          },
+          "se": 11.3580696659926,
+          "df": 74.9911171791133,
+          "statistic": 2.16144863443735,
+          "p": 0.0338523558295496
+        }
+      }
+    },
+    "e1_mood": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.476100628930818,
+        "ci": [0.440042437392065, 0.51215882046957],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.476100628930818,
+          "ci": [-0.51215882046957, -0.440042437392065]
+        },
+        "se": 0.0183938134712676,
+        "df": 6253.00001137975,
+        "statistic": 25.8837369246198,
+        "p": 2.02723774639413e-140,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.533539844978702,
+            "sdcor": 0.730438118514294
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.537948474685097,
+            "sdcor": 0.733449708354361
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.476280451574574,
+        "ci": [0.440193865731822, 0.512367037417325],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.476280451574574,
+          "ci": [-0.512367037417325, -0.440193865731822]
+        },
+        "se": 0.0184082972530139,
+        "df": 6251.99998904747,
+        "statistic": 25.8731399774955,
+        "p": 2.60453698520872e-140,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.533538275409091,
+            "sdcor": 0.730437044110641
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.538028755898302,
+            "sdcor": 0.733504434818428
+          }
+        ],
+        "period": {
+          "estimate": -0.00476530005941788,
+          "ci": [-0.0408518859021703, 0.0313212857833345],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.00476530005941788,
+            "ci": [-0.0408518859021703, 0.0313212857833345]
+          },
+          "se": 0.0184082972530139,
+          "df": 6251.99998842467,
+          "statistic": -0.258866966016517,
+          "p": 0.795746408980154
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.471515151515158,
+          "ci": [0.424611869023867, 0.518418434006449],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.471515151515158,
+            "ci": [-0.518418434006449, -0.424611869023867]
+          },
+          "se": 0.0239217572102386,
+          "df": 3244.00001258379,
+          "statistic": 19.7107238975466,
+          "p": 8.86783439278782e-82,
+          "pass": true,
+          "n": 3300,
+          "participants": 55,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 0.544671655054204,
+              "sdcor": 0.738018736248751
+            },
+            {
+              "grp": "Residual",
+              "vcov": 0.472106636121123,
+              "sdcor": 0.687100164547443
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.481045751633993,
+          "ci": [0.425717793872268, 0.536373709395719],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.481045751633993,
+            "ci": [-0.536373709395719, -0.425717793872268]
+          },
+          "se": 0.0282177098065481,
+          "df": 3008.00000407165,
+          "statistic": 17.0476539354857,
+          "p": 2.79504183596035e-62,
+          "pass": true,
+          "n": 3060,
+          "participants": 51,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 0.531948253289892,
+              "sdcor": 0.729347827370379
+            },
+            {
+              "grp": "Residual",
+              "vcov": 0.60912294724582,
+              "sdcor": 0.78046329013338
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.476298693315531,
+        "ci": [0.331570159100872, 0.62102722753019],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.476298693315531,
+          "ci": [-0.62102722753019, -0.331570159100872]
+        },
+        "se": 0.0729832753324175,
+        "df": 104.002416349378,
+        "statistic": 6.52613480480465,
+        "p": 2.50895610869078e-09,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.688643433365415,
+            "sdcor": 0.829845427393207
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 0.536874345245753,
+            "sdcor": 0.732717097688974
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -0.287091735022589,
+            "sdcor": -0.472157789453127
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.404066370760082,
+            "sdcor": 0.63566215142958
+          }
+        ],
+        "period": {
+          "estimate": -0.00524870620317731,
+          "ci": [-0.149895045346747, 0.139397632940393],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.00524870620317731,
+            "ci": [-0.149895045346747, 0.139397632940393]
+          },
+          "se": 0.0729418056414579,
+          "df": 103.999920150226,
+          "statistic": -0.0719574482290318,
+          "p": 0.942773972361258
+        }
+      }
+    },
+    "e2_mood": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.415151515151515,
+        "ci": [0.376885415476498, 0.453417614826533],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.415151515151515,
+          "ci": [-0.453417614826533, -0.376885415476498]
+        },
+        "se": 0.0195186762446623,
+        "df": 4541.99999409274,
+        "statistic": 21.2694503432345,
+        "p": 8.88180143245942e-96,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.303907670191224,
+            "sdcor": 0.55127821487088
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00591220103764081,
+            "sdcor": 0.0768908384506295
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.440030424307253,
+            "sdcor": 0.663347890859128
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.41412505623032,
+        "ci": [0.375920649462156, 0.452329462998484],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.41412505623032,
+          "ci": [-0.452329462998484, -0.375920649462156]
+        },
+        "se": 0.0194872069374413,
+        "df": 4541.00000153563,
+        "statistic": 21.2511242662822,
+        "p": 1.26964945172982e-95,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.303932575984481,
+            "sdcor": 0.551300803540573
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00591225061360705,
+            "sdcor": 0.0768911608288433
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.438538698014011,
+            "sdcor": 0.662222544175303
+          }
+        ],
+        "period": {
+          "estimate": 0.0790373369320738,
+          "ci": [0.0408329301639086, 0.117241743700239],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.0790373369320738,
+            "ci": [0.0408329301639086, 0.117241743700239]
+          },
+          "se": 0.0194872069374413,
+          "df": 4541.00000104695,
+          "statistic": 4.05585762935669,
+          "p": 5.07884671707939e-05
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.493162393162389,
+          "ci": [0.437581936763367, 0.548742849561412],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.493162393162389,
+            "ci": [-0.548742849561412, -0.437581936763367]
+          },
+          "se": 0.0283429737149572,
+          "df": 2299.9999931181,
+          "statistic": 17.3998112591177,
+          "p": 8.4296351606546e-64,
+          "pass": true,
+          "n": 2340,
+          "participants": 39,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 0.431273745585923,
+              "sdcor": 0.656714356159452
+            },
+            {
+              "grp": "Residual",
+              "vcov": 0.46994463301895,
+              "sdcor": 0.685525078329707
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.335087719298245,
+          "ci": [0.282731067593507, 0.387444371002984],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.335087719298245,
+            "ci": [-0.387444371002984, -0.282731067593507]
+          },
+          "se": 0.0266986406573424,
+          "df": 2240.99999994514,
+          "statistic": 12.5507408260537,
+          "p": 5.7361659979038e-35,
+          "pass": true,
+          "n": 2280,
+          "participants": 38,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 0.173149210187452,
+              "sdcor": 0.416112016393966
+            },
+            {
+              "grp": "Residual",
+              "vcov": 0.406305925381441,
+              "sdcor": 0.637421309167995
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.414201516187272,
+        "ci": [0.257764583040958, 0.570638449333586],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.414201516187272,
+          "ci": [-0.570638449333586, -0.257764583040958]
+        },
+        "se": 0.0785285739628439,
+        "df": 75.0002397249354,
+        "statistic": 5.27453250817025,
+        "p": 1.24309965151769e-06,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.456973149647824,
+            "sdcor": 0.675997891748062
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 0.453005112603086,
+            "sdcor": 0.673056544877981
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -0.264421639521171,
+            "sdcor": -0.581165868405629
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00591227603093843,
+            "sdcor": 0.0768913261098964
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.32630990228544,
+            "sdcor": 0.571235417569184
+          }
+        ],
+        "period": {
+          "estimate": 0.0731499202414259,
+          "ci": [-0.0828407576147428, 0.229140598097595],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.0731499202414259,
+            "ci": [-0.0828407576147428, 0.229140598097595]
+          },
+          "se": 0.0783076053854873,
+          "df": 75.1785213299766,
+          "statistic": 0.934135578291898,
+          "p": 0.353224690392924
+        }
+      }
+    },
+    "e1_arousal": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.185220125786172,
+        "ci": [0.145658173108089, 0.224782078464255],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.185220125786172,
+          "ci": [-0.224782078464255, -0.145658173108089]
+        },
+        "se": 0.0201811335251664,
+        "df": 6253.00000345286,
+        "statistic": 9.17788515472622,
+        "p": 5.86260946600132e-20,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.675093084640692,
+            "sdcor": 0.821640483813141
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.647572259073343,
+            "sdcor": 0.804718745322453
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.187801544860364,
+        "ci": [0.148244568139686, 0.227358521581043],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.187801544860364,
+          "ci": [-0.227358521581043, -0.148244568139686]
+        },
+        "se": 0.0201785945912986,
+        "df": 6251.99999686058,
+        "statistic": 9.30696853096739,
+        "p": 1.7828434865745e-20,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.675111113399669,
+            "sdcor": 0.821651454936745
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 2.72595396972646e-14,
+            "sdcor": 1.65104632573603e-07
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.646487423491898,
+            "sdcor": 0.80404441636759
+          }
+        ],
+        "period": {
+          "estimate": -0.0684076054664288,
+          "ci": [-0.107964582187106, -0.028850628745752],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.0684076054664288,
+            "ci": [-0.107964582187106, -0.028850628745752]
+          },
+          "se": 0.0201785945912986,
+          "df": 6251.99999847733,
+          "statistic": -3.39010752988356,
+          "p": 0.000702976532351826
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.119393939393935,
+          "ci": [0.0669499477571828, 0.171837931030688],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.119393939393935,
+            "ci": [-0.171837931030688, -0.0669499477571828]
+          },
+          "se": 0.0267476468263141,
+          "df": 3244.00002444552,
+          "statistic": 4.46371750641169,
+          "p": 8.32919580003031e-06,
+          "pass": true,
+          "n": 3300,
+          "participants": 55,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 0.693651601412832,
+              "sdcor": 0.832857491659186
+            },
+            {
+              "grp": "Residual",
+              "vcov": 0.590235203864816,
+              "sdcor": 0.768267664206177
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.256209150326806,
+          "ci": [0.196595067680945, 0.315823232972667],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.256209150326806,
+            "ci": [-0.315823232972667, -0.196595067680945]
+          },
+          "se": 0.0304036684623044,
+          "df": 3008.00000145601,
+          "statistic": 8.42691567448394,
+          "p": 5.42426170143218e-17,
+          "pass": true,
+          "n": 3060,
+          "participants": 51,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 0.659965790404015,
+              "sdcor": 0.812382785639882
+            },
+            {
+              "grp": "Residual",
+              "vcov": 0.707153037813778,
+              "sdcor": 0.840923919159027
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.188059844688063,
+        "ci": [0.0578974051235439, 0.318222284252582],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.188059844688063,
+          "ci": [-0.318222284252582, -0.0578974051235439]
+        },
+        "se": 0.0656380359943895,
+        "df": 104.016905369948,
+        "statistic": 2.86510468875299,
+        "p": 0.00504466276896744,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.854487645009302,
+            "sdcor": 0.924385009078631
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 0.419932647374689,
+            "sdcor": 0.64802210407878
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -0.282613183290144,
+            "sdcor": -0.471791055607067
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 5.6439388323405e-13,
+            "sdcor": 7.51261527854348e-07
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.541699198073197,
+            "sdcor": 0.736002172600867
+          }
+        ],
+        "period": {
+          "estimate": -0.0752525509076251,
+          "ci": [-0.204314049346221, 0.0538089475309704],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.0752525509076251,
+            "ci": [-0.204314049346221, 0.0538089475309704]
+          },
+          "se": 0.0650827313136579,
+          "df": 104.000005644835,
+          "statistic": -1.15625987706255,
+          "p": 0.250224080162833
+        }
+      }
+    },
+    "e2_arousal": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "estimate": 0.200865800865793,
+        "ci": [0.156599501436058, 0.245132100295527],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.200865800865793,
+          "ci": [-0.245132100295527, -0.156599501436058]
+        },
+        "se": 0.0225792431017748,
+        "df": 4542.00000791226,
+        "statistic": 8.89603783264126,
+        "p": 8.20775689550881e-19,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.523223143814616,
+            "sdcor": 0.723341650822497
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0352358908288082,
+            "sdcor": 0.187712255403871
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.588844663001647,
+            "sdcor": 0.767362145926972
+          }
+        ],
+        "period": null
+      },
+      "alternative": {
+        "estimate": 0.200607287449395,
+        "ci": [0.156336165311291, 0.2448784095875],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.200607287449395,
+          "ci": [-0.2448784095875, -0.156336165311291]
+        },
+        "se": 0.0225817017312681,
+        "df": 4541.00001621011,
+        "statistic": 8.88362134247932,
+        "p": 9.16129550937437e-19,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.523222817746032,
+            "sdcor": 0.723341425432024
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0352357097059061,
+            "sdcor": 0.187711772954991
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.588873569660646,
+            "sdcor": 0.767380980778548
+          }
+        ],
+        "period": {
+          "estimate": 0.0199055330634278,
+          "ci": [-0.0243655890746759, 0.0641766552015315],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.0199055330634278,
+            "ci": [-0.0243655890746759, 0.0641766552015315]
+          },
+          "se": 0.0225817017312681,
+          "df": 4541.00001648032,
+          "statistic": 0.881489504215055,
+          "p": 0.378099586368005
+        }
+      },
+      "by_sequence": {
+        "absent_first": {
+          "estimate": 0.220512820512826,
+          "ci": [0.156036574462643, 0.284989066563009],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.220512820512826,
+            "ci": [-0.284989066563009, -0.156036574462643]
+          },
+          "se": 0.0328793368288524,
+          "df": 2300.00000593676,
+          "statistic": 6.7067295688069,
+          "p": 2.49674973069404e-11,
+          "pass": true,
+          "n": 2340,
+          "participants": 39,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 0.596148360721337,
+              "sdcor": 0.772106443906109
+            },
+            {
+              "grp": "Residual",
+              "vcov": 0.6324147123285,
+              "sdcor": 0.795245064321998
+            }
+          ],
+          "period": null
+        },
+        "music_first": {
+          "estimate": 0.180701754385964,
+          "ci": [0.120109235143921, 0.241294273628008],
+          "ci_level": 95,
+          "raw": {
+            "estimate": -0.180701754385964,
+            "ci": [-0.241294273628008, -0.120109235143921]
+          },
+          "se": 0.0308984215967459,
+          "df": 2241.00000144496,
+          "statistic": 5.84825195099917,
+          "p": 5.6951575249438e-09,
+          "pass": true,
+          "n": 2280,
+          "participants": 38,
+          "optimizer": "bobyqa",
+          "attempts": {
+            "bobyqa": {
+              "pass": true,
+              "code": 0,
+              "warning": false,
+              "convergence_messages": 0
+            }
+          },
+          "singular": false,
+          "variance": [
+            {
+              "grp": "ID",
+              "var1": "(Intercept)",
+              "vcov": 0.448325549307233,
+              "sdcor": 0.669571168216817
+            },
+            {
+              "grp": "Residual",
+              "vcov": 0.544186100587045,
+              "sdcor": 0.737689704812969
+            }
+          ],
+          "period": null
+        }
+      },
+      "slope_and_period": {
+        "estimate": 0.200618000940815,
+        "ci": [0.0690695684953394, 0.33216643338629],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.200618000940815,
+          "ci": [-0.33216643338629, -0.0690695684953394]
+        },
+        "se": 0.0660349832295188,
+        "df": 74.9999960190557,
+        "statistic": 3.03805636239088,
+        "p": 0.0032755298618825,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.609774006988718,
+            "sdcor": 0.780880276987912
+          },
+          {
+            "grp": "ID",
+            "var1": "absent",
+            "vcov": 0.301431297706564,
+            "sdcor": 0.549027592846265
+          },
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "var2": "absent",
+            "vcov": -0.160664844428807,
+            "sdcor": -0.374750509866858
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0352354713912536,
+            "sdcor": 0.187711138165143
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.514196152403829,
+            "sdcor": 0.717074718843043
+          }
+        ],
+        "period": {
+          "estimate": 0.0190805942289249,
+          "ci": [-0.112457095672825, 0.150618284130674],
+          "ci_level": 95,
+          "raw": {
+            "estimate": 0.0190805942289249,
+            "ci": [-0.112457095672825, 0.150618284130674]
+          },
+          "se": 0.0660298311779194,
+          "df": 75.0166669698591,
+          "statistic": 0.288969302034283,
+          "p": 0.773401924633072
+        }
+      }
+    }
+  },
+  "sequence_note": "The sequence intercept is constant within each sequence and omitted there."
+}

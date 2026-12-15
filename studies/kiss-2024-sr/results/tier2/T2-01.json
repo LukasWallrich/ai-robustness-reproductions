@@ -1,0 +1,1322 @@
+{
+  "id": "T2-01",
+  "status": "confirmed",
+  "trigger": "The independent reconstructions used different methods for binary outcomes.",
+  "question": "Do estimator choices reproduce the divergence on the same timed design?",
+  "finding": "Changing the estimation method on the timed design reproduces the two binary reconstructions on their respective scales.",
+  "direction": "Absent minus music",
+  "fits": {
+    "e1_mw": {
+      "n": 6360,
+      "without_time": {
+        "estimate": 0.407917046367294,
+        "ci": [
+          0.28294070976107,
+          0.532893382973518
+        ]
+      },
+      "with_time": {
+        "estimate": 0.420678698659889,
+        "ci": [0.293616109260036, 0.547741288059742],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.420678698659889,
+          "ci": [0.293616109260036, 0.547741288059742]
+        },
+        "se": 0.0648278517346189,
+        "df": null,
+        "statistic": 6.48916611307731,
+        "p": 8.63127606061405e-11,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.29583738527599,
+            "sdcor": 1.51520209387263
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00679302171839852,
+            "sdcor": 0.0824197896041874
+          }
+        ],
+        "period": null
+      },
+      "centred_trial_units": {
+        "pass": false,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "Nelder_Mead",
+        "attempts": {
+          "bobyqa": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          },
+          "nloptwrap": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          },
+          "Nelder_Mead": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.29584578094023,
+            "sdcor": 1.51520486434681
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00679286033909264,
+            "sdcor": 0.0824188105901355
+          }
+        ],
+        "period": null
+      },
+      "time_sd": 48.88590125668,
+      "gaussian": {
+        "estimate": 0.0637563745305586,
+        "ci": [0.0445315312395294, 0.0829812178215878],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.0637563745305586,
+          "ci": [0.0445315312395294, 0.0829812178215878]
+        },
+        "se": 0.00980687481732618,
+        "df": 6252.00005158836,
+        "statistic": 6.50119183921036,
+        "p": 8.58449274369329e-11,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.0503530355416246,
+            "sdcor": 0.224394820665773
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00025789217286377,
+            "sdcor": 0.0160590215412948
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.15291785927331,
+            "sdcor": 0.39104713177993
+          }
+        ],
+        "period": null
+      },
+      "pql": {
+        "estimate": 0.414643042297619,
+        "se": 0.0607088744445772,
+        "df": 6252,
+        "statistic": 6.8300235524241,
+        "p": 9.29212853782041e-12,
+        "ci": [0.295632794964632, 0.533653289630606],
+        "ci_level": 95
+      },
+      "gaussian_minus_anchor": {
+        "estimate": 1.08496545081493e-12,
+        "se": 5.80241192940645e-09,
+        "df": -0.00388698756432859,
+        "statistic": -3.8464374361169e-06,
+        "p": 2.18447854850956e-15
+      },
+      "pql_minus_recode": {
+        "estimate": -1.2380541036805e-11,
+        "se": 5.77156378245292e-13,
+        "df": 0,
+        "statistic": -2.75901079760388e-10,
+        "p": 1.47204076301785e-20
+      }
+    },
+    "e2_mw": {
+      "n": 4620,
+      "without_time": {
+        "estimate": 0.740324798921245,
+        "ci": [
+          0.58303744486928,
+          0.89761215297321
+        ]
+      },
+      "with_time": {
+        "estimate": 0.748718478924964,
+        "ci": [0.590373897417619, 0.907063060432309],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.748718478924964,
+          "ci": [0.590373897417619, 0.907063060432309]
+        },
+        "se": 0.0807880517894617,
+        "df": null,
+        "statistic": 9.26768825761719,
+        "p": 1.90223938015823e-20,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.51771294838906,
+            "sdcor": 1.5867302695761
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          }
+        ],
+        "period": null
+      },
+      "centred_trial_units": {
+        "estimate": 0.748719810216322,
+        "ci": [0.590375218001812, 0.907064402430831],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.748719810216322,
+          "ci": [0.590375218001812, 0.907064402430831]
+        },
+        "se": 0.0807880572523008,
+        "df": null,
+        "statistic": 9.26770410975564,
+        "p": 1.90195675580536e-20,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.51771807931597,
+            "sdcor": 1.5867318863992
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          }
+        ],
+        "period": null
+      },
+      "time_sd": 48.8539692693214,
+      "gaussian": {
+        "estimate": 0.101993258161822,
+        "ci": [0.0806112912421806, 0.123375225081462],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 0.101993258161822,
+          "ci": [0.0806112912421806, 0.123375225081462]
+        },
+        "se": 0.0109064594726399,
+        "df": 4541.000028731,
+        "statistic": 9.35163775354257,
+        "p": 1.32033224795951e-20,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.0455467171787452,
+            "sdcor": 0.213416768738413
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.137387433736133,
+            "sdcor": 0.370658108957746
+          }
+        ],
+        "period": null
+      },
+      "pql": {
+        "estimate": 0.737751543175285,
+        "se": 0.0763398037936293,
+        "df": 4541,
+        "statistic": 9.66404819653011,
+        "p": 6.95295396302637e-22,
+        "ci": [0.58808838590002, 0.88741470045055],
+        "ci_level": 95
+      },
+      "gaussian_minus_anchor": {
+        "estimate": 1.13797860024079e-15,
+        "se": 2.08010345059684e-12,
+        "df": 9.74450813373551e-08,
+        "statistic": -1.78346049040101e-09,
+        "p": 2.18344730114278e-28
+      },
+      "pql_minus_recode": {
+        "estimate": 1.57552849655573e-08,
+        "se": 7.81629275192763e-10,
+        "df": 0,
+        "statistic": 1.0753010570852e-07,
+        "p": -7.15087363408801e-28
+      }
+    },
+    "e1_tf": {
+      "n": 6360,
+      "without_time": {
+        "estimate": -0.194433406845692,
+        "ci": [
+          -0.308545875716057,
+          -0.0803209379753264
+        ]
+      },
+      "with_time": {
+        "estimate": -0.201077300467827,
+        "ci": [-0.317061705986334, -0.0850928949493195],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.201077300467827,
+          "ci": [-0.317061705986334, -0.0850928949493195]
+        },
+        "se": 0.0591757171012792,
+        "df": null,
+        "statistic": -3.39796981460627,
+        "p": 0.000678879102264549,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.90116068532274,
+            "sdcor": 1.37882583574676
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00170785456303838,
+            "sdcor": 0.0413261970551172
+          }
+        ],
+        "period": null
+      },
+      "centred_trial_units": {
+        "pass": false,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "Nelder_Mead",
+        "attempts": {
+          "bobyqa": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          },
+          "nloptwrap": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 2
+          },
+          "Nelder_Mead": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.90115804090525,
+            "sdcor": 1.37882487680824
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00170717996367345,
+            "sdcor": 0.041318034363622
+          }
+        ],
+        "period": null
+      },
+      "time_sd": 48.88590125668,
+      "gaussian": {
+        "estimate": -0.0360709637814957,
+        "ci": [-0.0569684118374948, -0.0151735157254965],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.0360709637814957,
+          "ci": [-0.0569684118374948, -0.0151735157254965]
+        },
+        "se": 0.0106600950647116,
+        "df": 6252.00001912143,
+        "statistic": -3.38373753353312,
+        "p": 0.000719458340990287,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.0636623801176573,
+            "sdcor": 0.252314050575186
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00159834515991861,
+            "sdcor": 0.0399793091475904
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.180683752530263,
+            "sdcor": 0.425069115003976
+          }
+        ],
+        "period": null
+      },
+      "pql": {
+        "estimate": -0.197935353390858,
+        "se": 0.0573307092294431,
+        "df": 6252,
+        "statistic": -3.45251883416793,
+        "p": 0.000559058181752868,
+        "ci": [-0.310323236506702, -0.0855474702750136],
+        "ci_level": 95
+      },
+      "gaussian_minus_anchor": {
+        "estimate": 6.84174938925253e-15,
+        "se": 5.41861781139241e-11,
+        "df": -3.31623568854411e-05,
+        "statistic": 1.72004699372508e-08,
+        "p": 4.50089220451269e-11
+      },
+      "pql_minus_recode": {
+        "estimate": -8.57564019796087e-13,
+        "se": -5.56873991364171e-13,
+        "df": 0,
+        "statistic": -6.79301059847148e-11,
+        "p": -6.71320637968265e-14
+      }
+    },
+    "e2_tf": {
+      "n": 4620,
+      "without_time": {
+        "estimate": -0.40611583232434,
+        "ci": [
+          -0.542717024250643,
+          -0.269514640398038
+        ]
+      },
+      "with_time": {
+        "estimate": -0.414696524136814,
+        "ci": [-0.552890447819846, -0.276502600453782],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.414696524136814,
+          "ci": [-0.552890447819846, -0.276502600453782]
+        },
+        "se": 0.0705071039199142,
+        "df": null,
+        "statistic": -5.88162753937318,
+        "p": 4.06251724087338e-09,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.33242943619977,
+            "sdcor": 1.52722933320434
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0917464959781904,
+            "sdcor": 0.302896840488953
+          }
+        ],
+        "period": null
+      },
+      "centred_trial_units": {
+        "pass": false,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "Nelder_Mead",
+        "attempts": {
+          "bobyqa": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 2
+          },
+          "nloptwrap": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          },
+          "Nelder_Mead": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 2.33243158706775,
+            "sdcor": 1.52723003737739
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0917463529794624,
+            "sdcor": 0.302896604436997
+          }
+        ],
+        "period": null
+      },
+      "time_sd": 48.8539692693214,
+      "gaussian": {
+        "estimate": -0.0728761437572169,
+        "ci": [-0.0971313065179615, -0.0486209809964723],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.0728761437572169,
+          "ci": [-0.0971313065179615, -0.0486209809964723]
+        },
+        "se": 0.0123720119223133,
+        "df": 4541.00002616464,
+        "statistic": -5.89040361542027,
+        "p": 4.13065025107176e-09,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.0663045252034196,
+            "sdcor": 0.257496650858646
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00629875419545185,
+            "sdcor": 0.0793646911129367
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.176790975129666,
+            "sdcor": 0.42046518896297
+          }
+        ],
+        "period": null
+      },
+      "pql": {
+        "estimate": -0.40835930926777,
+        "se": 0.0675325737096424,
+        "df": 4541,
+        "statistic": -6.04684949552669,
+        "p": 1.595564711459e-09,
+        "ci": [-0.540756010569656, -0.275962607965885],
+        "ci_level": 95
+      },
+      "gaussian_minus_anchor": {
+        "estimate": 1.53071999520193e-14,
+        "se": 8.30872402129978e-11,
+        "df": -3.26979670717265e-05,
+        "statistic": 3.95596684299448e-08,
+        "p": 9.83421908698238e-16
+      },
+      "pql_minus_recode": {
+        "estimate": -4.77703987478151e-11,
+        "se": -1.93575711016081e-11,
+        "df": 0,
+        "statistic": -2.42669173644572e-09,
+        "p": -2.35410039542972e-17
+      }
+    },
+    "e1_ed": {
+      "n": 6360,
+      "without_time": {
+        "estimate": -0.440674381137098,
+        "ci": [
+          -0.590974562605029,
+          -0.290374199669167
+        ]
+      },
+      "with_time": {
+        "estimate": -0.441196002308723,
+        "ci": [-0.591545862756569, -0.290846141860878],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.441196002308723,
+          "ci": [-0.591545862756569, -0.290846141860878]
+        },
+        "se": 0.0767091124733906,
+        "df": null,
+        "statistic": -5.7515461733672,
+        "p": 8.84309211327937e-09,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.71512246239439,
+            "sdcor": 1.30962684089568
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          }
+        ],
+        "period": null
+      },
+      "centred_trial_units": {
+        "estimate": -0.441198134404183,
+        "ci": [-0.59154800559746, -0.290848263210906],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.441198134404183,
+          "ci": [-0.59154800559746, -0.290848263210906]
+        },
+        "se": 0.0767091179557536,
+        "df": null,
+        "statistic": -5.75157355685761,
+        "p": 8.84165958765493e-09,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.71513244927006,
+            "sdcor": 1.30963065376085
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          }
+        ],
+        "period": null
+      },
+      "time_sd": 48.88590125668,
+      "gaussian": {
+        "estimate": -0.0474928441332369,
+        "ci": [-0.0636823283459824, -0.0313033599204914],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.0474928441332369,
+          "ci": [-0.0636823283459824, -0.0313033599204914]
+        },
+        "se": 0.00825849358707614,
+        "df": 6252.00005875258,
+        "statistic": -5.7507877959195,
+        "p": 9.30275246474923e-09,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.0203360915266772,
+            "sdcor": 0.14260466867069
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 8.86809077478754e-16,
+            "sdcor": 2.97793397757364e-08
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.108442274510548,
+            "sdcor": 0.329305746245868
+          }
+        ],
+        "period": null
+      },
+      "pql": {
+        "estimate": -0.435611107394987,
+        "se": 0.0709662414650506,
+        "df": 6252,
+        "statistic": -6.13828629503391,
+        "p": 8.85314950701209e-10,
+        "ci": [-0.574729317480705, -0.296492897309269],
+        "ci_level": 95
+      },
+      "gaussian_minus_anchor": {
+        "estimate": -9.13852327144582e-15,
+        "se": 5.13979241112406e-11,
+        "df": -4.19349171352223e-05,
+        "statistic": 3.57897498304283e-08,
+        "p": 1.96200905424958e-15
+      },
+      "pql_minus_recode": {
+        "estimate": 2.501265861099e-11,
+        "se": 5.70506281105665e-11,
+        "df": 0,
+        "statistic": 5.26609156281665e-09,
+        "p": 2.89612093496033e-17
+      }
+    },
+    "e2_ed": {
+      "n": 4620,
+      "without_time": {
+        "estimate": -0.273485968701854,
+        "ci": [
+          -0.434044612002641,
+          -0.112927325401067
+        ]
+      },
+      "with_time": {
+        "estimate": -0.27402316674952,
+        "ci": [-0.434726189659688, -0.113320143839351],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.27402316674952,
+          "ci": [-0.434726189659688, -0.113320143839351]
+        },
+        "se": 0.0819913382194738,
+        "df": null,
+        "statistic": -3.34209896679594,
+        "p": 0.000831474091278393,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.49999353549586,
+            "sdcor": 1.22474223226598
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.144621771160211,
+            "sdcor": 0.38029169220509
+          }
+        ],
+        "period": null
+      },
+      "centred_trial_units": {
+        "pass": false,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "Nelder_Mead",
+        "attempts": {
+          "bobyqa": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          },
+          "nloptwrap": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          },
+          "Nelder_Mead": {
+            "pass": false,
+            "code": 0,
+            "warning": true,
+            "convergence_messages": 1
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 1.49999372128889,
+            "sdcor": 1.22474230811583
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.14462577298156,
+            "sdcor": 0.380296953684302
+          }
+        ],
+        "period": null
+      },
+      "time_sd": 48.8539692693214,
+      "gaussian": {
+        "estimate": -0.0355614135797267,
+        "ci": [-0.0563820524146752, -0.0147407747447781],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.0355614135797267,
+          "ci": [-0.0563820524146752, -0.0147407747447781]
+        },
+        "se": 0.0106201386664644,
+        "df": 4541.00006643978,
+        "statistic": -3.3484886305694,
+        "p": 0.000819153944532884,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.0237768588938112,
+            "sdcor": 0.154197467209456
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00385783342725181,
+            "sdcor": 0.0621114597095561
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.130268618153382,
+            "sdcor": 0.36092744167406
+          }
+        ],
+        "period": null
+      },
+      "pql": {
+        "estimate": -0.270373451173804,
+        "se": 0.0764030960175933,
+        "df": 4541,
+        "statistic": -3.53877611335993,
+        "p": 0.000406011243161449,
+        "ci": [-0.420160692001799, -0.120586210345809],
+        "ci_level": 95
+      },
+      "gaussian_minus_anchor": {
+        "estimate": -6.57807142090405e-15,
+        "se": 2.53847600925616e-10,
+        "df": -0.000118526281767117,
+        "statistic": 8.00365489439514e-08,
+        "p": 2.36184744288256e-10
+      },
+      "pql_minus_recode": {
+        "estimate": -3.8041791938781e-12,
+        "se": -4.40668335155436e-12,
+        "df": 0,
+        "statistic": -2.59926746792871e-10,
+        "p": -3.78550977456898e-13
+      }
+    },
+    "e1_rt": {
+      "n": 32600,
+      "without_time": {
+        "estimate": 7.5710893078186,
+        "ci": [
+          1.40283060211447,
+          13.7393480135227
+        ]
+      },
+      "with_time": {
+        "estimate": 7.55654509109969,
+        "ci": [1.3976811370897, 13.7154090451097],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 7.55654509109969,
+          "ci": [1.3976811370897, 13.7154090451097]
+        },
+        "se": 3.14221821341098,
+        "df": 32492.0743899584,
+        "statistic": 2.40484415081307,
+        "p": 0.0161849209650882,
+        "pass": true,
+        "n": 32600,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 31593.3613736696,
+            "sdcor": 177.745214770102
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 240.229917101188,
+            "sdcor": 15.4993521510155
+          },
+          {
+            "grp": "Residual",
+            "vcov": 80443.2775962751,
+            "sdcor": 283.625241465345
+          }
+        ],
+        "period": null
+      }
+    },
+    "e2_rt": {
+      "n": 23797,
+      "without_time": {
+        "estimate": 7.45457748976935,
+        "ci": [
+          1.287385793331,
+          13.6217691862077
+        ]
+      },
+      "with_time": {
+        "estimate": 7.47982491248355,
+        "ci": [1.32413737388344, 13.6355124510837],
+        "ci_level": 95,
+        "raw": {
+          "estimate": 7.47982491248355,
+          "ci": [1.32413737388344, 13.6355124510837]
+        },
+        "se": 3.14055434389072,
+        "df": 23718.0381701718,
+        "statistic": 2.38168937500921,
+        "p": 0.0172412660599869,
+        "pass": true,
+        "n": 23797,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 12089.7756670709,
+            "sdcor": 109.95351593774
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 4.70659932329165e-10,
+            "sdcor": 2.16946982539321e-05
+          },
+          {
+            "grp": "Residual",
+            "vcov": 58674.494961198,
+            "sdcor": 242.228187792416
+          }
+        ],
+        "period": null
+      }
+    },
+    "e1_mood": {
+      "n": 6360,
+      "without_time": {
+        "estimate": -0.476100628930818,
+        "ci": [
+          -0.51215882046957,
+          -0.440042437392065
+        ]
+      },
+      "with_time": {
+        "estimate": -0.475987456093349,
+        "ci": [-0.511781159714655, -0.440193752472044],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.475987456093349,
+          "ci": [-0.511781159714655, -0.440193752472044]
+        },
+        "se": 0.0182588937318502,
+        "df": 6252.00002929331,
+        "statistic": -26.0688003930409,
+        "p": 2.63528035691042e-142,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.53383505738749,
+            "sdcor": 0.730640169568776
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0,
+            "sdcor": 0
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.530085431205209,
+            "sdcor": 0.728069660956429
+          }
+        ],
+        "period": null
+      }
+    },
+    "e2_mood": {
+      "n": 4620,
+      "without_time": {
+        "estimate": -0.415151515151515,
+        "ci": [
+          -0.453417614826533,
+          -0.376885415476498
+        ]
+      },
+      "with_time": {
+        "estimate": -0.414713979881917,
+        "ci": [-0.452622473380828, -0.376805486383007],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.414713979881917,
+          "ci": [-0.452622473380828, -0.376805486383007]
+        },
+        "se": 0.019336268247356,
+        "df": 4541.00001082585,
+        "statistic": -21.4474672453215,
+        "p": 2.7903782758329e-97,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.304062276372046,
+            "sdcor": 0.551418422227664
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.00604869561408067,
+            "sdcor": 0.0777733605682606
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.431841878286094,
+            "sdcor": 0.657146770733977
+          }
+        ],
+        "period": null
+      }
+    },
+    "e1_arousal": {
+      "n": 6360,
+      "without_time": {
+        "estimate": -0.185220125786172,
+        "ci": [
+          -0.224782078464255,
+          -0.145658173108089
+        ]
+      },
+      "with_time": {
+        "estimate": -0.185046649703241,
+        "ci": [-0.224037423836306, -0.146055875570176],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.185046649703241,
+          "ci": [-0.224037423836306, -0.146055875570176]
+        },
+        "se": 0.0198897663385154,
+        "df": 6252.00001246107,
+        "statistic": -9.30361104066409,
+        "p": 1.83927814926785e-20,
+        "pass": true,
+        "n": 6360,
+        "participants": 106,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 1
+          }
+        },
+        "singular": true,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.675192039029352,
+            "sdcor": 0.82170069917784
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 1.28110913433888e-13,
+            "sdcor": 3.57925849071967e-07
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.629008202111978,
+            "sdcor": 0.793100373289521
+          }
+        ],
+        "period": null
+      }
+    },
+    "e2_arousal": {
+      "n": 4620,
+      "without_time": {
+        "estimate": -0.200865800865793,
+        "ci": [
+          -0.245132100295527,
+          -0.156599501436058
+        ]
+      },
+      "with_time": {
+        "estimate": -0.200242409046535,
+        "ci": [-0.243876785093168, -0.156608032999903],
+        "ci_level": 95,
+        "raw": {
+          "estimate": -0.200242409046535,
+          "ci": [-0.243876785093168, -0.156608032999903]
+        },
+        "se": 0.0222569118993763,
+        "df": 4541.00000368966,
+        "statistic": -8.99686398328002,
+        "p": 3.34656445041638e-19,
+        "pass": true,
+        "n": 4620,
+        "participants": 77,
+        "optimizer": "bobyqa",
+        "attempts": {
+          "bobyqa": {
+            "pass": true,
+            "code": 0,
+            "warning": false,
+            "convergence_messages": 0
+          }
+        },
+        "singular": false,
+        "variance": [
+          {
+            "grp": "ID",
+            "var1": "(Intercept)",
+            "vcov": 0.523928985650807,
+            "sdcor": 0.723829389877758
+          },
+          {
+            "grp": "order",
+            "var1": "(Intercept)",
+            "vcov": 0.0355895663006308,
+            "sdcor": 0.188651971366935
+          },
+          {
+            "grp": "Residual",
+            "vcov": 0.57214913407151,
+            "sdcor": 0.756405403253778
+          }
+        ],
+        "period": null
+      }
+    }
+  }
+}

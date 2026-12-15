@@ -1,0 +1,285 @@
+e1_arousal_music_b:
+  paper_vs_anchor: &id001
+    cause: 'unresolved: both Gaussian reconstructions use random intercepts and Satterthwaite tests. The
+      paper does not fully specify covariance or degrees of freedom, so the exact source of the difference
+      is unknown.'
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: *id001
+e1_arousal_music_df:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e1_arousal_music_se:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e1_arousal_music_t:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e1_arousal_tf_vs_ed_b:
+  paper_vs_anchor: &id002
+    cause: 'unresolved: both reconstructions fit a participant intercept and a four-level state factor.
+      The original covariance and contrast implementation are unavailable.'
+    evidence: analysis/01_anchor/PATCHES.md
+  paper_vs_recode: *id002
+e1_arousal_tf_vs_ed_df:
+  paper_vs_anchor: *id002
+  paper_vs_recode: *id002
+e1_arousal_tf_vs_ed_se:
+  paper_vs_anchor: *id002
+  paper_vs_recode: *id002
+e1_arousal_tf_vs_ed_t:
+  paper_vs_anchor: *id002
+  paper_vs_recode: *id002
+e1_ed_music_b:
+  anchor_vs_recode: &id003
+    cause: The concordance engine rejects different method identifiers. The Gaussian probability model
+      uses optimizer and the logit quasi-likelihood fit uses iterative on the same observations.
+    evidence: results/tier2/T2-01.json
+  paper_vs_anchor: &id004
+    cause: 'unresolved: the Gaussian reconstruction is on the probability scale. The paper leaves the
+      binary link, estimation method and test convention unspecified.'
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: &id005
+    cause: 'unresolved: the logit reconstruction uses penalised quasi-likelihood and containment degrees
+      of freedom. The paper does not identify its estimation procedure.'
+    evidence: results/tier2/T2-01.json
+e1_ed_music_df:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_ed_music_p:
+  anchor_vs_recode: *id003
+e1_ed_music_se:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_ed_music_t:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_med_arousal_mwtf_ci_hi:
+  paper_vs_anchor: &id006
+    cause: 'unresolved: the underlying product also differs. Neither the original path inputs nor the
+      bootstrap stream is available.'
+    evidence: results/tier1/T1-03.json
+  paper_vs_recode: *id006
+e1_med_arousal_mwtf_ci_lo:
+  paper_vs_anchor: *id006
+  paper_vs_recode: *id006
+e1_med_arousal_mwtf_ie:
+  paper_vs_anchor: &id007
+    cause: 'unresolved: the independent point estimates agree on the reconstructed outcome subsets. The
+      original path inputs and settings are unavailable.'
+    evidence: results/tier1/T1-03.json
+  paper_vs_recode: *id007
+e1_med_arousal_rt_ie:
+  paper_vs_anchor: &id008
+    cause: 'unresolved: the printed positive product conflicts with its negative interval. Both reconstructions
+      give a negative product. A reporting error is possible.'
+    evidence: intake/original_values.yaml
+  paper_vs_recode: *id008
+e1_med_mood_mwed_ie:
+  paper_vs_anchor: &id010
+    cause: 'unresolved: the product falls just outside the printed rounding interval. The independent
+      reconstructions agree numerically but use different Monte Carlo error conventions.'
+    evidence: analysis/02_recode/RECODE_NOTES.md
+e1_med_mood_mwtf_ci_hi:
+  paper_vs_anchor: *id006
+  paper_vs_recode: *id006
+e1_med_mood_mwtf_ci_lo:
+  paper_vs_anchor: *id006
+  paper_vs_recode: *id006
+e1_med_mood_mwtf_ie:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+e1_med_mood_rt_ci_hi:
+  paper_vs_recode:
+    cause: 'unresolved: independent row bootstraps differ in their limits and error estimates. The original
+      seed and probe mask are unknown.'
+    evidence: analysis/02_recode/RECODE_NOTES.md
+e1_mood_music_df:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e1_mood_music_se:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e1_mood_music_t:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e1_mw_music_b:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_mw_music_df:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_mw_music_p:
+  anchor_vs_recode: *id003
+e1_mw_music_se:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_mw_music_t:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_rt_music_b:
+  paper_vs_anchor: &id009
+    cause: 'unresolved: the printed exclusion count cannot be matched on the released records. The analysis
+      mask and covariance specification are unknown.'
+    evidence: results/tier1/T1-06.json
+  paper_vs_recode: *id009
+e1_rt_music_df:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e1_rt_music_p:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e1_rt_music_se:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e1_rt_music_t:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e1_ser_am_mwtf_ie:
+  paper_vs_anchor: *id010
+e1_ser_ma_mwtf_ci_hi:
+  paper_vs_anchor: *id006
+  paper_vs_recode: *id006
+e1_ser_ma_mwtf_ci_lo:
+  paper_vs_anchor: *id006
+  paper_vs_recode: *id006
+e1_ser_ma_mwtf_ie:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+e1_tf_music_b:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_tf_music_df:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_tf_music_p:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_tf_music_se:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e1_tf_music_t:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_arousal_music_df:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e2_arousal_music_se:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e2_arousal_music_t:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e2_arousal_tf_vs_ed_b:
+  paper_vs_anchor: *id002
+  paper_vs_recode: *id002
+e2_arousal_tf_vs_ed_df:
+  paper_vs_anchor: *id002
+  paper_vs_recode: *id002
+e2_arousal_tf_vs_ed_se:
+  paper_vs_anchor: *id002
+  paper_vs_recode: *id002
+e2_arousal_tf_vs_ed_t:
+  paper_vs_anchor: *id002
+  paper_vs_recode: *id002
+e2_ed_music_b:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_ed_music_df:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_ed_music_p:
+  anchor_vs_recode: *id003
+  paper_vs_recode: *id005
+e2_ed_music_se:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_ed_music_t:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_mood_music_b:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e2_mood_music_df:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e2_mood_music_se:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e2_mood_music_t:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+e2_mw_music_b:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_mw_music_df:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_mw_music_p:
+  anchor_vs_recode: *id003
+e2_mw_music_se:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_mw_music_t:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_rt_music_b:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e2_rt_music_df:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e2_rt_music_p:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e2_rt_music_se:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e2_rt_music_t:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+e2_ser_ma_rt_ie:
+  paper_vs_anchor: *id010
+e2_tf_music_b:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_tf_music_df:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_tf_music_p:
+  anchor_vs_recode: *id003
+e2_tf_music_se:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+e2_tf_music_t:
+  anchor_vs_recode: *id003
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id005
+rt_excluded_points:
+  paper_vs_anchor: &id011
+    cause: 'unresolved: neither go-only nor all recorded times give the printed exclusion count at the
+      stated thresholds. No exclusion flags were released.'
+    evidence: results/tier1/T1-06.json
+  paper_vs_recode: *id011
