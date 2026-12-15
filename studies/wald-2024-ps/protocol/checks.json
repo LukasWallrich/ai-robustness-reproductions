@@ -284,7 +284,7 @@
    "fallbacks": [
     {
      "id": "F1",
-     "spec": "the same model and estimator with maxit = 100",
+     "spec": "the same model fitted by stats::glm with family = binomial(link = \"cloglog\") and control = glm.control(maxit = 100), with the covariance from sandwich::vcovCL(fit, cluster = data$Name, type = \"HC0\", cadjust = TRUE), the form miceadds::glm.cluster applies; this backend must first reproduce the glm.cluster anchor's coefficients and covariance on Model 1 at the default 25 iterations within 1e-8 relative",
      "gate": "the completed fit reports non-convergence at the default 25 IRLS iterations"
     }
    ],
@@ -339,18 +339,18 @@
    "blinding": "outcome_blind",
    "threat": "person-years in the same state and year face the same races and states are observed for up to 96 years, yet errors are clustered on the person only",
    "assumption": "errors are independent across persons within a state",
-   "change": "replace the Name-clustered covariance with state clustering under CR2 and Satterthwaite degrees of freedom, leaving the fit and point estimates unchanged",
+   "change": "replace the Name-clustered covariance with state clustering under CR2 and Satterthwaite degrees of freedom for the two coefficients and the nine derivative contrasts, leaving the fit and point estimates unchanged",
    "choice": "B2",
    "gates": [
     "fit converges with no aliased focal coefficient",
     "point estimates equal the anchor's within 1e-10",
-    "CR2 variances for the Female and Female x Experience coefficients are finite and positive"
+    "CR2 variances and Satterthwaite degrees of freedom are finite and positive for the Female and Female x Experience coefficients and for each year 1 to 9 derivative contrast"
    ],
    "fallbacks": [
     {
      "id": "F1",
-     "spec": "state clustering with the CR1 covariance and t critical values on 49 degrees of freedom",
-     "gate": "vcovCR returns an error or a non-finite or non-positive variance for either focal coefficient on the completed fit"
+     "spec": "state clustering with the CR1 covariance and t critical values on 49 degrees of freedom, applied to both coefficients and all nine derivative contrasts",
+     "gate": "vcovCR, coef_test or linear_contrast returns an error, or a non-finite or non-positive variance or degrees of freedom, for any label cell on the completed fit"
     }
    ],
    "reported_cells": [
@@ -370,7 +370,16 @@
      "role": "core",
      "cells": [
       "female_gap_state_cr2",
-      "fxe_state_cr2"
+      "fxe_state_cr2",
+      "deriv_y01_state_cr2",
+      "deriv_y02_state_cr2",
+      "deriv_y03_state_cr2",
+      "deriv_y04_state_cr2",
+      "deriv_y05_state_cr2",
+      "deriv_y06_state_cr2",
+      "deriv_y07_state_cr2",
+      "deriv_y08_state_cr2",
+      "deriv_y09_state_cr2"
      ],
      "cell_logic": "all",
      "rule": {
@@ -634,27 +643,29 @@
    "blinding": "outcome_blind",
    "threat": "the claim that self-expectations mattered more rests on one significant and one non-significant indirect effect, with no test of their difference",
    "assumption": "a significant and a non-significant indirect effect differ from each other",
-   "change": "add one defined parameter, the indirect effect through others' expectations minus that through self-expectations, to the unchanged mediation model",
+   "change": "add one defined parameter, the indirect effect through others' expectations minus that through self-expectations, to the unchanged mediation model, read with the anchor's normal-theory bootstrap interval",
    "choice": "B8",
    "gates": [
     "fit converges and is admissible",
-    "the rerun indirect effect through self-expectations is negative, otherwise the comparison has no direction and both cells are infeasible",
+    "the rerun indirect effect through self-expectations is negative, otherwise the comparison has no direction and the cell is infeasible",
     "at most 1% of bootstrap draws fail",
-    "interval endpoints from seeds 89126 and 2024 agree within three combined Monte Carlo standard errors and no endpoint lies within three of zero"
+    "seed agreement: the diff_norm endpoints from seeds 89126 and 2024, run with the same number of draws, agree within three combined Monte Carlo standard errors",
+    "Monte Carlo resolution, applied to runs of fewer than 50,000 draws only: no diff_norm endpoint lies within three Monte Carlo standard errors of zero"
    ],
    "fallbacks": [
     {
      "id": "F1",
-     "spec": "the same model and seed 89126 with 10,000 bootstrap draws",
+     "spec": "the same model with 10,000 bootstrap draws at seed 89126 and a 10,000-draw replicate at seed 2024",
      "gate": "more than 1% of bootstrap draws fail on the completed 5,000-draw run"
     },
     {
      "id": "F2",
-     "spec": "the same model and seed 89126 with 50,000 bootstrap draws",
-     "gate": "the completed runs fail the seed-agreement or distance-from-zero gate"
+     "spec": "the same model with 50,000 bootstrap draws at seed 89126, which supplies the label, and a 50,000-draw replicate at seed 2024, with Monte Carlo standard errors from 20 blocks of 2,500 draws; the seed-agreement gate applies to these two runs, and an endpoint that still lies within three Monte Carlo standard errors of zero leaves the cell eligible, labelled from the seed 89126 interval and flagged mc_boundary_sensitive",
+     "gate": "the completed runs on the current route (5,000 draws, or 10,000 under F1) fail the seed-agreement gate or the Monte Carlo resolution gate"
     }
    ],
    "reported_cells": [
+    "diff_perc",
     "diff_4item",
     "diff_noskills",
     "indirect_self_and_other_by_interval_type"
@@ -663,12 +674,11 @@
     {
      "claim": "C3",
      "standing": "correction",
-     "standing_basis": "A claim that one indirect effect exceeds another needs a test of their contrast (Preacher & Hayes, 2008); a significant and a non-significant result are not evidence of a difference (Gelman & Stern, 2006).",
+     "standing_basis": "A claim that one indirect effect exceeds another needs a test of their contrast (Preacher & Hayes, 2008); a significant and a non-significant result are not evidence of a difference (Gelman & Stern, 2006). The correction is the contrast alone: the interval keeps the anchor's normal-theory type, and the percentile interval (choice B11, equally defensible) is reported, not required.",
      "estimand_relation": "same_estimand",
      "role": "core",
      "cells": [
-      "diff_norm",
-      "diff_perc"
+      "diff_norm"
      ],
      "cell_logic": "all",
      "rule": {
@@ -916,6 +926,10 @@
   {
    "proposal": "Legs on secondary claims SC1, SC4, SC6 and SC7",
    "reason": "The relevant cells are decompositions or absence statements with no executable rule that expresses the secondary claim; they are reported under the focal claim's check."
+  },
+  {
+   "proposal": "Percentile interval as a required label cell of T1-07, or a separate check on the interval type (memo B check 1; memo C check 4; choice B11)",
+   "reason": "The interval type is an equally defensible choice and cannot share the correction standing argued for the contrast. A separate check would add nothing to the reported diff_perc cell: when the two interval types disagree on excluding zero, the estimate sits at the boundary under either, and the report says so beside the label."
   }
  ],
  "dissent": [
@@ -944,8 +958,8 @@
    "resolution": "The whole of T1-03 is prior-informed."
   },
   {
-   "point": "D7. Memo C: percentile interval alone for the indirect-effect difference.",
-   "resolution": "The leg takes the weaker of the normal-theory and percentile intervals."
+   "point": "D7. Memo C: percentile interval alone for the indirect-effect difference. Memo B and the shortlist: the weaker of the normal-theory and percentile intervals.",
+   "resolution": "The normal-theory interval, the anchor's type, is the only label cell and the percentile interval is reported. Correction standing is argued for the contrast (B8) only; the interval type (B11) is equally defensible, so requiring both would let an unargued choice lower a correction leg."
   },
   {
    "point": "D8. Memo C: the office-plus-year cell as label-driving.",
@@ -956,8 +970,8 @@
    "resolution": "Not accepted; with t near 2.15 the dependence-adjusted critical value lies between 1.96 and 2.24 according to a correlation only the data give."
   },
   {
-   "point": "D10. Requiring every year 1 to 9 derivative cell in T1-01 puts the anchor's boundary year into the label.",
-   "resolution": "Kept as the shortlist fixed it, because the paper states the nine-year range; a failure confined to years 8 and 9 is reported as a shorter range."
+   "point": "D10. Requiring every year 1 to 9 derivative cell in the two C1 core checks puts the anchor's boundary year into the label.",
+   "resolution": "Kept in both T1-01 and T1-02, because the paper states the nine-year range and C1's logic requires it; a leg weakened only at years 8 and 9 is reported as a shorter or less certain range."
   }
  ]
 }

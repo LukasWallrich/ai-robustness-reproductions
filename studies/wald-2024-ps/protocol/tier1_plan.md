@@ -11,6 +11,10 @@ Wald, Abraham, Pike & Galinsky (2024), *Psychological Science*, 35(11), 1287–1
 5. **Three external candidates are adopted as reported cells only** (X-03 in T1-04, X-05 in T1-07, X-08 in T1-01). None gets a core role. The other seven are answered in section (e).
 6. **T1-03 cell (iv) is a reconstruction.** The prior reanalysis's failing specification is rebuilt from the one-paragraph summary in `intake/prior_knowledge.md`; its code was not consulted.
 7. **No leg targets a secondary claim.** The cells that bear on SC1, SC4, SC6 and SC7 are decompositions or absence statements with no executable rule that expresses the secondary claim. They are reported under the focal claim's check.
+8. **T1-07's label rests on the normal-theory interval alone.** The shortlist's provisional position (D7) was the weaker of the normal-theory and percentile intervals. Correction standing is argued only for testing the contrast; the interval type is a separate, equally defensible choice (B11). The percentile interval is therefore a reported cell.
+9. **T1-02 requires the same eleven cells as T1-01.** C1's logic names the year 1–9 derivative differences, so both C1 core checks test them. Year 9 is the anchor's last significant year, so any wider interval is expected to weaken that cell; C1 is capped at Qualified in any case.
+10. **A bootstrap limit that stays within Monte Carlo error of zero is labelled and flagged, not dropped.** In T1-07 the distance-from-zero gate only triggers the 50,000-draw fallback. At 50,000 draws the cell stays eligible and carries a boundary flag.
+11. **The restore runs with the `renv` cache off.** `env/restore.sh` itself is outside this packet's write set; the plan locks the invocation.
 
 ## (a) Claims, logic, availability and coverage
 
@@ -49,7 +53,7 @@ Two construct limits are carried into the scope of every Study 2 verdict and are
 
 ### Common settings
 
-- **Runtime.** R 4.5.3 with the pinned library (`env/ENVIRONMENT.md`, `env/packages.json`). Both notebooks are R, so anchors are native reruns. The one translated piece is the Figure 3 route (Stata `cloglog … cluster(id)` and `margins … atmeans`), used in T1-03; its mapping is given there. No package is added, so there is nothing for Sol to pin.
+- **Runtime.** R 4.5.3 with the pinned library (`env/ENVIRONMENT.md`, `env/packages.json`). Both notebooks are R, so anchors are native reruns. The one translated piece is the Figure 3 route (Stata `cloglog … cluster(id)` and `margins … atmeans`), used in T1-03; its mapping is given there. No package is added, so there is nothing for Sol to pin. Restore from the study root with `RENV_CONFIG_CACHE_ENABLED=FALSE bash env/restore.sh`, the setting under which `env/ENVIRONMENT.md` records the verified cold restore of all 271 locked namespaces. With the host cache enabled, `renv` can load-test `clubSandwich` before `zoo` is installed and the restore stops.
 - **Anchor.** Every check refits the original specification in the same script on the same data. Comparisons are with that rerun, never with printed values.
 - **Study 1 anchor (Model 1, R1 1126–1134).** `miceadds::glm.cluster(WasCandidateEither ~ Gender*TotalYearsServiceNoEBLD_sq + Gender*TotalYearsServiceNoEBLD + isLtGov + isAG + isSecState + WasHouse + WasLtGov + WasAG + WasSecState + SenEvent + TotalIncumbents + NumberOpportunities + Year + as.factor(State), cluster = "Name", family = binomial(link = "cloglog"))` on `gender_study1_cleaned_data.csv`, 25,646 rows, 6,439 `Name` clusters. House is the reference office, the first sorted state is omitted, experience is uncentred, IRLS defaults (25 iterations, tolerance 1e−8), no weights. Write f, g, h for the coefficients on Female, Female × Experience and Female × Experience². The covariance type and small-sample factors that `glm.cluster` applies are read from the pinned source and recorded before the run.
 - **Study 1 anchor notes.** Take coefficients by name; record whether positions 65 and 66 (R1 1658–1659) are the two interaction terms. Derivative differences g + 2e·h use the full covariance and t with n − 1 degrees of freedom, as at R1 1694–1720, without rounding t first. Also report the year-one gap −(f + g + h).
@@ -76,7 +80,7 @@ Two construct limits are carried into the scope of every Study 2 verdict and are
 - **Reported cells.** `cum_year`: the same model plus `Year_c:(E + E²)`, with `Year_c = Year − mean(Year)` (memo C). `gender_x_year`: Model 1 plus `Gender:Year_c` alone, with `Year` centred (X-08). `house_no_race` and `house_with_race`: the Table S4 specification on `isHouse == 1` without and with `isMinority` (R1 1315–1327), which separates the two changes confounded in Table S4. Year-one gap, derivative differences for years 10–20, and a table of opportunities, names and events by office, gender and years 1–9 against later.
 - **Software.** `miceadds` 3.17-44, `sandwich` 3.1-1, `dplyr` 1.1.4, `readr` 2.1.5. Deterministic; no seed.
 - **Gates.** Converged fit; exactly one current office per row; all six added columns and all focal terms estimable; every focal coefficient below 15 in absolute value with a standard error below 10; positive-definite focal covariance.
-- **Fallback F1.** `maxit = 100` with the same estimator. Trigger: the completed fit reports non-convergence at 25 iterations.
+- **Fallback F1.** The same formula, data and family fitted by `stats::glm(..., family = binomial(link = "cloglog"), control = glm.control(maxit = 100))`, with the covariance from `sandwich::vcovCL(fit, cluster = data$Name, type = "HC0", cadjust = TRUE)`. `miceadds::glm.cluster` accepts no iteration control, and this is the fit and covariance it computes internally. Before the route is used, the backend must reproduce the `glm.cluster` anchor's coefficients and covariance on Model 1 at the default 25 iterations within 1e−8 relative. Fit with `stats::glm` directly, never by passing `glm.cluster(...)$glm_res` to `vcovCL`. Trigger: the completed fit reports non-convergence at 25 iterations.
 - **Standing.** `equally_defensible`. Pooling saves coefficients estimated from sparse careers; office-specific curves allow different promotion schedules. No result makes either invalid.
 - **Estimand relation.** `same_estimand`. **Role.** Core.
 - **Reading.** A leg that fails only at `deriv_y08` or `deriv_y09` is reported as "the stated nine-year range shortens": year 9 is the anchor's last significant year by construction. The result file records the last year whose cell holds.
@@ -90,14 +94,15 @@ Two construct limits are carried into the scope of every Study 2 verdict and are
 - **Assumption.** Errors are independent across persons within a state.
 - **Sample.** The 25,646 anchor rows.
 - **Before.** Model 1 with the `glm.cluster` covariance clustered on `Name` and a normal reference.
-- **After.** The same `glm` fit and point estimates. Covariance: `clubSandwich::vcovCR(fit, cluster = State, type = "CR2")`, with `coef_test` and `conf_int` under `test = "Satterthwaite"`. Fifty clusters.
-- **Label cells (both required).** `female_gap_state_cr2` (−f) and `fxe_state_cr2` (g). Because the estimates are unchanged, each cell reduces to whether the new interval excludes zero.
+- **After.** The same Model 1 formula fitted by `stats::glm`, with the same point estimates. Covariance: `V = clubSandwich::vcovCR(fit, cluster = State, type = "CR2")`. Coefficients: `coef_test` and `conf_int` under `test = "Satterthwaite"`. Derivative differences: `clubSandwich::linear_contrast(fit, vcov = V, contrasts = Cmat, test = "Satterthwaite")`, where row e of `Cmat` has 1 on Female × Experience and 2e on Female × Experience², located by coefficient name, for e = 1–9. Fifty clusters.
+- **Label cells (all required).** `female_gap_state_cr2` (−f), `fxe_state_cr2` (g), and `deriv_y01_state_cr2` to `deriv_y09_state_cr2` (g + 2e·h for e = 1–9), each with its 95% Satterthwaite interval. The anchor for each cell is the matching T1-01 anchor quantity with its `Name`-clustered interval. Because the estimates are unchanged, each cell reduces to whether the new interval excludes zero and how wide it is.
 - **Reported cells.** State clustering with the anchor's covariance type and normal reference; two-way `NameState` and state-year (`sandwich::vcovCL`, memo C's primary); `NameState` alone; person-level jackknife (`vcovCL(cluster = ~Name, type = "HC3")`); leave-one-runner-out refits, one per woman with an event, giving the largest change in g and in its anchor-type p value (diagnostic); Table A1 difference standard errors recomputed under each covariance.
 - **Software.** `clubSandwich` 0.5.11, `sandwich` 3.1-1, `miceadds` 3.17-44. Deterministic; no seed.
-- **Gates.** Converged fit with no aliased focal coefficient; point estimates equal to the anchor's within 1e−10; finite positive CR2 variances for f and g.
-- **Fallback F1.** State clustering with CR1 and t(49) critical values. Trigger: `vcovCR` returns an error or a non-finite or non-positive variance for f or g on the completed fit.
+- **Gates.** Converged fit with no aliased focal coefficient; point estimates equal to the anchor's within 1e−10; finite positive CR2 variances and Satterthwaite degrees of freedom for f, g and each of the nine derivative contrasts.
+- **Fallback F1.** State clustering with CR1 (`vcovCR(type = "CR1")`) and t(49) critical values, applied to all eleven cells, with each contrast variance c′Vc. Trigger: `vcovCR`, `coef_test` or `linear_contrast` returns an error, or a non-finite or non-positive variance or degrees of freedom, for any label cell on the completed fit.
 - **Standing.** `equally_defensible`. State clustering nests person, election-market and serial dependence. Person clustering is defensible because the focal regressors vary within state-year. No consensus makes either invalid for this design.
 - **Estimand relation.** `same_estimand`. **Role.** Core.
+- **Reading.** The Satterthwaite degrees of freedom are reported for every cell. Where one or two states hold the longest female tenures they can fall to about 1–2; the resulting wide interval is a finding about leverage and is labelled by the rule, with no fallback. A leg whose only cells short of `holds` are `deriv_y08_state_cr2` or `deriv_y09_state_cr2` is reported as "the stated nine-year range is less certain under state clustering", as in T1-01. The result file records the last year whose cell holds.
 - **Shared assumptions.** Keeps the functional form (T1-03) and name linkage (untestable).
 
 ### T1-03. Experience shape, tail support and probability scale (K3)
@@ -180,15 +185,21 @@ Two construct limits are carried into the scope of every Study 2 verdict and are
 - **Assumption.** A significant and a non-significant indirect effect differ from each other.
 - **Sample.** The 413 anchor rows.
 - **Before.** The mediation model as released, rerun under seed 89126.
-- **After.** The same model with one added defined parameter, `diff := a2*b2 - a1*b1` (others minus self). No estimate changes.
-- **Label cells (both required, so the leg takes the weaker).** `diff_norm` (normal-theory bootstrap interval, the anchor's type) and `diff_perc` (percentile interval). Anchor for both: the rerun point estimate of the difference, with the rerun normal-theory interval of −indirect through self supplying w₀.
-- **Reported cells.** `diff_4item`: the difference with the four-item colleague composite `other_comp` in place of `other_comp_5`, which parallels the self scale. `diff_noskills` (X-05): the difference and −indirect through self with `self_skills` and `other_skills` removed from their composites. Both indirect effects under each interval type.
-- **Software.** `lavaan` 0.6-19, `dplyr` 1.1.4, `readr` 2.1.5. Seed 89126, 5,000 draws. A replicate under seed 2024 measures Monte Carlo error and labels nothing. Monte Carlo standard errors of interval endpoints by delete-one-block jackknife over 20 blocks of 250 draws.
-- **Gates.** Converged admissible fit. The rerun indirect effect through self is negative; otherwise the comparison has no direction and both cells are `infeasible` (`nonidentified`). At most 1% failed draws. Endpoints from the two seeds agree within three combined Monte Carlo standard errors, and no endpoint lies within three of zero.
-- **Fallback F1.** 10,000 draws at seed 89126. Trigger: more than 1% failed draws on the completed run.
-- **Fallback F2.** 50,000 draws at seed 89126. Trigger: the completed runs fail the seed-agreement or distance-from-zero gate.
-- **Standing.** `correction`. A claim that one indirect effect exceeds another needs a test of their contrast (Preacher & Hayes, 2008); a significant and a non-significant result are not evidence of a difference (Gelman & Stern, 2006).
+- **After.** The same model with one added defined parameter, `diff := a2*b2 - a1*b1` (others minus self). No estimate changes, and the interval type stays the anchor's.
+- **Label cell.** `diff_norm` (normal-theory bootstrap interval, the anchor's type). Anchor: the rerun point estimate of the difference, with the rerun normal-theory interval of −indirect through self supplying w₀.
+- **Reported cells.** `diff_perc`: the percentile interval for the same difference, from the same draws (choice B11). `diff_4item`: the difference with the four-item colleague composite `other_comp` in place of `other_comp_5`, which parallels the self scale. `diff_noskills` (X-05): the difference and −indirect through self with `self_skills` and `other_skills` removed from their composites. Both indirect effects under each interval type.
+- **Software.** `lavaan` 0.6-19, `dplyr` 1.1.4, `readr` 2.1.5. Seed 89126, 5,000 draws. On every route a replicate of the main model under seed 2024, with the route's number of draws, measures Monte Carlo error and labels nothing. Monte Carlo standard errors of interval endpoints by delete-one-block jackknife over 20 consecutive equal blocks of the completed draws (250 draws each at 5,000). Standard errors and seed-2024 endpoints are recorded for `diff_perc` and both indirect effects as well; only `diff_norm` is gated.
+- **Gates.**
+  1. Converged admissible fit.
+  2. The rerun indirect effect through self is negative; otherwise the comparison has no direction and the cell is `infeasible` (`nonidentified`).
+  3. At most 1% failed draws.
+  4. *Seed agreement.* The `diff_norm` endpoints from the two seeds agree within three combined Monte Carlo standard errors, 3 × √(mcse₁² + mcse₂²). The gate applies on every route to the two runs of that route.
+  5. *Monte Carlo resolution.* No `diff_norm` endpoint lies within three Monte Carlo standard errors of zero. The gate applies to runs of fewer than 50,000 draws, and its only consequence is to trigger F2.
+- **Fallback F1.** 10,000 draws at seed 89126, with a 10,000-draw replicate at seed 2024. Trigger: more than 1% failed draws on the completed 5,000-draw run.
+- **Fallback F2.** 50,000 draws at seed 89126, which supply the label, and a 50,000-draw replicate at seed 2024; blocks of 2,500 draws. Trigger: the completed runs on the current route (5,000 draws, or 10,000 under F1) fail gate 4 or gate 5. On F2, gate 4 is evaluated on the two 50,000-draw runs, and a failure makes the cell `infeasible` (`failed_diagnostics`). Gate 5 is not applied: if an endpoint still lies within three Monte Carlo standard errors of zero, the cell stays `eligible`, the label is computed from the seed-89126 interval as it stands, and the result file sets `mc_boundary_sensitive: true` and records whether the seed-2024 interval falls on the same side of zero. F2 covers the main model only; the `diff_4item` and `diff_noskills` fits stay at 5,000 draws.
+- **Standing.** `correction`. A claim that one indirect effect exceeds another needs a test of their contrast (Preacher & Hayes, 2008); a significant and a non-significant result are not evidence of a difference (Gelman & Stern, 2006). The correction is the contrast alone. The interval type is a separate choice (B11, equally defensible), so the leg keeps the anchor's type and the added parameter is the only change.
 - **Estimand relation.** `same_estimand`. **Role.** Core.
+- **Reading.** If `diff_norm` and `diff_perc` disagree on excluding zero, or the result carries `mc_boundary_sensitive`, the C3 scope sentence states that the difference sits at the boundary and depends on the interval type or the bootstrap seed. The label is unchanged.
 - **Shared assumptions.** Keeps the contrast-code predictor (T1-08) and pooled measurement order (T1-09).
 
 ### T1-08. Factorial (four-cell) mediation (K8)
@@ -232,9 +243,9 @@ Only core legs count. Each leg takes the weakest label among its required cells.
 |---|---|---|---|
 | C1 | T1-01 (`equally_defensible`, shared office curve) and T1-02 (`equally_defensible`, independence within state) | Linkage; nomination and survival; service dates; closure | Fragile if T1-01 does not hold. Indeterminate if both legs are indeterminate. Otherwise Qualified |
 | C2 | T1-06 (`equally_defensible`) | Upstream exclusions; parity at high experience | Qualified. The estimate does not move in T1-06, so the leg can only hold or be less certain |
-| C3 | T1-07 (`correction`) | Mediator identification; colleague pathway; upstream exclusions | Qualified if the leg holds or is less certain. Indeterminate if the leg is indeterminate. Untested if the rerun self effect is not negative |
+| C3 | T1-07 (`correction`) | Mediator identification; colleague pathway; upstream exclusions | Qualified if the leg holds or is less certain. Indeterminate if the leg is indeterminate. Untested if the leg is infeasible: the rerun self effect is not negative, or a gate fails with no fallback left |
 
-T1-02 and T1-07 leave point estimates unchanged, so neither can return `does_not_hold`. The two C1 legs test different assumptions, so both may be core. The scope sentence for each claim names what each core check showed and the untestable components. Benchmarks are fractions of this sample's estimates, so any statement about size is descriptive.
+T1-02 and T1-07 leave point estimates unchanged, so neither can return `does_not_hold`. The two C1 legs test different assumptions, so both may be core, and each requires the same eleven cells that C1's logic names. A near-zero bootstrap limit in T1-07 does not make the leg infeasible; it is labelled and flagged. The scope sentence for each claim names what each core check showed and the untestable components. Benchmarks are fractions of this sample's estimates, so any statement about size is descriptive.
 
 Separate legs (T1-03, T1-04, T1-05, T1-08, T1-09) are reported beside the claims with their own labels and never change a claim label.
 
@@ -252,7 +263,7 @@ Separate legs (T1-03, T1-04, T1-05, T1-08, T1-09) are reported beside the claims
 | B8 | "More than" inferred from one significant and one non-significant indirect effect | A test of the difference | C3 | Inferior | It becomes Equally defensible only if the paper is read as making no comparative claim |
 | B9 | Contrast-code predictor in the mediation | The registered factorial model | C3 | Equally defensible | Inferior if the claim is fixed as the abstract's gap-closing reading |
 | B10 | Mediation pooled over counterbalanced page orders | Arm-specific estimates | C2, C3 | Equally defensible | Inferior if the mediation is presented as a temporal sequence from expectation to choice |
-| B11 | Normal-theory bootstrap intervals for products of coefficients | Percentile intervals | C3 | Equally defensible | Cited consensus that normal-theory limits are unacceptable for products at this sample size makes it Inferior |
+| B11 | Normal-theory bootstrap intervals for products of coefficients | Percentile intervals | C3 | Equally defensible | Cited consensus that normal-theory limits are unacceptable for products at this sample size makes it Inferior. Not tied to a check; the percentile cells are reported in T1-07 and T1-08 |
 
 ## (e) Considered, not run
 
@@ -277,6 +288,7 @@ Separate legs (T1-03, T1-04, T1-05, T1-08, T1-09) are reported beside the claims
 | Fuzzy name-linkage audit (A-s2, B-T1) | Needs case-by-case judgement with no identity key; the direction of bias is unclear. Recorded as unresolved |
 | Equivalence tests for the absence statements | No informed smallest effect of interest or defended prior exists on these scales |
 | Mediation sensitivity analysis (Imai, Keele & Tingley) | Handles one mediator, needs a probit refit, and its sensitivity parameter has no external benchmark here |
+| Percentile interval as a required label cell of T1-07, or a separate check on the interval type (B1, C4; choice B11) | The interval type is an equally defensible choice and cannot share the correction standing argued for the contrast. A separate check would add nothing to the reported `diff_perc` cell: when the two types disagree on excluding zero, the estimate sits at the boundary under either, and the report says so beside the label |
 
 **External candidates.** All ten were audited as outcome-blind. None has a vote.
 
@@ -303,7 +315,7 @@ Separate legs (T1-03, T1-04, T1-05, T1-08, T1-09) are reported beside the claims
 | D4. Memo C: the choice-last arm as a core `correction` for C3. Memos A and B: diagnostic | Diagnostic. With half the sample, a true effect of the rerun's size would still miss zero-exclusion about one time in seven |
 | D5. Memo C: the probability scale as a core `correction` | Separate. The link-scale contrast is a legitimate estimand for the tabled claims, and closure-year statements are absence statements. The closure reading is recorded as choice B4 |
 | D6. Memo C labels the spline outcome-blind while citing the prior reanalysis | `prior_informed` for the whole of T1-03 |
-| D7. Memo C: percentile interval alone for the indirect-effect difference | The weaker of normal-theory and percentile |
+| D7. Memo C: percentile interval alone for the indirect-effect difference. Memo B and the shortlist: the weaker of normal-theory and percentile | The normal-theory interval, the anchor's type, is the only label cell; the percentile interval is reported. Correction standing is argued for the contrast (B8) only. The interval type (B11) is equally defensible, so requiring both would let an unargued choice lower a correction leg |
 | D8. Memo C: the office-plus-year cell as label-driving | Reported only; single-change discipline |
 | D9. Memo B: the two-measure question is settled by Holm on printed values | Not accepted. With t near 2.15, the dependence-adjusted critical value lies between 1.96 and 2.24 according to a correlation only the data give |
-| D10. Requiring every year 1–9 derivative cell in T1-01 puts the anchor's boundary year into the label | Kept as the shortlist fixed it, because the paper states the nine-year range. A failure confined to years 8–9 is reported as a shorter range |
+| D10. Requiring every year 1–9 derivative cell in the two C1 core checks puts the anchor's boundary year into the label | Kept in both T1-01 and T1-02, because the paper states the nine-year range and C1's logic requires it. A leg weakened only at years 8–9 is reported as a shorter or less certain range |
