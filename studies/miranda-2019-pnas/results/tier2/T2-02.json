@@ -1,0 +1,58 @@
+{
+  "id": "T2-02",
+  "status": "confirmed",
+  "trigger": "Different GEO sample counts and pooled rank correlations",
+  "question": "How sensitive are the public expression correlations to specimen selection?",
+  "finding": "Restricting colorectal samples to primary tumours attenuates the negative correlation while the lung estimate changes little.",
+  "colorectal_all_to_primary": {
+    "first": {
+      "estimate": -0.089599374708543,
+      "se": 0.0427639783072722,
+      "ci": [-0.173415232026449, -0.00578351739063729],
+      "ci_level": 95,
+      "n": 585,
+      "p": 0.0302467256300822
+    },
+    "second": {
+      "estimate": -0.0157278809456801,
+      "se": 0.0429574952048295,
+      "ci": [-0.0999230244131979, 0.0684672625218377],
+      "ci_level": 95,
+      "n": 566,
+      "p": 0.70887007535536
+    },
+    "delta": {
+      "estimate": 0.0738714937628629,
+      "se": 0.0170268757468301,
+      "ci": [0.0404994305298373, 0.107243556995888],
+      "ci_level": 95
+    },
+    "method": "Paired delete-one jackknife normal intervals conditional on fixed scores"
+  },
+  "lung_suffix_to_metadata": {
+    "first": {
+      "estimate": -0.112285708007245,
+      "se": 0.0696342739367523,
+      "ci": [-0.248766377012876, 0.0241949609983852],
+      "ci_level": 95,
+      "n": 197,
+      "p": 0.116194783497606
+    },
+    "second": {
+      "estimate": -0.11341251713111,
+      "se": 0.0686723908378191,
+      "ci": [-0.248007929905494, 0.0211828956432738],
+      "ci_level": 95,
+      "n": 199,
+      "p": 0.110722963192739
+    },
+    "delta": {
+      "estimate": -0.00112680912386472,
+      "se": 0.00207211932354083,
+      "ci": [-0.00518808836967424, 0.00293447012194481],
+      "ci_level": 95
+    },
+    "method": "Paired delete-one jackknife normal intervals conditional on fixed scores"
+  },
+  "additional_lung_ids": ["L608T_2122", "L771T_1"]
+}

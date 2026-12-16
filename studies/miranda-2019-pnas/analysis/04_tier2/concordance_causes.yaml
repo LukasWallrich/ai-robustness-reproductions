@@ -1,0 +1,441 @@
+f1b_cap_surv_across_p:
+  paper_vs_anchor: &id001
+    cause: Unresolved. Score construction affects the estimate on fixed specimens. The original score
+      vectors and cohort membership are unavailable.
+    evidence: results/tier2/T2-01.json
+  paper_vs_recode: *id001
+  anchor_vs_recode: &id002
+    cause: Exchanging the computed score vectors on fixed specimens reproduces the difference. Annotation
+      and ordering contributions within those vectors remain unresolved.
+    evidence: results/tier2/T2-01.json
+f1b_panel_surv_across_rho:
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+f1c_cap_hazard_trend_p:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+f1c_panel_hazard_trend_rho:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+f2c_cap_subtype_padj:
+  paper_vs_recode: &id003
+    cause: Unresolved. Subtype coding, specimen matching and score vectors can affect the models. The
+      caption adjustment family is unspecified.
+    evidence: analysis/01_anchor/PATCHES.md
+  anchor_vs_recode: *id003
+f3a_cap_crc_n:
+  paper_vs_anchor: &id004
+    cause: Matched contributor measurements or cell annotations and the required crosswalks are unavailable.
+    evidence: intake/rights.md
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3a_cap_crc_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3a_panel_crc_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3a_panel_crc_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3b_cap_lung_n:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3b_cap_lung_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3b_panel_lung_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3b_panel_lung_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3c_cap_ov_cd3_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3c_cap_ov_n_patients:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3c_cap_ov_n_samples:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3c_panel_ov_cd3_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3d_cap_ov_fci_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3d_cap_ov_n_patients:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3d_cap_ov_n_samples:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f3d_panel_ov_fci_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f4a_cap_p:
+  paper_vs_anchor: &id005
+    cause: Unresolved. Both workbook overlaps differ from the reported patient total. Original caller
+      and site membership are unknown.
+    evidence: results/tier1/T1-02.json
+  paper_vs_recode: *id005
+f4a_panel_p:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+f4a_panel_rho:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+f4b_cap_n:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+  anchor_vs_recode: &id016
+    cause: The Andor workbook choice changes cohort coverage while clone counts agree on shared patients.
+    evidence: results/tier2/T2-04.json
+f4b_cap_p:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+  anchor_vs_recode: &id006
+    cause: The Andor workbook choice changes cohort coverage while clone counts agree on shared patients.
+      Exchanging the score vector after switching workbooks reproduces the remaining difference.
+    evidence: results/tier2/T2-04.json
+f4b_panel_rho:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id006
+f4c_cap_n:
+  paper_vs_anchor: &id007
+    cause: Unresolved. The text and caption disagree on site count. The historical inclusion list and
+      smaller patient overlap are unavailable.
+    evidence: results/tier1/T1-02.json
+  paper_vs_recode: *id007
+f4c_cap_p:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+  anchor_vs_recode: &id008
+    cause: Unresolved. Different score vectors are a candidate on the same-sized overlap. Their effect
+      on this assay was not isolated.
+    evidence: results/tier1/T1-02.json
+f4c_panel_p:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id008
+f4c_panel_rho:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id008
+f4d_cap_n:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+f4d_panel_rho:
+  anchor_vs_recode: *id008
+f5d_cap_n_samples:
+  paper_vs_anchor: &id009
+    cause: Unresolved. The specimen-level TCGA match retains more tumours than reported. Historical aliquot
+      and expression eligibility are unknown.
+    evidence: results/tier1/T1-07.json
+  paper_vs_recode: *id009
+f6b_cap_n_patients:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_cap_n_patients_neg:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt1_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt1_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt2_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt2_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt3_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt3_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt4_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt4_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt5_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6b_pt5_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+f6cd_cap_ccle_tissue_n_threshold:
+  paper_vs_anchor: &id010
+    cause: The reconstruction records the numeric boundary. The comparator tests the boundary itself against
+      the strict eligibility or significance inequality printed in the paper.
+    evidence: intake/original_values.yaml
+  paper_vs_recode: *id010
+f6cd_cap_immunosuppressive_padj_threshold:
+  paper_vs_anchor: *id010
+  paper_vs_recode: *id010
+p2_hazard_trend_p:
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+p2_hazard_trend_rho:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+p2_pancancer_cox_loghr:
+  anchor_vs_recode:
+    cause: The score exchange, removal of age and inclusion of cases missing age jointly reproduce the
+      pooled coefficient. The diagnostic separates these changes.
+    evidence: results/tier2/T2-01.json
+p2_surv_across_p:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+p2_surv_across_rho:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+p2_tcga_n_samples:
+  paper_vs_anchor: &id011
+    cause: Unresolved. Current STAR matrices and explicit specimen filters give the same total in both
+      runs. The historical GDC manifest is unavailable.
+    evidence: results/tier1/T1-01.json
+  paper_vs_recode: *id011
+p2_withincancer_cox_p_threshold:
+  paper_vs_anchor: *id010
+  paper_vs_recode: *id010
+p4_across_immune_p:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+p4_crc_cd3_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_crc_cd3_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_crc_full_n:
+  paper_vs_anchor: &id012
+    cause: Including the deposited non-tumour mucosa rows restores the printed colorectal total.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode: *id012
+p4_crc_full_p:
+  paper_vs_anchor: &id013
+    cause: Unresolved. Neither selection recovers the printed association. The historical expression scoring
+      and annotation choices are unavailable.
+    evidence: results/tier2/T2-02.json
+  paper_vs_recode: *id013
+  anchor_vs_recode: &id014
+    cause: Unresolved in part. Primary-only restriction accounts for most of the colorectal shift with
+      frozen scores. Probe selection and feature order also differ.
+    evidence: results/tier2/T2-02.json
+p4_crc_full_rho:
+  paper_vs_anchor: *id013
+  paper_vs_recode: *id013
+  anchor_vs_recode: *id014
+p4_crc_ihc_n:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_crc_immsig_cd3_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_crc_immsig_cd3_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_ihc_n_cohorts:
+  paper_vs_recode: &id015
+    cause: The recode treats the cohort count as restricted. The anchor counts named cohorts from the
+      paper.
+    evidence: analysis/01_anchor/PATCHES.md
+  anchor_vs_recode: *id015
+p4_ith_andor_across_p:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+p4_ith_andor_across_rho:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+p4_ith_andor_lm_p:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id006
+p4_ith_andor_n_patients:
+  paper_vs_anchor: *id005
+  paper_vs_recode: *id005
+  anchor_vs_recode: *id016
+p4_ith_thorsson_across_p:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id008
+p4_ith_thorsson_across_rho:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+  anchor_vs_recode: *id008
+p4_ith_thorsson_n_samples:
+  paper_vs_anchor: *id007
+  paper_vs_recode: *id007
+p4_lung_ihc_n:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_lung_rnaseq_n:
+  paper_vs_anchor: &id017
+    cause: Matching the suffixed tumour columns to GEO titles restores the printed lung total.
+    evidence: results/tier2/T2-02.json
+  anchor_vs_recode: *id017
+p4_lung_rnaseq_p:
+  paper_vs_anchor: *id013
+  paper_vs_recode: *id013
+  anchor_vs_recode: &id018
+    cause: Unresolved in part. Adding the suffixed tumour columns changes the correlation. Feature mapping
+      and ordering also differ across implementations.
+    evidence: results/tier2/T2-02.json
+p4_lung_rnaseq_rho:
+  paper_vs_anchor: *id013
+  paper_vs_recode: *id013
+  anchor_vs_recode: *id018
+p4_lung_tcell_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_lung_tcell_rho:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_ov_cd3_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_ov_hotspot_n_patients:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_ov_hotspot_n_samples:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_ov_hotspot_p:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_ov_n_patients:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_ov_n_samples:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p4_purity_stemness_p:
+  paper_vs_anchor: *id001
+  paper_vs_recode: *id001
+  anchor_vs_recode: *id002
+p4_subtype_lm_p:
+  paper_vs_anchor: *id003
+  paper_vs_recode: *id003
+  anchor_vs_recode: *id003
+p5_erv_n_samples:
+  paper_vs_anchor: *id009
+  paper_vs_recode: *id009
+p6_ccle_erv_n_expressed:
+  paper_vs_anchor: &id019
+    cause: Unresolved. A stricter median expression threshold recovers the printed count, but the original
+      threshold is unspecified.
+    evidence: results/tier2/T2-03.json
+  anchor_vs_recode: &id020
+    cause: Changing the median expression threshold alone reproduces both sets of counts.
+    evidence: results/tier2/T2-03.json
+p6_ccle_erv_n_neg_sig:
+  paper_vs_anchor: *id019
+  anchor_vs_recode: *id020
+p6_ccle_erv_padj_threshold:
+  paper_vs_anchor: *id010
+  paper_vs_recode: *id010
+p6_ccle_ifn_nonheme_p:
+  paper_vs_anchor: &id021
+    cause: Unresolved. Feature order affects the scores. The original feature order, tissue selection
+      and historical scoring implementation are unknown.
+    evidence: results/tier2/T2-03.json
+  paper_vs_recode: *id021
+  anchor_vs_recode: &id022
+    cause: Reordering identical retained gene rows from source order to decreasing mean abundance reproduces
+      the difference on the same lines.
+    evidence: results/tier2/T2-03.json
+p6_ccle_ifn_rho:
+  paper_vs_anchor: *id021
+  paper_vs_recode: *id021
+  anchor_vs_recode: *id022
+p6_ccle_ifn_tissue_p:
+  anchor_vs_recode: *id022
+p6_esc_ifn_rho:
+  paper_vs_anchor: &id023
+    cause: Unresolved. Probe annotation, tie ordering and pathway release are possible contributors. The
+      historical platform mapping is unknown.
+    evidence: analysis/02_recode/RECODE_NOTES.md
+  paper_vs_recode: *id023
+  anchor_vs_recode: *id023
+p6_sc_n_patients:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+p6_sc_n_patients_neg:
+  paper_vs_anchor: *id004
+  paper_vs_recode: *id004
+  anchor_vs_recode: *id004
+s10_ervk3_1_p_tissue:
+  paper_vs_anchor: *id021
+  paper_vs_recode: *id021
+  anchor_vs_recode: *id022
+s10_ervk3_1_p_unadjusted:
+  paper_vs_anchor: *id021
+  paper_vs_recode: *id021
+  anchor_vs_recode: *id022
+s11a_cap_ccle_tissue_n_threshold:
+  paper_vs_anchor: *id010
+  paper_vs_recode: *id010
+s11a_panel_ccle_ifn_rho:
+  paper_vs_anchor: *id021
+  paper_vs_recode: *id021
+  anchor_vs_recode: *id022
+s11b_panel_esc_ifn_rho:
+  paper_vs_anchor: *id023
+  paper_vs_recode: *id023
+  anchor_vs_recode: *id023

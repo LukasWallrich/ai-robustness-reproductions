@@ -1,0 +1,111 @@
+{
+  "id": "T2-04",
+  "status": "confirmed",
+  "trigger": "Different Andor workbook overlaps",
+  "question": "Does switching source change the adjusted slope or the patient total?",
+  "finding": "The workbook switch changes coverage with identical counts on the overlap and both adjusted slopes remain positive.",
+  "figure_five": {
+    "valid": true,
+    "n": 943,
+    "rank": 13,
+    "df": 930,
+    "estimate": 0.296453142884769,
+    "se": 0.110256304646771,
+    "ci": [0.0800731515394822, 0.512833134230057],
+    "ci_level": 95,
+    "width": 0.432759982690575,
+    "p": 0.00730000462767736
+  },
+  "figure_two": {
+    "valid": true,
+    "n": 945,
+    "rank": 13,
+    "df": 932,
+    "estimate": 0.299937793004679,
+    "se": 0.1099211727502,
+    "ci": [0.0842161073014591, 0.515659478707898],
+    "ci_level": 95,
+    "width": 0.431443371406439,
+    "p": 0.00647887698428802
+  },
+  "source_change": {
+    "estimate": 0.00348465011990912,
+    "se": 0.00518185982287742,
+    "ci": [-0.00667160850586573, 0.013640908745684],
+    "ci_level": 95,
+    "method": "Paired sandwich normal interval conditional on fixed scores"
+  },
+  "common": 943,
+  "disagreements": 0,
+  "added": ["TCGA-63-7021", "TCGA-63-7023"],
+  "removed": [],
+  "figure_two_recode_scores": {
+    "valid": true,
+    "n": 945,
+    "rank": 13,
+    "df": 932,
+    "estimate": 0.30237450081673,
+    "se": 0.109872645063098,
+    "ci": [0.0867480513105323, 0.518000950322928],
+    "ci_level": 95,
+    "width": 0.431252899012395,
+    "p": 0.00603740969966206
+  },
+  "score_change": {
+    "estimate": 0.00243670781205152,
+    "se": 0.00699074774665671,
+    "ci": [-0.0112649059964002, 0.0161383216205032],
+    "ci_level": 95,
+    "method": "Paired sandwich normal interval conditional on fixed scores"
+  },
+  "pooled": {
+    "first": {
+      "estimate": 0.278451926677972,
+      "se": 0.031157252756073,
+      "ci": [0.217384833418857, 0.339519019937086],
+      "ci_level": 95,
+      "n": 943,
+      "p": 2.97703724028817e-18
+    },
+    "second": {
+      "estimate": 0.27988851449631,
+      "se": 0.0311109148008934,
+      "ci": [0.218912241960465, 0.340864787032155],
+      "ci_level": 95,
+      "n": 945,
+      "p": 1.81124284382622e-18
+    },
+    "delta": {
+      "estimate": 0.00143658781833877,
+      "se": 0.00129895756853406,
+      "ci": [-0.0011093222334337, 0.00398249787011125],
+      "ci_level": 95
+    },
+    "method": "Paired delete-one jackknife normal intervals conditional on fixed scores"
+  },
+  "pooled_score_change": {
+    "first": {
+      "estimate": 0.27988851449631,
+      "se": 0.0311109148008934,
+      "ci": [0.218912241960465, 0.340864787032155],
+      "ci_level": 95,
+      "n": 945,
+      "p": 1.81124284382622e-18
+    },
+    "second": {
+      "estimate": 0.276103868789266,
+      "se": 0.0311263878046378,
+      "ci": [0.215097269723349, 0.337110467855183],
+      "ci_level": 95,
+      "n": 945,
+      "p": 5.37911602518165e-18
+    },
+    "delta": {
+      "estimate": -0.00378464570704451,
+      "se": 0.00157622801911196,
+      "ci": [-0.00687399585592685, -0.000695295558162166],
+      "ci_level": 95
+    },
+    "method": "Paired delete-one jackknife normal intervals conditional on fixed scores"
+  }
+}

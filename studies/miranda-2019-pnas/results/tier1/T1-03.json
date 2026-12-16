@@ -1,0 +1,1165 @@
+{
+  "id": "T1-03",
+  "execution_status": "complete",
+  "checks_sha256": "177c4f65c542f369167965f8540eccc3a7243f3a82d5dfbaaa1ebd0f0b7c2e95",
+  "seed": null,
+  "n_rows": 888,
+  "cells": {
+    "andor_site_medians": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "n": 11,
+        "estimate": 0.737397660770937,
+        "p": 0.00960419571512086,
+        "reason": null
+      },
+      "alternative": {
+        "n": 11,
+        "estimate": 0.313034232348492,
+        "p": 0.348598681917661,
+        "reason": null
+      },
+      "full": {
+        "n": 11,
+        "estimate": 0.711039098310775,
+        "p": 0.0141627796091921,
+        "reason": null
+      },
+      "full_to_paired": 0.0263585624601625,
+      "delta": -0.424363428422445,
+      "reading": "weakened_uncertain"
+    },
+    "andor_adjusted_slope": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "valid": true,
+        "n": 888,
+        "rank": 13,
+        "df": 875,
+        "estimate": 0.330128058520538,
+        "se": 0.114049240667549,
+        "ci": [0.106286026915369, 0.553970090125707],
+        "ci_level": 95,
+        "width": 0.447684063210338,
+        "p": 0.00389068003781707
+      },
+      "alternative": {
+        "valid": true,
+        "n": 888,
+        "rank": 13,
+        "df": 875,
+        "estimate": 0.167225105108287,
+        "se": 0.083193144483481,
+        "ci": [0.00394368063052219, 0.330506529586051],
+        "ci_level": 95,
+        "width": 0.326562848955529,
+        "p": 0.044728931741613
+      },
+      "full": {
+        "valid": true,
+        "n": 945,
+        "rank": 13,
+        "df": 932,
+        "estimate": 0.299937793004679,
+        "se": 0.1099211727502,
+        "ci": [0.0842161073014591, 0.515659478707898],
+        "ci_level": 95,
+        "width": 0.431443371406439,
+        "p": 0.00647887698428802
+      },
+      "full_to_paired": 0.0301902655158595,
+      "delta": -0.162902953412251,
+      "reading": "holds"
+    }
+  },
+  "expands": {
+    "sheet": "a,c",
+    "companion": "e,g",
+    "field": "CloneSize_EXPANDS",
+    "participants": 1165,
+    "clone_rows": 5423,
+    "agreed": 1165,
+    "verified": true
+  },
+  "pyclone": {
+    "sheet": "b,d",
+    "companion": "f,h",
+    "field": "CloneSize_PyClone",
+    "participants": 1107,
+    "clone_rows": 3643,
+    "agreed": 1107,
+    "verified": true
+  },
+  "expands_flow": {
+    "source": [
+      {
+        "site": "BLCA",
+        "source": 114,
+        "distinct": 114,
+        "ambiguous": 0,
+        "valid": 114,
+        "unmatched": 1,
+        "retained": 113
+      },
+      {
+        "site": "CESC",
+        "source": 33,
+        "distinct": 33,
+        "ambiguous": 0,
+        "valid": 33,
+        "unmatched": 0,
+        "retained": 33
+      },
+      {
+        "site": "GBM",
+        "source": 105,
+        "distinct": 105,
+        "ambiguous": 0,
+        "valid": 105,
+        "unmatched": 65,
+        "retained": 40
+      },
+      {
+        "site": "HNSC",
+        "source": 165,
+        "distinct": 165,
+        "ambiguous": 0,
+        "valid": 165,
+        "unmatched": 2,
+        "retained": 163
+      },
+      {
+        "site": "KIRC",
+        "source": 65,
+        "distinct": 65,
+        "ambiguous": 0,
+        "valid": 65,
+        "unmatched": 1,
+        "retained": 64
+      },
+      {
+        "site": "LGG",
+        "source": 166,
+        "distinct": 166,
+        "ambiguous": 0,
+        "valid": 166,
+        "unmatched": 0,
+        "retained": 166
+      },
+      {
+        "site": "LUAD",
+        "source": 77,
+        "distinct": 77,
+        "ambiguous": 0,
+        "valid": 77,
+        "unmatched": 0,
+        "retained": 77
+      },
+      {
+        "site": "LUSC",
+        "source": 87,
+        "distinct": 87,
+        "ambiguous": 0,
+        "valid": 87,
+        "unmatched": 0,
+        "retained": 87
+      },
+      {
+        "site": "PRAD",
+        "source": 93,
+        "distinct": 93,
+        "ambiguous": 0,
+        "valid": 93,
+        "unmatched": 2,
+        "retained": 91
+      },
+      {
+        "site": "SKCM",
+        "source": 54,
+        "distinct": 54,
+        "ambiguous": 0,
+        "valid": 54,
+        "unmatched": 1,
+        "retained": 53
+      },
+      {
+        "site": "STAD",
+        "source": 146,
+        "distinct": 146,
+        "ambiguous": 0,
+        "valid": 146,
+        "unmatched": 146,
+        "retained": 0
+      },
+      {
+        "site": "THCA",
+        "source": 60,
+        "distinct": 60,
+        "ambiguous": 0,
+        "valid": 60,
+        "unmatched": 2,
+        "retained": 58
+      }
+    ],
+    "expression": [
+      {
+        "site": "ACC",
+        "type": "01",
+        "eligible": 79,
+        "unmatched": 79,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "BLCA",
+        "type": "01",
+        "eligible": 402,
+        "unmatched": 289,
+        "ambiguous": 0,
+        "matched": 113,
+        "retained": 113
+      },
+      {
+        "site": "BRCA",
+        "type": "01",
+        "eligible": 1075,
+        "unmatched": 1075,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "CESC",
+        "type": "01",
+        "eligible": 302,
+        "unmatched": 269,
+        "ambiguous": 0,
+        "matched": 33,
+        "retained": 33
+      },
+      {
+        "site": "COAD",
+        "type": "01",
+        "eligible": 444,
+        "unmatched": 444,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "GBM",
+        "type": "01",
+        "eligible": 154,
+        "unmatched": 114,
+        "ambiguous": 0,
+        "matched": 40,
+        "retained": 40
+      },
+      {
+        "site": "HNSC",
+        "type": "01",
+        "eligible": 518,
+        "unmatched": 355,
+        "ambiguous": 0,
+        "matched": 163,
+        "retained": 163
+      },
+      {
+        "site": "KICH",
+        "type": "01",
+        "eligible": 66,
+        "unmatched": 66,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "KIRC",
+        "type": "01",
+        "eligible": 528,
+        "unmatched": 464,
+        "ambiguous": 0,
+        "matched": 64,
+        "retained": 64
+      },
+      {
+        "site": "KIRP",
+        "type": "01",
+        "eligible": 289,
+        "unmatched": 289,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "LGG",
+        "type": "01",
+        "eligible": 516,
+        "unmatched": 350,
+        "ambiguous": 0,
+        "matched": 166,
+        "retained": 166
+      },
+      {
+        "site": "LIHC",
+        "type": "01",
+        "eligible": 371,
+        "unmatched": 371,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "LUAD",
+        "type": "01",
+        "eligible": 504,
+        "unmatched": 427,
+        "ambiguous": 0,
+        "matched": 77,
+        "retained": 77
+      },
+      {
+        "site": "LUSC",
+        "type": "01",
+        "eligible": 501,
+        "unmatched": 414,
+        "ambiguous": 0,
+        "matched": 87,
+        "retained": 87
+      },
+      {
+        "site": "OV",
+        "type": "01",
+        "eligible": 419,
+        "unmatched": 419,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "PRAD",
+        "type": "01",
+        "eligible": 492,
+        "unmatched": 401,
+        "ambiguous": 0,
+        "matched": 91,
+        "retained": 91
+      },
+      {
+        "site": "READ",
+        "type": "01",
+        "eligible": 166,
+        "unmatched": 166,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "SKCM",
+        "type": "06",
+        "eligible": 364,
+        "unmatched": 360,
+        "ambiguous": 0,
+        "matched": 4,
+        "retained": 4
+      },
+      {
+        "site": "SKCM",
+        "type": "01",
+        "eligible": 101,
+        "unmatched": 52,
+        "ambiguous": 0,
+        "matched": 49,
+        "retained": 49
+      },
+      {
+        "site": "THCA",
+        "type": "01",
+        "eligible": 493,
+        "unmatched": 435,
+        "ambiguous": 0,
+        "matched": 58,
+        "retained": 58
+      },
+      {
+        "site": "UCEC",
+        "type": "01",
+        "eligible": 540,
+        "unmatched": 540,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "UCS",
+        "type": "01",
+        "eligible": 57,
+        "unmatched": 57,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      }
+    ]
+  },
+  "pyclone_flow": {
+    "source": [
+      {
+        "site": "BLCA",
+        "source": 112,
+        "distinct": 112,
+        "ambiguous": 0,
+        "valid": 112,
+        "unmatched": 1,
+        "retained": 111
+      },
+      {
+        "site": "CESC",
+        "source": 33,
+        "distinct": 33,
+        "ambiguous": 0,
+        "valid": 33,
+        "unmatched": 0,
+        "retained": 33
+      },
+      {
+        "site": "GBM",
+        "source": 103,
+        "distinct": 103,
+        "ambiguous": 0,
+        "valid": 103,
+        "unmatched": 65,
+        "retained": 38
+      },
+      {
+        "site": "HNSC",
+        "source": 164,
+        "distinct": 164,
+        "ambiguous": 0,
+        "valid": 164,
+        "unmatched": 2,
+        "retained": 162
+      },
+      {
+        "site": "KIRC",
+        "source": 60,
+        "distinct": 60,
+        "ambiguous": 0,
+        "valid": 60,
+        "unmatched": 1,
+        "retained": 59
+      },
+      {
+        "site": "LGG",
+        "source": 145,
+        "distinct": 145,
+        "ambiguous": 0,
+        "valid": 145,
+        "unmatched": 0,
+        "retained": 145
+      },
+      {
+        "site": "LUAD",
+        "source": 77,
+        "distinct": 77,
+        "ambiguous": 0,
+        "valid": 77,
+        "unmatched": 0,
+        "retained": 77
+      },
+      {
+        "site": "LUSC",
+        "source": 86,
+        "distinct": 86,
+        "ambiguous": 0,
+        "valid": 86,
+        "unmatched": 0,
+        "retained": 86
+      },
+      {
+        "site": "PRAD",
+        "source": 83,
+        "distinct": 83,
+        "ambiguous": 0,
+        "valid": 83,
+        "unmatched": 2,
+        "retained": 81
+      },
+      {
+        "site": "SKCM",
+        "source": 53,
+        "distinct": 53,
+        "ambiguous": 0,
+        "valid": 53,
+        "unmatched": 1,
+        "retained": 52
+      },
+      {
+        "site": "STAD",
+        "source": 145,
+        "distinct": 145,
+        "ambiguous": 0,
+        "valid": 145,
+        "unmatched": 145,
+        "retained": 0
+      },
+      {
+        "site": "THCA",
+        "source": 46,
+        "distinct": 46,
+        "ambiguous": 0,
+        "valid": 46,
+        "unmatched": 2,
+        "retained": 44
+      }
+    ],
+    "expression": [
+      {
+        "site": "ACC",
+        "type": "01",
+        "eligible": 79,
+        "unmatched": 79,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "BLCA",
+        "type": "01",
+        "eligible": 402,
+        "unmatched": 291,
+        "ambiguous": 0,
+        "matched": 111,
+        "retained": 111
+      },
+      {
+        "site": "BRCA",
+        "type": "01",
+        "eligible": 1075,
+        "unmatched": 1075,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "CESC",
+        "type": "01",
+        "eligible": 302,
+        "unmatched": 269,
+        "ambiguous": 0,
+        "matched": 33,
+        "retained": 33
+      },
+      {
+        "site": "COAD",
+        "type": "01",
+        "eligible": 444,
+        "unmatched": 444,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "GBM",
+        "type": "01",
+        "eligible": 154,
+        "unmatched": 116,
+        "ambiguous": 0,
+        "matched": 38,
+        "retained": 38
+      },
+      {
+        "site": "HNSC",
+        "type": "01",
+        "eligible": 518,
+        "unmatched": 356,
+        "ambiguous": 0,
+        "matched": 162,
+        "retained": 162
+      },
+      {
+        "site": "KICH",
+        "type": "01",
+        "eligible": 66,
+        "unmatched": 66,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "KIRC",
+        "type": "01",
+        "eligible": 528,
+        "unmatched": 469,
+        "ambiguous": 0,
+        "matched": 59,
+        "retained": 59
+      },
+      {
+        "site": "KIRP",
+        "type": "01",
+        "eligible": 289,
+        "unmatched": 289,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "LGG",
+        "type": "01",
+        "eligible": 516,
+        "unmatched": 371,
+        "ambiguous": 0,
+        "matched": 145,
+        "retained": 145
+      },
+      {
+        "site": "LIHC",
+        "type": "01",
+        "eligible": 371,
+        "unmatched": 371,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "LUAD",
+        "type": "01",
+        "eligible": 504,
+        "unmatched": 427,
+        "ambiguous": 0,
+        "matched": 77,
+        "retained": 77
+      },
+      {
+        "site": "LUSC",
+        "type": "01",
+        "eligible": 501,
+        "unmatched": 415,
+        "ambiguous": 0,
+        "matched": 86,
+        "retained": 86
+      },
+      {
+        "site": "OV",
+        "type": "01",
+        "eligible": 419,
+        "unmatched": 419,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "PRAD",
+        "type": "01",
+        "eligible": 492,
+        "unmatched": 411,
+        "ambiguous": 0,
+        "matched": 81,
+        "retained": 81
+      },
+      {
+        "site": "READ",
+        "type": "01",
+        "eligible": 166,
+        "unmatched": 166,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "SKCM",
+        "type": "06",
+        "eligible": 364,
+        "unmatched": 360,
+        "ambiguous": 0,
+        "matched": 4,
+        "retained": 4
+      },
+      {
+        "site": "SKCM",
+        "type": "01",
+        "eligible": 101,
+        "unmatched": 53,
+        "ambiguous": 0,
+        "matched": 48,
+        "retained": 48
+      },
+      {
+        "site": "THCA",
+        "type": "01",
+        "eligible": 493,
+        "unmatched": 449,
+        "ambiguous": 0,
+        "matched": 44,
+        "retained": 44
+      },
+      {
+        "site": "UCEC",
+        "type": "01",
+        "eligible": 540,
+        "unmatched": 540,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      },
+      {
+        "site": "UCS",
+        "type": "01",
+        "eligible": 57,
+        "unmatched": 57,
+        "ambiguous": 0,
+        "matched": 0,
+        "retained": 0
+      }
+    ]
+  },
+  "pairing": [
+    {
+      "site": "GBM",
+      "type": "01",
+      "full": 40,
+      "paired": 38
+    },
+    {
+      "site": "LUAD",
+      "type": "01",
+      "full": 77,
+      "paired": 77
+    },
+    {
+      "site": "LUSC",
+      "type": "01",
+      "full": 87,
+      "paired": 86
+    },
+    {
+      "site": "KIRC",
+      "type": "01",
+      "full": 64,
+      "paired": 59
+    },
+    {
+      "site": "HNSC",
+      "type": "01",
+      "full": 163,
+      "paired": 162
+    },
+    {
+      "site": "SKCM",
+      "type": "01",
+      "full": 49,
+      "paired": 48
+    },
+    {
+      "site": "CESC",
+      "type": "01",
+      "full": 33,
+      "paired": 33
+    },
+    {
+      "site": "THCA",
+      "type": "01",
+      "full": 58,
+      "paired": 44
+    },
+    {
+      "site": "BLCA",
+      "type": "01",
+      "full": 113,
+      "paired": 111
+    },
+    {
+      "site": "PRAD",
+      "type": "01",
+      "full": 91,
+      "paired": 81
+    },
+    {
+      "site": "LGG",
+      "type": "01",
+      "full": 166,
+      "paired": 145
+    },
+    {
+      "site": "SKCM",
+      "type": "06",
+      "full": 4,
+      "paired": 4
+    }
+  ],
+  "full": {
+    "n": 945,
+    "patient_sites": ["BLCA", "CESC", "GBM", "HNSC", "KIRC", "LGG", "LUAD", "LUSC", "PRAD", "SKCM", "THCA"],
+    "median_sites": ["BLCA", "CESC", "GBM", "HNSC", "KIRC", "LGG", "LUAD", "LUSC", "PRAD", "SKCM", "THCA"],
+    "medians": [
+      {
+        "site": "BLCA",
+        "n": 113,
+        "median_S": 0.298177558025046,
+        "median_Y": 6
+      },
+      {
+        "site": "CESC",
+        "n": 33,
+        "median_S": 0.34781441681842,
+        "median_Y": 4
+      },
+      {
+        "site": "GBM",
+        "n": 40,
+        "median_S": 0.228987201949116,
+        "median_Y": 4.5
+      },
+      {
+        "site": "HNSC",
+        "n": 163,
+        "median_S": 1.08099790003403,
+        "median_Y": 4
+      },
+      {
+        "site": "KIRC",
+        "n": 64,
+        "median_S": -0.682608167791448,
+        "median_Y": 3
+      },
+      {
+        "site": "LGG",
+        "n": 166,
+        "median_S": -0.559052267140696,
+        "median_Y": 3
+      },
+      {
+        "site": "LUAD",
+        "n": 77,
+        "median_S": 0.171440919762214,
+        "median_Y": 5
+      },
+      {
+        "site": "LUSC",
+        "n": 87,
+        "median_S": 0.656003035856238,
+        "median_Y": 6
+      },
+      {
+        "site": "PRAD",
+        "n": 91,
+        "median_S": -0.3733341104495,
+        "median_Y": 2
+      },
+      {
+        "site": "SKCM",
+        "n": 53,
+        "median_S": 0.789498091575271,
+        "median_Y": 9
+      },
+      {
+        "site": "THCA",
+        "n": 58,
+        "median_S": -0.768377006915198,
+        "median_Y": 2
+      }
+    ],
+    "patient_membership": {
+      "BLCA": ["TCGA-BT-A0YX", "TCGA-BT-A2LD", "TCGA-BT-A3PH", "TCGA-C4-A0EZ", "TCGA-C4-A0F0", "TCGA-CF-A1HS", "TCGA-CF-A3MF", "TCGA-CF-A3MG", "TCGA-CF-A47T", "TCGA-CF-A47V", "TCGA-CF-A47W", "TCGA-CF-A47Y", "TCGA-CU-A0YR", "TCGA-CU-A3KJ", "TCGA-CU-A3QU", "TCGA-DK-A1A6", "TCGA-DK-A1A7", "TCGA-DK-A1AA", "TCGA-DK-A1AD", "TCGA-DK-A1AE", "TCGA-DK-A1AF", "TCGA-DK-A1AG", "TCGA-DK-A2HX", "TCGA-DK-A2I2", "TCGA-DK-A2I4", "TCGA-DK-A2I6", "TCGA-DK-A3IK", "TCGA-DK-A3IL", "TCGA-DK-A3IQ", "TCGA-DK-A3IS", "TCGA-DK-A3IU", "TCGA-DK-A3IV", "TCGA-DK-A3WW", "TCGA-DK-A3WX", "TCGA-DK-A3X1", "TCGA-DK-A6AV", "TCGA-DK-A6B0", "TCGA-DK-A6B1", "TCGA-DK-A6B6", "TCGA-E5-A2PC", "TCGA-E5-A4TZ", "TCGA-E5-A4U1", "TCGA-E7-A3Y1", "TCGA-E7-A4XJ", "TCGA-E7-A519", "TCGA-E7-A541", "TCGA-E7-A5KE", "TCGA-E7-A5KF", "TCGA-E7-A677", "TCGA-E7-A678", "TCGA-E7-A7DV", "TCGA-FD-A3B3", "TCGA-FD-A3B4", "TCGA-FD-A3B6", "TCGA-FD-A3B7", "TCGA-FD-A3N5", "TCGA-FD-A3NA", "TCGA-FD-A3SL", "TCGA-FD-A3SM", "TCGA-FD-A3SO", "TCGA-FD-A3SQ", "TCGA-FD-A3SR", "TCGA-FD-A43N", "TCGA-FD-A43U", "TCGA-FD-A43X", "TCGA-FD-A5BT", "TCGA-FD-A5BV", "TCGA-FD-A5BX", "TCGA-FD-A5BY", "TCGA-FD-A5C1", "TCGA-FD-A62N", "TCGA-FD-A62O", "TCGA-FD-A62P", "TCGA-FJ-A3Z7", "TCGA-FJ-A3Z9", "TCGA-FJ-A3ZE", "TCGA-FJ-A3ZF", "TCGA-FT-A61P", "TCGA-G2-A2EF", "TCGA-G2-A2EJ", "TCGA-G2-A2EK", "TCGA-G2-A3IB", "TCGA-G2-A3IE", "TCGA-G2-A3VY", "TCGA-GC-A3I6", "TCGA-GC-A3OO", "TCGA-GC-A3RD", "TCGA-GC-A3WC", "TCGA-GC-A3YS", "TCGA-GD-A2C5", "TCGA-GD-A3OQ", "TCGA-GD-A3OS", "TCGA-GD-A6C6", "TCGA-GU-A42R", "TCGA-GV-A3JV", "TCGA-GV-A3JW", "TCGA-GV-A3JX", "TCGA-GV-A3JZ", "TCGA-GV-A3QH", "TCGA-GV-A3QI", "TCGA-GV-A3QK", "TCGA-GV-A40E", "TCGA-H4-A2HO", "TCGA-H4-A2HQ", "TCGA-HQ-A2OE", "TCGA-K4-A3WS", "TCGA-K4-A3WU", "TCGA-K4-A3WV", "TCGA-K4-A4AB", "TCGA-K4-A54R", "TCGA-K4-A6FZ", "TCGA-K4-A6MB", "TCGA-MV-A51V"],
+      "CESC": ["TCGA-BI-A0VR", "TCGA-C5-A0TN", "TCGA-C5-A1BE", "TCGA-C5-A1BF", "TCGA-C5-A1BI", "TCGA-C5-A1BJ", "TCGA-C5-A1BK", "TCGA-C5-A1BL", "TCGA-C5-A1BM", "TCGA-C5-A1BN", "TCGA-C5-A1M5", "TCGA-C5-A1M6", "TCGA-C5-A1M7", "TCGA-C5-A1M8", "TCGA-C5-A1M9", "TCGA-C5-A1MF", "TCGA-C5-A1MH", "TCGA-C5-A1MI", "TCGA-C5-A1MJ", "TCGA-C5-A1MK", "TCGA-C5-A1MN", "TCGA-C5-A1MP", "TCGA-C5-A1MQ", "TCGA-DR-A0ZL", "TCGA-DR-A0ZM", "TCGA-DS-A0VK", "TCGA-DS-A0VL", "TCGA-DS-A0VM", "TCGA-DS-A0VN", "TCGA-EA-A1QT", "TCGA-EX-A1H5", "TCGA-FU-A23K", "TCGA-FU-A23L"],
+      "GBM": ["TCGA-02-0047", "TCGA-02-0055", "TCGA-06-0132", "TCGA-06-0157", "TCGA-06-0158", "TCGA-06-0168", "TCGA-06-0174", "TCGA-06-0178", "TCGA-06-0184", "TCGA-06-0187", "TCGA-06-0219", "TCGA-06-0238", "TCGA-06-0644", "TCGA-06-0645", "TCGA-06-0646", "TCGA-06-0649", "TCGA-06-0686", "TCGA-06-0744", "TCGA-06-0745", "TCGA-06-0747", "TCGA-06-0749", "TCGA-06-0750", "TCGA-06-0878", "TCGA-06-0882", "TCGA-06-6698", "TCGA-08-0386", "TCGA-12-0616", "TCGA-12-0618", "TCGA-12-0619", "TCGA-14-0787", "TCGA-14-0789", "TCGA-14-0817", "TCGA-14-0871", "TCGA-14-1823", "TCGA-14-1825", "TCGA-14-1829", "TCGA-15-0742", "TCGA-16-0846", "TCGA-27-1830", "TCGA-27-1834"],
+      "HNSC": ["TCGA-BA-4074", "TCGA-BA-4076", "TCGA-BA-4077", "TCGA-BA-4078", "TCGA-BA-5151", "TCGA-BA-5152", "TCGA-BA-5153", "TCGA-BA-5555", "TCGA-BA-5556", "TCGA-BA-5557", "TCGA-BA-6869", "TCGA-BA-6870", "TCGA-BA-6871", "TCGA-BA-6873", "TCGA-BA-A4IF", "TCGA-BB-4223", "TCGA-BB-4224", "TCGA-BB-4228", "TCGA-BB-8596", "TCGA-BB-8601", "TCGA-C9-A47Z", "TCGA-C9-A480", "TCGA-CN-4726", "TCGA-CN-4727", "TCGA-CN-4728", "TCGA-CN-4729", "TCGA-CN-4730", "TCGA-CN-4731", "TCGA-CN-4734", "TCGA-CN-4736", "TCGA-CN-4737", "TCGA-CN-4740", "TCGA-CN-4741", "TCGA-CN-4742", "TCGA-CN-5355", "TCGA-CN-5356", "TCGA-CN-5360", "TCGA-CN-5363", "TCGA-CN-5364", "TCGA-CN-5365", "TCGA-CN-5366", "TCGA-CN-5370", "TCGA-CN-5374", "TCGA-CN-6013", "TCGA-CN-6016", "TCGA-CN-6018", "TCGA-CN-6019", "TCGA-CN-6020", "TCGA-CN-6022", "TCGA-CN-6024", "TCGA-CN-6988", "TCGA-CN-6989", "TCGA-CN-6992", "TCGA-CN-6994", "TCGA-CN-6995", "TCGA-CN-6996", "TCGA-CN-6997", "TCGA-CN-6998", "TCGA-CN-A49B", "TCGA-CN-A63U", "TCGA-CN-A641", "TCGA-CQ-5324", "TCGA-CQ-5329", "TCGA-CQ-5330", "TCGA-CQ-5331", "TCGA-CQ-5332", "TCGA-CQ-6218", "TCGA-CQ-6220", "TCGA-CQ-6221", "TCGA-CQ-6223", "TCGA-CQ-6225", "TCGA-CQ-6227", "TCGA-CQ-6228", "TCGA-CQ-6229", "TCGA-CQ-7063", "TCGA-CQ-7065", "TCGA-CQ-7068", "TCGA-CQ-7069", "TCGA-CQ-7071", "TCGA-CR-5243", "TCGA-CR-5247", "TCGA-CR-5250", "TCGA-CR-6467", "TCGA-CR-6470", "TCGA-CR-6471", "TCGA-CR-6472", "TCGA-CR-6477", "TCGA-CR-6480", "TCGA-CR-6493", "TCGA-CR-7365", "TCGA-CR-7368", "TCGA-CR-7369", "TCGA-CR-7370", "TCGA-CR-7371", "TCGA-CR-7373", "TCGA-CR-7374", "TCGA-CR-7377", "TCGA-CR-7380", "TCGA-CR-7382", "TCGA-CR-7383", "TCGA-CR-7386", "TCGA-CR-7388", "TCGA-CR-7389", "TCGA-CR-7390", "TCGA-CR-7395", "TCGA-CR-7398", "TCGA-CR-7399", "TCGA-CR-7401", "TCGA-CR-7402", "TCGA-CR-7404", "TCGA-CV-5430", "TCGA-CV-5434", "TCGA-CV-5436", "TCGA-CV-6933", "TCGA-CV-6934", "TCGA-CV-6935", "TCGA-CV-6937", "TCGA-CV-6938", "TCGA-CV-6939", "TCGA-CV-6942", "TCGA-CV-6950", "TCGA-CV-6960", "TCGA-CV-6961", "TCGA-CV-7089", "TCGA-CV-7090", "TCGA-CV-7091", "TCGA-CV-7097", "TCGA-CV-7099", "TCGA-CV-7100", "TCGA-CV-7102", "TCGA-CV-7103", "TCGA-CV-7104", "TCGA-CV-7177", "TCGA-CV-7178", "TCGA-CV-7180", "TCGA-CV-7183", "TCGA-CV-7235", "TCGA-CV-7236", "TCGA-CV-7238", "TCGA-CV-7242", "TCGA-CV-7245", "TCGA-CV-7247", "TCGA-CV-7248", "TCGA-CV-7250", "TCGA-CV-7252", "TCGA-CV-7263", "TCGA-CV-7406", "TCGA-CV-7407", "TCGA-CV-7411", "TCGA-CV-7413", "TCGA-CV-7415", "TCGA-CV-7416", "TCGA-CV-7421", "TCGA-CV-7422", "TCGA-CV-7423", "TCGA-CV-7425", "TCGA-CV-7427", "TCGA-CV-7429", "TCGA-CV-7430", "TCGA-CV-7432", "TCGA-CV-7433", "TCGA-CV-7434", "TCGA-CV-7435"],
+      "KIRC": ["TCGA-A3-3308", "TCGA-A3-3311", "TCGA-A3-3313", "TCGA-A3-3316", "TCGA-A3-3317", "TCGA-A3-3319", "TCGA-A3-3320", "TCGA-A3-3322", "TCGA-A3-3323", "TCGA-A3-3326", "TCGA-A3-3357", "TCGA-A3-3363", "TCGA-A3-3365", "TCGA-A3-3367", "TCGA-A3-3372", "TCGA-A3-3373", "TCGA-A3-3374", "TCGA-A3-3376", "TCGA-A3-3380", "TCGA-A3-3382", "TCGA-A3-3383", "TCGA-AK-3427", "TCGA-AK-3443", "TCGA-AK-3444", "TCGA-AK-3447", "TCGA-AK-3453", "TCGA-AK-3455", "TCGA-AK-3465", "TCGA-AS-3777", "TCGA-AS-3778", "TCGA-B0-4823", "TCGA-B0-4827", "TCGA-B0-4842", "TCGA-B0-4945", "TCGA-B0-5077", "TCGA-B0-5083", "TCGA-B0-5085", "TCGA-B0-5088", "TCGA-B0-5092", "TCGA-B0-5095", "TCGA-B0-5096", "TCGA-B0-5097", "TCGA-B0-5098", "TCGA-B0-5099", "TCGA-B0-5115", "TCGA-B2-4098", "TCGA-B4-5832", "TCGA-B4-5836", "TCGA-B4-5843", "TCGA-B8-4146", "TCGA-B8-5158", "TCGA-B8-5162", "TCGA-B8-5163", "TCGA-B8-5164", "TCGA-B8-5165", "TCGA-B8-5545", "TCGA-BP-4760", "TCGA-BP-4964", "TCGA-BP-5180", "TCGA-BP-5192", "TCGA-EU-5904", "TCGA-EU-5905", "TCGA-EU-5906", "TCGA-EU-5907"],
+      "LGG": ["TCGA-CS-4938", "TCGA-CS-4941", "TCGA-CS-4942", "TCGA-CS-4943", "TCGA-CS-4944", "TCGA-CS-5390", "TCGA-CS-5393", "TCGA-CS-5394", "TCGA-CS-5395", "TCGA-CS-5396", "TCGA-CS-6186", "TCGA-CS-6188", "TCGA-CS-6290", "TCGA-CS-6665", "TCGA-CS-6668", "TCGA-CS-6670", "TCGA-DB-5270", "TCGA-DB-5273", "TCGA-DB-5274", "TCGA-DB-5275", "TCGA-DB-5276", "TCGA-DB-5277", "TCGA-DB-5279", "TCGA-DB-5280", "TCGA-DB-5281", "TCGA-DB-A4XA", "TCGA-DB-A4XB", "TCGA-DH-5140", "TCGA-DH-5141", "TCGA-DH-5142", "TCGA-DH-5143", "TCGA-DH-5144", "TCGA-DU-5847", "TCGA-DU-5849", "TCGA-DU-5851", "TCGA-DU-5852", "TCGA-DU-5853", "TCGA-DU-5854", "TCGA-DU-5855", "TCGA-DU-5870", "TCGA-DU-5871", "TCGA-DU-5872", "TCGA-DU-5874", "TCGA-DU-6393", "TCGA-DU-6394", "TCGA-DU-6395", "TCGA-DU-6396", "TCGA-DU-6397", "TCGA-DU-6399", "TCGA-DU-6400", "TCGA-DU-6401", "TCGA-DU-6402", "TCGA-DU-6403", "TCGA-DU-6405", "TCGA-DU-6406", "TCGA-DU-6407", "TCGA-DU-6410", "TCGA-DU-7006", "TCGA-DU-7007", "TCGA-DU-7008", "TCGA-DU-7009", "TCGA-DU-7013", "TCGA-DU-7018", "TCGA-DU-7019", "TCGA-DU-7292", "TCGA-DU-7294", "TCGA-DU-7299", "TCGA-DU-7300", "TCGA-DU-7301", "TCGA-DU-7302", "TCGA-DU-7304", "TCGA-DU-7306", "TCGA-DU-7309", "TCGA-DU-8158", "TCGA-DU-8161", "TCGA-DU-8163", "TCGA-DU-8164", "TCGA-DU-8165", "TCGA-DU-8167", "TCGA-DU-8168", "TCGA-E1-5302", "TCGA-E1-5303", "TCGA-E1-5304", "TCGA-E1-5305", "TCGA-E1-5307", "TCGA-E1-5311", "TCGA-E1-5318", "TCGA-E1-5319", "TCGA-E1-5322", "TCGA-EZ-7264", "TCGA-FG-5962", "TCGA-FG-5964", "TCGA-FG-5965", "TCGA-FG-6688", "TCGA-FG-6689", "TCGA-FG-6690", "TCGA-FG-6692", "TCGA-FG-7634", "TCGA-FG-7636", "TCGA-FG-7637", "TCGA-FG-7638", "TCGA-FG-7643", "TCGA-FG-8186", "TCGA-FG-8187", "TCGA-FG-8188", "TCGA-FG-8191", "TCGA-FG-A4MW", "TCGA-HT-7467", "TCGA-HT-7468", "TCGA-HT-7469", "TCGA-HT-7470", "TCGA-HT-7471", "TCGA-HT-7472", "TCGA-HT-7473", "TCGA-HT-7474", "TCGA-HT-7475", "TCGA-HT-7480", "TCGA-HT-7601", "TCGA-HT-7603", "TCGA-HT-7604", "TCGA-HT-7605", "TCGA-HT-7606", "TCGA-HT-7607", "TCGA-HT-7608", "TCGA-HT-7611", "TCGA-HT-7616", "TCGA-HT-7620", "TCGA-HT-7677", "TCGA-HT-7681", "TCGA-HT-7684", "TCGA-HT-7686", "TCGA-HT-7687", "TCGA-HT-7688", "TCGA-HT-7689", "TCGA-HT-7690", "TCGA-HT-7692", "TCGA-HT-7693", "TCGA-HT-7694", "TCGA-HT-7695", "TCGA-HT-7854", "TCGA-HT-7855", "TCGA-HT-7858", "TCGA-HT-7860", "TCGA-HT-7873", "TCGA-HT-7874", "TCGA-HT-7879", "TCGA-HT-7882", "TCGA-HT-7884", "TCGA-HT-8010", "TCGA-HT-8011", "TCGA-HT-8018", "TCGA-HT-8104", "TCGA-HT-8108", "TCGA-HT-8109", "TCGA-HT-8110", "TCGA-HT-8564", "TCGA-HW-7487", "TCGA-HW-7489", "TCGA-HW-7490", "TCGA-HW-7491", "TCGA-HW-7495", "TCGA-HW-8319", "TCGA-HW-8321", "TCGA-HW-8322", "TCGA-IK-7675", "TCGA-IK-8125"],
+      "LUAD": ["TCGA-05-4250", "TCGA-05-4382", "TCGA-05-4384", "TCGA-05-4389", "TCGA-05-4390", "TCGA-05-4395", "TCGA-05-4396", "TCGA-05-4397", "TCGA-05-4402", "TCGA-05-4403", "TCGA-05-4405", "TCGA-05-4410", "TCGA-05-4415", "TCGA-05-4417", "TCGA-05-4418", "TCGA-05-4420", "TCGA-05-4422", "TCGA-05-4424", "TCGA-05-4425", "TCGA-05-4427", "TCGA-05-4430", "TCGA-05-4432", "TCGA-05-4433", "TCGA-05-4434", "TCGA-05-5420", "TCGA-05-5423", "TCGA-05-5425", "TCGA-05-5428", "TCGA-05-5429", "TCGA-05-5715", "TCGA-35-3615", "TCGA-35-4122", "TCGA-35-4123", "TCGA-35-5375", "TCGA-38-4625", "TCGA-38-4626", "TCGA-38-4627", "TCGA-38-4628", "TCGA-38-4629", "TCGA-38-4630", "TCGA-38-4631", "TCGA-38-4632", "TCGA-38-6178", "TCGA-44-2655", "TCGA-62-8394", "TCGA-62-8395", "TCGA-62-8397", "TCGA-62-8398", "TCGA-62-8399", "TCGA-62-8402", "TCGA-62-A46O", "TCGA-62-A46P", "TCGA-62-A46S", "TCGA-62-A46U", "TCGA-62-A46Y", "TCGA-62-A470", "TCGA-64-1679", "TCGA-64-5774", "TCGA-64-5775", "TCGA-64-5778", "TCGA-64-5779", "TCGA-64-5781", "TCGA-67-3770", "TCGA-67-3771", "TCGA-67-3773", "TCGA-67-3774", "TCGA-67-4679", "TCGA-67-6216", "TCGA-67-6217", "TCGA-69-7760", "TCGA-69-7763", "TCGA-69-7764", "TCGA-69-7765", "TCGA-69-7973", "TCGA-69-7974", "TCGA-69-7979", "TCGA-69-A59K"],
+      "LUSC": ["TCGA-21-1081", "TCGA-21-1082", "TCGA-21-5782", "TCGA-21-5784", "TCGA-21-5786", "TCGA-21-5787", "TCGA-34-5231", "TCGA-34-5232", "TCGA-34-5234", "TCGA-34-5236", "TCGA-34-5239", "TCGA-34-5240", "TCGA-34-5241", "TCGA-34-5927", "TCGA-34-5928", "TCGA-34-7107", "TCGA-37-3783", "TCGA-37-4129", "TCGA-37-4130", "TCGA-37-4132", "TCGA-37-4133", "TCGA-37-4135", "TCGA-37-4141", "TCGA-37-5819", "TCGA-43-5668", "TCGA-43-6143", "TCGA-43-6647", "TCGA-43-6770", "TCGA-43-6771", "TCGA-43-6773", "TCGA-43-8118", "TCGA-43-A474", "TCGA-43-A475", "TCGA-46-3769", "TCGA-46-6025", "TCGA-46-6026", "TCGA-56-5897", "TCGA-56-5898", "TCGA-56-6545", "TCGA-56-6546", "TCGA-56-8504", "TCGA-56-8624", "TCGA-56-8625", "TCGA-56-8629", "TCGA-56-A49D", "TCGA-56-A4BW", "TCGA-56-A4BX", "TCGA-56-A4BY", "TCGA-56-A4ZJ", "TCGA-58-8386", "TCGA-58-8388", "TCGA-58-8391", "TCGA-58-8393", "TCGA-58-A46N", "TCGA-63-7021", "TCGA-63-7023", "TCGA-68-7757", "TCGA-68-8250", "TCGA-68-8251", "TCGA-68-A59J", "TCGA-77-6843", "TCGA-77-8130", "TCGA-77-8131", "TCGA-77-8133", "TCGA-77-8140", "TCGA-85-6561", "TCGA-85-8071", "TCGA-85-8277", "TCGA-85-8288", "TCGA-85-8351", "TCGA-85-8354", "TCGA-85-A4JB", "TCGA-85-A4QQ", "TCGA-85-A50Z", "TCGA-85-A510", "TCGA-85-A511", "TCGA-85-A53L", "TCGA-90-A4ED", "TCGA-90-A4EE", "TCGA-92-8063", "TCGA-92-8065", "TCGA-94-7033", "TCGA-96-8170", "TCGA-96-A4JL", "TCGA-98-8020", "TCGA-J1-A4AH", "TCGA-NC-A5HE"],
+      "PRAD": ["TCGA-CH-5737", "TCGA-CH-5739", "TCGA-CH-5740", "TCGA-CH-5741", "TCGA-CH-5743", "TCGA-CH-5745", "TCGA-CH-5748", "TCGA-CH-5750", "TCGA-CH-5751", "TCGA-CH-5752", "TCGA-CH-5753", "TCGA-CH-5754", "TCGA-CH-5789", "TCGA-CH-5792", "TCGA-CH-5794", "TCGA-EJ-5494", "TCGA-EJ-5496", "TCGA-EJ-5497", "TCGA-EJ-5501", "TCGA-EJ-5504", "TCGA-EJ-5505", "TCGA-EJ-5506", "TCGA-EJ-5507", "TCGA-EJ-5508", "TCGA-EJ-5509", "TCGA-EJ-5510", "TCGA-EJ-5511", "TCGA-EJ-5514", "TCGA-EJ-5516", "TCGA-EJ-5517", "TCGA-EJ-5518", "TCGA-EJ-5519", "TCGA-EJ-5524", "TCGA-EJ-5525", "TCGA-EJ-5526", "TCGA-EJ-5527", "TCGA-EJ-5542", "TCGA-EJ-7115", "TCGA-EJ-7123", "TCGA-EJ-7314", "TCGA-EJ-7315", "TCGA-EJ-7317", "TCGA-EJ-7321", "TCGA-EJ-7330", "TCGA-EJ-7331", "TCGA-EJ-7781", "TCGA-EJ-7782", "TCGA-EJ-7783", "TCGA-EJ-7784", "TCGA-EJ-7785", "TCGA-EJ-7788", "TCGA-EJ-7789", "TCGA-EJ-7792", "TCGA-EJ-7797", "TCGA-FC-7708", "TCGA-G9-6329", "TCGA-G9-6332", "TCGA-G9-6333", "TCGA-G9-6361", "TCGA-G9-6362", "TCGA-G9-6363", "TCGA-G9-6364", "TCGA-G9-6366", "TCGA-G9-6369", "TCGA-G9-6373", "TCGA-G9-6494", "TCGA-G9-7521", "TCGA-G9-7523", "TCGA-G9-7525", "TCGA-H9-7775", "TCGA-HC-7075", "TCGA-HC-7077", "TCGA-HC-7078", "TCGA-HC-7080", "TCGA-HC-7209", "TCGA-HC-7212", "TCGA-HC-7213", "TCGA-HC-7230", "TCGA-HC-7231", "TCGA-HC-7736", "TCGA-HC-7742", "TCGA-HC-7744", "TCGA-HC-7752", "TCGA-HC-7821", "TCGA-HC-8216", "TCGA-HI-7168", "TCGA-HI-7169", "TCGA-HI-7170", "TCGA-HI-7171", "TCGA-J4-8198", "TCGA-J4-8200"],
+      "SKCM": ["TCGA-BF-A1PV", "TCGA-BF-A1Q0", "TCGA-BF-A3DM", "TCGA-D9-A1X3", "TCGA-D9-A3Z4", "TCGA-D9-A4Z2", "TCGA-D9-A4Z5", "TCGA-D9-A4Z6", "TCGA-EB-A1NK", "TCGA-EB-A24C", "TCGA-EB-A24D", "TCGA-EB-A299", "TCGA-EB-A3XB", "TCGA-EB-A3XC", "TCGA-EB-A3XD", "TCGA-EB-A3XE", "TCGA-EB-A3XF", "TCGA-EB-A3Y6", "TCGA-EB-A3Y7", "TCGA-EB-A41A", "TCGA-EB-A41B", "TCGA-EB-A42Y", "TCGA-EB-A42Z", "TCGA-EB-A430", "TCGA-EB-A431", "TCGA-EB-A44O", "TCGA-EB-A4IS", "TCGA-EB-A4OY", "TCGA-EB-A4P0", "TCGA-EB-A4XL", "TCGA-EB-A51B", "TCGA-EB-A550", "TCGA-EB-A551", "TCGA-EB-A553", "TCGA-EB-A57M", "TCGA-EB-A5FP", "TCGA-EB-A5SE", "TCGA-EB-A5SF", "TCGA-EB-A5UM", "TCGA-EB-A6QY", "TCGA-EB-A6QZ", "TCGA-EB-A6R0", "TCGA-ER-A19K", "TCGA-FR-A2OS", "TCGA-FR-A3R1", "TCGA-FS-A1ZN", "TCGA-FW-A5DX", "TCGA-GF-A2C7", "TCGA-GN-A263", "TCGA-GN-A26C", "TCGA-HR-A2OG", "TCGA-HR-A2OH", "TCGA-IH-A3EA"],
+      "THCA": ["TCGA-BJ-A0YZ", "TCGA-BJ-A0Z0", "TCGA-BJ-A0Z2", "TCGA-BJ-A0Z9", "TCGA-BJ-A0ZB", "TCGA-BJ-A0ZE", "TCGA-BJ-A192", "TCGA-BJ-A28V", "TCGA-BJ-A28Z", "TCGA-BJ-A3EZ", "TCGA-BJ-A3PU", "TCGA-BJ-A4O9", "TCGA-CE-A484", "TCGA-DE-A0Y2", "TCGA-DE-A4MB", "TCGA-DJ-A13M", "TCGA-DJ-A13R", "TCGA-DJ-A1QG", "TCGA-DJ-A1QL", "TCGA-DJ-A2PO", "TCGA-DJ-A2PP", "TCGA-DJ-A2Q0", "TCGA-DJ-A2QA", "TCGA-DJ-A3V0", "TCGA-DJ-A3V7", "TCGA-DJ-A3V9", "TCGA-DJ-A3VB", "TCGA-DJ-A3VD", "TCGA-DJ-A3VE", "TCGA-DJ-A3VG", "TCGA-DJ-A3VL", "TCGA-DJ-A3VM", "TCGA-DJ-A4UL", "TCGA-DJ-A4UQ", "TCGA-DJ-A4UR", "TCGA-DJ-A4UW", "TCGA-DO-A1K0", "TCGA-E3-A3DZ", "TCGA-E3-A3E5", "TCGA-E8-A417", "TCGA-E8-A418", "TCGA-E8-A437", "TCGA-EL-A3CL", "TCGA-EL-A3CT", "TCGA-EL-A3CU", "TCGA-EL-A3CV", "TCGA-EL-A3GQ", "TCGA-EL-A3GR", "TCGA-EL-A3GY", "TCGA-EL-A3H5", "TCGA-EL-A4KG", "TCGA-EL-A4KI", "TCGA-EM-A1CS", "TCGA-EM-A1CT", "TCGA-EM-A1YB", "TCGA-EM-A2P2", "TCGA-EM-A3AP", "TCGA-EM-A3O3"]
+    },
+    "across": {
+      "n": 11,
+      "estimate": 0.711039098310775,
+      "p": 0.0141627796091921,
+      "reason": null
+    },
+    "pooled": {
+      "n": 945,
+      "estimate": 0.27988851449631,
+      "p": 1.81124284382622e-18,
+      "reason": null
+    },
+    "site_only": {
+      "valid": true,
+      "n": 945,
+      "rank": 12,
+      "df": 933,
+      "estimate": 0.187943985868928,
+      "se": 0.115964739613476,
+      "ci": [-0.0396379587303736, 0.41552593046823],
+      "ci_level": 95,
+      "width": 0.455163889198604,
+      "p": 0.105420013274174
+    },
+    "adjusted": {
+      "valid": true,
+      "n": 945,
+      "rank": 13,
+      "df": 932,
+      "estimate": 0.299937793004679,
+      "se": 0.1099211727502,
+      "ci": [0.0842161073014591, 0.515659478707898],
+      "ci_level": 95,
+      "width": 0.431443371406439,
+      "p": 0.00647887698428802
+    }
+  },
+  "paired_expands": {
+    "n": 888,
+    "patient_sites": ["BLCA", "CESC", "GBM", "HNSC", "KIRC", "LGG", "LUAD", "LUSC", "PRAD", "SKCM", "THCA"],
+    "median_sites": ["BLCA", "CESC", "GBM", "HNSC", "KIRC", "LGG", "LUAD", "LUSC", "PRAD", "SKCM", "THCA"],
+    "medians": [
+      {
+        "site": "BLCA",
+        "n": 111,
+        "median_S": 0.298418890382086,
+        "median_Y": 6
+      },
+      {
+        "site": "CESC",
+        "n": 33,
+        "median_S": 0.34781441681842,
+        "median_Y": 4
+      },
+      {
+        "site": "GBM",
+        "n": 38,
+        "median_S": 0.228987201949116,
+        "median_Y": 4
+      },
+      {
+        "site": "HNSC",
+        "n": 162,
+        "median_S": 1.08799554298254,
+        "median_Y": 4
+      },
+      {
+        "site": "KIRC",
+        "n": 59,
+        "median_S": -0.655929189366595,
+        "median_Y": 3
+      },
+      {
+        "site": "LGG",
+        "n": 145,
+        "median_S": -0.535962945459943,
+        "median_Y": 3
+      },
+      {
+        "site": "LUAD",
+        "n": 77,
+        "median_S": 0.171440919762214,
+        "median_Y": 5
+      },
+      {
+        "site": "LUSC",
+        "n": 86,
+        "median_S": 0.661685967695093,
+        "median_Y": 6.5
+      },
+      {
+        "site": "PRAD",
+        "n": 81,
+        "median_S": -0.350582039231985,
+        "median_Y": 2
+      },
+      {
+        "site": "SKCM",
+        "n": 52,
+        "median_S": 0.804863145969797,
+        "median_Y": 9
+      },
+      {
+        "site": "THCA",
+        "n": 44,
+        "median_S": -0.557036497865042,
+        "median_Y": 2
+      }
+    ],
+    "patient_membership": {
+      "BLCA": ["TCGA-BT-A0YX", "TCGA-BT-A2LD", "TCGA-BT-A3PH", "TCGA-C4-A0EZ", "TCGA-C4-A0F0", "TCGA-CF-A1HS", "TCGA-CF-A3MG", "TCGA-CF-A47T", "TCGA-CF-A47V", "TCGA-CF-A47W", "TCGA-CU-A0YR", "TCGA-CU-A3KJ", "TCGA-CU-A3QU", "TCGA-DK-A1A6", "TCGA-DK-A1A7", "TCGA-DK-A1AA", "TCGA-DK-A1AD", "TCGA-DK-A1AE", "TCGA-DK-A1AF", "TCGA-DK-A1AG", "TCGA-DK-A2HX", "TCGA-DK-A2I2", "TCGA-DK-A2I4", "TCGA-DK-A2I6", "TCGA-DK-A3IK", "TCGA-DK-A3IL", "TCGA-DK-A3IQ", "TCGA-DK-A3IS", "TCGA-DK-A3IU", "TCGA-DK-A3IV", "TCGA-DK-A3WW", "TCGA-DK-A3WX", "TCGA-DK-A3X1", "TCGA-DK-A6AV", "TCGA-DK-A6B0", "TCGA-DK-A6B1", "TCGA-DK-A6B6", "TCGA-E5-A2PC", "TCGA-E5-A4TZ", "TCGA-E5-A4U1", "TCGA-E7-A3Y1", "TCGA-E7-A4XJ", "TCGA-E7-A519", "TCGA-E7-A541", "TCGA-E7-A5KE", "TCGA-E7-A5KF", "TCGA-E7-A677", "TCGA-E7-A678", "TCGA-E7-A7DV", "TCGA-FD-A3B3", "TCGA-FD-A3B4", "TCGA-FD-A3B6", "TCGA-FD-A3B7", "TCGA-FD-A3N5", "TCGA-FD-A3NA", "TCGA-FD-A3SL", "TCGA-FD-A3SM", "TCGA-FD-A3SO", "TCGA-FD-A3SQ", "TCGA-FD-A3SR", "TCGA-FD-A43N", "TCGA-FD-A43U", "TCGA-FD-A43X", "TCGA-FD-A5BT", "TCGA-FD-A5BV", "TCGA-FD-A5BX", "TCGA-FD-A5BY", "TCGA-FD-A5C1", "TCGA-FD-A62N", "TCGA-FD-A62O", "TCGA-FD-A62P", "TCGA-FJ-A3Z7", "TCGA-FJ-A3Z9", "TCGA-FJ-A3ZE", "TCGA-FJ-A3ZF", "TCGA-FT-A61P", "TCGA-G2-A2EF", "TCGA-G2-A2EJ", "TCGA-G2-A2EK", "TCGA-G2-A3IB", "TCGA-G2-A3IE", "TCGA-G2-A3VY", "TCGA-GC-A3I6", "TCGA-GC-A3OO", "TCGA-GC-A3RD", "TCGA-GC-A3WC", "TCGA-GC-A3YS", "TCGA-GD-A2C5", "TCGA-GD-A3OQ", "TCGA-GD-A3OS", "TCGA-GD-A6C6", "TCGA-GU-A42R", "TCGA-GV-A3JV", "TCGA-GV-A3JW", "TCGA-GV-A3JX", "TCGA-GV-A3JZ", "TCGA-GV-A3QH", "TCGA-GV-A3QI", "TCGA-GV-A3QK", "TCGA-GV-A40E", "TCGA-H4-A2HO", "TCGA-H4-A2HQ", "TCGA-HQ-A2OE", "TCGA-K4-A3WS", "TCGA-K4-A3WU", "TCGA-K4-A3WV", "TCGA-K4-A4AB", "TCGA-K4-A54R", "TCGA-K4-A6FZ", "TCGA-K4-A6MB", "TCGA-MV-A51V"],
+      "CESC": ["TCGA-BI-A0VR", "TCGA-C5-A0TN", "TCGA-C5-A1BE", "TCGA-C5-A1BF", "TCGA-C5-A1BI", "TCGA-C5-A1BJ", "TCGA-C5-A1BK", "TCGA-C5-A1BL", "TCGA-C5-A1BM", "TCGA-C5-A1BN", "TCGA-C5-A1M5", "TCGA-C5-A1M6", "TCGA-C5-A1M7", "TCGA-C5-A1M8", "TCGA-C5-A1M9", "TCGA-C5-A1MF", "TCGA-C5-A1MH", "TCGA-C5-A1MI", "TCGA-C5-A1MJ", "TCGA-C5-A1MK", "TCGA-C5-A1MN", "TCGA-C5-A1MP", "TCGA-C5-A1MQ", "TCGA-DR-A0ZL", "TCGA-DR-A0ZM", "TCGA-DS-A0VK", "TCGA-DS-A0VL", "TCGA-DS-A0VM", "TCGA-DS-A0VN", "TCGA-EA-A1QT", "TCGA-EX-A1H5", "TCGA-FU-A23K", "TCGA-FU-A23L"],
+      "GBM": ["TCGA-02-0047", "TCGA-02-0055", "TCGA-06-0132", "TCGA-06-0157", "TCGA-06-0158", "TCGA-06-0168", "TCGA-06-0174", "TCGA-06-0178", "TCGA-06-0184", "TCGA-06-0187", "TCGA-06-0219", "TCGA-06-0238", "TCGA-06-0644", "TCGA-06-0645", "TCGA-06-0646", "TCGA-06-0649", "TCGA-06-0686", "TCGA-06-0744", "TCGA-06-0745", "TCGA-06-0747", "TCGA-06-0749", "TCGA-06-0750", "TCGA-06-0882", "TCGA-08-0386", "TCGA-12-0616", "TCGA-12-0618", "TCGA-12-0619", "TCGA-14-0787", "TCGA-14-0789", "TCGA-14-0817", "TCGA-14-0871", "TCGA-14-1823", "TCGA-14-1825", "TCGA-14-1829", "TCGA-15-0742", "TCGA-16-0846", "TCGA-27-1830", "TCGA-27-1834"],
+      "HNSC": ["TCGA-BA-4074", "TCGA-BA-4076", "TCGA-BA-4077", "TCGA-BA-4078", "TCGA-BA-5151", "TCGA-BA-5152", "TCGA-BA-5153", "TCGA-BA-5555", "TCGA-BA-5556", "TCGA-BA-6869", "TCGA-BA-6870", "TCGA-BA-6871", "TCGA-BA-6873", "TCGA-BA-A4IF", "TCGA-BB-4223", "TCGA-BB-4224", "TCGA-BB-4228", "TCGA-BB-8596", "TCGA-BB-8601", "TCGA-C9-A47Z", "TCGA-C9-A480", "TCGA-CN-4726", "TCGA-CN-4727", "TCGA-CN-4728", "TCGA-CN-4729", "TCGA-CN-4730", "TCGA-CN-4731", "TCGA-CN-4734", "TCGA-CN-4736", "TCGA-CN-4737", "TCGA-CN-4740", "TCGA-CN-4741", "TCGA-CN-4742", "TCGA-CN-5355", "TCGA-CN-5356", "TCGA-CN-5360", "TCGA-CN-5363", "TCGA-CN-5364", "TCGA-CN-5365", "TCGA-CN-5366", "TCGA-CN-5370", "TCGA-CN-5374", "TCGA-CN-6013", "TCGA-CN-6016", "TCGA-CN-6018", "TCGA-CN-6019", "TCGA-CN-6020", "TCGA-CN-6022", "TCGA-CN-6024", "TCGA-CN-6988", "TCGA-CN-6989", "TCGA-CN-6992", "TCGA-CN-6994", "TCGA-CN-6995", "TCGA-CN-6996", "TCGA-CN-6997", "TCGA-CN-6998", "TCGA-CN-A49B", "TCGA-CN-A63U", "TCGA-CN-A641", "TCGA-CQ-5324", "TCGA-CQ-5329", "TCGA-CQ-5330", "TCGA-CQ-5331", "TCGA-CQ-5332", "TCGA-CQ-6218", "TCGA-CQ-6220", "TCGA-CQ-6221", "TCGA-CQ-6223", "TCGA-CQ-6225", "TCGA-CQ-6227", "TCGA-CQ-6228", "TCGA-CQ-6229", "TCGA-CQ-7063", "TCGA-CQ-7065", "TCGA-CQ-7068", "TCGA-CQ-7069", "TCGA-CQ-7071", "TCGA-CR-5243", "TCGA-CR-5247", "TCGA-CR-5250", "TCGA-CR-6467", "TCGA-CR-6470", "TCGA-CR-6471", "TCGA-CR-6472", "TCGA-CR-6477", "TCGA-CR-6480", "TCGA-CR-6493", "TCGA-CR-7365", "TCGA-CR-7368", "TCGA-CR-7369", "TCGA-CR-7370", "TCGA-CR-7371", "TCGA-CR-7373", "TCGA-CR-7374", "TCGA-CR-7377", "TCGA-CR-7380", "TCGA-CR-7382", "TCGA-CR-7383", "TCGA-CR-7386", "TCGA-CR-7388", "TCGA-CR-7389", "TCGA-CR-7390", "TCGA-CR-7395", "TCGA-CR-7398", "TCGA-CR-7399", "TCGA-CR-7401", "TCGA-CR-7402", "TCGA-CR-7404", "TCGA-CV-5430", "TCGA-CV-5434", "TCGA-CV-5436", "TCGA-CV-6933", "TCGA-CV-6934", "TCGA-CV-6935", "TCGA-CV-6937", "TCGA-CV-6938", "TCGA-CV-6939", "TCGA-CV-6942", "TCGA-CV-6950", "TCGA-CV-6960", "TCGA-CV-6961", "TCGA-CV-7089", "TCGA-CV-7090", "TCGA-CV-7091", "TCGA-CV-7097", "TCGA-CV-7099", "TCGA-CV-7100", "TCGA-CV-7102", "TCGA-CV-7103", "TCGA-CV-7104", "TCGA-CV-7177", "TCGA-CV-7178", "TCGA-CV-7180", "TCGA-CV-7183", "TCGA-CV-7235", "TCGA-CV-7236", "TCGA-CV-7238", "TCGA-CV-7242", "TCGA-CV-7245", "TCGA-CV-7247", "TCGA-CV-7248", "TCGA-CV-7250", "TCGA-CV-7252", "TCGA-CV-7263", "TCGA-CV-7406", "TCGA-CV-7407", "TCGA-CV-7411", "TCGA-CV-7413", "TCGA-CV-7415", "TCGA-CV-7416", "TCGA-CV-7421", "TCGA-CV-7422", "TCGA-CV-7423", "TCGA-CV-7425", "TCGA-CV-7427", "TCGA-CV-7429", "TCGA-CV-7430", "TCGA-CV-7432", "TCGA-CV-7433", "TCGA-CV-7434", "TCGA-CV-7435"],
+      "KIRC": ["TCGA-A3-3308", "TCGA-A3-3311", "TCGA-A3-3313", "TCGA-A3-3316", "TCGA-A3-3317", "TCGA-A3-3319", "TCGA-A3-3322", "TCGA-A3-3323", "TCGA-A3-3326", "TCGA-A3-3357", "TCGA-A3-3363", "TCGA-A3-3365", "TCGA-A3-3367", "TCGA-A3-3372", "TCGA-A3-3373", "TCGA-A3-3374", "TCGA-A3-3376", "TCGA-A3-3380", "TCGA-A3-3382", "TCGA-A3-3383", "TCGA-AK-3443", "TCGA-AK-3444", "TCGA-AK-3447", "TCGA-AK-3453", "TCGA-AK-3455", "TCGA-AK-3465", "TCGA-AS-3777", "TCGA-AS-3778", "TCGA-B0-4823", "TCGA-B0-4827", "TCGA-B0-4842", "TCGA-B0-4945", "TCGA-B0-5077", "TCGA-B0-5085", "TCGA-B0-5088", "TCGA-B0-5092", "TCGA-B0-5095", "TCGA-B0-5096", "TCGA-B0-5097", "TCGA-B0-5098", "TCGA-B0-5099", "TCGA-B2-4098", "TCGA-B4-5832", "TCGA-B4-5836", "TCGA-B4-5843", "TCGA-B8-4146", "TCGA-B8-5158", "TCGA-B8-5162", "TCGA-B8-5163", "TCGA-B8-5164", "TCGA-B8-5165", "TCGA-B8-5545", "TCGA-BP-4760", "TCGA-BP-4964", "TCGA-BP-5192", "TCGA-EU-5904", "TCGA-EU-5905", "TCGA-EU-5906", "TCGA-EU-5907"],
+      "LGG": ["TCGA-CS-4938", "TCGA-CS-4941", "TCGA-CS-4942", "TCGA-CS-4943", "TCGA-CS-4944", "TCGA-CS-5393", "TCGA-CS-5394", "TCGA-CS-5395", "TCGA-CS-5396", "TCGA-CS-6186", "TCGA-CS-6188", "TCGA-CS-6290", "TCGA-CS-6665", "TCGA-CS-6668", "TCGA-CS-6670", "TCGA-DB-5270", "TCGA-DB-5273", "TCGA-DB-5274", "TCGA-DB-5276", "TCGA-DB-5277", "TCGA-DB-5279", "TCGA-DB-5280", "TCGA-DB-5281", "TCGA-DB-A4XA", "TCGA-DB-A4XB", "TCGA-DH-5140", "TCGA-DH-5141", "TCGA-DH-5142", "TCGA-DH-5143", "TCGA-DH-5144", "TCGA-DU-5847", "TCGA-DU-5849", "TCGA-DU-5852", "TCGA-DU-5853", "TCGA-DU-5854", "TCGA-DU-5855", "TCGA-DU-5870", "TCGA-DU-5871", "TCGA-DU-5872", "TCGA-DU-5874", "TCGA-DU-6393", "TCGA-DU-6394", "TCGA-DU-6395", "TCGA-DU-6396", "TCGA-DU-6399", "TCGA-DU-6400", "TCGA-DU-6402", "TCGA-DU-6403", "TCGA-DU-6405", "TCGA-DU-6406", "TCGA-DU-6407", "TCGA-DU-6410", "TCGA-DU-7006", "TCGA-DU-7007", "TCGA-DU-7008", "TCGA-DU-7009", "TCGA-DU-7013", "TCGA-DU-7018", "TCGA-DU-7292", "TCGA-DU-7294", "TCGA-DU-7299", "TCGA-DU-7300", "TCGA-DU-7301", "TCGA-DU-7302", "TCGA-DU-7306", "TCGA-DU-7309", "TCGA-DU-8158", "TCGA-DU-8161", "TCGA-DU-8163", "TCGA-DU-8165", "TCGA-DU-8167", "TCGA-DU-8168", "TCGA-E1-5302", "TCGA-E1-5303", "TCGA-E1-5304", "TCGA-E1-5305", "TCGA-E1-5307", "TCGA-E1-5311", "TCGA-E1-5318", "TCGA-E1-5319", "TCGA-E1-5322", "TCGA-EZ-7264", "TCGA-FG-5962", "TCGA-FG-5964", "TCGA-FG-5965", "TCGA-FG-6688", "TCGA-FG-6689", "TCGA-FG-6690", "TCGA-FG-6692", "TCGA-FG-7636", "TCGA-FG-7637", "TCGA-FG-7638", "TCGA-FG-8186", "TCGA-FG-8187", "TCGA-FG-A4MW", "TCGA-HT-7467", "TCGA-HT-7469", "TCGA-HT-7470", "TCGA-HT-7471", "TCGA-HT-7472", "TCGA-HT-7473", "TCGA-HT-7475", "TCGA-HT-7480", "TCGA-HT-7601", "TCGA-HT-7603", "TCGA-HT-7604", "TCGA-HT-7605", "TCGA-HT-7606", "TCGA-HT-7607", "TCGA-HT-7608", "TCGA-HT-7611", "TCGA-HT-7616", "TCGA-HT-7620", "TCGA-HT-7677", "TCGA-HT-7681", "TCGA-HT-7684", "TCGA-HT-7687", "TCGA-HT-7688", "TCGA-HT-7689", "TCGA-HT-7692", "TCGA-HT-7693", "TCGA-HT-7694", "TCGA-HT-7695", "TCGA-HT-7855", "TCGA-HT-7858", "TCGA-HT-7860", "TCGA-HT-7873", "TCGA-HT-7879", "TCGA-HT-7882", "TCGA-HT-7884", "TCGA-HT-8010", "TCGA-HT-8011", "TCGA-HT-8018", "TCGA-HT-8104", "TCGA-HT-8108", "TCGA-HT-8109", "TCGA-HT-8564", "TCGA-HW-7487", "TCGA-HW-7489", "TCGA-HW-7490", "TCGA-HW-7491", "TCGA-HW-8321", "TCGA-HW-8322", "TCGA-IK-7675", "TCGA-IK-8125"],
+      "LUAD": ["TCGA-05-4250", "TCGA-05-4382", "TCGA-05-4384", "TCGA-05-4389", "TCGA-05-4390", "TCGA-05-4395", "TCGA-05-4396", "TCGA-05-4397", "TCGA-05-4402", "TCGA-05-4403", "TCGA-05-4405", "TCGA-05-4410", "TCGA-05-4415", "TCGA-05-4417", "TCGA-05-4418", "TCGA-05-4420", "TCGA-05-4422", "TCGA-05-4424", "TCGA-05-4425", "TCGA-05-4427", "TCGA-05-4430", "TCGA-05-4432", "TCGA-05-4433", "TCGA-05-4434", "TCGA-05-5420", "TCGA-05-5423", "TCGA-05-5425", "TCGA-05-5428", "TCGA-05-5429", "TCGA-05-5715", "TCGA-35-3615", "TCGA-35-4122", "TCGA-35-4123", "TCGA-35-5375", "TCGA-38-4625", "TCGA-38-4626", "TCGA-38-4627", "TCGA-38-4628", "TCGA-38-4629", "TCGA-38-4630", "TCGA-38-4631", "TCGA-38-4632", "TCGA-38-6178", "TCGA-44-2655", "TCGA-62-8394", "TCGA-62-8395", "TCGA-62-8397", "TCGA-62-8398", "TCGA-62-8399", "TCGA-62-8402", "TCGA-62-A46O", "TCGA-62-A46P", "TCGA-62-A46S", "TCGA-62-A46U", "TCGA-62-A46Y", "TCGA-62-A470", "TCGA-64-1679", "TCGA-64-5774", "TCGA-64-5775", "TCGA-64-5778", "TCGA-64-5779", "TCGA-64-5781", "TCGA-67-3770", "TCGA-67-3771", "TCGA-67-3773", "TCGA-67-3774", "TCGA-67-4679", "TCGA-67-6216", "TCGA-67-6217", "TCGA-69-7760", "TCGA-69-7763", "TCGA-69-7764", "TCGA-69-7765", "TCGA-69-7973", "TCGA-69-7974", "TCGA-69-7979", "TCGA-69-A59K"],
+      "LUSC": ["TCGA-21-1081", "TCGA-21-1082", "TCGA-21-5782", "TCGA-21-5784", "TCGA-21-5786", "TCGA-21-5787", "TCGA-34-5231", "TCGA-34-5232", "TCGA-34-5234", "TCGA-34-5236", "TCGA-34-5239", "TCGA-34-5240", "TCGA-34-5241", "TCGA-34-5927", "TCGA-34-5928", "TCGA-34-7107", "TCGA-37-3783", "TCGA-37-4129", "TCGA-37-4130", "TCGA-37-4132", "TCGA-37-4133", "TCGA-37-4135", "TCGA-37-4141", "TCGA-37-5819", "TCGA-43-5668", "TCGA-43-6143", "TCGA-43-6647", "TCGA-43-6770", "TCGA-43-6771", "TCGA-43-6773", "TCGA-43-8118", "TCGA-43-A474", "TCGA-43-A475", "TCGA-46-3769", "TCGA-46-6025", "TCGA-46-6026", "TCGA-56-5897", "TCGA-56-5898", "TCGA-56-6545", "TCGA-56-6546", "TCGA-56-8504", "TCGA-56-8624", "TCGA-56-8625", "TCGA-56-8629", "TCGA-56-A49D", "TCGA-56-A4BW", "TCGA-56-A4BX", "TCGA-56-A4BY", "TCGA-56-A4ZJ", "TCGA-58-8386", "TCGA-58-8391", "TCGA-58-8393", "TCGA-58-A46N", "TCGA-63-7021", "TCGA-63-7023", "TCGA-68-7757", "TCGA-68-8250", "TCGA-68-8251", "TCGA-68-A59J", "TCGA-77-6843", "TCGA-77-8130", "TCGA-77-8131", "TCGA-77-8133", "TCGA-77-8140", "TCGA-85-6561", "TCGA-85-8071", "TCGA-85-8277", "TCGA-85-8288", "TCGA-85-8351", "TCGA-85-8354", "TCGA-85-A4JB", "TCGA-85-A4QQ", "TCGA-85-A50Z", "TCGA-85-A510", "TCGA-85-A511", "TCGA-85-A53L", "TCGA-90-A4ED", "TCGA-90-A4EE", "TCGA-92-8063", "TCGA-92-8065", "TCGA-94-7033", "TCGA-96-8170", "TCGA-96-A4JL", "TCGA-98-8020", "TCGA-J1-A4AH", "TCGA-NC-A5HE"],
+      "PRAD": ["TCGA-CH-5737", "TCGA-CH-5739", "TCGA-CH-5740", "TCGA-CH-5741", "TCGA-CH-5743", "TCGA-CH-5745", "TCGA-CH-5748", "TCGA-CH-5750", "TCGA-CH-5751", "TCGA-CH-5752", "TCGA-CH-5753", "TCGA-CH-5754", "TCGA-CH-5792", "TCGA-CH-5794", "TCGA-EJ-5494", "TCGA-EJ-5496", "TCGA-EJ-5497", "TCGA-EJ-5501", "TCGA-EJ-5504", "TCGA-EJ-5505", "TCGA-EJ-5506", "TCGA-EJ-5507", "TCGA-EJ-5508", "TCGA-EJ-5509", "TCGA-EJ-5510", "TCGA-EJ-5511", "TCGA-EJ-5514", "TCGA-EJ-5516", "TCGA-EJ-5517", "TCGA-EJ-5518", "TCGA-EJ-5519", "TCGA-EJ-5524", "TCGA-EJ-5525", "TCGA-EJ-5526", "TCGA-EJ-5527", "TCGA-EJ-5542", "TCGA-EJ-7115", "TCGA-EJ-7123", "TCGA-EJ-7314", "TCGA-EJ-7315", "TCGA-EJ-7317", "TCGA-EJ-7321", "TCGA-EJ-7330", "TCGA-EJ-7781", "TCGA-EJ-7782", "TCGA-EJ-7783", "TCGA-EJ-7785", "TCGA-EJ-7788", "TCGA-EJ-7797", "TCGA-FC-7708", "TCGA-G9-6333", "TCGA-G9-6361", "TCGA-G9-6362", "TCGA-G9-6363", "TCGA-G9-6364", "TCGA-G9-6366", "TCGA-G9-6369", "TCGA-G9-6494", "TCGA-G9-7521", "TCGA-G9-7523", "TCGA-H9-7775", "TCGA-HC-7075", "TCGA-HC-7077", "TCGA-HC-7078", "TCGA-HC-7080", "TCGA-HC-7209", "TCGA-HC-7212", "TCGA-HC-7213", "TCGA-HC-7230", "TCGA-HC-7231", "TCGA-HC-7736", "TCGA-HC-7742", "TCGA-HC-7744", "TCGA-HC-7752", "TCGA-HC-7821", "TCGA-HC-8216", "TCGA-HI-7168", "TCGA-HI-7169", "TCGA-HI-7170", "TCGA-HI-7171", "TCGA-J4-8200"],
+      "SKCM": ["TCGA-BF-A1PV", "TCGA-BF-A1Q0", "TCGA-BF-A3DM", "TCGA-D9-A1X3", "TCGA-D9-A3Z4", "TCGA-D9-A4Z5", "TCGA-D9-A4Z6", "TCGA-EB-A1NK", "TCGA-EB-A24C", "TCGA-EB-A24D", "TCGA-EB-A299", "TCGA-EB-A3XB", "TCGA-EB-A3XC", "TCGA-EB-A3XD", "TCGA-EB-A3XE", "TCGA-EB-A3XF", "TCGA-EB-A3Y6", "TCGA-EB-A3Y7", "TCGA-EB-A41A", "TCGA-EB-A41B", "TCGA-EB-A42Y", "TCGA-EB-A42Z", "TCGA-EB-A430", "TCGA-EB-A431", "TCGA-EB-A44O", "TCGA-EB-A4IS", "TCGA-EB-A4OY", "TCGA-EB-A4P0", "TCGA-EB-A4XL", "TCGA-EB-A51B", "TCGA-EB-A550", "TCGA-EB-A551", "TCGA-EB-A553", "TCGA-EB-A57M", "TCGA-EB-A5FP", "TCGA-EB-A5SE", "TCGA-EB-A5SF", "TCGA-EB-A5UM", "TCGA-EB-A6QY", "TCGA-EB-A6QZ", "TCGA-EB-A6R0", "TCGA-ER-A19K", "TCGA-FR-A2OS", "TCGA-FR-A3R1", "TCGA-FS-A1ZN", "TCGA-FW-A5DX", "TCGA-GF-A2C7", "TCGA-GN-A263", "TCGA-GN-A26C", "TCGA-HR-A2OG", "TCGA-HR-A2OH", "TCGA-IH-A3EA"],
+      "THCA": ["TCGA-BJ-A0YZ", "TCGA-BJ-A0Z0", "TCGA-BJ-A0Z2", "TCGA-BJ-A0Z9", "TCGA-BJ-A0ZE", "TCGA-BJ-A192", "TCGA-BJ-A28Z", "TCGA-BJ-A3EZ", "TCGA-BJ-A4O9", "TCGA-DE-A0Y2", "TCGA-DE-A4MB", "TCGA-DJ-A1QG", "TCGA-DJ-A1QL", "TCGA-DJ-A2PO", "TCGA-DJ-A2PP", "TCGA-DJ-A2Q0", "TCGA-DJ-A2QA", "TCGA-DJ-A3V0", "TCGA-DJ-A3V7", "TCGA-DJ-A3VB", "TCGA-DJ-A3VD", "TCGA-DJ-A3VE", "TCGA-DJ-A3VG", "TCGA-DJ-A3VL", "TCGA-DJ-A3VM", "TCGA-DJ-A4UL", "TCGA-DJ-A4UQ", "TCGA-E3-A3E5", "TCGA-E8-A417", "TCGA-E8-A418", "TCGA-E8-A437", "TCGA-EL-A3CL", "TCGA-EL-A3CT", "TCGA-EL-A3CV", "TCGA-EL-A3GR", "TCGA-EL-A3GY", "TCGA-EL-A3H5", "TCGA-EL-A4KG", "TCGA-EL-A4KI", "TCGA-EM-A1CS", "TCGA-EM-A1YB", "TCGA-EM-A2P2", "TCGA-EM-A3AP", "TCGA-EM-A3O3"]
+    },
+    "across": {
+      "n": 11,
+      "estimate": 0.737397660770937,
+      "p": 0.00960419571512086,
+      "reason": null
+    },
+    "pooled": {
+      "n": 888,
+      "estimate": 0.259121719952913,
+      "p": 4.32421236710878e-15,
+      "reason": null
+    },
+    "site_only": {
+      "valid": true,
+      "n": 888,
+      "rank": 12,
+      "df": 876,
+      "estimate": 0.227895058990546,
+      "se": 0.121044519248556,
+      "ci": [-0.00967608223423141, 0.465466200215324],
+      "ci_level": 95,
+      "width": 0.475142282449556,
+      "p": 0.0600671251256414
+    },
+    "adjusted": {
+      "valid": true,
+      "n": 888,
+      "rank": 13,
+      "df": 875,
+      "estimate": 0.330128058520538,
+      "se": 0.114049240667549,
+      "ci": [0.106286026915369, 0.553970090125707],
+      "ci_level": 95,
+      "width": 0.447684063210338,
+      "p": 0.00389068003781707
+    }
+  },
+  "paired_pyclone": {
+    "n": 888,
+    "patient_sites": ["BLCA", "CESC", "GBM", "HNSC", "KIRC", "LGG", "LUAD", "LUSC", "PRAD", "SKCM", "THCA"],
+    "median_sites": ["BLCA", "CESC", "GBM", "HNSC", "KIRC", "LGG", "LUAD", "LUSC", "PRAD", "SKCM", "THCA"],
+    "medians": [
+      {
+        "site": "BLCA",
+        "n": 111,
+        "median_S": 0.298418890382086,
+        "median_Y": 3
+      },
+      {
+        "site": "CESC",
+        "n": 33,
+        "median_S": 0.34781441681842,
+        "median_Y": 3
+      },
+      {
+        "site": "GBM",
+        "n": 38,
+        "median_S": 0.228987201949116,
+        "median_Y": 4
+      },
+      {
+        "site": "HNSC",
+        "n": 162,
+        "median_S": 1.08799554298254,
+        "median_Y": 3
+      },
+      {
+        "site": "KIRC",
+        "n": 59,
+        "median_S": -0.655929189366595,
+        "median_Y": 2
+      },
+      {
+        "site": "LGG",
+        "n": 145,
+        "median_S": -0.535962945459943,
+        "median_Y": 3
+      },
+      {
+        "site": "LUAD",
+        "n": 77,
+        "median_S": 0.171440919762214,
+        "median_Y": 3
+      },
+      {
+        "site": "LUSC",
+        "n": 86,
+        "median_S": 0.661685967695093,
+        "median_Y": 2
+      },
+      {
+        "site": "PRAD",
+        "n": 81,
+        "median_S": -0.350582039231985,
+        "median_Y": 2
+      },
+      {
+        "site": "SKCM",
+        "n": 52,
+        "median_S": 0.804863145969797,
+        "median_Y": 2.5
+      },
+      {
+        "site": "THCA",
+        "n": 44,
+        "median_S": -0.557036497865042,
+        "median_Y": 2
+      }
+    ],
+    "patient_membership": {
+      "BLCA": ["TCGA-BT-A0YX", "TCGA-BT-A2LD", "TCGA-BT-A3PH", "TCGA-C4-A0EZ", "TCGA-C4-A0F0", "TCGA-CF-A1HS", "TCGA-CF-A3MG", "TCGA-CF-A47T", "TCGA-CF-A47V", "TCGA-CF-A47W", "TCGA-CU-A0YR", "TCGA-CU-A3KJ", "TCGA-CU-A3QU", "TCGA-DK-A1A6", "TCGA-DK-A1A7", "TCGA-DK-A1AA", "TCGA-DK-A1AD", "TCGA-DK-A1AE", "TCGA-DK-A1AF", "TCGA-DK-A1AG", "TCGA-DK-A2HX", "TCGA-DK-A2I2", "TCGA-DK-A2I4", "TCGA-DK-A2I6", "TCGA-DK-A3IK", "TCGA-DK-A3IL", "TCGA-DK-A3IQ", "TCGA-DK-A3IS", "TCGA-DK-A3IU", "TCGA-DK-A3IV", "TCGA-DK-A3WW", "TCGA-DK-A3WX", "TCGA-DK-A3X1", "TCGA-DK-A6AV", "TCGA-DK-A6B0", "TCGA-DK-A6B1", "TCGA-DK-A6B6", "TCGA-E5-A2PC", "TCGA-E5-A4TZ", "TCGA-E5-A4U1", "TCGA-E7-A3Y1", "TCGA-E7-A4XJ", "TCGA-E7-A519", "TCGA-E7-A541", "TCGA-E7-A5KE", "TCGA-E7-A5KF", "TCGA-E7-A677", "TCGA-E7-A678", "TCGA-E7-A7DV", "TCGA-FD-A3B3", "TCGA-FD-A3B4", "TCGA-FD-A3B6", "TCGA-FD-A3B7", "TCGA-FD-A3N5", "TCGA-FD-A3NA", "TCGA-FD-A3SL", "TCGA-FD-A3SM", "TCGA-FD-A3SO", "TCGA-FD-A3SQ", "TCGA-FD-A3SR", "TCGA-FD-A43N", "TCGA-FD-A43U", "TCGA-FD-A43X", "TCGA-FD-A5BT", "TCGA-FD-A5BV", "TCGA-FD-A5BX", "TCGA-FD-A5BY", "TCGA-FD-A5C1", "TCGA-FD-A62N", "TCGA-FD-A62O", "TCGA-FD-A62P", "TCGA-FJ-A3Z7", "TCGA-FJ-A3Z9", "TCGA-FJ-A3ZE", "TCGA-FJ-A3ZF", "TCGA-FT-A61P", "TCGA-G2-A2EF", "TCGA-G2-A2EJ", "TCGA-G2-A2EK", "TCGA-G2-A3IB", "TCGA-G2-A3IE", "TCGA-G2-A3VY", "TCGA-GC-A3I6", "TCGA-GC-A3OO", "TCGA-GC-A3RD", "TCGA-GC-A3WC", "TCGA-GC-A3YS", "TCGA-GD-A2C5", "TCGA-GD-A3OQ", "TCGA-GD-A3OS", "TCGA-GD-A6C6", "TCGA-GU-A42R", "TCGA-GV-A3JV", "TCGA-GV-A3JW", "TCGA-GV-A3JX", "TCGA-GV-A3JZ", "TCGA-GV-A3QH", "TCGA-GV-A3QI", "TCGA-GV-A3QK", "TCGA-GV-A40E", "TCGA-H4-A2HO", "TCGA-H4-A2HQ", "TCGA-HQ-A2OE", "TCGA-K4-A3WS", "TCGA-K4-A3WU", "TCGA-K4-A3WV", "TCGA-K4-A4AB", "TCGA-K4-A54R", "TCGA-K4-A6FZ", "TCGA-K4-A6MB", "TCGA-MV-A51V"],
+      "CESC": ["TCGA-BI-A0VR", "TCGA-C5-A0TN", "TCGA-C5-A1BE", "TCGA-C5-A1BF", "TCGA-C5-A1BI", "TCGA-C5-A1BJ", "TCGA-C5-A1BK", "TCGA-C5-A1BL", "TCGA-C5-A1BM", "TCGA-C5-A1BN", "TCGA-C5-A1M5", "TCGA-C5-A1M6", "TCGA-C5-A1M7", "TCGA-C5-A1M8", "TCGA-C5-A1M9", "TCGA-C5-A1MF", "TCGA-C5-A1MH", "TCGA-C5-A1MI", "TCGA-C5-A1MJ", "TCGA-C5-A1MK", "TCGA-C5-A1MN", "TCGA-C5-A1MP", "TCGA-C5-A1MQ", "TCGA-DR-A0ZL", "TCGA-DR-A0ZM", "TCGA-DS-A0VK", "TCGA-DS-A0VL", "TCGA-DS-A0VM", "TCGA-DS-A0VN", "TCGA-EA-A1QT", "TCGA-EX-A1H5", "TCGA-FU-A23K", "TCGA-FU-A23L"],
+      "GBM": ["TCGA-02-0047", "TCGA-02-0055", "TCGA-06-0132", "TCGA-06-0157", "TCGA-06-0158", "TCGA-06-0168", "TCGA-06-0174", "TCGA-06-0178", "TCGA-06-0184", "TCGA-06-0187", "TCGA-06-0219", "TCGA-06-0238", "TCGA-06-0644", "TCGA-06-0645", "TCGA-06-0646", "TCGA-06-0649", "TCGA-06-0686", "TCGA-06-0744", "TCGA-06-0745", "TCGA-06-0747", "TCGA-06-0749", "TCGA-06-0750", "TCGA-06-0882", "TCGA-08-0386", "TCGA-12-0616", "TCGA-12-0618", "TCGA-12-0619", "TCGA-14-0787", "TCGA-14-0789", "TCGA-14-0817", "TCGA-14-0871", "TCGA-14-1823", "TCGA-14-1825", "TCGA-14-1829", "TCGA-15-0742", "TCGA-16-0846", "TCGA-27-1830", "TCGA-27-1834"],
+      "HNSC": ["TCGA-BA-4074", "TCGA-BA-4076", "TCGA-BA-4077", "TCGA-BA-4078", "TCGA-BA-5151", "TCGA-BA-5152", "TCGA-BA-5153", "TCGA-BA-5555", "TCGA-BA-5556", "TCGA-BA-6869", "TCGA-BA-6870", "TCGA-BA-6871", "TCGA-BA-6873", "TCGA-BA-A4IF", "TCGA-BB-4223", "TCGA-BB-4224", "TCGA-BB-4228", "TCGA-BB-8596", "TCGA-BB-8601", "TCGA-C9-A47Z", "TCGA-C9-A480", "TCGA-CN-4726", "TCGA-CN-4727", "TCGA-CN-4728", "TCGA-CN-4729", "TCGA-CN-4730", "TCGA-CN-4731", "TCGA-CN-4734", "TCGA-CN-4736", "TCGA-CN-4737", "TCGA-CN-4740", "TCGA-CN-4741", "TCGA-CN-4742", "TCGA-CN-5355", "TCGA-CN-5356", "TCGA-CN-5360", "TCGA-CN-5363", "TCGA-CN-5364", "TCGA-CN-5365", "TCGA-CN-5366", "TCGA-CN-5370", "TCGA-CN-5374", "TCGA-CN-6013", "TCGA-CN-6016", "TCGA-CN-6018", "TCGA-CN-6019", "TCGA-CN-6020", "TCGA-CN-6022", "TCGA-CN-6024", "TCGA-CN-6988", "TCGA-CN-6989", "TCGA-CN-6992", "TCGA-CN-6994", "TCGA-CN-6995", "TCGA-CN-6996", "TCGA-CN-6997", "TCGA-CN-6998", "TCGA-CN-A49B", "TCGA-CN-A63U", "TCGA-CN-A641", "TCGA-CQ-5324", "TCGA-CQ-5329", "TCGA-CQ-5330", "TCGA-CQ-5331", "TCGA-CQ-5332", "TCGA-CQ-6218", "TCGA-CQ-6220", "TCGA-CQ-6221", "TCGA-CQ-6223", "TCGA-CQ-6225", "TCGA-CQ-6227", "TCGA-CQ-6228", "TCGA-CQ-6229", "TCGA-CQ-7063", "TCGA-CQ-7065", "TCGA-CQ-7068", "TCGA-CQ-7069", "TCGA-CQ-7071", "TCGA-CR-5243", "TCGA-CR-5247", "TCGA-CR-5250", "TCGA-CR-6467", "TCGA-CR-6470", "TCGA-CR-6471", "TCGA-CR-6472", "TCGA-CR-6477", "TCGA-CR-6480", "TCGA-CR-6493", "TCGA-CR-7365", "TCGA-CR-7368", "TCGA-CR-7369", "TCGA-CR-7370", "TCGA-CR-7371", "TCGA-CR-7373", "TCGA-CR-7374", "TCGA-CR-7377", "TCGA-CR-7380", "TCGA-CR-7382", "TCGA-CR-7383", "TCGA-CR-7386", "TCGA-CR-7388", "TCGA-CR-7389", "TCGA-CR-7390", "TCGA-CR-7395", "TCGA-CR-7398", "TCGA-CR-7399", "TCGA-CR-7401", "TCGA-CR-7402", "TCGA-CR-7404", "TCGA-CV-5430", "TCGA-CV-5434", "TCGA-CV-5436", "TCGA-CV-6933", "TCGA-CV-6934", "TCGA-CV-6935", "TCGA-CV-6937", "TCGA-CV-6938", "TCGA-CV-6939", "TCGA-CV-6942", "TCGA-CV-6950", "TCGA-CV-6960", "TCGA-CV-6961", "TCGA-CV-7089", "TCGA-CV-7090", "TCGA-CV-7091", "TCGA-CV-7097", "TCGA-CV-7099", "TCGA-CV-7100", "TCGA-CV-7102", "TCGA-CV-7103", "TCGA-CV-7104", "TCGA-CV-7177", "TCGA-CV-7178", "TCGA-CV-7180", "TCGA-CV-7183", "TCGA-CV-7235", "TCGA-CV-7236", "TCGA-CV-7238", "TCGA-CV-7242", "TCGA-CV-7245", "TCGA-CV-7247", "TCGA-CV-7248", "TCGA-CV-7250", "TCGA-CV-7252", "TCGA-CV-7263", "TCGA-CV-7406", "TCGA-CV-7407", "TCGA-CV-7411", "TCGA-CV-7413", "TCGA-CV-7415", "TCGA-CV-7416", "TCGA-CV-7421", "TCGA-CV-7422", "TCGA-CV-7423", "TCGA-CV-7425", "TCGA-CV-7427", "TCGA-CV-7429", "TCGA-CV-7430", "TCGA-CV-7432", "TCGA-CV-7433", "TCGA-CV-7434", "TCGA-CV-7435"],
+      "KIRC": ["TCGA-A3-3308", "TCGA-A3-3311", "TCGA-A3-3313", "TCGA-A3-3316", "TCGA-A3-3317", "TCGA-A3-3319", "TCGA-A3-3322", "TCGA-A3-3323", "TCGA-A3-3326", "TCGA-A3-3357", "TCGA-A3-3363", "TCGA-A3-3365", "TCGA-A3-3367", "TCGA-A3-3372", "TCGA-A3-3373", "TCGA-A3-3374", "TCGA-A3-3376", "TCGA-A3-3380", "TCGA-A3-3382", "TCGA-A3-3383", "TCGA-AK-3443", "TCGA-AK-3444", "TCGA-AK-3447", "TCGA-AK-3453", "TCGA-AK-3455", "TCGA-AK-3465", "TCGA-AS-3777", "TCGA-AS-3778", "TCGA-B0-4823", "TCGA-B0-4827", "TCGA-B0-4842", "TCGA-B0-4945", "TCGA-B0-5077", "TCGA-B0-5085", "TCGA-B0-5088", "TCGA-B0-5092", "TCGA-B0-5095", "TCGA-B0-5096", "TCGA-B0-5097", "TCGA-B0-5098", "TCGA-B0-5099", "TCGA-B2-4098", "TCGA-B4-5832", "TCGA-B4-5836", "TCGA-B4-5843", "TCGA-B8-4146", "TCGA-B8-5158", "TCGA-B8-5162", "TCGA-B8-5163", "TCGA-B8-5164", "TCGA-B8-5165", "TCGA-B8-5545", "TCGA-BP-4760", "TCGA-BP-4964", "TCGA-BP-5192", "TCGA-EU-5904", "TCGA-EU-5905", "TCGA-EU-5906", "TCGA-EU-5907"],
+      "LGG": ["TCGA-CS-4938", "TCGA-CS-4941", "TCGA-CS-4942", "TCGA-CS-4943", "TCGA-CS-4944", "TCGA-CS-5393", "TCGA-CS-5394", "TCGA-CS-5395", "TCGA-CS-5396", "TCGA-CS-6186", "TCGA-CS-6188", "TCGA-CS-6290", "TCGA-CS-6665", "TCGA-CS-6668", "TCGA-CS-6670", "TCGA-DB-5270", "TCGA-DB-5273", "TCGA-DB-5274", "TCGA-DB-5276", "TCGA-DB-5277", "TCGA-DB-5279", "TCGA-DB-5280", "TCGA-DB-5281", "TCGA-DB-A4XA", "TCGA-DB-A4XB", "TCGA-DH-5140", "TCGA-DH-5141", "TCGA-DH-5142", "TCGA-DH-5143", "TCGA-DH-5144", "TCGA-DU-5847", "TCGA-DU-5849", "TCGA-DU-5852", "TCGA-DU-5853", "TCGA-DU-5854", "TCGA-DU-5855", "TCGA-DU-5870", "TCGA-DU-5871", "TCGA-DU-5872", "TCGA-DU-5874", "TCGA-DU-6393", "TCGA-DU-6394", "TCGA-DU-6395", "TCGA-DU-6396", "TCGA-DU-6399", "TCGA-DU-6400", "TCGA-DU-6402", "TCGA-DU-6403", "TCGA-DU-6405", "TCGA-DU-6406", "TCGA-DU-6407", "TCGA-DU-6410", "TCGA-DU-7006", "TCGA-DU-7007", "TCGA-DU-7008", "TCGA-DU-7009", "TCGA-DU-7013", "TCGA-DU-7018", "TCGA-DU-7292", "TCGA-DU-7294", "TCGA-DU-7299", "TCGA-DU-7300", "TCGA-DU-7301", "TCGA-DU-7302", "TCGA-DU-7306", "TCGA-DU-7309", "TCGA-DU-8158", "TCGA-DU-8161", "TCGA-DU-8163", "TCGA-DU-8165", "TCGA-DU-8167", "TCGA-DU-8168", "TCGA-E1-5302", "TCGA-E1-5303", "TCGA-E1-5304", "TCGA-E1-5305", "TCGA-E1-5307", "TCGA-E1-5311", "TCGA-E1-5318", "TCGA-E1-5319", "TCGA-E1-5322", "TCGA-EZ-7264", "TCGA-FG-5962", "TCGA-FG-5964", "TCGA-FG-5965", "TCGA-FG-6688", "TCGA-FG-6689", "TCGA-FG-6690", "TCGA-FG-6692", "TCGA-FG-7636", "TCGA-FG-7637", "TCGA-FG-7638", "TCGA-FG-8186", "TCGA-FG-8187", "TCGA-FG-A4MW", "TCGA-HT-7467", "TCGA-HT-7469", "TCGA-HT-7470", "TCGA-HT-7471", "TCGA-HT-7472", "TCGA-HT-7473", "TCGA-HT-7475", "TCGA-HT-7480", "TCGA-HT-7601", "TCGA-HT-7603", "TCGA-HT-7604", "TCGA-HT-7605", "TCGA-HT-7606", "TCGA-HT-7607", "TCGA-HT-7608", "TCGA-HT-7611", "TCGA-HT-7616", "TCGA-HT-7620", "TCGA-HT-7677", "TCGA-HT-7681", "TCGA-HT-7684", "TCGA-HT-7687", "TCGA-HT-7688", "TCGA-HT-7689", "TCGA-HT-7692", "TCGA-HT-7693", "TCGA-HT-7694", "TCGA-HT-7695", "TCGA-HT-7855", "TCGA-HT-7858", "TCGA-HT-7860", "TCGA-HT-7873", "TCGA-HT-7879", "TCGA-HT-7882", "TCGA-HT-7884", "TCGA-HT-8010", "TCGA-HT-8011", "TCGA-HT-8018", "TCGA-HT-8104", "TCGA-HT-8108", "TCGA-HT-8109", "TCGA-HT-8564", "TCGA-HW-7487", "TCGA-HW-7489", "TCGA-HW-7490", "TCGA-HW-7491", "TCGA-HW-8321", "TCGA-HW-8322", "TCGA-IK-7675", "TCGA-IK-8125"],
+      "LUAD": ["TCGA-05-4250", "TCGA-05-4382", "TCGA-05-4384", "TCGA-05-4389", "TCGA-05-4390", "TCGA-05-4395", "TCGA-05-4396", "TCGA-05-4397", "TCGA-05-4402", "TCGA-05-4403", "TCGA-05-4405", "TCGA-05-4410", "TCGA-05-4415", "TCGA-05-4417", "TCGA-05-4418", "TCGA-05-4420", "TCGA-05-4422", "TCGA-05-4424", "TCGA-05-4425", "TCGA-05-4427", "TCGA-05-4430", "TCGA-05-4432", "TCGA-05-4433", "TCGA-05-4434", "TCGA-05-5420", "TCGA-05-5423", "TCGA-05-5425", "TCGA-05-5428", "TCGA-05-5429", "TCGA-05-5715", "TCGA-35-3615", "TCGA-35-4122", "TCGA-35-4123", "TCGA-35-5375", "TCGA-38-4625", "TCGA-38-4626", "TCGA-38-4627", "TCGA-38-4628", "TCGA-38-4629", "TCGA-38-4630", "TCGA-38-4631", "TCGA-38-4632", "TCGA-38-6178", "TCGA-44-2655", "TCGA-62-8394", "TCGA-62-8395", "TCGA-62-8397", "TCGA-62-8398", "TCGA-62-8399", "TCGA-62-8402", "TCGA-62-A46O", "TCGA-62-A46P", "TCGA-62-A46S", "TCGA-62-A46U", "TCGA-62-A46Y", "TCGA-62-A470", "TCGA-64-1679", "TCGA-64-5774", "TCGA-64-5775", "TCGA-64-5778", "TCGA-64-5779", "TCGA-64-5781", "TCGA-67-3770", "TCGA-67-3771", "TCGA-67-3773", "TCGA-67-3774", "TCGA-67-4679", "TCGA-67-6216", "TCGA-67-6217", "TCGA-69-7760", "TCGA-69-7763", "TCGA-69-7764", "TCGA-69-7765", "TCGA-69-7973", "TCGA-69-7974", "TCGA-69-7979", "TCGA-69-A59K"],
+      "LUSC": ["TCGA-21-1081", "TCGA-21-1082", "TCGA-21-5782", "TCGA-21-5784", "TCGA-21-5786", "TCGA-21-5787", "TCGA-34-5231", "TCGA-34-5232", "TCGA-34-5234", "TCGA-34-5236", "TCGA-34-5239", "TCGA-34-5240", "TCGA-34-5241", "TCGA-34-5927", "TCGA-34-5928", "TCGA-34-7107", "TCGA-37-3783", "TCGA-37-4129", "TCGA-37-4130", "TCGA-37-4132", "TCGA-37-4133", "TCGA-37-4135", "TCGA-37-4141", "TCGA-37-5819", "TCGA-43-5668", "TCGA-43-6143", "TCGA-43-6647", "TCGA-43-6770", "TCGA-43-6771", "TCGA-43-6773", "TCGA-43-8118", "TCGA-43-A474", "TCGA-43-A475", "TCGA-46-3769", "TCGA-46-6025", "TCGA-46-6026", "TCGA-56-5897", "TCGA-56-5898", "TCGA-56-6545", "TCGA-56-6546", "TCGA-56-8504", "TCGA-56-8624", "TCGA-56-8625", "TCGA-56-8629", "TCGA-56-A49D", "TCGA-56-A4BW", "TCGA-56-A4BX", "TCGA-56-A4BY", "TCGA-56-A4ZJ", "TCGA-58-8386", "TCGA-58-8391", "TCGA-58-8393", "TCGA-58-A46N", "TCGA-63-7021", "TCGA-63-7023", "TCGA-68-7757", "TCGA-68-8250", "TCGA-68-8251", "TCGA-68-A59J", "TCGA-77-6843", "TCGA-77-8130", "TCGA-77-8131", "TCGA-77-8133", "TCGA-77-8140", "TCGA-85-6561", "TCGA-85-8071", "TCGA-85-8277", "TCGA-85-8288", "TCGA-85-8351", "TCGA-85-8354", "TCGA-85-A4JB", "TCGA-85-A4QQ", "TCGA-85-A50Z", "TCGA-85-A510", "TCGA-85-A511", "TCGA-85-A53L", "TCGA-90-A4ED", "TCGA-90-A4EE", "TCGA-92-8063", "TCGA-92-8065", "TCGA-94-7033", "TCGA-96-8170", "TCGA-96-A4JL", "TCGA-98-8020", "TCGA-J1-A4AH", "TCGA-NC-A5HE"],
+      "PRAD": ["TCGA-CH-5737", "TCGA-CH-5739", "TCGA-CH-5740", "TCGA-CH-5741", "TCGA-CH-5743", "TCGA-CH-5745", "TCGA-CH-5748", "TCGA-CH-5750", "TCGA-CH-5751", "TCGA-CH-5752", "TCGA-CH-5753", "TCGA-CH-5754", "TCGA-CH-5792", "TCGA-CH-5794", "TCGA-EJ-5494", "TCGA-EJ-5496", "TCGA-EJ-5497", "TCGA-EJ-5501", "TCGA-EJ-5504", "TCGA-EJ-5505", "TCGA-EJ-5506", "TCGA-EJ-5507", "TCGA-EJ-5508", "TCGA-EJ-5509", "TCGA-EJ-5510", "TCGA-EJ-5511", "TCGA-EJ-5514", "TCGA-EJ-5516", "TCGA-EJ-5517", "TCGA-EJ-5518", "TCGA-EJ-5519", "TCGA-EJ-5524", "TCGA-EJ-5525", "TCGA-EJ-5526", "TCGA-EJ-5527", "TCGA-EJ-5542", "TCGA-EJ-7115", "TCGA-EJ-7123", "TCGA-EJ-7314", "TCGA-EJ-7315", "TCGA-EJ-7317", "TCGA-EJ-7321", "TCGA-EJ-7330", "TCGA-EJ-7781", "TCGA-EJ-7782", "TCGA-EJ-7783", "TCGA-EJ-7785", "TCGA-EJ-7788", "TCGA-EJ-7797", "TCGA-FC-7708", "TCGA-G9-6333", "TCGA-G9-6361", "TCGA-G9-6362", "TCGA-G9-6363", "TCGA-G9-6364", "TCGA-G9-6366", "TCGA-G9-6369", "TCGA-G9-6494", "TCGA-G9-7521", "TCGA-G9-7523", "TCGA-H9-7775", "TCGA-HC-7075", "TCGA-HC-7077", "TCGA-HC-7078", "TCGA-HC-7080", "TCGA-HC-7209", "TCGA-HC-7212", "TCGA-HC-7213", "TCGA-HC-7230", "TCGA-HC-7231", "TCGA-HC-7736", "TCGA-HC-7742", "TCGA-HC-7744", "TCGA-HC-7752", "TCGA-HC-7821", "TCGA-HC-8216", "TCGA-HI-7168", "TCGA-HI-7169", "TCGA-HI-7170", "TCGA-HI-7171", "TCGA-J4-8200"],
+      "SKCM": ["TCGA-BF-A1PV", "TCGA-BF-A1Q0", "TCGA-BF-A3DM", "TCGA-D9-A1X3", "TCGA-D9-A3Z4", "TCGA-D9-A4Z5", "TCGA-D9-A4Z6", "TCGA-EB-A1NK", "TCGA-EB-A24C", "TCGA-EB-A24D", "TCGA-EB-A299", "TCGA-EB-A3XB", "TCGA-EB-A3XC", "TCGA-EB-A3XD", "TCGA-EB-A3XE", "TCGA-EB-A3XF", "TCGA-EB-A3Y6", "TCGA-EB-A3Y7", "TCGA-EB-A41A", "TCGA-EB-A41B", "TCGA-EB-A42Y", "TCGA-EB-A42Z", "TCGA-EB-A430", "TCGA-EB-A431", "TCGA-EB-A44O", "TCGA-EB-A4IS", "TCGA-EB-A4OY", "TCGA-EB-A4P0", "TCGA-EB-A4XL", "TCGA-EB-A51B", "TCGA-EB-A550", "TCGA-EB-A551", "TCGA-EB-A553", "TCGA-EB-A57M", "TCGA-EB-A5FP", "TCGA-EB-A5SE", "TCGA-EB-A5SF", "TCGA-EB-A5UM", "TCGA-EB-A6QY", "TCGA-EB-A6QZ", "TCGA-EB-A6R0", "TCGA-ER-A19K", "TCGA-FR-A2OS", "TCGA-FR-A3R1", "TCGA-FS-A1ZN", "TCGA-FW-A5DX", "TCGA-GF-A2C7", "TCGA-GN-A263", "TCGA-GN-A26C", "TCGA-HR-A2OG", "TCGA-HR-A2OH", "TCGA-IH-A3EA"],
+      "THCA": ["TCGA-BJ-A0YZ", "TCGA-BJ-A0Z0", "TCGA-BJ-A0Z2", "TCGA-BJ-A0Z9", "TCGA-BJ-A0ZE", "TCGA-BJ-A192", "TCGA-BJ-A28Z", "TCGA-BJ-A3EZ", "TCGA-BJ-A4O9", "TCGA-DE-A0Y2", "TCGA-DE-A4MB", "TCGA-DJ-A1QG", "TCGA-DJ-A1QL", "TCGA-DJ-A2PO", "TCGA-DJ-A2PP", "TCGA-DJ-A2Q0", "TCGA-DJ-A2QA", "TCGA-DJ-A3V0", "TCGA-DJ-A3V7", "TCGA-DJ-A3VB", "TCGA-DJ-A3VD", "TCGA-DJ-A3VE", "TCGA-DJ-A3VG", "TCGA-DJ-A3VL", "TCGA-DJ-A3VM", "TCGA-DJ-A4UL", "TCGA-DJ-A4UQ", "TCGA-E3-A3E5", "TCGA-E8-A417", "TCGA-E8-A418", "TCGA-E8-A437", "TCGA-EL-A3CL", "TCGA-EL-A3CT", "TCGA-EL-A3CV", "TCGA-EL-A3GR", "TCGA-EL-A3GY", "TCGA-EL-A3H5", "TCGA-EL-A4KG", "TCGA-EL-A4KI", "TCGA-EM-A1CS", "TCGA-EM-A1YB", "TCGA-EM-A2P2", "TCGA-EM-A3AP", "TCGA-EM-A3O3"]
+    },
+    "across": {
+      "n": 11,
+      "estimate": 0.313034232348492,
+      "p": 0.348598681917661,
+      "reason": null
+    },
+    "pooled": {
+      "n": 888,
+      "estimate": 0.0645383774439423,
+      "p": 0.0545433899617975,
+      "reason": null
+    },
+    "site_only": {
+      "valid": true,
+      "n": 888,
+      "rank": 12,
+      "df": 876,
+      "estimate": 0.150717292518903,
+      "se": 0.0831377284637198,
+      "ci": [-0.0124551101026825, 0.313889695140488],
+      "ci_level": 95,
+      "width": 0.326344805243171,
+      "p": 0.0701951642680266
+    },
+    "adjusted": {
+      "valid": true,
+      "n": 888,
+      "rank": 13,
+      "df": 875,
+      "estimate": 0.167225105108287,
+      "se": 0.083193144483481,
+      "ci": [0.00394368063052219, 0.330506529586051],
+      "ci_level": 95,
+      "width": 0.326562848955529,
+      "p": 0.044728931741613
+    }
+  }
+}

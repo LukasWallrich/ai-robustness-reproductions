@@ -1,0 +1,573 @@
+{
+  "id": "T1-06",
+  "execution_status": "complete",
+  "checks_sha256": "177c4f65c542f369167965f8540eccc3a7243f3a82d5dfbaaa1ebd0f0b7c2e95",
+  "seed": null,
+  "n_rows": 797,
+  "cells": {
+    "ccle_nonheme_tissue": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "valid": true,
+        "n": 797,
+        "rank": 2,
+        "df": 795,
+        "estimate": -0.219607963971606,
+        "se": 0.0350319307335663,
+        "ci": [-0.288373978037175, -0.150841949906037],
+        "ci_level": 95,
+        "width": 0.137532028131138,
+        "p": 5.96344513308755e-10
+      },
+      "alternative": {
+        "valid": true,
+        "n": 797,
+        "rank": 20,
+        "df": 777,
+        "estimate": -0.123747490000123,
+        "se": 0.0378899098333238,
+        "ci": [-0.1981262082917, -0.0493687717085462],
+        "ci_level": 95,
+        "width": 0.148757436583154,
+        "p": 0.00113871328518587
+      },
+      "delta": 0.0958604739714831,
+      "half_anchor": 0.109803981985803,
+      "tissues": [
+        {
+          "site": "STOMACH",
+          "N": 37
+        },
+        {
+          "site": "URINARY_TRACT",
+          "N": 27
+        },
+        {
+          "site": "CENTRAL_NERVOUS_SYSTEM",
+          "N": 65
+        },
+        {
+          "site": "OVARY",
+          "N": 48
+        },
+        {
+          "site": "KIDNEY",
+          "N": 32
+        },
+        {
+          "site": "THYROID",
+          "N": 11
+        },
+        {
+          "site": "SKIN",
+          "N": 56
+        },
+        {
+          "site": "SOFT_TISSUE",
+          "N": 19
+        },
+        {
+          "site": "LUNG",
+          "N": 181
+        },
+        {
+          "site": "BONE",
+          "N": 27
+        },
+        {
+          "site": "PLEURA",
+          "N": 11
+        },
+        {
+          "site": "ENDOMETRIUM",
+          "N": 28
+        },
+        {
+          "site": "PANCREAS",
+          "N": 41
+        },
+        {
+          "site": "BREAST",
+          "N": 56
+        },
+        {
+          "site": "UPPER_AERODIGESTIVE_TRACT",
+          "N": 32
+        },
+        {
+          "site": "LARGE_INTESTINE",
+          "N": 59
+        },
+        {
+          "site": "AUTONOMIC_GANGLIA",
+          "N": 16
+        },
+        {
+          "site": "OESOPHAGUS",
+          "N": 26
+        },
+        {
+          "site": "LIVER",
+          "N": 25
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "pathway": [
+      {
+        "PATHID": "R-HSA-909733",
+        "PATHNAME": "Homo sapiens: Interferon alpha/beta signaling"
+      }
+    ],
+    "release": "1.96.0",
+    "entrez": 58,
+    "unresolved_entrez": ["43740575"],
+    "ifn_symbols": ["IRF9", "USP18", "EGR1", "GBP2", "HLA-A", "HLA-B", "HLA-C", "HLA-E", "HLA-F", "HLA-G", "IRF8", "IFNA2", "IFNA4", "IFNA5", "IFNA6", "IFNA7", "IFNA8", "IFNA10", "IFNA14", "IFNA16", "IFNA17", "IFNA21", "IFNAR1", "IFNAR2", "IFNB1", "IRF1", "IRF2", "IRF3", "IRF4", "IRF5", "IRF6", "IRF7", "JAK1", "KPNA1", "KPNB1", "OAS1", "OAS2", "OAS3", "IP6K2", "EIF2AK2", "PSMB8", "PTPN1", "PTPN6", "PTPN11", "ABCE1", "RPS27A", "STAT1", "STAT2", "TYK2", "UBA52", "UBB", "UBC", "IFITM1", "OASL", "SOCS1", "SOCS3", "ISG15"],
+    "ifn_mapped": ["IRF9", "USP18", "EGR1", "GBP2", "HLA-A", "HLA-B", "HLA-C", "HLA-E", "HLA-F", "HLA-G", "IRF8", "IFNA2", "IFNA4", "IFNA5", "IFNA6", "IFNA7", "IFNA8", "IFNA10", "IFNA14", "IFNA16", "IFNA17", "IFNA21", "IFNAR1", "IFNAR2", "IFNB1", "IRF1", "IRF2", "IRF3", "IRF4", "IRF5", "IRF6", "IRF7", "JAK1", "KPNA1", "KPNB1", "OAS1", "OAS2", "OAS3", "IP6K2", "EIF2AK2", "PSMB8", "PTPN1", "PTPN6", "PTPN11", "ABCE1", "RPS27A", "STAT1", "STAT2", "TYK2", "UBA52", "UBB", "UBC", "IFITM1", "OASL", "SOCS1", "SOCS3", "ISG15"],
+    "ifn_missing": [],
+    "stem_mapped": ["DNMT3B", "PFAS", "XRCC5", "HAUS6", "TET1", "IGF2BP1", "PLAA", "TEX10", "MSH6", "DLGAP5", "SKIV2L2", "SOHLH2", "RRAS2", "PAICS", "CPSF3", "LIN28B", "IPO5", "BMPR1A", "ZNF788", "ASCC3", "FANCB", "HMGA2", "TRIM24", "ORC1", "HDAC2", "HESX1", "INHBE", "MIS18A", "DCUN1D5", "MRPL3", "CENPH", "MYCN", "HAUS1", "GDF3", "TBCE", "RIOK2", "BCKDHB", "RAD1", "NREP", "ADH5", "PLRG1", "ROR1", "RAB3B", "DIAPH3", "GNL2", "FGF2", "NMNAT2", "KIF20A", "CENPI", "DDX1", "XXYLT1", "GPR176", "BBS9", "C14orf166", "BOD1", "CDC123", "SNRPD3", "FAM118B", "DPH3", "EIF2B3", "RPF2", "APLP1", "DACT1", "PDHB", "C14orf119", "DTD1", "SAMM50", "CCL26", "MED20", "UTP6", "RARS2", "ARMCX2", "RARS", "MTHFD2", "DHX15", "HTR7", "MTHFD1L", "ARMC9", "XPOT", "IARS", "HDX", "ACTRT3", "ERCC2", "TBC1D16", "GARS", "KIF7", "UBE2K", "SLC25A3", "ICMT", "UGGT2", "ATP11C", "SLC24A1", "EIF2AK4", "GPX8", "ALX1", "OSTC", "TRPC4", "HAS2", "FZD2", "TRNT1", "MMADHC", "SNX8", "CDH6", "HAT1", "SEC11A", "DIMT1", "TM2D2", "FST", "GBE1"],
+    "stem_missing": [],
+    "unique_features": 54356,
+    "annotation_rows": 1461,
+    "gct": 1048,
+    "crosswalk": [
+      {
+        "status": "known",
+        "N": 985
+      },
+      {
+        "status": "missing site",
+        "N": 41
+      },
+      {
+        "status": "unmatched",
+        "N": 22
+      }
+    ],
+    "exclusions": [
+      {
+        "line": "A427_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "BT12_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "C8166_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "CACO2_LARGE_INTESTINE",
+        "status": "missing site"
+      },
+      {
+        "line": "HCC2429_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "HCC2450_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "HCC461_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "HCC515_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "HNT34_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "HS274T_BREAST",
+        "status": "unmatched"
+      },
+      {
+        "line": "HS751T_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "HELA_CERVIX",
+        "status": "missing site"
+      },
+      {
+        "line": "INA6_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "KD_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "KPMRTRY_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "MON_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "NCIH2004RT_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "NCIH2077_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "NCIH2882_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "NCIH2887_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "NCIH1819_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "NCIH3122_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "NHAHTDD_CENTRAL_NERVOUS_SYSTEM",
+        "status": "missing site"
+      },
+      {
+        "line": "OCIMY5_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "OCIMY7_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "OPM1_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "PC9_LUNG",
+        "status": "missing site"
+      },
+      {
+        "line": "S117_SOFT_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "SF767_CENTRAL_NERVOUS_SYSTEM",
+        "status": "unmatched"
+      },
+      {
+        "line": "SKNEP1_BONE",
+        "status": "missing site"
+      },
+      {
+        "line": "SKPNDW_BONE",
+        "status": "missing site"
+      },
+      {
+        "line": "STM9101_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "SIHA_CERVIX",
+        "status": "missing site"
+      },
+      {
+        "line": "TM87_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "TTC709_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "TTC1240_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "TTC549_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "TTC642_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "TT_OESOPHAGUS",
+        "status": "missing site"
+      },
+      {
+        "line": "BIN67_OVARY",
+        "status": "unmatched"
+      },
+      {
+        "line": "CHLA15_AUTONOMIC_GANGLIA",
+        "status": "unmatched"
+      },
+      {
+        "line": "CHLA266_SOFT_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "COGAR359_SOFT_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "COGE352_BONE",
+        "status": "unmatched"
+      },
+      {
+        "line": "COGN278_AUTONOMIC_GANGLIA",
+        "status": "unmatched"
+      },
+      {
+        "line": "COGN305_AUTONOMIC_GANGLIA",
+        "status": "unmatched"
+      },
+      {
+        "line": "CW9019_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "D425_CENTRAL_NERVOUS_SYSTEM",
+        "status": "missing site"
+      },
+      {
+        "line": "D458_CENTRAL_NERVOUS_SYSTEM",
+        "status": "missing site"
+      },
+      {
+        "line": "JR_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "L82_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "MAC2A_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "MYLA_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "PEDS005TPFAD_KIDNEY",
+        "status": "unmatched"
+      },
+      {
+        "line": "PEDS015T_SOFT_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "SMSCTR_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "SMZ1_HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "SW982_SOFT_TISSUE",
+        "status": "missing site"
+      },
+      {
+        "line": "SYO1_SOFT_TISSUE",
+        "status": "unmatched"
+      },
+      {
+        "line": "TC138_BONE",
+        "status": "unmatched"
+      },
+      {
+        "line": "TC205_BONE",
+        "status": "unmatched"
+      },
+      {
+        "line": "UPCISCC152_UPPER_AERODIGESTIVE_TRACT",
+        "status": "unmatched"
+      },
+      {
+        "line": "UW228_CENTRAL_NERVOUS_SYSTEM",
+        "status": "unmatched"
+      }
+    ],
+    "tissues": [
+      {
+        "site": "PROSTATE",
+        "n": 8,
+        "eligible": false,
+        "nonheme": false
+      },
+      {
+        "site": "STOMACH",
+        "n": 37,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "URINARY_TRACT",
+        "n": 27,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "CENTRAL_NERVOUS_SYSTEM",
+        "n": 65,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "OVARY",
+        "n": 48,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "HAEMATOPOIETIC_AND_LYMPHOID_TISSUE",
+        "n": 169,
+        "eligible": true,
+        "nonheme": false
+      },
+      {
+        "site": "KIDNEY",
+        "n": 32,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "THYROID",
+        "n": 11,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "SKIN",
+        "n": 56,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "SOFT_TISSUE",
+        "n": 19,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "SALIVARY_GLAND",
+        "n": 2,
+        "eligible": false,
+        "nonheme": false
+      },
+      {
+        "site": "LUNG",
+        "n": 181,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "BONE",
+        "n": 27,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "PLEURA",
+        "n": 11,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "ENDOMETRIUM",
+        "n": 28,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "PANCREAS",
+        "n": 41,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "BREAST",
+        "n": 56,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "UPPER_AERODIGESTIVE_TRACT",
+        "n": 32,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "LARGE_INTESTINE",
+        "n": 59,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "AUTONOMIC_GANGLIA",
+        "n": 16,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "OESOPHAGUS",
+        "n": 26,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "LIVER",
+        "n": 25,
+        "eligible": true,
+        "nonheme": true
+      },
+      {
+        "site": "BILIARY_TRACT",
+        "n": 8,
+        "eligible": false,
+        "nonheme": false
+      },
+      {
+        "site": "SMALL_INTESTINE",
+        "n": 1,
+        "eligible": false,
+        "nonheme": false
+      }
+    ]
+  },
+  "all_eligible": {
+    "rho": {
+      "n": 966,
+      "estimate": -0.32683002773833,
+      "p": 1.75743221557171e-25,
+      "reason": null
+    },
+    "adjusted": {
+      "valid": true,
+      "n": 966,
+      "rank": 21,
+      "df": 945,
+      "estimate": -0.166735684560063,
+      "se": 0.0350246228886872,
+      "ci": [-0.235470718508343, -0.0980006506117824],
+      "ci_level": 95,
+      "width": 0.13747006789656,
+      "p": 2.23304382514818e-06
+    }
+  }
+}

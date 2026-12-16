@@ -1,0 +1,31 @@
+# Manual timing only. Evaluate just the synthetic cohort and RPM generator from Step 2.
+source("analysis/03_tier1/common.R")
+source("analysis/03_tier1/erv_methods.R")
+n_obs <- as.integer(commandArgs(TRUE)[1])
+M_loci <- 66L
+t <- function() proc.time()[["elapsed"]]
+peak <- function() scan(text=sub("^VmHWM: +","",gsub("\\s+"," ",grep("^VmHWM:",readLines("/proc/self/status"),value=TRUE))),
+                        nmax=1,quiet=TRUE)
+set.seed(20261216L)
+fixture <- readLines("review/step2_synthetic/run_synthetic.R")
+section <- function(start,end) eval(parse(text=fixture[grep(start,fixture)[1]:(grep(end,fixture)[1]-1)]),.GlobalEnv)
+sites_21 <- sites
+section("^n_per_site <-","^# T1-01:")
+section("^  d <- tcga\\[sample","^  # Type-7 raw RPM")
+start <- t()
+invisible(lapply(c("vegan","permute","sandwich","jsonlite"),loadNamespace))
+o <- prepare(d,rpm)
+measure <- function(phase) cat(phase,t()-start,peak(),"\n")
+measure("load_fit")
+start <- t()
+a <- permutations(o,n_obs,100L)
+measure("sample")
+start <- t()
+b <- signed(d,o)
+measure("post")
+start <- t()
+path <- tempfile(tmpdir=cache)
+saveRDS(a$matrix,path,compress=FALSE)
+write_result(list(a$test,b,o$iqr),paste0(path,".json"))
+measure("write")
+unlink(c(path,paste0(path,".json")))

@@ -1,0 +1,1614 @@
+{
+  "id": "T1-05",
+  "execution_status": "complete",
+  "checks_sha256": "177c4f65c542f369167965f8540eccc3a7243f3a82d5dfbaaa1ebd0f0b7c2e95",
+  "seed": null,
+  "n_rows": 8314,
+  "cells": {
+    "adverse_majority": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "adverse": 10,
+        "protective": 0,
+        "adverse_sites": ["ACC", "BLCA", "BRCA", "CESC", "HNSC", "KICH", "KIRP", "LGG", "LIHC", "LUAD"],
+        "protective_sites": []
+      },
+      "alternative": {
+        "adverse": 10,
+        "protective": 0,
+        "adverse_sites": ["ACC", "BLCA", "BRCA", "CESC", "HNSC", "KICH", "KIRP", "LGG", "LIHC", "LUAD"],
+        "protective_sites": []
+      },
+      "reading": "weakened_uncertain"
+    },
+    "zero_protective": {
+      "evidence_status": "eligible",
+      "route": "primary",
+      "gate": {
+        "pass": true
+      },
+      "anchor": {
+        "adverse": 10,
+        "protective": 0,
+        "adverse_sites": ["ACC", "BLCA", "BRCA", "CESC", "HNSC", "KICH", "KIRP", "LGG", "LIHC", "LUAD"],
+        "protective_sites": []
+      },
+      "alternative": {
+        "adverse": 10,
+        "protective": 0,
+        "adverse_sites": ["ACC", "BLCA", "BRCA", "CESC", "HNSC", "KICH", "KIRP", "LGG", "LIHC", "LUAD"],
+        "protective_sites": []
+      },
+      "reading": "holds"
+    }
+  },
+  "flow": {
+    "source": [
+      {
+        "site": "ACC",
+        "source": 92,
+        "distinct": 92,
+        "ambiguous": 0,
+        "valid": 92,
+        "unmatched": 13,
+        "retained": 79
+      },
+      {
+        "site": "BLCA",
+        "source": 412,
+        "distinct": 412,
+        "ambiguous": 0,
+        "valid": 411,
+        "unmatched": 10,
+        "retained": 401
+      },
+      {
+        "site": "BRCA",
+        "source": 1097,
+        "distinct": 1097,
+        "ambiguous": 0,
+        "valid": 1096,
+        "unmatched": 23,
+        "retained": 1073
+      },
+      {
+        "site": "CESC",
+        "source": 307,
+        "distinct": 307,
+        "ambiguous": 0,
+        "valid": 307,
+        "unmatched": 5,
+        "retained": 302
+      },
+      {
+        "site": "CHOL",
+        "source": 45,
+        "distinct": 45,
+        "ambiguous": 0,
+        "valid": 45,
+        "unmatched": 45,
+        "retained": 0
+      },
+      {
+        "site": "COAD",
+        "source": 459,
+        "distinct": 459,
+        "ambiguous": 0,
+        "valid": 458,
+        "unmatched": 17,
+        "retained": 441
+      },
+      {
+        "site": "DLBC",
+        "source": 48,
+        "distinct": 48,
+        "ambiguous": 0,
+        "valid": 48,
+        "unmatched": 48,
+        "retained": 0
+      },
+      {
+        "site": "ESCA",
+        "source": 185,
+        "distinct": 185,
+        "ambiguous": 0,
+        "valid": 185,
+        "unmatched": 185,
+        "retained": 0
+      },
+      {
+        "site": "GBM",
+        "source": 596,
+        "distinct": 596,
+        "ambiguous": 0,
+        "valid": 596,
+        "unmatched": 443,
+        "retained": 153
+      },
+      {
+        "site": "HNSC",
+        "source": 528,
+        "distinct": 528,
+        "ambiguous": 0,
+        "valid": 527,
+        "unmatched": 10,
+        "retained": 517
+      },
+      {
+        "site": "KICH",
+        "source": 113,
+        "distinct": 113,
+        "ambiguous": 0,
+        "valid": 112,
+        "unmatched": 47,
+        "retained": 65
+      },
+      {
+        "site": "KIRC",
+        "source": 537,
+        "distinct": 537,
+        "ambiguous": 0,
+        "valid": 537,
+        "unmatched": 9,
+        "retained": 528
+      },
+      {
+        "site": "KIRP",
+        "source": 291,
+        "distinct": 291,
+        "ambiguous": 0,
+        "valid": 290,
+        "unmatched": 2,
+        "retained": 288
+      },
+      {
+        "site": "LAML",
+        "source": 200,
+        "distinct": 200,
+        "ambiguous": 0,
+        "valid": 186,
+        "unmatched": 200,
+        "retained": 0
+      },
+      {
+        "site": "LGG",
+        "source": 515,
+        "distinct": 515,
+        "ambiguous": 0,
+        "valid": 514,
+        "unmatched": 0,
+        "retained": 514
+      },
+      {
+        "site": "LIHC",
+        "source": 377,
+        "distinct": 377,
+        "ambiguous": 0,
+        "valid": 376,
+        "unmatched": 6,
+        "retained": 370
+      },
+      {
+        "site": "LUAD",
+        "source": 522,
+        "distinct": 522,
+        "ambiguous": 0,
+        "valid": 513,
+        "unmatched": 18,
+        "retained": 495
+      },
+      {
+        "site": "LUSC",
+        "source": 504,
+        "distinct": 504,
+        "ambiguous": 0,
+        "valid": 498,
+        "unmatched": 3,
+        "retained": 495
+      },
+      {
+        "site": "MESO",
+        "source": 87,
+        "distinct": 87,
+        "ambiguous": 0,
+        "valid": 86,
+        "unmatched": 87,
+        "retained": 0
+      },
+      {
+        "site": "OV",
+        "source": 587,
+        "distinct": 587,
+        "ambiguous": 0,
+        "valid": 582,
+        "unmatched": 168,
+        "retained": 417
+      },
+      {
+        "site": "PAAD",
+        "source": 185,
+        "distinct": 185,
+        "ambiguous": 0,
+        "valid": 185,
+        "unmatched": 185,
+        "retained": 0
+      },
+      {
+        "site": "PCPG",
+        "source": 179,
+        "distinct": 179,
+        "ambiguous": 0,
+        "valid": 179,
+        "unmatched": 179,
+        "retained": 0
+      },
+      {
+        "site": "PRAD",
+        "source": 500,
+        "distinct": 500,
+        "ambiguous": 0,
+        "valid": 500,
+        "unmatched": 8,
+        "retained": 492
+      },
+      {
+        "site": "READ",
+        "source": 170,
+        "distinct": 170,
+        "ambiguous": 0,
+        "valid": 170,
+        "unmatched": 5,
+        "retained": 165
+      },
+      {
+        "site": "SARC",
+        "source": 261,
+        "distinct": 261,
+        "ambiguous": 0,
+        "valid": 261,
+        "unmatched": 261,
+        "retained": 0
+      },
+      {
+        "site": "SKCM",
+        "source": 470,
+        "distinct": 470,
+        "ambiguous": 0,
+        "valid": 455,
+        "unmatched": 5,
+        "retained": 450
+      },
+      {
+        "site": "STAD",
+        "source": 443,
+        "distinct": 443,
+        "ambiguous": 0,
+        "valid": 437,
+        "unmatched": 443,
+        "retained": 0
+      },
+      {
+        "site": "TGCT",
+        "source": 134,
+        "distinct": 134,
+        "ambiguous": 0,
+        "valid": 134,
+        "unmatched": 134,
+        "retained": 0
+      },
+      {
+        "site": "THCA",
+        "source": 507,
+        "distinct": 507,
+        "ambiguous": 0,
+        "valid": 507,
+        "unmatched": 14,
+        "retained": 493
+      },
+      {
+        "site": "THYM",
+        "source": 124,
+        "distinct": 124,
+        "ambiguous": 0,
+        "valid": 123,
+        "unmatched": 124,
+        "retained": 0
+      },
+      {
+        "site": "UCEC",
+        "source": 548,
+        "distinct": 548,
+        "ambiguous": 0,
+        "valid": 547,
+        "unmatched": 8,
+        "retained": 539
+      },
+      {
+        "site": "UCS",
+        "source": 57,
+        "distinct": 57,
+        "ambiguous": 0,
+        "valid": 57,
+        "unmatched": 0,
+        "retained": 57
+      },
+      {
+        "site": "UVM",
+        "source": 80,
+        "distinct": 80,
+        "ambiguous": 0,
+        "valid": 80,
+        "unmatched": 80,
+        "retained": 0
+      }
+    ],
+    "expression": [
+      {
+        "site": "ACC",
+        "type": "01",
+        "eligible": 79,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 79,
+        "retained": 79
+      },
+      {
+        "site": "BLCA",
+        "type": "01",
+        "eligible": 402,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 402,
+        "retained": 401
+      },
+      {
+        "site": "BRCA",
+        "type": "01",
+        "eligible": 1075,
+        "unmatched": 1,
+        "ambiguous": 0,
+        "matched": 1074,
+        "retained": 1073
+      },
+      {
+        "site": "CESC",
+        "type": "01",
+        "eligible": 302,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 302,
+        "retained": 302
+      },
+      {
+        "site": "COAD",
+        "type": "01",
+        "eligible": 444,
+        "unmatched": 2,
+        "ambiguous": 0,
+        "matched": 442,
+        "retained": 441
+      },
+      {
+        "site": "GBM",
+        "type": "01",
+        "eligible": 154,
+        "unmatched": 1,
+        "ambiguous": 0,
+        "matched": 153,
+        "retained": 153
+      },
+      {
+        "site": "HNSC",
+        "type": "01",
+        "eligible": 518,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 518,
+        "retained": 517
+      },
+      {
+        "site": "KICH",
+        "type": "01",
+        "eligible": 66,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 66,
+        "retained": 65
+      },
+      {
+        "site": "KIRC",
+        "type": "01",
+        "eligible": 528,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 528,
+        "retained": 528
+      },
+      {
+        "site": "KIRP",
+        "type": "01",
+        "eligible": 289,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 289,
+        "retained": 288
+      },
+      {
+        "site": "LGG",
+        "type": "01",
+        "eligible": 516,
+        "unmatched": 1,
+        "ambiguous": 0,
+        "matched": 515,
+        "retained": 514
+      },
+      {
+        "site": "LIHC",
+        "type": "01",
+        "eligible": 371,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 371,
+        "retained": 370
+      },
+      {
+        "site": "LUAD",
+        "type": "01",
+        "eligible": 504,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 504,
+        "retained": 495
+      },
+      {
+        "site": "LUSC",
+        "type": "01",
+        "eligible": 501,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 501,
+        "retained": 495
+      },
+      {
+        "site": "OV",
+        "type": "01",
+        "eligible": 419,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 419,
+        "retained": 417
+      },
+      {
+        "site": "PRAD",
+        "type": "01",
+        "eligible": 492,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 492,
+        "retained": 492
+      },
+      {
+        "site": "READ",
+        "type": "01",
+        "eligible": 166,
+        "unmatched": 1,
+        "ambiguous": 0,
+        "matched": 165,
+        "retained": 165
+      },
+      {
+        "site": "SKCM",
+        "type": "06",
+        "eligible": 364,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 364,
+        "retained": 349
+      },
+      {
+        "site": "SKCM",
+        "type": "01",
+        "eligible": 101,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 101,
+        "retained": 101
+      },
+      {
+        "site": "THCA",
+        "type": "01",
+        "eligible": 493,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 493,
+        "retained": 493
+      },
+      {
+        "site": "UCEC",
+        "type": "01",
+        "eligible": 540,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 540,
+        "retained": 539
+      },
+      {
+        "site": "UCS",
+        "type": "01",
+        "eligible": 57,
+        "unmatched": 0,
+        "ambiguous": 0,
+        "matched": 57,
+        "retained": 57
+      }
+    ],
+    "age": [
+      {
+        "site": "GBM",
+        "type": "01",
+        "os": 153,
+        "complete": 153
+      },
+      {
+        "site": "OV",
+        "type": "01",
+        "os": 417,
+        "complete": 417
+      },
+      {
+        "site": "LUAD",
+        "type": "01",
+        "os": 495,
+        "complete": 485
+      },
+      {
+        "site": "LUSC",
+        "type": "01",
+        "os": 495,
+        "complete": 489
+      },
+      {
+        "site": "PRAD",
+        "type": "01",
+        "os": 492,
+        "complete": 492
+      },
+      {
+        "site": "UCEC",
+        "type": "01",
+        "os": 539,
+        "complete": 537
+      },
+      {
+        "site": "BLCA",
+        "type": "01",
+        "os": 401,
+        "complete": 401
+      },
+      {
+        "site": "KIRP",
+        "type": "01",
+        "os": 288,
+        "complete": 286
+      },
+      {
+        "site": "CESC",
+        "type": "01",
+        "os": 302,
+        "complete": 302
+      },
+      {
+        "site": "LIHC",
+        "type": "01",
+        "os": 370,
+        "complete": 370
+      },
+      {
+        "site": "BRCA",
+        "type": "01",
+        "os": 1073,
+        "complete": 1073
+      },
+      {
+        "site": "COAD",
+        "type": "01",
+        "os": 441,
+        "complete": 441
+      },
+      {
+        "site": "SKCM",
+        "type": "06",
+        "os": 349,
+        "complete": 349
+      },
+      {
+        "site": "KIRC",
+        "type": "01",
+        "os": 528,
+        "complete": 528
+      },
+      {
+        "site": "THCA",
+        "type": "01",
+        "os": 493,
+        "complete": 493
+      },
+      {
+        "site": "HNSC",
+        "type": "01",
+        "os": 517,
+        "complete": 517
+      },
+      {
+        "site": "READ",
+        "type": "01",
+        "os": 165,
+        "complete": 165
+      },
+      {
+        "site": "SKCM",
+        "type": "01",
+        "os": 101,
+        "complete": 101
+      },
+      {
+        "site": "LGG",
+        "type": "01",
+        "os": 514,
+        "complete": 514
+      },
+      {
+        "site": "KICH",
+        "type": "01",
+        "os": 65,
+        "complete": 65
+      },
+      {
+        "site": "UCS",
+        "type": "01",
+        "os": 57,
+        "complete": 57
+      },
+      {
+        "site": "ACC",
+        "type": "01",
+        "os": 79,
+        "complete": 79
+      }
+    ]
+  },
+  "sites": {
+    "ACC": {
+      "site": "ACC",
+      "n": 79,
+      "events": 28,
+      "iterations": 5,
+      "warnings": [],
+      "valid": true,
+      "estimate": 1.72675215243878,
+      "se": 0.389180182811258,
+      "ci": [0.963973010632001, 2.48953129424556],
+      "p": 9.12651895498943e-06,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 0.0016458430095978,
+          "df": 1,
+          "p": 0.967639505600805
+        },
+        {
+          "term": "age",
+          "chisq": 0.128003244037694,
+          "df": 1,
+          "p": 0.720511394064671
+        },
+        {
+          "term": "CPE",
+          "chisq": 1.75271021337437,
+          "df": 1,
+          "p": 0.185536383257079
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 1.99322109524637,
+          "df": 3,
+          "p": 0.573814883116365
+        }
+      ]
+    },
+    "BLCA": {
+      "site": "BLCA",
+      "n": 401,
+      "events": 174,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.329160857791713,
+      "se": 0.0866609318368648,
+      "ci": [0.159308552524777, 0.499013163058649],
+      "p": 0.000145714704286874,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 5.14054484915665,
+          "df": 1,
+          "p": 0.0233733115467879
+        },
+        {
+          "term": "age",
+          "chisq": 3.61766590646907,
+          "df": 1,
+          "p": 0.0571690270734309
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.011412641341448,
+          "df": 1,
+          "p": 0.914923875167721
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 9.03420666991285,
+          "df": 3,
+          "p": 0.0288395304209998
+        }
+      ]
+    },
+    "BRCA": {
+      "site": "BRCA",
+      "n": 1073,
+      "events": 147,
+      "iterations": 3,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.388307207187082,
+      "se": 0.110501373054026,
+      "ci": [0.171728495758967, 0.604885918615198],
+      "p": 0.00044133188008664,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 4.4393068748693,
+          "df": 1,
+          "p": 0.0351205031938052
+        },
+        {
+          "term": "age",
+          "chisq": 0.00396936177966672,
+          "df": 1,
+          "p": 0.949764217977056
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.0745452286356633,
+          "df": 1,
+          "p": 0.784830369043238
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 4.61082919587377,
+          "df": 3,
+          "p": 0.202615064370266
+        }
+      ]
+    },
+    "CESC": {
+      "site": "CESC",
+      "n": 302,
+      "events": 70,
+      "iterations": 3,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.517972640037293,
+      "se": 0.162243336914873,
+      "ci": [0.199981542952544, 0.835963737122043],
+      "p": 0.00141014477254945,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 3.64077919001636,
+          "df": 1,
+          "p": 0.0563805418685489
+        },
+        {
+          "term": "age",
+          "chisq": 0.0361967581303759,
+          "df": 1,
+          "p": 0.849109740380993
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.640418677568172,
+          "df": 1,
+          "p": 0.423559228624491
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 3.69962412111648,
+          "df": 3,
+          "p": 0.2957793893255
+        }
+      ]
+    },
+    "COAD": {
+      "site": "COAD",
+      "n": 441,
+      "events": 101,
+      "iterations": 3,
+      "warnings": [],
+      "valid": true,
+      "estimate": -0.172517460651385,
+      "se": 0.155997466786985,
+      "ci": [-0.478266877233359, 0.133231955930588],
+      "p": 0.26877018737812,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 0.00266897861571799,
+          "df": 1,
+          "p": 0.958797890134691
+        },
+        {
+          "term": "age",
+          "chisq": 0.159722735953216,
+          "df": 1,
+          "p": 0.689411915343601
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.00158860304412789,
+          "df": 1,
+          "p": 0.968206906888757
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 0.166663206129369,
+          "df": 3,
+          "p": 0.982782591552837
+        }
+      ]
+    },
+    "GBM": {
+      "site": "GBM",
+      "n": 153,
+      "events": 120,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": -0.0785785208795006,
+      "se": 0.132679705804568,
+      "ci": [-0.338625965735823, 0.181468923976822],
+      "p": 0.55368841447208,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 4.65704930211639,
+          "df": 1,
+          "p": 0.0309262952000994
+        },
+        {
+          "term": "age",
+          "chisq": 1.80841200626018,
+          "df": 1,
+          "p": 0.178698842122795
+        },
+        {
+          "term": "CPE",
+          "chisq": 2.05142158581449,
+          "df": 1,
+          "p": 0.152064145172682
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 7.59931097335184,
+          "df": 3,
+          "p": 0.055060891418825
+        }
+      ]
+    },
+    "HNSC": {
+      "site": "HNSC",
+      "n": 517,
+      "events": 219,
+      "iterations": 3,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.465916144864981,
+      "se": 0.100245611524277,
+      "ci": [0.269438356669204, 0.662393933060757],
+      "p": 3.35581693945949e-06,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 0.703995887300761,
+          "df": 1,
+          "p": 0.401444266849198
+        },
+        {
+          "term": "age",
+          "chisq": 0.26602197144195,
+          "df": 1,
+          "p": 0.606012837729779
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.141555918165547,
+          "df": 1,
+          "p": 0.706739092567325
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 0.979941480653763,
+          "df": 3,
+          "p": 0.806105366979243
+        }
+      ]
+    },
+    "KICH": {
+      "site": "KICH",
+      "n": 65,
+      "events": 9,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 2.63699559049525,
+      "se": 0.72378294149669,
+      "ci": [1.21840709253728, 4.05558408845322],
+      "p": 0.000269111047511538,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 4.00428095702673,
+          "df": 1,
+          "p": 0.0453848518485849
+        },
+        {
+          "term": "age",
+          "chisq": 0.370909820594927,
+          "df": 1,
+          "p": 0.542508755203892
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.716649043668598,
+          "df": 1,
+          "p": 0.397245288141719
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 5.20404640050996,
+          "df": 3,
+          "p": 0.157451263331546
+        }
+      ]
+    },
+    "KIRC": {
+      "site": "KIRC",
+      "n": 528,
+      "events": 175,
+      "iterations": 3,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.028924410570785,
+      "se": 0.0875145478688458,
+      "ci": [-0.142600951375459, 0.200449772517029],
+      "p": 0.741014833358482,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 2.25323595848533,
+          "df": 1,
+          "p": 0.133335319694471
+        },
+        {
+          "term": "age",
+          "chisq": 0.850829389556346,
+          "df": 1,
+          "p": 0.356317813348136
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.0803447737199762,
+          "df": 1,
+          "p": 0.776830726838302
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 3.33959672737435,
+          "df": 3,
+          "p": 0.342169431937117
+        }
+      ]
+    },
+    "KIRP": {
+      "site": "KIRP",
+      "n": 286,
+      "events": 44,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.95903635619491,
+      "se": 0.234054874848639,
+      "ci": [0.500297231085548, 1.41777548130427],
+      "p": 4.17663089690982e-05,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 15.5195069255783,
+          "df": 1,
+          "p": 8.16582249733839e-05
+        },
+        {
+          "term": "age",
+          "chisq": 3.9285604856163,
+          "df": 1,
+          "p": 0.0474725640660303
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.865355777553804,
+          "df": 1,
+          "p": 0.352244242597313
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 20.0891087963543,
+          "df": 3,
+          "p": 0.000162675332731461
+        }
+      ]
+    },
+    "LGG": {
+      "site": "LGG",
+      "n": 514,
+      "events": 125,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.529775949951007,
+      "se": 0.135241982952757,
+      "ci": [0.264706534165823, 0.79484536573619],
+      "p": 8.95667955813875e-05,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 5.47911497892896,
+          "df": 1,
+          "p": 0.0192450003681877
+        },
+        {
+          "term": "age",
+          "chisq": 5.78922775108185,
+          "df": 1,
+          "p": 0.0161246709877066
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.426720345731802,
+          "df": 1,
+          "p": 0.513602628289564
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 12.1671895356176,
+          "df": 3,
+          "p": 0.00683184193544149
+        }
+      ]
+    },
+    "LIHC": {
+      "site": "LIHC",
+      "n": 370,
+      "events": 130,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.673567861931174,
+      "se": 0.116105881673352,
+      "ci": [0.446004515458135, 0.901131208404212],
+      "p": 6.57932494841902e-09,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 4.23533927969317,
+          "df": 1,
+          "p": 0.039590709933512
+        },
+        {
+          "term": "age",
+          "chisq": 0.982534682498534,
+          "df": 1,
+          "p": 0.321573834044437
+        },
+        {
+          "term": "CPE",
+          "chisq": 1.97124461920136,
+          "df": 1,
+          "p": 0.160315814615732
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 7.50386838965103,
+          "df": 3,
+          "p": 0.0574591397640996
+        }
+      ]
+    },
+    "LUAD": {
+      "site": "LUAD",
+      "n": 485,
+      "events": 177,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.271511645028047,
+      "se": 0.065530501931811,
+      "ci": [0.143074221352866, 0.399949068703229],
+      "p": 3.42363773427715e-05,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 1.04437625747451,
+          "df": 1,
+          "p": 0.306805849941416
+        },
+        {
+          "term": "age",
+          "chisq": 1.01698256941285,
+          "df": 1,
+          "p": 0.313235822958399
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.277798035052706,
+          "df": 1,
+          "p": 0.598148107838233
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 2.07393158961551,
+          "df": 3,
+          "p": 0.557204556231408
+        }
+      ]
+    },
+    "LUSC": {
+      "site": "LUSC",
+      "n": 489,
+      "events": 212,
+      "iterations": 3,
+      "warnings": [],
+      "valid": true,
+      "estimate": -0.0438921818748056,
+      "se": 0.0895295364769717,
+      "ci": [-0.219366848922235, 0.131582485172624],
+      "p": 0.62395442228549,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 1.75147572424258,
+          "df": 1,
+          "p": 0.185691320787969
+        },
+        {
+          "term": "age",
+          "chisq": 0.439336210903211,
+          "df": 1,
+          "p": 0.507443012182896
+        },
+        {
+          "term": "CPE",
+          "chisq": 1.52306097785202,
+          "df": 1,
+          "p": 0.217156863100939
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 5.359474270408,
+          "df": 3,
+          "p": 0.147289417451515
+        }
+      ]
+    },
+    "OV": {
+      "site": "OV",
+      "n": 417,
+      "events": 260,
+      "iterations": 3,
+      "warnings": [],
+      "valid": true,
+      "estimate": -0.0832094331933771,
+      "se": 0.0824883945302355,
+      "ci": [-0.244883715615169, 0.0784648492284153],
+      "p": 0.313098818978743,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 1.64708950830134,
+          "df": 1,
+          "p": 0.199355527925584
+        },
+        {
+          "term": "age",
+          "chisq": 11.6898545799561,
+          "df": 1,
+          "p": 0.000628418102162679
+        },
+        {
+          "term": "CPE",
+          "chisq": 4.28205207124874,
+          "df": 1,
+          "p": 0.0385168201559562
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 17.1575713404592,
+          "df": 3,
+          "p": 0.000655914350130518
+        }
+      ]
+    },
+    "PRAD": {
+      "site": "PRAD",
+      "n": 492,
+      "events": 10,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.485001546033095,
+      "se": 0.580687022147861,
+      "ci": [-0.653124103666525, 1.62312719573271],
+      "p": 0.40359372348834,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 0.803031775159004,
+          "df": 1,
+          "p": 0.370188461654697
+        },
+        {
+          "term": "age",
+          "chisq": 1.5772958573706,
+          "df": 1,
+          "p": 0.209150633767935
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.0789041646447316,
+          "df": 1,
+          "p": 0.778787981748261
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 2.09894880350526,
+          "df": 3,
+          "p": 0.552125456824618
+        }
+      ]
+    },
+    "READ": {
+      "site": "READ",
+      "n": 165,
+      "events": 25,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.100474613474336,
+      "se": 0.32195458031318,
+      "ci": [-0.530544768597204, 0.731493995545876],
+      "p": 0.754982019953733,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 0.648215539305491,
+          "df": 1,
+          "p": 0.420751394157969
+        },
+        {
+          "term": "age",
+          "chisq": 0.209307413651003,
+          "df": 1,
+          "p": 0.647310788407023
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.699862755028388,
+          "df": 1,
+          "p": 0.402829814385668
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 2.26387296999599,
+          "df": 3,
+          "p": 0.519477193877811
+        }
+      ]
+    },
+    "SKCM": {
+      "site": "SKCM",
+      "n": 450,
+      "events": 211,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.0995059621781246,
+      "se": 0.0962097650091685,
+      "ci": [-0.0890617122009076, 0.288073636557157],
+      "p": 0.30101438530268,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 0.223494134090838,
+          "df": 1,
+          "p": 0.636390363911896
+        },
+        {
+          "term": "age",
+          "chisq": 0.10885274332453,
+          "df": 1,
+          "p": 0.741454070458737
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.00604857421760877,
+          "df": 1,
+          "p": 0.938008958265828
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 0.305436772813773,
+          "df": 3,
+          "p": 0.959002748128896
+        }
+      ]
+    },
+    "THCA": {
+      "site": "THCA",
+      "n": 493,
+      "events": 16,
+      "iterations": 5,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.313591405255916,
+      "se": 0.434000810984406,
+      "ci": [-0.537034553534695, 1.16421736404653],
+      "p": 0.469950563119803,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 4.70414870493863e-05,
+          "df": 1,
+          "p": 0.994527608275161
+        },
+        {
+          "term": "age",
+          "chisq": 0.429596807965231,
+          "df": 1,
+          "p": 0.512186854756527
+        },
+        {
+          "term": "CPE",
+          "chisq": 0.00883574776598695,
+          "df": 1,
+          "p": 0.925110222524042
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 0.658198188698857,
+          "df": 3,
+          "p": 0.882989262103824
+        }
+      ]
+    },
+    "UCEC": {
+      "site": "UCEC",
+      "n": 537,
+      "events": 90,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": 0.207514368209523,
+      "se": 0.111656015019316,
+      "ci": [-0.0113273998856002, 0.426356136304646],
+      "p": 0.0630959286747149,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 0.536169920168471,
+          "df": 1,
+          "p": 0.464024384615676
+        },
+        {
+          "term": "age",
+          "chisq": 0.000353239146610894,
+          "df": 1,
+          "p": 0.985004915852273
+        },
+        {
+          "term": "CPE",
+          "chisq": 1.08243572042326,
+          "df": 1,
+          "p": 0.29815330708474
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 1.46238757290291,
+          "df": 3,
+          "p": 0.690978062500987
+        }
+      ]
+    },
+    "UCS": {
+      "site": "UCS",
+      "n": 57,
+      "events": 35,
+      "iterations": 4,
+      "warnings": [],
+      "valid": true,
+      "estimate": -0.115291980856455,
+      "se": 0.263350608062975,
+      "ci": [-0.631449687966609, 0.400865726253698],
+      "p": 0.661539296571523,
+      "ph": [
+        {
+          "term": "S",
+          "chisq": 0.021476051990419,
+          "df": 1,
+          "p": 0.883489512229457
+        },
+        {
+          "term": "age",
+          "chisq": 0.94095950869253,
+          "df": 1,
+          "p": 0.332031202687262
+        },
+        {
+          "term": "CPE",
+          "chisq": 6.64293952719976,
+          "df": 1,
+          "p": 0.00995495431928277
+        },
+        {
+          "term": "GLOBAL",
+          "chisq": 6.94000268192153,
+          "df": 3,
+          "p": 0.0738348769968434
+        }
+      ]
+    }
+  },
+  "family": [
+    {
+      "site": "ACC",
+      "p": 9.12651895498943e-06,
+      "q": 6.3885632684926e-05,
+      "log_hr": 1.72675215243878
+    },
+    {
+      "site": "BLCA",
+      "p": 0.000145714704286874,
+      "q": 0.000437144112860622,
+      "log_hr": 0.329160857791713
+    },
+    {
+      "site": "BRCA",
+      "p": 0.00044133188008664,
+      "q": 0.00102977438686883,
+      "log_hr": 0.388307207187082
+    },
+    {
+      "site": "CESC",
+      "p": 0.00141014477254945,
+      "q": 0.00296130402235384,
+      "log_hr": 0.517972640037293
+    },
+    {
+      "site": "COAD",
+      "p": 0.26877018737812,
+      "q": 0.469648228468114,
+      "log_hr": -0.172517460651385
+    },
+    {
+      "site": "GBM",
+      "p": 0.55368841447208,
+      "q": 0.683968041406687,
+      "log_hr": -0.0785785208795006
+    },
+    {
+      "site": "HNSC",
+      "p": 3.35581693945949e-06,
+      "q": 3.52360778643246e-05,
+      "log_hr": 0.465916144864981
+    },
+    {
+      "site": "KICH",
+      "p": 0.000269111047511538,
+      "q": 0.000706416499717786,
+      "log_hr": 2.63699559049525
+    },
+    {
+      "site": "KIRC",
+      "p": 0.741014833358482,
+      "q": 0.754982019953733,
+      "log_hr": 0.028924410570785
+    },
+    {
+      "site": "KIRP",
+      "p": 4.17663089690982e-05,
+      "q": 0.000175418497670213,
+      "log_hr": 0.95903635619491
+    },
+    {
+      "site": "LGG",
+      "p": 8.95667955813875e-05,
+      "q": 0.000313483784534856,
+      "log_hr": 0.529775949951007
+    },
+    {
+      "site": "LIHC",
+      "p": 6.57932494841902e-09,
+      "q": 1.38165823916799e-07,
+      "log_hr": 0.673567861931174
+    },
+    {
+      "site": "LUAD",
+      "p": 3.42363773427715e-05,
+      "q": 0.000175418497670213,
+      "log_hr": 0.271511645028047
+    },
+    {
+      "site": "LUSC",
+      "p": 0.62395442228549,
+      "q": 0.727946825999738,
+      "log_hr": -0.0438921818748056
+    },
+    {
+      "site": "OV",
+      "p": 0.313098818978743,
+      "q": 0.469648228468114,
+      "log_hr": -0.0832094331933771
+    },
+    {
+      "site": "PRAD",
+      "p": 0.40359372348834,
+      "q": 0.565031212883676,
+      "log_hr": 0.485001546033095
+    },
+    {
+      "site": "READ",
+      "p": 0.754982019953733,
+      "q": 0.754982019953733,
+      "log_hr": 0.100474613474336
+    },
+    {
+      "site": "SKCM",
+      "p": 0.30101438530268,
+      "q": 0.469648228468114,
+      "log_hr": 0.0995059621781246
+    },
+    {
+      "site": "THCA",
+      "p": 0.469950563119803,
+      "q": 0.616810114094742,
+      "log_hr": 0.313591405255916
+    },
+    {
+      "site": "UCEC",
+      "p": 0.0630959286747149,
+      "q": 0.120455863833547,
+      "log_hr": 0.207514368209523
+    },
+    {
+      "site": "UCS",
+      "p": 0.661539296571523,
+      "q": 0.731175012000104,
+      "log_hr": -0.115291980856455
+    }
+  ],
+  "ascending_p": ["LIHC", "HNSC", "ACC", "LUAD", "KIRP", "LGG", "BLCA", "KICH", "BRCA", "CESC", "UCEC", "COAD", "SKCM", "OV", "PRAD", "THCA", "GBM", "LUSC", "UCS", "KIRC", "READ"],
+  "ci_level": 95
+}
