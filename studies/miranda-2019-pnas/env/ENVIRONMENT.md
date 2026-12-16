@@ -14,7 +14,7 @@ Tier 1 check T1-06 uses org.Hs.eg.db 3.23.1 from Bioconductor 3.23 for offline m
 
 ## Restore and run
 
-From the study root, restore the analysis library with `bash env/restore.sh` or restore both the report and analysis libraries with `make restore`. The restore script requires the R version in the lock and installs its pinned renv into the isolated study library. For a cold analysis restore, start with an empty `env/renv/library` and run with `RENV_CONFIG_CACHE_ENABLED=FALSE` and an empty temporary `RENV_PATHS_ROOT`. The study's `make restore` recipe sets both renv options. Source builds such as Rhdf5lib can dominate elapsed time.
+From the study root, restore the analysis library with `bash env/restore.sh` or restore both the report and analysis libraries with `make restore`. The restore script requires the R version in the lock and installs its pinned renv into the isolated study library. The script disables the host renv cache and uses a fresh temporary renv root that it removes on exit. For a cold analysis restore, start with an empty `env/renv/library`. Source builds such as Rhdf5lib can dominate elapsed time.
 
 Run analysis scripts with this prefix. Child Rscript processes inherit the library settings. The R distribution may provide a recommended package, such as MASS, boot, codetools, or lattice, when its bundled version matches the lock. Site libraries are excluded.
 
