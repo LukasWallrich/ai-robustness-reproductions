@@ -195,14 +195,14 @@ tbl_plan_overview <- function() {
       "Within-group immunosuppressive genes"
     ),
     `Analytical change` = c(
-      "Partial out pathology tumour-purity ranks within each cancer on matched patients (consensus purity as comparator).",
+      "Partial out pathology-estimated purity ranks within each cancer on matched patients; consensus purity as comparator.",
       "Apply Benjamini–Hochberg false-discovery adjustment across the 21 per-cancer Cox models.",
-      "Compute exact minimum and maximum across-cancer rank correlations over all follow-up-feasible orderings of unreached medians.",
-      "Replace the shared linear purity term with cancer-specific natural cubic purity splines in both heterogeneity models.",
-      "Substitute PyClone for EXPANDS clone counts on identical matched patients at cancer-median and patient levels.",
-      "Replace the unsigned multivariate permutation test with locus-specific signed slopes and simultaneous confidence bounds.",
-      "Add primary-tissue fixed effects to the non-haematopoietic cell-line interferon pathway regression on identical lines.",
-      "Compute rank correlations separately within each cell-line tissue and TCGA cancer type rather than pooling groups."
+      "Bound the across-cancer rank correlation over every ordering of unreached medians that follow-up allows.",
+      "Replace the shared linear purity term with cancer-specific cubic splines in both heterogeneity models.",
+      "Substitute PyClone for EXPANDS clone counts on identical patients, at patient and cancer-median level.",
+      "Replace the unsigned multivariate permutation test with signed locus-level slopes and simultaneous bounds.",
+      "Add tissue-of-origin fixed effects to the non-haematopoietic cell-line interferon regression.",
+      "Estimate rank correlations within each cell-line tissue and each cancer type instead of pooling."
     ),
     Role = c(
       "Sensitivity analysis",
@@ -254,10 +254,10 @@ tbl_key_comparisons <- function() {
   r3_diff <- fmt_signed(c_ifn$delta, 3L)
 
   data.frame(
-    `Comparison (matched cohort and unit)` = c(
-      paste0("Intratumoural heterogeneity patient slope: EXPANDS vs. PyClone (*n* = ", n_andor, " patients across ", n_andor_cancers, " cancers; clones per stemness SD)"),
-      paste0("Intratumoural heterogeneity cancer-median correlation: EXPANDS vs. PyClone (", n_andor_cancers, " cancers from *n* = ", n_andor, " patients; Spearman ρ)"),
-      paste0("Cell-line type I interferon pathway-score slope: unadjusted vs. tissue-adjusted (*n* = ", n_ccle, " non-haematopoietic lines across ", n_tissues, " tissues; pathway-score SD per stemness SD)")
+    `Comparison` = c(
+      "Heterogeneity: patient-level clone-count slope",
+      "Heterogeneity: across-cancer median correlation",
+      "Cell-line type I interferon pathway-score slope"
     ),
     `Reference model` = c(
       paste0("EXPANDS: ", r1_ref),
