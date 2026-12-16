@@ -1,0 +1,309 @@
+Expression-based stemness tracks lower lymphocyte enrichment after purity adjustment within TCGA solid cancers, with limited external validation
+
+ 
+Author
+
+ 
+Affiliation
+
+ 
+ 
+
+ 
+AI Robustness Reproduction Team 
+
+ 
+
+ 
+
+ 
+
+ Automated Multi-Model Robustness Reproduction Pipeline
+ 
+
+ 
+
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+Keywords
+
+ 
+cancer stemness, tumour immunity, intratumoural heterogeneity, robustness reproduction, computational reproducibility, AI-authored research
+
+ 
+
+Abstract
+
+Solid tumours often evade lymphocyte attack. Across 21 solid cancer types, Miranda et al. (2019) reported that tumours with stronger stem-cell-like gene-expression patterns (“stemness”) show lower inferred immune infiltration, greater genomic heterogeneity, worse survival, and lower endogenous retrovirus and interferon expression. Because original analysis scripts were unavailable, we reconstructed the published methods independently twice from open data and tested whether the main conclusions withstand preregistered modelling and measurement checks. Within The Cancer Genome Atlas solid cancers, higher expression-based stemness still accompanies lower inferred effector-lymphocyte enrichment after adjusting for pathology-estimated tumour purity, arguing against simple dilution by non-malignant tissue. Survival and heterogeneity patterns largely persist, although adverse within-cancer survival associations reach significance in 10 of 21 cancers, just short of the reported majority, and across-cancer heterogeneity weakens under an alternative DNA clone-counting algorithm. Correcting an unsigned multivariate retrovirus test confirms negative locus-level slopes in bulk tumours, and tissue-adjusted cell-line interferon stays inversely related to stemness. However, unreleased contributor staining and lung single-cell records leave nearly one-third of focal reported values irreproducible, and public colorectal and lung expression correlations are weaker than published. Expression-based stemness is a reproducible within-cancer marker of bulk immune context, but observational bulk and cell-line data leave direct immune exclusion and causal mechanisms unresolved.
+
+1 Introduction
+
+Many solid tumours contain few infiltrating T cells and respond poorly to immune checkpoint blockade. Explaining why some tumours remain immunologically “cold” despite harbouring somatic mutations is therefore a central question in cancer immunology. Miranda et al. (2019) proposed a unifying hypothesis: a stem-cell-like transcriptional programme, termed stemness, suppresses tumour-intrinsic innate immunity and shields diversifying clones from immune attack. Across 21 solid cancer types from The Cancer Genome Atlas (TCGA), they linked expression-based stemness to lower inferred antitumour lymphocyte infiltration, higher intratumoural heterogeneity, worse overall survival, lower endogenous retrovirus (ERV) and type I interferon (IFN) signalling, and higher expression of immunosuppressive genes.
+
+Several features of that study invite a systematic robustness reproduction. Its claims rest on observational secondary analyses across bulk cohorts, indirect transcriptional proxies for stemness and immunity, unreported preprocessing choices, and privately supplied histological and single-cell data, without released scripts. Z. Zhang et al. (2022) later reported directionally similar associations with immune infiltration and heterogeneity using a different signature (Stem.Sig). Because that study reused overlapping TCGA cohorts with a distinct score, it did not directly reproduce Miranda et al. (2019) or test their specific modelling choices.
+
+Here we reconstruct the open-data analyses of Miranda et al. (2019) via two independent implementations of the published methods. We then test whether their conclusions about immune infiltration, survival, intratumoural heterogeneity, and cellular mechanisms withstand preregistered analytical and measurement checks.
+
+2 Original Study and Registered Robustness Plan
+
+Miranda et al. (2019) analysed bulk RNA-sequencing data from 8,290 TCGA solid tumours across 21 cancer types. They retained primary specimens (plus metastatic melanoma) that had consensus tumour purity estimates (Aran et al., 2015). Throughout this article, stemness denotes their within-dataset standardised single-sample gene-set enrichment score calculated with GSVA (Hänzelmann et al., 2013) from 109 curated genes after removing immune and proliferation clusters (Miranda et al., 2019, p. 9021; Palmer et al., 2012); throughout, journal pages equal PDF pages plus 9,019. The immune signature sums three standardised xCell raw enrichment scores for CD8+ T, natural killer, and B cells (Aran et al., 2017), estimating lymphocyte enrichment rather than cytolytic killing. Heterogeneity denotes inferred genomic diversity from two DNA-based datasets (Andor et al., 2016; Thorsson et al., 2018).
+
+Survival models used curated TCGA overall survival endpoints (Liu et al., 2018). Mechanistic analyses drew on TCGA ERV mappings (Rooney et al., 2015), Cancer Cell Line Encyclopedia (CCLE) transcriptomes (Barretina et al., 2012), public expression cohorts (Becht et al., 2016; Mezheyeuski et al., 2018; Nazor et al., 2012), and privately contributed immunohistochemistry (IHC) and lung single-cell records (Becht et al., 2016; Lambrechts et al., 2018; Mezheyeuski et al., 2018; A. W. Zhang et al., 2018). Miranda et al. (2019) noted several caveats themselves: correlative data cannot prove causality (p. 9025), bulk sequencing risks transcript dilution (p. 9026), and bulk stemness cannot distinguish rare cancer stem cells from a population-wide shift (p. 9028). They also noted that median immune enrichment did not track median stemness across cancers, that lung staining was non-significant (both p. 9023), and that ERV–IFN mediation awaits experiment (p. 9027).
+
+Automated AI models planned, executed, audited, and drafted this reproduction under a protocol registered before opening raw data (Supplement Sections A and F). An independent paper-only external review contributed to planning; auditing its logged tool calls confirmed zero access to study data, code, or prior critiques (Supplement Section E). Table 1 summarises the 8 planned reanalyses grouped by question, distinguishing primary reanalyses, sensitivity analyses, and one directional correction. In main-text Results we report two-sided P < .05, Benjamini–Hochberg false-discovery counts at q < .05 (Benjamini & Hochberg, 1995), and 95% confidence intervals (full operational rules and the formal scorecard appear in Supplement Sections A and C).
+
+Table 1: Planned reanalyses of Miranda et al. (2019) grouped by scientific question.
+
+Question
+
+Planned reanalysis
+
+Analytical change
+
+Role
+
+Immune infiltration
+
+Pathology-purity adjustment
+
+Partial out pathology tumour-purity ranks within each cancer on matched patients (consensus purity as comparator).
+
+Sensitivity analysis
+
+Overall survival
+
+Within-cancer survival multiplicity
+
+Apply Benjamini–Hochberg false-discovery adjustment across the 21 per-cancer Cox models.
+
+Primary reanalysis
+
+Overall survival
+
+Unreached median survival ordering
+
+Compute exact minimum and maximum across-cancer rank correlations over all follow-up-feasible orderings of unreached medians.
+
+Sensitivity analysis
+
+Intratumoural heterogeneity
+
+Flexible purity gradients
+
+Replace the shared linear purity term with cancer-specific natural cubic purity splines in both heterogeneity models.
+
+Primary reanalysis
+
+Intratumoural heterogeneity
+
+Alternative clone-count caller
+
+Substitute PyClone for EXPANDS clone counts on identical matched patients at cancer-median and patient levels.
+
+Sensitivity analysis
+
+Proposed immune mechanisms
+
+Signed retrovirus slopes
+
+Replace the unsigned multivariate permutation test with locus-specific signed slopes and simultaneous confidence bounds.
+
+Directional correction
+
+Proposed immune mechanisms
+
+Tissue-adjusted cell-line interferon
+
+Add primary-tissue fixed effects to the non-haematopoietic cell-line interferon regression on identical lines.
+
+Primary reanalysis
+
+Proposed immune mechanisms
+
+Within-group immunosuppressive genes
+
+Compute rank correlations separately within each cell-line tissue and TCGA cancer type rather than pooling groups.
+
+Sensitivity analysis
+
+Note. Every reanalysis was registered before opening raw data to test a specific methodological or measurement assumption in Miranda et al. (2019). Primary reanalyses preserve the target estimand on identical data; sensitivity analyses vary the estimand, measurement algorithm, or rank-ordering assumption; the directional correction replaces a sign-invariant multivariate test with signed locus-level slopes. Operational specifications and the identifier crosswalk appear in Supplement Sections A and C.
+
+3 Computational Reproduction
+
+Because Miranda et al. (2019) released no analysis scripts, computational reproduction rests on two independent implementations built from the published Methods and open data. Across the 136 focal reported values transcribed from the article, 44 targets in the primary implementation could not be computed. Those unavailable records comprise 30 IHC validation statistics in Figures 3A–D and 14 lung single-cell per-patient statistics in Figure 6B, whose T-cell counts, hotspot metrics, cell-type annotations, and patient crosswalks were provided privately by contributing authors (Miranda et al. (2019), p. 9028; Supplement Section B).
+
+Among the 92 computable targets in the primary implementation, both reconstructions recover the reported directions and strong statistical support for the core TCGA and CCLE findings. These include pan-cancer stratified survival, within-cancer immune and subtype-adjusted associations, CIBERSORT macrophage–CD8 polarisation, patient-level heterogeneity models, TCGA ERV redundancy analysis, and CCLE interferon suppression. Exact printed matches were fewer (42 of 92 in the primary implementation; 42 of 91 in the independent recode) because newer TCGA reprocessing produced larger eligible cohorts (8,381 vs. 8,290 tumours overall, with matching increases in heterogeneity and ERV overlaps). Unspecified gene annotations, tie-breaking row order during enrichment scoring, and cell-line ERV cutoffs also shifted individual P values and across-cancer ranks without reversing core directions (Supplement Sections B and D).
+
+Public external expression cohorts showed materially weaker correlations than reported. In the colorectal microarray cohort (GSE39582), all 585 deposited samples yielded ρ = −0.09, P = .030, compared with the printed −0.22. In an exploratory analysis conceived after registration, excluding non-tumour mucosa to retain only primary colorectal tumours reduced this correlation nearly to zero (ρ = −0.02, P = .709; Supplement Section D). The public lung RNA-sequencing cohort (GSE81089) likewise yielded a weaker, non-significant correlation (ρ = −0.11, P = .111, vs. printed −0.19). Complete sample flows and concordance records appear in Supplement Sections B and D.
+
+4 Results
+
+4.1 Does Tumour Purity Explain the Within-Cancer Immune Pattern?
+
+Within TCGA solid cancers, higher expression-based stemness still accompanies lower inferred effector-lymphocyte enrichment after adjusting for pathology-estimated tumour purity (Figure 1, left). In bulk RNA-sequencing, infiltrating immune cells lower tumour purity and can dilute cancer-cell transcripts even without biological immune suppression. Miranda et al. (2019) acknowledged this dilution risk (p. 9026) and checked pan-cancer consensus purity, which incorporates RNA expression. To test purity independently of expression, we partialled out histology-based immunohistochemistry purity (Aran et al., 2015) within each cancer on matched patients (n = 8,353 of 8,381 eligible tumours).
+
+Figure 1: Within-cancer associations of tumour stemness with lymphocyte enrichment (left) and overall survival (right) across 21 TCGA solid cancers.
+
+Note. Left: within-cancer Spearman correlations between stemness and the xCell effector-lymphocyte signature before (open circles) and after (filled circles) partialling out pathology tumour purity on matched tumours (n = 8,353). Right: per-cancer Cox log hazard ratios per stemness SD with 95% Wald intervals (n = 8,314), adjusted for age and consensus purity; filled circles mark the 10 Benjamini–Hochberg discoveries (q < .05). Cancer types are ordered by Cox log hazard ratio.
+
+Before purity adjustment, 18 of 21 cancers show negative correlations and 11 reach Benjamini–Hochberg significance (q < .05). After partialling out pathology purity ranks on identical tumours, negative signs hold in the same number of cancers and Benjamini–Hochberg discoveries increase to 12, as papillary renal cell carcinoma crosses the false-discovery threshold (r = −0.15, q = .018). Adjusting instead for consensus purity on the same matched cohort yields 20 negative correlations and the same 12 discoveries (Supplement Section C). Across cancer medians, stemness and immune enrichment show no clear relationship (ρ = 0.04, P = .862), reproducing the original null finding on p. 9023.
+
+These estimates argue against simple pathology-purity dilution as the sole explanation of the bulk TCGA pattern. Still, purity conditioning alters the marginal contrast and can absorb genuine immune variation. Bulk scores also cannot separate malignant-cell stemness from microenvironmental composition or spatial exclusion, and unavailable histology datasets leave external T-cell staining corroboration untested.
+
+4.2 How Broad Is the Survival Association Across Cancers?
+
+Higher stemness predicts worse pooled overall survival across TCGA cancers, yet within-cancer adverse discoveries fall just short of a strict majority (Figure 1, right). In the pan-cancer Cox model stratified by cancer type, the reproduced estimate matches print closely (log HR = 0.23, SE = 0.03, n = 8,314, vs. printed 0.23 ± 0.03; Supplement Section B).
+
+Across the 21 separate within-cancer Cox models adjusting for age and consensus purity (n = 8,314), stemness reaches nominal adverse significance (P < .05) in 10 cancers. That count sits one cancer below the strict majority of at least 11 of 21 stated by Miranda et al. (2019, p. 9021), with endometrial carcinoma falling just above threshold (P = .063). Applying Benjamini–Hochberg adjustment across all 21 models preserves those exact 10 adverse discoveries and 0 protective discoveries (Supplement Section C). Substituting the independent gene-annotation reconstruction yields identical discovery counts (Supplement Section D). The shortfall below a majority thus arises in the per-cancer fits themselves rather than from multiplicity control.
+
+Two design limits further qualify survival inference. First, Schoenfeld-residual tests flag proportional-hazards violations for stemness in 7 individual cancers and in the pooled stratified model (Supplement Section C), consistent with the authors’ note on p. 9028 that violations were inspected without refitting. Second, TCGA clinical files omit biopsy-collection timestamps for metastatic melanoma, preventing delayed-entry realignment of diagnosis-based risk sets.
+
+Across cancer types, 6 cancers have unreached Kaplan–Meier median survival. Miranda et al. (2019) assigned those six cancers a tied top rank (Figure 1B, p. 9021). Replacing that tie with exact minimum and maximum Spearman correlations across every ordering allowed by observed follow-up (n = 8,334) preserves a negative relationship throughout: feasible correlations span ρ = −0.65 to −0.51, and even the least negative ordering remains nominally significant (P = .017; Supplement Section C).
+
+4.3 Does the Heterogeneity Association Depend on Measurement and Purity Modelling?
+
+Patient-level heterogeneity slopes withstand flexible purity adjustment, whereas switching between the two DNA clone callers in Andor et al. (2016) weakens the clonal-count findings. Miranda et al. (2019) adjusted both heterogeneity models using one shared linear purity term across cancer sites (p. 9023). Replacing that term with cancer-specific natural cubic purity splines leaves both patient-level stemness slopes essentially unchanged. The EXPANDS slope moves from +0.300 to +0.284 clones per stemness SD (n = 945 across 11 cancers). Likewise, the Thorsson heterogeneity slope moves from +0.0240 to +0.0247 score units per stemness SD (n = 7,524 across 21 cancers; full intervals in Supplement Section C).
+
+Measurement choice has a much larger impact than purity modelling. Andor et al. (2016) reported clone counts from two callers, EXPANDS and PyClone, and Miranda et al. (2019) did not name which caller they used, though their plotted range matches EXPANDS. Restricting both verified callers to identical matched patients (n = 888 across 11 cancers; Table 2) halves the patient-level adjusted slope under PyClone, leaving its lower 95% confidence bound just above zero. More consequentially, the across-cancer rank correlation drops from a strong positive association under EXPANDS to a weak, uncertain correlation under PyClone (Table 2). Neither caller has ground-truth clonal validation in these cohorts, and historical site membership (including the printed 20-versus-21 cancer count in Miranda et al. (2019)’s Thorsson caption versus text) cannot be recovered.
+
+4.4 What Supports the Proposed Immune Mechanism?
+
+To argue for a cell-intrinsic suppressive mechanism, Miranda et al. (2019) linked stemness to lower bulk ERV expression, lower cell-line and single-cell type I IFN signalling, and higher expression of named immunosuppressive genes (pp. 9024–9027). Our checks confirm the bulk ERV direction and a reduced tissue-adjusted cell-line IFN slope, while showing opposing within-group gene directions.
+
+First, for bulk TCGA ERVs in Figure 5D (p. 9024), the original authors cited an unsigned partial redundancy analysis permutation test (P < 0.001) as evidence of pervasive negative association. That test cannot logically establish direction because Euclidean partial redundancy analysis and its permutation F statistic are strictly invariant to reversing the sign of any ERV column. Re-estimating signed partial slopes on identical matched tumours (n = 4,787, adjusting for cancer site and immune signature across the 33 variance-filtered loci from 66 screened ERVs) confirms that the negative direction nevertheless holds decisively (Figure 2). Exactly 32 of 33 slopes are negative, with only ERVK3-1 slightly positive (+0.012). Using family-wide 95% Bonferroni HC3 intervals (Long & Ervin, 2000) across all 66 screened loci, at least 30 loci are strictly negative simultaneously, with bounds ranging from 30 to 33 (Supplement Section C).
+
+Figure 2: Signed partial slopes of stemness on 33 variance-filtered endogenous retrovirus loci in bulk TCGA tumours.
+
+Note. Locus-specific linear slopes of log2(RPM + 1) endogenous retrovirus expression per stemness SD on matched TCGA tumours (n = 4,787), adjusted for cancer site and immune signature. Bars show simultaneous 95% heteroscedasticity-consistent (HC3) intervals with Bonferroni correction across all 66 screened loci; filled circles mark the 30 loci whose upper bounds lie strictly below zero.
+
+Second, for cell-intrinsic type I IFN signalling, Miranda et al. (2019) adjusted for tissue of origin and excluded haematopoietic lineages in separate CCLE models (p. 9025). Combining both restrictions on the same 797 non-haematopoietic lines across 19 tissues reduces the inverse IFN slope by 44%, yet the slope remains clearly negative (Table 2). However, unavailable patient codes and cell-type annotations preclude reproducing the lung single-cell IFN correlations in Figure 6B. Exploratory diagnostics further show that CCLE expressed ERV counts depend on an unspecified expression cutoff while feature-row tie ordering shifts individual CCLE P values (Supplement Sections B and D).
+
+Table 2: Matched comparisons where alternative clone measurement or tissue adjustment shifts the estimated association.
+
+Comparison (matched cohort and unit)
+
+Reference model
+
+Alternative model
+
+Shift (alt. − ref.)
+
+Intratumoural heterogeneity patient slope: EXPANDS vs. PyClone (n = 888 patients across 11 cancers; clones per stemness SD)
+
+EXPANDS: +0.330 [0.106, 0.554], P = .004
+
+PyClone: +0.167 [0.004, 0.331], P = .045
+
+−0.163
+
+Intratumoural heterogeneity cancer-median correlation: EXPANDS vs. PyClone (11 cancers from n = 888 patients; Spearman ρ)
+
+EXPANDS: +0.737, P = .010
+
+PyClone: +0.313, P = .349
+
+−0.424
+
+Cell-line type I interferon slope: unadjusted vs. tissue-adjusted (n = 797 non-haematopoietic lines across 19 tissues; IFN SD per stemness SD)
+
+Unadjusted: −0.220 [−0.288, −0.151], P < .001
+
+Tissue-adjusted: −0.124 [−0.198, −0.049], P = .001
+
++0.096
+
+Note. Each row compares two specifications on identical observations, with two-sided P values and 95% t intervals for slopes. Clone-count slopes adjust for cancer site and consensus purity across matched TCGA patients; across-cancer rank correlations pair site medians. Interferon slopes compare unadjusted and 19-tissue fixed-effects models across non-haematopoietic CCLE lines. Full results for all planned reanalyses appear in Supplement Section C.
+
+Third, positive pooled correlations for CD276, PVR, and TGFB1 across CCLE lines and TCGA tumours conceal opposing directions within individual tissues and cancers (Supplement Section C). In TCGA, CD276 and PVR remain broadly positive across cancer types (20 and 18 of 21 sites positive). Across the 20 CCLE tissues, however, CD276 splits evenly (10 positive and 10 negative) despite a strong pooled correlation of ρ = +0.45. Conversely, TGFB1 is broadly positive within CCLE tissues (17 of 20), yet splits 10 positive against 11 negative across TCGA cancers, including 3 cancers with Benjamini–Hochberg significant negative correlations. Pooled heatmap columns therefore blend within-lineage co-variation with between-tissue composition rather than demonstrating uniform within-group positivity.
+
+5 Discussion
+
+Expression-based stemness is best interpreted as a reproducible within-cancer marker of reduced effector-lymphocyte enrichment in bulk solid tumours, rather than established proof that stem-like cancer cells actively exclude T cells across malignancies. Because the negative within-cancer immune correlation persists and gains one discovery after partialling out pathology-estimated tumour purity, simple dilution by non-malignant stroma is unlikely to be its sole source. Its absence across cancer-type medians further indicates variation among tumours within an organ site rather than fixed tissue differences. Nevertheless, bulk transcriptomes cannot separate malignant-cell dedifferentiation from microenvironmental composition or spatial exclusion. Unavailable histology records and weaker public colorectal and lung expression correlations also narrow external confirmation.
+
+The proposed mechanistic cascade linking stemness to ERV silencing, intrinsic type I IFN repression, checkpoint up-regulation, and clonal diversification remains unresolved by observational bulk and cell-line data. Our directional correction resolves an inferential gap in Figure 5D by confirming negative locus-level ERV slopes in bulk TCGA tumours, and non-haematopoietic cell lines retain a reduced inverse IFN slope after tissue adjustment. Yet bulk tissue cannot show whether ERV transcripts originate in malignant cells or mediate IFN repression, an uncertainty Miranda et al. (2019) acknowledged requires experimental testing (p. 9027). Opposing within-group directions for CD276 in CCLE and TGFB1 in TCGA further show that pooled correlations overstate lineage consistency, and mRNA abundance does not establish protein-level immunosuppression. Likewise, PyClone attenuation shows that inferred across-cancer heterogeneity depends on the clone caller. Prior TCGA corroboration using an independent signature (Z. Zhang et al., 2022) shares the same observational cohorts and cannot resolve these mechanistic or measurement boundaries.
+
+Both studies carry clear limitations. In Miranda et al. (2019), privately supplied IHC and single-cell data prevent verifying nearly one-third of focal reported statistics, proportional-hazards violations and missing metastatic biopsy dates complicate survival modelling, and absent scripts leave preprocessing choices unrecorded despite measurable effects on P values and cross-cancer ranks. In turn, our reproduction uses modern TCGA reprocessing rather than historical downloads, retains common-slope linear models for heterogeneity and tissue-adjusted cell lines, leaves time-varying hazards and clinical staging untested, and relies solely on open observational data without experimental perturbation.
+
+5.1 Social Impact and Responsibility
+
+Clinicians and translational researchers reading Miranda et al. (2019) might treat a bulk stemness score as a pan-cancer prognostic biomarker or prioritise differentiation therapies and targets such as CD276, PVR, or TGF-β to sensitise immunologically cold tumours to checkpoint blockade. Our evidence clarifies two practical limits. First, adverse survival associations reach significance in just under half of individual solid cancers without tested incremental value beyond stage or grade. Second, transcriptional correlations in bulk tumours or cell lines do not establish protein-level immune suppression or causal therapeutic targets, especially where within-tissue gene associations diverge and histological staining validation cannot be independently audited.
+
+Because automated AI models planned, executed, audited, and drafted this reproduction, readers should also weigh the risks of automated scientific evaluation. Over-trusting algorithmic judgements can turn bounded uncertainty into false certainty. Equally, misreading partial open-data reproduction—arising here from privately contributed cohorts, evolving reference databases, and unreleased scripts—as evidence of misconduct would inflict unwarranted reputational harm on the original authors. Automated workflows remain bounded by released files, frozen decision rules, and the absence of experimental domain judgement. Independent human scholarly review and explicit sign-off therefore remain essential before relying on these findings for publication or clinical translation.
+
+Statements
+
+Transparency Statement
+
+This robustness reproduction of Miranda et al. (2019) follows the StaRT reporting guidance. Original article materials and supporting workbooks are published under the PNAS release (DOI: 10.1073/pnas.1818210116; BioStudies accession S-EPMC6500180), and open molecular and clinical datasets were obtained from public TCGA, GEO (GSE39582, GSE81089, GSE30652), CCLE, and ArrayExpress (E-MTAB-6149) archives; privately contributed histology and single-cell crosswalks could not be accessed. Complete sample-flow accounting and value-by-value concordance appear in Supplement Section B.
+
+Protocol Registration
+
+The analysis plan was registered prior to opening the raw data on 2026-12-16 under Git tag miranda-2019-pnas-tier1-lock (published release: https://github.com/LukasWallrich/ai-robustness-reproductions/releases/tag/miranda-2019-pnas-tier1-lock; see Supplement Section A for plan and checks digests and confirmation of zero amendments).
+
+AI Authorship and Author Contributions (CRediT)
+
+Automated AI models planned, executed, audited, and drafted this article under a multi-model workflow; Supplement Section F documents every model, provider, effort setting, and CRediT role. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+
+Conflicts of Interest and Connection to Original Authors
+
+[[HUMAN SIGN-OFF: competing interests of the human sponsor/operator, any connection to the original authors, and any contact with them.]]
+
+Funding
+
+[[HUMAN SIGN-OFF: funding sources or compute sponsorship, or none.]]
+
+Data, Code and Reproducibility
+
+Code, the registered plan, saved results, and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. Original study materials are available at https://doi.org/10.1073/pnas.1818210116 and https://www.ebi.ac.uk/biostudies/studies/S-EPMC6500180. The study README specifies the pinned runtimes and commands to restore the environment, verify checksums, and reproduce every result.
+
+File-Drawer Statement
+
+Every registered reanalysis and every post-registration diagnostic is reported regardless of outcome; development runs are preserved in the repository history and provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+
+References
+
+Andor, N., Graham, T. A., Jansen, M., Xia, L. C., Aktipis, C. A., Petritsch, C., Ji, H. P., & Maley, C. C. (2016). Pan-cancer analysis of the extent and consequences of intratumor heterogeneity. Nature Medicine, 22(1), 105–113. https://doi.org/10.1038/nm.3984
+
+Aran, D., Hu, Z., & Butte, A. J. (2017). xCell: Digitally portraying the tissue cellular heterogeneity landscape. Genome Biology, 18(1), 220. https://doi.org/10.1186/s13059-017-1349-1
+
+Aran, D., Sirota, M., & Butte, A. J. (2015). Systematic pan-cancer analysis of tumour purity. Nature Communications, 6(1), 8971. https://doi.org/10.1038/ncomms9971
+
+Barretina, J., Caponigro, G., Stransky, N., Venkatesan, K., Margolin, A. A., Kim, S., Wilson, C. J., Lehár, J., Kryukov, G. V., Sonkin, D., Reddy, A., Liu, M., Murray, L., Berger, M. F., Monahan, J. E., Morais, P., Meltzer, J., Korejwa, A., Jané-Valbuena, J., … Garraway, L. A. (2012). The Cancer Cell Line Encyclopedia enables predictive modelling of anticancer drug sensitivity. Nature, 483(7391), 603–607. https://doi.org/10.1038/nature11003
+
+Becht, E., Giraldo, N. A., Lacroix, L., Buttard, B., Elarouci, N., Petitprez, F., Selves, J., Laurent-Puig, P., Sautès-Fridman, C., Fridman, W. H., & Reyniès, A. de. (2016). Estimating the population abundance of tissue-infiltrating immune and stromal cell populations using gene expression. Genome Biology, 17(1), 218. https://doi.org/10.1186/s13059-016-1070-5
+
+Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B: Statistical Methodology, 57(1), 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+
+Hänzelmann, S., Castelo, R., & Guinney, J. (2013). GSVA: Gene set variation analysis for microarray and RNA-Seq data. BMC Bioinformatics, 14(1), 7. https://doi.org/10.1186/1471-2105-14-7
+
+Lambrechts, D., Wauters, E., Boeckx, B., Aibar, S., Nittner, D., Burton, O., Bassez, A., Decaluwé, H., Pircher, A., Van den Eynde, K., Weynand, B., Verbeken, E., De Leyn, P., Liston, A., Vansteenkiste, J., Carmeliet, P., Aerts, S., & Thienpont, B. (2018). Phenotype molding of stromal cells in the lung tumor microenvironment. Nature Medicine, 24(8), 1277–1289. https://doi.org/10.1038/s41591-018-0096-5
+
+Liu, J., Lichtenberg, T., Hoadley, K. A., Poisson, L. M., Lazar, A. J., Cherniack, A. D., Kovatich, A. J., Benz, C. C., Levine, D. A., Lee, A. V., Omberg, L., Wolf, D. M., Shriver, C. D., Thorsson, V., Caesar-Johnson, S. J., Demchok, J. A., Felau, I., Kasapi, M., Ferguson, M. L., … Hu, H. (2018). An integrated TCGA pan-cancer clinical data resource to drive high-quality survival outcome analytics. Cell, 173(2), 400–416.e11. https://doi.org/10.1016/j.cell.2018.02.052
+
+Long, J. S., & Ervin, L. H. (2000). Using heteroscedasticity consistent standard errors in the linear regression model. The American Statistician, 54(3), 217–224. https://doi.org/10.1080/00031305.2000.10474549
+
+Mezheyeuski, A., Bergsland, C. H., Backman, M., Djureinovic, D., Sjöblom, T., Bruun, J., & Micke, P. (2018). Multispectral imaging for quantitative and compartment-specific immune infiltrates reveals distinct immune profiles that classify lung cancer patients. The Journal of Pathology, 244(4), 421–431. https://doi.org/10.1002/path.5026
+
+Miranda, A., Hamilton, P. T., Zhang, A. W., Pattnaik, S., Becht, E., Mezheyeuski, A., Bruun, J., Micke, P., Reynies, A. de, & Nelson, B. H. (2019). Cancer stemness, intratumoral heterogeneity, and immune response across cancers. Proceedings of the National Academy of Sciences, 116(18), 9020–9029. https://doi.org/10.1073/pnas.1818210116
+
+Nazor, K. L., Altun, G., Lynch, C., Tran, H., Harness, J. V., Slavin, I., Garitaonandia, I., Müller, F.-J., Wang, Y.-C., Boscolo, F. S., Fakunle, E., Dumevska, B., Lee, S., Park, H. S., Olee, T., D’Lima, D. D., Semechkin, R., Parast, M. M., Galat, V., … Laurent, L. C. (2012). Recurrent variations in DNA methylation in human pluripotent stem cells and their differentiated derivatives. Cell Stem Cell, 10(5), 620–634. https://doi.org/10.1016/j.stem.2012.02.013
+
+Palmer, N. P., Schmid, P. R., Berger, B., & Kohane, I. S. (2012). A gene expression profile of stem cell pluripotentiality and differentiation is conserved across diverse solid and hematopoietic cancers. Genome Biology, 13(8), R71. https://doi.org/10.1186/gb-2012-13-8-r71
+
+Rooney, M. S., Shukla, S. A., Wu, C. J., Getz, G., & Hacohen, N. (2015). Molecular and genetic properties of tumors associated with local immune cytolytic activity. Cell, 160(1-2), 48–61. https://doi.org/10.1016/j.cell.2014.12.033
+
+Thorsson, V., Gibbs, D. L., Brown, S. D., Wolf, D., Bortone, D. S., Ou Yang, T.-H., Porta-Pardo, E., Gao, G. F., Plaisier, C. L., Eddy, J. A., Ziv, E., Culhane, A. C., Paull, E. O., Sivakumar, I. K. A., Gentles, A. J., Malhotra, R., Farshidfar, F., Colaprico, A., Parker, J. S., … Shmulevich, I. (2018). The immune landscape of cancer. Immunity, 48(4), 812–830.e14. https://doi.org/10.1016/j.immuni.2018.03.023
+
+Zhang, A. W., McPherson, A., Milne, K., Kroeger, D. R., Hamilton, P. T., Miranda, A., Funnell, T., Little, N., Souza, C. P. E. de, Laan, S., LeDoux, S., Cochrane, D. R., Lim, J. L. P., Yang, W., Roth, A., Smith, M. A., Ho, J., Tse, K., Zeng, T., … Shah, S. P. (2018). Interfaces of malignant and immunologic clonal dynamics in ovarian cancer. Cell, 173(7), 1755–1769.e22. https://doi.org/10.1016/j.cell.2018.03.073
+
+Zhang, Z., Wang, Z.-X., Chen, Y.-X., Wu, H.-X., Yin, L., Zhao, Q., Luo, H.-Y., Zeng, Z.-L., Qiu, M.-Z., & Xu, R.-H. (2022). Integrated analysis of single-cell and bulk RNA sequencing data reveals a pan-cancer stemness signature predicting immunotherapy response. Genome Medicine, 14(1), 45. https://doi.org/10.1186/s13073-022-01050-w
