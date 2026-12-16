@@ -4,6 +4,8 @@ The pipeline uses a Methods-based R recode (`original_lang: none`, `original_cod
 
 The lock includes the Methods packages TCGAbiolinks, GSVA, xCell, biomaRt, survival, lme4, ReactomePA, limma, genefilter, and vegan. GEOquery, readxl, openxlsx, and data.table cover source access and rectangular data. BiocParallel, matrixStats, sandwich, clubSandwich, boot, and metafor support the analysis runtime and possible robustness work. Circos is an independent plotting program mentioned in the appendix. The current lock covers the R analysis runtime. No analysis or plotting backend outside R is needed for the intake checks.
 
+Tier 1 check T1-06 uses org.Hs.eg.db 3.23.1 from Bioconductor 3.23 for offline mapping from Entrez IDs to official human gene symbols. This uses the pinned AnnotationDbi 1.74.0.
+
 ## Host prerequisites
 
 - Ubuntu 24.04.4 LTS x86_64 with glibc 2.39 and R 4.6.1 at `/usr/bin/R` and `/usr/bin/Rscript`.
@@ -24,8 +26,8 @@ R_LIBS= R_LIBS_SITE=NULL R_LIBS_USER="$PWD/env/renv/library" Rscript --vanilla
 R_LIBS= R_LIBS_SITE=NULL R_LIBS_USER="$PWD/env/renv/library" Rscript --vanilla env/verify.R
 ```
 
-The check compares installed versions and loads every namespace in the main and child processes. It exercises BiocParallel with an identity function and xCell's GitHub-only raw-enrichment function with two synthetic columns and 5,000 synthetic feature identifiers, the minimum the helper accepts.
+The check compares installed versions and loads every namespace in the main and child processes. Both processes check the org.Hs.eg.db Entrez-to-symbol mapping with a one-row annotation fixture. The main process also exercises BiocParallel with an identity function and xCell's GitHub-only raw-enrichment function with two synthetic columns and 5,000 synthetic feature identifiers, the minimum the helper accepts.
 
 ## Verification on the reference host
 
-On 15 December 2026, a cache-disabled restore started with an empty study library and installed 210 packages after bootstrap in 3,600 seconds. A follow-up run of plain `make restore` reported that both libraries matched their lockfiles. All 216 pinned namespaces loaded at their pinned versions in both R processes. The two synthetic helper checks passed. R reported two namespace import replacement warnings from SummarizedExperiment and HDF5Array and an S3 registration message from clubSandwich.
+On 16 December 2026, `make restore` started with an empty analysis library and temporary renv root, with the renv cache disabled. The report library was already synchronized. The analysis restore installed 211 packages after bootstrap in 590 seconds. All 217 pinned namespaces loaded at their pinned versions in both R processes. The annotation fixture passed in both processes, and the BiocParallel and xCell checks passed in the main process. R reported two namespace import replacement warnings from SummarizedExperiment and HDF5Array and an S3 registration message from clubSandwich.

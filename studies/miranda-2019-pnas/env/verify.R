@@ -19,8 +19,14 @@ for (i in seq_len(nrow(packages))) {
   loadNamespace(name, lib.loc = c(library_dir, .Library))
 }
 
+# Check the offline annotation with a fixed public identifier, independent of study inputs.
+annotation <- suppressMessages(AnnotationDbi::select(
+  org.Hs.eg.db::org.Hs.eg.db, keys = "7157", columns = "SYMBOL", keytype = "ENTREZID"
+))
+stopifnot(identical(annotation$ENTREZID, "7157"), identical(annotation$SYMBOL, "TP53"))
+
 if ("--child" %in% commandArgs(trailingOnly = TRUE)) {
-  cat("Verified", nrow(packages), "pinned imports in the child R process.\n")
+  cat("Verified", nrow(packages), "pinned imports and the annotation fixture in the child R process.\n")
   quit(save = "no")
 }
 
