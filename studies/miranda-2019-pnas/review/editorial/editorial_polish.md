@@ -130,4 +130,41 @@ Dashboard after polish: 0 hard failures; mean sentence length 21.3 words (was 22
 | 7 | Conditional qualifier — Across-cancer immune medians | Removed from main text; Supplement Section D now carries the primary full-cohort value (ρ = 0.04, P = .863), kept separate from the matched analysis, framed as near zero with wide uncertainty and not evidence of absence, pointing to the T2-01 jackknife interval in Table S20 | Condition satisfied (Supplement route) |
 | 8 | Conditional qualifier — Retrospective diagnostics and observational scope | §3 ¶2 ("Retrospective diagnostics …" at first mention; no causal attribution of historical-vs-current differences), §3 ¶3 ("exploratory analysis conceived after registration"); §4.1/§5 observational boundaries; Methods ¶2 author caveats with page locators; all `[[HUMAN SIGN-OFF: …]]` placeholders untouched | Intact |
 
+## Section 3 — Post-6D micro-fix (Fable)
+
+Scope: the four items in `review/editorial/final_gate.md` (`GATE: MICRO-FIX (4 items)`), all in `manuscript/manuscript.qmd`. No other prose, no `analysis/`, `results/` (beyond the verification tools' own outputs), `protocol/`, or packaging files were touched. Inline R expressions: 106 before and after; no hand-typed empirical digits were added.
+
+### 3.1 Targeted edits
+
+| # | Location | Before | After | Ledger |
+|---|---|---|---|---|
+| 1 | Abstract | "… so dilution of cancer transcripts by non-malignant tissue **cannot be** its sole source." | "… **is unlikely to be** its sole source." Now matches §4.1 ("argue against … as the sole explanation") and §5 ("unlikely to be its sole source"). | #2 |
+| 2 | §3 ¶2 | "For the remaining `r repro_count("computable", …)` values, both reconstructions recover …" / "Fewer than half match the printed numbers exactly (42 of 92; Supplement Section B)." | "Both reconstructions recover …" / "In the primary reconstruction, fewer than half of the `r repro_count("computable", …)` computable values match the printed numbers exactly (42 of 92; Supplement Section B)." The 92 denominator and the 42-of-92 bound are now attached to the primary reconstruction alone; the recode's 42 of 91 stays in Table S7. Both bindings retained. | #1 |
+| 3 | §3 ¶2 | "… show that gene annotation, feature ordering, and the CCLE ERV expression cutoff shift …" | "… show that exchanging TCGA scores, reordering CCLE features, and varying the CCLE ERV cutoff shift …" Annotation is no longer presented as a separate effect (T2-01 exchanged complete score vectors; Table S19). "Retrospective diagnostics" label kept at first mention. | #8 |
+| 4 | §4.2 ¶1 | "… yet adverse within-cancer associations fall just short of a strict majority …" | "… yet **significant** adverse within-cancer associations fall just short of a strict majority …" Consistent with 16 of 21 adverse point estimates (Figure 1, Table S12) and 10 of 21 significant nominally and after BH (Table S11, ¶2). | #3 |
+
+### 3.2 Main-text word counts (rendered HTML, whitespace words, `audit_prose.py`)
+
+| Section | Post-6C | Post-micro-fix | Delta |
+|---|---:|---:|---:|
+| Preamble | 41 | 41 | 0 |
+| Abstract | 213 | 215 | +2 |
+| 1 Introduction | 228 | 228 | 0 |
+| 2 Original Study and Registered Robustness Plan (incl. Table 1) | 611 | 611 | 0 |
+| 3 Computational Reproduction | 300 | 306 | +6 |
+| 4 Results (incl. Figures 1–2, Table 2) | 1,467 | 1,468 | +1 |
+| 5 Discussion (incl. Social Impact and Responsibility) | 541 | 541 | 0 |
+| **Methods + Computational Reproduction** | **911** | **917** | **+6** |
+| **Total main text** | **3,418** | **3,427** | **+9** |
+
+Longest paragraph unchanged at 161 words; 0 paragraphs over 175 words.
+
+### 3.3 Verification
+
+- `verify_render.py --study .`: "Verified 6 output(s) and 416 manuscript numeric tokens" (HTML, PDF, DOCX, supplement HTML/PDF, merged PDF); `results/render_receipt.json` refreshed with `pass: true`.
+- `audit_prose.py … --out results/prose_audit.json`: `pass: true`, 0 hard failures, the same 3 soft advisories as Section 2.1 ("colorectal" spelling; two dense numeric paragraphs in §4.4).
+- `verdict_engine.py verdicts --study . --check`: exit 0, "Computed verdicts for miranda-2019-pnas"; `results/verdicts.json` unchanged.
+- Rendered-text check: all four replacement strings appear once in `manuscript/rendered/manuscript.html`; "cannot be its sole source" and "For the remaining" no longer appear.
+- Changed pages (page-wise `pdftotext` comparison against the pre-edit PDF): manuscript pp. 1, 3 and 4 only; no supplement page text changed (47 pages compared). Pages 1–4 rasterised at 60 dpi in a session temp folder and inspected: Abstract, §3 and §4.2 reflow within their pages, Figure 1 and its note are intact, no clipped or overlapping exhibits, no numeral opens a sentence. Temporary PNGs and PDF copies deleted.
+
 STATUS: ok
