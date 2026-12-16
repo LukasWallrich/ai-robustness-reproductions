@@ -1,0 +1,127 @@
+{
+  "legs": {
+    "T1-01-C1": {
+      "cells": {
+        "ihc_partial": "holds"
+      },
+      "rationale": "All cancer sites passed the sample-size and full-rank residualization gates with no failed positions, so failed-site bounds coincide. Both the pathology-purity-matched marginal anchor and the pathology-purity-adjusted partial Spearman alternative retain a negative Benjamini-Hochberg discovery majority across the TCGA cancer types, satisfying the locked holds criterion."
+    },
+    "T1-03-C2": {
+      "cells": {
+        "andor_site_medians": "weakened_uncertain",
+        "andor_adjusted_slope": "holds"
+      },
+      "rationale": "Both caller mappings were verified against companion clone-size sheets on the shared participant intersection. For across-cancer site medians, the paired EXPANDS anchor shows a nominally significant positive rank correlation while paired PyClone stays positive without reaching the nominal threshold, giving weakened_uncertain. For the site- and purity-adjusted patient slope, both paired EXPANDS and paired PyClone are positive and nominally significant, giving holds. Under all-cell logic, the leg takes the weaker label weakened_uncertain."
+    },
+    "T1-04-C3": {
+      "cells": {
+        "median_order_bounds": "holds"
+      },
+      "rationale": "All cancer types passed Kaplan-Meier and dynamic-programming witness verification under the observed follow-up censoring constraints. The least negative feasible completion across unreached medians remains negative with a nominal two-sided probability below the alpha threshold, satisfying the locked holds criterion."
+    },
+    "T1-05-C3": {
+      "cells": {
+        "adverse_majority": "weakened_uncertain",
+        "zero_protective": "holds"
+      },
+      "rationale": "All per-cancer Efron Cox models converged without warnings and with finite positive standard errors. Under Benjamini-Hochberg adjustment across the full cancer family, adverse discoveries remain below the locked strict-majority threshold (matching the nominal rerun anchor, which also falls just short of a strict majority and is preserved as a reproduction finding), giving weakened_uncertain for adverse_majority. Zero protective discoveries occur under Benjamini-Hochberg (and nominally), giving holds for zero_protective. Under all-cell logic, the leg takes weakened_uncertain."
+    },
+    "T1-07-C4": {
+      "cells": {
+        "erv_negative_breadth": "holds"
+      },
+      "rationale": "All specimen-matching, screening, leverage, residualization-equivalence, and permutation gates passed. The simultaneous lower bound on the count of strictly negative locus slopes under family-wide Bonferroni HC3 intervals exceeds half of the retained variance-filtered loci, confirming widespread negative directionality under the locked holds rule."
+    },
+    "T1-08-C4": {
+      "cells": {
+        "ccle_cd276": "indeterminate",
+        "ccle_pvr": "indeterminate",
+        "ccle_tgfb1": "indeterminate",
+        "tcga_cd276": "indeterminate",
+        "tcga_pvr": "indeterminate",
+        "tcga_tgfb1": "indeterminate"
+      },
+      "rationale": "All six focal gene-dataset cells have positive pooled rank correlations and complete within-group estimability, but every gene exhibits mixed positive and negative within-group correlation signs across eligible CCLE tissues and TCGA cancer types. Under the locked uniformity rule, mixed within-group signs route all six cells to indeterminate while preserving the full gene-by-group profiles."
+    }
+  },
+  "claims": {
+    "C1": {
+      "takeaway": "Within TCGA solid cancers, higher expression-based stemness consistently accompanies lower xCell effector-lymphocyte enrichment even after accounting for pathology-measured tumour purity, but the claim remains untested by core rules because purity conditioning alters the marginal contrast and the privately supplied colorectal, lung, and ovarian IHC datasets are unavailable.",
+      "limits": [
+        "Author-provided IHC measurements and patient crosswalks for the colorectal, lung, and multi-site ovarian cohorts are unavailable, leaving direct staining corroboration irreproducible.",
+        "Bulk TCGA expression signatures cannot separate malignant-cell stemness from microenvironmental composition or demonstrate spatial immune exclusion or antitumour cytotoxicity.",
+        "Public colorectal and lung expression cohorts show weaker negative correlations than printed and are sensitive to including non-tumour colorectal mucosa."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "No prior direct reproduction or correction was identified; Zhang et al. (2022) reported directional TCGA corroboration using a distinct stemness signature (Stem.Sig)."
+    },
+    "C2": {
+      "takeaway": "Higher TCGA stemness remains positively associated with patient-level EXPANDS clone counts and Thorsson ITH scores after allowing flexible site-specific nonlinear purity gradients, though across-cancer median concordance weakens under the alternative PyClone caller and historical membership and causal diversity remain unresolved.",
+      "limits": [
+        "Across-cancer median associations have no same-estimand core robustness check, and historical author site and patient membership (including the text-versus-caption Thorsson site discrepancy) cannot be recovered.",
+        "Switching the inferred Andor clone caller from EXPANDS to PyClone on identical participants attenuates both associations and removes nominal significance for the across-cancer median correlation.",
+        "Linear OLS retains a common stemness slope across cancer types and does not model the Thorsson zero-mass floor or validate inferred DNA metrics against true clonal diversity."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": "No prior direct reproduction or correction was identified; Zhang et al. (2022) reported directional TCGA corroboration of ITH associations using a distinct stemness signature (Stem.Sig)."
+    },
+    "C3": {
+      "takeaway": "Higher stemness predicts worse overall survival across TCGA cancers robustly to unreached-median rank ordering and produces zero protective within-cancer discoveries, but adverse within-cancer Cox discoveries fall just short of a strict majority both nominally and after Benjamini-Hochberg adjustment, leaving the prognostic-breadth claim qualified.",
+      "limits": [
+        "Linked specimen acquisition timestamps for metastatic melanoma samples are unavailable, preventing realignment of diagnosis-based risk sets to metastatic sampling.",
+        "Proportional-hazards diagnostics indicate time-varying effects in several sites and in the pooled stratified model, and neither pooled Cox robustness nor unobserved survival tails were tested by a core check.",
+        "Within-cancer molecular subtype confounding and independent clinical prognostic discrimination beyond stage and grade remain untested."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    },
+    "C4": {
+      "takeaway": "Higher stemness accompanies lower type I IFN pathway scores in non-haematopoietic CCLE cell lines even with tissue fixed effects and strongly negative locus-level ERV slopes in bulk TCGA tumours, but the overall cell-intrinsic and immunosuppressive-gene claim is qualified by unavailable single-cell patient annotations, unresolved CCLE ERV filtering, and heterogeneous within-group gene profiles.",
+      "limits": [
+        "Author-provided cell-type annotations and anonymized patient codes for the Lambrechts lung single-cell cohort are unavailable, leaving the malignant-cell IFN correlations irreproducible.",
+        "Within-group expression profiles for CD276, PVR, and TGFB1 across CCLE tissues and TCGA cancer types show mixed signs rather than uniform within-lineage concordance, and mRNA correlations do not establish protein abundance or functional immunosuppression.",
+        "CCLE ERV expression eligibility thresholds and the conflicting ERVK13-1 versus ERVK13-5 naming remain unresolved, and bulk RNA associations cannot identify malignant-cell ERV origin or ERV-to-IFN mediation."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null
+    }
+  },
+  "choices": {
+    "B1": {
+      "position": "Equally defensible",
+      "basis": "Marginal within-cancer rank correlations and pathology-purity-adjusted partial rank correlations target distinct contrasts: bulk dilution can confound unadjusted expression associations, yet conditioning on tumour purity can also absorb genuine immune infiltration variation in the absence of a validated cell-composition model."
+    },
+    "B2": {
+      "position": "Equally defensible",
+      "basis": "Both a common linear purity covariate and site-specific natural cubic purity splines target the same within-cancer linear stemness slope at fixed site and purity; without an established assay calibration law linking purity to ITH detection, parsimony and flexible nuisance adjustment are both defensible."
+    },
+    "B3": {
+      "position": "Equally defensible",
+      "basis": "EXPANDS and PyClone are both externally inferred DNA clone-count algorithms without ground-truth clonal validation in these TCGA cohorts, and the original Methods did not identify which caller was selected."
+    },
+    "B4": {
+      "position": "Equally defensible",
+      "basis": "Assigning unreached Kaplan-Meier medians a shared high rank reflects censoring above shorter reached medians, whereas exact censoring-constrained rank extrema explicitly represent ordering uncertainty conditional on observed follow-up without imposing a tie."
+    },
+    "B5": {
+      "position": "Equally defensible",
+      "basis": "Nominal Wald tests summarize individual cancer-type Cox fits, while Benjamini-Hochberg adjustment controls false discoveries when counting significant associations across the full cancer family; without a documented confirmatory family-wise criterion, both reporting choices are standard."
+    },
+    "B6": {
+      "position": "Equally defensible",
+      "basis": "Evaluating tissue adjustment and haematopoietic exclusion separately targets marginal non-haematopoietic association alongside all-lineage adjusted association, whereas combining tissue fixed effects with haematopoietic exclusion isolates the common within-tissue slope among solid-tumour lineages."
+    },
+    "B7": {
+      "position": "Error",
+      "basis": "Euclidean partial redundancy analysis and its permutation F statistic are strictly invariant to reversing the sign of any response column, so an unsigned multivariate permutation P value cannot establish predominantly negative locus associations; signed locus-level estimation with simultaneous bounds is required for a directional claim."
+    },
+    "B8": {
+      "position": "Equally defensible",
+      "basis": "Pooled cohort rank correlations summarize overall expression co-variation across all cell lines or tumours, whereas stratified within-group profiles separate within-lineage or within-cancer associations from between-group compositional shifts; each is defensible for its stated scope."
+    }
+  }
+}
