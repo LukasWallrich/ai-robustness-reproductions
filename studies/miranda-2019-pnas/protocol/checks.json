@@ -1,0 +1,705 @@
+{
+  "contract": "1.0",
+  "anchor_mode": "methods_recode",
+  "original_lang": "none",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Higher expression-based stemness accompanies lower inferred antitumour lymphocyte infiltration within most TCGA cancers, with T-cell staining corroboration in external cohorts.",
+      "quote": "the immune signature showed a negative association with stemness within nearly all cancers (Fig. 2B).",
+      "page": 3,
+      "logic": "The 21-cancer pattern is a negative BH discovery majority (at least 11 at q < 0.05), with sign counts reported to characterize breadth. External infiltration assays and subtype models provide corroboration.",
+      "availability": "partial",
+      "unresolved_threats": [
+        "Author-supplied colorectal CD3 counts and the 33-case expression crosswalk for Fig. 3A and lung CD4/CD8 measures and the 35-case expression crosswalk for Fig. 3B are unavailable.",
+        "The linked ovarian immune counts and sampled areas, hotspot and FCI measurements, matched expression, and site-to-patient assignments for 44 sites from 12 HGSC patients in Fig. 3C–D are unavailable.",
+        "The exact author expression and eligibility joins are unavailable. Bulk expression scores, relative leukocyte fractions and local staining do not identify pan-cancer spatial exclusion, antitumour function or the malignant-cell source of the shared expression variation."
+      ],
+      "untested_reason": "The planned matched IHC purity adjustment diagnoses compositional sensitivity and changes the marginal Fig. 2B contrast. No same-estimand core check remains and matched external IHC inputs are unavailable.",
+      "statistic_ids": [
+        "p2_tcga_n_samples",
+        "p2_tcga_n_cancer_types",
+        "p3_cibersort_lm_p",
+        "f2c_cap_subtype_padj",
+        "p4_across_immune_p",
+        "p4_subtype_lm_p",
+        "p4_purity_stemness_p",
+        "p4_crc_ihc_n",
+        "p4_crc_cd3_rho",
+        "p4_crc_cd3_p",
+        "p4_crc_immsig_cd3_rho",
+        "p4_crc_immsig_cd3_p",
+        "p4_crc_full_n",
+        "p4_crc_full_rho",
+        "p4_crc_full_p",
+        "p4_lung_ihc_n",
+        "p4_lung_tcell_rho",
+        "p4_lung_tcell_p",
+        "p4_lung_rnaseq_n",
+        "p4_lung_rnaseq_rho",
+        "p4_lung_rnaseq_p",
+        "p4_ov_n_samples",
+        "p4_ov_n_patients",
+        "p4_ov_cd3_p",
+        "p4_ov_hotspot_p",
+        "p4_ov_hotspot_n_samples",
+        "p4_ov_hotspot_n_patients",
+        "f3a_panel_crc_rho",
+        "f3a_panel_crc_p",
+        "f3a_cap_crc_p",
+        "f3a_cap_crc_n",
+        "f3b_panel_lung_rho",
+        "f3b_panel_lung_p",
+        "f3b_cap_lung_p",
+        "f3b_cap_lung_n",
+        "f3c_panel_ov_cd3_p",
+        "f3c_cap_ov_cd3_p",
+        "f3c_cap_ov_n_samples",
+        "f3c_cap_ov_n_patients",
+        "f3d_panel_ov_fci_p",
+        "f3d_cap_ov_fci_p",
+        "f3d_cap_ov_n_samples",
+        "f3d_cap_ov_n_patients",
+        "f2b_cap_immune_padj_threshold",
+        "p4_ihc_n_cohorts"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Higher expression-based stemness accompanies greater inferred intratumoural heterogeneity within and across cancers on the Andor and Thorsson readouts.",
+      "quote": "strong positive associations between stemness and intratumoral heterogeneity.",
+      "page": 2,
+      "logic": "All four directional associations matter: two positive across-site rank correlations and two positive patient-level site- and purity-adjusted mean slopes. The core check requires both slopes.",
+      "availability": "open",
+      "unresolved_threats": [
+        "The exact authors’ Fig. 4A/C cancer membership and historical analytic joins cannot be recovered. Neither across-cancer association has a same-estimand Tier 1 check.",
+        "Caller detectability and true clone diversity cannot be identified from the released inferred count and ITH tables. The robustness check retains a common stemness slope in each metric."
+      ],
+      "untested_reason": null,
+      "statistic_ids": [
+        "p4_ith_andor_n_patients",
+        "p4_ith_andor_n_cancers",
+        "p4_ith_andor_across_rho",
+        "p4_ith_andor_across_p",
+        "p4_ith_andor_lm_p",
+        "p4_ith_thorsson_across_rho",
+        "p4_ith_thorsson_across_p",
+        "p4_ith_thorsson_n_samples",
+        "p4_ith_thorsson_n_cancers",
+        "p4_ith_thorsson_lm_p",
+        "f4a_panel_rho",
+        "f4a_panel_p",
+        "f4a_cap_n",
+        "f4a_cap_p",
+        "f4b_panel_rho",
+        "f4b_panel_p",
+        "f4b_cap_n",
+        "f4b_cap_p",
+        "f4c_panel_rho",
+        "f4c_panel_p",
+        "f4c_cap_n",
+        "f4c_cap_p",
+        "f4d_panel_rho",
+        "f4d_panel_p",
+        "f4d_cap_n",
+        "f4d_cap_p"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "Higher stemness accompanies shorter cancer-type median overall survival, adverse Cox prognosis within most cancers, and a positive pooled cancer-stratified log hazard ratio.",
+      "quote": "stemness to be significantly negatively prognostic for overall survival in the majority of cancers",
+      "page": 2,
+      "logic": "The paper asserts a negative across-cancer median association, at least 11 adverse discoveries among the 21 within-cancer Cox fits and zero significant protective discoveries, and a positive cancer-stratified pooled log HR. The core leg tests the two discovery requirements.",
+      "availability": "open",
+      "unresolved_threats": [
+        "Specimen acquisition times linked to the profiled melanoma specimens are unavailable. Diagnosis-based risk sets cannot be realigned to metastatic sampling with these inputs.",
+        "The tails of unreached OS curves, robustness of the pooled Cox slope and nonproportional hazards are outside the core discovery check. Incremental prediction at specimen collection is untested."
+      ],
+      "untested_reason": null,
+      "statistic_ids": [
+        "p2_surv_across_rho",
+        "p2_surv_across_p",
+        "p2_surv_across_n",
+        "p2_hazard_trend_rho",
+        "p2_hazard_trend_p",
+        "p2_pancancer_cox_loghr",
+        "p2_pancancer_cox_se",
+        "p2_pancancer_cox_p",
+        "f1b_panel_surv_across_rho",
+        "f1b_cap_surv_across_p",
+        "f1c_panel_hazard_trend_rho",
+        "f1c_cap_hazard_trend_p",
+        "p2_withincancer_cox_p_threshold",
+        "p2_withincancer_cox_n_favorable",
+        "f1c_cap_cox_ci_level",
+        "p9_cox_ci_level"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "Stemness accompanies lower ERV expression and type I IFN pathway scores and higher expression of named immunosuppressive genes, with cultured-line and lung malignant-cell evidence.",
+      "quote": "Stemness was also strongly associated with cellintrinsic suppression of endogenous retroviruses and type I IFN signaling, and increased expression of multiple therapeutically accessible immunosuppressive pathways.",
+      "page": 1,
+      "logic": "The ERV, IFN and named-gene results form a conjunction. The core check tests only the CCLE IFN component; TCGA ERV direction and grouping of the gene profiles are separate diagnostics.",
+      "availability": "partial",
+      "unresolved_threats": [
+        "The author-supplied Lambrechts cell-type and anonymized patient-code crosswalk for the 52,698 cells in Fig. 6B and SI Fig. S7 is unavailable. The exact malignant-cell correlations, detection-depth sensitivity and donor-specific contrasts cannot be reconstructed from public clusters and assay labels.",
+        "The historical CCLE ERV expression eligibility rule and ERVK13 locus identity are unresolved. Bulk RNA cannot identify malignant-cell ERV origin, a functional IFN response, ERV-to-IFN mediation or immunosuppressive activity of the gene products."
+      ],
+      "untested_reason": null,
+      "statistic_ids": [
+        "p5_erv_n_samples",
+        "p5_erv_rda_p",
+        "f5d_panel_erv_p",
+        "f5d_cap_erv_p",
+        "f5d_cap_n_ervs",
+        "f5d_cap_n_samples",
+        "p5_ccle_n_lines",
+        "p6_ccle_n_ervs",
+        "p6_ccle_erv_n_neg_sig",
+        "p6_ccle_erv_n_expressed",
+        "p6_ccle_erv_n_sig_tissue",
+        "p6_ccle_ifn_rho",
+        "p6_ccle_ifn_p",
+        "p6_ccle_ifn_tissue_p",
+        "p6_ccle_ifn_nonheme_p",
+        "p6_sc_n_patients_neg",
+        "p6_sc_n_patients",
+        "p6_esc_ifn_rho",
+        "p6_esc_ifn_p",
+        "f6b_pt1_rho",
+        "f6b_pt1_p",
+        "f6b_pt2_rho",
+        "f6b_pt2_p",
+        "f6b_pt3_rho",
+        "f6b_pt3_p",
+        "f6b_pt4_rho",
+        "f6b_pt4_p",
+        "f6b_pt5_rho",
+        "f6b_pt5_p",
+        "p6_ccle_erv_padj_threshold",
+        "f6a_cap_ifn_padj_threshold",
+        "f6b_cap_n_patients_neg",
+        "f6b_cap_n_patients",
+        "f6cd_cap_immunosuppressive_padj_threshold",
+        "f6cd_cap_ccle_tissue_n_threshold",
+        "p9_erv_rda_n_permutations",
+        "s10_ervk3_1_p_tissue",
+        "s10_ervk3_1_p_unadjusted",
+        "s10_erv3_1_p_tissue",
+        "s10_erv3_1_p_unadjusted",
+        "s10_ervk13_1_p_tissue",
+        "s10_ervk13_1_p_unadjusted",
+        "s11a_panel_ccle_ifn_rho",
+        "s11a_panel_ccle_ifn_p",
+        "s11a_cap_ccle_ifn_p",
+        "s11a_cap_ccle_tissue_n_threshold",
+        "s11b_panel_esc_ifn_rho",
+        "s11b_panel_esc_ifn_p",
+        "s11b_cap_esc_ifn_p"
+      ]
+    }
+  ],
+  "secondary_claims": [],
+  "choices": [
+    {
+      "id": "B1",
+      "statement": "Interpret the marginal Fig. 2B ranks in light of possible purity-driven dilution.",
+      "alternative": "Report matched Aran pathology-purity partial Spearman with a CPE comparator.",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "A validated composition model showing that a specific purity adjustment recovers a defined malignant-cell versus infiltration contrast could give the adjustment stronger standing."
+    },
+    {
+      "id": "B2",
+      "statement": "Use one linear purity gradient across all cancers in the two ITH models.",
+      "alternative": "Allow site-specific natural cubic purity gradients with the same raw outcome and common stemness slope.",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "Assay validation establishing a shared linear detection gradient would favour the original. A verified calibration law incompatible with it would favour the alternative."
+    },
+    {
+      "id": "B3",
+      "statement": "Represent inferred clone count using the unspecified choice reconstructed as EXPANDS.",
+      "alternative": "Use PyClone on the identical participant overlap.",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "An author manifest would resolve the reconstruction choice. Comparative validation against measured clones in the eligible cohorts could favour one assay."
+    },
+    {
+      "id": "B4",
+      "statement": "Assign a common high rank to cancers whose OS median is unreached.",
+      "alternative": "Report exact feasible rank extrema using the observed censoring constraints.",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "An author ranking record would settle the reconstruction. Mature follow-up could identify the ordering and remove the need for bounds."
+    },
+    {
+      "id": "B5",
+      "statement": "Count nominal two-sided Cox discoveries when asserting an adverse majority and no protective discoveries.",
+      "alternative": "Count discoveries after BH across the same 21 tests.",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "A documented confirmatory family-wise criterion for the original claim would favour the corresponding corrected family analysis. A purely individual-site descriptive objective would favour reporting nominal P values."
+    },
+    {
+      "id": "B6",
+      "statement": "Adjust for tissue and omit haematopoietic lines in separate CCLE IFN models.",
+      "alternative": "Combine tissue fixed effects with the non-haematopoietic restriction on the same complete rows.",
+      "claims": [
+        "C4"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "A documented original fit already combining both choices would remove the contrast. An explicitly marginal cell-line estimand would favour the unadjusted comparison for that target."
+    },
+    {
+      "id": "B7",
+      "statement": "Give the unsigned partial-RDA stemness P value a directional, widespread interpretation.",
+      "alternative": "Estimate the signed partial slopes and simultaneous bounds on the number of negative slopes.",
+      "claims": [
+        "C4"
+      ],
+      "provisional_position": "Error",
+      "would_change_if": "A documented prespecified signed test would supply evidence for the directional statement. The unsigned statistic itself would retain its sign invariance."
+    },
+    {
+      "id": "B8",
+      "statement": "Use the pooled heatmap column as evidence of positive expression associations across lineages or sites.",
+      "alternative": "Read pooled and within-group rank profiles on identical rows.",
+      "claims": [
+        "C4"
+      ],
+      "provisional_position": "Equally defensible",
+      "would_change_if": "An explicit restriction of the claim to pooled cohort association would favour the original overall statistic for that purpose. A specified within-lineage claim would favour its within-group counterpart."
+    }
+  ],
+  "checks": [
+    {
+      "id": "T1-01",
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Measured tumour purity may account for part of the negative within-cancer stemness–immune rank pattern.",
+      "assumption": "The marginal within-cancer immune rank association is insensitive to measured sample composition.",
+      "change": "Residualize both within-cancer midrank vectors on Aran pathology IHC purity midranks in the identical IHC-complete cohort; use matched CPE only as a comparator.",
+      "choice": "B1",
+      "gates": [
+        "Identical IHC-complete rows in the paired fits and within-site sample size above three, nonconstant used ranks, full-rank residualization and nonzero residual variation.",
+        "Retain all 21 family positions. Bound missing site discoveries by assigning failed P values 1 and 0 with negative sign for the upper bound, and bound negative signs likewise."
+      ],
+      "fallbacks": [],
+      "seed": null,
+      "iterations": 0,
+      "legs": [
+        {
+          "claim": "C1",
+          "standing": "equally_defensible",
+          "standing_basis": "The marginal and purity-conditional associations are both interpretable; conditioning can remove true infiltration variation.",
+          "estimand_relation": "diagnostic",
+          "role": "separate",
+          "cells": [
+            "ihc_partial"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "judgement",
+            "text": "Use holds when both the IHC-matched anchor and alternative have at least 11 negative BH discoveries among 21 sites. If the anchor qualifies and the alternative loses the BH majority, use weakened_uncertain if at least 11 alternative signs are negative and does_not_hold if at most ten are negative. Use indeterminate when the anchor lacks the matched BH majority or the failed-site bounds change the category. CPE is contextual.",
+            "why_not_executable": "The supported rules have no joint discovery-count and sign-count decision or BH family bounds."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-02",
+      "origin": [
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "A shared linear purity slope can miss site-specific gradients in two inferred ITH outcomes.",
+      "assumption": "The cancer-adjusted relation of tumour purity to each ITH readout is common and linear across cancer sites.",
+      "change": "Replace linear CPE by site-specific two-column natural cubic bases with median interior knots and observed extremes as boundary knots; retain the common stemness slope.",
+      "choice": "B2",
+      "gates": [
+        "Fixed valid unique rows for each metric, strict boundary-interior knot ordering and full-rank spline basis in every represented site.",
+        "Full-rank model, positive residual degrees of freedom, finite coefficients and positive finite uncertainty. Verify the alternative slope by residualization."
+      ],
+      "fallbacks": [],
+      "seed": null,
+      "iterations": 0,
+      "legs": [
+        {
+          "claim": "C2",
+          "standing": "equally_defensible",
+          "standing_basis": "Parsimony and flexible nuisance adjustment are both defensible for the same observed-outcome mean contrast at fixed site and purity.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "expands_slope",
+            "thorsson_slope"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "judgement",
+            "text": "For each cell use holds if the alternative 95% interval lies wholly above zero and does_not_hold if it lies wholly below zero. An interval touching or crossing zero is weakened_uncertain up to 1.5 times the matching anchor interval width and indeterminate beyond that. Both cells are required.",
+            "why_not_executable": "The paper asserts a positive sign without a positive minimum magnitude. The supported directional rule requires a strictly positive magnitude margin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-03",
+      "origin": [
+        "memo_a",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Ambiguity between Andor callers can change both the cancer-median correlation and the adjusted patient-level clone-count slope.",
+      "assumption": "The raw Andor caller used to operationalise clonal diversity does not materially determine either association.",
+      "change": "Switch verified raw EXPANDS to raw PyClone on the identical participant and cancer intersection, while reporting the full EXPANDS reconstruction.",
+      "choice": "B3",
+      "gates": [
+        "Verify caller labels by companion clone-size sheets and participant/study keys. Require unique valid raw counts and identical rows.",
+        "For medians require at least three represented sites with nonconstant paired site median ranks. For the slope require positive residual degrees of freedom, full rank, finite coefficient and positive finite uncertainty."
+      ],
+      "fallbacks": [],
+      "seed": null,
+      "iterations": 0,
+      "legs": [
+        {
+          "claim": "C2",
+          "standing": "equally_defensible",
+          "standing_basis": "Both measures are scientifically interpretable inferred counts. They differ in outcome construction and lack a ground truth.",
+          "estimand_relation": "changed_estimand",
+          "role": "separate",
+          "cells": [
+            "andor_site_medians",
+            "andor_adjusted_slope"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "judgement",
+            "text": "In each cell use holds when both paired fits estimate a positive association at two-sided P < 0.05. If the anchor qualifies and the alternative is negative at P < 0.05 use does_not_hold; otherwise with a qualifying anchor use weakened_uncertain. Use indeterminate if the paired anchor lacks positive nominal support. Both cells are required for overall caller concordance.",
+            "why_not_executable": "The supported rules cannot apply the published two-sided P and sign criterion jointly to two refits across unlike estimators."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-04",
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Assigning unreached overall-survival medians a tied high rank can determine the sign or nominal evidence of the Fig. 1B association.",
+      "assumption": "Unreached medians can reasonably share a rank above every reached median.",
+      "change": "Replace the shared high rank by the exact minimum and maximum Spearman correlation over strict placements allowed by site-specific follow-up, holding the 21 Kaplan–Meier curves fixed.",
+      "choice": "B4",
+      "gates": [
+        "All 21 sites with valid paired median-stemness ranks and OS curves, at least one reached median and nonconstant ranks.",
+        "Verify both exact witness rankings and their Spearman values, including reached ties and all timing constraints."
+      ],
+      "fallbacks": [],
+      "seed": null,
+      "iterations": 0,
+      "legs": [
+        {
+          "claim": "C3",
+          "standing": "stress_test",
+          "standing_basis": "The witness completions deliberately attain the extremes of the feasible ordering.",
+          "estimand_relation": "diagnostic",
+          "role": "separate",
+          "cells": [
+            "median_order_bounds"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "judgement",
+            "text": "Use holds if the upper bound is negative with a nominal two-sided P below 0.05, weakened_uncertain if negative with nominal P at least 0.05, and does_not_hold for guaranteed negativity if a nonnegative witness exists. Use nominal P for a completed ranking only.",
+            "why_not_executable": "The supported rules cannot evaluate extrema over rank completions with witness-specific P values."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-05",
+      "origin": [
+        "memo_a",
+        "memo_b",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "A claim about the number of adverse and protective findings can depend on counting nominal results across 21 Cox models.",
+      "assumption": "Nominal per-site thresholding suffices for the reported across-site discovery count.",
+      "change": "Apply BH to the same 21 two-sided stemness Wald P values and recompute both sign-specific discovery counts at q < 0.05.",
+      "choice": "B5",
+      "gates": [
+        "All 21 Efron Cox fits have events, identifiable coefficients, positive finite SEs and convergence without singular or infinite-coefficient warnings. The Wald P family must be complete."
+      ],
+      "fallbacks": [],
+      "seed": null,
+      "iterations": 0,
+      "legs": [
+        {
+          "claim": "C3",
+          "standing": "equally_defensible",
+          "standing_basis": "Nominal testing is informative for individual sites; family adjustment is defensible for a shared discovery-count assertion.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "adverse_majority",
+            "zero_protective"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "judgement",
+            "text": "In adverse_majority use holds for at least 11 significant positive log HRs under BH, otherwise weakened_uncertain. In zero_protective use holds at zero significant negative log HRs under BH, otherwise does_not_hold. Both cells are required. Counts from raw Wald P values are the anchor for each.",
+            "why_not_executable": "The supported rules have no discovery-count predicates or distinct semantics for lower breadth versus a protective discovery."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-06",
+      "origin": [
+        "memo_a",
+        "memo_b"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Between-tissue variation can contribute to the non-haematopoietic CCLE IFN slope even after excluding haematopoietic lineages.",
+      "assumption": "Eligible non-haematopoietic tissues share an intercept for the common IFN–stemness slope.",
+      "change": "Add Site_Primary fixed effects to the matched non-haematopoietic IFN regression, keeping line eligibility, scores and ordinary OLS inference fixed.",
+      "choice": "B6",
+      "gates": [
+        "Unique CCLE line crosswalk, identifiable human Reactome pathway and blood/lymphoid level, valid frozen scores, >10 lines per eligible tissue and at least two non-haematopoietic tissues.",
+        "Full-rank paired models, positive residual degrees of freedom and finite slopes and positive finite uncertainty."
+      ],
+      "fallbacks": [],
+      "seed": null,
+      "iterations": 0,
+      "legs": [
+        {
+          "claim": "C4",
+          "standing": "equally_defensible",
+          "standing_basis": "The added nuisance intercepts address remaining lineage means while targeting the same common slope among the eligible lines, on the same CCLE score scales.",
+          "estimand_relation": "same_estimand",
+          "role": "core",
+          "cells": [
+            "ccle_nonheme_tissue"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "directional",
+            "direction": "negative",
+            "margin": {
+              "basis": "observed_benchmark",
+              "fraction": 0.5,
+              "source": "Half the matched non-haematopoietic OLS anchor slope magnitude. Locked descriptive attenuation benchmark in the absence of a meaningful fixed IFN-score margin."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-07",
+      "origin": [
+        "memo_a",
+        "memo_c"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "The unsigned multivariate ERV result can be significant even if the selected loci are mostly not negatively associated with stemness.",
+      "assumption": "An unsigned partial-RDA term test establishes the prevalence of negative locus slopes.",
+      "change": "Compare the unsigned marginal permutation result with signed coefficients and simultaneous sign-count bounds on the same matched observations, transformed responses, selected loci and covariates.",
+      "choice": "B7",
+      "gates": [
+        "Unique TCGA specimens and participants, valid nonnegative finite RPM, at least one locus selected by the locked raw-IQR filter and full-rank model with positive residual degrees of freedom.",
+        "Nonzero residual variances, leverages below one, finite HC3 intervals, agreement of OLS and residualization slopes within the closed-form tolerance, finite observed RDA statistic and 1,000 valid permutations."
+      ],
+      "fallbacks": [],
+      "seed": 181821,
+      "iterations": 1000,
+      "legs": [
+        {
+          "claim": "C4",
+          "standing": "correction",
+          "standing_basis": "Flipping any response column leaves the Euclidean statistic and permutation reference unchanged while reversing that partial slope.",
+          "estimand_relation": "diagnostic",
+          "role": "separate",
+          "cells": [
+            "erv_negative_breadth"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "judgement",
+            "text": "For m retained loci use holds if the lower negative count L exceeds m/2, does_not_hold if the upper count U is at most m/2, weakened_uncertain if the interval spans that boundary and the point estimates have a negative majority, and indeterminate otherwise. The majority is a descriptive interpretation of breadth.",
+            "why_not_executable": "The supported rules cannot evaluate simultaneous count bounds for signs or compare the unsigned term test against signed locus breadth."
+          }
+        }
+      ]
+    },
+    {
+      "id": "T1-08",
+      "origin": [
+        "memo_a"
+      ],
+      "blinding": "outcome_blind",
+      "threat": "Tissue or site composition can generate positive pooled expression correlations with weak or mixed associations within groups.",
+      "assumption": "The pooled rank association for CD276, PVR or TGFB1 generalises to within-group expression associations.",
+      "change": "Calculate separate Spearman correlations by CCLE tissue or TCGA project instead of pooling ranks, on fixed gene-and-score complete cohorts with three named genes reported separately.",
+      "choice": "B8",
+      "gates": [
+        "Unique gene mappings and valid pooled rank tests, valid group membership and at least one estimable within-group correlation per cell.",
+        "Retain untestable group positions and report their reasons; any incomplete profile cannot establish uniform direction."
+      ],
+      "fallbacks": [],
+      "seed": null,
+      "iterations": 0,
+      "legs": [
+        {
+          "claim": "C4",
+          "standing": "equally_defensible",
+          "standing_basis": "The pooled correlations describe cohort-wide association and within-group profiles show which comparisons within lineages or sites contribute.",
+          "estimand_relation": "diagnostic",
+          "role": "separate",
+          "cells": [
+            "ccle_cd276",
+            "ccle_pvr",
+            "ccle_tgfb1",
+            "tcga_cd276",
+            "tcga_pvr",
+            "tcga_tgfb1"
+          ],
+          "cell_logic": "all",
+          "rule": {
+            "type": "judgement",
+            "text": "For each gene and dataset, with positive pooled rho and complete group coverage, use holds for uniformly positive group estimates with any positive BH discovery and weakened_uncertain for uniformly positive estimates without one. Use does_not_hold for within-group concordance if a positive pooled rho accompanies entirely nonpositive group estimates with at least one negative BH discovery. Use indeterminate otherwise and report the full profile. Read all six profiles separately; the combined result is solely a diagnostic.",
+            "why_not_executable": "The supported rules cannot evaluate these gene-specific within-group profiles with their distinct rank and discovery components."
+          }
+        }
+      ]
+    }
+  ],
+  "considered_not_run": [
+    {
+      "proposal": "A1 / B1 / C1 immune variants",
+      "reason": "Use the IHC partial-rank comparison and same-row CPE comparator. Additional LUMP/ABSOLUTE subsets alter coverage, pooled REML answers a different breadth question, the CPE spline is unnecessary for the main monotone diagnostic and PanImmune methylation/TIL outcomes target different measures."
+    },
+    {
+      "proposal": "A1 SC4 TOST and other absence tests",
+      "reason": "A generic correlation benchmark does not supply an informed negligible-effect margin for dilution by purity or a defensible prior. Carry those claims as untested."
+    },
+    {
+      "proposal": "A2 / B3 outcome transformations and extra ITH covariates",
+      "reason": "Per-site rank, NB, fractional-logit, Tobit and random-effects fits change scale, eligibility or weighting. The ITH zero mass does not establish censoring. Purity-normalized counts combine measurement and adjustment. Aneuploidy, copy-number and immune adjustment have unresolved causal roles and cannot identify mediation."
+    },
+    {
+      "proposal": "A3 / B5 fixed-horizon, reached-only and influence variants",
+      "reason": "RMST and survival probability alter the summary and horizon, reached-only drops relevant cancers, and a leave-one-cancer-out sweep would change the scope repeatedly. The exact rank bound preserves all 21 cancer types."
+    },
+    {
+      "proposal": "A3 / B2 alternative prognostic summaries",
+      "reason": "REML/KH mean, prediction interval, inverse-variance hazard trend and within-site SD change the weighting or scale. Quadratic and spline patient-level Cox tests address a different level from the printed hazard trend."
+    },
+    {
+      "proposal": "A4 survival redesign",
+      "reason": "Subtype and stage restriction, adjustment for sex, PFI or DSS, SKCM primary-only and administrative censoring change population, endpoint or contrast. The release lacks matching collection dates and the five-year censoring trigger would make the fitted horizon depend on the PH diagnostic."
+    },
+    {
+      "proposal": "A5 multi-change CCLE redesign",
+      "reason": "Solid-malignant restriction, changed variance estimator, site random effects/REML and alternative ERV filters bundle distinct changes. The matched non-haematopoietic IFN fixed-effects comparison isolates the adjustment of interest. The CCLE ERV expression threshold and ERVK13 identity remain unresolved."
+    },
+    {
+      "proposal": "A5 bulk ERV/IFN and checkpoint redesign",
+      "reason": "Changing ERV transform before IQR selection, standardizing locus responses, adding IHC and swapping permutation schemes would conflate multiple effects. Conditioning bulk IFN on purity changes its interpretation. For the named genes use grouping alone, with no majority-of-three rule."
+    },
+    {
+      "proposal": "A5 GSE30652",
+      "reason": "Cultured-only clustered OLS and within-class fixed effects change the sample and may remove meaningful overlap. HC3 cannot substitute for donor clustering. The pooled public result cannot establish an intrinsic malignant-cell mechanism."
+    },
+    {
+      "proposal": "B4 tissue random effects and relaxed cutoff",
+      "reason": "Random effects change weighting, and the >5 alternative would change the eligible CCLE population. The fixed tissue adjustment and published >10 rule isolate the lineage comparison."
+    },
+    {
+      "proposal": "Scan-only proposals outside the fixed list",
+      "reason": "Proliferation partialling, score rederivation and an inferential discovery multiverse cannot distinguish direct stemness measurement from shared biology using bulk profiles alone. Record key, scale and row-flow diagnostics. The shortlist retains the identifiable consequence at each level."
+    },
+    {
+      "proposal": "X-01 · Limit the data cannot test",
+      "reason": "A4 already raised metastatic sampling. TCGA material codes and Liu diagnosis-based OS allow a primary-only subset, but the linked specimen acquisition time required for delayed entry is absent. The first new-tumour event date is not the date of the profiled biopsy. Primary-only changes the population without resolving metastatic risk sets."
+    },
+    {
+      "proposal": "X-02 · Already covered by a memo",
+      "reason": "A4 and C's Level 3 scan distinguish prognosis from comparative prediction. Liu has heterogeneous stage and grade fields with 4,202 missing pathologic stages and 6,519 missing grades before linkage. Clinical baseline performance, patient-level case mix in pooled KM, and held-out validation are distinct from the reported age/purity Cox association. No prediction check is adopted."
+    },
+    {
+      "proposal": "X-03 · Limit the data cannot test",
+      "reason": "PanImmune predicted neoantigen measures and S2 transcripts can describe potential antigen burden. The schema has no matched evidence of tumour-cell peptide display, tumour-specific recognition or clonally shared presentation. Reduced presentation or recognition remains a viable explanation."
+    },
+    {
+      "proposal": "X-04 · Cut",
+      "reason": "Assay joins and sample-type codes show that overlap and composition are consequential. Keep per-assay site and specimen-class row flows, including Rooney TCGA provenance. A common intersection would condition each association on eligibility for other assays and change its target. The claim-specific results already use distinct assay populations, and a smaller intersection would not identify whether excluded tumours follow the same associations."
+    },
+    {
+      "proposal": "X-05 · Already covered by a memo",
+      "reason": "C's processing scan and S2/S3 address Fig. 4 membership. Report site lists and counts separately for both measures and both levels. The Andor 10 visible labels versus 11 stated and Thorsson 20 versus 21 are a concordance issue. Rounded rho and P cannot recover the author's lists."
+    },
+    {
+      "proposal": "X-06 · Already covered by a memo",
+      "reason": "A3 and C's Level 3 scan cover ecological hazard saturation and common score calibration. The score ranks observed transcriptional enrichment. The benchmarks and pooled rescaling do not provide a common malignant-cell stemness scale. A patient-level nonlinear Cox model would address a different contrast."
+    },
+    {
+      "proposal": "X-07 · Already covered by a memo",
+      "reason": "The C1 construct boundary in the Level 3 scans covers the distinction between enrichment, cell count, function and spatial location. Relative CIBERSORT shares can change with other leukocytes. Fig. 3's local staining outcomes cannot supply pan-cancer killing or spatial exclusion."
+    },
+    {
+      "proposal": "X-08 · Limit the data cannot test",
+      "reason": "Fig. 3C text/panel and caption print different P values. The absent ovarian site-level counts, areas, expression, patient keys and model records preclude adjudicating the offset, density likelihood or repeated-site fit. Keep all printed locations in Axis A. No decimal correction is assumed."
+    },
+    {
+      "proposal": "X-09 · Already covered by a memo",
+      "reason": "C2's paired caller check tests the choice of count. Keep full source/site labels, paired coverage and all figured Thorsson counts in T1-02/T1-03 reconstruction. The 20-versus-21 discrepancy cannot be resolved from P rounding."
+    },
+    {
+      "proposal": "X-10 · Limit the data cannot test",
+      "reason": "The CellView profile confirms sparsity and clustering and C's Level 2 scan covers detection and donor dependence. The authors' patient and malignant-cell labels are missing. Public clusters and assay/donor codes cannot recreate the author-defined contrasts in Fig. 6B or SI Fig. S7."
+    }
+  ],
+  "dissent": [
+    {
+      "point": "Purity role and SC4",
+      "resolution": "A and B favoured a core purity check. C's separate scope is retained because conditioning can remove infiltration-linked variation. A's proposed SC4 margin remains unsupported for this construct."
+    },
+    {
+      "point": "ITH likelihood versus purity",
+      "resolution": "A preferred distribution-matched and site-pooled analyses as corrections and B preferred outcome-specific likelihood alternatives. C's narrower observed-mean comparison preserves the scale. The floor and common stemness slope remain unresolved."
+    },
+    {
+      "point": "Survival rank versus horizon",
+      "resolution": "A and B favoured fixed-horizon survival summaries. C's bounds preserve the 21-cancer ordering question. Tail and sampling uncertainty remain unresolved."
+    },
+    {
+      "point": "Standing and threshold of the survival count",
+      "resolution": "A treated BH as correction and loss of the adverse majority as failure. B and C saw both criteria as defensible. The plan follows C: reduced discovery breadth weakens evidence and a protective discovery directly contradicts the explicit zero."
+    },
+    {
+      "point": "Scope of the molecular changes",
+      "resolution": "A favoured a largely core, corrective redesign. B's narrow CCLE IFN comparison supplies the core leg. The ERV directional proof supplies a separate correction and the grouping diagnostic remains separate."
+    }
+  ]
+}
