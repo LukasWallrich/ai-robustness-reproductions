@@ -195,11 +195,11 @@ outcome blind
 
 The registered evaluation protocol separates three axes. Axis A assesses computational reproduction of printed values against two independent reconstructions of the published Methods (Section B). Axis B records a methodological position on each contested original choice (Error, Inferior, Equally defensible, or Original preferred) independently of empirical shift. Axis C evaluates each registered comparison cell and aggregates core legs into claim-level ratings.
 
-For executable directional checks (see Table S2 and Table S5), oriented so the claimed direction is positive with alternative estimate b, 95% confidence interval [lo, hi], reference interval width w0, and descriptive half-reference benchmark δ = 0.5 × |b0|, holds requires lo > 0 and b ≥ δ; weakened_smaller requires lo > 0 and b < δ; weakened_uncertain requires an interval including zero that reaches δ with width ≤ 1.5 × w0; indeterminate applies when that interval exceeds 1.5 × w0; and does_not_hold applies when hi < 0 or the interval includes zero and excludes δ. The 0.5× benchmark is strictly descriptive because Miranda et al. (2019) specified no smallest effect size of interest. Judgement checks follow the exact locked textual predicates in protocol/checks.json and protocol/tier1_plan.md.
+For executable directional checks (see Table S2 and Table S5), oriented so the claimed direction is positive with alternative estimate b, 95% confidence interval [lo, hi], reference interval width w0, and descriptive half-reference benchmark δ = 0.5 × |b0|, holds requires lo > 0 and b ≥ δ; weakened_smaller requires lo > 0 and b < δ; weakened_uncertain requires an interval including zero that reaches δ with width ≤ 1.5 × w0; indeterminate applies when that interval exceeds 1.5 × w0; and does_not_hold applies when hi < 0 or the interval includes zero and excludes δ. The 0.5× benchmark is strictly descriptive because Miranda et al. (2019) specified no smallest effect size of interest. For the six judgement checks, Table S5 reproduces the exact locked decision predicates from protocol/checks.json, including sign, discovery-count, and uncertainty rules, failed-site bounding, the descriptive strict-majority breadth threshold on simultaneous negative ERV bounds, and the within-group uniformity rule under which T1-08-C4 is rated indeterminate when group signs vary.
 
 Multi-cell legs take the weakest required cell result. Only core legs determine overall focal ratings under first-match ordering: (1) no core leg or all core legs infeasible is rated Untested; (2) a core correction returning does_not_hold is rated Not supported; (3) a core equally defensible leg returning does_not_hold is rated Fragile; (4) a core correction returning indeterminate or all core legs returning indeterminate is rated Indeterminate; (5) any core leg weaker than holds or any locked unresolved threat is rated Qualified; and (6) otherwise the result is rated Robust conditional on the threats tested.
 
-Table S3 gives the formal claim-level scorecard, Table S4 lists every focal claim verbatim with its source page (PDF page; journal page equals PDF page plus 9,019) and combination logic, Table S5 documents the full specification of all 8 registered checks, and Table S6 records the pre-result and post-result positions on all contested choices (B1–B8).
+Table S3 gives the formal claim-level scorecard, Table S4 lists every focal claim’s verbatim source excerpt and source page alongside its operational summary and combination logic, Table S5 documents the full specification and exact locked decision rule of all 8 registered checks, and Table S6 records the pre-result and post-result positions on all contested choices (B1–B8).
 
 Table S3: Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
 
@@ -253,63 +253,61 @@ Qualified
 
 Withstood 1 of 1 core check: Between-tissue variation can contribute to the non-haematopoietic CCLE IFN slope even after excluding haematopoietic lineages. Not testable here: The author-supplied Lambrechts cell-type and anonymized patient-code crosswalk for the 52,698 cells in Fig. 6B and SI Fig. S7 is unavailable. The exact malignant-cell correlations, detection-depth sensitivity and donor-specific contrasts cannot be reconstructed from public clusters and assay labels; The historical CCLE ERV expression eligibility rule and ERVK13 locus identity are unresolved. Bulk RNA cannot identify malignant-cell ERV origin, a functional IFN response, ERV-to-IFN mediation or immunosuppressive activity of the gene products. Effect size was judged against a fraction of this sample’s own estimate, which is descriptive.
 
-Table S4: Focal claims, source locations (PDF pages; add 9,019 for journal pages), and combination logic.
+Table S4: Focal claims: verbatim source excerpts from Miranda et al. (2019), journal and PDF page locators, and operational combination logic.
 
 Claim
 
-What was claimed
+Verbatim source excerpt
 
-Location
+Source page
 
-How its parts combine
+Operational summary and combination logic
 
 C1
 
-Higher expression-based stemness accompanies lower inferred antitumour lymphocyte infiltration within most TCGA cancers, with T-cell staining corroboration in external cohorts.
+“the immune signature showed a negative association with stemness within nearly all cancers (Fig. 2B).”
 
-p. 3
+p. 9022 (PDF p. 3)
 
-The 21-cancer pattern is a negative BH discovery majority (at least 11 at q < 0.05), with sign counts reported to characterize breadth. External infiltration assays and subtype models provide corroboration.
+Higher expression-based stemness accompanies lower inferred antitumour lymphocyte infiltration within most TCGA cancers, with T-cell staining corroboration in external cohorts. The 21-cancer pattern is a negative BH discovery majority (at least 11 at q < 0.05), with sign counts reported to characterize breadth. External infiltration assays and subtype models provide corroboration.
 
 C2
 
-Higher expression-based stemness accompanies greater inferred intratumoural heterogeneity within and across cancers on the Andor and Thorsson readouts.
+“strong positive associations between stemness and intratumoral heterogeneity.”
 
-p. 2
+p. 9021 (PDF p. 2)
 
-All four directional associations matter: two positive across-site rank correlations and two positive patient-level site- and purity-adjusted mean slopes. The core check requires both slopes.
+Higher expression-based stemness accompanies greater inferred intratumoural heterogeneity within and across cancers on the Andor and Thorsson readouts. All four directional associations matter: two positive across-site rank correlations and two positive patient-level site- and purity-adjusted mean slopes. The core check requires both slopes.
 
 C3
 
-Higher stemness accompanies shorter cancer-type median overall survival, adverse Cox prognosis within most cancers, and a positive pooled cancer-stratified log hazard ratio.
+“stemness to be significantly negatively prognostic for overall survival in the majority of cancers”
 
-p. 2
+p. 9021 (PDF p. 2)
 
-The paper asserts a negative across-cancer median association, at least 11 adverse discoveries among the 21 within-cancer Cox fits and zero significant protective discoveries, and a positive cancer-stratified pooled log HR. The core leg tests the two discovery requirements.
+Higher stemness accompanies shorter cancer-type median overall survival, adverse Cox prognosis within most cancers, and a positive pooled cancer-stratified log hazard ratio. The paper asserts a negative across-cancer median association, at least 11 adverse discoveries among the 21 within-cancer Cox fits and zero significant protective discoveries, and a positive cancer-stratified pooled log HR. The core leg tests the two discovery requirements.
 
 C4
 
-Stemness accompanies lower ERV expression and type I IFN pathway scores and higher expression of named immunosuppressive genes, with cultured-line and lung malignant-cell evidence.
+“Stemness was also strongly associated with cellintrinsic suppression of endogenous retroviruses and type I IFN signaling, and increased expression of multiple therapeutically accessible immunosuppressive pathways.”
 
-p. 1
+p. 9020 (PDF p. 1)
 
-The ERV, IFN and named-gene results form a conjunction. The core check tests only the CCLE IFN component; TCGA ERV direction and grouping of the gene profiles are separate diagnostics.
+Stemness accompanies lower ERV expression and type I IFN pathway scores and higher expression of named immunosuppressive genes, with cultured-line and lung malignant-cell evidence. The ERV, IFN and named-gene results form a conjunction. The core check tests only the CCLE IFN component; TCGA ERV direction and grouping of the gene profiles are separate diagnostics.
 
-Table S5: Full specification of registered checks, standing, estimand relation, and blinding status.
+Table S5: Full specification and locked decision predicates of registered checks (T1-01–T1-08).
 
 Check
 
-Claims
+Claim
 
 Threat
 
 Change
 
-Standing
+Standing / Estimand
 
-Estimand
-
-Blinding
+Locked decision rule
 
 T1-01
 
@@ -319,11 +317,9 @@ Measured tumour purity may account for part of the negative within-cancer stemne
 
 Residualize both within-cancer midrank vectors on Aran pathology IHC purity midranks in the identical IHC-complete cohort; use matched CPE only as a comparator.
 
-equally defensible
+equally defensible; diagnostic
 
-diagnostic
-
-outcome blind
+Use holds when both the IHC-matched anchor and alternative have at least 11 negative BH discoveries among 21 sites. If the anchor qualifies and the alternative loses the BH majority, use weakened_uncertain if at least 11 alternative signs are negative and does_not_hold if at most ten are negative. Use indeterminate when the anchor lacks the matched BH majority or the failed-site bounds change the category. CPE is contextual.
 
 T1-02
 
@@ -333,11 +329,9 @@ A shared linear purity slope can miss site-specific gradients in two inferred IT
 
 Replace linear CPE by site-specific two-column natural cubic bases with median interior knots and observed extremes as boundary knots; retain the common stemness slope.
 
-equally defensible
+equally defensible; same estimand
 
-same estimand
-
-outcome blind
+Executable directional (positive): holds if 95% CI wholly on claimed side and |b| >= 0.5x matched anchor |b0| (descriptive benchmark); weakened_smaller if wholly on claimed side and |b| < 0.5x |b0|; weakened_uncertain if CI includes 0, reaches benchmark, and width <= 1.5x w0; indeterminate if wider; does_not_hold if opposite or excludes benchmark.
 
 T1-03
 
@@ -347,11 +341,9 @@ Ambiguity between Andor callers can change both the cancer-median correlation an
 
 Switch verified raw EXPANDS to raw PyClone on the identical participant and cancer intersection, while reporting the full EXPANDS reconstruction.
 
-equally defensible
+equally defensible; changed estimand
 
-changed estimand
-
-outcome blind
+In each cell use holds when both paired fits estimate a positive association at two-sided P < 0.05. If the anchor qualifies and the alternative is negative at P < 0.05 use does_not_hold; otherwise with a qualifying anchor use weakened_uncertain. Use indeterminate if the paired anchor lacks positive nominal support. Both cells are required for overall caller concordance.
 
 T1-04
 
@@ -361,11 +353,9 @@ Assigning unreached overall-survival medians a tied high rank can determine the 
 
 Replace the shared high rank by the exact minimum and maximum Spearman correlation over strict placements allowed by site-specific follow-up, holding the 21 Kaplan–Meier curves fixed.
 
-stress test
+stress test; diagnostic
 
-diagnostic
-
-outcome blind
+Use holds if the upper bound is negative with a nominal two-sided P below 0.05, weakened_uncertain if negative with nominal P at least 0.05, and does_not_hold for guaranteed negativity if a nonnegative witness exists. Use nominal P for a completed ranking only.
 
 T1-05
 
@@ -375,11 +365,9 @@ A claim about the number of adverse and protective findings can depend on counti
 
 Apply BH to the same 21 two-sided stemness Wald P values and recompute both sign-specific discovery counts at q < 0.05.
 
-equally defensible
+equally defensible; same estimand
 
-same estimand
-
-outcome blind
+In adverse_majority use holds for at least 11 significant positive log HRs under BH, otherwise weakened_uncertain. In zero_protective use holds at zero significant negative log HRs under BH, otherwise does_not_hold. Both cells are required. Counts from raw Wald P values are the anchor for each.
 
 T1-06
 
@@ -389,11 +377,9 @@ Between-tissue variation can contribute to the non-haematopoietic CCLE IFN slope
 
 Add Site_Primary fixed effects to the matched non-haematopoietic IFN regression, keeping line eligibility, scores and ordinary OLS inference fixed.
 
-equally defensible
+equally defensible; same estimand
 
-same estimand
-
-outcome blind
+Executable directional (negative): holds if 95% CI wholly on claimed side and |b| >= 0.5x matched anchor |b0| (descriptive benchmark); weakened_smaller if wholly on claimed side and |b| < 0.5x |b0|; weakened_uncertain if CI includes 0, reaches benchmark, and width <= 1.5x w0; indeterminate if wider; does_not_hold if opposite or excludes benchmark.
 
 T1-07
 
@@ -403,11 +389,9 @@ The unsigned multivariate ERV result can be significant even if the selected loc
 
 Compare the unsigned marginal permutation result with signed coefficients and simultaneous sign-count bounds on the same matched observations, transformed responses, selected loci and covariates.
 
-correction
+correction; diagnostic
 
-diagnostic
-
-outcome blind
+For m retained loci use holds if the lower negative count L exceeds m/2, does_not_hold if the upper count U is at most m/2, weakened_uncertain if the interval spans that boundary and the point estimates have a negative majority, and indeterminate otherwise. The majority is a descriptive interpretation of breadth.
 
 T1-08
 
@@ -417,11 +401,9 @@ Tissue or site composition can generate positive pooled expression correlations 
 
 Calculate separate Spearman correlations by CCLE tissue or TCGA project instead of pooling ranks, on fixed gene-and-score complete cohorts with three named genes reported separately.
 
-equally defensible
+equally defensible; diagnostic
 
-diagnostic
-
-outcome blind
+For each gene and dataset, with positive pooled rho and complete group coverage, use holds for uniformly positive group estimates with any positive BH discovery and weakened_uncertain for uniformly positive estimates without one. Use does_not_hold for within-group concordance if a positive pooled rho accompanies entirely nonpositive group estimates with at least one negative BH discovery. Use indeterminate otherwise and report the full profile. Read all six profiles separately; the combined result is solely a diagnostic.
 
 Table S6: Positions on contested original choices before and after empirical results, with articulated alternatives.
 
@@ -557,7 +539,7 @@ Miranda et al. (2019) released no analysis scripts (anchor_mode: methods_recode;
 
 Concordance is evaluated against printed values using fixed tolerances. Exact printed agreement requires the recomputed estimate to lie within ±0.5 units of the last printed decimal place (or to satisfy a printed inequality strictly). For stochastic quantities (the TCGA ERV partial redundancy analysis permutation P value, 1,000 permutations), exact agreement allows ±0.5 printed units plus 3 × MCSE, and cross-implementation agreement allows 3 × sqrt(MCSE12 + MCSE22). Deterministic rerun agreement requires difference ≤ max(10−10, 10−8 × max(|a|, |b|)) for closed-form estimators and max(10−3 × |a|, 0.01 × SE) for iterative estimators. Minor deviations fall outside exact tolerance while preserving sign and inferential conclusion within max(5%, 1 printed unit); larger shifts or sign/conclusion changes are classified as material discrepancies.
 
-Across 136 transcribed focal values, 44 targets in the primary reconstruction (30 Fig. 3A–D IHC validation values and 14 Fig. 6B Lambrechts lung single-cell per-patient values; 45 in the independent recode including the IHC cohort count) are classified as restricted data unavailable in public releases (Miranda et al. (2019), p. 9028; intake/rights.md). Zero targets failed convergence diagnostics (diagnostic_flagged = 0), and 100% of non-exact comparisons are attributed in analysis/04_tier2/concordance_causes.yaml. Table S7 summarises numerical concordance across all three comparison pairs, Table S8 documents cohort and assay-join sample accounting, and Table S9 lists every transcribed value alongside both reconstructions and attributed causes.
+Across 136 transcribed focal values, 44 targets in the primary reconstruction (30 reported values across text and Fig. 3A–D concerning the IHC validation analyses and 14 reported values across text and Fig. 6B concerning the Lambrechts lung single-cell analysis, including patient counts and repeated locations; 45 in the independent recode including the IHC cohort count) are classified as restricted data unavailable in public releases (Miranda et al. (2019), p. 9028; intake/rights.md). Zero targets failed convergence diagnostics (diagnostic_flagged = 0), and 100% of non-exact comparisons are attributed in analysis/04_tier2/concordance_causes.yaml. Table S7 summarises numerical concordance across all three comparison pairs, Table S8 documents cohort and assay-join sample accounting by analysis source (distinguishing primary reconstruction, independent recode, and registered Tier 1 checks), Table S9 details per-site and specimen-class TCGA sample flows across assays, and Table S10 lists every transcribed value alongside both reconstructions and attributed causes.
 
 Table S7: Summary of computational reproduction across computable and restricted targets.
 
@@ -633,21 +615,27 @@ Primary vs. independent recode
 
 45
 
-Table S8: Sample accounting across the TCGA common cohort, assay overlaps, and CCLE cell-line subsets.
+Table S8: Sample accounting by analysis source across TCGA assay joins, CCLE subsets, and public GEO expression cohorts.
 
-Cohort
+Cohort / assay join
 
-Primary reconstruction n
+Analysis source
 
-Printed / upstream context
+Analytic n
+
+Upstream counts, exclusions, and printed context
 
 TCGA 21 solid cancers (common expression cohort)
 
+3A, 3B, Tier 1 common
+
 8,381
 
-9,267 raw profiles; 8,526 eligible material; 8,416 unique participants; printed 8290
+9,267 raw profiles; 741 non-primary/non-SKCM-metastatic excluded; 110 multiplet-participant profiles removed; 1 unmatched and 34 invalid CPE excluded (printed 8290)
 
 TCGA pathology-purity (IHC) matched subset
+
+Registered check T1-01
 
 8,353
 
@@ -655,53 +643,669 @@ TCGA pathology-purity (IHC) matched subset
 
 TCGA overall survival (complete OS)
 
+Registered check T1-04
+
 8,334
 
 47 lack complete Liu OS
 
 TCGA within-cancer Cox (complete OS and age)
 
+3A, 3B, T1-05
+
 8,314
 
 20 lack finite positive age
 
-TCGA × Andor EXPANDS clone counts
+TCGA x Andor EXPANDS (Fig. 5 workbook)
+
+Primary reconstruction (3A)
+
+943
+
+11 sites; 2 fewer than Fig. 2 workbook (printed 935)
+
+TCGA x Andor EXPANDS (Fig. 2 workbook)
+
+Independent recode (3B), T1-02
 
 945
 
-11 cancer types; printed 935 patients
+11 sites; identical counts on 943 overlap (printed 935)
 
-TCGA × Andor EXPANDS–PyClone paired overlap
+TCGA x Andor EXPANDS-PyClone paired overlap
+
+Registered check T1-03
 
 888
 
-11 cancer types; identical participants across both callers
+11 sites; 57 EXPANDS-only participants lack PyClone counts
 
-TCGA × Thorsson ITH score
+TCGA x Thorsson ITH score
+
+3A, 3B, T1-02
 
 7,524
 
-21 cancer types; printed 6791 samples
+21 sites; 857 lack valid Thorsson ITH (printed 6791)
 
-TCGA × Rooney ERV expression matrix
+TCGA x Rooney ERV expression matrix
+
+3A, 3B, T1-07
 
 4,787
 
-33 of 66 variance-filtered loci; printed 4252 samples
+18 sites (0 in ACC, KICH, UCS); from 5,600 TCGA + 1,748 GTEx source rows (printed 4252)
 
-CCLE 18Q1 expression matrix (eligible >10 lines/tissue)
+CCLE 18Q1 IFN (column-derived tissue labels)
+
+Primary reconstruction (3A)
+
+1,018
+
+From 1,048 GCT lines; 20 tissues >10 lines via column suffixes (printed 1048 total lines)
+
+CCLE 18Q1 non-haematopoietic IFN (column labels)
+
+Primary reconstruction (3A)
+
+840
+
+Excludes 178 blood/lymphoid lines from 1,018 eligible lines
+
+CCLE 18Q1 eligible lines (annotation-file join)
+
+Registered checks T1-06, T1-08
 
 966
 
-1,048 total GCT lines across 20 eligible tissues
+From 1,048 GCT lines: 985 known primary sites (41 missing site, 22 unmatched), 19 in 4 tissues <=10 lines excluded
 
-CCLE non-haematopoietic lines (>10 lines/tissue)
+CCLE 18Q1 non-haematopoietic IFN (annotation join)
+
+Registered check T1-06
 
 797
 
-19 non-haematopoietic tissues after excluding blood/lymphoid
+Excludes 169 blood/lymphoid lines across 19 solid-lineage tissues
 
-Table S9: Value-by-value concordance of all transcribed focal statistics against the primary reconstruction and independent recode.
+Colorectal GSE39582 expression cohort
+
+3A (primary) / 3B (all) / T2-02
+
+566 / 585
+
+585 deposited (19 non-tumour mucosa excluded in 3A; printed 585)
+
+Lung GSE81089 expression cohort
+
+3A (suffix) / 3B (metadata) / T2-02
+
+197 / 199
+
+216 deposited (17 non-tumour; 2 suffixed tumour IDs added in 3B; printed 199)
+
+Non-neoplastic GSE30652 cohort
+
+3A, 3B
+
+239
+
+All deposited normal pluripotent and somatic profiles matched
+
+Table S9: TCGA sample flow by cancer site and specimen class (01 primary tumour; 06 SKCM metastasis) across common eligibility and assay joins.
+
+Site (code)
+
+Raw
+
+Unique
+
+Eligible
+
+IHC
+
+OS
+
+Cox
+
+EXPANDS
+
+Paired ITH
+
+Thorsson
+
+ERV
+
+ACC (01)
+
+79
+
+79
+
+79
+
+79
+
+79
+
+79
+
+0
+
+0
+
+76
+
+0
+
+BLCA (01)
+
+409
+
+403
+
+402
+
+402
+
+401
+
+401
+
+113
+
+111
+
+391
+
+147
+
+BRCA (01)
+
+1106
+
+1084
+
+1075
+
+1072
+
+1073
+
+1073
+
+0
+
+0
+
+1001
+
+897
+
+CESC (01)
+
+304
+
+304
+
+302
+
+302
+
+302
+
+302
+
+33
+
+33
+
+289
+
+107
+
+COAD (01)
+
+471
+
+445
+
+444
+
+443
+
+441
+
+441
+
+0
+
+0
+
+379
+
+264
+
+GBM (01)
+
+157
+
+155
+
+154
+
+154
+
+153
+
+153
+
+40
+
+38
+
+144
+
+150
+
+HNSC (01)
+
+520
+
+520
+
+518
+
+518
+
+517
+
+517
+
+163
+
+162
+
+483
+
+301
+
+KICH (01)
+
+66
+
+66
+
+66
+
+66
+
+65
+
+65
+
+0
+
+0
+
+61
+
+0
+
+KIRC (01)
+
+537
+
+529
+
+528
+
+528
+
+528
+
+528
+
+64
+
+59
+
+323
+
+468
+
+KIRP (01)
+
+290
+
+290
+
+289
+
+287
+
+288
+
+286
+
+0
+
+0
+
+269
+
+74
+
+LGG (01)
+
+516
+
+516
+
+516
+
+513
+
+514
+
+514
+
+166
+
+145
+
+501
+
+220
+
+LIHC (01)
+
+371
+
+371
+
+371
+
+371
+
+370
+
+370
+
+0
+
+0
+
+353
+
+69
+
+LUAD (01)
+
+528
+
+504
+
+504
+
+499
+
+495
+
+485
+
+77
+
+77
+
+479
+
+380
+
+LUSC (01)
+
+501
+
+501
+
+501
+
+496
+
+495
+
+489
+
+87
+
+86
+
+465
+
+346
+
+OV (01)
+
+422
+
+420
+
+419
+
+419
+
+417
+
+417
+
+0
+
+0
+
+279
+
+330
+
+PRAD (01)
+
+501
+
+493
+
+492
+
+486
+
+492
+
+492
+
+91
+
+81
+
+465
+
+172
+
+READ (01)
+
+166
+
+166
+
+166
+
+166
+
+165
+
+165
+
+0
+
+0
+
+138
+
+88
+
+SKCM (01)
+
+103
+
+101
+
+101
+
+101
+
+101
+
+101
+
+49
+
+48
+
+101
+
+38
+
+SKCM (06)
+
+368
+
+366
+
+364
+
+364
+
+349
+
+349
+
+4
+
+4
+
+354
+
+84
+
+THCA (01)
+
+505
+
+505
+
+493
+
+492
+
+493
+
+493
+
+58
+
+44
+
+438
+
+471
+
+UCEC (01)
+
+549
+
+541
+
+540
+
+538
+
+539
+
+537
+
+0
+
+0
+
+486
+
+181
+
+UCS (01)
+
+57
+
+57
+
+57
+
+57
+
+57
+
+57
+
+0
+
+0
+
+49
+
+0
+
+Excluded classes (02/05/06-non-SKCM/07/11)
+
+741
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+Total eligible
+
+8526
+
+8416
+
+8381
+
+8353
+
+8334
+
+8314
+
+945
+
+888
+
+7524
+
+4787
+
+Table S10: Value-by-value concordance of all transcribed focal statistics against the primary reconstruction and independent recode.
 
 Value
 
@@ -2621,11 +3225,13 @@ Material discrepancy
 
 Unresolved. Probe annotation, tie ordering and pathway release are possible contributors. The historical platform mapping is unknown.
 
+Clarification on Figure 4 caption rows (f4b_cap_p and f4d_cap_p in Table S10): in both reconstructions, the abbreviated caption wording (“controlling for cancer type”, p. 9025) was evaluated using the Results-text site-plus-purity linear model (p. 9023), leaving the saved concordance classifications intact. Because the authors’ actual caption specification is unknown, T1-02 also saved the literal site-only OLS fits and unadjusted pooled panel Spearman correlations on identical matched patients. For Andor EXPANDS (n = 945), the literal site-only slope is +0.188 [−0.040, 0.416], P = .105 versus +0.300 [0.084, 0.516], P = .006 with consensus purity, while the unadjusted pooled panel correlation is ρ = +0.280, P < .001. For Thorsson ITH (n = 7,524), the literal site-only slope is +0.0240 [0.0199, 0.0281], P < .001 versus +0.0240 [0.0200, 0.0281], P < .001 with consensus purity, and the unadjusted pooled panel correlation is ρ = +0.310, P < .001.
+
 C. Full Results and Operational Specifications of Registered Checks
 
-All 8 registered checks completed on their primary routes (route = primary, evidence_status = eligible, gate.pass = true), with zero fallback specifications registered or triggered. Table S10 summarises every registered comparison cell, Table S11 reports all 21 per-cancer TCGA immune correlations (T1-01) and Cox survival models (T1-05) including Schoenfeld proportional-hazards diagnostics, and Table S12 details the six immunosuppressive-gene profiles (T1-08).
+All 8 registered checks completed on their primary routes (route = primary, evidence_status = eligible, gate.pass = true), with zero fallback specifications registered or triggered. Table S11 summarises every registered comparison cell (OLS slopes use model-based 95% t intervals on n − rank(X) degrees of freedom; T1-07 locus slopes use simultaneous 95% HC3 Bonferroni intervals across all 66 screened loci). Table S12 reports all 21 per-cancer TCGA immune correlations (T1-01, including full-to-matched and paired purity shifts) and Cox survival models (T1-05, 95% Wald intervals and Schoenfeld proportional-hazards diagnostics). Table S13 tabulates site-level membership and medians across T1-02 and T1-03, Table S14 lists the Kaplan–Meier medians and exact minimum/maximum witness rankings from T1-04, Table S15 reports all 33 variance-filtered ERV locus slopes and simultaneous intervals from T1-07, and Table S16, Table S17, and Table S18 present the six summary profiles and all 123 within-group estimates (P, q, and Δρ relative to pooled ρ) from T1-08.
 
-Table S10: Complete cell-level results for all registered checks. Computed labels follow executable rules; judged labels follow locked textual criteria.
+Table S11: Complete cell-level results for all registered checks. OLS slope intervals are 95% t intervals; computed labels follow executable rules and judged labels follow locked predicates in Table S5.
 
 Check
 
@@ -2673,9 +3279,9 @@ T1-02-C2
 
 thorsson slope
 
-+0.0240 [0.0200, 0.0281], P = < .001
++0.0240 [0.0200, 0.0281], P < .001
 
-+0.0247 [0.0206, 0.0287], P = < .001
++0.0247 [0.0206, 0.0287], P < .001
 
 primary
 
@@ -2771,7 +3377,7 @@ T1-07-C4
 
 erv negative breadth
 
-pseudo-F = 216.68, P = 0.0010 (0/1000)
+pseudo-F = 216.68, P = 0.0010 (0/1000, 95% CI [0.0000, 0.0037])
 
 32/33 neg slopes; simultaneous [L, U] = [30, 33]
 
@@ -2865,17 +3471,19 @@ indeterminate
 
 judgement
 
-Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-purity partial, and consensus-purity partial; n = 8,353) and Cox overall survival models adjusted for age and consensus purity (n = 8,314), with proportional-hazards diagnostics.
+Table S12: Per-cancer TCGA stemness–immune correlations (full n = 8,381; matched IHC n = 8,353; paired shifts Δr for full→IHC, IHC partial, and CPE partial) and Cox overall survival models adjusted for age and consensus purity (n = 8,314; 95% Wald intervals), with proportional-hazards diagnostics.
 
 Cancer
 
-Immune n
+Full / IHC n
 
-Marginal r (q)
+Matched r (q)
 
 IHC partial r (q)
 
 CPE partial r (q)
+
+Δr (full→IHC / IHC / CPE)
 
 Cox n (events)
 
@@ -2887,13 +3495,15 @@ PH P (S / Global)
 
 ACC
 
-79
+79 / 79
 
 −0.379 (.001)
 
 −0.382 (.001)
 
 −0.317 (.008)
+
+0.000 / −0.003 / +0.063
 
 79 (28)
 
@@ -2905,13 +3515,15 @@ ACC
 
 BLCA
 
-402
+402 / 402
 
 0.105 (.061)
 
 0.072 (.209)
 
 −0.006 (.906)
+
+0.000 / −0.033 / −0.111
 
 401 (174)
 
@@ -2923,13 +3535,15 @@ BLCA
 
 BRCA
 
-1072
+1075 / 1072
 
 −0.103 (.002)
 
 −0.100 (.002)
 
 −0.174 (< .001)
+
+−0.001 / +0.002 / −0.071
 
 1073 (147)
 
@@ -2941,13 +3555,15 @@ BRCA
 
 CESC
 
-302
+302 / 302
 
 −0.344 (< .001)
 
 −0.343 (< .001)
 
 −0.313 (< .001)
+
+0.000 / +0.001 / +0.032
 
 302 (70)
 
@@ -2959,13 +3575,15 @@ CESC
 
 COAD
 
-443
+444 / 443
 
 −0.052 (.336)
 
 −0.055 (.305)
 
 −0.085 (.117)
+
+−0.001 / −0.003 / −0.033
 
 441 (101)
 
@@ -2977,13 +3595,15 @@ COAD
 
 GBM
 
-154
+154 / 154
 
 −0.160 (.071)
 
 −0.170 (.058)
 
 −0.070 (.479)
+
+0.000 / −0.010 / +0.090
 
 153 (120)
 
@@ -2995,13 +3615,15 @@ GBM
 
 HNSC
 
-518
+518 / 518
 
 −0.416 (< .001)
 
 −0.418 (< .001)
 
 −0.473 (< .001)
+
+0.000 / −0.001 / −0.057
 
 517 (219)
 
@@ -3013,13 +3635,15 @@ HNSC
 
 KICH
 
-66
+66 / 66
 
 −0.168 (.232)
 
 −0.166 (.245)
 
 −0.193 (.172)
+
+0.000 / +0.002 / −0.025
 
 65 (9)
 
@@ -3031,13 +3655,15 @@ KICH
 
 KIRC
 
-528
+528 / 528
 
 −0.136 (.004)
 
 −0.148 (.002)
 
 −0.290 (< .001)
+
+0.000 / −0.012 / −0.154
 
 528 (175)
 
@@ -3049,13 +3675,15 @@ KIRC
 
 KIRP
 
-287
+289 / 287
 
 −0.119 (.071)
 
 −0.151 (.018)
 
 −0.274 (< .001)
+
+−0.004 / −0.033 / −0.155
 
 286 (44)
 
@@ -3067,13 +3695,15 @@ KIRP
 
 LGG
 
-513
+516 / 513
 
 0.086 (.071)
 
 0.076 (.126)
 
 0.018 (.714)
+
+−0.002 / −0.010 / −0.068
 
 514 (125)
 
@@ -3085,13 +3715,15 @@ LGG
 
 LIHC
 
-371
+371 / 371
 
 −0.023 (.699)
 
 −0.024 (.672)
 
 −0.091 (.120)
+
+0.000 / −0.002 / −0.069
 
 370 (130)
 
@@ -3103,13 +3735,15 @@ LIHC
 
 LUAD
 
-499
+504 / 499
 
 −0.162 (< .001)
 
 −0.164 (< .001)
 
 −0.267 (< .001)
+
++0.003 / −0.003 / −0.105
 
 485 (177)
 
@@ -3121,13 +3755,15 @@ LUAD
 
 LUSC
 
-496
+501 / 496
 
 −0.253 (< .001)
 
 −0.255 (< .001)
 
 −0.180 (< .001)
+
++0.005 / −0.002 / +0.073
 
 489 (212)
 
@@ -3139,13 +3775,15 @@ LUSC
 
 OV
 
-419
+419 / 419
 
 −0.210 (< .001)
 
 −0.206 (< .001)
 
 −0.183 (< .001)
+
+0.000 / +0.004 / +0.027
 
 417 (260)
 
@@ -3157,13 +3795,15 @@ OV
 
 PRAD
 
-486
+492 / 486
 
 −0.030 (.599)
 
 −0.031 (.552)
 
 −0.054 (.311)
+
+0.000 / −0.001 / −0.024
 
 492 (10)
 
@@ -3175,13 +3815,15 @@ PRAD
 
 READ
 
-166
+166 / 166
 
 0.006 (.938)
 
 0.006 (.939)
 
 −0.064 (.487)
+
+0.000 / 0.000 / −0.070
 
 165 (25)
 
@@ -3193,13 +3835,15 @@ READ
 
 SKCM
 
-465
+465 / 465
 
 −0.319 (< .001)
 
 −0.312 (< .001)
 
 −0.247 (< .001)
+
+0.000 / +0.007 / +0.071
 
 450 (211)
 
@@ -3211,13 +3855,15 @@ SKCM
 
 THCA
 
-492
+493 / 492
 
 −0.108 (.032)
 
 −0.126 (.010)
 
 −0.228 (< .001)
+
+−0.003 / −0.019 / −0.121
 
 493 (16)
 
@@ -3229,13 +3875,15 @@ THCA
 
 UCEC
 
-538
+540 / 538
 
 −0.219 (< .001)
 
 −0.210 (< .001)
 
 −0.174 (< .001)
+
++0.000 / +0.009 / +0.045
 
 537 (90)
 
@@ -3247,13 +3895,15 @@ UCEC
 
 UCS
 
-57
+57 / 57
 
 −0.074 (.648)
 
 −0.148 (.323)
 
 −0.074 (.649)
+
+0.000 / −0.074 / −0.001
 
 57 (35)
 
@@ -3263,7 +3913,971 @@ UCS
 
 .883 / .074
 
-Table S12: Pooled versus within-group Spearman correlation profiles for CD276, PVR, and TGFB1 across 20 CCLE tissues and 21 TCGA cancer types.
+Table S13: Site-level patient membership and medians for Thorsson ITH (T1-02; n = 7,524), full Andor EXPANDS (n = 945), and paired EXPANDS versus PyClone (T1-03; n = 888 across 11 sites; full-to-paired EXPANDS median rank shift Δρ = +0.026).
+
+Cancer
+
+Thorsson n
+
+Thorsson med S / ITH
+
+Full EXPANDS n (med)
+
+Paired n
+
+Paired med S
+
+Paired EXPANDS / PyClone med
+
+ACC
+
+76
+
++0.245 / 0.060
+
+—
+
+—
+
+—
+
+—
+
+BLCA
+
+391
+
++0.371 / 0.160
+
+113 (6.0)
+
+111
+
++0.298
+
+6.0 / 3.0
+
+BRCA
+
+1001
+
++0.212 / 0.090
+
+—
+
+—
+
+—
+
+—
+
+CESC
+
+289
+
++0.232 / 0.100
+
+33 (4.0)
+
+33
+
++0.348
+
+4.0 / 3.0
+
+COAD
+
+379
+
++0.254 / 0.090
+
+—
+
+—
+
+—
+
+—
+
+GBM
+
+144
+
++0.238 / 0.070
+
+40 (4.5)
+
+38
+
++0.229
+
+4.0 / 4.0
+
+HNSC
+
+483
+
++0.853 / 0.130
+
+163 (4.0)
+
+162
+
++1.088
+
+4.0 / 3.0
+
+KICH
+
+61
+
+−1.128 / 0.000
+
+—
+
+—
+
+—
+
+—
+
+KIRC
+
+323
+
+−0.645 / 0.030
+
+64 (3.0)
+
+59
+
+−0.656
+
+3.0 / 2.0
+
+KIRP
+
+269
+
+−0.944 / 0.010
+
+—
+
+—
+
+—
+
+—
+
+LGG
+
+501
+
+−0.849 / 0.040
+
+166 (3.0)
+
+145
+
+−0.536
+
+3.0 / 3.0
+
+LIHC
+
+353
+
+−0.416 / 0.070
+
+—
+
+—
+
+—
+
+—
+
+LUAD
+
+479
+
+−0.456 / 0.240
+
+77 (5.0)
+
+77
+
++0.171
+
+5.0 / 3.0
+
+LUSC
+
+465
+
++0.735 / 0.220
+
+87 (6.0)
+
+86
+
++0.662
+
+6.5 / 2.0
+
+OV
+
+279
+
++0.282 / 0.180
+
+—
+
+—
+
+—
+
+—
+
+PRAD
+
+465
+
+−0.793 / 0.030
+
+91 (2.0)
+
+81
+
+−0.351
+
+2.0 / 2.0
+
+READ
+
+138
+
++0.250 / 0.110
+
+—
+
+—
+
+—
+
+—
+
+SKCM
+
+455
+
++0.857 / 0.100
+
+53 (9.0)
+
+52
+
++0.805
+
+9.0 / 2.5
+
+THCA
+
+438
+
+−0.722 / 0.000
+
+58 (2.0)
+
+44
+
+−0.557
+
+2.0 / 2.0
+
+UCEC
+
+486
+
++0.412 / 0.020
+
+—
+
+—
+
+—
+
+—
+
+UCS
+
+49
+
++2.393 / 0.190
+
+—
+
+—
+
+—
+
+—
+
+Table S14: Per-cancer Kaplan–Meier overall survival medians (n = 8,334 endpoint-complete patients) and exact minimum-ρ and maximum-ρ witness rankings across all follow-up-feasible placements of the six unreached medians (T1-04).
+
+Cancer
+
+n (events)
+
+Median S (OS cohort)
+
+KM median OS
+
+Tied-high rank
+
+Min-ρ witness rank
+
+Max-ρ witness rank
+
+GBM
+
+153 (120)
+
++0.243
+
+419 d
+
+1.0
+
+1
+
+1
+
+UCS
+
+57 (35)
+
++2.411
+
+810 d
+
+2.0
+
+2
+
+2
+
+BLCA
+
+401 (174)
+
++0.371
+
+1,036 d
+
+3.0
+
+3
+
+3
+
+OV
+
+417 (260)
+
++0.281
+
+1,354 d
+
+4.0
+
+4
+
+4
+
+LUAD
+
+495 (180)
+
+−0.468
+
+1,498 d
+
+5.0
+
+5
+
+5
+
+LUSC
+
+495 (212)
+
++0.734
+
+1,656 d
+
+6.0
+
+6
+
+6
+
+LIHC
+
+370 (130)
+
+−0.414
+
+1,694 d
+
+7.0
+
+7
+
+7
+
+HNSC
+
+517 (219)
+
++0.871
+
+1,718 d
+
+8.0
+
+8
+
+8
+
+ACC
+
+79 (28)
+
++0.241
+
+2,405 d
+
+9.0
+
+9
+
+9
+
+SKCM
+
+450 (211)
+
++0.845
+
+2,421 d
+
+10.0
+
+10
+
+10
+
+COAD
+
+441 (101)
+
++0.240
+
+2,532 d
+
+11.0
+
+11
+
+11
+
+LGG
+
+514 (125)
+
+−0.848
+
+2,660 d
+
+12.0
+
+12
+
+12
+
+KIRC
+
+528 (175)
+
+−0.684
+
+2,764 d
+
+13.0
+
+13
+
+13
+
+CESC
+
+302 (70)
+
++0.193
+
+3,097 d
+
+14.0
+
+14
+
+14
+
+BRCA
+
+1,073 (147)
+
++0.201
+
+3,945 d
+
+15.0
+
+15
+
+15
+
+KICH
+
+65 (9)
+
+−1.160
+
+Unreached (last 4,676 d)
+
+18.5
+
+21
+
+16
+
+KIRP
+
+288 (44)
+
+−0.928
+
+Unreached (last 5,925 d)
+
+18.5
+
+20
+
+17
+
+PRAD
+
+492 (10)
+
+−0.795
+
+Unreached (last 5,024 d)
+
+18.5
+
+19
+
+18
+
+READ
+
+165 (25)
+
++0.220
+
+Unreached (last 3,932 d)
+
+18.5
+
+17
+
+20
+
+THCA
+
+493 (16)
+
+−0.732
+
+Unreached (last 5,423 d)
+
+18.5
+
+18
+
+19
+
+UCEC
+
+539 (90)
+
++0.396
+
+Unreached (last 6,859 d)
+
+18.5
+
+16
+
+21
+
+Note on across-cancer median survival correlation provenance (T1-04 vs. Section D): in T1-04, cancer-type median stemness is computed over the 8,334 endpoint-complete survival patients (giving tied-high ρ = −0.590, P = .005), whereas the primary reconstruction and T2-01 (Section D) compute cancer-type median stemness over all 8,381 eligible TCGA tumours (giving ρ = −0.566, P = .007).
+
+Table S15: Locus-specific partial OLS slopes of log2(RPM + 1) ERV expression on stemness (n = 4,787 matched TCGA tumours, adjusted for cancer site and immune signature) with HC3 standard errors and simultaneous 95% Bonferroni intervals across 66 screened loci (T1-07).
+
+Locus
+
+Slope (log2 RPM+1 / SD)
+
+HC3 SE
+
+Simultaneous 95% CI
+
+Bound
+
+ERVE-2
+
+−0.467
+
+0.0174
+
+[−0.526, −0.409]
+
+Upper < 0
+
+ERVE-3
+
+−0.425
+
+0.0143
+
+[−0.473, −0.377]
+
+Upper < 0
+
+ERVE-1
+
+−0.394
+
+0.0161
+
+[−0.448, −0.339]
+
+Upper < 0
+
+ERVK-5
+
+−0.238
+
+0.0147
+
+[−0.288, −0.189]
+
+Upper < 0
+
+ERVK-24
+
+−0.204
+
+0.0132
+
+[−0.248, −0.160]
+
+Upper < 0
+
+ERV3-2
+
+−0.204
+
+0.0173
+
+[−0.262, −0.146]
+
+Upper < 0
+
+ERVK3-2
+
+−0.193
+
+0.0143
+
+[−0.241, −0.145]
+
+Upper < 0
+
+ERVFH21-1
+
+−0.183
+
+0.0082
+
+[−0.211, −0.155]
+
+Upper < 0
+
+ERVH-1
+
+−0.169
+
+0.0176
+
+[−0.228, −0.110]
+
+Upper < 0
+
+ERVK-6
+
+−0.158
+
+0.0112
+
+[−0.195, −0.120]
+
+Upper < 0
+
+ERVW-6
+
+−0.157
+
+0.0146
+
+[−0.207, −0.108]
+
+Upper < 0
+
+ERVH-7
+
+−0.146
+
+0.0105
+
+[−0.181, −0.110]
+
+Upper < 0
+
+ERV3-1
+
+−0.144
+
+0.0214
+
+[−0.216, −0.072]
+
+Upper < 0
+
+ERVFRD-2
+
+−0.142
+
+0.0085
+
+[−0.170, −0.113]
+
+Upper < 0
+
+ERVV-1
+
+−0.137
+
+0.0075
+
+[−0.163, −0.112]
+
+Upper < 0
+
+ERVW-1
+
+−0.133
+
+0.0090
+
+[−0.163, −0.102]
+
+Upper < 0
+
+ERVK-1
+
+−0.132
+
+0.0097
+
+[−0.165, −0.099]
+
+Upper < 0
+
+ERVV-2
+
+−0.126
+
+0.0078
+
+[−0.152, −0.100]
+
+Upper < 0
+
+ERV9-1
+
+−0.117
+
+0.0142
+
+[−0.164, −0.069]
+
+Upper < 0
+
+ERVK-7
+
+−0.114
+
+0.0127
+
+[−0.157, −0.071]
+
+Upper < 0
+
+ERVK-10
+
+−0.108
+
+0.0120
+
+[−0.148, −0.067]
+
+Upper < 0
+
+ERVK-21
+
+−0.107
+
+0.0100
+
+[−0.140, −0.073]
+
+Upper < 0
+
+ERVH-2
+
+−0.104
+
+0.0244
+
+[−0.187, −0.022]
+
+Upper < 0
+
+ERVK-11
+
+−0.100
+
+0.0097
+
+[−0.133, −0.067]
+
+Upper < 0
+
+ERVFC1-1
+
+−0.091
+
+0.0135
+
+[−0.136, −0.045]
+
+Upper < 0
+
+ERVK-25
+
+−0.087
+
+0.0083
+
+[−0.115, −0.059]
+
+Upper < 0
+
+ERVK-9
+
+−0.084
+
+0.0088
+
+[−0.114, −0.055]
+
+Upper < 0
+
+ERVK-22
+
+−0.081
+
+0.0112
+
+[−0.119, −0.043]
+
+Upper < 0
+
+ERVK-17
+
+−0.076
+
+0.0079
+
+[−0.102, −0.049]
+
+Upper < 0
+
+ERVH-6
+
+−0.062
+
+0.0098
+
+[−0.095, −0.029]
+
+Upper < 0
+
+ERVH-4
+
+−0.051
+
+0.0176
+
+[−0.111, 0.008]
+
+Includes 0
+
+ERVS71-1
+
+−0.041
+
+0.0169
+
+[−0.098, 0.016]
+
+Includes 0
+
+ERVK3-1
+
++0.012
+
+0.0103
+
+[−0.023, 0.047]
+
+Includes 0
+
+Table S16: Summary of pooled versus within-group Spearman correlation profiles for CD276, PVR, and TGFB1 across 20 CCLE tissues (n = 966) and 21 TCGA cancer types (n = 8,381; T1-08).
 
 Dataset and gene
 
@@ -3377,15 +4991,449 @@ TCGA: TGFB1
 
 0
 
+Table S17: Within-tissue Spearman correlations for CD276, PVR, and TGFB1 across all 20 eligible CCLE tissues (60 group estimates; values show ρ, two-sided P, 357-test family BH q, and Δρ = within-tissue minus pooled ρ; T1-08).
+
+Group
+
+n
+
+CD276: ρ (P; q; Δρ)
+
+PVR: ρ (P; q; Δρ)
+
+TGFB1: ρ (P; q; Δρ)
+
+Autonomic ganglia
+
+16
+
++0.08 (.778; .892; Δ−0.37)
+
+−0.30 (.264; .444; Δ−0.72)
+
++0.26 (.322; .522; Δ0.00)
+
+Bone
+
+27
+
++0.33 (.091; .223; Δ−0.12)
+
++0.40 (.037; .115; Δ−0.02)
+
+−0.16 (.431; .629; Δ−0.43)
+
+Breast
+
+56
+
++0.36 (.006; .032; Δ−0.09)
+
++0.56 (< .001; < .001; Δ+0.14)
+
++0.62 (< .001; < .001; Δ+0.36)
+
+Central nervous system
+
+65
+
+−0.04 (.772; .891; Δ−0.49)
+
++0.30 (.016; .065; Δ−0.13)
+
++0.02 (.875; .932; Δ−0.25)
+
+Endometrium
+
+28
+
+−0.05 (.788; .893; Δ−0.50)
+
+−0.28 (.151; .312; Δ−0.70)
+
++0.39 (.043; .123; Δ+0.12)
+
+Haematopoietic and lymphoid tissue
+
+169
+
++0.22 (.003; .021; Δ−0.23)
+
++0.21 (.006; .032; Δ−0.21)
+
++0.11 (.173; .344; Δ−0.16)
+
+Kidney
+
+32
+
+−0.02 (.925; .961; Δ−0.47)
+
+−0.18 (.324; .524; Δ−0.60)
+
+−0.12 (.515; .688; Δ−0.39)
+
+Large intestine
+
+59
+
++0.21 (.104; .252; Δ−0.24)
+
++0.31 (.017; .067; Δ−0.11)
+
++0.52 (< .001; < .001; Δ+0.25)
+
+Liver
+
+25
+
+−0.08 (.688; .826; Δ−0.53)
+
++0.11 (.606; .767; Δ−0.31)
+
++0.41 (.040; .117; Δ+0.15)
+
+Lung
+
+181
+
++0.04 (.558; .724; Δ−0.41)
+
++0.15 (.037; .115; Δ−0.27)
+
++0.47 (< .001; < .001; Δ+0.20)
+
+Oesophagus
+
+26
+
++0.23 (.257; .436; Δ−0.22)
+
+−0.05 (.818; .909; Δ−0.47)
+
++0.57 (.003; .017; Δ+0.30)
+
+Ovary
+
+48
+
++0.01 (.968; .981; Δ−0.44)
+
+−0.24 (.104; .252; Δ−0.66)
+
++0.37 (.011; .048; Δ+0.10)
+
+Pancreas
+
+41
+
+−0.11 (.484; .667; Δ−0.56)
+
++0.24 (.137; .296; Δ−0.19)
+
++0.33 (.036; .114; Δ+0.06)
+
+Pleura
+
+11
+
+−0.59 (.056; .153; Δ−1.04)
+
++0.35 (.298; .493; Δ−0.08)
+
+−0.73 (.011; .050; Δ−0.99)
+
+Skin
+
+56
+
+−0.06 (.651; .802; Δ−0.51)
+
++0.38 (.004; .025; Δ−0.05)
+
++0.55 (< .001; < .001; Δ+0.28)
+
+Soft tissue
+
+19
+
+−0.12 (.622; .784; Δ−0.57)
+
++0.56 (.012; .053; Δ+0.14)
+
++0.47 (.040; .118; Δ+0.21)
+
+Stomach
+
+37
+
++0.54 (< .001; .005; Δ+0.09)
+
++0.20 (.224; .399; Δ−0.22)
+
++0.66 (< .001; < .001; Δ+0.39)
+
+Thyroid
+
+11
+
+−0.03 (.937; .964; Δ−0.48)
+
+−0.05 (.873; .932; Δ−0.48)
+
++0.05 (.894; .943; Δ−0.22)
+
+Upper aerodigestive tract
+
+32
+
++0.02 (.932; .961; Δ−0.43)
+
++0.28 (.125; .283; Δ−0.15)
+
++0.13 (.475; .660; Δ−0.14)
+
+Urinary tract
+
+27
+
+−0.17 (.391; .593; Δ−0.62)
+
++0.13 (.504; .682; Δ−0.29)
+
++0.14 (.477; .660; Δ−0.12)
+
+Table S18: Within-cancer Spearman correlations for CD276, PVR, and TGFB1 across all 21 TCGA solid cancers (63 group estimates; values show ρ, two-sided P, 374-test family BH q, and Δρ = within-cancer minus pooled ρ; T1-08).
+
+Group
+
+n
+
+CD276: ρ (P; q; Δρ)
+
+PVR: ρ (P; q; Δρ)
+
+TGFB1: ρ (P; q; Δρ)
+
+ACC
+
+79
+
++0.45 (< .001; < .001; Δ−0.03)
+
++0.08 (.461; .554; Δ−0.10)
+
++0.01 (.915; .950; Δ−0.10)
+
+BLCA
+
+402
+
++0.45 (< .001; < .001; Δ−0.03)
+
++0.45 (< .001; < .001; Δ+0.26)
+
++0.25 (< .001; < .001; Δ+0.14)
+
+BRCA
+
+1075
+
++0.34 (< .001; < .001; Δ−0.14)
+
++0.39 (< .001; < .001; Δ+0.21)
+
+−0.16 (< .001; < .001; Δ−0.27)
+
+CESC
+
+302
+
++0.52 (< .001; < .001; Δ+0.04)
+
++0.36 (< .001; < .001; Δ+0.17)
+
++0.17 (.002; .005; Δ+0.06)
+
+COAD
+
+444
+
++0.06 (.189; .264; Δ−0.41)
+
+0.00 (.936; .954; Δ−0.19)
+
+−0.03 (.589; .677; Δ−0.14)
+
+GBM
+
+154
+
++0.35 (< .001; < .001; Δ−0.13)
+
++0.19 (.020; .038; Δ0.00)
+
+−0.12 (.145; .213; Δ−0.23)
+
+HNSC
+
+518
+
++0.45 (< .001; < .001; Δ−0.03)
+
++0.27 (< .001; < .001; Δ+0.09)
+
++0.11 (.015; .029; Δ0.00)
+
+KICH
+
+66
+
+−0.08 (.542; .638; Δ−0.55)
+
+−0.21 (.098; .153; Δ−0.39)
+
++0.15 (.241; .330; Δ+0.04)
+
+KIRC
+
+528
+
++0.36 (< .001; < .001; Δ−0.11)
+
++0.17 (< .001; < .001; Δ−0.02)
+
++0.24 (< .001; < .001; Δ+0.13)
+
+KIRP
+
+289
+
++0.22 (< .001; < .001; Δ−0.26)
+
++0.24 (< .001; < .001; Δ+0.05)
+
++0.13 (.024; .044; Δ+0.02)
+
+LGG
+
+516
+
++0.53 (< .001; < .001; Δ+0.05)
+
++0.16 (< .001; < .001; Δ−0.03)
+
++0.06 (.188; .264; Δ−0.05)
+
+LIHC
+
+371
+
++0.40 (< .001; < .001; Δ−0.08)
+
++0.01 (.922; .950; Δ−0.18)
+
++0.37 (< .001; < .001; Δ+0.26)
+
+LUAD
+
+504
+
++0.40 (< .001; < .001; Δ−0.08)
+
++0.34 (< .001; < .001; Δ+0.15)
+
+−0.07 (.132; .197; Δ−0.18)
+
+LUSC
+
+501
+
++0.33 (< .001; < .001; Δ−0.15)
+
++0.01 (.799; .869; Δ−0.18)
+
+−0.13 (.003; .006; Δ−0.25)
+
+OV
+
+419
+
++0.24 (< .001; < .001; Δ−0.24)
+
++0.11 (.031; .055; Δ−0.08)
+
+−0.03 (.489; .583; Δ−0.14)
+
+PRAD
+
+492
+
++0.16 (< .001; .001; Δ−0.32)
+
++0.00 (.954; .965; Δ−0.19)
+
+−0.06 (.157; .227; Δ−0.17)
+
+READ
+
+166
+
++0.18 (.019; .036; Δ−0.29)
+
++0.04 (.644; .732; Δ−0.15)
+
++0.01 (.904; .944; Δ−0.10)
+
+SKCM
+
+465
+
++0.09 (.058; .097; Δ−0.39)
+
++0.22 (< .001; < .001; Δ+0.03)
+
+−0.09 (.057; .095; Δ−0.20)
+
+THCA
+
+493
+
++0.40 (< .001; < .001; Δ−0.07)
+
++0.27 (< .001; < .001; Δ+0.08)
+
+−0.08 (.077; .124; Δ−0.19)
+
+UCEC
+
+540
+
++0.09 (.040; .069; Δ−0.39)
+
++0.11 (.015; .028; Δ−0.08)
+
+−0.11 (.008; .017; Δ−0.22)
+
+UCS
+
+57
+
++0.02 (.881; .936; Δ−0.46)
+
+−0.14 (.307; .396; Δ−0.33)
+
+−0.14 (.313; .403; Δ−0.25)
+
 Operational specifications for reproducing each check from staged inputs are fixed in analysis/03_tier1/ using pinned R 4.6.1 and Bioconductor 3.23 (LC_COLLATE = C). For the shared TCGA expression cohort (n = 8,381 across 21 projects), UCSC Xena GDC STAR FPKM-UQ matrices (log2(FPKM-UQ + 1)) are mapped via exact versioned GENCODE v36 symbols (59,427 unique symbols from 60,660 features; 103 of 109 stemness genes mapped; missing aliases SKIV2L2, ZNF788, C14orf166, RARS, IARS, GARS), collapsing duplicate symbols by highest prefilter linear FPKM-UQ mean with ascending byte-order tie break and preserving alphabetical-first project source order. Primary specimens (code 01, plus code 06 for SKCM) are filtered by removing all specimens from participants with multiple eligible expression profiles prior to exact sample-vial joining against finite Aran consensus purity (CPE in [0, 1]). Stemness S uses serial GSVA::ssgseaParam(alpha = 0.25, minSize = 1, maxSize = Inf, normalize = FALSE) z-scored across all eligible samples; the immune signature sums separately z-scored xCell::rawEnrichmentAnalysis scores for CD8+ T-cells, NK cells, and B-cells without spillover correction (10,523 of 10,808 reference genes).
 
-Check-specific operational details are as follows. In T1-01, within-site midranks of S and the immune signature are residualised on pathology IHC purity midranks (n = 8,353) without reranking, using two-sided t tests on n − 3 degrees of freedom and 21-position Benjamini–Hochberg adjustment (0 failed sites). In T1-02, linear CPE is replaced by cancer-specific two-column natural cubic splines with knots at each site’s minimum, median, and maximum CPE, verified by Frisch–Waugh–Lovell residualisation (maximum discrepancy ≤ 2.78 × 10−16). In T1-03, EXPANDS (a,c verified against e,g; 1,165 participants) and PyClone (b,d verified against f,h; 1,107 participants) are compared on their exact 888-patient intersection across 11 sites. In T1-04, dynamic programming over doubled ranks enumerates exact minimum and maximum Spearman correlations across all strict placements of the 6 unreached Kaplan–Meier medians permitted by site follow-up censoring (n = 8,334; both witness orders verified). In T1-05, all 21 per-cancer Efron Cox models (Surv(OS.time, OS) ~ S + age + CPE; n = 8,314) converged with zero warnings and finite standard errors; cox.zph(transform = "km") flagged stemness proportional hazards (P < .05) in 7 sites (BLCA, BRCA, GBM, KICH, KIRP, LGG, LIHC) and global proportional hazards in 4 sites (BLCA, KIRP, LGG, OV). In T1-06, Reactome pathway R-HSA-909733 (reactome.db 1.96.0, 57 mapped symbols via org.Hs.eg.db 3.23.1, 1 unresolved Entrez ID 43740575) is scored on the full CCLE 18Q1 matrix (1,048 lines), joined to Cell_lines_annotations_20181226.txt (985 known primary sites), restricted to tissues with > 10 lines (966 lines), and compared before and after tissue fixed effects on the 797 non-haematopoietic lines across 19 tissues. In T1-07, 4,787 matched TCGA-provenance Rooney specimens are filtered to the 33 loci strictly above median raw RPM IQR (M = 66), transformed via log2(RPM + 1), tested with 1,000 unrestricted reduced-model permutations (vegan::anova.cca, seed 181821, Mersenne-Twister/Inversion/Rejection; MCSE = 0.000706), and paired with per-locus OLS slopes and HC3 Bonferroni intervals (z = 3.3678 across all 66 screened loci; FWL agreement ≤ 5 × 10−16). In T1-08, Benjamini–Hochberg adjustment spans the full 17-gene published heatmap family × groups plus overall column (357 tests in CCLE with 0 untestable; 374 tests in TCGA with 1 untestable constant-rank cell READ/CLEC4G retained in the family size).
+Check-specific operational details are as follows. In T1-01, within-site midranks of S and the immune signature are residualised on pathology IHC purity midranks (n = 8,353) without reranking, using two-sided t tests on n − 3 degrees of freedom and 21-position Benjamini–Hochberg adjustment (0 failed sites; full-to-matched shift changes 0 negative signs and 0 discoveries). In T1-02, linear CPE in Y ~ S + site + CPE is replaced by cancer-specific two-column natural cubic splines with knots at each site’s minimum, median, and maximum CPE, verified by Frisch–Waugh–Lovell residualisation (maximum discrepancy ≤ 2.78 × 10−16). In T1-03, EXPANDS (a,c verified against e,g; 1,165 participants) and PyClone (b,d verified against f,h; 1,107 participants) are compared on their exact 888-patient intersection across 11 sites using unweighted Spearman across site medians and linear OLS clones ~ S + site + CPE (95% t intervals). In T1-04, dynamic programming over doubled ranks enumerates exact minimum and maximum Spearman correlations across all strict placements of the 6 unreached Kaplan–Meier medians permitted by site follow-up censoring (n = 8,334; both witness orders verified). In T1-05, all 21 per-cancer Efron Cox models (Surv(OS.time, OS) ~ S + age + CPE; n = 8,314) converged with zero warnings and finite standard errors (95% Wald intervals); cox.zph(transform = "km") flagged stemness proportional hazards (P < .05) in 7 sites (BLCA, BRCA, GBM, KICH, KIRP, LGG, LIHC) and global proportional hazards in 4 sites (BLCA, KIRP, LGG, OV). In the separate primary-reconstruction pooled stratified Cox model (Surv(OS.time, OS) ~ S + age + strata(site); n = 8,314), Schoenfeld testing also flagged stemness (P < .001) and global proportional hazards (P < .001). In T1-06, Reactome pathway R-HSA-909733 (reactome.db 1.96.0, 57 mapped symbols via org.Hs.eg.db 3.23.1, 1 unresolved Entrez ID 43740575) is scored on the full CCLE 18Q1 matrix (1,048 lines), joined to Cell_lines_annotations_20181226.txt (985 known primary sites), restricted to tissues with > 10 lines (966 lines), and compared via IFN ~ S versus IFN ~ S + tissue (95% t intervals) on the 797 non-haematopoietic lines across 19 tissues. In T1-07, 4,787 matched TCGA-provenance Rooney specimens are filtered to the 33 loci strictly above median raw RPM IQR (M = 66), transformed via log2(RPM + 1), tested with 1,000 unrestricted reduced-model permutations (vegan::anova.cca, seed 181821, Mersenne-Twister/Inversion/Rejection; 0/1,000 exceedances, binomial 95% exceedance CI [0.0000, 0.0037], MCSE = 0.000706, floor 1/1,001), and paired with per-locus OLS log2(RPM + 1) ~ S + site + immune slopes and HC3 Bonferroni intervals (z = 3.3678 across all 66 screened loci; sign-count endpoints L = count of upper limits < 0 and U = count of lower limits < 0; FWL agreement ≤ 5 × 10−16). In T1-08, Benjamini–Hochberg adjustment spans the full 17-gene published heatmap family × groups plus overall column (357 tests in CCLE with 0 untestable; 374 tests in TCGA with 1 untestable constant-rank cell READ/CLEC4G retained in the family size).
 
 D. Retrospective Diagnostics
 
-Four post-lock diagnostic tickets (T2-01–T2-04) were registered in protocol/tier2_tickets.md after observing concordance differences between the two independent reconstructions and prior to running diagnostic code. Zero post-lock external candidates (PX-) were routed from the external review (protocol/postlock_external_candidates.md). None of these retrospective diagnostics alters any registered claim verdict. Table S13 summarises the four tickets, and Table S14 reports the paired sensitivity comparisons from results/tier2/T2-01.json through T2-04.json.
+Four post-lock diagnostic tickets (T2-01–T2-04) were registered in protocol/tier2_tickets.md after observing concordance differences between the two independent reconstructions and prior to running diagnostic code. Zero post-lock external candidates (PX-) were routed from the external review (protocol/postlock_external_candidates.md). None of these retrospective diagnostics alters any registered claim verdict. Table S19 summarises the four tickets, and Table S20 reports the paired sensitivity comparisons, interval bases, and paired shifts from results/tier2/T2-01.json through T2-04.json. In particular, T2-02 isolates specimen-membership restrictions on frozen scores (colorectal Δρ = +0.074, paired delete-one jackknife 95% CI [0.040, 0.107]) separately from score-construction differences between independent implementations, and T2-03 tests feature-row ordering while holding tissue fixed effects on the 840 column-derived non-haematopoietic lines (distinct from the 797-line annotation-joined cohort in main-text Table 2).
 
-Table S13: Retrospective diagnostic tickets opened after baseline concordance (none pre-specified).
+Table S19: Retrospective diagnostic tickets opened after baseline concordance (none pre-specified).
 
 Ticket
 
@@ -3437,87 +5485,125 @@ confirmed
 
 The workbook switch changes coverage with identical counts on the overlap and both adjusted slopes remain positive.
 
-Table S14: Paired sensitivity comparisons from retrospective concordance diagnostics.
+Table S20: Paired sensitivity comparisons and shifts from retrospective concordance diagnostics. Single-condition intervals are 95% delete-one jackknife normal CIs for rank correlations (T2-01, T2-02), 95% Wald CIs for Cox log HRs (T2-01), and 95% t intervals for OLS slopes (T2-03, T2-04); paired shifts use delete-one jackknife normal or paired sandwich normal 95% CIs conditional on fixed scores.
 
 Ticket
 
-Diagnostic
+Diagnostic comparison (cohort and model)
 
 First condition
 
 Second condition
 
-T2-01
-
-TCGA across-cancer median OS correlation (v36 vs. v22 scores)
-
-ρ = −0.566, P = .007
-
-ρ = −0.451, P = .040
+Paired shift [95% CI]
 
 T2-01
 
-TCGA pan-cancer stratified Cox log HR (with vs. without age, v36)
+TCGA across-cancer median OS ρ (n = 21 sites; v36 vs. v22 scores)
 
-0.2338 [0.1825, 0.2851]
+ρ = −0.566 [−0.890, −0.242], P = .007
 
-0.2286 [0.1771, 0.2802]
+ρ = −0.451 [−0.844, −0.059], P = .040
+
+Δρ = +0.115 [−0.061, 0.291] (jackknife)
 
 T2-01
 
-TCGA within-cancer Cox adverse BH discoveries (v36 vs. v22 scores)
+TCGA across-cancer median immune ρ (n = 21 sites; v36 vs. v22 scores)
+
+ρ = +0.040 [−0.460, 0.541], P = .862
+
+ρ = +0.069 [−0.436, 0.574], P = .767
+
+Δρ = +0.029 [−0.075, 0.132] (jackknife)
+
+T2-01
+
+TCGA pan-cancer stratified Cox log HR (n = 8,314; with vs. without age, v36 vs. v22)
+
+0.2338 [0.1825, 0.2851] (age); 0.2286 (no age)
+
+0.2303 [0.1791, 0.2814] (age); 0.2258 (no age)
+
+Δ = −0.0035 [−0.0066, −0.0004] (sandwich, age)
+
+T2-01
+
+TCGA within-cancer Cox adverse discoveries (n = 8,314; v36 vs. v22 scores)
 
 10/21 nominal; 10/21 BH
 
 10/21 nominal; 10/21 BH
+
+Identical counts (0 shift)
 
 T2-02
 
-Colorectal GSE39582 (all 585 profiles vs. 566 primary tumours)
+Colorectal GSE39582 Spearman ρ (frozen scores: all 585 vs. 566 primary tumours)
 
 ρ = −0.090 [−0.173, −0.006], P = .030
 
 ρ = −0.016 [−0.100, 0.068], P = .709
 
+Δρ = +0.074 [0.040, 0.107] (jackknife)
+
 T2-02
 
-Lung GSE81089 (197 suffix-matched vs. 199 metadata-matched tumours)
+Lung GSE81089 Spearman ρ (frozen scores: 197 suffix vs. 199 metadata tumours)
 
-ρ = −0.112, P = .116
+ρ = −0.112 [−0.249, 0.024], P = .116
 
-ρ = −0.113, P = .111
+ρ = −0.113 [−0.248, 0.021], P = .111
 
-T2-03
-
-CCLE non-haematopoietic IFN slope (source order vs. mean-sorted rows)
-
-−0.133, P = .001
-
-−0.166, P < .001
+Δρ = −0.001 [−0.005, 0.003] (jackknife)
 
 T2-03
 
-CCLE expressed ERV counts (median RPKM > 0 vs. > 1)
+CCLE non-haematopoietic IFN tissue-adjusted slope (n = 840 column labels; source vs. mean-sorted rows)
+
+−0.133 [−0.214, −0.053], P = .001
+
+−0.166 [−0.245, −0.088], P < .001
+
+Δ = −0.033 [−0.050, −0.017] (sandwich)
+
+T2-03
+
+CCLE expressed ERV counts (n = 1,048 lines; median RPKM > 0 vs. > 1)
 
 7 expressed; 6 neg; 2 tissue-adj
 
 3 expressed; 3 neg; 2 tissue-adj
 
+Cutoff shifts discovery count only
+
 T2-04
 
-Andor EXPANDS adjusted slope (Fig. 5 workbook n = 943 vs. Fig. 2 n = 945)
+Andor EXPANDS adjusted slope (fixed v36 scores; Fig. 5 n = 943 vs. Fig. 2 n = 945)
 
-0.296 [0.080, 0.513], P = .007
++0.296 [0.080, 0.513], P = .007
 
-0.300 [0.084, 0.516], P = .006
++0.300 [0.084, 0.516], P = .006
+
+Δ = +0.003 [−0.007, 0.014] (sandwich)
+
+T2-04
+
+Andor EXPANDS adjusted slope (Fig. 2 n = 945; v36 vs. v22 scores)
+
++0.300 [0.084, 0.516], P = .006
+
++0.302 [0.087, 0.518], P = .006
+
+Δ = +0.002 [−0.011, 0.016] (sandwich)
 
 E. External Review, Proposals Considered and Not Run, and Dissent
 
 An independent paper-only external review (ReviScope 0.5.0a1; reviewer gpt-6.2-sol, verifier claude-opus-5-5) was run online against intake/paper.pdf and intake/supplement.pdf under the quantitative social-science profile. Its complete tool-call log (provenance/reviscope.json) was audited independently by gemini-4-neon across 42 stages and 1,758 recorded tool calls (0 incomplete calls; all 66 shell network attempts blocked by sandbox; attempted fetches of pnas.1818210116.sd01.xlsx and E-MTAB-6149.sdrf.txt returned internal errors with zero content retrieved; the final editorial stage halted on input size with 0 calls, rendering the review partial). The audit returned a clean verdict with zero shared-stage contamination (shared_stage_contamination = false): no stage accessed released study data, supplementary workbooks, study code, saved outputs, or published critiques of Miranda et al. (2019). All 27 methodological findings were classified as outcome-blind (27 outcome-blind, 0 prior-informed, 0 routed post-lock as PX-). The first 10 findings entered pre-lock planning as external candidates X-01–X-10 (the remaining 34 items comprised non-methodological contribution entries or findings beyond the 10-candidate cap). intake/prior_knowledge.md was available pre-lock (blind_to_prior = false), identified no direct reproduction or correction (noting adjacent TCGA work in Zhang et al. (2022)), and supplied zero checks, margins, or decision rules.
 
-Table S15 lists the proposal origins and blinding status of all 8 registered checks, attributing blinded planning memos (memo_a, memo_b, memo_c) to their revealed models and analytical focuses. Table S16 documents all serious proposals considered and not run, including the disposition of all 10 external candidates (X-01–X-10). Table S17 records the five substantive disagreements among planning memos and how the synthesis resolved them.
+Table S21 lists the proposal origins and blinding status of all 8 registered checks, attributing blinded planning memos (memo_a, memo_b, memo_c) to their revealed models and analytical focuses. Table S22 documents all serious proposals considered and not run, including the disposition of all 10 external candidates (X-01–X-10). Table S23 records the five substantive disagreements among planning memos and how the synthesis resolved them.
 
-Table S15: Proposal origins and blinding status of each registered check.
+Table S21: Proposal origins and blinding status of each registered check.
 
 Check
 
@@ -3573,7 +5659,7 @@ Memo A (gemini-4-neon, design)
 
 outcome blind
 
-Table S16: Methodological proposals and external candidates considered during planning and not run.
+Table S22: Methodological proposals and external candidates considered during planning and not run.
 
 Proposal
 
@@ -3663,7 +5749,7 @@ X-10 · Limit the data cannot test
 
 The CellView profile confirms sparsity and clustering and C’s Level 2 scan covers detection and donor dependence. The authors’ patient and malignant-cell labels are missing. Public clusters and assay/donor codes cannot recreate the author-defined contrasts in Fig. 6B or SI Fig. S7.
 
-Table S17: Recorded planning disagreements and synthesis resolutions.
+Table S23: Recorded planning disagreements and synthesis resolutions.
 
 Disagreement
 
@@ -3691,9 +5777,9 @@ A favoured a largely core, corrective redesign. B’s narrow CCLE IFN comparison
 
 F. Environment, AI Roles, and CRediT Contributions
 
-Table S18 summarises the reference hardware, operating system, and pinned software stack recorded in state/pipeline.json. Table S19 documents the AI model, provider, effort configuration, and CRediT contribution assigned to each pipeline role, Table S20 aggregates CRediT roles by model, and Table S21 lists the pinned R analysis packages restored from env/renv.lock.
+Table S24 summarises the reference hardware, operating system, and pinned software stack recorded in state/pipeline.json. Table S25 documents the AI model, provider, effort configuration, CRediT contribution, and stage completion status at this revision (distinguishing completed stages through Step 6B from subsequent planned editorial polish, diff-gate, packaging, and replay roles; human scholarly review and attestations remain open in main-text Statements). Table S26 aggregates CRediT roles by model, and Table S27 lists the pinned R analysis packages restored from env/renv.lock.
 
-Table S18: Reference runtime and host environment summary.
+Table S24: Reference runtime and host environment summary.
 
 Component
 
@@ -3723,7 +5809,7 @@ Anchor mode
 
 Methods-based dual reconstruction (no original scripts released)
 
-Table S19: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+Table S25: AI models, providers, effort settings, CRediT contributions, and stage statuses by pipeline role at Step 6B (human attestations remain open).
 
 Role
 
@@ -3735,6 +5821,8 @@ Effort
 
 CRediT contribution
 
+Stage status
+
 coordinator
 
 antigravity
@@ -3744,6 +5832,8 @@ gemini-4-neon
 xhigh
 
 Project administration, Supervision
+
+Active (S1–S6)
 
 2A-design
 
@@ -3755,6 +5845,8 @@ high
 
 Methodology (design and theory threats)
 
+Completed
+
 2C
 
 antigravity
@@ -3764,6 +5856,8 @@ gemini-4-neon
 high
 
 Validation (pre-registration audit)
+
+Completed
 
 3B
 
@@ -3775,6 +5869,8 @@ high
 
 Software, Validation (independent recode)
 
+Completed
+
 4B
 
 antigravity
@@ -3784,6 +5880,8 @@ gemini-4-neon
 high
 
 Validation (independent analysis audit)
+
+Completed
 
 5A
 
@@ -3795,6 +5893,8 @@ high
 
 Writing – original draft (pre-draft blueprint)
 
+Completed
+
 5C
 
 antigravity
@@ -3804,6 +5904,8 @@ gemini-4-neon
 high
 
 Writing – original draft
+
+Completed
 
 6B
 
@@ -3815,6 +5917,8 @@ high
 
 Writing – review & editing (accuracy revision & Claims Ledger)
 
+Completed (current revision)
+
 6E
 
 antigravity
@@ -3824,6 +5928,8 @@ gemini-4-neon
 high
 
 Data curation (release packaging)
+
+Planned (subsequent S6 stage)
 
 1A
 
@@ -3835,6 +5941,8 @@ medium
 
 Data curation, Software (environment)
 
+Completed
+
 3A
 
 codex
@@ -3844,6 +5952,8 @@ gpt-6.2-sol
 medium
 
 Formal analysis (primary Methods-based recode)
+
+Completed
 
 7
 
@@ -3855,6 +5965,8 @@ medium
 
 Validation (cold clean-room replay)
 
+Planned (subsequent S7 replay)
+
 2A-data
 
 codex
@@ -3864,6 +5976,8 @@ gpt-6.3-astra
 high
 
 Methodology (data-processing threats)
+
+Completed
 
 4A
 
@@ -3875,6 +5989,8 @@ high
 
 Formal analysis, Software, Visualization
 
+Completed
+
 6A
 
 codex
@@ -3884,6 +6000,8 @@ gpt-6.3-astra
 high
 
 Writing – review & editing (accuracy & spine audit)
+
+Completed
 
 6D
 
@@ -3895,6 +6013,8 @@ high
 
 Validation (diff-scoped accuracy & Claims-Ledger gate)
 
+Planned (subsequent S6 stage)
+
 1B
 
 claudeAgent
@@ -3904,6 +6024,8 @@ claude-opus-5-5
 high
 
 Conceptualization (claims and targets)
+
+Completed
 
 2A-inference
 
@@ -3915,6 +6037,8 @@ high
 
 Methodology (inference threats)
 
+Completed
+
 2B
 
 codex
@@ -3924,6 +6048,8 @@ gpt-6.2-sol
 high
 
 Methodology (plan synthesis and registration)
+
+Completed
 
 5B
 
@@ -3935,6 +6061,8 @@ high
 
 Writing – review & editing (blueprint gate)
 
+Completed
+
 6C
 
 claudeAgent
@@ -3944,6 +6072,8 @@ claude-fable-5-1
 high
 
 Writing – review & editing (direct subtractive editorial polish)
+
+Planned (subsequent S6 stage)
 
 reviscope-reviewer
 
@@ -3955,6 +6085,8 @@ high
 
 Methodology (independent paper-only review)
 
+Completed (partial review)
+
 reviscope-verifier
 
 claude
@@ -3965,7 +6097,9 @@ high
 
 Validation (external review verification)
 
-Table S20: Aggregated CRediT contributions by AI model.
+Completed (partial review)
+
+Table S26: Aggregated CRediT contributions by AI model.
 
 Model
 
@@ -3991,7 +6125,7 @@ claude-fable-5-1
 
 Methodology (inference threats) [2A-inference]; Writing – review & editing (direct subtractive editorial polish) [6C]
 
-Table S21: Pinned R analysis packages from the study environment lock.
+Table S27: Pinned R analysis packages from the study environment lock.
 
 Package
 
