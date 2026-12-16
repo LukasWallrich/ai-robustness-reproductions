@@ -1,41 +1,39 @@
 # Blueprint — Miranda et al. (2019), *PNAS*
 
-## 1. Central Inference
+## Central inference
 
-In public tumour and cell-line transcriptomes, higher stemness tracks lower inferred immunity, higher heterogeneity, poorer survival, and lower retrovirus and interferon expression. Yet unreleased staining and single-cell data, weaker external cohorts, and uneven tissue patterns narrow those conclusions.
+Within solid cancer types, tumours with higher expression-based stemness generally have lower inferred lymphocyte infiltration after accounting for tumour purity. Weaker external correlations and unavailable validation data limit what this pattern establishes about immune exclusion.
 
-## 2. Original Contribution & Precise Update
+## Indicative main-text budgets
 
-Miranda et al. (2019) linked transcriptomic stemness across 21 solid cancers, cell lines, and external cohorts to lower lymphocyte infiltration, higher intratumoural heterogeneity, worse survival, suppressed endogenous retroviruses (ERVs) and type I interferon (IFN) signalling, and higher immunosuppressive genes. Without original code or contributor staining/single-cell crosswalks, dual clean-room reconstructions confirm open TCGA/CCLE directions—including negative ERV slopes after correcting an unsigned test—and purity/lineage stability, while narrowing external validation, survival breadth (10/21), caller robustness, and within-group uniformity.
+**3,540 whitespace words** including main tables, excluding Statements and References. Abstract 190, Introduction 260, Methods with Table 1 (520), Computational Reproduction 320, Results with Table 2 (1,550), Discussion 480, Social Impact and Responsibility 220. Methods and Computational Reproduction total **840**.
 
-## 3. Indicative Section Budgets
+## Argument sketch
 
-Target **~3,540 words** (3,000–3,800, excl. Statements/References; **Methods + Computational Reproduction ~840 ≤ 1,000**): Abstract ~190; Introduction ~260; Methods incl. Table 1 ~520; Computational Reproduction ~320; Results incl. Table 2 ~1,550; Discussion ~480; Social Impact ~220.
+1. **Title and abstract.** Lead with what purity adjustment adds to Miranda et al.’s immune finding. Briefly convey reconstruction and external validation limits.
+2. **Introduction.** Motivate checking expression-based evidence for immune exclusion. Note Zhang et al.’s different signature and overlapping TCGA data. Preview the study scope.
+3. **Methods.** Summarise cohorts, measures, and models. Introduce AI authorship and preregistration. Present planned reanalyses in Table 1.
+4. **Computational Reproduction.** Two independent implementations of published methods recover the main TCGA and CCLE directions. Original scripts were unavailable. Newer TCGA data yielded larger samples. Unreleased matched T-cell staining data and lung single-cell annotations and patient identifiers preclude reproducing Figs. 3A–D and 6B. Public colorectal and lung expression correlations are weaker than reported. The near-zero colorectal estimate excluding non-tumour mucosa is exploratory (Supp. B, D).
+5. **Does purity explain the immune pattern?** Within-cancer associations persist after adjustment for pathology-estimated purity on matched samples. Median scores show no clear relationship across cancers (Fig. 1, Supp. C).
+6. **How broad is the survival association?** The stratified Cox estimate reproduces. Adverse associations reach significance in 10 of 21 cancers before and after multiple-testing adjustment, with no significant protective associations. Flag proportional-hazards violations. The median survival association remains negative across feasible orderings of unreached medians (Fig. 1, Supp. C).
+7. **Does the heterogeneity association depend on measurement?** Patient-level associations persist with flexible purity adjustment. On matched patients, PyClone yields a smaller positive slope and a weaker, uncertain correlation across cancer medians (Table 2, Supp. C).
+8. **What supports the proposed immune mechanism?** The original multivariate test (*P* < .001) detects association without determining direction (Fig. 5D, p. 9024). In bulk tumours, 32 of 33 retained retrovirus slopes are negative, with at least 30 negative at simultaneous 95% confidence (Fig. 2). The inverse type I interferon association persists at reduced magnitude after tissue adjustment (Table 2). Positive pooled gene correlations conceal mixed directions, especially for CD276 across cell-line tissues and TGFB1 across cancers (Supp. C).
+9. **Discussion.** Open by interpreting stemness as a marker of immune context within cancer types. Explain why bulk and cultured-cell data leave the proposed retrovirus–interferon mechanism unresolved, an uncertainty the original authors acknowledged.
+10. **Social Impact and Responsibility.** Address how clinicians might read prognostic claims and researchers might prioritise immunotherapy targets. Cover reliance on released data, overconfidence in automated judgements, and reputational harm from implying misconduct. Require human sign-off.
 
-## 4. Supplement-Only Exclusion List
+## Exhibits and terms
 
-Forbidden from main prose/tables; route to Supplement A–F:
-- Multi-agent choreography, model rosters, synthetic/pilot timings (A, F).
-- ReviScope tool-call/quarantine tallies, blinding logs, zero post-lock candidates (E).
-- Non-triggered fallbacks, zero-count diagnostics, zero-bug declarations (B, C).
-- Target-table bookkeeping, concordance arithmetic, boundary flags, sub-print rounding, machine tolerances (B).
-- Arbitrary `0.5×`/`1.5×` thresholds (no author SESOI; interpret intervals directly; A, C).
-- Internal IDs (`C1`–`C4`, `T1-xx`, `T2-xx`, `B1`–`B8`, `X-xx`, `SC1`–`SC6`) and verdict/scoring labels (`Untested`, `Qualified`, `Core`, `Separate`, `outcome_blind`) (A).
-- Identical-column rows (unchanged 0/21 protective, 10/21 adverse Cox) and per-site/gene dumps (C, D).
+**Table 1.** Group by question and identify primary analyses, alternatives, and the directional correction. Cover pathology purity adjustment, flexible purity models and alternative clone estimates, survival with multiplicity and unreached medians, signed retrovirus estimates, tissue-adjusted interferon, and gene associations within groups.
 
-## 5. Argument Sketch, Exhibits & Terminology
+**Figures 1–2.** Cancer-specific immune correlations and log hazard ratios, then locus-specific retrovirus slopes.
 
-1. **Open-data scope (what reproduces?):** Dual reconstructions confirm TCGA/CCLE directions, but unreleased IHC/single-cell crosswalks block nearly a third of targets; public colorectal (near-null excluding mucosa, exploratory) and lung correlations weaken (Supp B, D).
-2. **ERV direction (does unsigned RDA prove suppression?):** No (sign-invariant error); signed locus regressions with HC3 Bonferroni bounds confirm 32/33 negative TCGA slopes (≥30 simultaneously negative; Fig. 2).
-3. **Survival breadth (adverse in most cancers?):** Pan-cancer hazard reproduces, censoring bounds stay negative, and zero sites are protective, yet adverse Cox discoveries reach 10/21 nominally and under BH, with proportional-hazards violations (Fig. 1 right; Table 2).
-4. **Immune purity (dilution artefact?):** IHC-purity residualisation lifts BH-negative TCGA sites from 11/21 to 12/21, matching consensus purity (Fig. 1 left).
-5. **Heterogeneity (purity/caller dependence?):** Cubic purity splines preserve EXPANDS and Thorsson slopes; paired PyClone halves the adjusted slope and removes nominal across-cancer significance (Table 2).
-6. **Cell-intrinsic IFN (lineage confounding?):** Non-haematopoietic CCLE IFN repression survives tissue adjustment (attenuated over two-fifths, still negative); missing single-cell crosswalks leave tumours unverified (Table 2).
-7. **Immunosuppressive genes (uniform within groups?):** Stratified `CD276`, `PVR`, and `TGFB1` profiles mix signs everywhere, splitting evenly for CCLE `CD276` and TCGA `TGFB1` (Table 2).
-8. **Exploratory sensitivity & stakes:** Swaps isolate TCGA annotation, CCLE ssGSEA tie order, and ERV thresholds (Supp D). Therapeutic claims outpace partial observational data; AI audits require provenance, non-accusatory framing, and human sign-off (Discussion; Social Impact; Supp F).
+**Table 2.** Three rows. EXPANDS versus PyClone on matched patients for adjusted slopes and across-cancer rank correlations. Interferon slopes before and after tissue adjustment in the same non-haematopoietic lines. Name comparators and units.
 
-**Exhibits:** **Table 1** (*Pathology-purity immune adjustment* [Diagnostic]; *Nonlinear purity splines* [Primary]; *Clone-caller substitution* [Sensitivity]; *Unreached-median survival bounds* [Stress test]; *Multiplicity-adjusted survival discoveries* [Primary]; *Tissue-adjusted non-haematopoietic IFN* [Primary]; *Signed ERV slopes* [Correction]; *Stratified immunosuppressive profiles* [Diagnostic]). **Fig. 1** (`site-associations.png`: immune shift + Cox HRs). **Fig. 2** (`erv-slopes.png`: 33 ERV slopes). **Table 2** (informative shifts only: heterogeneity splines, EXPANDS vs PyClone, survival bounds, CCLE IFN slope, stratified `CD276`/`PVR`/`TGFB1`; omit unchanged rows and Fig. 1–2 duplicates).
+**Terms.** Stemness denotes a gene-expression score. Immune scores estimate lymphocyte enrichment. Heterogeneity denotes inferred genomic diversity.
 
-**Supplement A–F:** A (registration, rules, scorecard, crosswalk); B (flows, reconstructions, concordance); C (full checks, diagnostics); D (exploratory swaps); E (ReviScope audit, exclusions, dissent); F (AI provenance, CRediT, runtime).
+## Supplement-Only Exclusion List
 
-**Terminology guards:** *stemness* (expression score, not CSCs); *immunity* (inferred enrichment, not killing/IHC); *purity* (IHC vs RNA-based CPE); *heterogeneity* (inferred DNA scores, not clonality); *cell-intrinsic* (cell-line/correlational, not mediation); *clean-room reconstruction* (no original code; modern TCGA).
+- Registration details, internal IDs, ratings, and scoring thresholds (A).
+- Sample accounting, rounding discrepancies, unchanged comparisons, full estimates, and unused contingencies (B–C).
+- Exploratory implementation details (D).
+- Access logs, attempted retrievals, agent coordination, and model and runtime records (E–F).
