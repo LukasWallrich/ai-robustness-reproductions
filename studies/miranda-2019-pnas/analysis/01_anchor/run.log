@@ -1,0 +1,77 @@
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+
+'select()' returned 1:1 mapping between keys and columns
+Starting geo
+Scoring GSE39582 colorectal expression
+Warning in fread(cmd = paste("gzip -dc --", shQuote(path)), ...) :
+  Discarded single-line footer: <<!platform_table_end>>
+Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘HDF5Array’
+Warning: replacing previous import ‘S4Arrays::makeNindexFromArrayViewport’ by ‘DelayedArray::makeNindexFromArrayViewport’ when loading ‘SummarizedExperiment’
+Scoring GSE81089 lung expression
+Scoring GSE30652 stem cell expression
+Warning in fread(cmd = paste("gzip -dc --", shQuote(path)), ...) :
+  Discarded single-line footer: <<!platform_table_end>>
+Starting ccle
+Starting tcga
+Reading TCGA KICH
+Reading TCGA KIRP
+Reading TCGA LGG
+Reading TCGA PRAD
+Reading TCGA THCA
+Reading TCGA KIRC
+Reading TCGA LIHC
+Reading TCGA LUAD
+Reading TCGA CESC
+Reading TCGA READ
+Reading TCGA COAD
+Reading TCGA BRCA
+Reading TCGA ACC
+Reading TCGA GBM
+Reading TCGA OV
+Reading TCGA BLCA
+Reading TCGA UCEC
+Reading TCGA LUSC
+Reading TCGA HNSC
+Reading TCGA SKCM
+Reading TCGA UCS
+Scoring TCGA KICH
+Scoring TCGA KIRP
+Scoring TCGA LGG
+Scoring TCGA PRAD
+Scoring TCGA THCA
+Scoring TCGA KIRC
+Scoring TCGA LIHC
+Scoring TCGA LUAD
+Scoring TCGA CESC
+Scoring TCGA READ
+Scoring TCGA COAD
+Scoring TCGA BRCA
+Scoring TCGA ACC
+Scoring TCGA GBM
+Scoring TCGA OV
+Scoring TCGA BLCA
+Scoring TCGA UCEC
+Scoring TCGA LUSC
+Scoring TCGA HNSC
+Scoring TCGA SKCM
+Scoring TCGA UCS
+Fitting TCGA survival, immune, heterogeneity and ERV models
+Warning in cox_term(Surv(days, event) ~ stemness + age + purity, x) :
+  Cox proportional-hazards diagnostic below 0.05 in GBM
+Warning in cox_term(Surv(days, event) ~ stemness + age + purity, x) :
+  Cox proportional-hazards diagnostic below 0.05 in HNSC
+Warning in cox_term(Surv(days, event) ~ stemness + age + purity, x) :
+  Cox proportional-hazards diagnostic below 0.05 in LGG
+Warning in cox_term(Surv(days, event) ~ stemness + age + purity, x) :
+  Cox proportional-hazards diagnostic below 0.05 in READ
+Warning in cox_term(Surv(days, event) ~ stemness + age + strata(cancer),  :
+  Cox proportional-hazards diagnostic below 0.05 in pooled fit
+Warning in cox_term(Surv(days, event) ~ stemness + age + purity + strata(cancer),  :
+  Cox proportional-hazards diagnostic below 0.05 in pooled fit
+Exported 136 targets
