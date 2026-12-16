@@ -1,11 +1,31 @@
 {
-  "generated": ["results/repro_anchor.json", "results/repro_recode.json", "results/concordance.json",
-                "results/verdicts.json", "results/tier1/*.json", "results/tier2/*.json",
-                "manuscript/figures/*.png", "results/prose_audit.json",
-                "results/render_receipt.json", "manuscript/rendered/*"],
-  "retained": ["results/MANIFEST.sha256"],
+  "generated": [
+    "results/repro_anchor.json",
+    "results/repro_recode.json",
+    "results/concordance.json",
+    "results/verdicts.json",
+    "results/tier1/*.json",
+    "results/tier2/*.json",
+    "manuscript/figures/*.png",
+    "results/prose_audit.json",
+    "results/render_receipt.json",
+    "manuscript/rendered/*"
+  ],
+  "retained": [
+    "results/MANIFEST.sha256"
+  ],
   "roles": [
-    {"path": "results/repro_recode.json", "leaf": "/environment/timestamp_utc", "role": "ignore", "reason": "Recode export time varies with the run."},
-    {"path": "results/render_receipt.json", "leaf": "*", "role": "ignore", "reason": "timestamps and digests of files that embed build metadata; rendered text is compared instead"}
+    {
+      "path": "results/repro_recode.json",
+      "leaf": "/environment/timestamp_utc",
+      "role": "ignore",
+      "reason": "Recode export UTC timestamp varies with each replay run."
+    },
+    {
+      "path": "results/render_receipt.json",
+      "leaf": "*",
+      "role": "ignore",
+      "reason": "Render timestamp and byte digests of rendered outputs that embed build metadata; extracted document text is compared instead."
+    }
   ]
 }

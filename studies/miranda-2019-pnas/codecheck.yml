@@ -3,19 +3,57 @@ version: https://codecheck.org.uk/spec/config/1.0/
 
 # Author-side input to an external CODECHECK. A passing local cold audit is not a certificate.
 paper:
-  title: "[[TO DRAFT: manuscript title]]"
+  title: "Expression-based stemness tracks lower lymphocyte enrichment after purity adjustment within TCGA solid cancers, with limited external validation"
   authors:
     - name: "AI Robustness Reproduction Team"
   reference: "[[HUMAN SIGN-OFF: preprint DOI]]"
 
 manifest:
+  - file: results/repro_anchor.json
+    comment: "Primary Methods-based reconstruction (92 computable targets, 44 restricted-data targets)"
+  - file: results/repro_recode.json
+    comment: "Independent clean-room Methods recode (91 computable targets, 45 restricted-data targets)"
   - file: results/concordance.json
-    comment: "Reported values against the original code and the recode"
+    comment: "Reported values compared against the primary reconstruction and independent recode"
   - file: results/verdicts.json
-    comment: "Check and claim verdicts"
+    comment: "Registered check and focal claim verdicts"
+  - file: results/tier1/T1-01.json
+    comment: "Tier 1 check T1-01: within-cancer TCGA immune enrichment adjusted for pathology IHC purity"
+  - file: results/tier1/T1-02.json
+    comment: "Tier 1 check T1-02: patient-level ITH models with site-specific natural cubic purity splines"
+  - file: results/tier1/T1-03.json
+    comment: "Tier 1 check T1-03: paired EXPANDS versus PyClone clone-count associations"
+  - file: results/tier1/T1-04.json
+    comment: "Tier 1 check T1-04: exact follow-up-constrained Spearman bounds across unreached OS medians"
+  - file: results/tier1/T1-05.json
+    comment: "Tier 1 check T1-05: Benjamini-Hochberg multiplicity across 21 per-cancer Cox survival models"
+  - file: results/tier1/T1-06.json
+    comment: "Tier 1 check T1-06: tissue-adjusted non-haematopoietic CCLE type I interferon slope"
+  - file: results/tier1/T1-07.json
+    comment: "Tier 1 check T1-07: signed locus-level TCGA ERV slopes with simultaneous Bonferroni HC3 intervals"
+  - file: results/tier1/T1-08.json
+    comment: "Tier 1 check T1-08: within-group versus pooled immunosuppressive gene profiles (CCLE and TCGA)"
+  - file: results/tier2/T2-01.json
+    comment: "Tier 2 diagnostic T2-01: TCGA score-exchange and pan-cancer Cox sensitivity"
+  - file: results/tier2/T2-02.json
+    comment: "Tier 2 diagnostic T2-02: colorectal and lung public GEO cohort membership sensitivity"
+  - file: results/tier2/T2-03.json
+    comment: "Tier 2 diagnostic T2-03: CCLE feature ordering and ERV expression cutoff sensitivity"
+  - file: results/tier2/T2-04.json
+    comment: "Tier 2 diagnostic T2-04: Andor Fig. 5 versus Fig. 2 workbook and TCGA score sensitivity"
+  - file: manuscript/figures/site-associations.png
+    comment: "Figure 1: Within-cancer TCGA lymphocyte enrichment and overall survival associations"
+  - file: manuscript/figures/erv-slopes.png
+    comment: "Figure 2: Partial slopes of endogenous retrovirus expression on stemness across 33 TCGA loci"
   - file: manuscript/rendered/manuscript.html
-    comment: "Manuscript"
+    comment: "Rendered manuscript (HTML)"
+  - file: manuscript/rendered/manuscript.pdf
+    comment: "Rendered manuscript (Typst PDF)"
+  - file: manuscript/rendered/manuscript.docx
+    comment: "Rendered manuscript (DOCX)"
   - file: manuscript/rendered/supplement.html
-    comment: "Supplement"
+    comment: "Rendered supplement (HTML)"
+  - file: manuscript/rendered/supplement.pdf
+    comment: "Rendered supplement (Typst PDF)"
   - file: manuscript/rendered/manuscript_with_supplement.pdf
     comment: "Combined review PDF (manuscript + supplement)"
