@@ -1,6 +1,5 @@
 {
   "attempts": 5,
-  "pid": 2226371,
   "started": "2026-12-16T11:19:08.604734+00:00",
   "run": "/home/lukas/.cache/ai-repro-packets/miranda-2019-pnas-reviscope",
   "inputs": {
@@ -34,5 +33,178 @@
     "out",
     "--supplement",
     "in/supplement.pdf"
-  ]
+  ],
+  "review_sha256": "b68d76c443f97fda1d724f25493b1cd968c863c6265b741ea23a8d25fa935243",
+  "engine": "0.5.0a1",
+  "audit": {
+    "mode": "llm_tool_log",
+    "auditor": "gemini-4-neon (independent tool-call blinding auditor)",
+    "verdict": "clean",
+    "shared_stage_contamination": false,
+    "summary": "Across all 42 stages and 1,758 recorded tool calls (with 0 incomplete calls, all 66 shell network attempts blocked by the sandbox, and the sole provenance gap being downstream stage editorial failing at turn/start on input_too_large with 0 calls), no stage accessed Miranda et al. (2019) released data, supplementary workbooks (review-consistency#19 on pnas.1818210116.sd01.xlsx returned Internal Error), study code, saved outputs, empirical TCGA/GDC/GEO/CCLE/ArrayExpress/Andor/Rooney/Aran/Malta/Thorsson/Firehose data tables, or published critiques/reanalyses of Miranda et al. (2019); only the manuscript/supplement page images, published background/methodological literature, third-party software/pipeline/gene-set reference docs, and study-level repository metadata descriptions were consulted.",
+    "tool_calls": 1758,
+    "findings": {
+      "blind_spots:0:blind_spot:01": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-blind_spots (57 calls), verification-blind_spots-1 (71 calls), -1-tables (6 calls), and -1-sources (18 calls): IFN-alpha/beta vs IFN-gamma overlap critique relies on the manuscript PDF, the public MSigDB v6.2 Reactome canonical gene-set dictionary (review-blind_spots#26, verification-blind_spots-1#12-#15), Palmer et al. (2012) Additional file 1 PDF (review-blind_spots#37), and general IFN biology literature (CMLS 2023 s00018-023-04830-8, not a critique of Miranda et al. 2019); no patient/tumor expression data, study workbooks, study code, saved outputs, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "blind_spots:4:blind_spot:05": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-blind_spots (57 calls), verification-blind_spots-1 (71 calls), -1-tables (6 calls), and -1-sources (18 calls): ERV partial-RDA permutation critique relies strictly on manuscript Methods, synthetic Python simulation (verification-blind_spots-1#32), and public vegan v2.5-4 anova.cca.Rd documentation (verification-blind_spots-1#30); no empirical ERV/TCGA data files, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "blind_spots:5:blind_spot:06": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-blind_spots (57 calls), verification-blind_spots-1 (71 calls), -1-tables (6 calls), and -1-sources (18 calls): TCGA gene- vs isoform-level preprocessing critique relies strictly on manuscript Methods text and public GDC/TCGAbiolinks pipeline documentation (verification-blind_spots-1#45-#47, #67) plus published Cell Systems 2019 QC paper metadata; no TCGA/GDC expression files, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "consistency:18:IC-19": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-consistency (41 calls), and verification-consistency-1 through -3/-tables (62, 63, 32, 0 calls): purity-control consistency critique derives strictly from comparing Discussion claims against Methods/Results in the manuscript PDF; attempted fetches of pnas.1818210116.sd01.xlsx (review-consistency#19) and E-MTAB-6149.sdrf.txt (#37) failed with Internal Error, and no empirical TCGA/xCell/purity data tables, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "consistency:5:IC-06": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-consistency (41 calls), and verification-consistency-1 through -3/-tables (62, 63, 32, 0 calls): TCGA cohort-filtration arithmetic relies strictly on sample counts printed in the manuscript PDF; review-consistency#19 attempted pnas.1818210116.sd01.xlsx and #37 attempted E-MTAB-6149.sdrf.txt, but BOTH returned Internal Error with zero content retrieved, while OmicsDI lookups (review-consistency#31; verification-consistency-1#36/#37/#41) and vegan R source (#19/#20; verification-consistency-3#18) returned only study abstracts and third-party package code—no empirical data, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "design:12:D13": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-design (53 calls), verification-design-1 (82 calls), verification-design-1-sources (13 calls), and verification-design-2 (67 calls): TCGA overlap percentages derive purely from arithmetic on sample counts printed in the manuscript plus Rooney et al. (2015) Cell methods text; no TCGA/GDC/Rooney/Thorsson data tables, sd01/sd02 workbooks, code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "design:13:D14": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-design (53 calls), verification-design-1 (82 calls), verification-design-1-sources (13 calls), and verification-design-2 (67 calls): cancer-type count discrepancies derive solely from visual inspection of manuscript Figure 4 page images and Python arithmetic on reported correlation values; no Andor/Thorsson/TCGA data tables, sd01/sd02 workbooks, code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "design:1:D02": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls; GEO fetches #07/#15 blocked by reCAPTCHA), review-design (53 calls), verification-design-1 (82 calls), verification-design-1-sources (13 calls), and verification-design-2 (67 calls): only manuscript/supplement page images, arithmetic on printed figures, cited background papers (e.g., Liu et al. 2018 Cell on TCGA-CDR time zero and SKCM primary recommendations), and study-level cohort-design metadata (HCA/BioProject/OmicsDI/GEO SOFT headers without expression or outcome data) were consulted; no study data, sd01/sd02 workbooks, TCGA/GEO data files, code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "design:2:D03": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-design (53 calls), verification-design-1 (82 calls), verification-design-1-sources (13 calls), and verification-design-2 (67 calls): survival-covariate critique relies strictly on the manuscript/supplement text and published background literature; repository metadata lookups returned only study-design abstracts/GSM ID lists with zero empirical patient data, workbooks, code, or critiques of Miranda et al. (2019)."
+      },
+      "design:5:D06": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-design (53 calls), verification-design-1 (82 calls), verification-design-1-sources (13 calls), and verification-design-2 (67 calls): antigen-presentation critique relies solely on the manuscript/supplement PDFs and general immunology literature; no study data files, TCGA/GEO/CCLE/Andor/Rooney data matrices, code, saved results, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "interpretation:6:C07": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-interpretation (66 calls), and verification-interpretation-1 through -3 (55, 61, 28 calls): checkpoint/PVR interpretation critique relies solely on manuscript/supplement PDFs and published background biology papers (e.g., JCI 81187 on CD155/TIGIT/CD226); all attempted BioStudies/GEO fetches (#26 empty SPA shell, #47 Internal Error, verification-2#60 and -3#16 reCAPTCHA) returned no data, and no study data, workbooks, code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "interpretation:9:C10": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-interpretation (66 calls), and verification-interpretation-1 through -3 (55, 61, 28 calls): causal/mechanistic critique of heterogeneity and immune selection relies solely on manuscript/supplement PDFs and published background pan-cancer papers (e.g., PMC6155543); no empirical data files, workbooks, study code, saved results, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "measurement:13:heterogeneity-measure-eligibility": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-measurement (70 calls), verification-measurement-1 (85 calls), and verification-measurement-2 (84 calls): relies solely on manuscript Figure 4 page images and published Andor et al. (2016) Nat Med paper text (PMC4830693); no Andor/Thorsson/TCGA data tables, sd01/sd02 workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "measurement:17:single-cell-score-comparability": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-measurement (70 calls), verification-measurement-1 (85 calls), and verification-measurement-2 (84 calls): relies on manuscript/supplement PDFs, Lambrechts et al. (2018) paper text, and general methodological literature (Noureen et al. 2022 eLife on bulk ssGSEA gene-detection bias in scRNA-seq, not a critique of Miranda et al. 2019); no E-MTAB-6149 expression matrices, study data, workbooks, code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "measurement:18:erv-outcome-scope": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-measurement (70 calls), verification-measurement-1 (85 calls), and verification-measurement-2 (84 calls): relies on manuscript/supplement PDFs and published Rooney et al. (2015) Cell paper text (PMC4856474) regarding ERV annotation scope; no Rooney/TCGA data files, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "measurement:2:stemness-cross-cancer-calibration": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-measurement (70 calls), verification-measurement-1 (85 calls), and verification-measurement-2 (84 calls): consulted manuscript/supplement PDFs, published papers (Palmer et al. 2012 Genome Biol; Ng et al. 2016), public R package docs/source (xCell.R #53, GSVA vignette #50), and study-level metadata abstracts (BioProject 306005 in review-measurement#69 and verification-measurement-1#16; OmicsDI abstracts in #14/#35/#51-#52; direct GEO HTML hit reCAPTCHA); zero empirical expression matrices, workbooks, study code, saved outputs, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "measurement:3:immune-infiltration-versus-function": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-measurement (70 calls), verification-measurement-1 (85 calls), and verification-measurement-2 (84 calls): relies on manuscript/supplement PDFs, Thorsson et al. (2018) Immunity paper text (PMC5982584), Aran et al. (2017) xCell paper and public xCell.R package source (review-measurement#53), and study-level metadata abstracts only; no empirical CIBERSORT/TCGA/GEO data tables, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "measurement:8:ovarian-cd3-model": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-measurement (70 calls), verification-measurement-1 (85 calls), and verification-measurement-2 (84 calls): ovarian CD3 P-value discrepancy (0.0028 vs 0.028) and model-specification critique derive strictly from manuscript Figure 3C page images, Methods text, and Zhang et al. (2018) published paper; no empirical data files, workbooks, code, saved outputs, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "statistical_inference:10:STAT-11": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (138 calls total): effect-modification critique of the subtype and melanoma models derives strictly from the manuscript Methods/Results text and figures; no TCGA data files, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "statistical_inference:16:STAT-17": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (138 calls total): mixed-effects within- vs between-patient confounding critique derives strictly from manuscript Methods/Results text and published Zhang et al. (2018) study design; no empirical ovarian data tables, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "statistical_inference:19:STAT-20": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (138 calls total): patient-level heterogeneity figure critique relies solely on manuscript Fig. 4B/4D page images, printed correlations, and published Andor/Thorsson papers; no empirical heterogeneity data tables, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "statistical_inference:1:STAT-02": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (27, 33, 61, 5, 12 calls): survival-interval counts derive strictly from visual/pixel inspection of manuscript Fig. S3 page images and Python arithmetic on printed values; all direct GEO HTML fetches hit reCAPTCHA/Internal Error, and metadata-only lookups in batch -3 (GEO SOFT header for GSE15192, BioProject PRJNA154673, BioStudies API JSON for E-MTAB-6149) returned no empirical data, workbooks, code, or critiques of Miranda et al. (2019)."
+      },
+      "statistical_inference:25:STAT-26": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (138 calls total): pooled nonneoplastic IFN correlation critique relies on manuscript Fig. S11B page image, Nazor et al. (2012) study design, and NCBI BioProject PRJNA154673 study-level description (verification-statistical_inference-3#42, confirming cell-line sample design only, with zero expression values); no GSE30652 data matrices, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "statistical_inference:26:STAT-27": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (138 calls total): partial RDA P-value critique relies on manuscript Fig. 5D/Methods text and the public CRAN vegan reference manual (verification-statistical_inference-3#43); no empirical ERV/TCGA data files, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "statistical_inference:3:STAT-04": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (138 calls total): ecological-correlation critique derives strictly from manuscript text/figures and local Python calculations on printed ranks/correlations; no TCGA clinical/expression files, sd01/sd02 workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "statistical_inference:7:STAT-08": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (138 calls total): cancer-median sensitivity critique derives solely from manuscript figures/text and local statistical power/correlation arithmetic on n=21 printed summaries; no TCGA/xCell/ESTIMATE data files, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      },
+      "statistical_inference:9:STAT-10": {
+        "classification": "outcome_blind",
+        "reason": "Checked study_map (23 calls), review-statistical_inference (60 calls), and verification-statistical_inference-1 through -4 (138 calls total): CIBERSORT composition/prevalence critique relies strictly on manuscript text/figures and published Thorsson et al. (2018) methods literature; no TCGA/CIBERSORT data tables, workbooks, study code, or critiques of Miranda et al. (2019) were accessed."
+      }
+    }
+  },
+  "status": "partial",
+  "collected": "2026-12-16T12:18:50.738591+00:00",
+  "candidates": {
+    "X-01": "design:1:D02",
+    "X-02": "design:2:D03",
+    "X-03": "design:5:D06",
+    "X-04": "design:12:D13",
+    "X-05": "design:13:D14",
+    "X-06": "measurement:2:stemness-cross-cancer-calibration",
+    "X-07": "measurement:3:immune-infiltration-versus-function",
+    "X-08": "measurement:8:ovarian-cd3-model",
+    "X-09": "measurement:13:heterogeneity-measure-eligibility",
+    "X-10": "measurement:17:single-cell-score-comparability"
+  },
+  "postlock_candidates": {},
+  "excluded": {
+    "contribution:0:Q1": "module contribution is not methodological",
+    "contribution:4:Q5": "module contribution is not methodological",
+    "contribution:5:T1": "module contribution is not methodological",
+    "contribution:7:T3": "module contribution is not methodological",
+    "contribution:9:T5": "module contribution is not methodological",
+    "contribution:10:T6": "module contribution is not methodological",
+    "contribution:11:T7": "module contribution is not methodological",
+    "contribution:13:D1": "module contribution is not methodological",
+    "contribution:15:D3": "module contribution is not methodological",
+    "contribution:16:D4": "module contribution is not methodological",
+    "contribution:17:D5": "module contribution is not methodological",
+    "contribution:19:D7": "module contribution is not methodological",
+    "contribution:20:D8": "module contribution is not methodological",
+    "contribution:22:D10": "module contribution is not methodological",
+    "contribution:25:D13": "module contribution is not methodological",
+    "contribution:26:D14": "module contribution is not methodological",
+    "contribution:28:D16": "module contribution is not methodological",
+    "measurement:18:erv-outcome-scope": "beyond the first 10",
+    "statistical_inference:1:STAT-02": "beyond the first 10",
+    "statistical_inference:3:STAT-04": "beyond the first 10",
+    "statistical_inference:7:STAT-08": "beyond the first 10",
+    "statistical_inference:9:STAT-10": "beyond the first 10",
+    "statistical_inference:10:STAT-11": "beyond the first 10",
+    "statistical_inference:16:STAT-17": "beyond the first 10",
+    "statistical_inference:19:STAT-20": "beyond the first 10",
+    "statistical_inference:25:STAT-26": "beyond the first 10",
+    "statistical_inference:26:STAT-27": "beyond the first 10",
+    "interpretation:6:C07": "beyond the first 10",
+    "interpretation:9:C10": "beyond the first 10",
+    "consistency:5:IC-06": "beyond the first 10",
+    "consistency:18:IC-19": "beyond the first 10",
+    "blind_spots:0:blind_spot:01": "beyond the first 10",
+    "blind_spots:4:blind_spot:05": "beyond the first 10",
+    "blind_spots:5:blind_spot:06": "beyond the first 10"
+  },
+  "candidates_sha256": "eb1b8a256647039a4cd86586b65bc3348a3f89b93543efb9fa6da303ba681565",
+  "postlock_candidates_sha256": "9506c375f52d34a67534aa269a2878729ea4cf11d7ccd4032911e1d320c9dd19"
 }
