@@ -56,11 +56,11 @@ Identifier crosswalk linking plain main-text check names to internal plan identi
 
 The registered evaluation protocol separates three axes. Axis A assesses computational reproduction of printed values against two independent reconstructions of the published Methods (Section B). Axis B records a methodological position on each contested original choice (`Error`, `Inferior`, `Equally defensible`, or `Original preferred`) independently of empirical shift. Axis C evaluates each registered comparison cell and aggregates core legs into claim-level ratings.
 
-For executable directional checks (see @stbl-crosswalk and @stbl-checks), oriented so the claimed direction is positive with alternative estimate *b*, 95% confidence interval [*lo*, *hi*], reference interval width *w*~0~, and descriptive half-reference benchmark *δ* = 0.5 × |*b*~0~|, `holds` requires *lo* > 0 and *b* ≥ *δ*; `weakened_smaller` requires *lo* > 0 and *b* < *δ*; `weakened_uncertain` requires an interval including zero that reaches *δ* with width ≤ 1.5 × *w*~0~; `indeterminate` applies when that interval exceeds 1.5 × *w*~0~; and `does_not_hold` applies when *hi* < 0 or the interval includes zero and excludes *δ*.<!-- allow-num: 0, 0.5, 1.5 --> The `0.5×` benchmark is strictly descriptive because @miranda2019 specified no smallest effect size of interest. Judgement checks follow the exact locked textual predicates in `protocol/checks.json` and `protocol/tier1_plan.md`.
+For executable directional checks (see @stbl-crosswalk and @stbl-checks), oriented so the claimed direction is positive with alternative estimate *b*, 95% confidence interval [*lo*, *hi*], reference interval width *w*~0~, and descriptive half-reference benchmark *δ* = 0.5 × |*b*~0~|, `holds` requires *lo* > 0 and *b* ≥ *δ*; `weakened_smaller` requires *lo* > 0 and *b* < *δ*; `weakened_uncertain` requires an interval including zero that reaches *δ* with width ≤ 1.5 × *w*~0~; `indeterminate` applies when that interval exceeds 1.5 × *w*~0~; and `does_not_hold` applies when *hi* < 0 or the interval includes zero and excludes *δ*.<!-- allow-num: 0, 0.5, 1.5 --> The `0.5×` benchmark is strictly descriptive because @miranda2019 specified no smallest effect size of interest. For the six judgement checks, @stbl-checks reproduces the exact locked decision predicates from `protocol/checks.json`, including sign, discovery-count, and uncertainty rules, failed-site bounding, the descriptive strict-majority breadth threshold on simultaneous negative ERV bounds, and the within-group uniformity rule under which `T1-08-C4` is rated `indeterminate` when group signs vary.
 
 Multi-cell legs take the weakest required cell result. Only `core` legs determine overall focal ratings under first-match ordering: (1) no core leg or all core legs infeasible is rated `Untested`; (2) a core correction returning `does_not_hold` is rated `Not supported`; (3) a core equally defensible leg returning `does_not_hold` is rated `Fragile`; (4) a core correction returning `indeterminate` or all core legs returning `indeterminate` is rated `Indeterminate`; (5) any core leg weaker than `holds` or any locked unresolved threat is rated `Qualified`; and (6) otherwise the result is rated `Robust` conditional on the threats tested.<!-- allow-num: 1, 2, 3, 4, 5, 6 -->
 
-@stbl-summary gives the formal claim-level scorecard, @stbl-claims lists every focal claim verbatim with its source page (PDF page; journal page equals PDF page plus 9,019) and combination logic, @stbl-checks documents the full specification of all `r n_checks()` registered checks, and @stbl-choices records the pre-result and post-result positions on all contested choices (`B1`–`B8`).<!-- allow-num: 9,019 -->
+@stbl-summary gives the formal claim-level scorecard, @stbl-claims lists every focal claim's verbatim source excerpt and source page alongside its operational summary and combination logic, @stbl-checks documents the full specification and exact locked decision rule of all `r n_checks()` registered checks, and @stbl-choices records the pre-result and post-result positions on all contested choices (`B1`–`B8`).
 
 ```{=typst}
 #page(flipped: true)[
@@ -76,18 +76,18 @@ Formal claim-level scorecard: computational reproduction within tolerance, regis
 
 ::: {#stbl-claims}
 ```{r}
-show_table(tbl_claims())
+show_table(tbl_supp_claims())
 ```
 
-Focal claims, source locations (PDF pages; add 9,019 for journal pages), and combination logic.<!-- allow-num: 9,019 -->
+Focal claims: verbatim source excerpts from Miranda et al. (2019), journal and PDF page locators, and operational combination logic.
 :::
 
 ::: {#stbl-checks}
 ```{r}
-show_table(tbl_checks())
+show_table(tbl_supp_checks())
 ```
 
-Full specification of registered checks, standing, estimand relation, and blinding status.
+Full specification and locked decision predicates of registered checks (`T1-01`–`T1-08`).
 :::
 
 ::: {#stbl-choices}
@@ -108,7 +108,7 @@ Positions on contested original choices before and after empirical results, with
 
 Concordance is evaluated against printed values using fixed tolerances. Exact printed agreement requires the recomputed estimate to lie within ±0.5 units of the last printed decimal place (or to satisfy a printed inequality strictly).<!-- allow-num: 0.5 --> For stochastic quantities (the TCGA ERV partial redundancy analysis permutation *P* value, 1,000 permutations), exact agreement allows ±0.5 printed units plus 3 × MCSE, and cross-implementation agreement allows 3 × sqrt(MCSE~1~^2^ + MCSE~2~^2^).<!-- allow-num: 1,000, 0.5, 3, 1, 2 --> Deterministic rerun agreement requires difference ≤ max(10^−10^, 10^−8^ × max(|*a*|, |*b*|)) for closed-form estimators and max(10^−3^ × |*a*|, 0.01 × SE) for iterative estimators.<!-- allow-num: 10, −10, −8, −3, 0.01 --> Minor deviations fall outside exact tolerance while preserving sign and inferential conclusion within max(5%, 1 printed unit); larger shifts or sign/conclusion changes are classified as material discrepancies.<!-- allow-num: 5%, 1 -->
 
-Across `r n_targets_total()` transcribed focal values, `r repro_unavailable("paper_vs_anchor")` targets in the primary reconstruction (`r n_restricted_by_claim("C1")` Fig. 3A–D IHC validation values and `r n_restricted_by_claim("C4")` Fig. 6B Lambrechts lung single-cell per-patient values; `r repro_unavailable("paper_vs_recode")` in the independent recode including the IHC cohort count) are classified as restricted data unavailable in public releases (@miranda2019, p. 9028; `intake/rights.md`).<!-- allow-num: 3, 6 --> Zero targets failed convergence diagnostics (`diagnostic_flagged = 0`), and 100% of non-exact comparisons are attributed in `analysis/04_tier2/concordance_causes.yaml`.<!-- allow-num: 0, 100% --> @stbl-concordance-summary summarises numerical concordance across all three comparison pairs, @stbl-sample-flow documents cohort and assay-join sample accounting, and @stbl-concordance lists every transcribed value alongside both reconstructions and attributed causes.
+Across `r n_targets_total()` transcribed focal values, `r repro_unavailable("paper_vs_anchor")` targets in the primary reconstruction (`r n_restricted_by_claim("C1")` reported values across text and Fig. 3A–D concerning the IHC validation analyses and `r n_restricted_by_claim("C4")` reported values across text and Fig. 6B concerning the Lambrechts lung single-cell analysis, including patient counts and repeated locations; `r repro_unavailable("paper_vs_recode")` in the independent recode including the IHC cohort count) are classified as restricted data unavailable in public releases (@miranda2019, p. 9028; `intake/rights.md`).<!-- allow-num: 3, 6 --> Zero targets failed convergence diagnostics (`diagnostic_flagged = 0`), and 100% of non-exact comparisons are attributed in `analysis/04_tier2/concordance_causes.yaml`.<!-- allow-num: 0, 100% --> @stbl-concordance-summary summarises numerical concordance across all three comparison pairs, @stbl-sample-flow documents cohort and assay-join sample accounting by analysis source (distinguishing primary reconstruction, independent recode, and registered Tier 1 checks), @stbl-site-flow details per-site and specimen-class TCGA sample flows across assays, and @stbl-concordance lists every transcribed value alongside both reconstructions and attributed causes.
 
 ```{=typst}
 #page(flipped: true)[
@@ -122,21 +122,21 @@ show_table(tbl_supp_concordance_summary())
 Summary of computational reproduction across computable and restricted targets.
 :::
 
-```{=typst}
-]
-```
-
 ::: {#stbl-sample-flow}
 ```{r}
 show_table(tbl_supp_sample_flow())
 ```
 
-Sample accounting across the TCGA common cohort, assay overlaps, and CCLE cell-line subsets.
+Sample accounting by analysis source across TCGA assay joins, CCLE subsets, and public GEO expression cohorts.
 :::
 
-```{=typst}
-#page(flipped: true)[
+::: {#stbl-site-flow}
+```{r}
+show_table(tbl_supp_site_flow())
 ```
+
+TCGA sample flow by cancer site and specimen class (`01` primary tumour; `06` SKCM metastasis) across common eligibility and assay joins.<!-- allow-num: 01, 06 -->
+:::
 
 ::: {#stbl-concordance}
 ```{r}
@@ -150,9 +150,11 @@ Value-by-value concordance of all transcribed focal statistics against the prima
 ]
 ```
 
+Clarification on Figure 4 caption rows (`f4b_cap_p` and `f4d_cap_p` in @stbl-concordance): in both reconstructions, the abbreviated caption wording ("controlling for cancer type", p. 9025) was evaluated using the Results-text site-plus-purity linear model (p. 9023), leaving the saved concordance classifications intact. Because the authors' actual caption specification is unknown, `T1-02` also saved the literal site-only OLS fits and unadjusted pooled panel Spearman correlations on identical matched patients. For Andor EXPANDS (*n* = `r fmt_int(t1_val("T1-02", "expands_slope", "anchor", "n"))`), the literal site-only slope is `r t102_fit_str("expands_slope", "site_only", 3L)` versus `r t102_fit_str("expands_slope", "anchor", 3L)` with consensus purity, while the unadjusted pooled panel correlation is `r t102_fit_str("expands_slope", "pooled", 3L)`. For Thorsson ITH (*n* = `r fmt_int(t1_val("T1-02", "thorsson_slope", "anchor", "n"))`), the literal site-only slope is `r t102_fit_str("thorsson_slope", "site_only", 4L)` versus `r t102_fit_str("thorsson_slope", "anchor", 4L)` with consensus purity, and the unadjusted pooled panel correlation is `r t102_fit_str("thorsson_slope", "pooled", 3L)`.<!-- allow-num: 4 -->
+
 # C. Full Results and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
 
-All `r n_checks()` registered checks completed on their primary routes (`route = primary`, `evidence_status = eligible`, `gate.pass = true`), with zero fallback specifications registered or triggered. @stbl-tier1 summarises every registered comparison cell, @stbl-site-results reports all 21 per-cancer TCGA immune correlations (`T1-01`) and Cox survival models (`T1-05`) including Schoenfeld proportional-hazards diagnostics, and @stbl-t108-profiles details the six immunosuppressive-gene profiles (`T1-08`).<!-- allow-num: 21 -->
+All `r n_checks()` registered checks completed on their primary routes (`route = primary`, `evidence_status = eligible`, `gate.pass = true`), with zero fallback specifications registered or triggered. @stbl-tier1 summarises every registered comparison cell (OLS slopes use model-based 95% *t* intervals on *n* − rank(*X*) degrees of freedom; `T1-07` locus slopes use simultaneous 95% HC3 Bonferroni intervals across all `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")` screened loci). @stbl-site-results reports all 21 per-cancer TCGA immune correlations (`T1-01`, including full-to-matched and paired purity shifts) and Cox survival models (`T1-05`, 95% Wald intervals and Schoenfeld proportional-hazards diagnostics). @stbl-ith-sites tabulates site-level membership and medians across `T1-02` and `T1-03`, @stbl-os-witnesses lists the Kaplan–Meier medians and exact minimum/maximum witness rankings from `T1-04`, @stbl-erv-loci reports all `r t1_val("T1-07", "erv_negative_breadth", "alternative", "m")` variance-filtered ERV locus slopes and simultaneous intervals from `T1-07`, and @stbl-t108-profiles, @stbl-t108-ccle, and @stbl-t108-tcga present the six summary profiles and all 123 within-group estimates (`P`, `q`, and Δ*ρ* relative to pooled *ρ*) from `T1-08`.<!-- allow-num: 21, 123 -->
 
 ```{=typst}
 #page(flipped: true)[
@@ -163,7 +165,7 @@ All `r n_checks()` registered checks completed on their primary routes (`route =
 show_table(tbl_supp_tier1())
 ```
 
-Complete cell-level results for all registered checks. Computed labels follow executable rules; judged labels follow locked textual criteria.
+Complete cell-level results for all registered checks. OLS slope intervals are 95% t intervals; computed labels follow executable rules and judged labels follow locked predicates in Table S5.
 :::
 
 ::: {#stbl-site-results}
@@ -171,28 +173,78 @@ Complete cell-level results for all registered checks. Computed labels follow ex
 show_table(tbl_supp_site_results())
 ```
 
-Per-cancer TCGA stemness–immune correlations (marginal, pathology-purity partial, and consensus-purity partial; n = 8,353) and Cox overall survival models adjusted for age and consensus purity (n = 8,314), with proportional-hazards diagnostics.<!-- allow-num: 8,353, 8,314 -->
+Per-cancer TCGA stemness–immune correlations (full n = 8,381; matched IHC n = 8,353; paired shifts Δr for full→IHC, IHC partial, and CPE partial) and Cox overall survival models adjusted for age and consensus purity (n = 8,314; 95% Wald intervals), with proportional-hazards diagnostics.<!-- allow-num: 8,381, 8,353, 8,314 -->
+:::
+
+::: {#stbl-ith-sites}
+```{r}
+show_table(tbl_supp_ith_sites())
+```
+
+Site-level patient membership and medians for Thorsson ITH (T1-02; n = 7,524), full Andor EXPANDS (n = 945), and paired EXPANDS versus PyClone (T1-03; n = 888 across 11 sites; full-to-paired EXPANDS median rank shift Δρ = +0.026).<!-- allow-num: 7,524, 945, 888, 11, +0.026 -->
+:::
+
+::: {#stbl-os-witnesses}
+```{r}
+show_table(tbl_supp_os_witnesses())
+```
+
+Per-cancer Kaplan–Meier overall survival medians (n = 8,334 endpoint-complete patients) and exact minimum-ρ and maximum-ρ witness rankings across all follow-up-feasible placements of the six unreached medians (T1-04).<!-- allow-num: 8,334 -->
 :::
 
 ```{=typst}
 ]
 ```
 
+Note on across-cancer median survival correlation provenance (`T1-04` vs. Section D): in `T1-04`, cancer-type median stemness is computed over the `r fmt_int(t1_top("T1-04", "n_rows"))` endpoint-complete survival patients (giving tied-high *ρ* = `r fmt_num(t1_val("T1-04", "median_order_bounds", "anchor", "estimate"), 3L)`, `r fmt_p_inline(t1_val("T1-04", "median_order_bounds", "anchor", "p"))`), whereas the primary reconstruction and `T2-01` (Section D) compute cancer-type median stemness over all `r fmt_int(t1_top("T1-01", "full", "n"))` eligible TCGA tumours (giving *ρ* = `r fmt_num(anchor_val("p2_surv_across_rho"), 3L)`, `r fmt_p_inline(anchor_val("p2_surv_across_p"))`).
+
+::: {#stbl-erv-loci}
+```{r}
+show_table(tbl_supp_erv_loci())
+```
+
+Locus-specific partial OLS slopes of log2(RPM + 1) ERV expression on stemness (n = 4,787 matched TCGA tumours, adjusted for cancer site and immune signature) with HC3 standard errors and simultaneous 95% Bonferroni intervals across 66 screened loci (T1-07).<!-- allow-num: 2, 1, 4,787, 66 -->
+:::
+
 ::: {#stbl-t108-profiles}
 ```{r}
 show_table(tbl_supp_t108_profiles())
 ```
 
-Pooled versus within-group Spearman correlation profiles for CD276, PVR, and TGFB1 across 20 CCLE tissues and 21 TCGA cancer types.<!-- allow-num: 20, 21 -->
+Summary of pooled versus within-group Spearman correlation profiles for CD276, PVR, and TGFB1 across 20 CCLE tissues (n = 966) and 21 TCGA cancer types (n = 8,381; T1-08).<!-- allow-num: 20, 966, 21, 8,381 -->
 :::
+
+```{=typst}
+#page(flipped: true)[
+```
+
+::: {#stbl-t108-ccle}
+```{r}
+show_table(tbl_supp_t108_ccle())
+```
+
+Within-tissue Spearman correlations for CD276, PVR, and TGFB1 across all 20 eligible CCLE tissues (60 group estimates; values show ρ, two-sided P, 357-test family BH q, and Δρ = within-tissue minus pooled ρ; T1-08).<!-- allow-num: 20, 60, 357 -->
+:::
+
+::: {#stbl-t108-tcga}
+```{r}
+show_table(tbl_supp_t108_tcga())
+```
+
+Within-cancer Spearman correlations for CD276, PVR, and TGFB1 across all 21 TCGA solid cancers (63 group estimates; values show ρ, two-sided P, 374-test family BH q, and Δρ = within-cancer minus pooled ρ; T1-08).<!-- allow-num: 21, 63, 374 -->
+:::
+
+```{=typst}
+]
+```
 
 Operational specifications for reproducing each check from staged inputs are fixed in `analysis/03_tier1/` using pinned R 4.6.1 and Bioconductor 3.23 (`LC_COLLATE = C`).<!-- allow-num: 4.6.1, 3.23 --> For the shared TCGA expression cohort (`n =` `r fmt_int(t1_top("T1-01", "full", "n"))` across `r n_tcga_sites()` projects), UCSC Xena GDC STAR FPKM-UQ matrices (`log2(FPKM-UQ + 1)`) are mapped via exact versioned GENCODE v36 symbols (`r fmt_int(t1_top("T1-01", "common", "coverage", "symbols"))` unique symbols from `r fmt_int(t1_top("T1-01", "common", "coverage", "features"))` features; `r length(t1_top("T1-01", "common", "coverage", "mapped"))` of `r length(t1_top("T1-01", "common", "coverage", "signature"))` stemness genes mapped; missing aliases `SKIV2L2`, `ZNF788`, `C14orf166`, `RARS`, `IARS`, `GARS`), collapsing duplicate symbols by highest prefilter linear FPKM-UQ mean with ascending byte-order tie break and preserving alphabetical-first project source order.<!-- allow-num: 2, 1, 36, 14, 166 --> Primary specimens (code 01, plus code 06 for SKCM) are filtered by removing all specimens from participants with multiple eligible expression profiles prior to exact sample-vial joining against finite Aran consensus purity (`CPE` in [0, 1]).<!-- allow-num: 01, 06, 0, 1 --> Stemness *S* uses serial `GSVA::ssgseaParam(alpha = 0.25, minSize = 1, maxSize = Inf, normalize = FALSE)` z-scored across all eligible samples; the immune signature sums separately z-scored `xCell::rawEnrichmentAnalysis` scores for `CD8+ T-cells`, `NK cells`, and `B-cells` without spillover correction (`r fmt_int(t1_top("T1-01", "common", "coverage", "xcell_shared"))` of `r fmt_int(t1_top("T1-01", "common", "coverage", "xcell_total"))` reference genes).<!-- allow-num: 0.25, 1 -->
 
-Check-specific operational details are as follows. In `T1-01`, within-site midranks of *S* and the immune signature are residualised on pathology IHC purity midranks (`n =` `r fmt_int(t1_val("T1-01", "ihc_partial", "anchor", "n"))`) without reranking, using two-sided *t* tests on *n* − 3 degrees of freedom and 21-position Benjamini–Hochberg adjustment (0 failed sites).<!-- allow-num: 3, 21, 0 --> In `T1-02`, linear `CPE` is replaced by cancer-specific two-column natural cubic splines with knots at each site's minimum, median, and maximum `CPE`, verified by Frisch–Waugh–Lovell residualisation (maximum discrepancy ≤ 2.78 × 10^−16^).<!-- allow-num: 2.78, 10, −16 --> In `T1-03`, EXPANDS (`a,c` verified against `e,g`; `r fmt_int(t1_top("T1-03", "expands", "participants"))` participants) and PyClone (`b,d` verified against `f,h`; `r fmt_int(t1_top("T1-03", "pyclone", "participants"))` participants) are compared on their exact `r fmt_int(t1_top("T1-03", "n_rows"))`-patient intersection across 11 sites.<!-- allow-num: 11 --> In `T1-04`, dynamic programming over doubled ranks enumerates exact minimum and maximum Spearman correlations across all strict placements of the `r n_unreached_os()` unreached Kaplan–Meier medians permitted by site follow-up censoring (`n =` `r fmt_int(t1_top("T1-04", "n_rows"))`; both witness orders verified). In `T1-05`, all 21 per-cancer Efron Cox models (`Surv(OS.time, OS) ~ S + age + CPE`; `n =` `r fmt_int(t1_top("T1-05", "n_rows"))`) converged with zero warnings and finite standard errors; `cox.zph(transform = "km")` flagged stemness proportional hazards (*P* < .05) in `r length(cox_ph_flagged_sites("S"))` sites (`r paste(cox_ph_flagged_sites("S"), collapse = ", ")`) and global proportional hazards in `r length(cox_ph_flagged_sites("GLOBAL"))` sites (`r paste(cox_ph_flagged_sites("GLOBAL"), collapse = ", ")`).<!-- allow-num: 21, .05 --> In `T1-06`, Reactome pathway `R-HSA-909733` (`reactome.db` 1.96.0, 57 mapped symbols via `org.Hs.eg.db` 3.23.1, 1 unresolved Entrez ID `43740575`) is scored on the full CCLE 18Q1 matrix (`r fmt_int(t1_top("T1-06", "inputs", "gct"))` lines), joined to `Cell_lines_annotations_20181226.txt` (`r fmt_int(t106_known_sites())` known primary sites), restricted to tissues with > 10 lines (`r fmt_int(t1_top("T1-06", "all_eligible", "rho", "n"))` lines), and compared before and after tissue fixed effects on the `r fmt_int(t1_top("T1-06", "n_rows"))` non-haematopoietic lines across `r n_ccle_nonheme_tissues()` tissues.<!-- allow-num: 909733, 1.96.0, 57, 3.23.1, 1, 43740575, 18, 20181226, 10 --> In `T1-07`, `r fmt_int(t1_top("T1-07", "n_rows"))` matched TCGA-provenance Rooney specimens are filtered to the `r t1_val("T1-07", "erv_negative_breadth", "alternative", "m")` loci strictly above median raw RPM IQR (`M =` `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")`), transformed via `log2(RPM + 1)`, tested with 1,000 unrestricted reduced-model permutations (`vegan::anova.cca`, seed `181821`, Mersenne-Twister/Inversion/Rejection; MCSE = `r fmt_num(t1_val("T1-07", "erv_negative_breadth", "anchor", "mcse"), 6L)`), and paired with per-locus OLS slopes and HC3 Bonferroni intervals (`z =` `r fmt_num(t1_val("T1-07", "erv_negative_breadth", "alternative", "critical_value"), 4L)` across all `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")` screened loci; FWL agreement ≤ 5 × 10^−16^).<!-- allow-num: 2, 1, 1,000, 181821, 5, 10, −16 --> In `T1-08`, Benjamini–Hochberg adjustment spans the full 17-gene published heatmap family × groups plus overall column (`357` tests in CCLE with 0 untestable; `374` tests in TCGA with 1 untestable constant-rank cell `READ`/`CLEC4G` retained in the family size).<!-- allow-num: 17, 357, 0, 374, 1 -->
+Check-specific operational details are as follows. In `T1-01`, within-site midranks of *S* and the immune signature are residualised on pathology IHC purity midranks (`n =` `r fmt_int(t1_val("T1-01", "ihc_partial", "anchor", "n"))`) without reranking, using two-sided *t* tests on *n* − 3 degrees of freedom and 21-position Benjamini–Hochberg adjustment (0 failed sites; full-to-matched shift changes 0 negative signs and 0 discoveries).<!-- allow-num: 3, 21, 0 --> In `T1-02`, linear `CPE` in `Y ~ S + site + CPE` is replaced by cancer-specific two-column natural cubic splines with knots at each site's minimum, median, and maximum `CPE`, verified by Frisch–Waugh–Lovell residualisation (maximum discrepancy ≤ 2.78 × 10^−16^).<!-- allow-num: 2.78, 10, −16 --> In `T1-03`, EXPANDS (`a,c` verified against `e,g`; `r fmt_int(t1_top("T1-03", "expands", "participants"))` participants) and PyClone (`b,d` verified against `f,h`; `r fmt_int(t1_top("T1-03", "pyclone", "participants"))` participants) are compared on their exact `r fmt_int(t1_top("T1-03", "n_rows"))`-patient intersection across 11 sites using unweighted Spearman across site medians and linear OLS `clones ~ S + site + CPE` (95% *t* intervals).<!-- allow-num: 11 --> In `T1-04`, dynamic programming over doubled ranks enumerates exact minimum and maximum Spearman correlations across all strict placements of the `r n_unreached_os()` unreached Kaplan–Meier medians permitted by site follow-up censoring (`n =` `r fmt_int(t1_top("T1-04", "n_rows"))`; both witness orders verified). In `T1-05`, all 21 per-cancer Efron Cox models (`Surv(OS.time, OS) ~ S + age + CPE`; `n =` `r fmt_int(t1_top("T1-05", "n_rows"))`) converged with zero warnings and finite standard errors (95% Wald intervals); `cox.zph(transform = "km")` flagged stemness proportional hazards (*P* < .05) in `r length(cox_ph_flagged_sites("S"))` sites (`r paste(cox_ph_flagged_sites("S"), collapse = ", ")`) and global proportional hazards in `r length(cox_ph_flagged_sites("GLOBAL"))` sites (`r paste(cox_ph_flagged_sites("GLOBAL"), collapse = ", ")`). In the separate primary-reconstruction pooled stratified Cox model (`Surv(OS.time, OS) ~ S + age + strata(site)`; *n* = `r fmt_int(anchor_val("p2_pancancer_cox_loghr", "n"))`), Schoenfeld testing also flagged stemness (`r fmt_p_inline(anchor_pooled_ph_p("stemness"))`) and global proportional hazards (`r fmt_p_inline(anchor_pooled_ph_p("GLOBAL"))`).<!-- allow-num: 21, .05 --> In `T1-06`, Reactome pathway `R-HSA-909733` (`reactome.db` 1.96.0, 57 mapped symbols via `org.Hs.eg.db` 3.23.1, 1 unresolved Entrez ID `43740575`) is scored on the full CCLE 18Q1 matrix (`r fmt_int(t1_top("T1-06", "inputs", "gct"))` lines), joined to `Cell_lines_annotations_20181226.txt` (`r fmt_int(t106_known_sites())` known primary sites), restricted to tissues with > 10 lines (`r fmt_int(t1_top("T1-06", "all_eligible", "rho", "n"))` lines), and compared via `IFN ~ S` versus `IFN ~ S + tissue` (95% *t* intervals) on the `r fmt_int(t1_top("T1-06", "n_rows"))` non-haematopoietic lines across `r n_ccle_nonheme_tissues()` tissues.<!-- allow-num: 909733, 1.96.0, 57, 3.23.1, 1, 43740575, 18, 20181226, 10 --> In `T1-07`, `r fmt_int(t1_top("T1-07", "n_rows"))` matched TCGA-provenance Rooney specimens are filtered to the `r t1_val("T1-07", "erv_negative_breadth", "alternative", "m")` loci strictly above median raw RPM IQR (`M =` `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")`), transformed via `log2(RPM + 1)`, tested with 1,000 unrestricted reduced-model permutations (`vegan::anova.cca`, seed `181821`, Mersenne-Twister/Inversion/Rejection; 0/1,000 exceedances, binomial 95% exceedance CI `r fmt_ci(t1_val("T1-07", "erv_negative_breadth", "anchor", "exceedance_ci"), 4L)`, MCSE = `r fmt_num(t1_val("T1-07", "erv_negative_breadth", "anchor", "mcse"), 6L)`, floor `1/1,001`), and paired with per-locus OLS `log2(RPM + 1) ~ S + site + immune` slopes and HC3 Bonferroni intervals (`z =` `r fmt_num(t1_val("T1-07", "erv_negative_breadth", "alternative", "critical_value"), 4L)` across all `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")` screened loci; sign-count endpoints `L` = count of upper limits < 0 and `U` = count of lower limits < 0; FWL agreement ≤ 5 × 10^−16^).<!-- allow-num: 2, 1, 1,000, 181821, 0, 1,001, 5, 10, −16 --> In `T1-08`, Benjamini–Hochberg adjustment spans the full 17-gene published heatmap family × groups plus overall column (`357` tests in CCLE with 0 untestable; `374` tests in TCGA with 1 untestable constant-rank cell `READ`/`CLEC4G` retained in the family size).<!-- allow-num: 17, 357, 0, 374, 1 -->
 
 # D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
 
-Four post-lock diagnostic tickets (`T2-01`–`T2-04`) were registered in `protocol/tier2_tickets.md` after observing concordance differences between the two independent reconstructions and prior to running diagnostic code. Zero post-lock external candidates (`PX-`) were routed from the external review (`protocol/postlock_external_candidates.md`). None of these retrospective diagnostics alters any registered claim verdict. @stbl-tier2 summarises the four tickets, and @stbl-tier2-details reports the paired sensitivity comparisons from `results/tier2/T2-01.json` through `T2-04.json`.
+Four post-lock diagnostic tickets (`T2-01`–`T2-04`) were registered in `protocol/tier2_tickets.md` after observing concordance differences between the two independent reconstructions and prior to running diagnostic code. Zero post-lock external candidates (`PX-`) were routed from the external review (`protocol/postlock_external_candidates.md`). None of these retrospective diagnostics alters any registered claim verdict. @stbl-tier2 summarises the four tickets, and @stbl-tier2-details reports the paired sensitivity comparisons, interval bases, and paired shifts from `results/tier2/T2-01.json` through `T2-04.json`. In particular, `T2-02` isolates specimen-membership restrictions on frozen scores (colorectal Δ*ρ* = `r fmt_signed(t2_val("T2-02", "colorectal_all_to_primary", "delta", "estimate"), 3L)`, paired delete-one jackknife 95% CI `r fmt_ci(t2_val("T2-02", "colorectal_all_to_primary", "delta", "ci"), 3L)`) separately from score-construction differences between independent implementations, and `T2-03` tests feature-row ordering while holding tissue fixed effects on the `r fmt_int(t2_val("T2-03", "source_order", "models", "nonheme", "n"))` column-derived non-haematopoietic lines (distinct from the `r fmt_int(t1_top("T1-06", "n_rows"))`-line annotation-joined cohort in main-text Table 2).
 
 ::: {#stbl-tier2}
 ```{r}
@@ -211,7 +263,7 @@ Retrospective diagnostic tickets opened after baseline concordance (none pre-spe
 show_table(tbl_supp_tier2_details())
 ```
 
-Paired sensitivity comparisons from retrospective concordance diagnostics.
+Paired sensitivity comparisons and shifts from retrospective concordance diagnostics. Single-condition intervals are 95% delete-one jackknife normal CIs for rank correlations (T2-01, T2-02), 95% Wald CIs for Cox log HRs (T2-01), and 95% t intervals for OLS slopes (T2-03, T2-04); paired shifts use delete-one jackknife normal or paired sandwich normal 95% CIs conditional on fixed scores.
 :::
 
 ```{=typst}
@@ -258,7 +310,7 @@ Recorded planning disagreements and synthesis resolutions.
 
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
-@stbl-runtime summarises the reference hardware, operating system, and pinned software stack recorded in `state/pipeline.json`. @stbl-models documents the AI model, provider, effort configuration, and CRediT contribution assigned to each pipeline role, @stbl-credit aggregates CRediT roles by model, and @stbl-packages lists the pinned R analysis packages restored from `env/renv.lock`.
+@stbl-runtime summarises the reference hardware, operating system, and pinned software stack recorded in `state/pipeline.json`. @stbl-models documents the AI model, provider, effort configuration, CRediT contribution, and stage completion status at this revision (distinguishing completed stages through Step 6B from subsequent planned editorial polish, diff-gate, packaging, and replay roles; human scholarly review and attestations remain open in main-text Statements). @stbl-credit aggregates CRediT roles by model, and @stbl-packages lists the pinned R analysis packages restored from `env/renv.lock`.
 
 ::: {#stbl-runtime}
 ```{r}
@@ -268,13 +320,21 @@ show_table(tbl_supp_runtime())
 Reference runtime and host environment summary.
 :::
 
+```{=typst}
+#page(flipped: true)[
+```
+
 ::: {#stbl-models}
 ```{r}
 show_table(tbl_supp_models())
 ```
 
-AI models, providers, effort settings, and CRediT contributions by pipeline role.
+AI models, providers, effort settings, CRediT contributions, and stage statuses by pipeline role at Step 6B (human attestations remain open).
 :::
+
+```{=typst}
+]
+```
 
 ::: {#stbl-credit}
 ```{r}

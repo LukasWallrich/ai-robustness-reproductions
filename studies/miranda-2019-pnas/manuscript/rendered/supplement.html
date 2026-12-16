@@ -2409,9 +2409,9 @@ Table S2: Identifier crosswalk linking plain main-text check names to internal p
 </figure>
 </div>
 <p>The registered evaluation protocol separates three axes. Axis A assesses computational reproduction of printed values against two independent reconstructions of the published Methods (Section B). Axis B records a methodological position on each contested original choice (<code>Error</code>, <code>Inferior</code>, <code>Equally defensible</code>, or <code>Original preferred</code>) independently of empirical shift. Axis C evaluates each registered comparison cell and aggregates core legs into claim-level ratings.</p>
-<p>For executable directional checks (see <a href="#stbl-crosswalk" class="quarto-xref">Table S2</a> and <a href="#stbl-checks" class="quarto-xref">Table S5</a>), oriented so the claimed direction is positive with alternative estimate <em>b</em>, 95% confidence interval [<em>lo</em>, <em>hi</em>], reference interval width <em>w</em><sub>0</sub>, and descriptive half-reference benchmark <em>δ</em> = 0.5 × |<em>b</em><sub>0</sub>|, <code>holds</code> requires <em>lo</em> &gt; 0 and <em>b</em> ≥ <em>δ</em>; <code>weakened_smaller</code> requires <em>lo</em> &gt; 0 and <em>b</em> &lt; <em>δ</em>; <code>weakened_uncertain</code> requires an interval including zero that reaches <em>δ</em> with width ≤ 1.5 × <em>w</em><sub>0</sub>; <code>indeterminate</code> applies when that interval exceeds 1.5 × <em>w</em><sub>0</sub>; and <code>does_not_hold</code> applies when <em>hi</em> &lt; 0 or the interval includes zero and excludes <em>δ</em>.<!-- allow-num: 0, 0.5, 1.5 --> The <code>0.5×</code> benchmark is strictly descriptive because <span class="citation" data-cites="miranda2019">Miranda et al. (<a href="#ref-miranda2019" role="doc-biblioref">2019</a>)</span> specified no smallest effect size of interest. Judgement checks follow the exact locked textual predicates in <code>protocol/checks.json</code> and <code>protocol/tier1_plan.md</code>.</p>
+<p>For executable directional checks (see <a href="#stbl-crosswalk" class="quarto-xref">Table S2</a> and <a href="#stbl-checks" class="quarto-xref">Table S5</a>), oriented so the claimed direction is positive with alternative estimate <em>b</em>, 95% confidence interval [<em>lo</em>, <em>hi</em>], reference interval width <em>w</em><sub>0</sub>, and descriptive half-reference benchmark <em>δ</em> = 0.5 × |<em>b</em><sub>0</sub>|, <code>holds</code> requires <em>lo</em> &gt; 0 and <em>b</em> ≥ <em>δ</em>; <code>weakened_smaller</code> requires <em>lo</em> &gt; 0 and <em>b</em> &lt; <em>δ</em>; <code>weakened_uncertain</code> requires an interval including zero that reaches <em>δ</em> with width ≤ 1.5 × <em>w</em><sub>0</sub>; <code>indeterminate</code> applies when that interval exceeds 1.5 × <em>w</em><sub>0</sub>; and <code>does_not_hold</code> applies when <em>hi</em> &lt; 0 or the interval includes zero and excludes <em>δ</em>.<!-- allow-num: 0, 0.5, 1.5 --> The <code>0.5×</code> benchmark is strictly descriptive because <span class="citation" data-cites="miranda2019">Miranda et al. (<a href="#ref-miranda2019" role="doc-biblioref">2019</a>)</span> specified no smallest effect size of interest. For the six judgement checks, <a href="#stbl-checks" class="quarto-xref">Table S5</a> reproduces the exact locked decision predicates from <code>protocol/checks.json</code>, including sign, discovery-count, and uncertainty rules, failed-site bounding, the descriptive strict-majority breadth threshold on simultaneous negative ERV bounds, and the within-group uniformity rule under which <code>T1-08-C4</code> is rated <code>indeterminate</code> when group signs vary.</p>
 <p>Multi-cell legs take the weakest required cell result. Only <code>core</code> legs determine overall focal ratings under first-match ordering: (1) no core leg or all core legs infeasible is rated <code>Untested</code>; (2) a core correction returning <code>does_not_hold</code> is rated <code>Not supported</code>; (3) a core equally defensible leg returning <code>does_not_hold</code> is rated <code>Fragile</code>; (4) a core correction returning <code>indeterminate</code> or all core legs returning <code>indeterminate</code> is rated <code>Indeterminate</code>; (5) any core leg weaker than <code>holds</code> or any locked unresolved threat is rated <code>Qualified</code>; and (6) otherwise the result is rated <code>Robust</code> conditional on the threats tested.<!-- allow-num: 1, 2, 3, 4, 5, 6 --></p>
-<p><a href="#stbl-summary" class="quarto-xref">Table S3</a> gives the formal claim-level scorecard, <a href="#stbl-claims" class="quarto-xref">Table S4</a> lists every focal claim verbatim with its source page (PDF page; journal page equals PDF page plus 9,019) and combination logic, <a href="#stbl-checks" class="quarto-xref">Table S5</a> documents the full specification of all 8 registered checks, and <a href="#stbl-choices" class="quarto-xref">Table S6</a> records the pre-result and post-result positions on all contested choices (<code>B1</code>–<code>B8</code>).<!-- allow-num: 9,019 --></p>
+<p><a href="#stbl-summary" class="quarto-xref">Table S3</a> gives the formal claim-level scorecard, <a href="#stbl-claims" class="quarto-xref">Table S4</a> lists every focal claim’s verbatim source excerpt and source page alongside its operational summary and combination logic, <a href="#stbl-checks" class="quarto-xref">Table S5</a> documents the full specification and exact locked decision rule of all 8 registered checks, and <a href="#stbl-choices" class="quarto-xref">Table S6</a> records the pre-result and post-result positions on all contested choices (<code>B1</code>–<code>B8</code>).</p>
 <div id="stbl-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2476,50 +2476,50 @@ Table S3: Formal claim-level scorecard: computational reproduction within tolera
 <div id="stbl-claims" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S4: Focal claims, source locations (PDF pages; add 9,019 for journal pages), and combination logic.<!-- allow-num: 9,019 -->
+Table S4: Focal claims: verbatim source excerpts from Miranda et al. (2019), journal and PDF page locators, and operational combination logic.
 </figcaption>
 <div aria-describedby="stbl-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 1%">
-<col style="width: 38%">
-<col style="width: 1%">
-<col style="width: 58%">
+<col style="width: 0%">
+<col style="width: 31%">
+<col style="width: 2%">
+<col style="width: 65%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Claim</th>
-<th style="text-align: left;">What was claimed</th>
-<th style="text-align: left;">Location</th>
-<th style="text-align: left;">How its parts combine</th>
+<th style="text-align: left;">Verbatim source excerpt</th>
+<th style="text-align: left;">Source page</th>
+<th style="text-align: left;">Operational summary and combination logic</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">C1</td>
-<td style="text-align: left;">Higher expression-based stemness accompanies lower inferred antitumour lymphocyte infiltration within most TCGA cancers, with T-cell staining corroboration in external cohorts.</td>
-<td style="text-align: left;">p. 3</td>
-<td style="text-align: left;">The 21-cancer pattern is a negative BH discovery majority (at least 11 at q &lt; 0.05), with sign counts reported to characterize breadth. External infiltration assays and subtype models provide corroboration.</td>
+<td style="text-align: left;">“the immune signature showed a negative association with stemness within nearly all cancers (Fig. 2B).”</td>
+<td style="text-align: left;">p. 9022 (PDF p. 3)</td>
+<td style="text-align: left;">Higher expression-based stemness accompanies lower inferred antitumour lymphocyte infiltration within most TCGA cancers, with T-cell staining corroboration in external cohorts. The 21-cancer pattern is a negative BH discovery majority (at least 11 at q &lt; 0.05), with sign counts reported to characterize breadth. External infiltration assays and subtype models provide corroboration.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C2</td>
-<td style="text-align: left;">Higher expression-based stemness accompanies greater inferred intratumoural heterogeneity within and across cancers on the Andor and Thorsson readouts.</td>
-<td style="text-align: left;">p. 2</td>
-<td style="text-align: left;">All four directional associations matter: two positive across-site rank correlations and two positive patient-level site- and purity-adjusted mean slopes. The core check requires both slopes.</td>
+<td style="text-align: left;">“strong positive associations between stemness and intratumoral heterogeneity.”</td>
+<td style="text-align: left;">p. 9021 (PDF p. 2)</td>
+<td style="text-align: left;">Higher expression-based stemness accompanies greater inferred intratumoural heterogeneity within and across cancers on the Andor and Thorsson readouts. All four directional associations matter: two positive across-site rank correlations and two positive patient-level site- and purity-adjusted mean slopes. The core check requires both slopes.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">C3</td>
-<td style="text-align: left;">Higher stemness accompanies shorter cancer-type median overall survival, adverse Cox prognosis within most cancers, and a positive pooled cancer-stratified log hazard ratio.</td>
-<td style="text-align: left;">p. 2</td>
-<td style="text-align: left;">The paper asserts a negative across-cancer median association, at least 11 adverse discoveries among the 21 within-cancer Cox fits and zero significant protective discoveries, and a positive cancer-stratified pooled log HR. The core leg tests the two discovery requirements.</td>
+<td style="text-align: left;">“stemness to be significantly negatively prognostic for overall survival in the majority of cancers”</td>
+<td style="text-align: left;">p. 9021 (PDF p. 2)</td>
+<td style="text-align: left;">Higher stemness accompanies shorter cancer-type median overall survival, adverse Cox prognosis within most cancers, and a positive pooled cancer-stratified log hazard ratio. The paper asserts a negative across-cancer median association, at least 11 adverse discoveries among the 21 within-cancer Cox fits and zero significant protective discoveries, and a positive cancer-stratified pooled log HR. The core leg tests the two discovery requirements.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">C4</td>
-<td style="text-align: left;">Stemness accompanies lower ERV expression and type I IFN pathway scores and higher expression of named immunosuppressive genes, with cultured-line and lung malignant-cell evidence.</td>
-<td style="text-align: left;">p. 1</td>
-<td style="text-align: left;">The ERV, IFN and named-gene results form a conjunction. The core check tests only the CCLE IFN component; TCGA ERV direction and grouping of the gene profiles are separate diagnostics.</td>
+<td style="text-align: left;">“Stemness was also strongly associated with cellintrinsic suppression of endogenous retroviruses and type I IFN signaling, and increased expression of multiple therapeutically accessible immunosuppressive pathways.”</td>
+<td style="text-align: left;">p. 9020 (PDF p. 1)</td>
+<td style="text-align: left;">Stemness accompanies lower ERV expression and type I IFN pathway scores and higher expression of named immunosuppressive genes, with cultured-line and lung malignant-cell evidence. The ERV, IFN and named-gene results form a conjunction. The core check tests only the CCLE IFN component; TCGA ERV direction and grouping of the gene profiles are separate diagnostics.</td>
 </tr>
 </tbody>
 </table>
@@ -2531,30 +2531,28 @@ Table S4: Focal claims, source locations (PDF pages; add 9,019 for journal pages
 <div id="stbl-checks" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S5: Full specification of registered checks, standing, estimand relation, and blinding status.
+Table S5: Full specification and locked decision predicates of registered checks (<code>T1-01</code>–<code>T1-08</code>).
 </figcaption>
 <div aria-describedby="stbl-checks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 1%">
-<col style="width: 1%">
-<col style="width: 34%">
-<col style="width: 49%">
+<col style="width: 0%">
+<col style="width: 0%">
+<col style="width: 14%">
+<col style="width: 21%">
 <col style="width: 4%">
-<col style="width: 4%">
-<col style="width: 3%">
+<col style="width: 58%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Check</th>
-<th style="text-align: left;">Claims</th>
+<th style="text-align: left;">Claim</th>
 <th style="text-align: left;">Threat</th>
 <th style="text-align: left;">Change</th>
-<th style="text-align: left;">Standing</th>
-<th style="text-align: left;">Estimand</th>
-<th style="text-align: left;">Blinding</th>
+<th style="text-align: left;">Standing / Estimand</th>
+<th style="text-align: left;">Locked decision rule</th>
 </tr>
 </thead>
 <tbody>
@@ -2563,72 +2561,64 @@ Table S5: Full specification of registered checks, standing, estimand relation, 
 <td style="text-align: left;">C1</td>
 <td style="text-align: left;">Measured tumour purity may account for part of the negative within-cancer stemness–immune rank pattern.</td>
 <td style="text-align: left;">Residualize both within-cancer midrank vectors on Aran pathology IHC purity midranks in the identical IHC-complete cohort; use matched CPE only as a comparator.</td>
-<td style="text-align: left;">equally defensible</td>
-<td style="text-align: left;">diagnostic</td>
-<td style="text-align: left;">outcome blind</td>
+<td style="text-align: left;">equally defensible; diagnostic</td>
+<td style="text-align: left;">Use holds when both the IHC-matched anchor and alternative have at least 11 negative BH discoveries among 21 sites. If the anchor qualifies and the alternative loses the BH majority, use <code>weakened_uncertain</code> if at least 11 alternative signs are negative and <code>does_not_hold</code> if at most ten are negative. Use indeterminate when the anchor lacks the matched BH majority or the failed-site bounds change the category. CPE is contextual.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-02</td>
 <td style="text-align: left;">C2</td>
 <td style="text-align: left;">A shared linear purity slope can miss site-specific gradients in two inferred ITH outcomes.</td>
 <td style="text-align: left;">Replace linear CPE by site-specific two-column natural cubic bases with median interior knots and observed extremes as boundary knots; retain the common stemness slope.</td>
-<td style="text-align: left;">equally defensible</td>
-<td style="text-align: left;">same estimand</td>
-<td style="text-align: left;">outcome blind</td>
+<td style="text-align: left;">equally defensible; same estimand</td>
+<td style="text-align: left;">Executable directional (positive): <code>holds</code> if 95% CI wholly on claimed side and |b| &gt;= 0.5x matched anchor |b0| (descriptive benchmark); <code>weakened_smaller</code> if wholly on claimed side and |b| &lt; 0.5x |b0|; <code>weakened_uncertain</code> if CI includes 0, reaches benchmark, and width &lt;= 1.5x w0; <code>indeterminate</code> if wider; <code>does_not_hold</code> if opposite or excludes benchmark.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-03</td>
 <td style="text-align: left;">C2</td>
 <td style="text-align: left;">Ambiguity between Andor callers can change both the cancer-median correlation and the adjusted patient-level clone-count slope.</td>
 <td style="text-align: left;">Switch verified raw EXPANDS to raw PyClone on the identical participant and cancer intersection, while reporting the full EXPANDS reconstruction.</td>
-<td style="text-align: left;">equally defensible</td>
-<td style="text-align: left;">changed estimand</td>
-<td style="text-align: left;">outcome blind</td>
+<td style="text-align: left;">equally defensible; changed estimand</td>
+<td style="text-align: left;">In each cell use holds when both paired fits estimate a positive association at two-sided P &lt; 0.05. If the anchor qualifies and the alternative is negative at P &lt; 0.05 use <code>does_not_hold</code>; otherwise with a qualifying anchor use <code>weakened_uncertain</code>. Use indeterminate if the paired anchor lacks positive nominal support. Both cells are required for overall caller concordance.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-04</td>
 <td style="text-align: left;">C3</td>
 <td style="text-align: left;">Assigning unreached overall-survival medians a tied high rank can determine the sign or nominal evidence of the Fig. 1B association.</td>
 <td style="text-align: left;">Replace the shared high rank by the exact minimum and maximum Spearman correlation over strict placements allowed by site-specific follow-up, holding the 21 Kaplan–Meier curves fixed.</td>
-<td style="text-align: left;">stress test</td>
-<td style="text-align: left;">diagnostic</td>
-<td style="text-align: left;">outcome blind</td>
+<td style="text-align: left;">stress test; diagnostic</td>
+<td style="text-align: left;">Use holds if the upper bound is negative with a nominal two-sided P below 0.05, <code>weakened_uncertain</code> if negative with nominal P at least 0.05, and <code>does_not_hold</code> for guaranteed negativity if a nonnegative witness exists. Use nominal P for a completed ranking only.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-05</td>
 <td style="text-align: left;">C3</td>
 <td style="text-align: left;">A claim about the number of adverse and protective findings can depend on counting nominal results across 21 Cox models.</td>
 <td style="text-align: left;">Apply BH to the same 21 two-sided stemness Wald P values and recompute both sign-specific discovery counts at q &lt; 0.05.</td>
-<td style="text-align: left;">equally defensible</td>
-<td style="text-align: left;">same estimand</td>
-<td style="text-align: left;">outcome blind</td>
+<td style="text-align: left;">equally defensible; same estimand</td>
+<td style="text-align: left;">In <code>adverse_majority</code> use holds for at least 11 significant positive log HRs under BH, otherwise <code>weakened_uncertain</code>. In <code>zero_protective</code> use holds at zero significant negative log HRs under BH, otherwise <code>does_not_hold</code>. Both cells are required. Counts from raw Wald P values are the anchor for each.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-06</td>
 <td style="text-align: left;">C4</td>
 <td style="text-align: left;">Between-tissue variation can contribute to the non-haematopoietic CCLE IFN slope even after excluding haematopoietic lineages.</td>
 <td style="text-align: left;">Add Site_Primary fixed effects to the matched non-haematopoietic IFN regression, keeping line eligibility, scores and ordinary OLS inference fixed.</td>
-<td style="text-align: left;">equally defensible</td>
-<td style="text-align: left;">same estimand</td>
-<td style="text-align: left;">outcome blind</td>
+<td style="text-align: left;">equally defensible; same estimand</td>
+<td style="text-align: left;">Executable directional (negative): <code>holds</code> if 95% CI wholly on claimed side and |b| &gt;= 0.5x matched anchor |b0| (descriptive benchmark); <code>weakened_smaller</code> if wholly on claimed side and |b| &lt; 0.5x |b0|; <code>weakened_uncertain</code> if CI includes 0, reaches benchmark, and width &lt;= 1.5x w0; <code>indeterminate</code> if wider; <code>does_not_hold</code> if opposite or excludes benchmark.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T1-07</td>
 <td style="text-align: left;">C4</td>
 <td style="text-align: left;">The unsigned multivariate ERV result can be significant even if the selected loci are mostly not negatively associated with stemness.</td>
 <td style="text-align: left;">Compare the unsigned marginal permutation result with signed coefficients and simultaneous sign-count bounds on the same matched observations, transformed responses, selected loci and covariates.</td>
-<td style="text-align: left;">correction</td>
-<td style="text-align: left;">diagnostic</td>
-<td style="text-align: left;">outcome blind</td>
+<td style="text-align: left;">correction; diagnostic</td>
+<td style="text-align: left;">For m retained loci use holds if the lower negative count L exceeds m/2, <code>does_not_hold</code> if the upper count U is at most m/2, <code>weakened_uncertain</code> if the interval spans that boundary and the point estimates have a negative majority, and indeterminate otherwise. The majority is a descriptive interpretation of breadth.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1-08</td>
 <td style="text-align: left;">C4</td>
 <td style="text-align: left;">Tissue or site composition can generate positive pooled expression correlations with weak or mixed associations within groups.</td>
 <td style="text-align: left;">Calculate separate Spearman correlations by CCLE tissue or TCGA project instead of pooling ranks, on fixed gene-and-score complete cohorts with three named genes reported separately.</td>
-<td style="text-align: left;">equally defensible</td>
-<td style="text-align: left;">diagnostic</td>
-<td style="text-align: left;">outcome blind</td>
+<td style="text-align: left;">equally defensible; diagnostic</td>
+<td style="text-align: left;">For each gene and dataset, with positive pooled rho and complete group coverage, use holds for uniformly positive group estimates with any positive BH discovery and <code>weakened_uncertain</code> for uniformly positive estimates without one. Use <code>does_not_hold</code> for within-group concordance if a positive pooled rho accompanies entirely nonpositive group estimates with at least one negative BH discovery. Use indeterminate otherwise and report the full profile. Read all six profiles separately; the combined result is solely a diagnostic.</td>
 </tr>
 </tbody>
 </table>
@@ -2751,7 +2741,7 @@ Table S6: Positions on contested original choices before and after empirical res
 <h1 class="unnumbered">B. Computational Reproduction, Sample Flows, and Concordance</h1>
 <p><span class="citation" data-cites="miranda2019">Miranda et al. (<a href="#ref-miranda2019" role="doc-biblioref">2019</a>)</span> released no analysis scripts (<code>anchor_mode: methods_recode</code>; <code>original_lang: none</code>). Computational reproduction therefore rests on two independent clean-room implementations written directly from the published Methods and staged public inputs (<code>analysis/01_anchor/anchor.R</code> and <code>analysis/02_recode/</code>), without reading transcribed published numbers or tuning sample or feature rules to printed results.</p>
 <p>Concordance is evaluated against printed values using fixed tolerances. Exact printed agreement requires the recomputed estimate to lie within ±0.5 units of the last printed decimal place (or to satisfy a printed inequality strictly).<!-- allow-num: 0.5 --> For stochastic quantities (the TCGA ERV partial redundancy analysis permutation <em>P</em> value, 1,000 permutations), exact agreement allows ±0.5 printed units plus 3 × MCSE, and cross-implementation agreement allows 3 × sqrt(MCSE<sub>1</sub><sup>2</sup> + MCSE<sub>2</sub><sup>2</sup>).<!-- allow-num: 1,000, 0.5, 3, 1, 2 --> Deterministic rerun agreement requires difference ≤ max(10<sup>−10</sup>, 10<sup>−8</sup> × max(|<em>a</em>|, |<em>b</em>|)) for closed-form estimators and max(10<sup>−3</sup> × |<em>a</em>|, 0.01 × SE) for iterative estimators.<!-- allow-num: 10, −10, −8, −3, 0.01 --> Minor deviations fall outside exact tolerance while preserving sign and inferential conclusion within max(5%, 1 printed unit); larger shifts or sign/conclusion changes are classified as material discrepancies.<!-- allow-num: 5%, 1 --></p>
-<p>Across 136 transcribed focal values, 44 targets in the primary reconstruction (30 Fig. 3A–D IHC validation values and 14 Fig. 6B Lambrechts lung single-cell per-patient values; 45 in the independent recode including the IHC cohort count) are classified as restricted data unavailable in public releases (<span class="citation" data-cites="miranda2019">Miranda et al. (<a href="#ref-miranda2019" role="doc-biblioref">2019</a>)</span>, p. 9028; <code>intake/rights.md</code>).<!-- allow-num: 3, 6 --> Zero targets failed convergence diagnostics (<code>diagnostic_flagged = 0</code>), and 100% of non-exact comparisons are attributed in <code>analysis/04_tier2/concordance_causes.yaml</code>.<!-- allow-num: 0, 100% --> <a href="#stbl-concordance-summary" class="quarto-xref">Table S7</a> summarises numerical concordance across all three comparison pairs, <a href="#stbl-sample-flow" class="quarto-xref">Table S8</a> documents cohort and assay-join sample accounting, and <a href="#stbl-concordance" class="quarto-xref">Table S9</a> lists every transcribed value alongside both reconstructions and attributed causes.</p>
+<p>Across 136 transcribed focal values, 44 targets in the primary reconstruction (30 reported values across text and Fig. 3A–D concerning the IHC validation analyses and 14 reported values across text and Fig. 6B concerning the Lambrechts lung single-cell analysis, including patient counts and repeated locations; 45 in the independent recode including the IHC cohort count) are classified as restricted data unavailable in public releases (<span class="citation" data-cites="miranda2019">Miranda et al. (<a href="#ref-miranda2019" role="doc-biblioref">2019</a>)</span>, p. 9028; <code>intake/rights.md</code>).<!-- allow-num: 3, 6 --> Zero targets failed convergence diagnostics (<code>diagnostic_flagged = 0</code>), and 100% of non-exact comparisons are attributed in <code>analysis/04_tier2/concordance_causes.yaml</code>.<!-- allow-num: 0, 100% --> <a href="#stbl-concordance-summary" class="quarto-xref">Table S7</a> summarises numerical concordance across all three comparison pairs, <a href="#stbl-sample-flow" class="quarto-xref">Table S8</a> documents cohort and assay-join sample accounting by analysis source (distinguishing primary reconstruction, independent recode, and registered Tier 1 checks), <a href="#stbl-site-flow" class="quarto-xref">Table S9</a> details per-site and specimen-class TCGA sample flows across assays, and <a href="#stbl-concordance" class="quarto-xref">Table S10</a> lists every transcribed value alongside both reconstructions and attributed causes.</p>
 <div id="stbl-concordance-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-concordance-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2829,74 +2819,479 @@ Table S7: Summary of computational reproduction across computable and restricted
 <div id="stbl-sample-flow" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-sample-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S8: Sample accounting across the TCGA common cohort, assay overlaps, and CCLE cell-line subsets.
+Table S8: Sample accounting by analysis source across TCGA assay joins, CCLE subsets, and public GEO expression cohorts.
 </figcaption>
 <div aria-describedby="stbl-sample-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 15%">
-<col style="width: 51%">
+<col style="width: 19%">
+<col style="width: 13%">
+<col style="width: 4%">
+<col style="width: 62%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Cohort</th>
-<th style="text-align: left;">Primary reconstruction n</th>
-<th style="text-align: left;">Printed / upstream context</th>
+<th style="text-align: left;">Cohort / assay join</th>
+<th style="text-align: left;">Analysis source</th>
+<th style="text-align: left;">Analytic n</th>
+<th style="text-align: left;">Upstream counts, exclusions, and printed context</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">TCGA 21 solid cancers (common expression cohort)</td>
+<td style="text-align: left;">3A, 3B, Tier 1 common</td>
 <td style="text-align: left;">8,381</td>
-<td style="text-align: left;">9,267 raw profiles; 8,526 eligible material; 8,416 unique participants; printed 8290</td>
+<td style="text-align: left;">9,267 raw profiles; 741 non-primary/non-SKCM-metastatic excluded; 110 multiplet-participant profiles removed; 1 unmatched and 34 invalid CPE excluded (printed 8290)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TCGA pathology-purity (IHC) matched subset</td>
+<td style="text-align: left;">Registered check T1-01</td>
 <td style="text-align: left;">8,353</td>
 <td style="text-align: left;">28 of 8,381 lack Aran IHC purity</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TCGA overall survival (complete OS)</td>
+<td style="text-align: left;">Registered check T1-04</td>
 <td style="text-align: left;">8,334</td>
 <td style="text-align: left;">47 lack complete Liu OS</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TCGA within-cancer Cox (complete OS and age)</td>
+<td style="text-align: left;">3A, 3B, T1-05</td>
 <td style="text-align: left;">8,314</td>
 <td style="text-align: left;">20 lack finite positive age</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">TCGA × Andor EXPANDS clone counts</td>
+<td style="text-align: left;">TCGA x Andor EXPANDS (Fig. 5 workbook)</td>
+<td style="text-align: left;">Primary reconstruction (3A)</td>
+<td style="text-align: left;">943</td>
+<td style="text-align: left;">11 sites; 2 fewer than Fig. 2 workbook (printed 935)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TCGA x Andor EXPANDS (Fig. 2 workbook)</td>
+<td style="text-align: left;">Independent recode (3B), T1-02</td>
 <td style="text-align: left;">945</td>
-<td style="text-align: left;">11 cancer types; printed 935 patients</td>
+<td style="text-align: left;">11 sites; identical counts on 943 overlap (printed 935)</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">TCGA × Andor EXPANDS–PyClone paired overlap</td>
+<tr class="odd">
+<td style="text-align: left;">TCGA x Andor EXPANDS-PyClone paired overlap</td>
+<td style="text-align: left;">Registered check T1-03</td>
 <td style="text-align: left;">888</td>
-<td style="text-align: left;">11 cancer types; identical participants across both callers</td>
+<td style="text-align: left;">11 sites; 57 EXPANDS-only participants lack PyClone counts</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">TCGA × Thorsson ITH score</td>
+<tr class="even">
+<td style="text-align: left;">TCGA x Thorsson ITH score</td>
+<td style="text-align: left;">3A, 3B, T1-02</td>
 <td style="text-align: left;">7,524</td>
-<td style="text-align: left;">21 cancer types; printed 6791 samples</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">TCGA × Rooney ERV expression matrix</td>
-<td style="text-align: left;">4,787</td>
-<td style="text-align: left;">33 of 66 variance-filtered loci; printed 4252 samples</td>
+<td style="text-align: left;">21 sites; 857 lack valid Thorsson ITH (printed 6791)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">CCLE 18Q1 expression matrix (eligible &gt;10 lines/tissue)</td>
-<td style="text-align: left;">966</td>
-<td style="text-align: left;">1,048 total GCT lines across 20 eligible tissues</td>
+<td style="text-align: left;">TCGA x Rooney ERV expression matrix</td>
+<td style="text-align: left;">3A, 3B, T1-07</td>
+<td style="text-align: left;">4,787</td>
+<td style="text-align: left;">18 sites (0 in ACC, KICH, UCS); from 5,600 TCGA + 1,748 GTEx source rows (printed 4252)</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">CCLE non-haematopoietic lines (&gt;10 lines/tissue)</td>
+<td style="text-align: left;">CCLE 18Q1 IFN (column-derived tissue labels)</td>
+<td style="text-align: left;">Primary reconstruction (3A)</td>
+<td style="text-align: left;">1,018</td>
+<td style="text-align: left;">From 1,048 GCT lines; 20 tissues &gt;10 lines via column suffixes (printed 1048 total lines)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CCLE 18Q1 non-haematopoietic IFN (column labels)</td>
+<td style="text-align: left;">Primary reconstruction (3A)</td>
+<td style="text-align: left;">840</td>
+<td style="text-align: left;">Excludes 178 blood/lymphoid lines from 1,018 eligible lines</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CCLE 18Q1 eligible lines (annotation-file join)</td>
+<td style="text-align: left;">Registered checks T1-06, T1-08</td>
+<td style="text-align: left;">966</td>
+<td style="text-align: left;">From 1,048 GCT lines: 985 known primary sites (41 missing site, 22 unmatched), 19 in 4 tissues &lt;=10 lines excluded</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CCLE 18Q1 non-haematopoietic IFN (annotation join)</td>
+<td style="text-align: left;">Registered check T1-06</td>
 <td style="text-align: left;">797</td>
-<td style="text-align: left;">19 non-haematopoietic tissues after excluding blood/lymphoid</td>
+<td style="text-align: left;">Excludes 169 blood/lymphoid lines across 19 solid-lineage tissues</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Colorectal GSE39582 expression cohort</td>
+<td style="text-align: left;">3A (primary) / 3B (all) / T2-02</td>
+<td style="text-align: left;">566 / 585</td>
+<td style="text-align: left;">585 deposited (19 non-tumour mucosa excluded in 3A; printed 585)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lung GSE81089 expression cohort</td>
+<td style="text-align: left;">3A (suffix) / 3B (metadata) / T2-02</td>
+<td style="text-align: left;">197 / 199</td>
+<td style="text-align: left;">216 deposited (17 non-tumour; 2 suffixed tumour IDs added in 3B; printed 199)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Non-neoplastic GSE30652 cohort</td>
+<td style="text-align: left;">3A, 3B</td>
+<td style="text-align: left;">239</td>
+<td style="text-align: left;">All deposited normal pluripotent and somatic profiles matched</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<div id="stbl-site-flow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-site-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S9: TCGA sample flow by cancer site and specimen class (<code>01</code> primary tumour; <code>06</code> SKCM metastasis) across common eligibility and assay joins.<!-- allow-num: 01, 06 -->
+</figcaption>
+<div aria-describedby="stbl-site-flow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 8%">
+<col style="width: 4%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Site (code)</th>
+<th style="text-align: left;">Raw</th>
+<th style="text-align: left;">Unique</th>
+<th style="text-align: left;">Eligible</th>
+<th style="text-align: left;">IHC</th>
+<th style="text-align: left;">OS</th>
+<th style="text-align: left;">Cox</th>
+<th style="text-align: left;">EXPANDS</th>
+<th style="text-align: left;">Paired ITH</th>
+<th style="text-align: left;">Thorsson</th>
+<th style="text-align: left;">ERV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ACC (01)</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">76</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BLCA (01)</td>
+<td style="text-align: left;">409</td>
+<td style="text-align: left;">403</td>
+<td style="text-align: left;">402</td>
+<td style="text-align: left;">402</td>
+<td style="text-align: left;">401</td>
+<td style="text-align: left;">401</td>
+<td style="text-align: left;">113</td>
+<td style="text-align: left;">111</td>
+<td style="text-align: left;">391</td>
+<td style="text-align: left;">147</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BRCA (01)</td>
+<td style="text-align: left;">1106</td>
+<td style="text-align: left;">1084</td>
+<td style="text-align: left;">1075</td>
+<td style="text-align: left;">1072</td>
+<td style="text-align: left;">1073</td>
+<td style="text-align: left;">1073</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">1001</td>
+<td style="text-align: left;">897</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CESC (01)</td>
+<td style="text-align: left;">304</td>
+<td style="text-align: left;">304</td>
+<td style="text-align: left;">302</td>
+<td style="text-align: left;">302</td>
+<td style="text-align: left;">302</td>
+<td style="text-align: left;">302</td>
+<td style="text-align: left;">33</td>
+<td style="text-align: left;">33</td>
+<td style="text-align: left;">289</td>
+<td style="text-align: left;">107</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">COAD (01)</td>
+<td style="text-align: left;">471</td>
+<td style="text-align: left;">445</td>
+<td style="text-align: left;">444</td>
+<td style="text-align: left;">443</td>
+<td style="text-align: left;">441</td>
+<td style="text-align: left;">441</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">379</td>
+<td style="text-align: left;">264</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GBM (01)</td>
+<td style="text-align: left;">157</td>
+<td style="text-align: left;">155</td>
+<td style="text-align: left;">154</td>
+<td style="text-align: left;">154</td>
+<td style="text-align: left;">153</td>
+<td style="text-align: left;">153</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">38</td>
+<td style="text-align: left;">144</td>
+<td style="text-align: left;">150</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HNSC (01)</td>
+<td style="text-align: left;">520</td>
+<td style="text-align: left;">520</td>
+<td style="text-align: left;">518</td>
+<td style="text-align: left;">518</td>
+<td style="text-align: left;">517</td>
+<td style="text-align: left;">517</td>
+<td style="text-align: left;">163</td>
+<td style="text-align: left;">162</td>
+<td style="text-align: left;">483</td>
+<td style="text-align: left;">301</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KICH (01)</td>
+<td style="text-align: left;">66</td>
+<td style="text-align: left;">66</td>
+<td style="text-align: left;">66</td>
+<td style="text-align: left;">66</td>
+<td style="text-align: left;">65</td>
+<td style="text-align: left;">65</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">61</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KIRC (01)</td>
+<td style="text-align: left;">537</td>
+<td style="text-align: left;">529</td>
+<td style="text-align: left;">528</td>
+<td style="text-align: left;">528</td>
+<td style="text-align: left;">528</td>
+<td style="text-align: left;">528</td>
+<td style="text-align: left;">64</td>
+<td style="text-align: left;">59</td>
+<td style="text-align: left;">323</td>
+<td style="text-align: left;">468</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KIRP (01)</td>
+<td style="text-align: left;">290</td>
+<td style="text-align: left;">290</td>
+<td style="text-align: left;">289</td>
+<td style="text-align: left;">287</td>
+<td style="text-align: left;">288</td>
+<td style="text-align: left;">286</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">269</td>
+<td style="text-align: left;">74</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LGG (01)</td>
+<td style="text-align: left;">516</td>
+<td style="text-align: left;">516</td>
+<td style="text-align: left;">516</td>
+<td style="text-align: left;">513</td>
+<td style="text-align: left;">514</td>
+<td style="text-align: left;">514</td>
+<td style="text-align: left;">166</td>
+<td style="text-align: left;">145</td>
+<td style="text-align: left;">501</td>
+<td style="text-align: left;">220</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LIHC (01)</td>
+<td style="text-align: left;">371</td>
+<td style="text-align: left;">371</td>
+<td style="text-align: left;">371</td>
+<td style="text-align: left;">371</td>
+<td style="text-align: left;">370</td>
+<td style="text-align: left;">370</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">353</td>
+<td style="text-align: left;">69</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LUAD (01)</td>
+<td style="text-align: left;">528</td>
+<td style="text-align: left;">504</td>
+<td style="text-align: left;">504</td>
+<td style="text-align: left;">499</td>
+<td style="text-align: left;">495</td>
+<td style="text-align: left;">485</td>
+<td style="text-align: left;">77</td>
+<td style="text-align: left;">77</td>
+<td style="text-align: left;">479</td>
+<td style="text-align: left;">380</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LUSC (01)</td>
+<td style="text-align: left;">501</td>
+<td style="text-align: left;">501</td>
+<td style="text-align: left;">501</td>
+<td style="text-align: left;">496</td>
+<td style="text-align: left;">495</td>
+<td style="text-align: left;">489</td>
+<td style="text-align: left;">87</td>
+<td style="text-align: left;">86</td>
+<td style="text-align: left;">465</td>
+<td style="text-align: left;">346</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OV (01)</td>
+<td style="text-align: left;">422</td>
+<td style="text-align: left;">420</td>
+<td style="text-align: left;">419</td>
+<td style="text-align: left;">419</td>
+<td style="text-align: left;">417</td>
+<td style="text-align: left;">417</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">279</td>
+<td style="text-align: left;">330</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PRAD (01)</td>
+<td style="text-align: left;">501</td>
+<td style="text-align: left;">493</td>
+<td style="text-align: left;">492</td>
+<td style="text-align: left;">486</td>
+<td style="text-align: left;">492</td>
+<td style="text-align: left;">492</td>
+<td style="text-align: left;">91</td>
+<td style="text-align: left;">81</td>
+<td style="text-align: left;">465</td>
+<td style="text-align: left;">172</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">READ (01)</td>
+<td style="text-align: left;">166</td>
+<td style="text-align: left;">166</td>
+<td style="text-align: left;">166</td>
+<td style="text-align: left;">166</td>
+<td style="text-align: left;">165</td>
+<td style="text-align: left;">165</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">138</td>
+<td style="text-align: left;">88</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SKCM (01)</td>
+<td style="text-align: left;">103</td>
+<td style="text-align: left;">101</td>
+<td style="text-align: left;">101</td>
+<td style="text-align: left;">101</td>
+<td style="text-align: left;">101</td>
+<td style="text-align: left;">101</td>
+<td style="text-align: left;">49</td>
+<td style="text-align: left;">48</td>
+<td style="text-align: left;">101</td>
+<td style="text-align: left;">38</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SKCM (06)</td>
+<td style="text-align: left;">368</td>
+<td style="text-align: left;">366</td>
+<td style="text-align: left;">364</td>
+<td style="text-align: left;">364</td>
+<td style="text-align: left;">349</td>
+<td style="text-align: left;">349</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">354</td>
+<td style="text-align: left;">84</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">THCA (01)</td>
+<td style="text-align: left;">505</td>
+<td style="text-align: left;">505</td>
+<td style="text-align: left;">493</td>
+<td style="text-align: left;">492</td>
+<td style="text-align: left;">493</td>
+<td style="text-align: left;">493</td>
+<td style="text-align: left;">58</td>
+<td style="text-align: left;">44</td>
+<td style="text-align: left;">438</td>
+<td style="text-align: left;">471</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UCEC (01)</td>
+<td style="text-align: left;">549</td>
+<td style="text-align: left;">541</td>
+<td style="text-align: left;">540</td>
+<td style="text-align: left;">538</td>
+<td style="text-align: left;">539</td>
+<td style="text-align: left;">537</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">486</td>
+<td style="text-align: left;">181</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UCS (01)</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">49</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Excluded classes (02/05/06-non-SKCM/07/11)</td>
+<td style="text-align: left;">741</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total eligible</td>
+<td style="text-align: left;">8526</td>
+<td style="text-align: left;">8416</td>
+<td style="text-align: left;">8381</td>
+<td style="text-align: left;">8353</td>
+<td style="text-align: left;">8334</td>
+<td style="text-align: left;">8314</td>
+<td style="text-align: left;">945</td>
+<td style="text-align: left;">888</td>
+<td style="text-align: left;">7524</td>
+<td style="text-align: left;">4787</td>
 </tr>
 </tbody>
 </table>
@@ -2908,7 +3303,7 @@ Table S8: Sample accounting across the TCGA common cohort, assay overlaps, and C
 <div id="stbl-concordance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S9: Value-by-value concordance of all transcribed focal statistics against the primary reconstruction and independent recode.
+Table S10: Value-by-value concordance of all transcribed focal statistics against the primary reconstruction and independent recode.
 </figcaption>
 <div aria-describedby="stbl-concordance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -4166,27 +4561,28 @@ Table S9: Value-by-value concordance of all transcribed focal statistics against
 </div>
 </figure>
 </div>
+<p>Clarification on Figure 4 caption rows (<code>f4b_cap_p</code> and <code>f4d_cap_p</code> in <a href="#stbl-concordance" class="quarto-xref">Table S10</a>): in both reconstructions, the abbreviated caption wording (“controlling for cancer type”, p. 9025) was evaluated using the Results-text site-plus-purity linear model (p. 9023), leaving the saved concordance classifications intact. Because the authors’ actual caption specification is unknown, <code>T1-02</code> also saved the literal site-only OLS fits and unadjusted pooled panel Spearman correlations on identical matched patients. For Andor EXPANDS (<em>n</em> = 945), the literal site-only slope is +0.188 [−0.040, 0.416], <em>P</em> = .105 versus +0.300 [0.084, 0.516], <em>P</em> = .006 with consensus purity, while the unadjusted pooled panel correlation is <em>ρ</em> = +0.280, <em>P</em> &lt; .001. For Thorsson ITH (<em>n</em> = 7,524), the literal site-only slope is +0.0240 [0.0199, 0.0281], <em>P</em> &lt; .001 versus +0.0240 [0.0200, 0.0281], <em>P</em> &lt; .001 with consensus purity, and the unadjusted pooled panel correlation is <em>ρ</em> = +0.310, <em>P</em> &lt; .001.<!-- allow-num: 4 --></p>
 </section>
 <section id="sec-supp-results" class="level1 unnumbered">
 <h1 class="unnumbered">C. Full Results and Operational Specifications of Registered Checks</h1>
-<p>All 8 registered checks completed on their primary routes (<code>route = primary</code>, <code>evidence_status = eligible</code>, <code>gate.pass = true</code>), with zero fallback specifications registered or triggered. <a href="#stbl-tier1" class="quarto-xref">Table S10</a> summarises every registered comparison cell, <a href="#stbl-site-results" class="quarto-xref">Table S11</a> reports all 21 per-cancer TCGA immune correlations (<code>T1-01</code>) and Cox survival models (<code>T1-05</code>) including Schoenfeld proportional-hazards diagnostics, and <a href="#stbl-t108-profiles" class="quarto-xref">Table S12</a> details the six immunosuppressive-gene profiles (<code>T1-08</code>).<!-- allow-num: 21 --></p>
+<p>All 8 registered checks completed on their primary routes (<code>route = primary</code>, <code>evidence_status = eligible</code>, <code>gate.pass = true</code>), with zero fallback specifications registered or triggered. <a href="#stbl-tier1" class="quarto-xref">Table S11</a> summarises every registered comparison cell (OLS slopes use model-based 95% <em>t</em> intervals on <em>n</em> − rank(<em>X</em>) degrees of freedom; <code>T1-07</code> locus slopes use simultaneous 95% HC3 Bonferroni intervals across all 66 screened loci). <a href="#stbl-site-results" class="quarto-xref">Table S12</a> reports all 21 per-cancer TCGA immune correlations (<code>T1-01</code>, including full-to-matched and paired purity shifts) and Cox survival models (<code>T1-05</code>, 95% Wald intervals and Schoenfeld proportional-hazards diagnostics). <a href="#stbl-ith-sites" class="quarto-xref">Table S13</a> tabulates site-level membership and medians across <code>T1-02</code> and <code>T1-03</code>, <a href="#stbl-os-witnesses" class="quarto-xref">Table S14</a> lists the Kaplan–Meier medians and exact minimum/maximum witness rankings from <code>T1-04</code>, <a href="#stbl-erv-loci" class="quarto-xref">Table S15</a> reports all 33 variance-filtered ERV locus slopes and simultaneous intervals from <code>T1-07</code>, and <a href="#stbl-t108-profiles" class="quarto-xref">Table S16</a>, <a href="#stbl-t108-ccle" class="quarto-xref">Table S17</a>, and <a href="#stbl-t108-tcga" class="quarto-xref">Table S18</a> present the six summary profiles and all 123 within-group estimates (<code>P</code>, <code>q</code>, and Δ<em>ρ</em> relative to pooled <em>ρ</em>) from <code>T1-08</code>.<!-- allow-num: 21, 123 --></p>
 <div id="stbl-tier1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S10: Complete cell-level results for all registered checks. Computed labels follow executable rules; judged labels follow locked textual criteria.
+Table S11: Complete cell-level results for all registered checks. OLS slope intervals are 95% t intervals; computed labels follow executable rules and judged labels follow locked predicates in Table S5.
 </figcaption>
 <div aria-describedby="stbl-tier1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 5%">
-<col style="width: 13%">
+<col style="width: 4%">
+<col style="width: 11%">
+<col style="width: 35%">
 <col style="width: 26%">
-<col style="width: 30%">
+<col style="width: 4%">
+<col style="width: 11%">
 <col style="width: 5%">
-<col style="width: 13%">
-<col style="width: 6%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -4221,8 +4617,8 @@ Table S10: Complete cell-level results for all registered checks. Computed label
 <tr class="odd">
 <td style="text-align: left;">T1-02-C2</td>
 <td style="text-align: left;">thorsson slope</td>
-<td style="text-align: left;">+0.0240 [0.0200, 0.0281], P = &lt; .001</td>
-<td style="text-align: left;">+0.0247 [0.0206, 0.0287], P = &lt; .001</td>
+<td style="text-align: left;">+0.0240 [0.0200, 0.0281], P &lt; .001</td>
+<td style="text-align: left;">+0.0247 [0.0206, 0.0287], P &lt; .001</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;"><code>holds</code></td>
 <td style="text-align: left;">computed</td>
@@ -4284,7 +4680,7 @@ Table S10: Complete cell-level results for all registered checks. Computed label
 <tr class="even">
 <td style="text-align: left;">T1-07-C4</td>
 <td style="text-align: left;">erv negative breadth</td>
-<td style="text-align: left;">pseudo-F = 216.68, P = 0.0010 (0/1000)</td>
+<td style="text-align: left;">pseudo-F = 216.68, P = 0.0010 (0/1000, 95% CI [0.0000, 0.0037])</td>
 <td style="text-align: left;">32/33 neg slopes; simultaneous [L, U] = [30, 33]</td>
 <td style="text-align: left;">primary</td>
 <td style="text-align: left;"><code>holds</code></td>
@@ -4354,30 +4750,32 @@ Table S10: Complete cell-level results for all registered checks. Computed label
 <div id="stbl-site-results" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-site-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-purity partial, and consensus-purity partial; n = 8,353) and Cox overall survival models adjusted for age and consensus purity (n = 8,314), with proportional-hazards diagnostics.<!-- allow-num: 8,353, 8,314 -->
+Table S12: Per-cancer TCGA stemness–immune correlations (full n = 8,381; matched IHC n = 8,353; paired shifts Δr for full→IHC, IHC partial, and CPE partial) and Cox overall survival models adjusted for age and consensus purity (n = 8,314; 95% Wald intervals), with proportional-hazards diagnostics.<!-- allow-num: 8,381, 8,353, 8,314 -->
 </figcaption>
 <div aria-describedby="stbl-site-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 5%">
-<col style="width: 6%">
-<col style="width: 11%">
-<col style="width: 13%">
-<col style="width: 13%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 9%">
 <col style="width: 10%">
-<col style="width: 14%">
+<col style="width: 10%">
+<col style="width: 15%">
+<col style="width: 8%">
 <col style="width: 11%">
-<col style="width: 13%">
+<col style="width: 9%">
+<col style="width: 10%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Cancer</th>
-<th style="text-align: left;">Immune n</th>
-<th style="text-align: left;">Marginal r (q)</th>
+<th style="text-align: left;">Full / IHC n</th>
+<th style="text-align: left;">Matched r (q)</th>
 <th style="text-align: left;">IHC partial r (q)</th>
 <th style="text-align: left;">CPE partial r (q)</th>
+<th style="text-align: left;">Δr (full→IHC / IHC / CPE)</th>
 <th style="text-align: left;">Cox n (events)</th>
 <th style="text-align: left;">Log HR [95% CI]</th>
 <th style="text-align: left;">Cox P (BH q)</th>
@@ -4387,10 +4785,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">ACC</td>
-<td style="text-align: left;">79</td>
+<td style="text-align: left;">79 / 79</td>
 <td style="text-align: left;">−0.379 (.001)</td>
 <td style="text-align: left;">−0.382 (.001)</td>
 <td style="text-align: left;">−0.317 (.008)</td>
+<td style="text-align: left;">0.000 / −0.003 / +0.063</td>
 <td style="text-align: left;">79 (28)</td>
 <td style="text-align: left;">1.73 [0.96, 2.49]</td>
 <td style="text-align: left;">&lt; .001 (&lt; .001)</td>
@@ -4398,10 +4797,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">BLCA</td>
-<td style="text-align: left;">402</td>
+<td style="text-align: left;">402 / 402</td>
 <td style="text-align: left;">0.105 (.061)</td>
 <td style="text-align: left;">0.072 (.209)</td>
 <td style="text-align: left;">−0.006 (.906)</td>
+<td style="text-align: left;">0.000 / −0.033 / −0.111</td>
 <td style="text-align: left;">401 (174)</td>
 <td style="text-align: left;">0.33 [0.16, 0.50]</td>
 <td style="text-align: left;">&lt; .001 (&lt; .001)</td>
@@ -4409,10 +4809,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">BRCA</td>
-<td style="text-align: left;">1072</td>
+<td style="text-align: left;">1075 / 1072</td>
 <td style="text-align: left;">−0.103 (.002)</td>
 <td style="text-align: left;">−0.100 (.002)</td>
 <td style="text-align: left;">−0.174 (&lt; .001)</td>
+<td style="text-align: left;">−0.001 / +0.002 / −0.071</td>
 <td style="text-align: left;">1073 (147)</td>
 <td style="text-align: left;">0.39 [0.17, 0.60]</td>
 <td style="text-align: left;">&lt; .001 (.001)</td>
@@ -4420,10 +4821,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">CESC</td>
-<td style="text-align: left;">302</td>
+<td style="text-align: left;">302 / 302</td>
 <td style="text-align: left;">−0.344 (&lt; .001)</td>
 <td style="text-align: left;">−0.343 (&lt; .001)</td>
 <td style="text-align: left;">−0.313 (&lt; .001)</td>
+<td style="text-align: left;">0.000 / +0.001 / +0.032</td>
 <td style="text-align: left;">302 (70)</td>
 <td style="text-align: left;">0.52 [0.20, 0.84]</td>
 <td style="text-align: left;">.001 (.003)</td>
@@ -4431,10 +4833,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">COAD</td>
-<td style="text-align: left;">443</td>
+<td style="text-align: left;">444 / 443</td>
 <td style="text-align: left;">−0.052 (.336)</td>
 <td style="text-align: left;">−0.055 (.305)</td>
 <td style="text-align: left;">−0.085 (.117)</td>
+<td style="text-align: left;">−0.001 / −0.003 / −0.033</td>
 <td style="text-align: left;">441 (101)</td>
 <td style="text-align: left;">−0.17 [−0.48, 0.13]</td>
 <td style="text-align: left;">.269 (.470)</td>
@@ -4442,10 +4845,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">GBM</td>
-<td style="text-align: left;">154</td>
+<td style="text-align: left;">154 / 154</td>
 <td style="text-align: left;">−0.160 (.071)</td>
 <td style="text-align: left;">−0.170 (.058)</td>
 <td style="text-align: left;">−0.070 (.479)</td>
+<td style="text-align: left;">0.000 / −0.010 / +0.090</td>
 <td style="text-align: left;">153 (120)</td>
 <td style="text-align: left;">−0.08 [−0.34, 0.18]</td>
 <td style="text-align: left;">.554 (.684)</td>
@@ -4453,10 +4857,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">HNSC</td>
-<td style="text-align: left;">518</td>
+<td style="text-align: left;">518 / 518</td>
 <td style="text-align: left;">−0.416 (&lt; .001)</td>
 <td style="text-align: left;">−0.418 (&lt; .001)</td>
 <td style="text-align: left;">−0.473 (&lt; .001)</td>
+<td style="text-align: left;">0.000 / −0.001 / −0.057</td>
 <td style="text-align: left;">517 (219)</td>
 <td style="text-align: left;">0.47 [0.27, 0.66]</td>
 <td style="text-align: left;">&lt; .001 (&lt; .001)</td>
@@ -4464,10 +4869,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">KICH</td>
-<td style="text-align: left;">66</td>
+<td style="text-align: left;">66 / 66</td>
 <td style="text-align: left;">−0.168 (.232)</td>
 <td style="text-align: left;">−0.166 (.245)</td>
 <td style="text-align: left;">−0.193 (.172)</td>
+<td style="text-align: left;">0.000 / +0.002 / −0.025</td>
 <td style="text-align: left;">65 (9)</td>
 <td style="text-align: left;">2.64 [1.22, 4.06]</td>
 <td style="text-align: left;">&lt; .001 (&lt; .001)</td>
@@ -4475,10 +4881,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">KIRC</td>
-<td style="text-align: left;">528</td>
+<td style="text-align: left;">528 / 528</td>
 <td style="text-align: left;">−0.136 (.004)</td>
 <td style="text-align: left;">−0.148 (.002)</td>
 <td style="text-align: left;">−0.290 (&lt; .001)</td>
+<td style="text-align: left;">0.000 / −0.012 / −0.154</td>
 <td style="text-align: left;">528 (175)</td>
 <td style="text-align: left;">0.03 [−0.14, 0.20]</td>
 <td style="text-align: left;">.741 (.755)</td>
@@ -4486,10 +4893,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">KIRP</td>
-<td style="text-align: left;">287</td>
+<td style="text-align: left;">289 / 287</td>
 <td style="text-align: left;">−0.119 (.071)</td>
 <td style="text-align: left;">−0.151 (.018)</td>
 <td style="text-align: left;">−0.274 (&lt; .001)</td>
+<td style="text-align: left;">−0.004 / −0.033 / −0.155</td>
 <td style="text-align: left;">286 (44)</td>
 <td style="text-align: left;">0.96 [0.50, 1.42]</td>
 <td style="text-align: left;">&lt; .001 (&lt; .001)</td>
@@ -4497,10 +4905,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">LGG</td>
-<td style="text-align: left;">513</td>
+<td style="text-align: left;">516 / 513</td>
 <td style="text-align: left;">0.086 (.071)</td>
 <td style="text-align: left;">0.076 (.126)</td>
 <td style="text-align: left;">0.018 (.714)</td>
+<td style="text-align: left;">−0.002 / −0.010 / −0.068</td>
 <td style="text-align: left;">514 (125)</td>
 <td style="text-align: left;">0.53 [0.26, 0.79]</td>
 <td style="text-align: left;">&lt; .001 (&lt; .001)</td>
@@ -4508,10 +4917,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">LIHC</td>
-<td style="text-align: left;">371</td>
+<td style="text-align: left;">371 / 371</td>
 <td style="text-align: left;">−0.023 (.699)</td>
 <td style="text-align: left;">−0.024 (.672)</td>
 <td style="text-align: left;">−0.091 (.120)</td>
+<td style="text-align: left;">0.000 / −0.002 / −0.069</td>
 <td style="text-align: left;">370 (130)</td>
 <td style="text-align: left;">0.67 [0.45, 0.90]</td>
 <td style="text-align: left;">&lt; .001 (&lt; .001)</td>
@@ -4519,10 +4929,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">LUAD</td>
-<td style="text-align: left;">499</td>
+<td style="text-align: left;">504 / 499</td>
 <td style="text-align: left;">−0.162 (&lt; .001)</td>
 <td style="text-align: left;">−0.164 (&lt; .001)</td>
 <td style="text-align: left;">−0.267 (&lt; .001)</td>
+<td style="text-align: left;">+0.003 / −0.003 / −0.105</td>
 <td style="text-align: left;">485 (177)</td>
 <td style="text-align: left;">0.27 [0.14, 0.40]</td>
 <td style="text-align: left;">&lt; .001 (&lt; .001)</td>
@@ -4530,10 +4941,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">LUSC</td>
-<td style="text-align: left;">496</td>
+<td style="text-align: left;">501 / 496</td>
 <td style="text-align: left;">−0.253 (&lt; .001)</td>
 <td style="text-align: left;">−0.255 (&lt; .001)</td>
 <td style="text-align: left;">−0.180 (&lt; .001)</td>
+<td style="text-align: left;">+0.005 / −0.002 / +0.073</td>
 <td style="text-align: left;">489 (212)</td>
 <td style="text-align: left;">−0.04 [−0.22, 0.13]</td>
 <td style="text-align: left;">.624 (.728)</td>
@@ -4541,10 +4953,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">OV</td>
-<td style="text-align: left;">419</td>
+<td style="text-align: left;">419 / 419</td>
 <td style="text-align: left;">−0.210 (&lt; .001)</td>
 <td style="text-align: left;">−0.206 (&lt; .001)</td>
 <td style="text-align: left;">−0.183 (&lt; .001)</td>
+<td style="text-align: left;">0.000 / +0.004 / +0.027</td>
 <td style="text-align: left;">417 (260)</td>
 <td style="text-align: left;">−0.08 [−0.24, 0.08]</td>
 <td style="text-align: left;">.313 (.470)</td>
@@ -4552,10 +4965,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">PRAD</td>
-<td style="text-align: left;">486</td>
+<td style="text-align: left;">492 / 486</td>
 <td style="text-align: left;">−0.030 (.599)</td>
 <td style="text-align: left;">−0.031 (.552)</td>
 <td style="text-align: left;">−0.054 (.311)</td>
+<td style="text-align: left;">0.000 / −0.001 / −0.024</td>
 <td style="text-align: left;">492 (10)</td>
 <td style="text-align: left;">0.49 [−0.65, 1.62]</td>
 <td style="text-align: left;">.404 (.565)</td>
@@ -4563,10 +4977,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">READ</td>
-<td style="text-align: left;">166</td>
+<td style="text-align: left;">166 / 166</td>
 <td style="text-align: left;">0.006 (.938)</td>
 <td style="text-align: left;">0.006 (.939)</td>
 <td style="text-align: left;">−0.064 (.487)</td>
+<td style="text-align: left;">0.000 / 0.000 / −0.070</td>
 <td style="text-align: left;">165 (25)</td>
 <td style="text-align: left;">0.10 [−0.53, 0.73]</td>
 <td style="text-align: left;">.755 (.755)</td>
@@ -4574,10 +4989,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">SKCM</td>
-<td style="text-align: left;">465</td>
+<td style="text-align: left;">465 / 465</td>
 <td style="text-align: left;">−0.319 (&lt; .001)</td>
 <td style="text-align: left;">−0.312 (&lt; .001)</td>
 <td style="text-align: left;">−0.247 (&lt; .001)</td>
+<td style="text-align: left;">0.000 / +0.007 / +0.071</td>
 <td style="text-align: left;">450 (211)</td>
 <td style="text-align: left;">0.10 [−0.09, 0.29]</td>
 <td style="text-align: left;">.301 (.470)</td>
@@ -4585,10 +5001,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">THCA</td>
-<td style="text-align: left;">492</td>
+<td style="text-align: left;">493 / 492</td>
 <td style="text-align: left;">−0.108 (.032)</td>
 <td style="text-align: left;">−0.126 (.010)</td>
 <td style="text-align: left;">−0.228 (&lt; .001)</td>
+<td style="text-align: left;">−0.003 / −0.019 / −0.121</td>
 <td style="text-align: left;">493 (16)</td>
 <td style="text-align: left;">0.31 [−0.54, 1.16]</td>
 <td style="text-align: left;">.470 (.617)</td>
@@ -4596,10 +5013,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="even">
 <td style="text-align: left;">UCEC</td>
-<td style="text-align: left;">538</td>
+<td style="text-align: left;">540 / 538</td>
 <td style="text-align: left;">−0.219 (&lt; .001)</td>
 <td style="text-align: left;">−0.210 (&lt; .001)</td>
 <td style="text-align: left;">−0.174 (&lt; .001)</td>
+<td style="text-align: left;">+0.000 / +0.009 / +0.045</td>
 <td style="text-align: left;">537 (90)</td>
 <td style="text-align: left;">0.21 [−0.01, 0.43]</td>
 <td style="text-align: left;">.063 (.120)</td>
@@ -4607,10 +5025,11 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </tr>
 <tr class="odd">
 <td style="text-align: left;">UCS</td>
-<td style="text-align: left;">57</td>
+<td style="text-align: left;">57 / 57</td>
 <td style="text-align: left;">−0.074 (.648)</td>
 <td style="text-align: left;">−0.148 (.323)</td>
 <td style="text-align: left;">−0.074 (.649)</td>
+<td style="text-align: left;">0.000 / −0.074 / −0.001</td>
 <td style="text-align: left;">57 (35)</td>
 <td style="text-align: left;">−0.12 [−0.63, 0.40]</td>
 <td style="text-align: left;">.662 (.731)</td>
@@ -4623,10 +5042,727 @@ Table S11: Per-cancer TCGA stemness–immune correlations (marginal, pathology-p
 </div>
 </figure>
 </div>
+<div id="stbl-ith-sites" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-ith-sites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S13: Site-level patient membership and medians for Thorsson ITH (T1-02; n = 7,524), full Andor EXPANDS (n = 945), and paired EXPANDS versus PyClone (T1-03; n = 888 across 11 sites; full-to-paired EXPANDS median rank shift Δρ = +0.026).<!-- allow-num: 7,524, 945, 888, 11, +0.026 -->
+</figcaption>
+<div aria-describedby="stbl-ith-sites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 8%">
+<col style="width: 11%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cancer</th>
+<th style="text-align: left;">Thorsson n</th>
+<th style="text-align: left;">Thorsson med S / ITH</th>
+<th style="text-align: left;">Full EXPANDS n (med)</th>
+<th style="text-align: left;">Paired n</th>
+<th style="text-align: left;">Paired med S</th>
+<th style="text-align: left;">Paired EXPANDS / PyClone med</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ACC</td>
+<td style="text-align: left;">76</td>
+<td style="text-align: left;">+0.245 / 0.060</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BLCA</td>
+<td style="text-align: left;">391</td>
+<td style="text-align: left;">+0.371 / 0.160</td>
+<td style="text-align: left;">113 (6.0)</td>
+<td style="text-align: left;">111</td>
+<td style="text-align: left;">+0.298</td>
+<td style="text-align: left;">6.0 / 3.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BRCA</td>
+<td style="text-align: left;">1001</td>
+<td style="text-align: left;">+0.212 / 0.090</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CESC</td>
+<td style="text-align: left;">289</td>
+<td style="text-align: left;">+0.232 / 0.100</td>
+<td style="text-align: left;">33 (4.0)</td>
+<td style="text-align: left;">33</td>
+<td style="text-align: left;">+0.348</td>
+<td style="text-align: left;">4.0 / 3.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">COAD</td>
+<td style="text-align: left;">379</td>
+<td style="text-align: left;">+0.254 / 0.090</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GBM</td>
+<td style="text-align: left;">144</td>
+<td style="text-align: left;">+0.238 / 0.070</td>
+<td style="text-align: left;">40 (4.5)</td>
+<td style="text-align: left;">38</td>
+<td style="text-align: left;">+0.229</td>
+<td style="text-align: left;">4.0 / 4.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HNSC</td>
+<td style="text-align: left;">483</td>
+<td style="text-align: left;">+0.853 / 0.130</td>
+<td style="text-align: left;">163 (4.0)</td>
+<td style="text-align: left;">162</td>
+<td style="text-align: left;">+1.088</td>
+<td style="text-align: left;">4.0 / 3.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KICH</td>
+<td style="text-align: left;">61</td>
+<td style="text-align: left;">−1.128 / 0.000</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KIRC</td>
+<td style="text-align: left;">323</td>
+<td style="text-align: left;">−0.645 / 0.030</td>
+<td style="text-align: left;">64 (3.0)</td>
+<td style="text-align: left;">59</td>
+<td style="text-align: left;">−0.656</td>
+<td style="text-align: left;">3.0 / 2.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KIRP</td>
+<td style="text-align: left;">269</td>
+<td style="text-align: left;">−0.944 / 0.010</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LGG</td>
+<td style="text-align: left;">501</td>
+<td style="text-align: left;">−0.849 / 0.040</td>
+<td style="text-align: left;">166 (3.0)</td>
+<td style="text-align: left;">145</td>
+<td style="text-align: left;">−0.536</td>
+<td style="text-align: left;">3.0 / 3.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LIHC</td>
+<td style="text-align: left;">353</td>
+<td style="text-align: left;">−0.416 / 0.070</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LUAD</td>
+<td style="text-align: left;">479</td>
+<td style="text-align: left;">−0.456 / 0.240</td>
+<td style="text-align: left;">77 (5.0)</td>
+<td style="text-align: left;">77</td>
+<td style="text-align: left;">+0.171</td>
+<td style="text-align: left;">5.0 / 3.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LUSC</td>
+<td style="text-align: left;">465</td>
+<td style="text-align: left;">+0.735 / 0.220</td>
+<td style="text-align: left;">87 (6.0)</td>
+<td style="text-align: left;">86</td>
+<td style="text-align: left;">+0.662</td>
+<td style="text-align: left;">6.5 / 2.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OV</td>
+<td style="text-align: left;">279</td>
+<td style="text-align: left;">+0.282 / 0.180</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PRAD</td>
+<td style="text-align: left;">465</td>
+<td style="text-align: left;">−0.793 / 0.030</td>
+<td style="text-align: left;">91 (2.0)</td>
+<td style="text-align: left;">81</td>
+<td style="text-align: left;">−0.351</td>
+<td style="text-align: left;">2.0 / 2.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">READ</td>
+<td style="text-align: left;">138</td>
+<td style="text-align: left;">+0.250 / 0.110</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SKCM</td>
+<td style="text-align: left;">455</td>
+<td style="text-align: left;">+0.857 / 0.100</td>
+<td style="text-align: left;">53 (9.0)</td>
+<td style="text-align: left;">52</td>
+<td style="text-align: left;">+0.805</td>
+<td style="text-align: left;">9.0 / 2.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">THCA</td>
+<td style="text-align: left;">438</td>
+<td style="text-align: left;">−0.722 / 0.000</td>
+<td style="text-align: left;">58 (2.0)</td>
+<td style="text-align: left;">44</td>
+<td style="text-align: left;">−0.557</td>
+<td style="text-align: left;">2.0 / 2.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UCEC</td>
+<td style="text-align: left;">486</td>
+<td style="text-align: left;">+0.412 / 0.020</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UCS</td>
+<td style="text-align: left;">49</td>
+<td style="text-align: left;">+2.393 / 0.190</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<div id="stbl-os-witnesses" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-os-witnesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S14: Per-cancer Kaplan–Meier overall survival medians (n = 8,334 endpoint-complete patients) and exact minimum-ρ and maximum-ρ witness rankings across all follow-up-feasible placements of the six unreached medians (T1-04).<!-- allow-num: 8,334 -->
+</figcaption>
+<div aria-describedby="stbl-os-witnesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 10%">
+<col style="width: 17%">
+<col style="width: 21%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cancer</th>
+<th style="text-align: left;">n (events)</th>
+<th style="text-align: left;">Median S (OS cohort)</th>
+<th style="text-align: left;">KM median OS</th>
+<th style="text-align: left;">Tied-high rank</th>
+<th style="text-align: left;">Min-ρ witness rank</th>
+<th style="text-align: left;">Max-ρ witness rank</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">GBM</td>
+<td style="text-align: left;">153 (120)</td>
+<td style="text-align: left;">+0.243</td>
+<td style="text-align: left;">419 d</td>
+<td style="text-align: left;">1.0</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UCS</td>
+<td style="text-align: left;">57 (35)</td>
+<td style="text-align: left;">+2.411</td>
+<td style="text-align: left;">810 d</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BLCA</td>
+<td style="text-align: left;">401 (174)</td>
+<td style="text-align: left;">+0.371</td>
+<td style="text-align: left;">1,036 d</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OV</td>
+<td style="text-align: left;">417 (260)</td>
+<td style="text-align: left;">+0.281</td>
+<td style="text-align: left;">1,354 d</td>
+<td style="text-align: left;">4.0</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LUAD</td>
+<td style="text-align: left;">495 (180)</td>
+<td style="text-align: left;">−0.468</td>
+<td style="text-align: left;">1,498 d</td>
+<td style="text-align: left;">5.0</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LUSC</td>
+<td style="text-align: left;">495 (212)</td>
+<td style="text-align: left;">+0.734</td>
+<td style="text-align: left;">1,656 d</td>
+<td style="text-align: left;">6.0</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LIHC</td>
+<td style="text-align: left;">370 (130)</td>
+<td style="text-align: left;">−0.414</td>
+<td style="text-align: left;">1,694 d</td>
+<td style="text-align: left;">7.0</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HNSC</td>
+<td style="text-align: left;">517 (219)</td>
+<td style="text-align: left;">+0.871</td>
+<td style="text-align: left;">1,718 d</td>
+<td style="text-align: left;">8.0</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ACC</td>
+<td style="text-align: left;">79 (28)</td>
+<td style="text-align: left;">+0.241</td>
+<td style="text-align: left;">2,405 d</td>
+<td style="text-align: left;">9.0</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SKCM</td>
+<td style="text-align: left;">450 (211)</td>
+<td style="text-align: left;">+0.845</td>
+<td style="text-align: left;">2,421 d</td>
+<td style="text-align: left;">10.0</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">COAD</td>
+<td style="text-align: left;">441 (101)</td>
+<td style="text-align: left;">+0.240</td>
+<td style="text-align: left;">2,532 d</td>
+<td style="text-align: left;">11.0</td>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LGG</td>
+<td style="text-align: left;">514 (125)</td>
+<td style="text-align: left;">−0.848</td>
+<td style="text-align: left;">2,660 d</td>
+<td style="text-align: left;">12.0</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KIRC</td>
+<td style="text-align: left;">528 (175)</td>
+<td style="text-align: left;">−0.684</td>
+<td style="text-align: left;">2,764 d</td>
+<td style="text-align: left;">13.0</td>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CESC</td>
+<td style="text-align: left;">302 (70)</td>
+<td style="text-align: left;">+0.193</td>
+<td style="text-align: left;">3,097 d</td>
+<td style="text-align: left;">14.0</td>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BRCA</td>
+<td style="text-align: left;">1,073 (147)</td>
+<td style="text-align: left;">+0.201</td>
+<td style="text-align: left;">3,945 d</td>
+<td style="text-align: left;">15.0</td>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KICH</td>
+<td style="text-align: left;">65 (9)</td>
+<td style="text-align: left;">−1.160</td>
+<td style="text-align: left;">Unreached (last 4,676 d)</td>
+<td style="text-align: left;">18.5</td>
+<td style="text-align: left;">21</td>
+<td style="text-align: left;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KIRP</td>
+<td style="text-align: left;">288 (44)</td>
+<td style="text-align: left;">−0.928</td>
+<td style="text-align: left;">Unreached (last 5,925 d)</td>
+<td style="text-align: left;">18.5</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PRAD</td>
+<td style="text-align: left;">492 (10)</td>
+<td style="text-align: left;">−0.795</td>
+<td style="text-align: left;">Unreached (last 5,024 d)</td>
+<td style="text-align: left;">18.5</td>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">READ</td>
+<td style="text-align: left;">165 (25)</td>
+<td style="text-align: left;">+0.220</td>
+<td style="text-align: left;">Unreached (last 3,932 d)</td>
+<td style="text-align: left;">18.5</td>
+<td style="text-align: left;">17</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">THCA</td>
+<td style="text-align: left;">493 (16)</td>
+<td style="text-align: left;">−0.732</td>
+<td style="text-align: left;">Unreached (last 5,423 d)</td>
+<td style="text-align: left;">18.5</td>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UCEC</td>
+<td style="text-align: left;">539 (90)</td>
+<td style="text-align: left;">+0.396</td>
+<td style="text-align: left;">Unreached (last 6,859 d)</td>
+<td style="text-align: left;">18.5</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">21</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>Note on across-cancer median survival correlation provenance (<code>T1-04</code> vs. Section D): in <code>T1-04</code>, cancer-type median stemness is computed over the 8,334 endpoint-complete survival patients (giving tied-high <em>ρ</em> = −0.590, <em>P</em> = .005), whereas the primary reconstruction and <code>T2-01</code> (Section D) compute cancer-type median stemness over all 8,381 eligible TCGA tumours (giving <em>ρ</em> = −0.566, <em>P</em> = .007).</p>
+<div id="stbl-erv-loci" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-erv-loci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S15: Locus-specific partial OLS slopes of log2(RPM + 1) ERV expression on stemness (n = 4,787 matched TCGA tumours, adjusted for cancer site and immune signature) with HC3 standard errors and simultaneous 95% Bonferroni intervals across 66 screened loci (T1-07).<!-- allow-num: 2, 1, 4,787, 66 -->
+</figcaption>
+<div aria-describedby="stbl-erv-loci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 33%">
+<col style="width: 9%">
+<col style="width: 27%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Locus</th>
+<th style="text-align: left;">Slope (log2 RPM+1 / SD)</th>
+<th style="text-align: left;">HC3 SE</th>
+<th style="text-align: left;">Simultaneous 95% CI</th>
+<th style="text-align: left;">Bound</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ERVE-2</td>
+<td style="text-align: left;">−0.467</td>
+<td style="text-align: left;">0.0174</td>
+<td style="text-align: left;">[−0.526, −0.409]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVE-3</td>
+<td style="text-align: left;">−0.425</td>
+<td style="text-align: left;">0.0143</td>
+<td style="text-align: left;">[−0.473, −0.377]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVE-1</td>
+<td style="text-align: left;">−0.394</td>
+<td style="text-align: left;">0.0161</td>
+<td style="text-align: left;">[−0.448, −0.339]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVK-5</td>
+<td style="text-align: left;">−0.238</td>
+<td style="text-align: left;">0.0147</td>
+<td style="text-align: left;">[−0.288, −0.189]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVK-24</td>
+<td style="text-align: left;">−0.204</td>
+<td style="text-align: left;">0.0132</td>
+<td style="text-align: left;">[−0.248, −0.160]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERV3-2</td>
+<td style="text-align: left;">−0.204</td>
+<td style="text-align: left;">0.0173</td>
+<td style="text-align: left;">[−0.262, −0.146]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVK3-2</td>
+<td style="text-align: left;">−0.193</td>
+<td style="text-align: left;">0.0143</td>
+<td style="text-align: left;">[−0.241, −0.145]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVFH21-1</td>
+<td style="text-align: left;">−0.183</td>
+<td style="text-align: left;">0.0082</td>
+<td style="text-align: left;">[−0.211, −0.155]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVH-1</td>
+<td style="text-align: left;">−0.169</td>
+<td style="text-align: left;">0.0176</td>
+<td style="text-align: left;">[−0.228, −0.110]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVK-6</td>
+<td style="text-align: left;">−0.158</td>
+<td style="text-align: left;">0.0112</td>
+<td style="text-align: left;">[−0.195, −0.120]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVW-6</td>
+<td style="text-align: left;">−0.157</td>
+<td style="text-align: left;">0.0146</td>
+<td style="text-align: left;">[−0.207, −0.108]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVH-7</td>
+<td style="text-align: left;">−0.146</td>
+<td style="text-align: left;">0.0105</td>
+<td style="text-align: left;">[−0.181, −0.110]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERV3-1</td>
+<td style="text-align: left;">−0.144</td>
+<td style="text-align: left;">0.0214</td>
+<td style="text-align: left;">[−0.216, −0.072]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVFRD-2</td>
+<td style="text-align: left;">−0.142</td>
+<td style="text-align: left;">0.0085</td>
+<td style="text-align: left;">[−0.170, −0.113]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVV-1</td>
+<td style="text-align: left;">−0.137</td>
+<td style="text-align: left;">0.0075</td>
+<td style="text-align: left;">[−0.163, −0.112]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVW-1</td>
+<td style="text-align: left;">−0.133</td>
+<td style="text-align: left;">0.0090</td>
+<td style="text-align: left;">[−0.163, −0.102]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVK-1</td>
+<td style="text-align: left;">−0.132</td>
+<td style="text-align: left;">0.0097</td>
+<td style="text-align: left;">[−0.165, −0.099]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVV-2</td>
+<td style="text-align: left;">−0.126</td>
+<td style="text-align: left;">0.0078</td>
+<td style="text-align: left;">[−0.152, −0.100]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERV9-1</td>
+<td style="text-align: left;">−0.117</td>
+<td style="text-align: left;">0.0142</td>
+<td style="text-align: left;">[−0.164, −0.069]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVK-7</td>
+<td style="text-align: left;">−0.114</td>
+<td style="text-align: left;">0.0127</td>
+<td style="text-align: left;">[−0.157, −0.071]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVK-10</td>
+<td style="text-align: left;">−0.108</td>
+<td style="text-align: left;">0.0120</td>
+<td style="text-align: left;">[−0.148, −0.067]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVK-21</td>
+<td style="text-align: left;">−0.107</td>
+<td style="text-align: left;">0.0100</td>
+<td style="text-align: left;">[−0.140, −0.073]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVH-2</td>
+<td style="text-align: left;">−0.104</td>
+<td style="text-align: left;">0.0244</td>
+<td style="text-align: left;">[−0.187, −0.022]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVK-11</td>
+<td style="text-align: left;">−0.100</td>
+<td style="text-align: left;">0.0097</td>
+<td style="text-align: left;">[−0.133, −0.067]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVFC1-1</td>
+<td style="text-align: left;">−0.091</td>
+<td style="text-align: left;">0.0135</td>
+<td style="text-align: left;">[−0.136, −0.045]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVK-25</td>
+<td style="text-align: left;">−0.087</td>
+<td style="text-align: left;">0.0083</td>
+<td style="text-align: left;">[−0.115, −0.059]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVK-9</td>
+<td style="text-align: left;">−0.084</td>
+<td style="text-align: left;">0.0088</td>
+<td style="text-align: left;">[−0.114, −0.055]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVK-22</td>
+<td style="text-align: left;">−0.081</td>
+<td style="text-align: left;">0.0112</td>
+<td style="text-align: left;">[−0.119, −0.043]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVK-17</td>
+<td style="text-align: left;">−0.076</td>
+<td style="text-align: left;">0.0079</td>
+<td style="text-align: left;">[−0.102, −0.049]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVH-6</td>
+<td style="text-align: left;">−0.062</td>
+<td style="text-align: left;">0.0098</td>
+<td style="text-align: left;">[−0.095, −0.029]</td>
+<td style="text-align: left;">Upper &lt; 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVH-4</td>
+<td style="text-align: left;">−0.051</td>
+<td style="text-align: left;">0.0176</td>
+<td style="text-align: left;">[−0.111, 0.008]</td>
+<td style="text-align: left;">Includes 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ERVS71-1</td>
+<td style="text-align: left;">−0.041</td>
+<td style="text-align: left;">0.0169</td>
+<td style="text-align: left;">[−0.098, 0.016]</td>
+<td style="text-align: left;">Includes 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ERVK3-1</td>
+<td style="text-align: left;">+0.012</td>
+<td style="text-align: left;">0.0103</td>
+<td style="text-align: left;">[−0.023, 0.047]</td>
+<td style="text-align: left;">Includes 0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
 <div id="stbl-t108-profiles" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t108-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S12: Pooled versus within-group Spearman correlation profiles for CD276, PVR, and TGFB1 across 20 CCLE tissues and 21 TCGA cancer types.<!-- allow-num: 20, 21 -->
+Table S16: Summary of pooled versus within-group Spearman correlation profiles for CD276, PVR, and TGFB1 across 20 CCLE tissues (n = 966) and 21 TCGA cancer types (n = 8,381; T1-08).<!-- allow-num: 20, 966, 21, 8,381 -->
 </figcaption>
 <div aria-describedby="stbl-t108-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -4722,16 +5858,369 @@ Table S12: Pooled versus within-group Spearman correlation profiles for CD276, P
 </div>
 </figure>
 </div>
+<div id="stbl-t108-ccle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t108-ccle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S17: Within-tissue Spearman correlations for CD276, PVR, and TGFB1 across all 20 eligible CCLE tissues (60 group estimates; values show ρ, two-sided P, 357-test family BH q, and Δρ = within-tissue minus pooled ρ; T1-08).<!-- allow-num: 20, 60, 357 -->
+</figcaption>
+<div aria-describedby="stbl-t108-ccle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 3%">
+<col style="width: 22%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: left;">n</th>
+<th style="text-align: left;">CD276: ρ (P; q; Δρ)</th>
+<th style="text-align: left;">PVR: ρ (P; q; Δρ)</th>
+<th style="text-align: left;">TGFB1: ρ (P; q; Δρ)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Autonomic ganglia</td>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">+0.08 (.778; .892; Δ−0.37)</td>
+<td style="text-align: left;">−0.30 (.264; .444; Δ−0.72)</td>
+<td style="text-align: left;">+0.26 (.322; .522; Δ0.00)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bone</td>
+<td style="text-align: left;">27</td>
+<td style="text-align: left;">+0.33 (.091; .223; Δ−0.12)</td>
+<td style="text-align: left;">+0.40 (.037; .115; Δ−0.02)</td>
+<td style="text-align: left;">−0.16 (.431; .629; Δ−0.43)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Breast</td>
+<td style="text-align: left;">56</td>
+<td style="text-align: left;">+0.36 (.006; .032; Δ−0.09)</td>
+<td style="text-align: left;">+0.56 (&lt; .001; &lt; .001; Δ+0.14)</td>
+<td style="text-align: left;">+0.62 (&lt; .001; &lt; .001; Δ+0.36)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Central nervous system</td>
+<td style="text-align: left;">65</td>
+<td style="text-align: left;">−0.04 (.772; .891; Δ−0.49)</td>
+<td style="text-align: left;">+0.30 (.016; .065; Δ−0.13)</td>
+<td style="text-align: left;">+0.02 (.875; .932; Δ−0.25)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Endometrium</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;">−0.05 (.788; .893; Δ−0.50)</td>
+<td style="text-align: left;">−0.28 (.151; .312; Δ−0.70)</td>
+<td style="text-align: left;">+0.39 (.043; .123; Δ+0.12)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Haematopoietic and lymphoid tissue</td>
+<td style="text-align: left;">169</td>
+<td style="text-align: left;">+0.22 (.003; .021; Δ−0.23)</td>
+<td style="text-align: left;">+0.21 (.006; .032; Δ−0.21)</td>
+<td style="text-align: left;">+0.11 (.173; .344; Δ−0.16)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kidney</td>
+<td style="text-align: left;">32</td>
+<td style="text-align: left;">−0.02 (.925; .961; Δ−0.47)</td>
+<td style="text-align: left;">−0.18 (.324; .524; Δ−0.60)</td>
+<td style="text-align: left;">−0.12 (.515; .688; Δ−0.39)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Large intestine</td>
+<td style="text-align: left;">59</td>
+<td style="text-align: left;">+0.21 (.104; .252; Δ−0.24)</td>
+<td style="text-align: left;">+0.31 (.017; .067; Δ−0.11)</td>
+<td style="text-align: left;">+0.52 (&lt; .001; &lt; .001; Δ+0.25)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Liver</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;">−0.08 (.688; .826; Δ−0.53)</td>
+<td style="text-align: left;">+0.11 (.606; .767; Δ−0.31)</td>
+<td style="text-align: left;">+0.41 (.040; .117; Δ+0.15)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lung</td>
+<td style="text-align: left;">181</td>
+<td style="text-align: left;">+0.04 (.558; .724; Δ−0.41)</td>
+<td style="text-align: left;">+0.15 (.037; .115; Δ−0.27)</td>
+<td style="text-align: left;">+0.47 (&lt; .001; &lt; .001; Δ+0.20)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Oesophagus</td>
+<td style="text-align: left;">26</td>
+<td style="text-align: left;">+0.23 (.257; .436; Δ−0.22)</td>
+<td style="text-align: left;">−0.05 (.818; .909; Δ−0.47)</td>
+<td style="text-align: left;">+0.57 (.003; .017; Δ+0.30)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ovary</td>
+<td style="text-align: left;">48</td>
+<td style="text-align: left;">+0.01 (.968; .981; Δ−0.44)</td>
+<td style="text-align: left;">−0.24 (.104; .252; Δ−0.66)</td>
+<td style="text-align: left;">+0.37 (.011; .048; Δ+0.10)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pancreas</td>
+<td style="text-align: left;">41</td>
+<td style="text-align: left;">−0.11 (.484; .667; Δ−0.56)</td>
+<td style="text-align: left;">+0.24 (.137; .296; Δ−0.19)</td>
+<td style="text-align: left;">+0.33 (.036; .114; Δ+0.06)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pleura</td>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">−0.59 (.056; .153; Δ−1.04)</td>
+<td style="text-align: left;">+0.35 (.298; .493; Δ−0.08)</td>
+<td style="text-align: left;">−0.73 (.011; .050; Δ−0.99)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Skin</td>
+<td style="text-align: left;">56</td>
+<td style="text-align: left;">−0.06 (.651; .802; Δ−0.51)</td>
+<td style="text-align: left;">+0.38 (.004; .025; Δ−0.05)</td>
+<td style="text-align: left;">+0.55 (&lt; .001; &lt; .001; Δ+0.28)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Soft tissue</td>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;">−0.12 (.622; .784; Δ−0.57)</td>
+<td style="text-align: left;">+0.56 (.012; .053; Δ+0.14)</td>
+<td style="text-align: left;">+0.47 (.040; .118; Δ+0.21)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stomach</td>
+<td style="text-align: left;">37</td>
+<td style="text-align: left;">+0.54 (&lt; .001; .005; Δ+0.09)</td>
+<td style="text-align: left;">+0.20 (.224; .399; Δ−0.22)</td>
+<td style="text-align: left;">+0.66 (&lt; .001; &lt; .001; Δ+0.39)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Thyroid</td>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">−0.03 (.937; .964; Δ−0.48)</td>
+<td style="text-align: left;">−0.05 (.873; .932; Δ−0.48)</td>
+<td style="text-align: left;">+0.05 (.894; .943; Δ−0.22)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Upper aerodigestive tract</td>
+<td style="text-align: left;">32</td>
+<td style="text-align: left;">+0.02 (.932; .961; Δ−0.43)</td>
+<td style="text-align: left;">+0.28 (.125; .283; Δ−0.15)</td>
+<td style="text-align: left;">+0.13 (.475; .660; Δ−0.14)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Urinary tract</td>
+<td style="text-align: left;">27</td>
+<td style="text-align: left;">−0.17 (.391; .593; Δ−0.62)</td>
+<td style="text-align: left;">+0.13 (.504; .682; Δ−0.29)</td>
+<td style="text-align: left;">+0.14 (.477; .660; Δ−0.12)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<div id="stbl-t108-tcga" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-stbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-t108-tcga-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table S18: Within-cancer Spearman correlations for CD276, PVR, and TGFB1 across all 21 TCGA solid cancers (63 group estimates; values show ρ, two-sided P, 374-test family BH q, and Δρ = within-cancer minus pooled ρ; T1-08).<!-- allow-num: 21, 63, 374 -->
+</figcaption>
+<div aria-describedby="stbl-t108-tcga-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 4%">
+<col style="width: 29%">
+<col style="width: 29%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: left;">n</th>
+<th style="text-align: left;">CD276: ρ (P; q; Δρ)</th>
+<th style="text-align: left;">PVR: ρ (P; q; Δρ)</th>
+<th style="text-align: left;">TGFB1: ρ (P; q; Δρ)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ACC</td>
+<td style="text-align: left;">79</td>
+<td style="text-align: left;">+0.45 (&lt; .001; &lt; .001; Δ−0.03)</td>
+<td style="text-align: left;">+0.08 (.461; .554; Δ−0.10)</td>
+<td style="text-align: left;">+0.01 (.915; .950; Δ−0.10)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BLCA</td>
+<td style="text-align: left;">402</td>
+<td style="text-align: left;">+0.45 (&lt; .001; &lt; .001; Δ−0.03)</td>
+<td style="text-align: left;">+0.45 (&lt; .001; &lt; .001; Δ+0.26)</td>
+<td style="text-align: left;">+0.25 (&lt; .001; &lt; .001; Δ+0.14)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BRCA</td>
+<td style="text-align: left;">1075</td>
+<td style="text-align: left;">+0.34 (&lt; .001; &lt; .001; Δ−0.14)</td>
+<td style="text-align: left;">+0.39 (&lt; .001; &lt; .001; Δ+0.21)</td>
+<td style="text-align: left;">−0.16 (&lt; .001; &lt; .001; Δ−0.27)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CESC</td>
+<td style="text-align: left;">302</td>
+<td style="text-align: left;">+0.52 (&lt; .001; &lt; .001; Δ+0.04)</td>
+<td style="text-align: left;">+0.36 (&lt; .001; &lt; .001; Δ+0.17)</td>
+<td style="text-align: left;">+0.17 (.002; .005; Δ+0.06)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">COAD</td>
+<td style="text-align: left;">444</td>
+<td style="text-align: left;">+0.06 (.189; .264; Δ−0.41)</td>
+<td style="text-align: left;">0.00 (.936; .954; Δ−0.19)</td>
+<td style="text-align: left;">−0.03 (.589; .677; Δ−0.14)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GBM</td>
+<td style="text-align: left;">154</td>
+<td style="text-align: left;">+0.35 (&lt; .001; &lt; .001; Δ−0.13)</td>
+<td style="text-align: left;">+0.19 (.020; .038; Δ0.00)</td>
+<td style="text-align: left;">−0.12 (.145; .213; Δ−0.23)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HNSC</td>
+<td style="text-align: left;">518</td>
+<td style="text-align: left;">+0.45 (&lt; .001; &lt; .001; Δ−0.03)</td>
+<td style="text-align: left;">+0.27 (&lt; .001; &lt; .001; Δ+0.09)</td>
+<td style="text-align: left;">+0.11 (.015; .029; Δ0.00)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KICH</td>
+<td style="text-align: left;">66</td>
+<td style="text-align: left;">−0.08 (.542; .638; Δ−0.55)</td>
+<td style="text-align: left;">−0.21 (.098; .153; Δ−0.39)</td>
+<td style="text-align: left;">+0.15 (.241; .330; Δ+0.04)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KIRC</td>
+<td style="text-align: left;">528</td>
+<td style="text-align: left;">+0.36 (&lt; .001; &lt; .001; Δ−0.11)</td>
+<td style="text-align: left;">+0.17 (&lt; .001; &lt; .001; Δ−0.02)</td>
+<td style="text-align: left;">+0.24 (&lt; .001; &lt; .001; Δ+0.13)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KIRP</td>
+<td style="text-align: left;">289</td>
+<td style="text-align: left;">+0.22 (&lt; .001; &lt; .001; Δ−0.26)</td>
+<td style="text-align: left;">+0.24 (&lt; .001; &lt; .001; Δ+0.05)</td>
+<td style="text-align: left;">+0.13 (.024; .044; Δ+0.02)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LGG</td>
+<td style="text-align: left;">516</td>
+<td style="text-align: left;">+0.53 (&lt; .001; &lt; .001; Δ+0.05)</td>
+<td style="text-align: left;">+0.16 (&lt; .001; &lt; .001; Δ−0.03)</td>
+<td style="text-align: left;">+0.06 (.188; .264; Δ−0.05)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LIHC</td>
+<td style="text-align: left;">371</td>
+<td style="text-align: left;">+0.40 (&lt; .001; &lt; .001; Δ−0.08)</td>
+<td style="text-align: left;">+0.01 (.922; .950; Δ−0.18)</td>
+<td style="text-align: left;">+0.37 (&lt; .001; &lt; .001; Δ+0.26)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LUAD</td>
+<td style="text-align: left;">504</td>
+<td style="text-align: left;">+0.40 (&lt; .001; &lt; .001; Δ−0.08)</td>
+<td style="text-align: left;">+0.34 (&lt; .001; &lt; .001; Δ+0.15)</td>
+<td style="text-align: left;">−0.07 (.132; .197; Δ−0.18)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LUSC</td>
+<td style="text-align: left;">501</td>
+<td style="text-align: left;">+0.33 (&lt; .001; &lt; .001; Δ−0.15)</td>
+<td style="text-align: left;">+0.01 (.799; .869; Δ−0.18)</td>
+<td style="text-align: left;">−0.13 (.003; .006; Δ−0.25)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OV</td>
+<td style="text-align: left;">419</td>
+<td style="text-align: left;">+0.24 (&lt; .001; &lt; .001; Δ−0.24)</td>
+<td style="text-align: left;">+0.11 (.031; .055; Δ−0.08)</td>
+<td style="text-align: left;">−0.03 (.489; .583; Δ−0.14)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PRAD</td>
+<td style="text-align: left;">492</td>
+<td style="text-align: left;">+0.16 (&lt; .001; .001; Δ−0.32)</td>
+<td style="text-align: left;">+0.00 (.954; .965; Δ−0.19)</td>
+<td style="text-align: left;">−0.06 (.157; .227; Δ−0.17)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">READ</td>
+<td style="text-align: left;">166</td>
+<td style="text-align: left;">+0.18 (.019; .036; Δ−0.29)</td>
+<td style="text-align: left;">+0.04 (.644; .732; Δ−0.15)</td>
+<td style="text-align: left;">+0.01 (.904; .944; Δ−0.10)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SKCM</td>
+<td style="text-align: left;">465</td>
+<td style="text-align: left;">+0.09 (.058; .097; Δ−0.39)</td>
+<td style="text-align: left;">+0.22 (&lt; .001; &lt; .001; Δ+0.03)</td>
+<td style="text-align: left;">−0.09 (.057; .095; Δ−0.20)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">THCA</td>
+<td style="text-align: left;">493</td>
+<td style="text-align: left;">+0.40 (&lt; .001; &lt; .001; Δ−0.07)</td>
+<td style="text-align: left;">+0.27 (&lt; .001; &lt; .001; Δ+0.08)</td>
+<td style="text-align: left;">−0.08 (.077; .124; Δ−0.19)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UCEC</td>
+<td style="text-align: left;">540</td>
+<td style="text-align: left;">+0.09 (.040; .069; Δ−0.39)</td>
+<td style="text-align: left;">+0.11 (.015; .028; Δ−0.08)</td>
+<td style="text-align: left;">−0.11 (.008; .017; Δ−0.22)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UCS</td>
+<td style="text-align: left;">57</td>
+<td style="text-align: left;">+0.02 (.881; .936; Δ−0.46)</td>
+<td style="text-align: left;">−0.14 (.307; .396; Δ−0.33)</td>
+<td style="text-align: left;">−0.14 (.313; .403; Δ−0.25)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
 <p>Operational specifications for reproducing each check from staged inputs are fixed in <code>analysis/03_tier1/</code> using pinned R 4.6.1 and Bioconductor 3.23 (<code>LC_COLLATE = C</code>).<!-- allow-num: 4.6.1, 3.23 --> For the shared TCGA expression cohort (<code>n =</code> 8,381 across 21 projects), UCSC Xena GDC STAR FPKM-UQ matrices (<code>log2(FPKM-UQ + 1)</code>) are mapped via exact versioned GENCODE v36 symbols (59,427 unique symbols from 60,660 features; 103 of 109 stemness genes mapped; missing aliases <code>SKIV2L2</code>, <code>ZNF788</code>, <code>C14orf166</code>, <code>RARS</code>, <code>IARS</code>, <code>GARS</code>), collapsing duplicate symbols by highest prefilter linear FPKM-UQ mean with ascending byte-order tie break and preserving alphabetical-first project source order.<!-- allow-num: 2, 1, 36, 14, 166 --> Primary specimens (code 01, plus code 06 for SKCM) are filtered by removing all specimens from participants with multiple eligible expression profiles prior to exact sample-vial joining against finite Aran consensus purity (<code>CPE</code> in [0, 1]).<!-- allow-num: 01, 06, 0, 1 --> Stemness <em>S</em> uses serial <code>GSVA::ssgseaParam(alpha = 0.25, minSize = 1, maxSize = Inf, normalize = FALSE)</code> z-scored across all eligible samples; the immune signature sums separately z-scored <code>xCell::rawEnrichmentAnalysis</code> scores for <code>CD8+ T-cells</code>, <code>NK cells</code>, and <code>B-cells</code> without spillover correction (10,523 of 10,808 reference genes).<!-- allow-num: 0.25, 1 --></p>
-<p>Check-specific operational details are as follows. In <code>T1-01</code>, within-site midranks of <em>S</em> and the immune signature are residualised on pathology IHC purity midranks (<code>n =</code> 8,353) without reranking, using two-sided <em>t</em> tests on <em>n</em> − 3 degrees of freedom and 21-position Benjamini–Hochberg adjustment (0 failed sites).<!-- allow-num: 3, 21, 0 --> In <code>T1-02</code>, linear <code>CPE</code> is replaced by cancer-specific two-column natural cubic splines with knots at each site’s minimum, median, and maximum <code>CPE</code>, verified by Frisch–Waugh–Lovell residualisation (maximum discrepancy ≤ 2.78 × 10<sup>−16</sup>).<!-- allow-num: 2.78, 10, −16 --> In <code>T1-03</code>, EXPANDS (<code>a,c</code> verified against <code>e,g</code>; 1,165 participants) and PyClone (<code>b,d</code> verified against <code>f,h</code>; 1,107 participants) are compared on their exact 888-patient intersection across 11 sites.<!-- allow-num: 11 --> In <code>T1-04</code>, dynamic programming over doubled ranks enumerates exact minimum and maximum Spearman correlations across all strict placements of the 6 unreached Kaplan–Meier medians permitted by site follow-up censoring (<code>n =</code> 8,334; both witness orders verified). In <code>T1-05</code>, all 21 per-cancer Efron Cox models (<code>Surv(OS.time, OS) ~ S + age + CPE</code>; <code>n =</code> 8,314) converged with zero warnings and finite standard errors; <code>cox.zph(transform = &quot;km&quot;)</code> flagged stemness proportional hazards (<em>P</em> &lt; .05) in 7 sites (BLCA, BRCA, GBM, KICH, KIRP, LGG, LIHC) and global proportional hazards in 4 sites (BLCA, KIRP, LGG, OV).<!-- allow-num: 21, .05 --> In <code>T1-06</code>, Reactome pathway <code>R-HSA-909733</code> (<code>reactome.db</code> 1.96.0, 57 mapped symbols via <code>org.Hs.eg.db</code> 3.23.1, 1 unresolved Entrez ID <code>43740575</code>) is scored on the full CCLE 18Q1 matrix (1,048 lines), joined to <code>Cell_lines_annotations_20181226.txt</code> (985 known primary sites), restricted to tissues with &gt; 10 lines (966 lines), and compared before and after tissue fixed effects on the 797 non-haematopoietic lines across 19 tissues.<!-- allow-num: 909733, 1.96.0, 57, 3.23.1, 1, 43740575, 18, 20181226, 10 --> In <code>T1-07</code>, 4,787 matched TCGA-provenance Rooney specimens are filtered to the 33 loci strictly above median raw RPM IQR (<code>M =</code> 66), transformed via <code>log2(RPM + 1)</code>, tested with 1,000 unrestricted reduced-model permutations (<code>vegan::anova.cca</code>, seed <code>181821</code>, Mersenne-Twister/Inversion/Rejection; MCSE = 0.000706), and paired with per-locus OLS slopes and HC3 Bonferroni intervals (<code>z =</code> 3.3678 across all 66 screened loci; FWL agreement ≤ 5 × 10<sup>−16</sup>).<!-- allow-num: 2, 1, 1,000, 181821, 5, 10, −16 --> In <code>T1-08</code>, Benjamini–Hochberg adjustment spans the full 17-gene published heatmap family × groups plus overall column (<code>357</code> tests in CCLE with 0 untestable; <code>374</code> tests in TCGA with 1 untestable constant-rank cell <code>READ</code>/<code>CLEC4G</code> retained in the family size).<!-- allow-num: 17, 357, 0, 374, 1 --></p>
+<p>Check-specific operational details are as follows. In <code>T1-01</code>, within-site midranks of <em>S</em> and the immune signature are residualised on pathology IHC purity midranks (<code>n =</code> 8,353) without reranking, using two-sided <em>t</em> tests on <em>n</em> − 3 degrees of freedom and 21-position Benjamini–Hochberg adjustment (0 failed sites; full-to-matched shift changes 0 negative signs and 0 discoveries).<!-- allow-num: 3, 21, 0 --> In <code>T1-02</code>, linear <code>CPE</code> in <code>Y ~ S + site + CPE</code> is replaced by cancer-specific two-column natural cubic splines with knots at each site’s minimum, median, and maximum <code>CPE</code>, verified by Frisch–Waugh–Lovell residualisation (maximum discrepancy ≤ 2.78 × 10<sup>−16</sup>).<!-- allow-num: 2.78, 10, −16 --> In <code>T1-03</code>, EXPANDS (<code>a,c</code> verified against <code>e,g</code>; 1,165 participants) and PyClone (<code>b,d</code> verified against <code>f,h</code>; 1,107 participants) are compared on their exact 888-patient intersection across 11 sites using unweighted Spearman across site medians and linear OLS <code>clones ~ S + site + CPE</code> (95% <em>t</em> intervals).<!-- allow-num: 11 --> In <code>T1-04</code>, dynamic programming over doubled ranks enumerates exact minimum and maximum Spearman correlations across all strict placements of the 6 unreached Kaplan–Meier medians permitted by site follow-up censoring (<code>n =</code> 8,334; both witness orders verified). In <code>T1-05</code>, all 21 per-cancer Efron Cox models (<code>Surv(OS.time, OS) ~ S + age + CPE</code>; <code>n =</code> 8,314) converged with zero warnings and finite standard errors (95% Wald intervals); <code>cox.zph(transform = &quot;km&quot;)</code> flagged stemness proportional hazards (<em>P</em> &lt; .05) in 7 sites (BLCA, BRCA, GBM, KICH, KIRP, LGG, LIHC) and global proportional hazards in 4 sites (BLCA, KIRP, LGG, OV). In the separate primary-reconstruction pooled stratified Cox model (<code>Surv(OS.time, OS) ~ S + age + strata(site)</code>; <em>n</em> = 8,314), Schoenfeld testing also flagged stemness (<em>P</em> &lt; .001) and global proportional hazards (<em>P</em> &lt; .001).<!-- allow-num: 21, .05 --> In <code>T1-06</code>, Reactome pathway <code>R-HSA-909733</code> (<code>reactome.db</code> 1.96.0, 57 mapped symbols via <code>org.Hs.eg.db</code> 3.23.1, 1 unresolved Entrez ID <code>43740575</code>) is scored on the full CCLE 18Q1 matrix (1,048 lines), joined to <code>Cell_lines_annotations_20181226.txt</code> (985 known primary sites), restricted to tissues with &gt; 10 lines (966 lines), and compared via <code>IFN ~ S</code> versus <code>IFN ~ S + tissue</code> (95% <em>t</em> intervals) on the 797 non-haematopoietic lines across 19 tissues.<!-- allow-num: 909733, 1.96.0, 57, 3.23.1, 1, 43740575, 18, 20181226, 10 --> In <code>T1-07</code>, 4,787 matched TCGA-provenance Rooney specimens are filtered to the 33 loci strictly above median raw RPM IQR (<code>M =</code> 66), transformed via <code>log2(RPM + 1)</code>, tested with 1,000 unrestricted reduced-model permutations (<code>vegan::anova.cca</code>, seed <code>181821</code>, Mersenne-Twister/Inversion/Rejection; 0/1,000 exceedances, binomial 95% exceedance CI [0.0000, 0.0037], MCSE = 0.000706, floor <code>1/1,001</code>), and paired with per-locus OLS <code>log2(RPM + 1) ~ S + site + immune</code> slopes and HC3 Bonferroni intervals (<code>z =</code> 3.3678 across all 66 screened loci; sign-count endpoints <code>L</code> = count of upper limits &lt; 0 and <code>U</code> = count of lower limits &lt; 0; FWL agreement ≤ 5 × 10<sup>−16</sup>).<!-- allow-num: 2, 1, 1,000, 181821, 0, 1,001, 5, 10, −16 --> In <code>T1-08</code>, Benjamini–Hochberg adjustment spans the full 17-gene published heatmap family × groups plus overall column (<code>357</code> tests in CCLE with 0 untestable; <code>374</code> tests in TCGA with 1 untestable constant-rank cell <code>READ</code>/<code>CLEC4G</code> retained in the family size).<!-- allow-num: 17, 357, 0, 374, 1 --></p>
 </section>
 <section id="sec-supp-tier2" class="level1 unnumbered">
 <h1 class="unnumbered">D. Retrospective Diagnostics</h1>
-<p>Four post-lock diagnostic tickets (<code>T2-01</code>–<code>T2-04</code>) were registered in <code>protocol/tier2_tickets.md</code> after observing concordance differences between the two independent reconstructions and prior to running diagnostic code. Zero post-lock external candidates (<code>PX-</code>) were routed from the external review (<code>protocol/postlock_external_candidates.md</code>). None of these retrospective diagnostics alters any registered claim verdict. <a href="#stbl-tier2" class="quarto-xref">Table S13</a> summarises the four tickets, and <a href="#stbl-tier2-details" class="quarto-xref">Table S14</a> reports the paired sensitivity comparisons from <code>results/tier2/T2-01.json</code> through <code>T2-04.json</code>.</p>
+<p>Four post-lock diagnostic tickets (<code>T2-01</code>–<code>T2-04</code>) were registered in <code>protocol/tier2_tickets.md</code> after observing concordance differences between the two independent reconstructions and prior to running diagnostic code. Zero post-lock external candidates (<code>PX-</code>) were routed from the external review (<code>protocol/postlock_external_candidates.md</code>). None of these retrospective diagnostics alters any registered claim verdict. <a href="#stbl-tier2" class="quarto-xref">Table S19</a> summarises the four tickets, and <a href="#stbl-tier2-details" class="quarto-xref">Table S20</a> reports the paired sensitivity comparisons, interval bases, and paired shifts from <code>results/tier2/T2-01.json</code> through <code>T2-04.json</code>. In particular, <code>T2-02</code> isolates specimen-membership restrictions on frozen scores (colorectal Δ<em>ρ</em> = +0.074, paired delete-one jackknife 95% CI [0.040, 0.107]) separately from score-construction differences between independent implementations, and <code>T2-03</code> tests feature-row ordering while holding tissue fixed effects on the 840 column-derived non-haematopoietic lines (distinct from the 797-line annotation-joined cohort in main-text Table 2).</p>
 <div id="stbl-tier2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S13: Retrospective diagnostic tickets opened after baseline concordance (none pre-specified).
+Table S19: Retrospective diagnostic tickets opened after baseline concordance (none pre-specified).
 </figcaption>
 <div aria-describedby="stbl-tier2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -4792,74 +6281,98 @@ Table S13: Retrospective diagnostic tickets opened after baseline concordance (n
 <div id="stbl-tier2-details" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-tier2-details-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S14: Paired sensitivity comparisons from retrospective concordance diagnostics.
+Table S20: Paired sensitivity comparisons and shifts from retrospective concordance diagnostics. Single-condition intervals are 95% delete-one jackknife normal CIs for rank correlations (T2-01, T2-02), 95% Wald CIs for Cox log HRs (T2-01), and 95% t intervals for OLS slopes (T2-03, T2-04); paired shifts use delete-one jackknife normal or paired sandwich normal 95% CIs conditional on fixed scores.
 </figcaption>
 <div aria-describedby="stbl-tier2-details-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 4%">
-<col style="width: 47%">
-<col style="width: 24%">
-<col style="width: 23%">
+<col style="width: 2%">
+<col style="width: 41%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Ticket</th>
-<th style="text-align: left;">Diagnostic</th>
+<th style="text-align: left;">Diagnostic comparison (cohort and model)</th>
 <th style="text-align: left;">First condition</th>
 <th style="text-align: left;">Second condition</th>
+<th style="text-align: left;">Paired shift [95% CI]</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">T2-01</td>
-<td style="text-align: left;">TCGA across-cancer median OS correlation (v36 vs. v22 scores)</td>
-<td style="text-align: left;">ρ = −0.566, P = .007</td>
-<td style="text-align: left;">ρ = −0.451, P = .040</td>
+<td style="text-align: left;">TCGA across-cancer median OS ρ (n = 21 sites; v36 vs. v22 scores)</td>
+<td style="text-align: left;">ρ = −0.566 [−0.890, −0.242], P = .007</td>
+<td style="text-align: left;">ρ = −0.451 [−0.844, −0.059], P = .040</td>
+<td style="text-align: left;">Δρ = +0.115 [−0.061, 0.291] (jackknife)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T2-01</td>
-<td style="text-align: left;">TCGA pan-cancer stratified Cox log HR (with vs. without age, v36)</td>
-<td style="text-align: left;">0.2338 [0.1825, 0.2851]</td>
-<td style="text-align: left;">0.2286 [0.1771, 0.2802]</td>
+<td style="text-align: left;">TCGA across-cancer median immune ρ (n = 21 sites; v36 vs. v22 scores)</td>
+<td style="text-align: left;">ρ = +0.040 [−0.460, 0.541], P = .862</td>
+<td style="text-align: left;">ρ = +0.069 [−0.436, 0.574], P = .767</td>
+<td style="text-align: left;">Δρ = +0.029 [−0.075, 0.132] (jackknife)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">T2-01</td>
-<td style="text-align: left;">TCGA within-cancer Cox adverse BH discoveries (v36 vs. v22 scores)</td>
-<td style="text-align: left;">10/21 nominal; 10/21 BH</td>
-<td style="text-align: left;">10/21 nominal; 10/21 BH</td>
+<td style="text-align: left;">TCGA pan-cancer stratified Cox log HR (n = 8,314; with vs. without age, v36 vs. v22)</td>
+<td style="text-align: left;">0.2338 [0.1825, 0.2851] (age); 0.2286 (no age)</td>
+<td style="text-align: left;">0.2303 [0.1791, 0.2814] (age); 0.2258 (no age)</td>
+<td style="text-align: left;">Δ = −0.0035 [−0.0066, −0.0004] (sandwich, age)</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">T2-01</td>
+<td style="text-align: left;">TCGA within-cancer Cox adverse discoveries (n = 8,314; v36 vs. v22 scores)</td>
+<td style="text-align: left;">10/21 nominal; 10/21 BH</td>
+<td style="text-align: left;">10/21 nominal; 10/21 BH</td>
+<td style="text-align: left;">Identical counts (0 shift)</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">T2-02</td>
-<td style="text-align: left;">Colorectal GSE39582 (all 585 profiles vs. 566 primary tumours)</td>
+<td style="text-align: left;">Colorectal GSE39582 Spearman ρ (frozen scores: all 585 vs. 566 primary tumours)</td>
 <td style="text-align: left;">ρ = −0.090 [−0.173, −0.006], P = .030</td>
 <td style="text-align: left;">ρ = −0.016 [−0.100, 0.068], P = .709</td>
+<td style="text-align: left;">Δρ = +0.074 [0.040, 0.107] (jackknife)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T2-02</td>
+<td style="text-align: left;">Lung GSE81089 Spearman ρ (frozen scores: 197 suffix vs. 199 metadata tumours)</td>
+<td style="text-align: left;">ρ = −0.112 [−0.249, 0.024], P = .116</td>
+<td style="text-align: left;">ρ = −0.113 [−0.248, 0.021], P = .111</td>
+<td style="text-align: left;">Δρ = −0.001 [−0.005, 0.003] (jackknife)</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">T2-02</td>
-<td style="text-align: left;">Lung GSE81089 (197 suffix-matched vs. 199 metadata-matched tumours)</td>
-<td style="text-align: left;">ρ = −0.112, P = .116</td>
-<td style="text-align: left;">ρ = −0.113, P = .111</td>
+<td style="text-align: left;">T2-03</td>
+<td style="text-align: left;">CCLE non-haematopoietic IFN tissue-adjusted slope (n = 840 column labels; source vs. mean-sorted rows)</td>
+<td style="text-align: left;">−0.133 [−0.214, −0.053], P = .001</td>
+<td style="text-align: left;">−0.166 [−0.245, −0.088], P &lt; .001</td>
+<td style="text-align: left;">Δ = −0.033 [−0.050, −0.017] (sandwich)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T2-03</td>
-<td style="text-align: left;">CCLE non-haematopoietic IFN slope (source order vs. mean-sorted rows)</td>
-<td style="text-align: left;">−0.133, P = .001</td>
-<td style="text-align: left;">−0.166, P &lt; .001</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">T2-03</td>
-<td style="text-align: left;">CCLE expressed ERV counts (median RPKM &gt; 0 vs. &gt; 1)</td>
+<td style="text-align: left;">CCLE expressed ERV counts (n = 1,048 lines; median RPKM &gt; 0 vs. &gt; 1)</td>
 <td style="text-align: left;">7 expressed; 6 neg; 2 tissue-adj</td>
 <td style="text-align: left;">3 expressed; 3 neg; 2 tissue-adj</td>
+<td style="text-align: left;">Cutoff shifts discovery count only</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T2-04</td>
+<td style="text-align: left;">Andor EXPANDS adjusted slope (fixed v36 scores; Fig. 5 n = 943 vs. Fig. 2 n = 945)</td>
+<td style="text-align: left;">+0.296 [0.080, 0.513], P = .007</td>
+<td style="text-align: left;">+0.300 [0.084, 0.516], P = .006</td>
+<td style="text-align: left;">Δ = +0.003 [−0.007, 0.014] (sandwich)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T2-04</td>
-<td style="text-align: left;">Andor EXPANDS adjusted slope (Fig. 5 workbook n = 943 vs. Fig. 2 n = 945)</td>
-<td style="text-align: left;">0.296 [0.080, 0.513], P = .007</td>
-<td style="text-align: left;">0.300 [0.084, 0.516], P = .006</td>
+<td style="text-align: left;">Andor EXPANDS adjusted slope (Fig. 2 n = 945; v36 vs. v22 scores)</td>
+<td style="text-align: left;">+0.300 [0.084, 0.516], P = .006</td>
+<td style="text-align: left;">+0.302 [0.087, 0.518], P = .006</td>
+<td style="text-align: left;">Δ = +0.002 [−0.011, 0.016] (sandwich)</td>
 </tr>
 </tbody>
 </table>
@@ -4872,11 +6385,11 @@ Table S14: Paired sensitivity comparisons from retrospective concordance diagnos
 <section id="sec-supp-considered" class="level1 unnumbered">
 <h1 class="unnumbered">E. External Review, Proposals Considered and Not Run, and Dissent</h1>
 <p>An independent paper-only external review (ReviScope 0.5.0a1; reviewer <code>gpt-6.2-sol</code>, verifier <code>claude-opus-5-5</code>) was run online against <code>intake/paper.pdf</code> and <code>intake/supplement.pdf</code> under the quantitative social-science profile. Its complete tool-call log (<code>provenance/reviscope.json</code>) was audited independently by <code>gemini-4-neon</code> across 42 stages and 1,758 recorded tool calls (0 incomplete calls; all 66 shell network attempts blocked by sandbox; attempted fetches of <code>pnas.1818210116.sd01.xlsx</code> and <code>E-MTAB-6149.sdrf.txt</code> returned internal errors with zero content retrieved; the final editorial stage halted on input size with 0 calls, rendering the review partial).<!-- allow-num: 42, 0, 66, 1818210116, 6149, 6.2, 5, 4 --> The audit returned a clean verdict with zero shared-stage contamination (<code>shared_stage_contamination = false</code>): no stage accessed released study data, supplementary workbooks, study code, saved outputs, or published critiques of <span class="citation" data-cites="miranda2019">Miranda et al. (<a href="#ref-miranda2019" role="doc-biblioref">2019</a>)</span>. All 27 methodological findings were classified as outcome-blind (27 outcome-blind, 0 prior-informed, 0 routed post-lock as <code>PX-</code>). The first 10 findings entered pre-lock planning as external candidates <code>X-01</code>–<code>X-10</code> (the remaining 34 items comprised non-methodological contribution entries or findings beyond the 10-candidate cap).<!-- allow-num: 10 --> <code>intake/prior_knowledge.md</code> was available pre-lock (<code>blind_to_prior = false</code>), identified no direct reproduction or correction (noting adjacent TCGA work in <span class="citation" data-cites="zhang2022">Zhang et al. (<a href="#ref-zhang2022" role="doc-biblioref">2022</a>)</span>), and supplied zero checks, margins, or decision rules.</p>
-<p><a href="#stbl-origin" class="quarto-xref">Table S15</a> lists the proposal origins and blinding status of all 8 registered checks, attributing blinded planning memos (<code>memo_a</code>, <code>memo_b</code>, <code>memo_c</code>) to their revealed models and analytical focuses. <a href="#stbl-considered" class="quarto-xref">Table S16</a> documents all serious proposals considered and not run, including the disposition of all 10 external candidates (<code>X-01</code>–<code>X-10</code>). <a href="#stbl-dissent" class="quarto-xref">Table S17</a> records the five substantive disagreements among planning memos and how the synthesis resolved them.</p>
+<p><a href="#stbl-origin" class="quarto-xref">Table S21</a> lists the proposal origins and blinding status of all 8 registered checks, attributing blinded planning memos (<code>memo_a</code>, <code>memo_b</code>, <code>memo_c</code>) to their revealed models and analytical focuses. <a href="#stbl-considered" class="quarto-xref">Table S22</a> documents all serious proposals considered and not run, including the disposition of all 10 external candidates (<code>X-01</code>–<code>X-10</code>). <a href="#stbl-dissent" class="quarto-xref">Table S23</a> records the five substantive disagreements among planning memos and how the synthesis resolved them.</p>
 <div id="stbl-origin" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-origin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S15: Proposal origins and blinding status of each registered check.
+Table S21: Proposal origins and blinding status of each registered check.
 </figcaption>
 <div aria-describedby="stbl-origin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -4945,7 +6458,7 @@ Table S15: Proposal origins and blinding status of each registered check.
 <div id="stbl-considered" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-considered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S16: Methodological proposals and external candidates considered during planning and not run.
+Table S22: Methodological proposals and external candidates considered during planning and not run.
 </figcaption>
 <div aria-describedby="stbl-considered-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5056,7 +6569,7 @@ Table S16: Methodological proposals and external candidates considered during pl
 <div id="stbl-dissent" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-dissent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S17: Recorded planning disagreements and synthesis resolutions.
+Table S23: Recorded planning disagreements and synthesis resolutions.
 </figcaption>
 <div aria-describedby="stbl-dissent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5103,11 +6616,11 @@ Table S17: Recorded planning disagreements and synthesis resolutions.
 </section>
 <section id="sec-supp-environment" class="level1 unnumbered">
 <h1 class="unnumbered">F. Environment, AI Roles, and CRediT Contributions</h1>
-<p><a href="#stbl-runtime" class="quarto-xref">Table S18</a> summarises the reference hardware, operating system, and pinned software stack recorded in <code>state/pipeline.json</code>. <a href="#stbl-models" class="quarto-xref">Table S19</a> documents the AI model, provider, effort configuration, and CRediT contribution assigned to each pipeline role, <a href="#stbl-credit" class="quarto-xref">Table S20</a> aggregates CRediT roles by model, and <a href="#stbl-packages" class="quarto-xref">Table S21</a> lists the pinned R analysis packages restored from <code>env/renv.lock</code>.</p>
+<p><a href="#stbl-runtime" class="quarto-xref">Table S24</a> summarises the reference hardware, operating system, and pinned software stack recorded in <code>state/pipeline.json</code>. <a href="#stbl-models" class="quarto-xref">Table S25</a> documents the AI model, provider, effort configuration, CRediT contribution, and stage completion status at this revision (distinguishing completed stages through Step 6B from subsequent planned editorial polish, diff-gate, packaging, and replay roles; human scholarly review and attestations remain open in main-text Statements). <a href="#stbl-credit" class="quarto-xref">Table S26</a> aggregates CRediT roles by model, and <a href="#stbl-packages" class="quarto-xref">Table S27</a> lists the pinned R analysis packages restored from <code>env/renv.lock</code>.</p>
 <div id="stbl-runtime" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-runtime-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S18: Reference runtime and host environment summary.
+Table S24: Reference runtime and host environment summary.
 </figcaption>
 <div aria-describedby="stbl-runtime-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5158,18 +6671,19 @@ Table S18: Reference runtime and host environment summary.
 <div id="stbl-models" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S19: AI models, providers, effort settings, and CRediT contributions by pipeline role.
+Table S25: AI models, providers, effort settings, CRediT contributions, and stage statuses by pipeline role at Step 6B (human attestations remain open).
 </figcaption>
 <div aria-describedby="stbl-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 17%">
-<col style="width: 9%">
 <col style="width: 13%">
-<col style="width: 5%">
-<col style="width: 53%">
+<col style="width: 7%">
+<col style="width: 11%">
+<col style="width: 4%">
+<col style="width: 42%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -5178,6 +6692,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <th style="text-align: left;">Model</th>
 <th style="text-align: left;">Effort</th>
 <th style="text-align: left;">CRediT contribution</th>
+<th style="text-align: left;">Stage status</th>
 </tr>
 </thead>
 <tbody>
@@ -5187,6 +6702,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">xhigh</td>
 <td style="text-align: left;">Project administration, Supervision</td>
+<td style="text-align: left;">Active (S1–S6)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>2A-design</code></td>
@@ -5194,6 +6710,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Methodology (design and theory threats)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>2C</code></td>
@@ -5201,6 +6718,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Validation (pre-registration audit)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>3B</code></td>
@@ -5208,6 +6726,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Software, Validation (independent recode)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>4B</code></td>
@@ -5215,6 +6734,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Validation (independent analysis audit)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>5A</code></td>
@@ -5222,6 +6742,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Writing – original draft (pre-draft blueprint)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>5C</code></td>
@@ -5229,6 +6750,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Writing – original draft</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>6B</code></td>
@@ -5236,6 +6758,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Writing – review &amp; editing (accuracy revision &amp; Claims Ledger)</td>
+<td style="text-align: left;">Completed (current revision)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>6E</code></td>
@@ -5243,6 +6766,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gemini-4-neon</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Data curation (release packaging)</td>
+<td style="text-align: left;">Planned (subsequent S6 stage)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>1A</code></td>
@@ -5250,6 +6774,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">Data curation, Software (environment)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>3A</code></td>
@@ -5257,6 +6782,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">Formal analysis (primary Methods-based recode)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>7</code></td>
@@ -5264,6 +6790,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">medium</td>
 <td style="text-align: left;">Validation (cold clean-room replay)</td>
+<td style="text-align: left;">Planned (subsequent S7 replay)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>2A-data</code></td>
@@ -5271,6 +6798,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Methodology (data-processing threats)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>4A</code></td>
@@ -5278,6 +6806,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Formal analysis, Software, Visualization</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>6A</code></td>
@@ -5285,6 +6814,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Writing – review &amp; editing (accuracy &amp; spine audit)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>6D</code></td>
@@ -5292,6 +6822,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.3-astra</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Validation (diff-scoped accuracy &amp; Claims-Ledger gate)</td>
+<td style="text-align: left;">Planned (subsequent S6 stage)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>1B</code></td>
@@ -5299,6 +6830,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">claude-opus-5-5</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Conceptualization (claims and targets)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>2A-inference</code></td>
@@ -5306,6 +6838,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">claude-fable-5-1</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Methodology (inference threats)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>2B</code></td>
@@ -5313,6 +6846,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Methodology (plan synthesis and registration)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>5B</code></td>
@@ -5320,6 +6854,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Writing – review &amp; editing (blueprint gate)</td>
+<td style="text-align: left;">Completed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>6C</code></td>
@@ -5327,6 +6862,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">claude-fable-5-1</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Writing – review &amp; editing (direct subtractive editorial polish)</td>
+<td style="text-align: left;">Planned (subsequent S6 stage)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>reviscope-reviewer</code></td>
@@ -5334,6 +6870,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">gpt-6.2-sol</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Methodology (independent paper-only review)</td>
+<td style="text-align: left;">Completed (partial review)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>reviscope-verifier</code></td>
@@ -5341,6 +6878,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <td style="text-align: left;">claude-opus-5-5</td>
 <td style="text-align: left;">high</td>
 <td style="text-align: left;">Validation (external review verification)</td>
+<td style="text-align: left;">Completed (partial review)</td>
 </tr>
 </tbody>
 </table>
@@ -5352,7 +6890,7 @@ Table S19: AI models, providers, effort settings, and CRediT contributions by pi
 <div id="stbl-credit" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-credit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S20: Aggregated CRediT contributions by AI model.
+Table S26: Aggregated CRediT contributions by AI model.
 </figcaption>
 <div aria-describedby="stbl-credit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
@@ -5399,7 +6937,7 @@ Table S20: Aggregated CRediT contributions by AI model.
 <div id="stbl-packages" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-stbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-stbl" id="stbl-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table S21: Pinned R analysis packages from the study environment lock.
+Table S27: Pinned R analysis packages from the study environment lock.
 </figcaption>
 <div aria-describedby="stbl-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell" data-layout-align="center">
