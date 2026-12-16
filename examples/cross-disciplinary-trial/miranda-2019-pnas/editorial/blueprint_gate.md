@@ -1,0 +1,8 @@
+# Blueprint gate
+
+- **Length and flow.** The blueprint is 639 whitespace words. The section budgets total 3,540 words, with 840 for Methods and Computational Reproduction. The Introduction motivates the question, and the Discussion opens with what the within-cancer association means.
+- **Exhibits and language.** Grouped related analyses by scientific question. Table 2 retains three comparisons that change the interpretation: two matched EXPANDS–PyClone comparisons at different levels of analysis and one comparison of interferon slopes before and after tissue adjustment. Figures carry the cancer-specific associations and the signed retrovirus estimates. Internal labels, procedural details, and duplicate comparisons go in the supplement.
+- **Evidence and scope.** Centred the within-cancer immune finding and its limits. The public colorectal and lung associations are weaker than reported, and the primary implementation could assess 92 of 136 focal quantities because matched staining and lung single-cell records were unavailable. Both implementations started from the published methods because the original scripts were unavailable. Checked the survival shortfall of 10 of 21 cancers at both thresholds and the correction to the retrovirus inference in Fig. 5D (p. 9024). The original multivariate test leaves direction unresolved, and signed estimates support the reported negative direction in bulk tumours.
+- **Access and responsibility.** The [external-review audit](../../provenance/reviscope.json) records failed retrieval attempts and found no access breach. The Social Impact plan covers clinical and translational interpretation, the limits of automated judgement, reputational harm, and human sign-off.
+
+BLUEPRINT: PASS

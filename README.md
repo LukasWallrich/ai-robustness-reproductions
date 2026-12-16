@@ -26,10 +26,9 @@ Each study is coordinated by a single orchestrator delegating isolated stages ac
 - **Raw data stay gitignored:** `data/raw/`, `original/`, and `intake/paper.pdf` are never committed to Git. Every study's `README.md` provides literal retrieval commands and SHA-256 verification against `intake/inventory.json`, and `cold_replay.py manifest` refuses tracked raw inputs.
 - **Dynamic reporting & human sign-off:** Zero hand-typed empirical numbers (`templates/quarto_helpers.{R,py}`); papers declare AI authorship with model-specific CRediT tables; external actions (DOIs, COI, author contact, submission) remain isolated in `SIGNOFF.md`.
 
-## Included Example Report
+## Included Example Reports
 
-The repository includes one completed reproduction run on the current `v1.0` architecture:
-
+- **[Cross-disciplinary v1.2 trial (`examples/cross-disciplinary-trial/`)](examples/cross-disciplinary-trial/README.md)** — Five sequential end-to-end robustness reproductions spanning Social Sciences (`schenk-2024-ss`), Organizational Behavior (`wald-2024-ps`), Cognitive Psychology (`kiss-2024-sr`), Neuroscience (`pennington-2020-add`), and Computational Modelling / Cancer Genomics (`miranda-2019-pnas`), covering both open-code and data-only (`--original-lang none` / `methods_recode`) designs. All five passed Step 7 cold clean-room replay (`76,553` numeric values compared, `0` failures). The folder includes all rendered PDFs/DOCX bundles, audit trails, and a cross-study report summarizing token usage, API-equivalent pricing, runtime, and methodological findings; full computational deposits live on branches `study/<slug>` and their annotated release tags.
 - **`bianchi-2023-ej`** (`studies/bianchi-2023-ej/`) — Robustness reproduction of Bianchi, Giorcelli, & Martino (2023, *The Economic Journal*, `10.1093/ej/uead022`), exercising Stata-to-R translation (`--original-lang stata --lang r`), partial public scope (restricted INPS microdata marked `Untested`), Step 1 `prior_knowledge.md` disclosure, an 843-tool-call ReviScope blinding audit, sequential Step 6A–6E editorial review, and a passing Step 7 cold clean-room audit (`25` regenerated outputs, `40,717` numeric values compared, `0` failures).
   - *Note on Git history:* This public repository was initialized with a clean Git history (archiving superseded prototype runs and pre-public commits locally). Accordingly, `studies/bianchi-2023-ej/` preserves its exact audited files (`cold_replay.py verify` checks all 160 SHA-256 manifest digests directly), while its original pre-public local lock tag (`bianchi-2023-ej-tier1-lock`) is documented in its `protocol/lock_receipt.json` and `review/final_audit.md`. All subsequent studies run in this repository create live lock tags and GitHub Registration Releases directly here.
 
@@ -46,6 +45,7 @@ This workflow evolved through multi-model co-design, a pivot away from prompt/sc
 - [templates/](templates/) — R and Python Quarto manuscript/supplement starters, dynamic helpers, pinned report environments (`render_env/`, `render_env_py/`), `Makefile`, `replay.json`, `codecheck.yml`, and `SIGNOFF.md`.
 - [tests/](tests/) — End-to-end and unit test suite (`tests/test_v1_workflow.py`).
 - [docs/PIPELINE_HISTORY.md](docs/PIPELINE_HISTORY.md) — Development history and lessons from earlier trials.
+- [examples/cross-disciplinary-trial/](examples/cross-disciplinary-trial/) — Five cross-disciplinary `v1.2` example reproductions (`schenk-2024-ss`, `wald-2024-ps`, `kiss-2024-sr`, `pennington-2020-add`, `miranda-2019-pnas`) with rendered bundles, audit trails, machine-readable metrics, and a token/cost/runtime/methods report.
 - [examples/pipeline-development/ballinger-2020-jpsp/](examples/pipeline-development/ballinger-2020-jpsp/) — Post-release multi-reviewer audit, synthesis, and controlled blind A/B editorial-workflow experiment on Ballinger & Crocker (2020/2021) that drove the December 2026 style-guide and Step 6 refinements.
 - `studies/` — Active current-version study deposits (currently `studies/bianchi-2023-ej/`).
 

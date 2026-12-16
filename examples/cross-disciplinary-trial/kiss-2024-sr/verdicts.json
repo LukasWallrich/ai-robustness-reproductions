@@ -1,0 +1,1395 @@
+{
+  "contract": "1.0",
+  "study": "kiss-2024-sr",
+  "anchor_mode": "methods_recode",
+  "reproduction_scope": "full",
+  "lock": {
+    "tag": "kiss-2024-sr-tier1-lock",
+    "commit": "eb0a62ddc9bb1699801a5f2fd374c37bce3ed244",
+    "locked_at": "2026-12-15T09:54:13.758188+00:00",
+    "plan_sha256": "a43c724879f4b035bca87bfbd10774ad3f017fba291548ecf044d5c9605e3566",
+    "checks_sha256": "42dde770f617ef3f7ed5839e5dbd87bd5a10967a29d7199d17445181f56028f0",
+    "standards_changed_since_lock": []
+  },
+  "claims": {
+    "C1": {
+      "text": "Listening to self-selected music during the vigilance task reduced mind-wandering reports and increased task-focus reports, in both experiments.",
+      "label": "Indeterminate",
+      "scope": "Withstood 1 of 2 core checks: a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term. Others: person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications (unresolved). Not testable here: Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them; No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C1",
+        "T1-02-C1"
+      ],
+      "separate_checks": [
+        "T1-08-C1"
+      ],
+      "unresolved": [
+        "T1-01-C1",
+        "Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them.",
+        "No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In habitual background-music listeners, self-selected music reliably reduced mind-wandering reports in both experiments and increased task-focus reports in Experiment 2 after accounting for participant-level variation in the music effect, whereas Experiment 1 task-focus became uncertain and leaves the joint two-experiment claim indeterminate.",
+      "limits": [
+        "Differential carryover and treatment-by-period interaction (including possible withdrawal when habitual listeners lose music in the second half) are aliased in a two-period crossover; first-period task-focus estimates were negative in both experiments and excluded the crossover estimate in Experiment 2, flagging a possible period or carryover contribution.",
+        "Playback compliance was unverified during the at-home task and participants were unblinded and chose their own playlists, so expectancy and compliance cannot be separated from listening to music.",
+        "Only habitual background-music listeners among psychology undergraduates were recruited (authors' caveat, p. 16), limiting generalisation to non-habitual listeners.",
+        "Without released analysis code, the original binary model family and degrees-of-freedom convention cannot be verified directly."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 22,
+        "Exact": 5,
+        "Minor deviation": 5,
+        "Unquantified": 0,
+        "Material discrepancy": 12,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C2": {
+      "text": "With music, go-trial reaction times were faster and external-distraction reports more frequent, in both experiments, and external-distraction states were linked to lower self-rated alertness than task-focus states.",
+      "label": "Indeterminate",
+      "scope": "Withstood 1 of 2 core checks: a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term. Others: person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications (unresolved). Not testable here: Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them; No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance; The external-distraction probe option covers sounds and bodily sensations, possibly the music itself, and no released item separates hearing the music from being distracted by the surroundings; The analysed reaction-time sample cannot be reconstructed: the paper reports 1,084 exclusions while the stated cutoffs flag 345 recorded times, and no exclusion flag, unit guide or response-event log was released. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C2",
+        "T1-02-C2"
+      ],
+      "separate_checks": [
+        "T1-06-C2",
+        "T1-07-C2",
+        "T1-08-C2"
+      ],
+      "unresolved": [
+        "T1-01-C2",
+        "Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them.",
+        "No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance.",
+        "The external-distraction probe option covers sounds and bodily sensations, possibly the music itself, and no released item separates hearing the music from being distracted by the surroundings.",
+        "The analysed reaction-time sample cannot be reconstructed: the paper reports 1,084 exclusions while the stated cutoffs flag 345 recorded times, and no exclusion flag, unit guide or response-event log was released."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "Once participant-level heterogeneity in the music effect is modelled, neither faster reaction times nor more frequent external-distraction reports can be established in either experiment, leaving the claim indeterminate; moreover, Experiment 1's unadjusted arithmetic-mean reaction-time advantage relies on long right-tail responses and vanishes on response speed, and the data do not establish that additional external distraction occurred specifically at low alertness.",
+      "limits": [
+        "The analysed reaction-time sample cannot be reconstructed because the released workbooks contain far fewer values outside the stated bounds than the printed exclusion total, and no exclusion mask or event log was released.",
+        "The external-distraction probe option encompasses sounds and bodily sensations, potentially including the music itself, so hearing the music cannot be separated from environmental distraction.",
+        "Differential carryover, withdrawal, and unverified at-home compliance remain untestable; within-sequence contrasts also show strong vigilance slowing in the second period.",
+        "Alertness is a single self-rated item that the authors note is exploratory (p. 6), and simultaneous participant-level intervals for external distraction at low alertness all include zero."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 31,
+        "Exact": 4,
+        "Minor deviation": 7,
+        "Unquantified": 0,
+        "Material discrepancy": 20,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C3": {
+      "text": "Music raised mood and self-rated alertness, and each separately mediated music's effects on the balance of mind-wandering versus task-focus, the balance of mind-wandering versus external distraction, and reaction time, in both experiments.",
+      "label": "Indeterminate",
+      "scope": "Withstood 2 of 5 core checks: person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications; a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term. Others: bootstrap intervals for the indirect effects treat up to 60 probes per person as independent rows (unresolved); pooled path coefficients mix momentary within-person association with stable differences between people (unresolved); the indirect effects depend on scoring the 1-5 ratings as equally spaced, with one linear slope, where the paper's own account makes the arousal relation non-linear (unresolved). Not testable here: Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them; No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance; Mediators and outcome are concurrent self-reports, with reaction time and the state report preceding both ratings within a probe, so reverse causation and shared method variance cannot be separated from mediation with the released records; The path models are fitted on rows selected by the outcome (mind-wandering or task-focus; mind-wandering or external distraction; valid reaction time), a post-treatment selection that no proposed analysis of the released data repairs. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C3",
+        "T1-02-C3",
+        "T1-03-C3",
+        "T1-04-C3",
+        "T1-09-C3"
+      ],
+      "separate_checks": [
+        "T1-05-C3",
+        "T1-08-C3"
+      ],
+      "unresolved": [
+        "T1-03-C3",
+        "T1-04-C3",
+        "T1-09-C3",
+        "Differential carryover and treatment-by-period interaction, including withdrawal when habitual listeners lose their music in the second half, are aliased in a two-period crossover and cannot be identified from the released trial records; the first-period contrast (T1-08) informs but does not identify them.",
+        "No playback or compliance record was released and participants were unblinded, chose their own music and self-reported the outcomes, so a music effect cannot be separated from expectancy or non-compliance.",
+        "Mediators and outcome are concurrent self-reports, with reaction time and the state report preceding both ratings within a probe, so reverse causation and shared method variance cannot be separated from mediation with the released records.",
+        "The path models are fitted on rows selected by the outcome (mind-wandering or task-focus; mind-wandering or external distraction; valid reaction time), a post-treatment selection that no proposed analysis of the released data repairs."
+      ],
+      "margin_scope": [
+        "descriptive benchmark",
+        "joint uncertainty modelled"
+      ],
+      "takeaway": "Music reliably increased self-rated mood and alertness in both experiments even with by-participant random slopes, and simple mediation held across participant-clustered resampling, within-person decomposition, and categorical rating coding for mind-wandering versus task-focus and most Experiment 2 outcomes, but four of twelve simple indirect effects became uncertain under participant resampling (leaving the all-twelve conjunction indeterminate).",
+      "limits": [
+        "Mediators and outcomes were measured concurrently at the same probe, with reaction time and attentional state reported before alertness and mood; forward lag-one slopes were mostly uncertain and reverse task-focus to alertness lags excluded zero in both experiments, so reverse causation and shared method variance cannot be separated from mediation.",
+        "The path models are fitted on post-treatment outcome-selected probe subsets, which can induce selection bias that no analysis of the released records repairs.",
+        "Differential carryover, unverified playback compliance, and the unreconstructed reaction-time exclusion mask also affect the mediation subsets.",
+        "Without original PROCESS scripts or seeds, discrepancies in the printed mind-wandering versus task-focus indirect effects and the printed sign conflict on Experiment 1 alertness to reaction time remain unresolved."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 56,
+        "Exact": 34,
+        "Minor deviation": 2,
+        "Unquantified": 0,
+        "Material discrepancy": 20,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C4": {
+      "text": "Mood and alertness together serially mediated music's effects, with the serial effects mostly confined to models in which mood was entered first and alertness second.",
+      "label": "Indeterminate",
+      "scope": "Withstood 1 of 2 core checks: pooled path coefficients mix momentary within-person association with stable differences between people. Others: bootstrap intervals for the indirect effects treat up to 60 probes per person as independent rows (unresolved). Not testable here: Mediators and outcome are concurrent self-reports, with reaction time and the state report preceding both ratings within a probe, so reverse causation and shared method variance cannot be separated from mediation with the released records; The path models are fitted on rows selected by the outcome (mind-wandering or task-focus; mind-wandering or external distraction; valid reaction time), a post-treatment selection that no proposed analysis of the released data repairs; The statement that arousal-first serial effects are mostly absent, and that mood precedes arousal, cannot be tested: no informed smallest effect or defended prior exists on these scales, five of the six arousal-first estimates are not printed, and the order of two ratings given at the same probe is not identified; The serial products keep the 1-5 ratings as equally spaced scores; T1-09 relaxes this for the simple products only, and no single defensible serial product with categorical mediators was proposed. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-03-C4",
+        "T1-04-C4"
+      ],
+      "separate_checks": [
+        "T1-05-C4"
+      ],
+      "unresolved": [
+        "T1-03-C4",
+        "Mediators and outcome are concurrent self-reports, with reaction time and the state report preceding both ratings within a probe, so reverse causation and shared method variance cannot be separated from mediation with the released records.",
+        "The path models are fitted on rows selected by the outcome (mind-wandering or task-focus; mind-wandering or external distraction; valid reaction time), a post-treatment selection that no proposed analysis of the released data repairs.",
+        "The statement that arousal-first serial effects are mostly absent, and that mood precedes arousal, cannot be tested: no informed smallest effect or defended prior exists on these scales, five of the six arousal-first estimates are not printed, and the order of two ratings given at the same probe is not identified.",
+        "The serial products keep the 1-5 ratings as equally spaced scores; T1-09 relaxes this for the simple products only, and no single defensible serial product with categorical mediators was proposed."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "Five of six mood-first serial indirect effects survived participant-level resampling and all six held under within-person path decomposition, while paired order contrasts and cross-lagged rating regressions generally favoured mood preceding alertness; however, Experiment 1 mind-wandering versus external-distraction became uncertain under participant resampling and the reverse-order absence claim cannot be tested, leaving C4 indeterminate.",
+      "limits": [
+        "Concurrent self-report ratings do not identify causal order between mood and alertness, and the claim that arousal-first serial effects are mostly absent cannot be tested without an informed equivalence margin or the five unprinted reverse-order estimates.",
+        "Path equations are fitted on post-treatment outcome-selected subsets and retain linear equal-interval scoring of the five-point ratings inside the serial chain.",
+        "Shared crossover carryover, unverified at-home compliance, and unreconstructed reaction-time exclusions affect the underlying observations."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 21,
+        "Exact": 16,
+        "Minor deviation": 2,
+        "Unquantified": 0,
+        "Material discrepancy": 3,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    }
+  },
+  "checks": {
+    "T1-01-C1": {
+      "check": "T1-01",
+      "claim": "C1",
+      "result": "results/tier1/T1-01.json",
+      "threat": "person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications",
+      "change": "random effects (1 | ID) + (1 | order) become (1 + absent | ID) + (1 | order), a correlated by-participant intercept and music slope; everything else as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_mw": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.203958523183647,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_tf": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.097216703422846,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mw": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.3701623994606225,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_tf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.20305791616217,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-01-C2": {
+      "check": "T1-01",
+      "claim": "C2",
+      "result": "results/tier1/T1-01.json",
+      "threat": "person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications",
+      "change": "random effects (1 | ID) + (1 | order) become (1 + absent | ID) + (1 | order), a correlated by-participant intercept and music slope; everything else as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.7855446539093,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_ed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.220337190568549,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.727288744884675,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_ed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.136742984350927,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-01-C3": {
+      "check": "T1-01",
+      "claim": "C3",
+      "result": "results/tier1/T1-01.json",
+      "threat": "person-to-person variation in the music effect is ignored, so probes and trials from one exposure count as independent replications",
+      "change": "random effects (1 | ID) + (1 | order) become (1 + absent | ID) + (1 | order), a correlated by-participant intercept and music slope; everything else as the anchor",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "e1_mood": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.238050314465409,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.092610062893086,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.2075757575757575,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1004329004328965,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-02-C1": {
+      "check": "T1-02",
+      "claim": "C1",
+      "result": "results/tier1/T1-02.json",
+      "threat": "a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term",
+      "change": "fixed part absent becomes absent + period_c (first half -0.5, second half +0.5); everything else as the anchor",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "e1_mw": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.203958523183647,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_tf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.097216703422846,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mw": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.3701623994606225,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_tf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.20305791616217,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-02-C2": {
+      "check": "T1-02",
+      "claim": "C2",
+      "result": "results/tier1/T1-02.json",
+      "threat": "a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term",
+      "change": "fixed part absent becomes absent + period_c (first half -0.5, second half +0.5); everything else as the anchor",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "e1_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.7855446539093,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_ed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.220337190568549,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.727288744884675,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_ed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.136742984350927,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-02-C3": {
+      "check": "T1-02",
+      "claim": "C3",
+      "result": "results/tier1/T1-02.json",
+      "threat": "a fatigue or practice difference between the two halves of the crossover is left in the music contrast and its error term",
+      "change": "fixed part absent becomes absent + period_c (first half -0.5, second half +0.5); everything else as the anchor",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B2",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "e1_mood": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.238050314465409,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.092610062893086,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.2075757575757575,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1004329004328965,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-03-C3": {
+      "check": "T1-03",
+      "claim": "C3",
+      "result": "results/tier1/T1-03.json",
+      "threat": "bootstrap intervals for the indirect effects treat up to 60 probes per person as independent rows",
+      "change": "bootstrap resampling unit changes from row to participant (5,000 draws, percentile limits); point estimator, equations, coding and rows unchanged",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B3",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_mood_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0890959547057565,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_mood_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0317490499339526,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_mood_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 5.14871839159325,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.096166311969145,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.00891692777029765,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 2.64841633619917,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.146650269524508,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0690687974231705,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 6.66746555104745,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1836222369391385,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.086535254136762,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 4.34934918360907,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-03-C4": {
+      "check": "T1-03",
+      "claim": "C4",
+      "result": "results/tier1/T1-03.json",
+      "threat": "bootstrap intervals for the indirect effects treat up to 60 probes per person as independent rows",
+      "change": "bootstrap resampling unit changes from row to participant (5,000 draws, percentile limits); point estimator, equations, coding and rows unchanged",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B3",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_ser_ma_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.159691817505364,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_ser_ma_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0202554158198152,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_ser_ma_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 4.210026430592135,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_ser_ma_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.214715908606945,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_ser_ma_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0778767583433955,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_ser_ma_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 4.86873920946971,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-04-C3": {
+      "check": "T1-04",
+      "claim": "C3",
+      "result": "results/tier1/T1-04.json",
+      "threat": "pooled path coefficients mix momentary within-person association with stable differences between people",
+      "change": "X and each mediator are split into participant mean and deviation within the analysed rows, and the product uses the within-person coefficients; intervals from the participant bootstrap of T1-03 (inherited correction, declared)",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B4",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_mood_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0890959547057565,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_mood_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0317490499339526,
+          "margin_scope": "joint uncertainty modelled"
+        },
+        "e1_mood_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 5.14871839159325,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.096166311969145,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.00891692777029765,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 2.64841633619917,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.146650269524508,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0690687974231705,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 6.66746555104745,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1836222369391385,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.086535254136762,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 4.34934918360907,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-04-C4": {
+      "check": "T1-04",
+      "claim": "C4",
+      "result": "results/tier1/T1-04.json",
+      "threat": "pooled path coefficients mix momentary within-person association with stable differences between people",
+      "change": "X and each mediator are split into participant mean and deviation within the analysed rows, and the product uses the within-person coefficients; intervals from the participant bootstrap of T1-03 (inherited correction, declared)",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B4",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "e1_ser_ma_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.159691817505364,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_ser_ma_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0202554158198152,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_ser_ma_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 4.210026430592135,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_ser_ma_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.214715908606945,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_ser_ma_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0778767583433955,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_ser_ma_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 4.86873920946971,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-05-C4": {
+      "check": "T1-05",
+      "claim": "C4",
+      "result": "results/tier1/T1-05.json",
+      "threat": "the order of mood, alertness and outcome is read from concurrent ratings and from a difference in significance between two equivalent serial models",
+      "change": "three diagnostic families on the participant bootstrap: paired contrast of mood-first minus arousal-first serial products; lag-1 within-block cross-lagged mood and alertness coefficients; lag-1 forward and reverse coefficients between each rating and each outcome",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B5",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_order_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_order_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_order_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_order_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_order_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_order_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_crosslag": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_crosslag": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "Under the locked judgement rule, five of six paired participant-bootstrap intervals for the oriented mood-first minus arousal-first serial product lie wholly above zero, while Experiment 1 mind-wandering versus external-distraction crosses zero (indeterminate). Both cross-lagged rating cells hold because both the lagged mood-to-alertness interval and its difference from the lagged alertness-to-mood coefficient lie wholly above zero in both experiments. Because cell logic is all, the leg is indeterminate."
+    },
+    "T1-05-C3": {
+      "check": "T1-05",
+      "claim": "C3",
+      "result": "results/tier1/T1-05.json",
+      "threat": "the order of mood, alertness and outcome is read from concurrent ratings and from a difference in significance between two equivalent serial models",
+      "change": "three diagnostic families on the participant bootstrap: paired contrast of mood-first minus arousal-first serial products; lag-1 within-block cross-lagged mood and alertness coefficients; lag-1 forward and reverse coefficients between each rating and each outcome",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B5",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_lag_mood_mwtf": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_lag_mood_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_lag_mood_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_lag_arousal_mwtf": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_lag_arousal_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_lag_arousal_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_lag_mood_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_lag_mood_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_lag_mood_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_lag_arousal_mwtf": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_lag_arousal_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_lag_arousal_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "Under the locked judgement rule, only three of twelve forward lag-one intervals lie wholly on the claimed side of zero (Experiment 2 mood to task-focus, mood to reaction time, and alertness to reaction time); the remaining nine include zero and are indeterminate. In the reverse direction (outcome at the prior probe predicting the subsequent rating), the interval excludes zero only for task-focus versus mind-wandering predicting alertness in both Experiment 1 and Experiment 2, while all ten other reverse intervals include zero. Because cell logic is all, the leg is indeterminate."
+    },
+    "T1-06-C2": {
+      "check": "T1-06",
+      "claim": "C2",
+      "result": "results/tier1/T1-06.json",
+      "threat": "an 8 ms difference in arithmetic means may sit in a few long lapses, in the deleted tail, in the choice of scale or in no-go responses",
+      "change": "one change per cell under the anchor model: cap at 5,000 ms instead of deletion; upper cutoff 3,000 ms; upper cutoff 2,000 ms; log RT; response speed 1000/RT; timed no-go responses added; log and speed estimates converted to ms by exact monotone transforms at the music-absent geometric and harmonic mean",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B6",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "does_not_hold",
+      "cells": {
+        "e1_rt_cap5000": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.7855446539093,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_rt_cut3000": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.7855446539093,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_rt_cut2000": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.7855446539093,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_rt_log": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.7855446539093,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_rt_speed": {
+          "label": "does_not_hold",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.7855446539093,
+          "margin_scope": "descriptive benchmark",
+          "basis": "interval includes zero and excludes the stated margin"
+        },
+        "e1_rt_allresp": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.7855446539093,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_rt_cap5000": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.727288744884675,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_rt_cut3000": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.727288744884675,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_rt_cut2000": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.727288744884675,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_rt_log": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.727288744884675,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_rt_speed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.727288744884675,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_rt_allresp": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 3.727288744884675,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-C2": {
+      "check": "T1-07",
+      "claim": "C2",
+      "result": "results/tier1/T1-07.json",
+      "threat": "a total increase in external distraction and a pooled alertness contrast between states do not show that the additional external distraction occurred at low alertness",
+      "change": "outcome becomes the joint report 'external distraction and alertness at or below k' (k = 1..5) as paired participant proportions over all 30 probes per condition, with Bonferroni limits across five cutpoints and two experiments",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": null,
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_ed_le1": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_ed_le2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_ed_le3": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_ed_le4": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_ed_le1": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_ed_le2": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_ed_le3": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_ed_le4": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "Under the locked judgement rule, every simultaneous Bonferroni interval across all four low-alertness cutpoints in both experiments includes zero, and both matched total external-distraction intervals also include zero on the paired participant scale. No cell satisfies either holds or does_not_hold, so all eight cells and the leg are indeterminate."
+    },
+    "T1-08-C1": {
+      "check": "T1-08",
+      "claim": "C1",
+      "result": "results/tier1/T1-08.json",
+      "threat": "the within-person contrast may include carryover, withdrawal in the second half or demand from experiencing both conditions",
+      "change": "first-period-only comparison of participant means or proportions between the music-first and absent-first groups (Welch t), read beside the crossover estimate on the participant scale",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B2",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_p1_mw": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_p1_tf": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_p1_mw": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_p1_tf": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "Under the locked judgement rule, all four first-period Welch intervals include zero (indeterminate). Mind-wandering estimates match the crossover sign and their intervals contain the crossover estimate in both experiments; task-focus estimates reverse sign in both experiments, with the Experiment 1 interval containing the crossover estimate and the Experiment 2 interval excluding it."
+    },
+    "T1-08-C2": {
+      "check": "T1-08",
+      "claim": "C2",
+      "result": "results/tier1/T1-08.json",
+      "threat": "the within-person contrast may include carryover, withdrawal in the second half or demand from experiencing both conditions",
+      "change": "first-period-only comparison of participant means or proportions between the music-first and absent-first groups (Welch t), read beside the crossover estimate on the participant scale",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B2",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_p1_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_p1_ed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_p1_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_p1_ed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "Under the locked judgement rule, only Experiment 2 first-period external distraction has a Welch interval wholly on the claimed side of zero (holds; same sign as the crossover estimate, with the interval lying wholly above the crossover estimate). Experiment 1 reaction time and external distraction match the crossover sign and contain the crossover estimate but include zero; Experiment 2 reaction time reverses sign while still containing zero and the crossover estimate. Because cell logic is all, the leg is indeterminate."
+    },
+    "T1-08-C3": {
+      "check": "T1-08",
+      "claim": "C3",
+      "result": "results/tier1/T1-08.json",
+      "threat": "the within-person contrast may include carryover, withdrawal in the second half or demand from experiencing both conditions",
+      "change": "first-period-only comparison of participant means or proportions between the music-first and absent-first groups (Welch t), read beside the crossover estimate on the participant scale",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B2",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_p1_mood": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e1_p1_arousal": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_p1_mood": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "e2_p1_arousal": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "Under the locked judgement rule, only Experiment 1 first-period mood has a Welch interval wholly above zero (holds; same sign and containing the crossover estimate). Experiment 1 alertness and Experiment 2 mood match the crossover sign and contain the crossover estimate while including zero; Experiment 2 alertness reverses sign while containing zero and the crossover estimate. Because cell logic is all, the leg is indeterminate."
+    },
+    "T1-09-C3": {
+      "check": "T1-09",
+      "claim": "C3",
+      "result": "results/tier1/T1-09.json",
+      "threat": "the indirect effects depend on scoring the 1-5 ratings as equally spaced, with one linear slope, where the paper's own account makes the arousal relation non-linear",
+      "change": "the mediator enters each simple path model as its observed categories (music effect on the probability of each level; level indicators in the outcome equation; product summed over levels), with sparse levels merged by a count rule; intervals from the participant bootstrap of T1-03 (inherited correction, declared)",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B7",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "e1_mood_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0890959547057565,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_mood_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0317490499339526,
+          "margin_scope": "joint uncertainty modelled"
+        },
+        "e1_mood_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 5.14871839159325,
+          "margin_scope": "joint uncertainty modelled"
+        },
+        "e1_arousal_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.096166311969145,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e1_arousal_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.00891692777029765,
+          "margin_scope": "joint uncertainty modelled"
+        },
+        "e1_arousal_rt": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 2.64841633619917,
+          "margin_scope": "joint uncertainty modelled"
+        },
+        "e2_mood_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.146650269524508,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_mood_mwed": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0690687974231705,
+          "margin_scope": "joint uncertainty modelled"
+        },
+        "e2_mood_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 6.66746555104745,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_mwtf": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1836222369391385,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_mwed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.086535254136762,
+          "margin_scope": "descriptive benchmark"
+        },
+        "e2_arousal_rt": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 4.34934918360907,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    }
+  },
+  "choices": {
+    "B1": {
+      "statement": "Participant and presentation-order random intercepts only, for a treatment applied within participants.",
+      "claims": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Because music is manipulated within participants across repeated probes and trials, omitting a by-participant random slope for music treats repeated observations from one exposure as independent replications and inflates false-positive rates whenever treatment effects vary across people (Barr et al., 2013; Schielzeth & Forstmeier, 2009). Reproduction confirms that the printed binary degrees of freedom and standard errors match random-intercept-only fits, and although the printed Gaussian degrees of freedom and standard errors differ modestly from REML intercept-only fits, they remain an order of magnitude above random-slope degrees of freedom and far below random-slope standard errors, confirming that by-participant treatment slopes were not modelled."
+    },
+    "B2": {
+      "statement": "Presentation order entered as a two-level random intercept, with no period term in a two-period crossover.",
+      "claims": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Standard two-period crossover analysis includes a fixed period term, and modelling a two-level sequence indicator as a random intercept often hits a zero variance boundary. However, the released design has near-balanced sequence counts and identical block structure in both periods, so no design asymmetry forces period adjustment by construction."
+    },
+    "B3": {
+      "statement": "Bootstrap intervals for the indirect effects from resampling probes as independent rows.",
+      "claims": [
+        "C3",
+        "C4"
+      ],
+      "provisional_position": "Error",
+      "judged": true,
+      "position": "Error",
+      "basis": "A nonparametric bootstrap must resample independent sampling units, which in a repeated-measures crossover are participants rather than individual probes (Davison & Hinkley, 1997; Field & Welsh, 2007). Across the mediation models whose point estimates reproduce the paper, row-level bootstrap interval widths closely match the printed PROCESS intervals while participant resampling widens them substantially, providing no evidence that the original analysis preserved within-person clustering."
+    },
+    "B4": {
+      "statement": "Single-level path models that pool within-person and between-person association.",
+      "claims": [
+        "C3",
+        "C4"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Pooled single-level paths conflate within-person and between-person associations when exposure varies strictly within person, which motivates within-person decomposition (Zhang et al., 2009; Preacher et al., 2010). Nonetheless, the paper does not commit formally to a multilevel estimand, participant means in small outcome-selected subsets are noisy, and splitting predictors inside a pooled logistic regression is only an approximation for binary outcomes."
+    },
+    "B5": {
+      "statement": "Order of mood and alertness read from which of two equivalent concurrent serial models gives an interval excluding zero.",
+      "claims": [
+        "C4",
+        "C3"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Inferring mediator order by counting which of two algebraically equivalent concurrent serial models yields intervals excluding zero relies on a difference in statistical significance without testing the contrast between orders (Gelman & Stern, 2006) and leaves five of six reverse-order estimates unprinted. No measured temporal order between mood and alertness exists in the design, where alertness was actually rated before mood at each probe."
+    },
+    "B6": {
+      "statement": "Reaction time summarised as the arithmetic mean of go responses within 100-5,000 ms, with longer responses deleted.",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Using the arithmetic mean of go-trial reaction times within fixed bounds is a standard summary if multi-second pauses represent genuine lapses, whereas capping, tighter ceilings, log reaction time, and response speed (Basner & Dinges, 2011) are equally defensible summaries of typical speed. No released event log clarifies whether responses above five seconds are recording artefacts or genuine lapses."
+    },
+    "B7": {
+      "statement": "The 1-5 mood and alertness ratings entered in the path models as equally spaced scores with one linear slope.",
+      "claims": [
+        "C3"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Treating five-point single-item mood and alertness ratings as equally spaced interval scores is conventional, while modelling the observed categories as parallel indicator mediators makes weaker linearity assumptions and directly accommodates non-monotone arousal relations. Neither psychometric equal-interval evidence nor a design commitment to a specific non-linear functional form is present."
+    }
+  },
+  "original_lang": "none"
+}

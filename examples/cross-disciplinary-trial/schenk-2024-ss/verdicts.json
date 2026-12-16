@@ -1,0 +1,770 @@
+{
+  "contract": "1.0",
+  "study": "schenk-2024-ss",
+  "anchor_mode": "native",
+  "reproduction_scope": "full",
+  "lock": {
+    "tag": "schenk-2024-ss-tier1-lock",
+    "commit": "fa5b2768c4930e7a3dad6bbc56ca991869f2762d",
+    "locked_at": "2026-12-14T20:17:20.492184+00:00",
+    "plan_sha256": "a29650caf2b2336772b9634b6f114650287bb21e0471c9f76556f3a181e65252",
+    "checks_sha256": "8abfd334bfb517e05a2c93b0f2b062fbc21ad9d16d504ee09406e5b7acb755cf",
+    "standards_changed_since_lock": []
+  },
+  "claims": {
+    "C1": {
+      "text": "Holding described performance, situation, ranking and framing constant, employing a human is rated more morally acceptable than employing a self-learning AI (H1).",
+      "label": "Qualified",
+      "scope": "Withstood 2 of 2 core checks: dependence among ratings of the same vignette profile and deck; respondent-level controls imputed separately for each vignette row. Not testable here: Machine vignettes state 'without human supervision' while human vignettes do not and give the human a professional title and surname; no released variable separates agent type from supervision, title and personalisation. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C1",
+        "T1-06-C1"
+      ],
+      "separate_checks": [
+        "T1-03-C1",
+        "T1-04-C1"
+      ],
+      "unresolved": [
+        "Machine vignettes state 'without human supervision' while human vignettes do not and give the human a professional title and surname; no released variable separates agent type from supervision, title and personalisation."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "In these hypothetical vignettes, respondents rated employing a named human substantially more morally acceptable than employing an unsupervised self-learning AI across every dependence, control-removal, first-exposure, and performance-cell specification tested, though the advantage narrows sharply when bias is present and cannot be separated from the vignette wording's bundled supervision, professional-title, and personalisation cues.",
+      "limits": [
+        "Machine vignettes specify without human supervision while human vignettes omit that clause and add a professional title and surname; because no released variable separates agent type from supervision, title, and personalisation, the contrast estimates the bundled vignette manipulation rather than agent type alone.",
+        "When vignette slopes are allowed to vary by agent, the human advantage remains positive in every performance cell but falls below half the additive anchor in the two negative-outcome biased cells because respondents penalise human bias much more steeply than AI bias.",
+        "Generalisation is bounded by the young, well-educated German-speaking Prolific sample and three hypothetical tasks (noted by the authors on journal pp. 1000 and 1009), a single-item rating with fixed dimension order, and hypothetical deployment ratings rather than observed downstream standards."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 9,
+        "Exact": 8,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 1,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C2": {
+      "text": "Among AI vignettes, use by an organisation near the top of a third-party ranking is rated more morally acceptable than use by one near the bottom (H5).",
+      "label": "Qualified",
+      "scope": "Withstood 1 of 3 core checks: respondent-level controls imputed separately for each vignette row. Others: dependence among ratings of the same vignette profile and deck (less certain estimate); bounded 7-point rating with large floor and ceiling shares (unresolved). Not testable here: No manipulation check shows that respondents read the ranking as organisational status and not as competence or resources, a reading the authors acknowledge. Effect size was judged against a fraction of this sample's own estimate, which is descriptive.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [
+        "T1-01-C2",
+        "T1-05-C2",
+        "T1-06-C2"
+      ],
+      "separate_checks": [
+        "T1-07-C2"
+      ],
+      "unresolved": [
+        "T1-05-C2",
+        "No manipulation check shows that respondents read the ranking as organisational status and not as competence or resources, a reading the authors acknowledge."
+      ],
+      "margin_scope": [
+        "descriptive benchmark"
+      ],
+      "takeaway": "Among AI vignettes, top-ranked organisations received higher mean moral-acceptability ratings than bottom-ranked organisations under the respondent-only model, control removal, and response-quality screening, but the contrast loses statistical certainty once vignette-profile and deck dependence is modelled, the locked ordinal check failed its gradient gate, and no manipulation check separates organisational status from perceived competence or resources.",
+      "limits": [
+        "Treating vignette profiles and decks as crossed random effects (or clustering standard errors by deck) widens the confidence interval so that it includes zero while still spanning values above the anchor, showing that statistical certainty depends on whether inference conditions on the fixed vignette texts or generalises beyond them.",
+        "The locked cumulative-link mixed model check was infeasible because one primary quadrature slice and four Laplace fallback slices stopped slightly above the locked gradient ceiling, leaving the ordinal model ineligible for the registered verdict even though its diagnostic-only average marginal effect stays close to the linear anchor.",
+        "No manipulation check shows that respondents read the third-party ranking as organisational status rather than organisational competence or resources, a mechanism the authors acknowledge (journal p. 1006).",
+        "Generalisation is bounded by the German-speaking Prolific sample and three hypothetical situations (authors' caveats, journal pp. 1000 and 1009)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 6,
+        "Exact": 6,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C3": {
+      "text": "Employing a simple computer program is rated about the same as employing a self-learning AI (H2 not corroborated).",
+      "label": "Untested",
+      "scope": "No eligible check tested this claim: the claim asserts the absence of an effect, which can be tested only against a fixed smallest effect of interest, and none is defensible for this rating contrast: the paper's f2 = 0.02 refers to a whole-model test, no cited source gives a margin for a single-item rating of moral acceptability, and the printed AI ranking effect is an estimate from this sample; estimates and intervals are reported in T1-02 and T1-07 without a verdict.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [],
+      "separate_checks": [
+        "T1-02-C3",
+        "T1-07-C3"
+      ],
+      "unresolved": [
+        "No manipulation check shows that respondents distinguished a self-learning AI from a simple computer program, and similar ratings cannot show equal status value or a shared perceived category."
+      ],
+      "margin_scope": [],
+      "takeaway": "The difference in moral-acceptability ratings between a simple computer program and a self-learning AI is small and statistically indistinguishable from zero under both the respondent-only and crossed models, but the claim of no difference remains untested because no defensible fixed smallest effect of interest exists for this single-item rating and no manipulation check shows respondents distinguished the two technologies.",
+      "limits": [
+        "No defensible fixed equivalence margin exists for a single contrast on this single-item rating; the paper's stated f-squared power benchmark applies to a joint omnibus model test rather than an individual contrast.",
+        "Under crossed profile-and-deck random effects, the contrast interval widens beyond both descriptive benchmarks, so even moderately small differences cannot be ruled out when generalising beyond these texts.",
+        "No manipulation check shows that respondents distinguished a self-learning AI from a simple computer program, and similar mean ratings cannot establish equal status value or a shared perceived category (journal p. 1007)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 2,
+        "Exact": 2,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    },
+    "C4": {
+      "text": "Giving the AI a serial number, a male name or a female name makes no difference to how morally acceptable its use is rated (H3 and H4 not confirmed).",
+      "label": "Untested",
+      "scope": "No eligible check tested this claim: the claim asserts the absence of an effect, which can be tested only against a fixed smallest effect of interest, and none is defensible for this rating contrast: the paper's f2 = 0.02 refers to a whole-model test, no cited source gives a margin for a single-item rating of moral acceptability, and the printed AI ranking effect is an estimate from this sample; estimates and intervals are reported in T1-02 and T1-07 without a verdict.",
+      "availability": "open",
+      "basis": "computed",
+      "core_checks": [],
+      "separate_checks": [
+        "T1-02-C4",
+        "T1-07-C4"
+      ],
+      "unresolved": [
+        "No manipulation check covers the perceived gender or human-likeness of the names, the German vignette texts are not released, the published example pairs the male name with a feminine pronoun, and one name represents each gender; a contrast near zero cannot separate a true null from an unnoticed manipulation."
+      ],
+      "margin_scope": [],
+      "takeaway": "Neither male-versus-female name framing nor pooled human-name versus serial-number framing showed a statistically significant effect on AI moral acceptability, but the claim of no framing effect remains untested because no defensible fixed equivalence margin exists, the AI-only intervals remain wide enough to include effects as large as the organisational-status estimate, and no manipulation check verifies that respondents noticed the single-name cues.",
+      "limits": [
+        "No defensible fixed equivalence margin exists for these single contrasts, and in the AI-only model both ninety percent intervals extend past the descriptive benchmarks under both respondent-only and crossed variance specifications.",
+        "No manipulation check measures perceived gender or anthropomorphism, the full German vignette texts are unreleased, the published example pairs the male name with a feminine pronoun, and only one exemplar represents each gender, so a near-zero contrast cannot separate a genuine null from an unnoticed manipulation.",
+        "Generalisation is bounded by the German-speaking Prolific sample and three hypothetical tasks (authors' caveats, journal pp. 1000 and 1009)."
+      ],
+      "departures": [],
+      "contested": null,
+      "known_result": null,
+      "axis_a": {
+        "computable": 10,
+        "Exact": 10,
+        "Minor deviation": 0,
+        "Unquantified": 0,
+        "Material discrepancy": 0,
+        "Not reproducible": 0,
+        "unavailable_source_records": []
+      }
+    }
+  },
+  "checks": {
+    "T1-01-C1": {
+      "check": "T1-01",
+      "claim": "C1",
+      "result": "results/tier1/T1-01.json",
+      "threat": "dependence among ratings of the same vignette profile and deck",
+      "change": "random part (1 | rowid) replaced by (1 | rowid) + (1 | deck_nr) + (1 | profile), with Satterthwaite degrees of freedom pooled at their mean across imputations",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "m1_human_crossed": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-01-C2": {
+      "check": "T1-01",
+      "claim": "C2",
+      "result": "results/tier1/T1-01.json",
+      "threat": "dependence among ratings of the same vignette profile and deck",
+      "change": "random part (1 | rowid) replaced by (1 | rowid) + (1 | deck_nr) + (1 | profile), with Satterthwaite degrees of freedom pooled at their mean across imputations",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B1",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "m2_status_crossed": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "F-opt",
+          "margin": 0.100215887334404,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-02-C3": {
+      "check": "T1-02",
+      "claim": "C3",
+      "result": "results/tier1/T1-02.json",
+      "threat": "absence inferred from non-significance",
+      "change": "non-significance is no longer read as absence: each contrast is reported with pooled 90% and 95% intervals and no equivalence verdict, because no fixed margin is defensible; the H3 contrast is serial number against the mean of the two names",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B2",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "m1_cp_vs_ai": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "The pooled ninety-five percent interval for the simple-computer-program minus AI contrast in M1 includes zero, so it does not contradict C3; because no fixed smallest effect of interest is defensible for this single-item rating, the locked judgement rule assigns indeterminate rather than holds."
+    },
+    "T1-02-C4": {
+      "check": "T1-02",
+      "claim": "C4",
+      "result": "results/tier1/T1-02.json",
+      "threat": "absence inferred from non-significance",
+      "change": "non-significance is no longer read as absence: each contrast is reported with pooled 90% and 95% intervals and no equivalence verdict, because no fixed margin is defensible; the H3 contrast is serial number against the mean of the two names",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B2",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "m2_male_vs_female": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "m2_names_vs_serial": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "In M2, the pooled ninety-five percent intervals for both the male-minus-female name contrast and the pooled-names-minus-serial-number contrast include zero. Neither contradicts C4, and without a fixed smallest effect of interest the locked judgement rule assigns indeterminate to both cells."
+    },
+    "T1-03-C1": {
+      "check": "T1-03",
+      "claim": "C1",
+      "result": "results/tier1/T1-03.json",
+      "threat": "vignette effects forced to be equal across agent types",
+      "change": "binary dimensions recoded to 0/1 and one pooled model fitted in which every vignette dimension may differ by agent; AIC comparisons use maximum-likelihood refits",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B5",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_smaller",
+      "cells": {
+        "pos_transp_unbiased": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        },
+        "pos_transp_biased": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        },
+        "pos_opaque_unbiased": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        },
+        "pos_opaque_biased": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        },
+        "neg_transp_unbiased": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        },
+        "neg_transp_biased": {
+          "label": "weakened_smaller",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        },
+        "neg_opaque_unbiased": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        },
+        "neg_opaque_biased": {
+          "label": "weakened_smaller",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-03-SC3": {
+      "check": "T1-03",
+      "claim": "SC3",
+      "result": "results/tier1/T1-03.json",
+      "threat": "vignette effects forced to be equal across agent types",
+      "change": "binary dimensions recoded to 0/1 and one pooled model fitted in which every vignette dimension may differ by agent; AIC comparisons use maximum-likelihood refits",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "separate",
+      "choice": "B5",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "status_slope_by_agent": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "In the agent-specific interaction model, the pooled two-degree-of-freedom Wald test of the agent-by-status terms does not reject at the five percent level. Under the locked judgement rule, consistency across agents is an absence claim without a fixed margin for a meaningful slope difference, so failure to reject yields indeterminate."
+    },
+    "T1-04-C1": {
+      "check": "T1-04",
+      "claim": "C1",
+      "result": "results/tier1/T1-04.json",
+      "threat": "side-by-side evaluation and carryover from earlier vignettes",
+      "change": "analysis restricted to first exposures: the first vignette of each respondent (OLS, deck-clustered CR2 variance) and the first vignette of each situation block (anchor model)",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B6",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "first_vignette": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        },
+        "first_in_block": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-05-C2": {
+      "check": "T1-05",
+      "claim": "C2",
+      "result": "results/tier1/T1-05.json",
+      "threat": "bounded 7-point rating with large floor and ceiling shares",
+      "change": "linear mixed model replaced by a cumulative-link mixed model (logit, flexible thresholds, nAGQ = 10, optimiser ucminf through ordinal::clmm.control(method = 'ucminf')), mapped back to the rating scale as the average difference in expected rating, with delta-method standard errors",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B7",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "infeasible",
+      "label": "indeterminate",
+      "cells": {
+        "m2_status_clmm_ame": {
+          "label": "indeterminate",
+          "evidence_status": "infeasible",
+          "route": "F-laplace",
+          "reason": "The ordinal gradient exceeded the locked limit under both quadrature and Laplace estimation.",
+          "cause": "failed_diagnostics"
+        }
+      }
+    },
+    "T1-06-C1": {
+      "check": "T1-06",
+      "claim": "C1",
+      "result": "results/tier1/T1-06.json",
+      "threat": "respondent-level controls imputed separately for each vignette row",
+      "change": "the seven respondent controls removed and the models fitted once on the observed data, dropping the one row with a missing rating",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "m1_human_no_controls": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.58299206019416,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-06-C2": {
+      "check": "T1-06",
+      "claim": "C2",
+      "result": "results/tier1/T1-06.json",
+      "threat": "respondent-level controls imputed separately for each vignette row",
+      "change": "the seven respondent controls removed and the models fitted once on the observed data, dropping the one row with a missing rating",
+      "standing": "correction",
+      "blinding": "outcome_blind",
+      "estimand_relation": "same_estimand",
+      "role": "core",
+      "choice": "B8",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "m2_status_no_controls": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.100215887334404,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-C2": {
+      "check": "T1-07",
+      "claim": "C2",
+      "result": "results/tier1/T1-07.json",
+      "threat": "careless responding diluting the contrasts",
+      "change": "respondents flagged as speeders (median relative speed of 2.0 or more) or straightliners (six observed ratings, all identical) removed with all their rows; flags are computed once on the observed data",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B9",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "m2_status_screened": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.100215887334404,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-07-C3": {
+      "check": "T1-07",
+      "claim": "C3",
+      "result": "results/tier1/T1-07.json",
+      "threat": "careless responding diluting the contrasts",
+      "change": "respondents flagged as speeders (median relative speed of 2.0 or more) or straightliners (six observed ratings, all identical) removed with all their rows; flags are computed once on the observed data",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B9",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "m1_cp_vs_ai_screened": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "After excluding flagged speeders and straightliners, the pooled ninety-five percent interval for the simple-computer-program minus AI contrast in M1 still includes zero. Under the locked judgement rule without a fixed equivalence margin, this yields indeterminate."
+    },
+    "T1-07-C4": {
+      "check": "T1-07",
+      "claim": "C4",
+      "result": "results/tier1/T1-07.json",
+      "threat": "careless responding diluting the contrasts",
+      "change": "respondents flagged as speeders (median relative speed of 2.0 or more) or straightliners (six observed ratings, all identical) removed with all their rows; flags are computed once on the observed data",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "changed_estimand",
+      "role": "separate",
+      "choice": "B9",
+      "rule": "judgement",
+      "basis": "judgement",
+      "evidence": "eligible",
+      "label": "indeterminate",
+      "cells": {
+        "m2_male_vs_female_screened": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        },
+        "m2_names_vs_serial_screened": {
+          "label": "indeterminate",
+          "evidence_status": "eligible",
+          "route": "primary"
+        }
+      },
+      "rationale": "After excluding flagged speeders and straightliners, the pooled ninety-five percent intervals for both the male-minus-female name contrast and the pooled-names-minus-serial-number contrast in M2 include zero. Under the locked judgement rule without a fixed equivalence margin, both cells are indeterminate."
+    },
+    "T1-08-SC4": {
+      "check": "T1-08",
+      "claim": "SC4",
+      "result": "results/tier1/T1-08.json",
+      "threat": "ordering of effects read from point estimates",
+      "change": "each ordering tested as a signed linear contrast with its pooled interval from the full coefficient covariance of the unchanged M1 and M2 fits",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "weakened_uncertain",
+      "cells": {
+        "human_minus_outcome": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.03151765565412515,
+          "margin_scope": "descriptive benchmark"
+        },
+        "human_minus_bias": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.057177979686571,
+          "margin_scope": "descriptive benchmark"
+        },
+        "human_minus_twice_transparency": {
+          "label": "weakened_uncertain",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.0538794421376745,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-08-SC5": {
+      "check": "T1-08",
+      "claim": "SC5",
+      "result": "results/tier1/T1-08.json",
+      "threat": "ordering of effects read from point estimates",
+      "change": "each ordering tested as a signed linear contrast with its pooled interval from the full coefficient covariance of the unchanged M1 and M2 fits",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "outcome_minus_rank_ai": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.4610571890762665,
+          "margin_scope": "descriptive benchmark"
+        },
+        "bias_minus_rank_ai": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.2864198433824765,
+          "margin_scope": "descriptive benchmark"
+        },
+        "transparency_minus_rank_ai": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.1601152814448295,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    },
+    "T1-08-SC6": {
+      "check": "T1-08",
+      "claim": "SC6",
+      "result": "results/tier1/T1-08.json",
+      "threat": "ordering of effects read from point estimates",
+      "change": "each ordering tested as a signed linear contrast with its pooled interval from the full coefficient covariance of the unchanged M1 and M2 fits",
+      "standing": "equally_defensible",
+      "blinding": "outcome_blind",
+      "estimand_relation": "diagnostic",
+      "role": "separate",
+      "choice": "B10",
+      "rule": "directional",
+      "basis": "computed",
+      "evidence": "eligible",
+      "label": "holds",
+      "cells": {
+        "performance_sum_minus_status_sum": {
+          "label": "holds",
+          "evidence_status": "eligible",
+          "route": "primary",
+          "margin": 0.60666922841716,
+          "margin_scope": "descriptive benchmark"
+        }
+      }
+    }
+  },
+  "choices": {
+    "B1": {
+      "statement": "respondent random intercept only, so ratings of the same vignette profile are treated as independent given the respondent",
+      "claims": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Respondents were randomised individually to decks, which supports respondent-only inference conditional on the fixed vignette texts (design-based reading of Abadie, Athey, Imbens, and Wooldridge 2023), whereas the paper's generalisation beyond these fielded profiles supports crossed profile-and-deck random effects (Judd, Westfall, and Kenny 2012). Neither standard settles a D-efficient fractional factorial design."
+    },
+    "B2": {
+      "statement": "absence of an effect inferred from p > 0.05 and a power statement",
+      "claims": [
+        "C3",
+        "C4"
+      ],
+      "provisional_position": "Error",
+      "judged": true,
+      "position": "Error",
+      "basis": "Inferring the absence of an effect from a non-significant p-value is invalid (Altman and Bland 1995), and an absence claim requires an equivalence test against a fixed smallest effect of interest (Lakens, Scheel, and Isager 2018). The paper's power statement matches an omnibus multi-slope test rather than a single contrast."
+    },
+    "B3": {
+      "statement": "H3 on anthropomorphic framing tested as serial number against the female name only",
+      "claims": [
+        "C4"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Hypothesis H3 concerns anthropomorphic naming versus functional serial-number framing in general rather than the female name specifically, so comparing the serial number against the mean of the male and female names aligns directly with the hypothesis."
+    },
+    "B4": {
+      "statement": "models with different fixed effects compared by AIC from REML fits",
+      "claims": [
+        "SC3"
+      ],
+      "provisional_position": "Error",
+      "judged": true,
+      "position": "Error",
+      "basis": "Restricted maximum likelihood log-likelihoods and AIC values are not comparable across linear mixed models with different fixed-effect structures (Pinheiro and Bates 2000); maximum-likelihood refits are required for AIC model comparison."
+    },
+    "B5": {
+      "statement": "additive pooled model used to support a human advantage 'irrespective' of performance",
+      "claims": [
+        "C1",
+        "SC4"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "An additive pooled model constrains all performance slopes to be equal across agent types and therefore assumes rather than tests whether the human advantage holds irrespective of outcome, transparency, and bias; an agent-by-dimension interaction model is required to evaluate that scope claim."
+    },
+    "B6": {
+      "statement": "joint within-respondent evaluation of all agent types with a linear order control",
+      "claims": [
+        "C1"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Within-respondent joint evaluation across six vignettes is standard in factorial surveys, while between-respondent first-exposure evaluation isolates judgements before side-by-side comparison; both correspond to defensible readings of moral acceptability."
+    },
+    "B7": {
+      "statement": "linear model for a bounded 7-point rating with large floor and ceiling shares",
+      "claims": [
+        "C2"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Under randomised vignette assignment, a linear mixed model remains consistent for the average rating difference, while a cumulative-link mixed model respects the bounded ordinal scale and floor/ceiling clustering; mapping back to the expected-rating scale targets the same estimand without making either specification strictly superior."
+    },
+    "B8": {
+      "statement": "respondent-level income and schooling imputed separately for each vignette row",
+      "claims": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "provisional_position": "Error",
+      "judged": true,
+      "position": "Error",
+      "basis": "Imputing respondent-level household income and years of schooling independently for each vignette row produces conflicting values within the same respondent inside a completed dataset, contradicting the variables' definition as respondent-level constants."
+    },
+    "B9": {
+      "statement": "no response-quality screen",
+      "claims": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "provisional_position": "Equally defensible",
+      "judged": true,
+      "position": "Equally defensible",
+      "basis": "Screening for speeding and straightlining is a standard data-quality sensitivity check in online surveys, but it conditions on post-exposure behaviour and was not preregistered, so retaining all respondents and screening are both defensible."
+    },
+    "B10": {
+      "statement": "relative importance read from the ordering of point estimates",
+      "claims": [
+        "SC4",
+        "SC5",
+        "SC6"
+      ],
+      "provisional_position": "Inferior",
+      "judged": true,
+      "position": "Inferior",
+      "basis": "Inferring that one predictor's effect exceeds another's by comparing unadjusted point estimates ignores the joint sampling covariance of the two coefficients; formal linear contrasts with confidence intervals are required to substantiate ordering claims."
+    }
+  },
+  "original_lang": "r"
+}

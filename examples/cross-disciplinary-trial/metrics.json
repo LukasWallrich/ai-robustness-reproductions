@@ -1,0 +1,1189 @@
+{
+  "generated_utc": "2026-12-16T20:35:00Z",
+  "pipeline_commit": "60af0da",
+  "rate_card_date": "2026-12-16",
+  "accounting_note": "Includes 100% of T3-orchestrated sessions (coordinator + Steps 1-7 delegates, retries, micro-fixes, and ReviScope blinding audits; 159/159 sessions matched, 91/91 exact cross-validation vs T3 usage caches). Excludes ReviScope internal subprocess calls invoked with --ephemeral / --no-session-persistence.",
+  "cross_validation": {
+    "ag_checked": 50,
+    "ag_exact": 50,
+    "cl_checked": 38,
+    "cl_exact": 38,
+    "cx_checked": 3,
+    "cx_exact": 3
+  },
+  "rates_usd_per_token": {
+    "gemini-4-neon": {
+      "input_cost_per_token": 3e-06,
+      "cache_read_input_token_cost": 1.5e-07,
+      "output_cost_per_token": 1.5e-05
+    },
+    "gpt-6.2-sol": {
+      "input_cost_per_token": 2e-06,
+      "cache_read_input_token_cost": 1e-07,
+      "cache_creation_input_token_cost": 2.5e-06,
+      "output_cost_per_token": 1e-05,
+      "input_cost_per_token_above_272k_tokens": 4e-06,
+      "cache_read_input_token_cost_above_272k_tokens": 2e-07,
+      "cache_creation_input_token_cost_above_272k_tokens": 5e-06,
+      "output_cost_per_token_above_272k_tokens": 1.5e-05
+    },
+    "gpt-6.3-astra": {
+      "input_cost_per_token": 8e-06,
+      "cache_read_input_token_cost": 4e-07,
+      "cache_creation_input_token_cost": 1e-05,
+      "output_cost_per_token": 4e-05,
+      "input_cost_per_token_above_272k_tokens": 1.6e-05,
+      "cache_read_input_token_cost_above_272k_tokens": 8e-07,
+      "cache_creation_input_token_cost_above_272k_tokens": 2e-05,
+      "output_cost_per_token_above_272k_tokens": 6e-05
+    },
+    "claude-opus-5-5": {
+      "input_cost_per_token": 4e-06,
+      "cache_read_input_token_cost": 2e-07,
+      "cache_creation_input_token_cost": 5e-06,
+      "cache_creation_input_token_cost_above_1hr": 8e-06,
+      "output_cost_per_token": 2e-05
+    },
+    "claude-sonnet-5-5": {
+      "input_cost_per_token": 2e-06,
+      "cache_read_input_token_cost": 1e-07,
+      "cache_creation_input_token_cost": 2.5e-06,
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "output_cost_per_token": 1e-05
+    },
+    "claude-fable-5-1": {
+      "input_cost_per_token": 1e-05,
+      "cache_read_input_token_cost": 2.5e-07,
+      "cache_creation_input_token_cost": 1.25e-05,
+      "cache_creation_input_token_cost_above_1hr": 2e-05,
+      "output_cost_per_token": 5e-05
+    },
+    "claude-fable-5-2": {
+      "input_cost_per_token": 8e-06,
+      "cache_read_input_token_cost": 2e-07,
+      "cache_creation_input_token_cost": 1e-05,
+      "cache_creation_input_token_cost_above_1hr": 1.6e-05,
+      "output_cost_per_token": 4e-05
+    },
+    "claude-haiku-5-5": {
+      "input_cost_per_token": 1e-07,
+      "cache_read_input_token_cost": 1e-08,
+      "cache_creation_input_token_cost": 1.25e-07,
+      "cache_creation_input_token_cost_above_1hr": 2e-07,
+      "output_cost_per_token": 5e-07
+    }
+  },
+  "studies": [
+    {
+      "slug": "schenk-2024-ss",
+      "field": "Social Sciences",
+      "citation": "Schenk, M\u00fcller, & Keiser (2024)",
+      "journal": "Sociological Science",
+      "doi": "10.15195/v11.a36",
+      "anchor_mode": "native",
+      "original_lang": "r",
+      "lang": "r",
+      "branch": "study/schenk-2024-ss",
+      "release_tag": "schenk-2024-ss-release",
+      "audited_commit": "a975a42",
+      "head_commit": "7573682",
+      "started_utc": "2026-12-14T17:40:40.182Z",
+      "completed_utc": "2026-12-14T22:44:08.179000+00:00",
+      "runtime": {
+        "gross_wall_hours": 5.06,
+        "active_wall_hours": 5.06,
+        "cumulative_agent_hours": 5.52,
+        "step7_cold_restore_secs": 413.5,
+        "step7_cold_reproduce_secs": 450.5,
+        "stage_wall_minutes": {
+          "Coordinator": 86.6,
+          "S5 (Write)": 27.4,
+          "S6 (Review & package)": 53.1,
+          "S2 (Plan & lock)": 66.2,
+          "S3 (Reproduce)": 14.5,
+          "S4 (Analyse & audit)": 25.6,
+          "S2 (ReviScope audit)": 5.6,
+          "S1 (Intake & env)": 13.1,
+          "S7 (Cold audit)": 18.1
+        },
+        "stage_agent_minutes": {
+          "Coordinator": 86.6,
+          "S5 (Write)": 27.4,
+          "S6 (Review & package)": 53.1,
+          "S2 (Plan & lock)": 79.5,
+          "S3 (Reproduce)": 19.2,
+          "S4 (Analyse & audit)": 25.6,
+          "S2 (ReviScope audit)": 5.6,
+          "S1 (Intake & env)": 16.1,
+          "S7 (Cold audit)": 18.1
+        }
+      },
+      "usage": {
+        "sessions": 28,
+        "api_calls": 948,
+        "uncached_input_tokens": 4416267,
+        "cached_input_tokens": 139912159,
+        "cache_write_5m_tokens": 0,
+        "cache_write_1h_tokens": 1330770,
+        "output_tokens": 1246026,
+        "reasoning_tokens": 582177,
+        "total_tokens": 146905222,
+        "cache_read_share_of_input_pct": 96.05,
+        "api_equivalent_cost_usd": 87.99,
+        "cost_breakdown_usd": {
+          "input": 15.27,
+          "cache_read": 24.74,
+          "cache_write": 19.26,
+          "output": 28.72
+        },
+        "cache_savings_usd": 539.66,
+        "uncached_equivalent_cost_usd": 627.65
+      },
+      "by_model": {
+        "claude-fable-5-2": {
+          "calls": 116,
+          "uncached_input_tokens": 232,
+          "cached_input_tokens": 19831257,
+          "cache_write_tokens": 1077210,
+          "output_tokens": 343142,
+          "reasoning_tokens": 187044,
+          "cost_usd": 34.93,
+          "cache_savings_usd": 146.07
+        },
+        "gemini-4-neon": {
+          "calls": 462,
+          "uncached_input_tokens": 3600060,
+          "cached_input_tokens": 87991437,
+          "cache_write_tokens": 0,
+          "output_tokens": 707613,
+          "reasoning_tokens": 324892,
+          "cost_usd": 34.61,
+          "cache_savings_usd": 250.78
+        },
+        "gpt-6.3-astra": {
+          "calls": 154,
+          "uncached_input_tokens": 472401,
+          "cached_input_tokens": 13573783,
+          "cache_write_tokens": 0,
+          "output_tokens": 54653,
+          "reasoning_tokens": 6220,
+          "cost_usd": 11.39,
+          "cache_savings_usd": 103.16
+        },
+        "claude-opus-5-5": {
+          "calls": 31,
+          "uncached_input_tokens": 64,
+          "cached_input_tokens": 2890312,
+          "cache_write_tokens": 253560,
+          "output_tokens": 79024,
+          "reasoning_tokens": 49128,
+          "cost_usd": 4.19,
+          "cache_savings_usd": 9.97
+        },
+        "gpt-6.2-sol": {
+          "calls": 185,
+          "uncached_input_tokens": 343510,
+          "cached_input_tokens": 15625370,
+          "cache_write_tokens": 0,
+          "output_tokens": 61594,
+          "reasoning_tokens": 14893,
+          "cost_usd": 2.87,
+          "cache_savings_usd": 29.69
+        }
+      },
+      "by_stage": {
+        "Coordinator": {
+          "calls": 178,
+          "total_tokens": 38375898,
+          "cost_usd": 9.57
+        },
+        "S1 (Intake & env)": {
+          "calls": 94,
+          "total_tokens": 9111578,
+          "cost_usd": 2.91
+        },
+        "S2 (Plan & lock)": {
+          "calls": 125,
+          "total_tokens": 17119822,
+          "cost_usd": 27.25
+        },
+        "S2 (ReviScope audit)": {
+          "calls": 28,
+          "total_tokens": 3604838,
+          "cost_usd": 1.8
+        },
+        "S3 (Reproduce)": {
+          "calls": 53,
+          "total_tokens": 4336925,
+          "cost_usd": 1.97
+        },
+        "S4 (Analyse & audit)": {
+          "calls": 100,
+          "total_tokens": 14086806,
+          "cost_usd": 8.51
+        },
+        "S5 (Write)": {
+          "calls": 102,
+          "total_tokens": 24200642,
+          "cost_usd": 11.59
+        },
+        "S6 (Review & package)": {
+          "calls": 191,
+          "total_tokens": 29478634,
+          "cost_usd": 23.33
+        },
+        "S7 (Cold audit)": {
+          "calls": 77,
+          "total_tokens": 6590079,
+          "cost_usd": 1.06
+        }
+      },
+      "reviscope": {
+        "engine": "0.5.0a1",
+        "profile": "quantitative_social_science",
+        "partial": true,
+        "n_stages": 45,
+        "completed_stages": 43,
+        "failed_stages": [
+          "editorial"
+        ],
+        "stage_compute_secs": 8855.2,
+        "tool_calls": 760,
+        "reviewer_model": "gpt-6.2-sol",
+        "verifier_model": "claude-opus-5-5",
+        "audit_verdict": "clean",
+        "prelock_candidates": 10,
+        "postlock_candidates": 0,
+        "attempts": 2
+      },
+      "cold_audit": {
+        "status": "PASS",
+        "passing_attempt": 1,
+        "files_compared": 23,
+        "numbers_compared": 6659,
+        "failures": 0
+      },
+      "verdicts": {
+        "C1": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C2": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C3": {
+          "label": "Untested",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C4": {
+          "label": "Untested",
+          "availability": "open",
+          "basis": "computed"
+        }
+      },
+      "prose": {
+        "main_whitespace_words": 3777,
+        "abstract_words": 219,
+        "pre_results_share_pct": 30.8,
+        "hard_failures": 0,
+        "soft_findings": 2
+      }
+    },
+    {
+      "slug": "wald-2024-ps",
+      "field": "Organizational Behavior",
+      "citation": "Wald, Abraham, Pike, & Galinsky (2024)",
+      "journal": "Psychological Science",
+      "doi": "10.1177/09567976241266778",
+      "anchor_mode": "native",
+      "original_lang": "r",
+      "lang": "r",
+      "branch": "study/wald-2024-ps",
+      "release_tag": "wald-2024-ps-release-2",
+      "audited_commit": "bb056bb",
+      "head_commit": "59f61d2",
+      "started_utc": "2026-12-14T23:03:35.423Z",
+      "completed_utc": "2026-12-15T07:37:17.191000+00:00",
+      "runtime": {
+        "gross_wall_hours": 8.56,
+        "active_wall_hours": 8.56,
+        "cumulative_agent_hours": 9.27,
+        "step7_cold_restore_secs": 319.9,
+        "step7_cold_reproduce_secs": 2974.2,
+        "stage_wall_minutes": {
+          "Coordinator": 102.0,
+          "S4 (Analyse & audit)": 52.5,
+          "S6 (Review & package)": 55.4,
+          "S1 (Intake & env)": 22.4,
+          "S2 (Plan & lock)": 60.5,
+          "S3 (Reproduce)": 72.7,
+          "S2 (ReviScope audit)": 8.8,
+          "S7 (Cold audit)": 120.0,
+          "S5 (Write)": 32.0
+        },
+        "stage_agent_minutes": {
+          "Coordinator": 102.0,
+          "S4 (Analyse & audit)": 52.8,
+          "S6 (Review & package)": 55.4,
+          "S1 (Intake & env)": 26.4,
+          "S2 (Plan & lock)": 75.6,
+          "S3 (Reproduce)": 83.4,
+          "S2 (ReviScope audit)": 8.8,
+          "S7 (Cold audit)": 120.0,
+          "S5 (Write)": 32.0
+        }
+      },
+      "usage": {
+        "sessions": 37,
+        "api_calls": 1655,
+        "uncached_input_tokens": 7827755,
+        "cached_input_tokens": 250295932,
+        "cache_write_5m_tokens": 0,
+        "cache_write_1h_tokens": 1553214,
+        "output_tokens": 1525630,
+        "reasoning_tokens": 684011,
+        "total_tokens": 261202531,
+        "cache_read_share_of_input_pct": 96.39,
+        "api_equivalent_cost_usd": 124.14,
+        "cost_breakdown_usd": {
+          "input": 26.38,
+          "cache_read": 43.59,
+          "cache_write": 20.92,
+          "output": 33.24
+        },
+        "cache_savings_usd": 897.21,
+        "uncached_equivalent_cost_usd": 1021.35
+      },
+      "by_model": {
+        "gemini-4-neon": {
+          "calls": 602,
+          "uncached_input_tokens": 6342227,
+          "cached_input_tokens": 131718936,
+          "cache_write_tokens": 0,
+          "output_tokens": 843599,
+          "reasoning_tokens": 373758,
+          "cost_usd": 51.44,
+          "cache_savings_usd": 375.4
+        },
+        "claude-fable-5-2": {
+          "calls": 116,
+          "uncached_input_tokens": 232,
+          "cached_input_tokens": 19844464,
+          "cache_write_tokens": 1062100,
+          "output_tokens": 336481,
+          "reasoning_tokens": 193896,
+          "cost_usd": 34.42,
+          "cache_savings_usd": 146.29
+        },
+        "gpt-6.3-astra": {
+          "calls": 265,
+          "uncached_input_tokens": 730371,
+          "cached_input_tokens": 30874200,
+          "cache_write_tokens": 0,
+          "output_tokens": 86014,
+          "reasoning_tokens": 11809,
+          "cost_usd": 21.63,
+          "cache_savings_usd": 234.64
+        },
+        "gpt-6.2-sol": {
+          "calls": 613,
+          "uncached_input_tokens": 754807,
+          "cached_input_tokens": 60535196,
+          "cache_write_tokens": 0,
+          "output_tokens": 150598,
+          "reasoning_tokens": 40972,
+          "cost_usd": 9.07,
+          "cache_savings_usd": 115.02
+        },
+        "claude-opus-5-5": {
+          "calls": 59,
+          "uncached_input_tokens": 118,
+          "cached_input_tokens": 7323136,
+          "cache_write_tokens": 491114,
+          "output_tokens": 108938,
+          "reasoning_tokens": 63576,
+          "cost_usd": 7.57,
+          "cache_savings_usd": 25.86
+        }
+      },
+      "by_stage": {
+        "Coordinator": {
+          "calls": 228,
+          "total_tokens": 62614990,
+          "cost_usd": 17.03
+        },
+        "S1 (Intake & env)": {
+          "calls": 141,
+          "total_tokens": 13612750,
+          "cost_usd": 4.76
+        },
+        "S2 (Plan & lock)": {
+          "calls": 193,
+          "total_tokens": 40818705,
+          "cost_usd": 32.95
+        },
+        "S2 (ReviScope audit)": {
+          "calls": 43,
+          "total_tokens": 5862977,
+          "cost_usd": 3.05
+        },
+        "S3 (Reproduce)": {
+          "calls": 253,
+          "total_tokens": 29269133,
+          "cost_usd": 5.65
+        },
+        "S4 (Analyse & audit)": {
+          "calls": 225,
+          "total_tokens": 30065064,
+          "cost_usd": 17.76
+        },
+        "S5 (Write)": {
+          "calls": 128,
+          "total_tokens": 22845187,
+          "cost_usd": 13.43
+        },
+        "S6 (Review & package)": {
+          "calls": 176,
+          "total_tokens": 31888587,
+          "cost_usd": 26.21
+        },
+        "S7 (Cold audit)": {
+          "calls": 268,
+          "total_tokens": 24225138,
+          "cost_usd": 3.3
+        }
+      },
+      "reviscope": {
+        "engine": "0.5.0a1",
+        "profile": "social_psychology",
+        "partial": true,
+        "n_stages": 50,
+        "completed_stages": 48,
+        "failed_stages": [
+          "editorial"
+        ],
+        "stage_compute_secs": 9977.2,
+        "tool_calls": 773,
+        "reviewer_model": "gpt-6.2-sol",
+        "verifier_model": "claude-opus-5-5",
+        "audit_verdict": "split",
+        "prelock_candidates": 10,
+        "postlock_candidates": 1,
+        "attempts": 2
+      },
+      "cold_audit": {
+        "status": "PASS",
+        "passing_attempt": 2,
+        "files_compared": 27,
+        "numbers_compared": 12242,
+        "failures": 0
+      },
+      "verdicts": {
+        "C1": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C2": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C3": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        }
+      },
+      "prose": {
+        "main_whitespace_words": 3780,
+        "abstract_words": 217,
+        "pre_results_share_pct": 27.9,
+        "hard_failures": 0,
+        "soft_findings": 2
+      }
+    },
+    {
+      "slug": "kiss-2024-sr",
+      "field": "Cognitive Psychology",
+      "citation": "Kiss & Linnell (2024)",
+      "journal": "Scientific Reports",
+      "doi": "10.1038/s41598-024-60218-z",
+      "anchor_mode": "methods_recode",
+      "original_lang": "none",
+      "lang": "r",
+      "branch": "study/kiss-2024-sr",
+      "release_tag": "kiss-2024-sr-release",
+      "audited_commit": "0981096",
+      "head_commit": "50cd22d",
+      "started_utc": "2026-12-15T07:43:49.672Z",
+      "completed_utc": "2026-12-15T12:50:35.284000+00:00",
+      "runtime": {
+        "gross_wall_hours": 5.11,
+        "active_wall_hours": 5.11,
+        "cumulative_agent_hours": 5.64,
+        "step7_cold_restore_secs": 212.5,
+        "step7_cold_reproduce_secs": 1582.6,
+        "stage_wall_minutes": {
+          "Coordinator": 89.4,
+          "S6 (Review & package)": 55.8,
+          "S2 (Plan & lock)": 37.2,
+          "S5 (Write)": 30.4,
+          "S1 (Intake & env)": 10.8,
+          "S4 (Analyse & audit)": 36.1,
+          "S3 (Reproduce)": 13.0,
+          "S2 (ReviScope audit)": 5.4,
+          "S7 (Cold audit)": 34.2
+        },
+        "stage_agent_minutes": {
+          "Coordinator": 89.4,
+          "S6 (Review & package)": 55.8,
+          "S2 (Plan & lock)": 49.2,
+          "S5 (Write)": 30.4,
+          "S1 (Intake & env)": 14.3,
+          "S4 (Analyse & audit)": 36.1,
+          "S3 (Reproduce)": 23.3,
+          "S2 (ReviScope audit)": 5.4,
+          "S7 (Cold audit)": 34.2
+        }
+      },
+      "usage": {
+        "sessions": 24,
+        "api_calls": 929,
+        "uncached_input_tokens": 4818734,
+        "cached_input_tokens": 124714522,
+        "cache_write_5m_tokens": 0,
+        "cache_write_1h_tokens": 1141941,
+        "output_tokens": 1122744,
+        "reasoning_tokens": 500699,
+        "total_tokens": 131797941,
+        "cache_read_share_of_input_pct": 95.44,
+        "api_equivalent_cost_usd": 80.73,
+        "cost_breakdown_usd": {
+          "input": 16.24,
+          "cache_read": 22.85,
+          "cache_write": 16.15,
+          "output": 25.5
+        },
+        "cache_savings_usd": 492.41,
+        "uncached_equivalent_cost_usd": 573.14
+      },
+      "by_model": {
+        "gemini-4-neon": {
+          "calls": 406,
+          "uncached_input_tokens": 4023227,
+          "cached_input_tokens": 69755569,
+          "cache_write_tokens": 0,
+          "output_tokens": 638677,
+          "reasoning_tokens": 291153,
+          "cost_usd": 32.11,
+          "cache_savings_usd": 198.8
+        },
+        "claude-fable-5-2": {
+          "calls": 95,
+          "uncached_input_tokens": 194,
+          "cached_input_tokens": 16593835,
+          "cache_write_tokens": 877042,
+          "output_tokens": 288811,
+          "reasoning_tokens": 152962,
+          "cost_usd": 28.91,
+          "cache_savings_usd": 122.42
+        },
+        "gpt-6.3-astra": {
+          "calls": 173,
+          "uncached_input_tokens": 429023,
+          "cached_input_tokens": 16466319,
+          "cache_write_tokens": 0,
+          "output_tokens": 58961,
+          "reasoning_tokens": 7468,
+          "cost_usd": 12.38,
+          "cache_savings_usd": 125.14
+        },
+        "claude-opus-5-5": {
+          "calls": 30,
+          "uncached_input_tokens": 60,
+          "cached_input_tokens": 2893413,
+          "cache_write_tokens": 264899,
+          "output_tokens": 64496,
+          "reasoning_tokens": 32908,
+          "cost_usd": 3.99,
+          "cache_savings_usd": 9.94
+        },
+        "gpt-6.2-sol": {
+          "calls": 225,
+          "uncached_input_tokens": 366230,
+          "cached_input_tokens": 19005386,
+          "cache_write_tokens": 0,
+          "output_tokens": 71799,
+          "reasoning_tokens": 16208,
+          "cost_usd": 3.35,
+          "cache_savings_usd": 36.11
+        }
+      },
+      "by_stage": {
+        "Coordinator": {
+          "calls": 130,
+          "total_tokens": 24017449,
+          "cost_usd": 7.4
+        },
+        "S1 (Intake & env)": {
+          "calls": 67,
+          "total_tokens": 5332090,
+          "cost_usd": 2.68
+        },
+        "S2 (Plan & lock)": {
+          "calls": 72,
+          "total_tokens": 8850714,
+          "cost_usd": 18.13
+        },
+        "S2 (ReviScope audit)": {
+          "calls": 28,
+          "total_tokens": 2697740,
+          "cost_usd": 1.43
+        },
+        "S3 (Reproduce)": {
+          "calls": 66,
+          "total_tokens": 6000043,
+          "cost_usd": 2.88
+        },
+        "S4 (Analyse & audit)": {
+          "calls": 134,
+          "total_tokens": 18870549,
+          "cost_usd": 10.48
+        },
+        "S5 (Write)": {
+          "calls": 122,
+          "total_tokens": 25314767,
+          "cost_usd": 12.39
+        },
+        "S6 (Review & package)": {
+          "calls": 177,
+          "total_tokens": 27753875,
+          "cost_usd": 23.55
+        },
+        "S7 (Cold audit)": {
+          "calls": 133,
+          "total_tokens": 12960714,
+          "cost_usd": 1.8
+        }
+      },
+      "reviscope": {
+        "engine": "0.5.0a1",
+        "profile": "social_psychology",
+        "partial": true,
+        "n_stages": 33,
+        "completed_stages": 31,
+        "failed_stages": [
+          "editorial"
+        ],
+        "stage_compute_secs": 10728.8,
+        "tool_calls": 1015,
+        "reviewer_model": "gpt-6.2-sol",
+        "verifier_model": "claude-opus-5-5",
+        "audit_verdict": "split",
+        "prelock_candidates": 6,
+        "postlock_candidates": 3,
+        "attempts": 3
+      },
+      "cold_audit": {
+        "status": "PASS",
+        "passing_attempt": 1,
+        "files_compared": 25,
+        "numbers_compared": 17545,
+        "failures": 0
+      },
+      "verdicts": {
+        "C1": {
+          "label": "Indeterminate",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C2": {
+          "label": "Indeterminate",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C3": {
+          "label": "Indeterminate",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C4": {
+          "label": "Indeterminate",
+          "availability": "open",
+          "basis": "computed"
+        }
+      },
+      "prose": {
+        "main_whitespace_words": 3777,
+        "abstract_words": 210,
+        "pre_results_share_pct": 31.0,
+        "hard_failures": 0,
+        "soft_findings": 10
+      }
+    },
+    {
+      "slug": "pennington-2020-add",
+      "field": "Neuroscience",
+      "citation": "Pennington et al. (2020)",
+      "journal": "Addiction",
+      "doi": "10.1111/add.14997",
+      "anchor_mode": "methods_recode",
+      "original_lang": "none",
+      "lang": "r",
+      "branch": "study/pennington-2020-add",
+      "release_tag": "pennington-2020-add-release-3",
+      "audited_commit": "02a3a56",
+      "head_commit": "a455e38",
+      "started_utc": "2026-12-15T13:03:46.312Z",
+      "completed_utc": "2026-12-15T17:59:47.124000+00:00",
+      "runtime": {
+        "gross_wall_hours": 4.93,
+        "active_wall_hours": 4.93,
+        "cumulative_agent_hours": 5.46,
+        "step7_cold_restore_secs": 222.2,
+        "step7_cold_reproduce_secs": 166.8,
+        "stage_wall_minutes": {
+          "Coordinator": 95.0,
+          "S4 (Analyse & audit)": 25.6,
+          "S6 (Review & package)": 43.4,
+          "S7 (Cold audit)": 22.8,
+          "S5 (Write)": 31.2,
+          "S2 (Plan & lock)": 44.5,
+          "S2 (ReviScope audit)": 9.1,
+          "S1 (Intake & env)": 22.6,
+          "S3 (Reproduce)": 9.4
+        },
+        "stage_agent_minutes": {
+          "Coordinator": 95.0,
+          "S4 (Analyse & audit)": 25.6,
+          "S6 (Review & package)": 43.4,
+          "S7 (Cold audit)": 22.8,
+          "S5 (Write)": 31.2,
+          "S2 (Plan & lock)": 57.5,
+          "S2 (ReviScope audit)": 9.1,
+          "S1 (Intake & env)": 26.2,
+          "S3 (Reproduce)": 16.7
+        }
+      },
+      "usage": {
+        "sessions": 29,
+        "api_calls": 986,
+        "uncached_input_tokens": 6213651,
+        "cached_input_tokens": 139732941,
+        "cache_write_5m_tokens": 0,
+        "cache_write_1h_tokens": 1148115,
+        "output_tokens": 1214425,
+        "reasoning_tokens": 549213,
+        "total_tokens": 148309132,
+        "cache_read_share_of_input_pct": 95.0,
+        "api_equivalent_cost_usd": 85.0,
+        "cost_breakdown_usd": {
+          "input": 20.41,
+          "cache_read": 23.46,
+          "cache_write": 16.04,
+          "output": 25.09
+        },
+        "cache_savings_usd": 472.23,
+        "uncached_equivalent_cost_usd": 557.23
+      },
+      "by_model": {
+        "gemini-4-neon": {
+          "calls": 505,
+          "uncached_input_tokens": 5291456,
+          "cached_input_tokens": 97574035,
+          "cache_write_tokens": 0,
+          "output_tokens": 762736,
+          "reasoning_tokens": 355193,
+          "cost_usd": 41.95,
+          "cache_savings_usd": 278.09
+        },
+        "claude-fable-5-2": {
+          "calls": 57,
+          "uncached_input_tokens": 120,
+          "cached_input_tokens": 8647205,
+          "cache_write_tokens": 857211,
+          "output_tokens": 226680,
+          "reasoning_tokens": 129444,
+          "cost_usd": 24.51,
+          "cache_savings_usd": 60.59
+        },
+        "gpt-6.3-astra": {
+          "calls": 130,
+          "uncached_input_tokens": 448477,
+          "cached_input_tokens": 11490215,
+          "cache_write_tokens": 0,
+          "output_tokens": 52856,
+          "reasoning_tokens": 6173,
+          "cost_usd": 10.3,
+          "cache_savings_usd": 87.33
+        },
+        "claude-opus-5-5": {
+          "calls": 34,
+          "uncached_input_tokens": 68,
+          "cached_input_tokens": 2922408,
+          "cache_write_tokens": 290904,
+          "output_tokens": 74549,
+          "reasoning_tokens": 39892,
+          "cost_usd": 4.4,
+          "cache_savings_usd": 9.94
+        },
+        "gpt-6.2-sol": {
+          "calls": 260,
+          "uncached_input_tokens": 473530,
+          "cached_input_tokens": 19099078,
+          "cache_write_tokens": 0,
+          "output_tokens": 97604,
+          "reasoning_tokens": 18511,
+          "cost_usd": 3.83,
+          "cache_savings_usd": 36.29
+        }
+      },
+      "by_stage": {
+        "Coordinator": {
+          "calls": 179,
+          "total_tokens": 41971688,
+          "cost_usd": 10.8
+        },
+        "S1 (Intake & env)": {
+          "calls": 107,
+          "total_tokens": 10853381,
+          "cost_usd": 3.86
+        },
+        "S2 (Plan & lock)": {
+          "calls": 74,
+          "total_tokens": 10090879,
+          "cost_usd": 20.43
+        },
+        "S2 (ReviScope audit)": {
+          "calls": 43,
+          "total_tokens": 4728731,
+          "cost_usd": 2.89
+        },
+        "S3 (Reproduce)": {
+          "calls": 62,
+          "total_tokens": 7142311,
+          "cost_usd": 3.5
+        },
+        "S4 (Analyse & audit)": {
+          "calls": 101,
+          "total_tokens": 15465502,
+          "cost_usd": 8.58
+        },
+        "S5 (Write)": {
+          "calls": 120,
+          "total_tokens": 28618825,
+          "cost_usd": 14.34
+        },
+        "S6 (Review & package)": {
+          "calls": 155,
+          "total_tokens": 20573410,
+          "cost_usd": 19.02
+        },
+        "S7 (Cold audit)": {
+          "calls": 145,
+          "total_tokens": 8864405,
+          "cost_usd": 1.59
+        }
+      },
+      "reviscope": {
+        "engine": "0.5.0a1",
+        "profile": "social_psychology",
+        "partial": true,
+        "n_stages": 49,
+        "completed_stages": 46,
+        "failed_stages": [
+          "verification-overview-1",
+          "editorial"
+        ],
+        "stage_compute_secs": 9767.1,
+        "tool_calls": 890,
+        "reviewer_model": "gpt-6.2-sol",
+        "verifier_model": "claude-opus-5-5",
+        "audit_verdict": "flagged",
+        "prelock_candidates": 0,
+        "postlock_candidates": 10,
+        "attempts": 3
+      },
+      "cold_audit": {
+        "status": "PASS",
+        "passing_attempt": 3,
+        "files_compared": 26,
+        "numbers_compared": 3273,
+        "failures": 0
+      },
+      "verdicts": {
+        "C1": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C2": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C3-A": {
+          "label": "Fragile",
+          "availability": "partial",
+          "basis": "computed"
+        },
+        "C3-B": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        }
+      },
+      "prose": {
+        "main_whitespace_words": 3776,
+        "abstract_words": 220,
+        "pre_results_share_pct": 34.1,
+        "hard_failures": 0,
+        "soft_findings": 1
+      }
+    },
+    {
+      "slug": "miranda-2019-pnas",
+      "field": "Computational Modelling",
+      "citation": "Miranda et al. (2019)",
+      "journal": "PNAS",
+      "doi": "10.1073/pnas.1818210116",
+      "anchor_mode": "methods_recode",
+      "original_lang": "none",
+      "lang": "r",
+      "branch": "study/miranda-2019-pnas",
+      "release_tag": "miranda-2019-pnas-release",
+      "audited_commit": "064b858",
+      "head_commit": "e152874",
+      "started_utc": "2026-12-15T18:05:50.215Z",
+      "completed_utc": "2026-12-16T20:04:01.540000+00:00",
+      "runtime": {
+        "gross_wall_hours": 25.97,
+        "active_wall_hours": 12.82,
+        "cumulative_agent_hours": 16.73,
+        "step7_cold_restore_secs": 764.1,
+        "step7_cold_reproduce_secs": 1548.8,
+        "stage_wall_minutes": {
+          "Coordinator": 56.4,
+          "S2 (Plan & lock)": 70.0,
+          "S6 (Review & package)": 50.7,
+          "S1 (Intake & env)": 288.3,
+          "S3 (Reproduce)": 209.6,
+          "S5 (Write)": 35.1,
+          "S2 (ReviScope audit)": 9.1,
+          "S4 (Analyse & audit)": 24.6,
+          "S7 (Cold audit)": 51.1
+        },
+        "stage_agent_minutes": {
+          "Coordinator": 56.4,
+          "S2 (Plan & lock)": 79.2,
+          "S6 (Review & package)": 50.7,
+          "S1 (Intake & env)": 293.1,
+          "S3 (Reproduce)": 404.1,
+          "S5 (Write)": 35.1,
+          "S2 (ReviScope audit)": 9.1,
+          "S4 (Analyse & audit)": 24.6,
+          "S7 (Cold audit)": 51.1
+        }
+      },
+      "usage": {
+        "sessions": 41,
+        "api_calls": 1716,
+        "uncached_input_tokens": 7931310,
+        "cached_input_tokens": 245933110,
+        "cache_write_5m_tokens": 0,
+        "cache_write_1h_tokens": 1449493,
+        "output_tokens": 1410025,
+        "reasoning_tokens": 529959,
+        "total_tokens": 256723938,
+        "cache_read_share_of_input_pct": 96.33,
+        "api_equivalent_cost_usd": 111.75,
+        "cost_breakdown_usd": {
+          "input": 25.14,
+          "cache_read": 37.74,
+          "cache_write": 20.56,
+          "output": 28.32
+        },
+        "cache_savings_usd": 765.39,
+        "uncached_equivalent_cost_usd": 877.14
+      },
+      "by_model": {
+        "gemini-4-neon": {
+          "calls": 632,
+          "uncached_input_tokens": 6013473,
+          "cached_input_tokens": 136734264,
+          "cache_write_tokens": 0,
+          "output_tokens": 845479,
+          "reasoning_tokens": 363782,
+          "cost_usd": 51.23,
+          "cache_savings_usd": 389.69
+        },
+        "claude-fable-5-1": {
+          "calls": 93,
+          "uncached_input_tokens": 2856,
+          "cached_input_tokens": 10662402,
+          "cache_write_tokens": 621286,
+          "output_tokens": 166932,
+          "reasoning_tokens": 64187,
+          "cost_usd": 23.47,
+          "cache_savings_usd": 97.75
+        },
+        "gpt-6.2-sol": {
+          "calls": 747,
+          "uncached_input_tokens": 1374710,
+          "cached_input_tokens": 76598575,
+          "cache_write_tokens": 0,
+          "output_tokens": 234790,
+          "reasoning_tokens": 43883,
+          "cost_usd": 12.76,
+          "cache_savings_usd": 145.54
+        },
+        "gpt-6.3-astra": {
+          "calls": 151,
+          "uncached_input_tokens": 540069,
+          "cached_input_tokens": 13068436,
+          "cache_write_tokens": 0,
+          "output_tokens": 59979,
+          "reasoning_tokens": 6567,
+          "cost_usd": 11.95,
+          "cache_savings_usd": 99.32
+        },
+        "claude-opus-5-5": {
+          "calls": 68,
+          "uncached_input_tokens": 144,
+          "cached_input_tokens": 6545171,
+          "cache_write_tokens": 459747,
+          "output_tokens": 68310,
+          "reasoning_tokens": 29136,
+          "cost_usd": 6.35,
+          "cache_savings_usd": 23.03
+        },
+        "claude-fable-5-2": {
+          "calls": 14,
+          "uncached_input_tokens": 34,
+          "cached_input_tokens": 1334081,
+          "cache_write_tokens": 248270,
+          "output_tokens": 27622,
+          "reasoning_tokens": 19424,
+          "cost_usd": 5.34,
+          "cache_savings_usd": 8.42
+        },
+        "claude-sonnet-5-5": {
+          "calls": 11,
+          "uncached_input_tokens": 24,
+          "cached_input_tokens": 990181,
+          "cache_write_tokens": 120190,
+          "output_tokens": 6913,
+          "reasoning_tokens": 2980,
+          "cost_usd": 0.65,
+          "cache_savings_usd": 1.64
+        }
+      },
+      "by_stage": {
+        "Coordinator": {
+          "calls": 264,
+          "total_tokens": 73796722,
+          "cost_usd": 21.8
+        },
+        "S1 (Intake & env)": {
+          "calls": 401,
+          "total_tokens": 47993261,
+          "cost_usd": 10.34
+        },
+        "S2 (Plan & lock)": {
+          "calls": 208,
+          "total_tokens": 21067018,
+          "cost_usd": 21.8
+        },
+        "S2 (ReviScope audit)": {
+          "calls": 48,
+          "total_tokens": 5069767,
+          "cost_usd": 2.28
+        },
+        "S3 (Reproduce)": {
+          "calls": 215,
+          "total_tokens": 24240397,
+          "cost_usd": 6.86
+        },
+        "S4 (Analyse & audit)": {
+          "calls": 105,
+          "total_tokens": 14444734,
+          "cost_usd": 8.33
+        },
+        "S5 (Write)": {
+          "calls": 142,
+          "total_tokens": 33609380,
+          "cost_usd": 16.46
+        },
+        "S6 (Review & package)": {
+          "calls": 185,
+          "total_tokens": 23391820,
+          "cost_usd": 22.1
+        },
+        "S7 (Cold audit)": {
+          "calls": 148,
+          "total_tokens": 13110839,
+          "cost_usd": 1.78
+        }
+      },
+      "reviscope": {
+        "engine": "0.5.0a1",
+        "profile": "quantitative_social_science",
+        "partial": true,
+        "n_stages": 42,
+        "completed_stages": 40,
+        "failed_stages": [
+          "editorial"
+        ],
+        "stage_compute_secs": 0,
+        "tool_calls": 1758,
+        "reviewer_model": "gpt-6.2-sol",
+        "verifier_model": "claude-opus-5-5",
+        "audit_verdict": "clean",
+        "prelock_candidates": 10,
+        "postlock_candidates": 0,
+        "attempts": 5
+      },
+      "cold_audit": {
+        "status": "PASS",
+        "passing_attempt": 1,
+        "files_compared": 26,
+        "numbers_compared": 36834,
+        "failures": 0
+      },
+      "verdicts": {
+        "C1": {
+          "label": "Untested",
+          "availability": "partial",
+          "basis": "computed"
+        },
+        "C2": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "computed"
+        },
+        "C3": {
+          "label": "Qualified",
+          "availability": "open",
+          "basis": "judgement"
+        },
+        "C4": {
+          "label": "Qualified",
+          "availability": "partial",
+          "basis": "computed"
+        }
+      },
+      "prose": {
+        "main_whitespace_words": 3427,
+        "abstract_words": 215,
+        "pre_results_share_pct": 33.4,
+        "hard_failures": 0,
+        "soft_findings": 3
+      }
+    }
+  ]
+}

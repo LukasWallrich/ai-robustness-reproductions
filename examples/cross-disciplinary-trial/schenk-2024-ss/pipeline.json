@@ -1,0 +1,264 @@
+{
+  "slug": "schenk-2024-ss",
+  "repo": "https://doi.org/10.5281/zenodo.13850548",
+  "pipeline": "1.0",
+  "baseline_commit": "5113350084c7470281e0392b4acbf40f75fd9e1b",
+  "models": {
+    "coordinator": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "xhigh"
+      }
+    },
+    "2A-design": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "2C": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "3B": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "4B": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "5A": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "5C": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "6B": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "6E": {
+      "provider": "antigravity",
+      "model": "gemini-4-neon",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "1A": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "options": {
+        "reasoningEffort": "medium"
+      }
+    },
+    "3A": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "options": {
+        "reasoningEffort": "medium"
+      }
+    },
+    "7": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "options": {
+        "reasoningEffort": "medium"
+      }
+    },
+    "2A-data": {
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "options": {
+        "reasoningEffort": "high"
+      }
+    },
+    "4A": {
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "options": {
+        "reasoningEffort": "high"
+      }
+    },
+    "6A": {
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "options": {
+        "reasoningEffort": "high"
+      }
+    },
+    "6D": {
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "options": {
+        "reasoningEffort": "high"
+      }
+    },
+    "1B": {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-5",
+      "options": {
+        "effort": "high"
+      }
+    },
+    "2A-inference": {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-5",
+      "options": {
+        "effort": "high"
+      }
+    },
+    "2B": {
+      "provider": "claudeAgent",
+      "model": "claude-fable-5-2",
+      "options": {
+        "effort": "high"
+      }
+    },
+    "5B": {
+      "provider": "claudeAgent",
+      "model": "claude-fable-5-2",
+      "options": {
+        "effort": "high"
+      }
+    },
+    "6C": {
+      "provider": "claudeAgent",
+      "model": "claude-fable-5-2",
+      "options": {
+        "effort": "high"
+      }
+    },
+    "reviscope-reviewer": {
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "options": {
+        "reasoningEffort": "high"
+      }
+    },
+    "reviscope-verifier": {
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "options": {
+        "effort": "high"
+      }
+    }
+  },
+  "host": {
+    "name": "openclaw",
+    "system": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "cores": 4,
+    "ram_gib": 15.5,
+    "tools": {
+      "python": "3.13.15",
+      "uv": "uv 0.12.17 (x86_64-unknown-linux-gnu)",
+      "git": "git version 2.43.0",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "quarto": "1.10.18",
+      "typst": "typst 0.15.1 (9dfd3a08)",
+      "make": "GNU Make 4.3",
+      "pdftotext": "pdftotext version 24.02.0",
+      "pdftoppm": "pdftoppm version 24.02.0",
+      "pdfunite": "pdfunite version 24.02.0",
+      "R": "4.6.1"
+    }
+  },
+  "lang": "r",
+  "original_lang": "r",
+  "translated": false,
+  "blind_to_prior": false,
+  "reviscope": {
+    "profile": "quantitative_social_science"
+  },
+  "stages": {
+    "S1": {
+      "name": "Intake, environment and blind packet",
+      "status": "completed",
+      "attempts": 1,
+      "receipts": {
+        "intake/reconcile_report.json": "0a2b7c27dfcdf37e1efbba6307c0237eec1ae60f91fd5faa14f9d5c62d9db8ab",
+        "data/.sealed_manifest.json": "0b3d1ea1c1a8f2fbcfa77079576924cb0cdd5a9057bc6c4466c3f00762ea2af7"
+      }
+    },
+    "S2": {
+      "name": "Blinded Tier 1 ideation, cull, audit and lock",
+      "status": "completed",
+      "attempts": 1,
+      "receipts": {
+        "protocol/lock_receipt.json": "ee9db5eec749ef8ba2539cc198b475f18f7696a6a8d646cd34b5dcbaa3fff561",
+        "review/step2_audit.md": "58f80b051db1623b07897fd7ec2419cfd5a94174d10afb490e8f987067b287f1",
+        "protocol/registration_release.json": "793372045fdf3c0bd45ea6d320dd0a753b963d1d8320bbfef57eb22880b4435b"
+      }
+    },
+    "S3": {
+      "name": "Computational reproduction and clean-room recode",
+      "status": "completed",
+      "attempts": 1,
+      "receipts": {
+        "results/repro_anchor.json": "60ef98ba7fa1f4fa66979e813a62574ee140d0c0ff23076cedb3797510c6ae37",
+        "results/repro_recode.json": "7a46cf021096aef334c8be1d6edb4c5c8dbdb98d822f23defe8d1e65684ee231"
+      }
+    },
+    "S4": {
+      "name": "Tier 1 and Tier 2 execution, audit and verdicts",
+      "status": "completed",
+      "attempts": 1,
+      "receipts": {
+        "review/step4_code_audit.md": "603efc96f4bdab9c7cd0fabbd9b44eb6cfaaf446eeaa69e166a5cdbf8918882a",
+        "results/verdicts.json": "630bcf3fcafedf9e38289469932bd8fafc84a9e204187262b00ed6e6297df845",
+        "review/judgements.json": "2a3137ccacf0277dffaf53ce5ef53a2e9618f73370e1789f8ead958378198de2"
+      }
+    },
+    "S5": {
+      "name": "Manuscript and supplement",
+      "status": "completed",
+      "attempts": 1,
+      "receipts": {
+        "results/render_receipt.json": "f8db1d6be8c7b0b400341ded3f539775af45322d9f1f2789c34a9ab99ff143af",
+        "results/prose_audit.json": "d67c0db350e0f03423f3ab2b67bc52a53067b49d7ae143d1c541254582e86132",
+        "review/reference_check.json": "6687c8bad769eb91a0a27e5279676c3254288032a0d1d4831786265b44fb1a05",
+        "review/editorial/blueprint_gate.md": "c05480eb911875843fdd79447500b46b0edb87fa7d01f708bf9f2c7a18f1549e"
+      }
+    },
+    "S6": {
+      "name": "Editorial review, revision and packaging",
+      "status": "completed",
+      "attempts": 1,
+      "receipts": {
+        "review/editorial/final_gate.md": "a6086235ea18038dc9d68c1fb60e2809dc7dcfb8215e810921c8db6ecfb76737",
+        "results/render_receipt.json": "e147bdfd67fdc74f1fd4e928dbab39b04255c9136194e004926384242075c9b7",
+        "results/prose_audit.json": "a43c03f783ba962e79d849e12bfbbad53b8fe9f297b75ceafeb7c545305505c0"
+      }
+    },
+    "S7": {
+      "name": "Cold clean-room audit",
+      "status": "completed",
+      "attempts": 1,
+      "receipts": {
+        "review/final_audit.md": "541f36d0813d1275c99cbb8a78f34f8add42c3339a19e928873d1e79927af37b"
+      }
+    }
+  }
+}
