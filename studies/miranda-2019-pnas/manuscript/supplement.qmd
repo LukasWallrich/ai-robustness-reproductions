@@ -1,8 +1,21 @@
 ---
-title: "Supplement: [[TO DRAFT: manuscript title]]"
+title: "Supplement: Expression-based stemness tracks lower lymphocyte enrichment after purity adjustment within TCGA solid cancers, with limited external validation"
+crossref:
+  custom:
+    - kind: float
+      key: stbl
+      reference-prefix: Table S
+      space-before-numbering: false
+      caption-location: top
+    - kind: float
+      key: sfig
+      reference-prefix: Figure S
+      space-before-numbering: false
+      caption-location: top
 format:
   html: default
-  typst: default
+  typst:
+    page-numbering: "S1"
 ---
 
 ```{r}
@@ -11,100 +24,275 @@ format:
 source("setup.R")
 ```
 
-# A. Registered Plan and Formal Scorecard {.unnumbered #sec-supp-plan}
+# A. Registered Plan, Identifier Crosswalk, and Formal Scorecard {.unnumbered #sec-supp-plan}
 
-The registered plan is `protocol/tier1_plan.md`; @tbl-s-lock identifies the registered tag and digest (plus GitHub release URL where published). [[TO DRAFT: amendments with dates (or a sentence stating there were none), an ID crosswalk linking main-text plain check names to internal check/claim IDs, and the complete registered decision-rule hierarchy including cell-level labels (`holds`, `weakened_smaller`, `weakened_uncertain`, `does_not_hold`, `indeterminate`), any descriptive benchmark thresholds, and how claim-level categories aggregate.]] @tbl-s-summary gives the formal claim-level scorecard, @tbl-s-claims lists the focal and secondary claims in full, @tbl-s-checks lists every registered check specification, and @tbl-s-choices gives the position taken on each contested original choice before and after the results.
+The preregistered analysis plan (`protocol/tier1_plan.md`) and its machine-readable contract (`protocol/checks.json`) were locked prior to opening the raw data on `r substr(lock_info("locked_at"), 1, 10)`. @stbl-lock documents the Git tag, commit, UTC timestamp, SHA-256 digests, and published GitHub release URL. No post-lock amendments were filed.<!-- allow-num: 256 -->
 
+::: {#stbl-lock}
 ```{r}
-#| label: tbl-s-lock
-#| tbl-cap: "Registration record."
-show_table(tbl_lock())
+show_table(tbl_supp_lock())
 ```
 
-```{r}
-#| label: tbl-s-summary
-#| tbl-cap: "Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope."
-show_table(tbl_summary())
+Registration record and cryptographic digests.
+:::
+
+@stbl-crosswalk maps each plain descriptive name used in main-text Table 1 to its internal check identifier (`T1-01`–`T1-08`), focal claim (`C1`–`C4`), contested original choice (`B1`–`B8`), standing, estimand relation, role (`core` vs. `separate`), and blinding classification (`outcome blind` across all `r n_checks()` checks).
+
+```{=typst}
+#page(flipped: true)[
 ```
 
+::: {#stbl-crosswalk}
 ```{r}
-#| label: tbl-s-claims
-#| tbl-cap: "Focal and secondary claims, source locations and combination logic."
+show_table(tbl_supp_crosswalk())
+```
+
+Identifier crosswalk linking plain main-text check names to internal plan identifiers and scoring classifications.
+:::
+
+```{=typst}
+]
+```
+
+The registered evaluation protocol separates three axes. Axis A assesses computational reproduction of printed values against two independent reconstructions of the published Methods (Section B). Axis B records a methodological position on each contested original choice (`Error`, `Inferior`, `Equally defensible`, or `Original preferred`) independently of empirical shift. Axis C evaluates each registered comparison cell and aggregates core legs into claim-level ratings.
+
+For executable directional checks (see @stbl-crosswalk and @stbl-checks), oriented so the claimed direction is positive with alternative estimate *b*, 95% confidence interval [*lo*, *hi*], reference interval width *w*~0~, and descriptive half-reference benchmark *δ* = 0.5 × |*b*~0~|, `holds` requires *lo* > 0 and *b* ≥ *δ*; `weakened_smaller` requires *lo* > 0 and *b* < *δ*; `weakened_uncertain` requires an interval including zero that reaches *δ* with width ≤ 1.5 × *w*~0~; `indeterminate` applies when that interval exceeds 1.5 × *w*~0~; and `does_not_hold` applies when *hi* < 0 or the interval includes zero and excludes *δ*.<!-- allow-num: 0, 0.5, 1.5 --> The `0.5×` benchmark is strictly descriptive because @miranda2019 specified no smallest effect size of interest. Judgement checks follow the exact locked textual predicates in `protocol/checks.json` and `protocol/tier1_plan.md`.
+
+Multi-cell legs take the weakest required cell result. Only `core` legs determine overall focal ratings under first-match ordering: (1) no core leg or all core legs infeasible is rated `Untested`; (2) a core correction returning `does_not_hold` is rated `Not supported`; (3) a core equally defensible leg returning `does_not_hold` is rated `Fragile`; (4) a core correction returning `indeterminate` or all core legs returning `indeterminate` is rated `Indeterminate`; (5) any core leg weaker than `holds` or any locked unresolved threat is rated `Qualified`; and (6) otherwise the result is rated `Robust` conditional on the threats tested.<!-- allow-num: 1, 2, 3, 4, 5, 6 -->
+
+@stbl-summary gives the formal claim-level scorecard, @stbl-claims lists every focal claim verbatim with its source page (PDF page; journal page equals PDF page plus 9,019) and combination logic, @stbl-checks documents the full specification of all `r n_checks()` registered checks, and @stbl-choices records the pre-result and post-result positions on all contested choices (`B1`–`B8`).<!-- allow-num: 9,019 -->
+
+```{=typst}
+#page(flipped: true)[
+```
+
+::: {#stbl-summary}
+```{r}
+show_table(tbl_supp_summary())
+```
+
+Formal claim-level scorecard: computational reproduction within tolerance, registered ratings, and scope.
+:::
+
+::: {#stbl-claims}
+```{r}
 show_table(tbl_claims())
 ```
 
+Focal claims, source locations (PDF pages; add 9,019 for journal pages), and combination logic.<!-- allow-num: 9,019 -->
+:::
+
+::: {#stbl-checks}
 ```{r}
-#| label: tbl-s-checks
-#| tbl-cap: "Full specification of locked checks, standing and estimand relation."
 show_table(tbl_checks())
 ```
 
+Full specification of registered checks, standing, estimand relation, and blinding status.
+:::
+
+::: {#stbl-choices}
 ```{r}
-#| label: tbl-s-choices
-#| tbl-cap: "Positions on contested original choices and articulated alternatives."
 show_table(tbl_choices())
 ```
 
-# B. Value-by-Value Concordance {.unnumbered #sec-supp-concordance}
+Positions on contested original choices before and after empirical results, with articulated alternatives.
+:::
 
-<!-- Define the concordance tolerances (printed rounding vs. rounding plus 3 × MCSE for stochastic values) so readers can distinguish exact printed matches from within-tolerance matches. Where original scripts were translated from an unavailable runtime (e.g., Stata to R), include the software/estimator mapping table here; where datasets were restricted/exempted, list the uncomputable targets and exemption citations. -->
-
-```{r}
-#| label: tbl-s-concordance
-#| tbl-cap: "Reported values against the original code and the recode."
-show_table(tbl_concordance())
+```{=typst}
+]
 ```
 
-# C. Full Results of the Locked Checks {.unnumbered #sec-supp-results}
+# B. Computational Reproduction, Sample Flows, and Concordance {.unnumbered #sec-supp-concordance}
 
-```{r}
-#| label: tbl-s-tier1
-#| tbl-cap: "Every comparison in every locked check. Computed labels follow from the saved estimates and the locked rule; judged labels are marked."
-show_table(tbl_tier1())
+@miranda2019 released no analysis scripts (`anchor_mode: methods_recode`; `original_lang: none`). Computational reproduction therefore rests on two independent clean-room implementations written directly from the published Methods and staged public inputs (`analysis/01_anchor/anchor.R` and `analysis/02_recode/`), without reading transcribed published numbers or tuning sample or feature rules to printed results.
+
+Concordance is evaluated against printed values using fixed tolerances. Exact printed agreement requires the recomputed estimate to lie within ±0.5 units of the last printed decimal place (or to satisfy a printed inequality strictly).<!-- allow-num: 0.5 --> For stochastic quantities (the TCGA ERV partial redundancy analysis permutation *P* value, 1,000 permutations), exact agreement allows ±0.5 printed units plus 3 × MCSE, and cross-implementation agreement allows 3 × sqrt(MCSE~1~^2^ + MCSE~2~^2^).<!-- allow-num: 1,000, 0.5, 3, 1, 2 --> Deterministic rerun agreement requires difference ≤ max(10^−10^, 10^−8^ × max(|*a*|, |*b*|)) for closed-form estimators and max(10^−3^ × |*a*|, 0.01 × SE) for iterative estimators.<!-- allow-num: 10, −10, −8, −3, 0.01 --> Minor deviations fall outside exact tolerance while preserving sign and inferential conclusion within max(5%, 1 printed unit); larger shifts or sign/conclusion changes are classified as material discrepancies.<!-- allow-num: 5%, 1 -->
+
+Across `r n_targets_total()` transcribed focal values, `r repro_unavailable("paper_vs_anchor")` targets in the primary reconstruction (`r n_restricted_by_claim("C1")` Fig. 3A–D IHC validation values and `r n_restricted_by_claim("C4")` Fig. 6B Lambrechts lung single-cell per-patient values; `r repro_unavailable("paper_vs_recode")` in the independent recode including the IHC cohort count) are classified as restricted data unavailable in public releases (@miranda2019, p. 9028; `intake/rights.md`).<!-- allow-num: 3, 6 --> Zero targets failed convergence diagnostics (`diagnostic_flagged = 0`), and 100% of non-exact comparisons are attributed in `analysis/04_tier2/concordance_causes.yaml`.<!-- allow-num: 0, 100% --> @stbl-concordance-summary summarises numerical concordance across all three comparison pairs, @stbl-sample-flow documents cohort and assay-join sample accounting, and @stbl-concordance lists every transcribed value alongside both reconstructions and attributed causes.
+
+```{=typst}
+#page(flipped: true)[
 ```
 
-[[TO DRAFT: fit limitations, diagnostics and exact operational specifications needed to reproduce each check (sampling pools, interval functions, contrast anchor definitions, missing-item scoring rules, reliability/transformation formulas), bound to saved status fields]]
+::: {#stbl-concordance-summary}
+```{r}
+show_table(tbl_supp_concordance_summary())
+```
+
+Summary of computational reproduction across computable and restricted targets.
+:::
+
+```{=typst}
+]
+```
+
+::: {#stbl-sample-flow}
+```{r}
+show_table(tbl_supp_sample_flow())
+```
+
+Sample accounting across the TCGA common cohort, assay overlaps, and CCLE cell-line subsets.
+:::
+
+```{=typst}
+#page(flipped: true)[
+```
+
+::: {#stbl-concordance}
+```{r}
+show_table(tbl_supp_concordance())
+```
+
+Value-by-value concordance of all transcribed focal statistics against the primary reconstruction and independent recode.
+:::
+
+```{=typst}
+]
+```
+
+# C. Full Results and Operational Specifications of Registered Checks {.unnumbered #sec-supp-results}
+
+All `r n_checks()` registered checks completed on their primary routes (`route = primary`, `evidence_status = eligible`, `gate.pass = true`), with zero fallback specifications registered or triggered. @stbl-tier1 summarises every registered comparison cell, @stbl-site-results reports all 21 per-cancer TCGA immune correlations (`T1-01`) and Cox survival models (`T1-05`) including Schoenfeld proportional-hazards diagnostics, and @stbl-t108-profiles details the six immunosuppressive-gene profiles (`T1-08`).<!-- allow-num: 21 -->
+
+```{=typst}
+#page(flipped: true)[
+```
+
+::: {#stbl-tier1}
+```{r}
+show_table(tbl_supp_tier1())
+```
+
+Complete cell-level results for all registered checks. Computed labels follow executable rules; judged labels follow locked textual criteria.
+:::
+
+::: {#stbl-site-results}
+```{r}
+show_table(tbl_supp_site_results())
+```
+
+Per-cancer TCGA stemness–immune correlations (marginal, pathology-purity partial, and consensus-purity partial; n = 8,353) and Cox overall survival models adjusted for age and consensus purity (n = 8,314), with proportional-hazards diagnostics.<!-- allow-num: 8,353, 8,314 -->
+:::
+
+```{=typst}
+]
+```
+
+::: {#stbl-t108-profiles}
+```{r}
+show_table(tbl_supp_t108_profiles())
+```
+
+Pooled versus within-group Spearman correlation profiles for CD276, PVR, and TGFB1 across 20 CCLE tissues and 21 TCGA cancer types.<!-- allow-num: 20, 21 -->
+:::
+
+Operational specifications for reproducing each check from staged inputs are fixed in `analysis/03_tier1/` using pinned R 4.6.1 and Bioconductor 3.23 (`LC_COLLATE = C`).<!-- allow-num: 4.6.1, 3.23 --> For the shared TCGA expression cohort (`n =` `r fmt_int(t1_top("T1-01", "full", "n"))` across `r n_tcga_sites()` projects), UCSC Xena GDC STAR FPKM-UQ matrices (`log2(FPKM-UQ + 1)`) are mapped via exact versioned GENCODE v36 symbols (`r fmt_int(t1_top("T1-01", "common", "coverage", "symbols"))` unique symbols from `r fmt_int(t1_top("T1-01", "common", "coverage", "features"))` features; `r length(t1_top("T1-01", "common", "coverage", "mapped"))` of `r length(t1_top("T1-01", "common", "coverage", "signature"))` stemness genes mapped; missing aliases `SKIV2L2`, `ZNF788`, `C14orf166`, `RARS`, `IARS`, `GARS`), collapsing duplicate symbols by highest prefilter linear FPKM-UQ mean with ascending byte-order tie break and preserving alphabetical-first project source order.<!-- allow-num: 2, 1, 36, 14, 166 --> Primary specimens (code 01, plus code 06 for SKCM) are filtered by removing all specimens from participants with multiple eligible expression profiles prior to exact sample-vial joining against finite Aran consensus purity (`CPE` in [0, 1]).<!-- allow-num: 01, 06, 0, 1 --> Stemness *S* uses serial `GSVA::ssgseaParam(alpha = 0.25, minSize = 1, maxSize = Inf, normalize = FALSE)` z-scored across all eligible samples; the immune signature sums separately z-scored `xCell::rawEnrichmentAnalysis` scores for `CD8+ T-cells`, `NK cells`, and `B-cells` without spillover correction (`r fmt_int(t1_top("T1-01", "common", "coverage", "xcell_shared"))` of `r fmt_int(t1_top("T1-01", "common", "coverage", "xcell_total"))` reference genes).<!-- allow-num: 0.25, 1 -->
+
+Check-specific operational details are as follows. In `T1-01`, within-site midranks of *S* and the immune signature are residualised on pathology IHC purity midranks (`n =` `r fmt_int(t1_val("T1-01", "ihc_partial", "anchor", "n"))`) without reranking, using two-sided *t* tests on *n* − 3 degrees of freedom and 21-position Benjamini–Hochberg adjustment (0 failed sites).<!-- allow-num: 3, 21, 0 --> In `T1-02`, linear `CPE` is replaced by cancer-specific two-column natural cubic splines with knots at each site's minimum, median, and maximum `CPE`, verified by Frisch–Waugh–Lovell residualisation (maximum discrepancy ≤ 2.78 × 10^−16^).<!-- allow-num: 2.78, 10, −16 --> In `T1-03`, EXPANDS (`a,c` verified against `e,g`; `r fmt_int(t1_top("T1-03", "expands", "participants"))` participants) and PyClone (`b,d` verified against `f,h`; `r fmt_int(t1_top("T1-03", "pyclone", "participants"))` participants) are compared on their exact `r fmt_int(t1_top("T1-03", "n_rows"))`-patient intersection across 11 sites.<!-- allow-num: 11 --> In `T1-04`, dynamic programming over doubled ranks enumerates exact minimum and maximum Spearman correlations across all strict placements of the `r n_unreached_os()` unreached Kaplan–Meier medians permitted by site follow-up censoring (`n =` `r fmt_int(t1_top("T1-04", "n_rows"))`; both witness orders verified). In `T1-05`, all 21 per-cancer Efron Cox models (`Surv(OS.time, OS) ~ S + age + CPE`; `n =` `r fmt_int(t1_top("T1-05", "n_rows"))`) converged with zero warnings and finite standard errors; `cox.zph(transform = "km")` flagged stemness proportional hazards (*P* < .05) in `r length(cox_ph_flagged_sites("S"))` sites (`r paste(cox_ph_flagged_sites("S"), collapse = ", ")`) and global proportional hazards in `r length(cox_ph_flagged_sites("GLOBAL"))` sites (`r paste(cox_ph_flagged_sites("GLOBAL"), collapse = ", ")`).<!-- allow-num: 21, .05 --> In `T1-06`, Reactome pathway `R-HSA-909733` (`reactome.db` 1.96.0, 57 mapped symbols via `org.Hs.eg.db` 3.23.1, 1 unresolved Entrez ID `43740575`) is scored on the full CCLE 18Q1 matrix (`r fmt_int(t1_top("T1-06", "inputs", "gct"))` lines), joined to `Cell_lines_annotations_20181226.txt` (`r fmt_int(t106_known_sites())` known primary sites), restricted to tissues with > 10 lines (`r fmt_int(t1_top("T1-06", "all_eligible", "rho", "n"))` lines), and compared before and after tissue fixed effects on the `r fmt_int(t1_top("T1-06", "n_rows"))` non-haematopoietic lines across `r n_ccle_nonheme_tissues()` tissues.<!-- allow-num: 909733, 1.96.0, 57, 3.23.1, 1, 43740575, 18, 20181226, 10 --> In `T1-07`, `r fmt_int(t1_top("T1-07", "n_rows"))` matched TCGA-provenance Rooney specimens are filtered to the `r t1_val("T1-07", "erv_negative_breadth", "alternative", "m")` loci strictly above median raw RPM IQR (`M =` `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")`), transformed via `log2(RPM + 1)`, tested with 1,000 unrestricted reduced-model permutations (`vegan::anova.cca`, seed `181821`, Mersenne-Twister/Inversion/Rejection; MCSE = `r fmt_num(t1_val("T1-07", "erv_negative_breadth", "anchor", "mcse"), 6L)`), and paired with per-locus OLS slopes and HC3 Bonferroni intervals (`z =` `r fmt_num(t1_val("T1-07", "erv_negative_breadth", "alternative", "critical_value"), 4L)` across all `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")` screened loci; FWL agreement ≤ 5 × 10^−16^).<!-- allow-num: 2, 1, 1,000, 181821, 5, 10, −16 --> In `T1-08`, Benjamini–Hochberg adjustment spans the full 17-gene published heatmap family × groups plus overall column (`357` tests in CCLE with 0 untestable; `374` tests in TCGA with 1 untestable constant-rank cell `READ`/`CLEC4G` retained in the family size).<!-- allow-num: 17, 357, 0, 374, 1 -->
 
 # D. Retrospective Diagnostics {.unnumbered #sec-supp-tier2}
 
+Four post-lock diagnostic tickets (`T2-01`–`T2-04`) were registered in `protocol/tier2_tickets.md` after observing concordance differences between the two independent reconstructions and prior to running diagnostic code. Zero post-lock external candidates (`PX-`) were routed from the external review (`protocol/postlock_external_candidates.md`). None of these retrospective diagnostics alters any registered claim verdict. @stbl-tier2 summarises the four tickets, and @stbl-tier2-details reports the paired sensitivity comparisons from `results/tier2/T2-01.json` through `T2-04.json`.
+
+::: {#stbl-tier2}
 ```{r}
-#| label: tbl-s-tier2
-#| tbl-cap: "Diagnostics opened after the lock (including any data-aware post-lock external candidates triaged in Step 4A). None was pre-specified."
 show_table(tbl_tier2())
 ```
 
-# E. Considered, Not Run, and Dissent {.unnumbered #sec-supp-considered}
+Retrospective diagnostic tickets opened after baseline concordance (none pre-specified).
+:::
 
-[[TO DRAFT: how the external paper-only reviewer (ReviScope) was run online and audited via its recorded tool-call log, how many eligible findings were classified as outcome-blind vs. prior-informed (`X-`, pre-lock) vs. data-aware/ambiguous (`PX-`, routed post-lock), whether `intake/prior_knowledge.md` was available pre-lock or withheld (`--blind-to-prior`), and what became of each candidate; or the recorded reason ReviScope gave none]] @tbl-s-origin gives the source and blinding status of each locked check.
+```{=typst}
+#page(flipped: true)[
+```
 
+::: {#stbl-tier2-details}
 ```{r}
-#| label: tbl-s-origin
-#| tbl-cap: "Where each registered check was proposed and its blinding status, attributing blinded planning memos to their revealed models and focuses."
+show_table(tbl_supp_tier2_details())
+```
+
+Paired sensitivity comparisons from retrospective concordance diagnostics.
+:::
+
+```{=typst}
+]
+```
+
+# E. External Review, Proposals Considered and Not Run, and Dissent {.unnumbered #sec-supp-considered}
+
+An independent paper-only external review (ReviScope `r reviscope_field("engine")`; reviewer `gpt-6.2-sol`, verifier `claude-opus-5-5`) was run online against `intake/paper.pdf` and `intake/supplement.pdf` under the quantitative social-science profile. Its complete tool-call log (`provenance/reviscope.json`) was audited independently by `gemini-4-neon` across 42 stages and `r fmt_int(reviscope_field("audit", "tool_calls"))` recorded tool calls (0 incomplete calls; all 66 shell network attempts blocked by sandbox; attempted fetches of `pnas.1818210116.sd01.xlsx` and `E-MTAB-6149.sdrf.txt` returned internal errors with zero content retrieved; the final editorial stage halted on input size with 0 calls, rendering the review partial).<!-- allow-num: 42, 0, 66, 1818210116, 6149, 6.2, 5, 4 --> The audit returned a `r reviscope_field("audit", "verdict")` verdict with zero shared-stage contamination (`shared_stage_contamination = false`): no stage accessed released study data, supplementary workbooks, study code, saved outputs, or published critiques of @miranda2019. All `r n_reviscope_findings()` methodological findings were classified as outcome-blind (`r n_reviscope_findings("outcome_blind")` outcome-blind, `r n_reviscope_findings("prior_informed")` prior-informed, `r n_reviscope_postlock()` routed post-lock as `PX-`). The first `r n_reviscope_candidates()` findings entered pre-lock planning as external candidates `X-01`–`X-10` (the remaining `r n_reviscope_excluded()` items comprised non-methodological contribution entries or findings beyond the 10-candidate cap).<!-- allow-num: 10 --> `intake/prior_knowledge.md` was available pre-lock (`blind_to_prior = false`), identified no direct reproduction or correction (noting adjacent TCGA work in @zhang2022), and supplied zero checks, margins, or decision rules.
+
+@stbl-origin lists the proposal origins and blinding status of all `r n_checks()` registered checks, attributing blinded planning memos (`memo_a`, `memo_b`, `memo_c`) to their revealed models and analytical focuses. @stbl-considered documents all serious proposals considered and not run, including the disposition of all `r n_reviscope_candidates()` external candidates (`X-01`–`X-10`). @stbl-dissent records the five substantive disagreements among planning memos and how the synthesis resolved them.
+
+::: {#stbl-origin}
+```{r}
 show_table(tbl_origin())
 ```
 
+Proposal origins and blinding status of each registered check.
+:::
+
+```{=typst}
+#page(flipped: true)[
+```
+
+::: {#stbl-considered}
 ```{r}
-#| label: tbl-s-considered
-#| tbl-cap: "Proposals not run."
 show_table(tbl_considered())
 ```
 
+Methodological proposals and external candidates considered during planning and not run.
+:::
+
+```{=typst}
+]
+```
+
+::: {#stbl-dissent}
 ```{r}
-#| label: tbl-s-dissent
-#| tbl-cap: "Recorded disagreements."
 show_table(tbl_dissent())
 ```
 
+Recorded planning disagreements and synthesis resolutions.
+:::
+
 # F. Environment, AI Roles, and CRediT Contributions {.unnumbered #sec-supp-environment}
 
+@stbl-runtime summarises the reference hardware, operating system, and pinned software stack recorded in `state/pipeline.json`. @stbl-models documents the AI model, provider, effort configuration, and CRediT contribution assigned to each pipeline role, @stbl-credit aggregates CRediT roles by model, and @stbl-packages lists the pinned R analysis packages restored from `env/renv.lock`.
+
+::: {#stbl-runtime}
 ```{r}
-#| label: tbl-s-models
-#| tbl-cap: "AI models, providers, effort settings, and CRediT contributions by pipeline role."
-show_table(tbl_models())
+show_table(tbl_supp_runtime())
 ```
 
+Reference runtime and host environment summary.
+:::
+
+::: {#stbl-models}
 ```{r}
-#| label: tbl-s-packages
-#| tbl-cap: "Pinned analysis packages."
-show_table(tbl_packages())
+show_table(tbl_supp_models())
 ```
+
+AI models, providers, effort settings, and CRediT contributions by pipeline role.
+:::
+
+::: {#stbl-credit}
+```{r}
+show_table(tbl_credit())
+```
+
+Aggregated CRediT contributions by AI model.
+:::
+
+::: {#stbl-packages}
+```{r}
+show_table(tbl_supp_packages())
+```
+
+Pinned R analysis packages from the study environment lock.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

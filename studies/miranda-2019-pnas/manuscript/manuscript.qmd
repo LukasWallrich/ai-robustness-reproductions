@@ -1,33 +1,14 @@
 ---
-title: "[[TO DRAFT: concrete main finding and its scope, naming the original study once]]"
+title: "Expression-based stemness tracks lower lymphocyte enrichment after purity adjustment within TCGA solid cancers, with limited external validation"
 author:
   - name: "AI Robustness Reproduction Team"
     affiliation: "Automated Multi-Model Robustness Reproduction Pipeline"
-keywords: [robustness reproduction, computational reproducibility, AI-authored research]
+keywords: [cancer stemness, tumour immunity, intratumoural heterogeneity, robustness reproduction, computational reproducibility, AI-authored research]
 format:
   html: default
   typst: default
   docx: default
 ---
-
-<!--
-Version 1.0 starter, opened against the saved outputs of Steps 1-4 (rubrics/result_contract.md).
-Follow rubrics/verdict_calibration.md and rubrics/style_and_editorial.md.
-Bind every empirical number, status and label through quarto_helpers.R (never regex-parse prose fields). Inline R:
-  fmt_est_ci(t1_val("T1-01", "cell", "alternative", "estimate"), t1_val("T1-01", "cell", "alternative", "ci"))
-  orig_val("target_id")   repro_numerical_printed()   repro_numerical_exact()   repro_diagnostic_flagged()
-Keep formal verdict categories (Robust, Qualified, Fragile, Not supported, Indeterminate, Untested)
-out of running prose (the full scorecard lives in Supplement Section A). Keep internal IDs
-(C1, T1-01, B1, X-01, F1) and scoring-engine labels (Core, changed estimand, outcome-blind, prior-informed)
-out of main-text prose, headings, AND main-text tables (keep the ID crosswalk in Supplement Section A).
-Use plain journal language ("planned reanalyses", "registered checks") and keep the main text to
-3,000-3,800 whitespace words including main tables (Methods + Computational Reproduction <= 1,000),
-with captions <= 65 words and exhibit notes <= 80 words. Follow APA 7 exhibit formatting: place short titles
-ABOVE both figures and tables (`fig-cap:`/`tbl-cap:`), and put concise explanatory notes in a
-`::: {.exhibit-note}` `*Note.* ...` block beneath. Draw 1-2 crisp headline figures directly from saved
-results/*.json (remove any stale unreferenced files from manuscript/figures/). Replace every TO DRAFT
-marker. Delete these comments before Step 6A.
--->
 
 ```{r}
 #| label: setup
@@ -37,89 +18,137 @@ source("setup.R")
 
 # Abstract {.unnumbered #abstract}
 
-<!-- Follow rubrics/style_and_editorial.md §1.2 (Style D).
-What should readers now believe about the phenomenon, and why?
-Write the answer in everyday language before adding any numbers.
-Can a reader explain the finding and its limits after reading the rendered abstract once? -->
-
-[[TO DRAFT: abstract]]
+Solid tumours often evade lymphocyte attack. Across `r n_tcga_sites()` solid cancer types, @miranda2019 reported that tumours with stronger stem-cell-like gene-expression patterns (“stemness”) show lower inferred immune infiltration, greater genomic heterogeneity, worse survival, and lower endogenous retrovirus and interferon expression. Because original analysis scripts were unavailable, we reconstructed the published methods independently twice from open data and tested whether the main conclusions withstand preregistered modelling and measurement checks. Within The Cancer Genome Atlas solid cancers, higher expression-based stemness still accompanies lower inferred effector-lymphocyte enrichment after adjusting for pathology-estimated tumour purity, arguing against simple dilution by non-malignant tissue. Survival and heterogeneity patterns largely persist, although adverse within-cancer survival associations reach significance in `r t1_val("T1-05", "adverse_majority", "alternative", "adverse")` of `r n_tcga_sites()` cancers, just short of the reported majority, and across-cancer heterogeneity weakens under an alternative DNA clone-counting algorithm. Correcting an unsigned multivariate retrovirus test confirms negative locus-level slopes in bulk tumours, and tissue-adjusted cell-line interferon stays inversely related to stemness. However, unreleased contributor staining and lung single-cell records leave nearly one-third of focal reported values irreproducible, and public colorectal and lung expression correlations are weaker than published. Expression-based stemness is a reproducible within-cancer marker of bulk immune context, but observational bulk and cell-line data leave direct immune exclusion and causal mechanisms unresolved.
 
 # Introduction {#sec-intro}
 
-<!-- 2-3 concise paragraphs (~250-350 words): the scientific question and concrete task/measures; why the study
-warrants a robustness reproduction (including relevant prior critiques); and a 1-2 sentence scope preview.
-Do NOT summarise the results here. -->
+Many solid tumours contain few infiltrating T cells and respond poorly to immune checkpoint blockade. Explaining why some tumours remain immunologically “cold” despite harbouring somatic mutations is therefore a central question in cancer immunology. @miranda2019 proposed a unifying hypothesis: a stem-cell-like transcriptional programme, termed *stemness*, suppresses tumour-intrinsic innate immunity and shields diversifying clones from immune attack. Across `r n_tcga_sites()` solid cancer types from The Cancer Genome Atlas (TCGA), they linked expression-based stemness to lower inferred antitumour lymphocyte infiltration, higher intratumoural heterogeneity, worse overall survival, lower endogenous retrovirus (ERV) and type I interferon (IFN) signalling, and higher expression of immunosuppressive genes.
 
-[[TO DRAFT: introduction]]
+Several features of that study invite a systematic robustness reproduction. Its claims rest on observational secondary analyses across bulk cohorts, indirect transcriptional proxies for stemness and immunity, unreported preprocessing choices, and privately supplied histological and single-cell data, without released scripts. @zhang2022 later reported directionally similar associations with immune infiltration and heterogeneity using a different signature (Stem.Sig). Because that study reused overlapping TCGA cohorts with a distinct score, it did not directly reproduce @miranda2019 or test their specific modelling choices.
+
+Here we reconstruct the open-data analyses of @miranda2019 via two independent implementations of the published methods. We then test whether their conclusions about immune infiltration, survival, intratumoural heterogeneity, and cellular mechanisms withstand preregistered analytical and measurement checks.
 
 # Original Study and Registered Robustness Plan {#sec-methods}
 
-<!-- Concise (~500-650 words including Table 1): plain-English summary of the original design, key sample sizes,
-measures, models, and authors' stated caveats with page locators (noting edition pagination once if needed).
-Introduce AI authorship and pre-registration in 2-3 plain sentences (disclosing any actual external-review access
-breach in one plain sentence without tool-call tallies). Present the planned reanalyses once in @tbl-checks without
-repeating them in a preceding paragraph. Offload agent choreography, unused fallbacks, zero-count categories,
-arbitrary 0.5x/1.5x mechanical thresholds, ID crosswalks, and full operational specs to Supplement Sections A-F. -->
+@miranda2019 analysed bulk RNA-sequencing data from `r fmt_int(orig_val("p2_tcga_n_samples"))` TCGA solid tumours across `r orig_val("p2_tcga_n_cancer_types")` cancer types. They retained primary specimens (plus metastatic melanoma) that had consensus tumour purity estimates [@aran2015]. Throughout this article, *stemness* denotes their within-dataset standardised single-sample gene-set enrichment score calculated with GSVA [@hanzelmann2013] from `r length(t1_top("T1-01", "common", "coverage", "signature"))` curated genes after removing immune and proliferation clusters [@palmer2012; @miranda2019, p. 9021]; throughout, journal pages equal PDF pages plus 9,019.<!-- allow-num: 9,019 --> The *immune signature* sums three standardised xCell raw enrichment scores for CD8+ T, natural killer, and B cells [@aran2017], estimating lymphocyte enrichment rather than cytolytic killing. *Heterogeneity* denotes inferred genomic diversity from two DNA-based datasets [@andor2016; @thorsson2018].
 
-[[TO DRAFT: original study design and concise overview of the registered robustness plan]]
+Survival models used curated TCGA overall survival endpoints [@liu2018]. Mechanistic analyses drew on TCGA ERV mappings [@rooney2015], Cancer Cell Line Encyclopedia (CCLE) transcriptomes [@barretina2012], public expression cohorts [@becht2016; @mezheyeuski2018; @nazor2012], and privately contributed immunohistochemistry (IHC) and lung single-cell records [@becht2016; @lambrechts2018; @mezheyeuski2018; @zhang2018]. @miranda2019 noted several caveats themselves: correlative data cannot prove causality (p. 9025), bulk sequencing risks transcript dilution (p. 9026), and bulk stemness cannot distinguish rare cancer stem cells from a population-wide shift (p. 9028). They also noted that median immune enrichment did not track median stemness across cancers, that lung staining was non-significant (both p. 9023), and that ERV–IFN mediation awaits experiment (p. 9027).
+
+Automated AI models planned, executed, audited, and drafted this reproduction under a protocol registered before opening raw data (Supplement Sections A and F). An independent paper-only external review contributed to planning; auditing its logged tool calls confirmed zero access to study data, code, or prior critiques (Supplement Section E). @tbl-checks summarises the `r n_checks()` planned reanalyses grouped by question, distinguishing primary reanalyses, sensitivity analyses, and one directional correction. In main-text Results we report two-sided *P* < .05, Benjamini–Hochberg false-discovery counts at *q* < .05 [@benjamini1995], and 95% confidence intervals (full operational rules and the formal scorecard appear in Supplement Sections A and C).<!-- allow-num: .05 -->
 
 ```{r}
 #| label: tbl-checks
-#| tbl-cap: "Planned reanalyses and the assumptions they test."
-show_table(tbl_registered_checks())
+#| tbl-cap: "Planned reanalyses of Miranda et al. (2019) grouped by scientific question."
+show_table(tbl_plan_overview())
 ```
+
+::: {.exhibit-note}
+*Note.* Every reanalysis was registered before opening raw data to test a specific methodological or measurement assumption in @miranda2019. Primary reanalyses preserve the target estimand on identical data; sensitivity analyses vary the estimand, measurement algorithm, or rank-ordering assumption; the directional correction replaces a sign-invariant multivariate test with signed locus-level slopes. Operational specifications and the identifier crosswalk appear in Supplement Sections A and C.
+:::
 
 # Computational Reproduction {#sec-repro}
 
-<!-- Concise (~250-350 words): lead directly with focal-claim reproducibility, any software translation
-(anchor_mode() == "translated") or partial data coverage (repro_scope() == "partial"), consequential author-code
-errors, material reporting discrepancies, and convergence failures that affect substantive conclusions. Never call
-MCSE-toleranced matches "exact at printed precision". Offload target-by-target concordance arithmetic, zero-count
-categories, zero-bug declarations, target-table bookkeeping, and translation mappings to Supplement Section B. -->
+Because @miranda2019 released no analysis scripts, computational reproduction rests on two independent implementations built from the published Methods and open data. Across the `r n_targets_total()` focal reported values transcribed from the article, `r repro_unavailable("paper_vs_anchor")` targets in the primary implementation could not be computed. Those unavailable records comprise `r n_restricted_by_claim("C1")` IHC validation statistics in Figures 3A–D and `r n_restricted_by_claim("C4")` lung single-cell per-patient statistics in Figure 6B, whose T-cell counts, hotspot metrics, cell-type annotations, and patient crosswalks were provided privately by contributing authors (@miranda2019, p. 9028; Supplement Section B).<!-- allow-num: 3, 6 -->
 
-[[TO DRAFT: computational reproduction, substantive code-correctness assessment, and independent recode findings]]
+Among the `r repro_count("computable", "paper_vs_anchor")` computable targets in the primary implementation, both reconstructions recover the reported directions and strong statistical support for the core TCGA and CCLE findings. These include pan-cancer stratified survival, within-cancer immune and subtype-adjusted associations, CIBERSORT macrophage–CD8 polarisation, patient-level heterogeneity models, TCGA ERV redundancy analysis, and CCLE interferon suppression. Exact printed matches were fewer (`r repro_count("Exact", "paper_vs_anchor")` of `r repro_count("computable", "paper_vs_anchor")` in the primary implementation; `r repro_count("Exact", "paper_vs_recode")` of `r repro_count("computable", "paper_vs_recode")` in the independent recode) because newer TCGA reprocessing produced larger eligible cohorts (`r fmt_int(t1_top("T1-01", "full", "n"))` vs. `r fmt_int(orig_val("p2_tcga_n_samples"))` tumours overall, with matching increases in heterogeneity and ERV overlaps). Unspecified gene annotations, tie-breaking row order during enrichment scoring, and cell-line ERV cutoffs also shifted individual *P* values and across-cancer ranks without reversing core directions (Supplement Sections B and D).
+
+Public external expression cohorts showed materially weaker correlations than reported. In the colorectal microarray cohort (GSE39582), all `r fmt_int(t2_val("T2-02", "colorectal_all_to_primary", "first", "n"))` deposited samples yielded *ρ* = `r fmt_num(t2_val("T2-02", "colorectal_all_to_primary", "first", "estimate"), 2L)`, `r fmt_p_inline(t2_val("T2-02", "colorectal_all_to_primary", "first", "p"))`, compared with the printed `r orig_val("p4_crc_full_rho")`. In an exploratory analysis conceived after registration, excluding non-tumour mucosa to retain only primary colorectal tumours reduced this correlation nearly to zero (*ρ* = `r fmt_num(t2_val("T2-02", "colorectal_all_to_primary", "second", "estimate"), 2L)`, `r fmt_p_inline(t2_val("T2-02", "colorectal_all_to_primary", "second", "p"))`; Supplement Section D). The public lung RNA-sequencing cohort (GSE81089) likewise yielded a weaker, non-significant correlation (*ρ* = `r fmt_num(t2_val("T2-02", "lung_suffix_to_metadata", "second", "estimate"), 2L)`, `r fmt_p_inline(t2_val("T2-02", "lung_suffix_to_metadata", "second", "p"))`, vs. printed `r orig_val("p4_lung_rnaseq_rho")`). Complete sample flows and concordance records appear in Supplement Sections B and D.
 
 # Results {#sec-results}
 
-<!-- Open directly with the headline figure (drawn from saved JSON using one consistent sign convention, enlarged and
-readable) and concrete plain-language findings ordered by how much they shift belief. Never lead with a mechanical
-verdict scorecard (that lives in Supplement Section A). Explain any software-bug mechanism once clearly before citing
-bug-fixed results, and note upstream fix status from an authoritative release note or issue tracker when verifiable
-(logged in review/reference_check.json). State why each check or diagnostic matters in plain English; keep captions
-<= 65 words and avoid repeating results already shown in tables. -->
+## Does Tumour Purity Explain the Within-Cancer Immune Pattern?
 
-[[TO DRAFT: headline figure, concise results table where helpful, and plainly titled subsections ordered by consequence]]
+Within TCGA solid cancers, higher expression-based stemness still accompanies lower inferred effector-lymphocyte enrichment after adjusting for pathology-estimated tumour purity (@fig-site, left). In bulk RNA-sequencing, infiltrating immune cells lower tumour purity and can dilute cancer-cell transcripts even without biological immune suppression. @miranda2019 acknowledged this dilution risk (p. 9026) and checked pan-cancer consensus purity, which incorporates RNA expression. To test purity independently of expression, we partialled out histology-based immunohistochemistry purity [@aran2015] within each cancer on matched patients (*n* = `r fmt_int(t1_val("T1-01", "ihc_partial", "anchor", "n"))` of `r fmt_int(t1_top("T1-01", "full", "n"))` eligible tumours).
+
+```{r}
+#| label: fig-site
+#| fig-cap: "Within-cancer associations of tumour stemness with lymphocyte enrichment (left) and overall survival (right) across 21 TCGA solid cancers."
+#| out-width: "100%"
+knitr::include_graphics("figures/site-associations.png")
+```
+
+::: {.exhibit-note}
+*Note.* Left: within-cancer Spearman correlations between stemness and the xCell effector-lymphocyte signature before (open circles) and after (filled circles) partialling out pathology tumour purity on matched tumours (*n* = `r fmt_int(t1_val("T1-01", "ihc_partial", "anchor", "n"))`). Right: per-cancer Cox log hazard ratios per stemness SD with 95% Wald intervals (*n* = `r fmt_int(t1_top("T1-05", "n_rows"))`), adjusted for age and consensus purity; filled circles mark the `r t1_val("T1-05", "adverse_majority", "alternative", "adverse")` Benjamini–Hochberg discoveries (*q* < .05). Cancer types are ordered by Cox log hazard ratio.<!-- allow-num: .05 -->
+:::
+
+Before purity adjustment, `r t1_val("T1-01", "ihc_partial", "anchor", "negative")` of `r n_tcga_sites()` cancers show negative correlations and `r t1_val("T1-01", "ihc_partial", "anchor", "discoveries")` reach Benjamini–Hochberg significance (*q* < .05).<!-- allow-num: .05 --> After partialling out pathology purity ranks on identical tumours, negative signs hold in the same number of cancers and Benjamini–Hochberg discoveries increase to `r t1_val("T1-01", "ihc_partial", "alternative", "discoveries")`, as papillary renal cell carcinoma crosses the false-discovery threshold (*r* = `r fmt_num(site_stat("T1-01", "alternative", "KIRP", "r"), 2L)`, `r fmt_q_inline(site_stat("T1-01", "alternative", "KIRP", "q"))`). Adjusting instead for consensus purity on the same matched cohort yields `r t1_top("T1-01", "cpe_comparator", "negative")` negative correlations and the same `r t1_top("T1-01", "cpe_comparator", "discoveries")` discoveries (Supplement Section C). Across cancer medians, stemness and immune enrichment show no clear relationship (*ρ* = `r fmt_num(t2_val("T2-01", "immune", "first", "estimate"), 2L)`, `r fmt_p_inline(t2_val("T2-01", "immune", "first", "p"))`), reproducing the original null finding on p. 9023.
+
+These estimates argue against simple pathology-purity dilution as the sole explanation of the bulk TCGA pattern. Still, purity conditioning alters the marginal contrast and can absorb genuine immune variation. Bulk scores also cannot separate malignant-cell stemness from microenvironmental composition or spatial exclusion, and unavailable histology datasets leave external T-cell staining corroboration untested.
+
+## How Broad Is the Survival Association Across Cancers?
+
+Higher stemness predicts worse pooled overall survival across TCGA cancers, yet within-cancer adverse discoveries fall just short of a strict majority (@fig-site, right). In the pan-cancer Cox model stratified by cancer type, the reproduced estimate matches print closely (log HR = `r fmt_num(t2_val("T2-01", "locked_scores", "pooled", "age", "estimate"), 2L)`, SE = `r fmt_num(t2_val("T2-01", "locked_scores", "pooled", "age", "se"), 2L)`, *n* = `r fmt_int(t2_val("T2-01", "locked_scores", "pooled", "age", "n"))`, vs. printed `r orig_val("p2_pancancer_cox_loghr")` ± `r orig_val("p2_pancancer_cox_se")`; Supplement Section B).
+
+Across the `r n_tcga_sites()` separate within-cancer Cox models adjusting for age and consensus purity (*n* = `r fmt_int(t1_top("T1-05", "n_rows"))`), stemness reaches nominal adverse significance (*P* < .05) in `r t1_val("T1-05", "adverse_majority", "anchor", "adverse")` cancers.<!-- allow-num: .05 --> That count sits one cancer below the strict majority of at least 11 of `r n_tcga_sites()` stated by @miranda2019 [p. 9021], with endometrial carcinoma falling just above threshold (`r fmt_p_inline(cox_site_stat("UCEC", "p"))`).<!-- allow-num: 11 --> Applying Benjamini–Hochberg adjustment across all `r n_tcga_sites()` models preserves those exact `r t1_val("T1-05", "adverse_majority", "alternative", "adverse")` adverse discoveries and `r t1_val("T1-05", "zero_protective", "alternative", "protective")` protective discoveries (Supplement Section C). Substituting the independent gene-annotation reconstruction yields identical discovery counts (Supplement Section D). The shortfall below a majority thus arises in the per-cancer fits themselves rather than from multiplicity control.
+
+Two design limits further qualify survival inference. First, Schoenfeld-residual tests flag proportional-hazards violations for stemness in `r length(cox_ph_flagged_sites("S"))` individual cancers and in the pooled stratified model (Supplement Section C), consistent with the authors’ note on p. 9028 that violations were inspected without refitting. Second, TCGA clinical files omit biopsy-collection timestamps for metastatic melanoma, preventing delayed-entry realignment of diagnosis-based risk sets.
+
+Across cancer types, `r n_unreached_os()` cancers have unreached Kaplan–Meier median survival. @miranda2019 assigned those six cancers a tied top rank (Figure 1B, p. 9021). Replacing that tie with exact minimum and maximum Spearman correlations across every ordering allowed by observed follow-up (*n* = `r fmt_int(t1_top("T1-04", "n_rows"))`) preserves a negative relationship throughout: feasible correlations span *ρ* = `r fmt_num(t1_val("T1-04", "median_order_bounds", "alternative", "lower", "estimate"), 2L)` to `r fmt_num(t1_val("T1-04", "median_order_bounds", "alternative", "upper", "estimate"), 2L)`, and even the least negative ordering remains nominally significant (`r fmt_p_inline(t1_val("T1-04", "median_order_bounds", "alternative", "upper", "p"))`; Supplement Section C).
+
+## Does the Heterogeneity Association Depend on Measurement and Purity Modelling?
+
+Patient-level heterogeneity slopes withstand flexible purity adjustment, whereas switching between the two DNA clone callers in @andor2016 weakens the clonal-count findings. @miranda2019 adjusted both heterogeneity models using one shared linear purity term across cancer sites (p. 9023). Replacing that term with cancer-specific natural cubic purity splines leaves both patient-level stemness slopes essentially unchanged. The EXPANDS slope moves from `r fmt_signed(t1_val("T1-02", "expands_slope", "anchor", "estimate"), 3L)` to `r fmt_signed(t1_val("T1-02", "expands_slope", "alternative", "estimate"), 3L)` clones per stemness SD (*n* = `r fmt_int(t1_val("T1-02", "expands_slope", "anchor", "n"))` across `r length(t1_val("T1-02", "expands_slope", "context", "patient_sites"))` cancers). Likewise, the Thorsson heterogeneity slope moves from `r fmt_signed(t1_val("T1-02", "thorsson_slope", "anchor", "estimate"), 4L)` to `r fmt_signed(t1_val("T1-02", "thorsson_slope", "alternative", "estimate"), 4L)` score units per stemness SD (*n* = `r fmt_int(t1_val("T1-02", "thorsson_slope", "anchor", "n"))` across `r length(t1_val("T1-02", "thorsson_slope", "context", "patient_sites"))` cancers; full intervals in Supplement Section C).
+
+Measurement choice has a much larger impact than purity modelling. @andor2016 reported clone counts from two callers, EXPANDS and PyClone, and @miranda2019 did not name which caller they used, though their plotted range matches EXPANDS. Restricting both verified callers to identical matched patients (*n* = `r fmt_int(t1_top("T1-03", "n_rows"))` across `r t1_val("T1-03", "andor_site_medians", "anchor", "n")` cancers; @tbl-key-comparisons) halves the patient-level adjusted slope under PyClone, leaving its lower 95% confidence bound just above zero. More consequentially, the across-cancer rank correlation drops from a strong positive association under EXPANDS to a weak, uncertain correlation under PyClone (@tbl-key-comparisons). Neither caller has ground-truth clonal validation in these cohorts, and historical site membership (including the printed `r orig_val("f4c_cap_n")`-versus-`r orig_val("p4_ith_thorsson_n_cancers")` cancer count in @miranda2019’s Thorsson caption versus text) cannot be recovered.
+
+## What Supports the Proposed Immune Mechanism?
+
+To argue for a cell-intrinsic suppressive mechanism, @miranda2019 linked stemness to lower bulk ERV expression, lower cell-line and single-cell type I IFN signalling, and higher expression of named immunosuppressive genes (pp. 9024–9027). Our checks confirm the bulk ERV direction and a reduced tissue-adjusted cell-line IFN slope, while showing opposing within-group gene directions.
+
+First, for bulk TCGA ERVs in Figure 5D (p. 9024), the original authors cited an unsigned partial redundancy analysis permutation test (*P* `r orig_val("p5_erv_rda_p")`) as evidence of pervasive negative association.<!-- allow-num: 5 --> That test cannot logically establish direction because Euclidean partial redundancy analysis and its permutation *F* statistic are strictly invariant to reversing the sign of any ERV column. Re-estimating signed partial slopes on identical matched tumours (*n* = `r fmt_int(t1_top("T1-07", "n_rows"))`, adjusting for cancer site and immune signature across the `r t1_val("T1-07", "erv_negative_breadth", "alternative", "m")` variance-filtered loci from `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")` screened ERVs) confirms that the negative direction nevertheless holds decisively (@fig-erv). Exactly `r t1_val("T1-07", "erv_negative_breadth", "alternative", "negative")` of `r t1_val("T1-07", "erv_negative_breadth", "alternative", "m")` slopes are negative, with only ERVK3-1 slightly positive (`r fmt_signed(erv_locus_stat("ERVK3-1", "estimate"), 3L)`). Using family-wide 95% Bonferroni HC3 intervals [@long2000] across all `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")` screened loci, at least `r t1_val("T1-07", "erv_negative_breadth", "alternative", "L")` loci are strictly negative simultaneously, with bounds ranging from `r t1_val("T1-07", "erv_negative_breadth", "alternative", "L")` to `r t1_val("T1-07", "erv_negative_breadth", "alternative", "U")` (Supplement Section C).<!-- allow-num: 1 -->
+
+```{r}
+#| label: fig-erv
+#| fig-cap: "Signed partial slopes of stemness on 33 variance-filtered endogenous retrovirus loci in bulk TCGA tumours."
+#| out-width: "92%"
+knitr::include_graphics("figures/erv-slopes.png")
+```
+
+::: {.exhibit-note}
+*Note.* Locus-specific linear slopes of log~2~(RPM + 1) endogenous retrovirus expression per stemness SD on matched TCGA tumours (*n* = `r fmt_int(t1_top("T1-07", "n_rows"))`), adjusted for cancer site and immune signature. Bars show simultaneous 95% heteroscedasticity-consistent (HC3) intervals with Bonferroni correction across all `r t1_val("T1-07", "erv_negative_breadth", "alternative", "M")` screened loci; filled circles mark the `r t1_val("T1-07", "erv_negative_breadth", "alternative", "L")` loci whose upper bounds lie strictly below zero.<!-- allow-num: 2, 1 -->
+:::
+
+Second, for cell-intrinsic type I IFN signalling, @miranda2019 adjusted for tissue of origin and excluded haematopoietic lineages in separate CCLE models (p. 9025). Combining both restrictions on the same `r fmt_int(t1_val("T1-06", "ccle_nonheme_tissue", "anchor", "n"))` non-haematopoietic lines across `r n_ccle_nonheme_tissues()` tissues reduces the inverse IFN slope by `r fmt_num(pct_change_mag(t1_val("T1-06", "ccle_nonheme_tissue", "anchor", "estimate"), t1_val("T1-06", "ccle_nonheme_tissue", "alternative", "estimate")), 0L)`%, yet the slope remains clearly negative (@tbl-key-comparisons). However, unavailable patient codes and cell-type annotations preclude reproducing the lung single-cell IFN correlations in Figure 6B. Exploratory diagnostics further show that CCLE expressed ERV counts depend on an unspecified expression cutoff while feature-row tie ordering shifts individual CCLE *P* values (Supplement Sections B and D).<!-- allow-num: 6 -->
+
+```{r}
+#| label: tbl-key-comparisons
+#| tbl-cap: "Matched comparisons where alternative clone measurement or tissue adjustment shifts the estimated association."
+show_table(tbl_key_comparisons())
+```
+
+::: {.exhibit-note}
+*Note.* Each row compares two specifications on identical observations, with two-sided *P* values and 95% *t* intervals for slopes. Clone-count slopes adjust for cancer site and consensus purity across matched TCGA patients; across-cancer rank correlations pair site medians. Interferon slopes compare unadjusted and 19-tissue fixed-effects models across non-haematopoietic CCLE lines. Full results for all planned reanalyses appear in Supplement Section C.<!-- allow-num: 19 -->
+:::
+
+Third, positive pooled correlations for *CD276*, *PVR*, and *TGFB1* across CCLE lines and TCGA tumours conceal opposing directions within individual tissues and cancers (Supplement Section C). In TCGA, *CD276* and *PVR* remain broadly positive across cancer types (`r t108_count("tcga_cd276", "positive")` and `r t108_count("tcga_pvr", "positive")` of `r n_tcga_sites()` sites positive). Across the `r n_ccle_all_tissues()` CCLE tissues, however, *CD276* splits evenly (`r t108_count("ccle_cd276", "positive")` positive and `r t108_count("ccle_cd276", "negative")` negative) despite a strong pooled correlation of *ρ* = `r fmt_signed(t1_val("T1-08", "ccle_cd276", "anchor", "estimate"), 2L)`. Conversely, *TGFB1* is broadly positive within CCLE tissues (`r t108_count("ccle_tgfb1", "positive")` of `r n_ccle_all_tissues()`), yet splits `r t108_count("tcga_tgfb1", "positive")` positive against `r t108_count("tcga_tgfb1", "negative")` negative across TCGA cancers, including `r t108_count("tcga_tgfb1", "negative_bh")` cancers with Benjamini–Hochberg significant negative correlations. Pooled heatmap columns therefore blend within-lineage co-variation with between-tissue composition rather than demonstrating uniform within-group positivity.
 
 # Discussion {#sec-discussion}
 
-<!-- Open directly with theoretical and substantive interpretation (~400-550 words)—what the evidence changes
-relative to prior literature and why—NOT a fourth summary list of Results. State limitations of both the original
-study and this reproduction concisely. -->
+Expression-based stemness is best interpreted as a reproducible within-cancer marker of reduced effector-lymphocyte enrichment in bulk solid tumours, rather than established proof that stem-like cancer cells actively exclude T cells across malignancies. Because the negative within-cancer immune correlation persists and gains one discovery after partialling out pathology-estimated tumour purity, simple dilution by non-malignant stroma is unlikely to be its sole source. Its absence across cancer-type medians further indicates variation among tumours within an organ site rather than fixed tissue differences. Nevertheless, bulk transcriptomes cannot separate malignant-cell dedifferentiation from microenvironmental composition or spatial exclusion. Unavailable histology records and weaker public colorectal and lung expression correlations also narrow external confirmation.
 
-[[TO DRAFT: discussion]]
+The proposed mechanistic cascade linking stemness to ERV silencing, intrinsic type I IFN repression, checkpoint up-regulation, and clonal diversification remains unresolved by observational bulk and cell-line data. Our directional correction resolves an inferential gap in Figure 5D by confirming negative locus-level ERV slopes in bulk TCGA tumours, and non-haematopoietic cell lines retain a reduced inverse IFN slope after tissue adjustment. Yet bulk tissue cannot show whether ERV transcripts originate in malignant cells or mediate IFN repression, an uncertainty @miranda2019 acknowledged requires experimental testing (p. 9027).<!-- allow-num: 5 --> Opposing within-group directions for *CD276* in CCLE and *TGFB1* in TCGA further show that pooled correlations overstate lineage consistency, and mRNA abundance does not establish protein-level immunosuppression. Likewise, PyClone attenuation shows that inferred across-cancer heterogeneity depends on the clone caller. Prior TCGA corroboration using an independent signature [@zhang2022] shares the same observational cohorts and cannot resolve these mechanistic or measurement boundaries.
+
+Both studies carry clear limitations. In @miranda2019, privately supplied IHC and single-cell data prevent verifying nearly one-third of focal reported statistics, proportional-hazards violations and missing metastatic biopsy dates complicate survival modelling, and absent scripts leave preprocessing choices unrecorded despite measurable effects on *P* values and cross-cancer ranks. In turn, our reproduction uses modern TCGA reprocessing rather than historical downloads, retains common-slope linear models for heterogeneity and tissue-adjusted cell lines, leaves time-varying hazards and clinical staging untested, and relies solely on open observational data without experimental perturbation.
 
 ## Social Impact and Responsibility {#sec-sir}
 
-<!-- Reflect on BOTH: (1) who might act on the target study's claims and how this evidence changes that use, AND
-(2) the social impact and risks of this AI-authored reproduction article itself (e.g., risk of AI-authored
-reproductions being over-trusted or misread as debunking when evidence is merely imprecise; impact on original authors
-and scientific norms; transparency about AI authorship and verification limits). -->
+Clinicians and translational researchers reading @miranda2019 might treat a bulk stemness score as a pan-cancer prognostic biomarker or prioritise differentiation therapies and targets such as CD276, PVR, or TGF-β to sensitise immunologically cold tumours to checkpoint blockade. Our evidence clarifies two practical limits. First, adverse survival associations reach significance in just under half of individual solid cancers without tested incremental value beyond stage or grade. Second, transcriptional correlations in bulk tumours or cell lines do not establish protein-level immune suppression or causal therapeutic targets, especially where within-tissue gene associations diverge and histological staining validation cannot be independently audited.
 
-[[TO DRAFT: social impact and responsibility of both the target claims and this AI-authored reproduction]]
+Because automated AI models planned, executed, audited, and drafted this reproduction, readers should also weigh the risks of automated scientific evaluation. Over-trusting algorithmic judgements can turn bounded uncertainty into false certainty. Equally, misreading partial open-data reproduction—arising here from privately contributed cohorts, evolving reference databases, and unreleased scripts—as evidence of misconduct would inflict unwarranted reputational harm on the original authors. Automated workflows remain bounded by released files, frozen decision rules, and the absence of experimental domain judgement. Independent human scholarly review and explicit sign-off therefore remain essential before relying on these findings for publication or clinical translation.
 
 # Statements {.unnumbered}
 
 ## Transparency Statement {.unnumbered}
 
-This robustness reproduction of the original study follows the StaRT reporting guidance. [[TO DRAFT: concise statement of original materials, identifiers, and pointer to Supplement Section B for full sample-flow tables.]]
+This robustness reproduction of @miranda2019 follows the StaRT reporting guidance. Original article materials and supporting workbooks are published under the PNAS release (DOI: `10.1073/pnas.1818210116`; BioStudies accession `S-EPMC6500180`), and open molecular and clinical datasets were obtained from public TCGA, GEO (`GSE39582`, `GSE81089`, `GSE30652`), CCLE, and ArrayExpress (`E-MTAB-6149`) archives; privately contributed histology and single-cell crosswalks could not be accessed. Complete sample-flow accounting and value-by-value concordance appear in Supplement Section B.<!-- allow-num: 10.1073, 1818210116, 6149 -->
 
 ## Protocol Registration {.unnumbered}
 
-The analysis plan was registered prior to opening the raw data on `r substr(lock_info("locked_at"), 1, 10)` under Git tag `r lock_info("tag")` (with GitHub release registration where published; see Supplement Section A for the plan digest, release URL if applicable, and any dated amendments).
+The analysis plan was registered prior to opening the raw data on `r substr(lock_info("locked_at"), 1, 10)` under Git tag `r lock_info("tag")` (published release: `r release_url()`; see Supplement Section A for plan and checks digests and confirmation of zero amendments).
 
 ## AI Authorship and Author Contributions (CRediT) {.unnumbered}
 
-AI models planned, conducted, audited, and wrote this article; Supplement Section F details their model-specific CRediT contributions, provider bindings, and provenance. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
+Automated AI models planned, executed, audited, and drafted this article under a multi-model workflow; Supplement Section F documents every model, provider, effort setting, and CRediT role. [[HUMAN SIGN-OFF: human sponsor name, oversight scope, confirmation of responsibility/review, or note if none.]]
 
 ## Conflicts of Interest and Connection to Original Authors {.unnumbered}
 
@@ -131,11 +160,11 @@ AI models planned, conducted, audited, and wrote this article; Supplement Sectio
 
 ## Data, Code and Reproducibility {.unnumbered}
 
-Code, the registered plan, results and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. The original materials are available at [[TO DRAFT: identifier]]. The study README gives the pinned runtimes and the commands that restore the environment, check the deposit and reproduce every result.
+Code, the registered plan, saved results, and rendered documents are available at [[HUMAN SIGN-OFF: repository DOI]]. Original study materials are available at `https://doi.org/10.1073/pnas.1818210116` and `https://www.ebi.ac.uk/biostudies/studies/S-EPMC6500180`. The study README specifies the pinned runtimes and commands to restore the environment, verify checksums, and reproduce every result.<!-- allow-num: 10.1073, 1818210116 -->
 
 ## File-Drawer Statement {.unnumbered}
 
-Every registered check and every post-registration diagnostic is reported, whatever its result. Development runs are in the repository history and the provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
+Every registered reanalysis and every post-registration diagnostic is reported regardless of outcome; development runs are preserved in the repository history and provenance log. [[HUMAN SIGN-OFF: confirm that all studies carried out on this topic under this project are reported.]]
 
 # References {.unnumbered}
 
